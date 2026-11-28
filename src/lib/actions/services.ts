@@ -660,7 +660,15 @@ function getEventMonthKey(event: any): string | null {
   } else {
     return null;
   }
-  return `${eventDate.getFullYear()}-${String(eventDate.getMonth() + 1).padStart(2, "0")}`;
+  if (Number.isNaN(eventDate.getTime())) return null;
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Sofia",
+    year: "numeric",
+    month: "2-digit",
+  }).formatToParts(eventDate);
+  const year = parts.find((p) => p.type === "year")?.value;
+  const month = parts.find((p) => p.type === "month")?.value;
+  return year && month ? `${year}-${month}` : null;
 }
 
 async function syncMonthlyAttendanceForMember(

@@ -73,12 +73,13 @@ export async function getAllDeclarationsAction(
     }
 
     const adminDb = getAdminDb();
-    const baseQuery = siteId
-      ? adminDb
-          .collection("member_declarations")
-          .where("siteId", "==", siteId)
-          .limit(500)
-      : adminDb.collection("member_declarations").limit(500);
+    const baseQuery =
+      siteId && siteId !== "all"
+        ? adminDb
+            .collection("member_declarations")
+            .where("siteId", "==", siteId)
+            .limit(500)
+        : adminDb.collection("member_declarations").limit(500);
     const snapshot = await baseQuery.get();
 
     const list: SignedDeclaration[] = snapshot.docs.map((docSnap) => {

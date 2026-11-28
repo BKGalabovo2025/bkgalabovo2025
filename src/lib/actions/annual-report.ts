@@ -580,10 +580,12 @@ export async function getAnnualReportAction(
     // -------------------------------------------------------------
     const monthlyCounts = new Array(12).fill(0);
     const countedSessionKeys = new Set<string>();
+    const countedEventIds = new Set<string>();
 
     // 1A. Тренировъчни събития от календарната колекция events
     eventsSnap.docs.forEach((d) => {
       const ev = d.data() as ScheduleEvent;
+      if (ev.isCancelled) return;
       const dObj = parseFirestoreDate(ev.startDate);
       if (!dObj || dObj.getFullYear() !== year) return;
 
@@ -596,6 +598,7 @@ export async function getAnnualReportAction(
         titleLower.includes("занимание");
 
       if (isTraining) {
+        countedEventIds.add(d.id);
         const dateKey = `${dObj.getFullYear()}-${dObj.getMonth()}-${dObj.getDate()}_${ev.title || d.id}`;
         if (!countedSessionKeys.has(dateKey)) {
           countedSessionKeys.add(dateKey);
@@ -614,7 +617,11 @@ export async function getAnnualReportAction(
         createdAt?: string;
         mode?: string;
         title?: string;
+        scheduleEventId?: string;
       };
+      if (sess.scheduleEventId && countedEventIds.has(sess.scheduleEventId)) {
+        return;
+      }
       const dObj = parseFirestoreDate(sess.date || sess.createdAt);
       if (!dObj || dObj.getFullYear() !== year) return;
 

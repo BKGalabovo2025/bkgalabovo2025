@@ -121,8 +121,13 @@ export const tournamentService = {
   async updateTournament(id: string, data: Partial<Tournament>): Promise<void> {
     try {
       let prevEventId: string | null | undefined;
-      if (data.scheduleEventId !== undefined) {
-        const existing = await this.getTournamentById(id);
+      let existing: Tournament | null = null;
+      if (
+        data.scheduleEventId !== undefined ||
+        data.status !== undefined ||
+        data.countsForRanking !== undefined
+      ) {
+        existing = await this.getTournamentById(id);
         prevEventId = existing?.scheduleEventId;
       }
 
@@ -143,6 +148,19 @@ export const tournamentService = {
       if (data.scheduleEventId !== undefined) {
         await syncScheduleEventLink(prevEventId, data.scheduleEventId, id);
       }
+
+      if (
+        existing &&
+        (existing.status === "completed" || existing.countsForRanking) &&
+        ((data.status !== undefined && data.status !== "completed") ||
+          data.countsForRanking === false)
+      ) {
+        import("@/lib/actions/rankings")
+          .then(({ syncRankingsAction }) => syncRankingsAction())
+          .catch((err) =>
+            console.warn("Ranking sync after tournament update failed:", err)
+          );
+      }
     } catch (error) {
       console.error("Error updating tournament:", error);
       throw error;
@@ -158,6 +176,13 @@ export const tournamentService = {
       await deleteTournamentCascading(id);
       if (existing?.scheduleEventId) {
         await syncScheduleEventLink(existing.scheduleEventId, null, id);
+      }
+      if (existing?.status === "completed" || existing?.countsForRanking) {
+        import("@/lib/actions/rankings")
+          .then(({ syncRankingsAction }) => syncRankingsAction())
+          .catch((err) =>
+            console.warn("Ranking sync after tournament delete failed:", err)
+          );
       }
     } catch (error) {
       console.error("Error deleting tournament:", error);
@@ -242,6 +267,27 @@ export const tournamentService = {
 
   async updateMatchScore(id: string, data: Partial<Match>): Promise<void> {
     try {
+      if (data.winnerEntryId) {
+        let p1 = data.player1EntryId;
+        let p2 = data.player2EntryId;
+        if (!p1 && !p2) {
+          const { doc, getDoc } = await import("firebase/firestore");
+          const { getTournamentMatchesCollection } =
+            await import("@/lib/firebase-collections");
+          const snap = await getDoc(doc(getTournamentMatchesCollection(), id));
+          if (snap.exists()) {
+            const matchData = snap.data() as Partial<Match>;
+            p1 = matchData.player1EntryId;
+            p2 = matchData.player2EntryId;
+          }
+        }
+        if (data.winnerEntryId !== p1 && data.winnerEntryId !== p2) {
+          throw new Error(
+            "Невалиден победител: winnerEntryId не е участник в този мач."
+          );
+        }
+      }
+
       const payload = {
         ...data,
         status: "completed",

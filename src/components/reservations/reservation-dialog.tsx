@@ -231,6 +231,7 @@ export interface ReservationDialogProps {
   initialData?: Partial<z.infer<typeof reservationSchema>>;
   onSave?: () => void;
   mode?: "courts" | "recovery";
+  defaultOpen?: boolean;
 }
 
 export const ReservationDialog: React.FC<ReservationDialogProps> = (props) => {

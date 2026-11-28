@@ -147,10 +147,21 @@ export function ShadowActiveScreen({
   };
 
   const toggleFullscreen = () => {
+    if (typeof document === "undefined") return;
+    const el = containerRef.current;
     if (!document.fullscreenElement) {
-      containerRef.current?.requestFullscreen().catch(() => {});
+      if (el?.requestFullscreen) {
+        el.requestFullscreen().catch(() => {
+          // Fallback CSS fullscreen for iOS Safari where requestFullscreen is unsupported
+          setIsFullscreen((prev) => !prev);
+        });
+      } else {
+        setIsFullscreen((prev) => !prev);
+      }
     } else {
-      document.exitFullscreen().catch(() => {});
+      document.exitFullscreen().catch(() => {
+        setIsFullscreen(false);
+      });
     }
   };
 

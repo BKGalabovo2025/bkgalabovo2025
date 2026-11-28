@@ -588,7 +588,12 @@ export type IssueCertificateInput = {
 export function generateCertificateSerialNumber(
   siteId: "bkgalabovo" | "recoveryzone" = "bkgalabovo"
 ): string {
-  const currentYear = new Date().getFullYear();
+  const currentYear = Number(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: "Europe/Sofia",
+      year: "numeric",
+    }).format(new Date())
+  );
   const prefix = siteId === "recoveryzone" ? "RZ" : "BKG";
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let randomCode = "";

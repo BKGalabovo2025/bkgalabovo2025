@@ -8,6 +8,11 @@
  * @param value The numeric value to be formatted.
  * @returns A string representing the formatted currency (e.g., "10,50 €").
  */
+export const EUR_TO_BGN_RATE = 1.95583;
+
+export const roundCurrency2 = (value: number): number =>
+  Math.round((Number(value) || 0) * 100) / 100;
+
 export const formatPrice = (value: number) => {
   const numberValue = typeof value === "number" ? value : 0;
 
@@ -17,4 +22,13 @@ export const formatPrice = (value: number) => {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   }).format(numberValue);
+};
+
+export const formatPriceBgn = (valueEur: number) => {
+  const bgnValue = roundCurrency2((Number(valueEur) || 0) * EUR_TO_BGN_RATE);
+  return `${bgnValue.toFixed(2).replace(".", ",")} лв.`;
+};
+
+export const formatPriceDual = (valueEur: number) => {
+  return `${formatPrice(valueEur)} (${formatPriceBgn(valueEur)})`;
 };

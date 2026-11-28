@@ -22,6 +22,8 @@ function NewMemberContent() {
   const searchParams = useSearchParams();
   const familyId = searchParams.get("familyId");
   const type = searchParams.get("type");
+  const inquiryName = searchParams.get("name");
+  const inquiryPhone = searchParams.get("phone");
   const { idToken } = useAuth();
   const [createdMember, setCreatedMember] = useState<Member | null>(null);
   const [showLinkDialog, setShowLinkDialog] = useState(false);
@@ -85,6 +87,14 @@ function NewMemberContent() {
   if (familyId) {
     initialData.familyId = familyId;
   }
+  if (inquiryName) {
+    const parts = inquiryName.trim().split(/\s+/);
+    initialData.firstName = parts[0] || "";
+    initialData.lastName = parts.slice(1).join(" ") || "";
+  }
+  if (inquiryPhone) {
+    initialData.phone = inquiryPhone.trim();
+  }
   if (type === "guest") {
     initialData.isGuest = true;
     initialData.isClubMember = false;
@@ -95,6 +105,11 @@ function NewMemberContent() {
     initialData.isClubMember = false;
     initialData.isGuest = false;
     initialData.memberType = "recovery";
+  } else if (type === "club") {
+    initialData.isClubMember = true;
+    initialData.isRecoveryMember = false;
+    initialData.isGuest = false;
+    initialData.memberType = "regular";
   }
 
   const pageTitle =

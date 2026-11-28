@@ -1,3 +1,6 @@
+/**
+ * @deprecated Legacy client-side club service; prefer Server Actions / Admin SDK.
+ */
 import { collection, getDocs, getFirestore } from "firebase/firestore";
 
 import { getClubServicesCollection } from "@/lib/firebase-collections";

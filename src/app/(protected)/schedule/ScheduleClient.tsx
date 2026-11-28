@@ -169,6 +169,9 @@ export default function ScheduleClient({
   const searchParams = useSearchParams();
   const viewParam = searchParams.get("view");
   const dateParam = searchParams.get("date");
+  const createReservationParam = searchParams.get("createReservation");
+  const inquiryNameParam = searchParams.get("name");
+  const inquiryPhoneParam = searchParams.get("phone");
   const [activeTab, setActiveTabState] = useState<string>(
     (EVENT_VIEWS as readonly string[]).includes(viewParam ?? "")
       ? (viewParam as string)
@@ -622,7 +625,19 @@ export default function ScheduleClient({
         activeMainTab === "recovery" || isRecoveryZone ? "recovery" : "courts";
       return (
         <div className="flex w-full flex-col sm:flex-row items-center gap-2 sm:gap-3 sm:w-auto">
-          <ReservationDialog mode={mode} onSave={handleSaveReservation}>
+          <ReservationDialog
+            mode={mode}
+            onSave={handleSaveReservation}
+            defaultOpen={createReservationParam === "1"}
+            initialData={
+              createReservationParam === "1"
+                ? {
+                    clientName: inquiryNameParam || "",
+                    clientPhone: inquiryPhoneParam || "",
+                  }
+                : undefined
+            }
+          >
             <Button className="h-11 sm:h-12 w-full sm:w-auto rounded-xl bg-primary px-5 sm:px-8 text-[11px] font-medium tracking-widest text-white uppercase shadow-none transition-all hover:bg-primary/90">
               <Plus className="mr-2 sm:mr-3 size-4" strokeWidth={2.5} /> Нова
               Резервация {mode === "recovery" ? "на ПРОЦЕДУРА" : "на КОРТ"}
@@ -668,7 +683,14 @@ export default function ScheduleClient({
         </div>
       );
     }
-  }, [activeMainTab, isRecoveryZone, activeBranch]);
+  }, [
+    activeMainTab,
+    isRecoveryZone,
+    activeBranch,
+    createReservationParam,
+    inquiryNameParam,
+    inquiryPhoneParam,
+  ]);
 
   return (
     <div className="space-y-8 duration-500 animate-in fade-in">

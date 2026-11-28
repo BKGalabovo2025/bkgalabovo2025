@@ -27,7 +27,9 @@ export const getAllMembersServer = cache(async function getAllMembersServer(
         const db = getAdminDb();
         let query: FirebaseFirestore.Query = db.collection(MEMBERS_COLLECTION);
 
-        if (siteId) {
+        if (siteId === "recoveryzone") {
+          query = query.where("isRecoveryMember", "==", true);
+        } else if (siteId && siteId !== "bkgalabovo") {
           query = query.where("siteId", "==", siteId);
         }
 
@@ -37,13 +39,21 @@ export const getAllMembersServer = cache(async function getAllMembersServer(
             : query;
         const snapshot = await boundedQuery.get();
 
-        const members = snapshot.docs.map((doc) => {
+        let members = snapshot.docs.map((doc) => {
           const data = doc.data();
           return serializeFirestoreData({
             ...data,
             id: doc.id,
           }) as Member;
         });
+
+        if (siteId === "bkgalabovo") {
+          members = members.filter(
+            (m) =>
+              (m.siteId || "bkgalabovo") !== "recoveryzone" ||
+              Boolean(m.isClubMember)
+          );
+        }
 
         return members.sort((a, b) =>
           (a.lastName || "").localeCompare(b.lastName || "", "bg")

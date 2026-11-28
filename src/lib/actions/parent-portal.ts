@@ -6,6 +6,7 @@ import crypto from "crypto";
 import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
 
 import { buildParentDashboardData } from "@/lib/actions/parent-portal-dashboard";
+import { getAppBaseUrl } from "@/lib/app-url";
 import { ensureAdmin } from "@/lib/auth-utils";
 import { getAdminDb, getAdminStorage } from "@/lib/firebase-admin";
 import {
@@ -16,7 +17,7 @@ import {
   setParentSessionCookie,
   signParentToken,
   verifyPassword,
-  verifyPasswordResetToken,
+  verifyPasswordResetTokenPayload,
 } from "@/lib/parent-auth";
 import {
   notifyAdminNewAbsence,
@@ -518,8 +519,8 @@ export async function approveParentAccessRequestAction(
     }
 
     const reqData = reqSnap.data() as ParentAccessRequest;
-    if (reqData.status === "approved") {
-      return { success: false, error: "Тази заявка вече е одобрена." };
+    if (reqData.status !== "pending") {
+      return { success: false, error: "Тази заявка вече е обработена." };
     }
 
     const targetMemberId = options?.manualMemberId || reqData.matchedMemberId;
@@ -531,151 +532,163 @@ export async function approveParentAccessRequestAction(
       };
     }
 
-    // Fetch primary member
     const memberRef = adminDb
       .collection(MEMBERS_COLLECTION)
       .doc(targetMemberId);
-    const memberSnap = await memberRef.get();
-    if (!memberSnap.exists) {
-      return {
-        success: false,
-        error: "Избраният член не съществува в базата данни.",
-      };
-    }
-
-    const memberData = memberSnap.data() || {};
-    const familyId = memberData.familyId || null;
-
-    // Find all sibling members in the same family
-    const linkedMemberIds = [targetMemberId];
-    if (familyId) {
-      const familySnap = await adminDb
-        .collection(MEMBERS_COLLECTION)
-        .where("familyId", "==", familyId)
-        .where("siteId", "==", "bkgalabovo")
-        .get();
-
-      for (const fDoc of familySnap.docs) {
-        const m = fDoc.data() || {};
-        const isAdultOrCoach =
-          m.isCoach ||
-          m.role === "coach" ||
-          (typeof m.notes === "string" && m.notes.includes("ТРЕНЬОР")) ||
-          (m.dateOfBirth &&
-            parseInt(String(m.dateOfBirth).slice(0, 4)) <
-              new Date().getFullYear() - 18);
-        const isSamePhone =
-          reqData.parentPhone && m.phone === reqData.parentPhone;
-        const isSameEmail =
-          reqData.parentEmail &&
-          m.email &&
-          m.email.toLowerCase() === reqData.parentEmail.toLowerCase();
-        if (
-          !linkedMemberIds.includes(fDoc.id) &&
-          !isAdultOrCoach &&
-          !isSamePhone &&
-          !isSameEmail
-        ) {
-          linkedMemberIds.push(fDoc.id);
-        }
-      }
-    }
-
-    // Build permissions map
-    const basePermissions =
-      options?.customPermissions || DefaultParentMemberPermissions;
-    const permissionsPerMember: Record<string, ParentMemberPermissions> = {};
-
-    linkedMemberIds.forEach((mId) => {
-      // Primary member gets requested permissions, siblings start with default
-      permissionsPerMember[mId] =
-        mId === targetMemberId
-          ? { ...basePermissions }
-          : { ...DefaultParentMemberPermissions };
-    });
-
     const nowIso = new Date().toISOString();
 
-    // Check if a parent_user with this email/phone already exists to merge, or create new
-    const existingUserQuery = await adminDb
-      .collection(PARENT_USERS_COLLECTION)
-      .where("email", "==", reqData.parentEmail)
-      .limit(1)
-      .get();
+    const txResult = await adminDb.runTransaction(async (tx) => {
+      const freshReqSnap = await tx.get(reqRef);
+      if (!freshReqSnap.exists) {
+        return { ok: false as const, error: "Заявката не е намерена." };
+      }
+      const freshReqData = freshReqSnap.data() as ParentAccessRequest;
+      if (freshReqData.status !== "pending") {
+        return {
+          ok: false as const,
+          error: "Тази заявка вече е обработена.",
+        };
+      }
 
-    let parentUserId: string;
+      const memberSnap = await tx.get(memberRef);
+      if (!memberSnap.exists) {
+        return {
+          ok: false as const,
+          error: "Избраният член не съществува в базата данни.",
+        };
+      }
 
-    if (!existingUserQuery.empty) {
-      const existingDoc = existingUserQuery.docs[0];
-      parentUserId = existingDoc.id;
-      const existingData = existingDoc.data() as ParentUser;
-      const mergedMembers = Array.from(
-        new Set([...(existingData.linkedMemberIds || []), ...linkedMemberIds])
-      );
-      const mergedPermissions = {
-        ...(existingData.permissionsPerMember || {}),
-        ...permissionsPerMember,
-      };
+      const memberData = memberSnap.data() || {};
+      const familyId = memberData.familyId || null;
 
-      await existingDoc.ref.update({
-        linkedMemberIds: mergedMembers,
-        permissionsPerMember: mergedPermissions,
-        familyId: familyId || existingData.familyId || null,
-        updatedAt: nowIso,
-        status: "active",
+      // Find all sibling members in the same family
+      const linkedMemberIds = [targetMemberId];
+      if (familyId) {
+        const familySnap = await tx.get(
+          adminDb
+            .collection(MEMBERS_COLLECTION)
+            .where("familyId", "==", familyId)
+            .where("siteId", "==", "bkgalabovo")
+        );
+
+        for (const fDoc of familySnap.docs) {
+          const m = fDoc.data() || {};
+          const isAdultOrCoach =
+            m.isCoach ||
+            m.role === "coach" ||
+            (typeof m.notes === "string" && m.notes.includes("ТРЕНЬОР")) ||
+            (m.dateOfBirth &&
+              parseInt(String(m.dateOfBirth).slice(0, 4)) <
+                new Date().getFullYear() - 18);
+          const isSamePhone =
+            freshReqData.parentPhone && m.phone === freshReqData.parentPhone;
+          const isSameEmail =
+            freshReqData.parentEmail &&
+            m.email &&
+            m.email.toLowerCase() === freshReqData.parentEmail.toLowerCase();
+          if (
+            !linkedMemberIds.includes(fDoc.id) &&
+            !isAdultOrCoach &&
+            !isSamePhone &&
+            !isSameEmail
+          ) {
+            linkedMemberIds.push(fDoc.id);
+          }
+        }
+      }
+
+      const basePermissions =
+        options?.customPermissions || DefaultParentMemberPermissions;
+      const permissionsPerMember: Record<string, ParentMemberPermissions> = {};
+
+      linkedMemberIds.forEach((mId) => {
+        permissionsPerMember[mId] =
+          mId === targetMemberId
+            ? { ...basePermissions }
+            : { ...DefaultParentMemberPermissions };
       });
-    } else {
-      const newParentRef = adminDb.collection(PARENT_USERS_COLLECTION).doc();
-      parentUserId = newParentRef.id;
 
-      const newParentObj: ParentUser = {
-        id: parentUserId,
-        siteId: "bkgalabovo",
-        name: reqData.parentName,
-        phone: reqData.parentPhone,
-        email: reqData.parentEmail,
-        passwordHash: reqData.passwordHash,
-        parentRole: reqData.parentRole,
-        status: "active",
-        linkedMemberIds,
-        familyId,
-        permissionsPerMember,
-        createdAt: nowIso,
-        updatedAt: nowIso,
-        lastLoginAt: null,
+      const existingUserQuery = await tx.get(
+        adminDb
+          .collection(PARENT_USERS_COLLECTION)
+          .where("email", "==", freshReqData.parentEmail)
+          .limit(1)
+      );
+
+      if (!existingUserQuery.empty) {
+        const existingDoc = existingUserQuery.docs[0];
+        const existingData = existingDoc.data() as ParentUser;
+        const mergedMembers = Array.from(
+          new Set([...(existingData.linkedMemberIds || []), ...linkedMemberIds])
+        );
+        const mergedPermissions = {
+          ...(existingData.permissionsPerMember || {}),
+          ...permissionsPerMember,
+        };
+
+        tx.update(existingDoc.ref, {
+          linkedMemberIds: mergedMembers,
+          permissionsPerMember: mergedPermissions,
+          familyId: familyId || existingData.familyId || null,
+          updatedAt: nowIso,
+          status: "active",
+        });
+      } else {
+        const newParentRef = adminDb.collection(PARENT_USERS_COLLECTION).doc();
+        const newParentObj: ParentUser = {
+          id: newParentRef.id,
+          siteId: "bkgalabovo",
+          name: freshReqData.parentName,
+          phone: freshReqData.parentPhone,
+          email: freshReqData.parentEmail,
+          passwordHash: freshReqData.passwordHash,
+          parentRole: freshReqData.parentRole,
+          status: "active",
+          linkedMemberIds,
+          familyId,
+          permissionsPerMember,
+          createdAt: nowIso,
+          updatedAt: nowIso,
+          lastLoginAt: null,
+        };
+
+        tx.set(newParentRef, newParentObj);
+      }
+
+      const memberUpdates: Record<string, string> = {
+        parentName: freshReqData.parentName,
+        parentPhone: freshReqData.parentPhone,
+        parentEmail: freshReqData.parentEmail,
       };
 
-      await newParentRef.set(newParentObj);
-    }
+      if (freshReqData.parentRole === "mother") {
+        memberUpdates.motherName = freshReqData.parentName;
+        memberUpdates.motherPhone = freshReqData.parentPhone;
+      } else if (freshReqData.parentRole === "father") {
+        memberUpdates.fatherName = freshReqData.parentName;
+        memberUpdates.fatherPhone = freshReqData.parentPhone;
+      }
 
-    // Automatically update the member's card with parent contact info!
-    const memberUpdates: Record<string, string> = {
-      parentName: reqData.parentName,
-      parentPhone: reqData.parentPhone,
-      parentEmail: reqData.parentEmail,
-    };
+      tx.update(memberRef, memberUpdates);
 
-    if (reqData.parentRole === "mother") {
-      memberUpdates.motherName = reqData.parentName;
-      memberUpdates.motherPhone = reqData.parentPhone;
-    } else if (reqData.parentRole === "father") {
-      memberUpdates.fatherName = reqData.parentName;
-      memberUpdates.fatherPhone = reqData.parentPhone;
-    }
+      tx.update(reqRef, {
+        status: "approved",
+        matchedMemberId: targetMemberId,
+        matchedFamilyId: familyId,
+        reviewedAt: nowIso,
+      });
 
-    await memberRef.update(memberUpdates);
-
-    // Update request document to approved
-    await reqRef.update({
-      status: "approved",
-      matchedMemberId: targetMemberId,
-      matchedFamilyId: familyId,
-      reviewedAt: nowIso,
+      return { ok: true as const, memberData };
     });
 
+    if (!txResult.ok) {
+      return { success: false, error: txResult.error };
+    }
+
+    const { memberData } = txResult;
+
     // Notify parent via email
-    const siteUrl =
-      process.env.NEXT_PUBLIC_APP_URL || "https://bkgalabovo2025.vercel.app";
+    const siteUrl = getAppBaseUrl();
     const loginUrl = `${siteUrl}/club/parents/login`;
     const childFullName =
       `${memberData.firstName || ""} ${memberData.lastName || ""}`.trim() ||
@@ -728,6 +741,9 @@ export async function rejectParentAccessRequestAction(
     }
 
     const data = snap.data() as ParentAccessRequest;
+    if (data.status !== "pending") {
+      return { success: false, error: "Заявката вече е обработена." };
+    }
     const nowIso = new Date().toISOString();
 
     await reqRef.update({
@@ -924,8 +940,7 @@ export async function createParentUserManuallyAction(data: {
     await memberRef.update(memberUpdates);
 
     // Send email to parent & admin with credentials and direct login link
-    const siteUrl =
-      process.env.NEXT_PUBLIC_APP_URL || "https://bkgalabovo2025.vercel.app";
+    const siteUrl = getAppBaseUrl();
     const loginUrl = `${siteUrl}/club/parents/login`;
     const childFullName =
       `${memberData.firstName || ""} ${memberData.lastName || ""}`.trim();
@@ -1082,8 +1097,7 @@ export async function resetParentPasswordByAdminAction(parentUserId: string) {
       updatedAt: new Date().toISOString(),
     });
 
-    const siteUrl =
-      process.env.NEXT_PUBLIC_APP_URL || "https://bkgalabovo2025.vercel.app";
+    const siteUrl = getAppBaseUrl();
     const loginUrl = `${siteUrl}/club/parents/login`;
 
     let childFullName = "";
@@ -1229,16 +1243,19 @@ export async function requestParentPasswordResetAction(emailOrPhone: string) {
     }
 
     const parent = parentDoc.data() as ParentUser;
-    const token = generatePasswordResetToken(parentDoc.id);
-    const siteUrl =
-      process.env.NEXT_PUBLIC_APP_URL || "https://bkgalabovo2025.vercel.app";
+    const token = generatePasswordResetToken(
+      parentDoc.id,
+      parent.updatedAt || ""
+    );
+    const siteUrl = getAppBaseUrl();
     const resetUrl = `${siteUrl}/club/parents/reset-password?token=${token}`;
 
     await notifyParentPasswordReset(parent.email, parent.name, resetUrl);
 
     return {
       success: true,
-      message: "Изпратен е имейл с инструкции за задаване на нова парола.",
+      message:
+        "Ако съществува профил с тези данни, на имейла ще бъде изпратен линк за нова парола.",
     };
   } catch (error) {
     console.error("requestParentPasswordResetAction error:", error);
@@ -1264,8 +1281,8 @@ export async function resetParentPasswordWithTokenAction(
       };
     }
 
-    const parentId = verifyPasswordResetToken(token);
-    if (!parentId) {
+    const tokenPayload = verifyPasswordResetTokenPayload(token);
+    if (!tokenPayload) {
       return {
         success: false,
         error:
@@ -1274,17 +1291,34 @@ export async function resetParentPasswordWithTokenAction(
     }
 
     const adminDb = getAdminDb();
-    const parentRef = adminDb.collection(PARENT_USERS_COLLECTION).doc(parentId);
-    const snap = await parentRef.get();
-    if (!snap.exists) {
-      return { success: false, error: "Потребителят не е намерен." };
-    }
+    const parentRef = adminDb
+      .collection(PARENT_USERS_COLLECTION)
+      .doc(tokenPayload.parentId);
 
     const newHash = hashPassword(newPassword);
-    await parentRef.update({
-      passwordHash: newHash,
-      updatedAt: new Date().toISOString(),
+    const txResult = await adminDb.runTransaction(async (tx) => {
+      const snap = await tx.get(parentRef);
+      if (!snap.exists) {
+        return { ok: false as const, error: "Потребителят не е намерен." };
+      }
+      const data = snap.data() as ParentUser;
+      if ((data.updatedAt || "") !== tokenPayload.pwdUpdatedAt) {
+        return {
+          ok: false as const,
+          error:
+            "Линкът за смяна на парола вече е използван или е невалиден. Моля, заявете нов.",
+        };
+      }
+      tx.update(parentRef, {
+        passwordHash: newHash,
+        updatedAt: new Date().toISOString(),
+      });
+      return { ok: true as const };
     });
+
+    if (!txResult.ok) {
+      return { success: false, error: txResult.error };
+    }
 
     invalidateAdminParentPortalCache();
     return { success: true };
@@ -1391,6 +1425,64 @@ export async function submitParentAbsenceAction(data: {
 
     await newRef.set(absenceObj);
 
+    // Propagate excused absence to matching scheduled events in [startDate, endDate]
+    try {
+      const endDateStr = data.endDate || data.startDate;
+      const eventsSnap = await adminDb
+        .collection("events")
+        .where("siteId", "==", "bkgalabovo")
+        .where("startDate", ">=", `${data.startDate}T00:00:00`)
+        .where("startDate", "<=", `${endDateStr}T23:59:59`)
+        .get();
+
+      if (!eventsSnap.empty) {
+        const batch = adminDb.batch();
+        let hasUpdates = false;
+        for (const evDoc of eventsSnap.docs) {
+          const ev = evDoc.data() || {};
+          if (ev.isCancelled) continue;
+          const attendees = Array.isArray(ev.attendees)
+            ? [...ev.attendees]
+            : [];
+          const existingIdx = attendees.findIndex(
+            (a: { memberId?: string }) => a.memberId === data.memberId
+          );
+          if (existingIdx >= 0) {
+            attendees[existingIdx] = {
+              ...attendees[existingIdx],
+              attended: false,
+              excusedAbsence: true,
+              absenceReason: data.reason,
+            };
+          } else {
+            attendees.push({
+              memberId: data.memberId,
+              memberName,
+              attended: false,
+              excusedAbsence: true,
+              absenceReason: data.reason,
+              paid: false,
+            });
+          }
+          const attendeeMemberIds = Array.from(
+            new Set([
+              ...(Array.isArray(ev.attendeeMemberIds)
+                ? ev.attendeeMemberIds
+                : []),
+              data.memberId,
+            ])
+          );
+          batch.update(evDoc.ref, { attendees, attendeeMemberIds });
+          hasUpdates = true;
+        }
+        if (hasUpdates) {
+          await batch.commit();
+        }
+      }
+    } catch (syncErr) {
+      console.warn("Could not propagate parent absence to events:", syncErr);
+    }
+
     // Notify admin
     try {
       await notifyAdminNewAbsence(absenceObj);
@@ -1428,6 +1520,12 @@ export async function cancelParentAbsenceAction(absenceId: string) {
     const data = snap.data() as ParentAbsence;
     if (data.parentUserId !== parent.id) {
       return { success: false, error: "Нямате права за тази операция." };
+    }
+    if (data.status !== "submitted") {
+      return {
+        success: false,
+        error: "Уведомлението вече е прегледано или отменено.",
+      };
     }
 
     await ref.update({
@@ -1613,6 +1711,9 @@ export async function approveDataCorrectionAction(correctionId: string) {
           memberUpdates.middleName = parts.slice(1, -1).join(" ");
           memberUpdates.lastName = parts[parts.length - 1];
         }
+        if (parts.length > 0) {
+          memberUpdates.name = parts.join(" ");
+        }
         break;
       }
       case "birthDate": {
@@ -1667,8 +1768,10 @@ export async function approveDataCorrectionAction(correctionId: string) {
         memberUpdates.healthConditionNotes = val;
         break;
       default:
-        memberUpdates[corr.fieldKey] = val;
-        break;
+        return {
+          success: false,
+          error: `Неподдържано поле за автоматична корекция: ${corr.fieldKey}`,
+        };
     }
 
     // Automatically update the mapped fields in the member card!
@@ -1725,15 +1828,20 @@ export async function rejectDataCorrectionAction(
       .collection(PARENT_CORRECTIONS_COLLECTION)
       .doc(correctionId);
     const corrSnap = await corrRef.get();
+    if (!corrSnap.exists) {
+      return { success: false, error: "Заявката за корекция не е намерена." };
+    }
+    const corrData = corrSnap.data() as DataCorrectionRequest;
+    if (corrData.status !== "pending") {
+      return { success: false, error: "Тази заявка вече е обработена." };
+    }
+
     await corrRef.update({
       status: "rejected",
       adminComment: adminComment?.trim() || "",
       resolvedAt: new Date().toISOString(),
     });
-    const corrData = corrSnap.exists
-      ? (corrSnap.data() as DataCorrectionRequest)
-      : null;
-    invalidateParentDashboardCache(corrData?.parentUserId);
+    invalidateParentDashboardCache(corrData.parentUserId);
     invalidateAdminParentPortalCache();
     return { success: true };
   } catch (error) {

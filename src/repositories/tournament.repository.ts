@@ -128,6 +128,34 @@ export const insertTournamentEntry = async (
  */
 export const deleteTournamentEntryDoc = async (id: string): Promise<void> => {
   const docRef = doc(getTournamentEntriesCollection(), id);
+  const entrySnap = await getDoc(docRef);
+  if (entrySnap.exists()) {
+    const tournamentId = (entrySnap.data() as { tournamentId?: string })
+      ?.tournamentId;
+    if (tournamentId) {
+      const [m1, m2] = await Promise.all([
+        getDocs(
+          query(
+            getTournamentMatchesQuery(),
+            where("tournamentId", "==", tournamentId),
+            where("player1EntryId", "==", id)
+          )
+        ),
+        getDocs(
+          query(
+            getTournamentMatchesQuery(),
+            where("tournamentId", "==", tournamentId),
+            where("player2EntryId", "==", id)
+          )
+        ),
+      ]);
+      if (!m1.empty || !m2.empty) {
+        throw new Error(
+          "Участникът не може да бъде изтрит, защото участва в генерирани мачове."
+        );
+      }
+    }
+  }
   await deleteDoc(docRef);
 };
 

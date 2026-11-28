@@ -57,7 +57,8 @@ const docToPriceHistory = (doc: DocumentSnapshot): PriceHistory => {
 // --- Service Functions ---
 
 /**
- * Fetches all prices from the database.
+ * Fetches all prices from the database (client-side only).
+ * @deprecated Prefer Admin SDK queries in Server Components (e.g. `PricesPage`).
  * @returns A promise that resolves to an array of Price objects.
  */
 export const getAllPrices = async (): Promise<Price[]> => {

@@ -24,6 +24,11 @@ const AiFeedbackRequestSchema = z.object({
   maxAutoScore: z.number(),
 });
 
+const QuizFeedbackOutputSchema = z.object({
+  explanations: z.record(z.string(), z.string()).optional(),
+  proposedCoachFeedback: z.string().optional(),
+});
+
 // Badminton rules knowledge base for precise fallback explanations
 function generateRuleBasedExplanation(
   q: { text: string; options?: string[]; correctAnswer?: number },
@@ -220,9 +225,13 @@ ${promptDetails || "Няма грешни затворени въпроси."}
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(15000),
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: "application/json" },
+          generationConfig: {
+            responseMimeType: "application/json",
+            maxOutputTokens: 1024,
+          },
         }),
       }
     );
@@ -243,10 +252,17 @@ ${promptDetails || "Няма грешни затворени въпроси."}
     }
 
     const parsed = JSON.parse(text);
+    const validatedOutput = QuizFeedbackOutputSchema.safeParse(parsed);
+    if (!validatedOutput.success) {
+      return {
+        aiExplanations: fallbackExplanations,
+        proposedCoachFeedback: fallbackCoachFeedback,
+      };
+    }
     return {
-      aiExplanations: parsed.explanations || fallbackExplanations,
+      aiExplanations: validatedOutput.data.explanations || fallbackExplanations,
       proposedCoachFeedback:
-        parsed.proposedCoachFeedback || fallbackCoachFeedback,
+        validatedOutput.data.proposedCoachFeedback || fallbackCoachFeedback,
     };
   } catch (err) {
     console.error("Gemini AI feedback error (using fallback):", err);

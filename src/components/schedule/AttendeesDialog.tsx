@@ -65,22 +65,27 @@ export const AttendeesDialog: React.FC<AttendeesDialogProps> = ({
 
       setAttendeeIds(presentIds);
 
-      // Fetch active AI workouts & parent-excused absences for this event's date
-      if (event.startDate) {
+      // Fetch active AI workouts & parent-excused absences for this event's date (online only)
+      if (
+        event.startDate &&
+        (typeof navigator === "undefined" || navigator.onLine)
+      ) {
         const dateClean = event.startDate.split("T")[0];
         const memberIds = members.map((m) => m.id);
-        getActiveWorkoutsMapForScheduleAction(dateClean, memberIds).then(
-          (res) => {
+        getActiveWorkoutsMapForScheduleAction(dateClean, memberIds)
+          .then((res) => {
             if (res.success && res.data) {
               setActiveWorkouts(res.data);
             }
-          }
-        );
-        getActiveAbsencesForDateAction(dateClean, memberIds).then((res) => {
-          if (res.success && res.absences) {
-            setParentAbsences(res.absences);
-          }
-        });
+          })
+          .catch(() => {});
+        getActiveAbsencesForDateAction(dateClean, memberIds)
+          .then((res) => {
+            if (res.success && res.absences) {
+              setParentAbsences(res.absences);
+            }
+          })
+          .catch(() => {});
       }
     } else {
       setActiveWorkouts({});
@@ -145,7 +150,15 @@ export const AttendeesDialog: React.FC<AttendeesDialogProps> = ({
         };
       });
 
-      await onUpdateAttendees(event.id, attendees);
+      const updatePromise = onUpdateAttendees(event.id, attendees);
+      if (typeof navigator !== "undefined" && !navigator.onLine) {
+        await Promise.race([
+          updatePromise,
+          new Promise((resolve) => setTimeout(resolve, 1200)),
+        ]);
+      } else {
+        await updatePromise;
+      }
       onClose();
     } catch (error) {
       console.error("Failed to update attendees", error);

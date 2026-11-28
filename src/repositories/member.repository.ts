@@ -34,14 +34,22 @@ export const fetchMemberById = async (id: string): Promise<Member | null> => {
  */
 export const fetchAllMembers = async (siteId?: string): Promise<Member[]> => {
   const membersCollection = getMembersCollection();
-  const q = siteId
-    ? query(
-        membersCollection,
-        where("siteId", "==", siteId),
-        orderBy("lastName", "asc"),
-        limit(1000)
-      )
-    : query(getMembersQuery(), orderBy("lastName", "asc"), limit(1000));
+  const q =
+    siteId === "recoveryzone"
+      ? query(
+          membersCollection,
+          where("isRecoveryMember", "==", true),
+          orderBy("lastName", "asc"),
+          limit(1000)
+        )
+      : siteId
+        ? query(
+            membersCollection,
+            where("siteId", "==", siteId),
+            orderBy("lastName", "asc"),
+            limit(1000)
+          )
+        : query(getMembersQuery(), orderBy("lastName", "asc"), limit(1000));
 
   const querySnapshot = await getDocs(q);
 

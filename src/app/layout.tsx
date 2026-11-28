@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   icons: {
     icon: "/icons/favicon-48.webp",
-    apple: "/icons/favicon-48.webp",
+    apple: "/apple-touch-icon.png",
     shortcut: "/icons/favicon-48.webp",
   },
   openGraph: {
@@ -83,6 +83,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5, // Allow zooming for accessibility
+  viewportFit: "cover",
 };
 
 export default function RootLayout({

@@ -268,13 +268,16 @@ export async function updateProductAction(
     const adminDb = getAdminDb();
 
     const docRef = adminDb.collection("products").doc(id);
-    const snap = await docRef.get();
-    if (!snap.exists) throw new Error("Продуктът не е намерен.");
+    const oldData = await adminDb.runTransaction(async (tx) => {
+      const snap = await tx.get(docRef);
+      if (!snap.exists) throw new Error("Продуктът не е намерен.");
 
-    const oldData = snap.data() as Product;
-    const updatePayload = buildProductUpdatePayload(data);
+      const existing = snap.data() as Product;
+      const updatePayload = buildProductUpdatePayload(data);
+      tx.update(docRef, updatePayload);
+      return existing;
+    });
 
-    await docRef.update(updatePayload);
     await recordProductEvents(adminDb, id, data, oldData, user);
 
     serverCache.invalidate("catalog:products");

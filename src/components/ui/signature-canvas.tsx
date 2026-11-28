@@ -186,7 +186,10 @@ export const SignatureCanvas = forwardRef<
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    resizeCanvas();
+    const canvas = canvasRef.current;
+    if (canvas && (canvas.width === 0 || canvas.height === 0)) {
+      resizeCanvas();
+    }
     isDrawingRef.current = true;
     const pt = getPoint(e);
     lastPointRef.current = pt;

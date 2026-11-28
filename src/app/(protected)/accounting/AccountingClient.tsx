@@ -224,8 +224,21 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
 
 function getTripCalendarYear(trip: BusinessTrip): number {
   const dateStr = trip.startDate || trip.orderDate || trip.createdAt || "";
-  const year = new Date(dateStr).getFullYear();
-  return Number.isFinite(year) ? year : new Date().getFullYear();
+  const parsed = new Date(dateStr);
+  if (!Number.isNaN(parsed.getTime())) {
+    return Number(
+      new Intl.DateTimeFormat("en-US", {
+        timeZone: "Europe/Sofia",
+        year: "numeric",
+      }).format(parsed)
+    );
+  }
+  return Number(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: "Europe/Sofia",
+      year: "numeric",
+    }).format(new Date())
+  );
 }
 
 function computeTripRowTotals(
@@ -267,8 +280,7 @@ function computeTripRowTotals(
   const entryTotal = round2(expEntry > 0 ? expEntry : calcEntry);
   const fuelTotal = round2(
     summary.effectiveFuelEUR +
-      expTransport +
-      transportCalc.calcPublicTransportEUR
+      (expTransport > 0 ? expTransport : transportCalc.calcPublicTransportEUR)
   );
   const otherTotal = round2(expOther);
   const rowTotal = round2(

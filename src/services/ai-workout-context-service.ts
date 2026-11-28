@@ -549,12 +549,45 @@ function sampleCatalogExercises(
     ) {
       return false;
     }
-    // Injury protection
-    if (
-      ex.injuryPreventionFocus &&
-      activeInjuries.includes(ex.injuryPreventionFocus)
-    ) {
-      return true;
+    // Injury protection: keep injury-prevention/rehab drills, exclude high-load drills targeting injured joints
+    if (activeInjuries.length > 0) {
+      const isRehabForInjury =
+        ex.injuryPreventionFocus &&
+        activeInjuries.includes(ex.injuryPreventionFocus);
+      if (isRehabForInjury) return true;
+
+      const text =
+        `${ex.name} ${ex.category || ""} ${ex.coachingPoints || ""}`.toLowerCase();
+      const hasLowerLimbInjury = activeInjuries.some((inj) =>
+        ["knee", "ankle", "achilles", "hip"].includes(inj)
+      );
+      const hasShoulderInjury = activeInjuries.includes("shoulder");
+      const hasBackInjury = activeInjuries.includes("lower-back");
+
+      if (
+        hasLowerLimbInjury &&
+        /(плиометр|скок|подско|ножич|клек с тежест|jump|plyo|lunge jump|scissor)/i.test(
+          text
+        )
+      ) {
+        return false;
+      }
+      if (
+        hasShoulderInjury &&
+        /(смаш|над глава|набирания|преса|overhead|smash|pull-up|press)/i.test(
+          text
+        )
+      ) {
+        return false;
+      }
+      if (
+        hasBackInjury &&
+        /(тяга|хиперекстенз|тежък клек|deadlift|hyperextension|heavy squat)/i.test(
+          text
+        )
+      ) {
+        return false;
+      }
     }
     return true;
   });
@@ -1021,6 +1054,7 @@ export async function getAthleteGeminiContext(
     const feedbackSnap = await db
       .collection("feedback_submissions")
       .where("siteId", "==", siteId)
+      .where("memberId", "==", memberId)
       .limit(3)
       .get();
     wellnessSubmissions = feedbackSnap.docs.map(

@@ -138,9 +138,13 @@ export function UploadVoucherTab({
     "60"
   );
   const [customExpiryDate, setCustomExpiryDate] = useState<string>(() => {
-    const d = new Date();
-    d.setDate(d.getDate() + 60);
-    return d.toISOString().split("T")[0];
+    const d = new Date(Date.now() + 60 * 24 * 60 * 60 * 1000);
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Europe/Sofia",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(d);
   });
   const [recipientInstitution, setRecipientInstitution] = useState(
     'Второ ОУ "Христо Ботев" град Гълъбово'
@@ -730,7 +734,10 @@ export function UploadVoucherTab({
     const origin =
       typeof window !== "undefined"
         ? window.location.origin
-        : "http://localhost:3000";
+        : (
+            process.env.NEXT_PUBLIC_APP_URL ||
+            "https://bkgalabovo2025.vercel.app"
+          ).replace(/\/$/, "");
     const url = `${origin}/cert/${certId}`;
     navigator.clipboard.writeText(url);
     setCopiedLink(true);

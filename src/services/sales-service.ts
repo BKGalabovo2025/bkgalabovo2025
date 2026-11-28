@@ -158,34 +158,57 @@ export const getSalesByMemberId = async (memberId: string): Promise<Sale[]> => {
   );
 };
 
+function getSofiaYearMonth(dateInput: string | Date): {
+  year: number;
+  month: number;
+} {
+  const date = typeof dateInput === "string" ? new Date(dateInput) : dateInput;
+  if (Number.isNaN(date.getTime())) {
+    return { year: 0, month: 0 };
+  }
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Sofia",
+    year: "numeric",
+    month: "2-digit",
+  }).formatToParts(date);
+  return {
+    year: Number(parts.find((p) => p.type === "year")?.value || "0"),
+    month: Number(parts.find((p) => p.type === "month")?.value || "0"),
+  };
+}
+
+export function doesSaleCoverMonth(
+  sale: Sale,
+  year: number,
+  month: number
+): boolean {
+  if (sale.isPaid === false || sale.status === "cancelled") return false;
+  const monthStr = `${year}-${String(month).padStart(2, "0")}`;
+  const targetMonths = (sale as { targetMonths?: string[] }).targetMonths;
+  if (Array.isArray(targetMonths) && targetMonths.length > 0) {
+    return targetMonths.includes(monthStr);
+  }
+  const isPureInventorySale =
+    sale.type === "inventory" &&
+    Array.isArray(sale.items) &&
+    sale.items.length > 0 &&
+    sale.items.every(
+      (item) =>
+        Boolean((item as { productId?: string }).productId) &&
+        !(item as { serviceId?: string }).serviceId
+    );
+  if (isPureInventorySale) return false;
+  const { year: saleYear, month: saleMonth } = getSofiaYearMonth(sale.saleDate);
+  return saleYear === year && saleMonth === month;
+}
+
 export const hasMemberPaidForMonth = async (
   memberId: string,
   year: number,
   month: number
 ): Promise<boolean> => {
   const sales = await getSalesByMemberId(memberId);
-  const monthStr = `${year}-${String(month).padStart(2, "0")}`;
-  return sales.some((sale) => {
-    if (sale.isPaid === false) return false;
-    const targetMonths = (sale as { targetMonths?: string[] }).targetMonths;
-    if (Array.isArray(targetMonths) && targetMonths.length > 0) {
-      return targetMonths.includes(monthStr);
-    }
-    const isPureInventorySale =
-      sale.type === "inventory" &&
-      Array.isArray(sale.items) &&
-      sale.items.length > 0 &&
-      sale.items.every(
-        (item) =>
-          Boolean((item as { productId?: string }).productId) &&
-          !(item as { serviceId?: string }).serviceId
-      );
-    if (isPureInventorySale) return false;
-    const saleDate = new Date(sale.saleDate);
-    return (
-      saleDate.getFullYear() === year && saleDate.getMonth() === month - 1 // Месеците в JS са 0-индексирани
-    );
-  });
+  return sales.some((sale) => doesSaleCoverMonth(sale, year, month));
 };
 
 export const getSaleById = async (id: string): Promise<Sale | null> => {

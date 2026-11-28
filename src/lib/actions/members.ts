@@ -101,14 +101,36 @@ export async function createMemberAction(
           };
         }
 
-        // 2. Exact phone number match
+        // 2. Exact phone number match (branch-aware: auto-link dual-role profiles across branches)
         const existingPhone = existingData.phone
           ? String(existingData.phone).trim().replace(/[\s-]/g, "")
           : "";
+        const isTargetRecovery =
+          currentSiteId === "recoveryzone" || Boolean(data.isRecoveryMember);
+        const alreadyInTargetBranch = isTargetRecovery
+          ? Boolean(existingData.isRecoveryMember) ||
+            existingSiteId === "recoveryzone"
+          : existingSiteId !== "recoveryzone" ||
+            Boolean(existingData.isClubMember);
+
         if (cleanPhone && existingPhone && cleanPhone === existingPhone) {
+          if (alreadyInTargetBranch) {
+            return {
+              success: false,
+              message: `Вече съществува регистриран член "${name}" с телефон ${data.phone}. Моля, изберете съществуващия профил.`,
+            };
+          }
+
+          await doc.ref.update({
+            ...(isTargetRecovery
+              ? { isRecoveryMember: true }
+              : { isClubMember: true }),
+            updatedAt: FieldValue.serverTimestamp(),
+          });
           return {
-            success: false,
-            message: `Вече съществува регистриран член "${name}" с телефон ${data.phone}. Моля, изберете съществуващия профил.`,
+            success: true,
+            message: `Съществуващият профил "${name}" бе свързан успешно към избраното звено.`,
+            data: { id: doc.id },
           };
         }
 
@@ -387,6 +409,27 @@ export async function deleteMemberAction(
         };
       }
 
+      // Guard: prevent hard deletion if member has paid sales or tournament history
+      const [paidSalesSnap, tournamentEntriesSnap] = await Promise.all([
+        adminDb.collection("sales").where("memberId", "==", id).limit(10).get(),
+        adminDb
+          .collection("tournament_entries")
+          .where("memberId", "==", id)
+          .limit(1)
+          .get(),
+      ]);
+
+      const hasPaidSales = paidSalesSnap.docs.some(
+        (d) => d.data().isPaid === true
+      );
+      if (hasPaidSales || !tournamentEntriesSnap.empty) {
+        return {
+          success: false,
+          message:
+            "Членът има платени продажби или участия в турнири и не може да бъде изтрит. Използвайте статус „Неактивен“.",
+        };
+      }
+
       // Audit log before deletion
       await logAuditEvent({
         action: "delete_member",
@@ -397,6 +440,47 @@ export async function deleteMemberAction(
         userId: user.uid,
         userEmail: user.email || undefined,
       });
+
+      // Cascade clean linked parent_users, pending document_requests, declarations & shadow analytics
+      const [parentUsersSnap, docReqsSnap, declarationsSnap, shadowSnap] =
+        await Promise.all([
+          adminDb
+            .collection("parent_users")
+            .where("linkedMemberIds", "array-contains", id)
+            .get(),
+          adminDb
+            .collection("document_requests")
+            .where("memberId", "==", id)
+            .get(),
+          adminDb
+            .collection("member_declarations")
+            .where("memberId", "==", id)
+            .get(),
+          adminDb
+            .collection("member_shadow_analytics")
+            .where("memberId", "==", id)
+            .get(),
+        ]);
+
+      const cascadeBatch = adminDb.batch();
+      parentUsersSnap.docs.forEach((pDoc) => {
+        cascadeBatch.update(pDoc.ref, {
+          linkedMemberIds: FieldValue.arrayRemove(id),
+        });
+      });
+      docReqsSnap.docs.forEach((drDoc) => {
+        if (drDoc.data().status === "pending") {
+          cascadeBatch.update(drDoc.ref, {
+            status: "cancelled",
+            cancelledReason: "member_deleted",
+          });
+        }
+      });
+      declarationsSnap.docs.forEach((decDoc) =>
+        cascadeBatch.delete(decDoc.ref)
+      );
+      shadowSnap.docs.forEach((shDoc) => cascadeBatch.delete(shDoc.ref));
+      await cascadeBatch.commit();
 
       if (familyId) {
         const familyRef = adminDb.collection("families").doc(familyId);

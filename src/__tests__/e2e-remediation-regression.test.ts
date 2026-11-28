@@ -146,7 +146,7 @@ describe("E2E Remediation Regression Suite", () => {
       });
 
       const members = await getAllMembersServer("recoveryzone");
-      expect(mockWhere).toHaveBeenCalledWith("siteId", "==", "recoveryzone");
+      expect(mockWhere).toHaveBeenCalledWith("isRecoveryMember", "==", true);
       expect(members).toHaveLength(1);
       expect(members[0].siteId).toBe("recoveryzone");
     });

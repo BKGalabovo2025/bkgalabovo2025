@@ -101,10 +101,10 @@ export const processMemberStatus = (
 
   if (isInactive && currentStatus === "active") {
     newStatus = "inactive";
-    note = `\n[${formatDateTime()}] Системата автоматично промени статуса на "неактивен" поради липса на активност над 30 дни (последна активност: ${lastActivityDate.toLocaleDateString("bg-BG")}).`;
+    note = `\n[${formatDateTime()}] Системата автоматично промени статуса на "неактивен" поради липса на активност над 30 дни (последна активност: ${lastActivityDate.toLocaleDateString("bg-BG", { timeZone: "Europe/Sofia" })}).`;
   } else if (!isInactive && currentStatus === "inactive") {
     newStatus = "active";
-    note = `\n[${formatDateTime()}] Системата автоматично промени статуса на "активен" поради регистрирана нова активност (последна активност: ${lastActivityDate.toLocaleDateString("bg-BG")}).`;
+    note = `\n[${formatDateTime()}] Системата автоматично промени статуса на "активен" поради регистрирана нова активност (последна активност: ${lastActivityDate.toLocaleDateString("bg-BG", { timeZone: "Europe/Sofia" })}).`;
   }
 
   return { newStatus, note };
@@ -180,6 +180,11 @@ interface BatchCounts {
   deactivatedCount: number;
   activatedCount: number;
   batchCount: number;
+  deactivatedRecipients: Array<{
+    email: string;
+    name: string;
+    siteId: string;
+  }>;
 }
 
 const applyChunkToBatch = (
@@ -195,7 +200,21 @@ const applyChunkToBatch = (
 ) => {
   for (const res of chunkResults) {
     const outcome = applyResultToBatch(res, batch);
-    if (outcome.isDeactivated) counts.deactivatedCount++;
+    if (outcome.isDeactivated) {
+      counts.deactivatedCount++;
+      const email =
+        typeof res.data.email === "string" ? res.data.email.trim() : "";
+      if (email && email.includes("@")) {
+        const fullName =
+          `${res.data.firstName || ""} ${res.data.lastName || ""}`.trim() ||
+          String(res.data.name || "Член на клуба");
+        counts.deactivatedRecipients.push({
+          email,
+          name: fullName,
+          siteId: String(res.data.siteId || "bkgalabovo"),
+        });
+      }
+    }
     if (outcome.isActivated) counts.activatedCount++;
     if (outcome.hasChanged) counts.batchCount++;
   }
@@ -211,6 +230,7 @@ export const processMembersBatch = async (
     deactivatedCount: 0,
     activatedCount: 0,
     batchCount: 0,
+    deactivatedRecipients: [],
   };
   const MAX_BATCH_SIZE = 450;
   let batch = adminDb.batch();
@@ -242,6 +262,7 @@ export const processMembersBatch = async (
   return {
     deactivatedCount: counts.deactivatedCount,
     activatedCount: counts.activatedCount,
+    deactivatedRecipients: counts.deactivatedRecipients,
   };
 };
 
@@ -290,16 +311,42 @@ export async function GET(request: Request) {
         .where("siteId", "==", siteId)
         .get();
 
-      const { deactivatedCount, activatedCount } = await processMembersBatch(
-        adminDb,
-        membersSnap.docs as FirebaseFirestore.QueryDocumentSnapshot[],
-        thirtyDaysAgo,
-        formatDateTime
-      );
+      const { deactivatedCount, activatedCount, deactivatedRecipients } =
+        await processMembersBatch(
+          adminDb,
+          membersSnap.docs as FirebaseFirestore.QueryDocumentSnapshot[],
+          thirtyDaysAgo,
+          formatDateTime
+        );
 
       totalProcessedCount += membersSnap.size;
       totalDeactivatedCount += deactivatedCount;
       totalActivatedCount += activatedCount;
+
+      if (deactivatedRecipients.length > 0 && process.env.CRON_SECRET) {
+        const { getAppBaseUrl } = await import("@/lib/app-url");
+        const baseUrl = getAppBaseUrl();
+        for (const recipient of deactivatedRecipients) {
+          await fetch(`${baseUrl}/api/send-email`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${process.env.CRON_SECRET}`,
+            },
+            body: JSON.stringify({
+              to: recipient.email,
+              subject: "Промяна на статус в клуба",
+              template: "deactivated",
+              data: {
+                memberName: recipient.name,
+                siteId: recipient.siteId,
+              },
+            }),
+          }).catch((err) =>
+            console.warn("Failed to send deactivated email:", err)
+          );
+        }
+      }
 
       console.log(
         `Site ${siteId}: ${membersSnap.size} processed, ${deactivatedCount} deactivated, ${activatedCount} activated`

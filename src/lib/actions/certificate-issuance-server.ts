@@ -51,8 +51,37 @@ export async function issueCertificateAction(
       }
     }
 
-    // 2. Генериране на уникален сериен номер за текущата година (BKG-2026-XXXX / RZ-2026-XXXX)
-    const serialNumber = generateCertificateSerialNumber(siteId);
+    // 2. Генериране на пореден сериен номер за текущата година чрез транзакционен брояч (BKG-2026-XXXX / RZ-2026-XXXX)
+    const certYearStr = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Europe/Sofia",
+      year: "numeric",
+    }).format(new Date());
+    const certCounterRef = adminDb
+      .collection("document_counters")
+      .doc(`certificates__${siteId}__${certYearStr}`);
+    let serialNumber = generateCertificateSerialNumber(siteId);
+    try {
+      const nextCertSeq = await adminDb.runTransaction(async (tx) => {
+        const snap = await tx.get(certCounterRef);
+        const next =
+          (snap.exists ? Number(snap.data()?.lastNumber || 0) : 0) + 1;
+        tx.set(
+          certCounterRef,
+          {
+            siteId,
+            year: Number(certYearStr),
+            lastNumber: next,
+            updatedAt: new Date().toISOString(),
+          },
+          { merge: true }
+        );
+        return next;
+      });
+      const prefix = siteId === "recoveryzone" ? "RZ" : "BKG";
+      serialNumber = `${prefix}-${certYearStr}-${String(nextCertSeq).padStart(4, "0")}`;
+    } catch {
+      // Fallback to random serial if counter tx fails
+    }
 
     // 3. Спонсори: използваме вече предадените от клиента (branding.partnerLogos)
     // НЕ правим допълнително четене от Firestore за sponsors!
@@ -737,6 +766,13 @@ export async function deleteIssuedCertificateAction(
         console.warn("Notice: backup delete error:", bErr);
       }
     }
+
+    await logAuditEvent({
+      action: "delete_certificate",
+      targetCollection: CERTIFICATES_COLLECTION,
+      targetId: clean,
+      details: `Изтрит издаден сертификат/ваучер: ${clean}`,
+    }).catch(() => {});
 
     return { success: true };
   } catch (error) {

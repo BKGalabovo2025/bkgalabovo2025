@@ -16,7 +16,7 @@ import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { clubInfo } from "@/config/club";
-import { formatPrice } from "@/lib/currency";
+import { formatPriceDual } from "@/lib/currency";
 import { formatFullName } from "@/lib/utils";
 import { ClubService, Family, Member, Sale } from "@/types";
 
@@ -102,8 +102,10 @@ const DonationReceipt = ({ label, sale, member }: ReceiptCopyProps) => {
               ДОКУМЕНТ ЗА ДАРЕНИЕ
             </h2>
             <p className="text-[11px] sm:text-xs print:text-xs font-normal text-zinc-600 dark:text-zinc-400 print:text-zinc-700 uppercase">
-              № {sale?.id ? sale.id.substring(0, 8).toUpperCase() : "N/A"} /{" "}
-              {issueDate}
+              №{" "}
+              {(sale as { receiptNumber?: string })?.receiptNumber ||
+                (sale?.id ? sale.id.substring(0, 8).toUpperCase() : "N/A")}{" "}
+              / {issueDate}
             </p>
             <p className="text-[11px] sm:text-xs print:text-xs font-normal text-zinc-800 dark:text-zinc-200 print:text-black uppercase">
               {label}
@@ -170,7 +172,7 @@ const DonationReceipt = ({ label, sale, member }: ReceiptCopyProps) => {
                   {timeRange} ({hours} ч.)
                 </td>
                 <td className="px-3 py-1.5 sm:py-2 text-right font-medium text-zinc-900 dark:text-white print:text-black">
-                  {formatPrice(totalAmount)}
+                  {formatPriceDual(totalAmount)}
                 </td>
               </tr>
               <tr className="bg-zinc-100/60 dark:bg-zinc-800/60 print:bg-zinc-50/60 font-medium">
@@ -181,7 +183,7 @@ const DonationReceipt = ({ label, sale, member }: ReceiptCopyProps) => {
                   Обща стойност:
                 </td>
                 <td className="px-3 py-1.5 sm:py-2 text-right text-xs sm:text-sm print:text-sm text-zinc-950 dark:text-white print:text-black font-medium">
-                  {formatPrice(totalAmount)}
+                  {formatPriceDual(totalAmount)}
                 </td>
               </tr>
             </tbody>
@@ -238,8 +240,10 @@ const StandardReceipt = ({
               РАЗПИСКА ЗА ПЛАЩАНЕ
             </h2>
             <p className="text-[11px] sm:text-xs print:text-xs font-normal text-zinc-600 dark:text-zinc-400 print:text-zinc-700 uppercase">
-              № {sale?.id ? sale.id.substring(0, 8).toUpperCase() : "N/A"} /{" "}
-              {issueDate}
+              №{" "}
+              {(sale as { receiptNumber?: string })?.receiptNumber ||
+                (sale?.id ? sale.id.substring(0, 8).toUpperCase() : "N/A")}{" "}
+              / {issueDate}
             </p>
             <p className="text-[11px] sm:text-xs print:text-xs font-normal text-zinc-800 dark:text-zinc-200 print:text-black uppercase">
               {label}
@@ -375,10 +379,10 @@ const StandardReceipt = ({
                       {item.quantity}
                     </td>
                     <td className="border-r border-zinc-200 dark:border-zinc-700/60 print:border-zinc-400 px-3 py-1.5 sm:py-2 text-right text-zinc-800 dark:text-zinc-200 print:text-black">
-                      {formatPrice(item.price)}
+                      {formatPriceDual(item.price)}
                     </td>
                     <td className="px-3 py-1.5 sm:py-2 text-right font-medium text-zinc-900 dark:text-white print:text-black">
-                      {formatPrice(item.quantity * item.price)}
+                      {formatPriceDual(item.quantity * item.price)}
                     </td>
                   </tr>
                 ))
@@ -400,7 +404,7 @@ const StandardReceipt = ({
                   Обща стойност:
                 </td>
                 <td className="px-3 py-1.5 sm:py-2 text-right text-xs sm:text-sm print:text-sm text-zinc-950 dark:text-white print:text-black font-medium">
-                  {formatPrice(sale?.totalAmount || 0)}
+                  {formatPriceDual(sale?.totalAmount || 0)}
                 </td>
               </tr>
             </tbody>

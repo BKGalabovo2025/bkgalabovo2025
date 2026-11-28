@@ -1,6 +1,7 @@
 export const dynamic = "force-dynamic";
 
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { Suspense } from "react";
 
 import { stripHeavyFieldsForMemberList } from "@/components/members/list/member-list-sections";
@@ -20,7 +21,14 @@ export default async function MembersPage() {
   let error = null;
 
   try {
-    members = stripHeavyFieldsForMemberList(await getAllMembersServer());
+    const cookieStore = await cookies();
+    const activeBranch =
+      cookieStore.get("activeBranch")?.value === "recoveryzone"
+        ? "recoveryzone"
+        : "bkgalabovo";
+    members = stripHeavyFieldsForMemberList(
+      await getAllMembersServer(activeBranch)
+    );
   } catch (err) {
     console.error("Error fetching all members:", err);
     error =

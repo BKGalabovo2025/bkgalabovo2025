@@ -58,7 +58,7 @@ function GlobalHeader() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 flex h-14 w-full items-center justify-between border-b border-zinc-200 bg-white/90 px-3 sm:px-4 backdrop-blur-md transition-all dark:border-zinc-800 dark:bg-zinc-950/90">
+    <header className="sticky top-0 z-40 flex h-[calc(3.5rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] w-full items-center justify-between border-b border-zinc-200 bg-white/90 px-[max(0.75rem,env(safe-area-inset-left))] sm:px-4 backdrop-blur-md transition-all dark:border-zinc-800 dark:bg-zinc-950/90">
       <div className="flex items-center gap-2 sm:gap-4 min-w-0">
         <SidebarTrigger className="size-10 shrink-0 rounded-xl border border-zinc-300 bg-white text-zinc-900 shadow-xs transition-all hover:bg-zinc-100 active:scale-95 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:hover:bg-zinc-800" />
 

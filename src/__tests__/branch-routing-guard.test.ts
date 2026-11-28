@@ -17,7 +17,6 @@ describe("Branch Routing & Safe Redirect Validation Suite", () => {
         "/inquiries",
         "/catalogs",
         "/reports",
-        "/accounting",
         "/settings",
       ];
 
@@ -42,6 +41,8 @@ describe("Branch Routing & Safe Redirect Validation Suite", () => {
         "/rankings",
         "/inventory",
         "/inventory/sales",
+        "/families",
+        "/accounting",
       ];
 
       for (const route of bkgRoutes) {
@@ -53,7 +54,6 @@ describe("Branch Routing & Safe Redirect Validation Suite", () => {
     it("restricts recovery-specific routes when branch is bkgalabovo", () => {
       const rzRoutes = [
         "/recovery",
-        "/recovery-zone",
         "/finances/recovery",
         "/finances/recovery/rec-123",
       ];

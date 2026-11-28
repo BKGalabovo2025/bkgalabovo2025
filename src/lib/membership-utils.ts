@@ -1,3 +1,4 @@
+import { isUnpaidSale, roundCurrency } from "@/lib/sale-predicates";
 import { Member, Sale } from "@/types";
 
 export const checkIsMemberOverdue = (
@@ -23,8 +24,7 @@ export const checkIsMemberOverdue = (
 
   const pendingSales = sales.filter(
     (sale) =>
-      targetMemberIds.includes(sale.memberId || "") &&
-      (sale.status === "pending" || sale.isPaid === false)
+      targetMemberIds.includes(sale.memberId || "") && isUnpaidSale(sale)
   );
 
   pendingSales.forEach((sale) => {
@@ -51,7 +51,9 @@ export const checkIsMemberOverdue = (
   // Ако има неплатени задължения, ги сортираме хронологично и ги връщаме
   if (obligations.length > 0) {
     obligations.sort((a, b) => a.date.getTime() - b.date.getTime());
-    const totalDue = obligations.reduce((sum, o) => sum + o.amount, 0);
+    const totalDue = roundCurrency(
+      obligations.reduce((sum, o) => sum + o.amount, 0)
+    );
 
     const details = obligations
       .map((o) => {
@@ -60,7 +62,7 @@ export const checkIsMemberOverdue = (
           month: "2-digit",
           year: "numeric",
         });
-        return `${o.description} (${dateStr} - ${o.amount} €)`;
+        return `${o.description} (${dateStr} - ${roundCurrency(o.amount)} €)`;
       })
       .join(", ");
 

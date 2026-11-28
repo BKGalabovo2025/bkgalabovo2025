@@ -5,6 +5,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import {
+  SignatureCanvas,
+  SignatureCanvasHandle,
+} from "@/components/ui/signature-canvas";
 
 interface SignatureDialogProps {
   open: boolean;
@@ -21,121 +25,31 @@ export const SignatureDialog = ({
   title = "Електронен подпис",
   description = "Начертайте вашия подпис в полето по-долу.",
 }: SignatureDialogProps) => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [isDrawing, setIsDrawing] = useState(false);
+  const sigCanvasRef = useRef<SignatureCanvasHandle | null>(null);
   const [hasSignature, setHasSignature] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
-  const lastPoint = useRef<{ x: number; y: number } | null>(null);
 
-  const clearCanvas = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d", { willReadFrequently: true });
-    if (!ctx) return;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const clearCanvas = useCallback(() => {
+    sigCanvasRef.current?.clear();
     setHasSignature(false);
-  };
+  }, []);
 
   // Reset canvas when dialog opens
   useEffect(() => {
     if (open) {
       clearCanvas();
     }
-  }, [open]);
-
-  const getCanvasPoint = (
-    canvas: HTMLCanvasElement,
-    e: React.MouseEvent | React.TouchEvent
-  ): { x: number; y: number } => {
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
-
-    if ("touches" in e) {
-      const touch = e.touches[0];
-      return {
-        x: (touch.clientX - rect.left) * scaleX,
-        y: (touch.clientY - rect.top) * scaleY,
-      };
-    } else {
-      return {
-        x: (e.clientX - rect.left) * scaleX,
-        y: (e.clientY - rect.top) * scaleY,
-      };
-    }
-  };
-
-  const startDrawing = useCallback(
-    (
-      e:
-        | React.MouseEvent<HTMLCanvasElement>
-        | React.TouchEvent<HTMLCanvasElement>
-    ) => {
-      e.preventDefault();
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-
-      const point = getCanvasPoint(canvas, e);
-      lastPoint.current = point;
-      setIsDrawing(true);
-      setHasSignature(true);
-
-      // Draw a dot for single click
-      const ctx = canvas.getContext("2d", { willReadFrequently: true });
-      if (!ctx) return;
-      ctx.beginPath();
-      ctx.arc(point.x, point.y, 1.5, 0, Math.PI * 2);
-      ctx.fillStyle = "#0f172a";
-      ctx.fill();
-    },
-    []
-  );
-
-  const draw = useCallback(
-    (
-      e:
-        | React.MouseEvent<HTMLCanvasElement>
-        | React.TouchEvent<HTMLCanvasElement>
-    ) => {
-      e.preventDefault();
-      if (!isDrawing) return;
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d", { willReadFrequently: true });
-      if (!ctx) return;
-
-      const point = getCanvasPoint(canvas, e);
-      const prev = lastPoint.current;
-
-      if (prev) {
-        ctx.beginPath();
-        ctx.moveTo(prev.x, prev.y);
-        ctx.lineTo(point.x, point.y);
-        ctx.strokeStyle = "#0f172a";
-        ctx.lineWidth = 2.5;
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-        ctx.stroke();
-      }
-
-      lastPoint.current = point;
-    },
-    [isDrawing]
-  );
-
-  const stopDrawing = () => {
-    setIsDrawing(false);
-    lastPoint.current = null;
-  };
+  }, [open, clearCanvas]);
 
   const handleSave = async () => {
-    const canvas = canvasRef.current;
-    if (!canvas || !hasSignature) return;
+    const pad = sigCanvasRef.current;
+    if (!pad || pad.isEmpty() || !hasSignature) return;
 
     setIsSaving(true);
     try {
+      const targetCanvas = pad.getTrimmedCanvas();
       const blob = await new Promise<Blob>((resolve, reject) => {
-        canvas.toBlob((b) => {
+        targetCanvas.toBlob((b) => {
           if (b) resolve(b);
           else reject(new Error("Не може да се генерира изображение"));
         }, "image/png");
@@ -187,18 +101,15 @@ export const SignatureDialog = ({
               Подпис
             </p>
 
-            <canvas
-              ref={canvasRef}
-              width={560}
-              height={200}
-              className="block h-45 w-full cursor-crosshair touch-none"
-              onMouseDown={startDrawing}
-              onMouseMove={draw}
-              onMouseUp={stopDrawing}
-              onMouseLeave={stopDrawing}
-              onTouchStart={startDrawing}
-              onTouchMove={draw}
-              onTouchEnd={stopDrawing}
+            <SignatureCanvas
+              ref={sigCanvasRef}
+              penColor="#0f172a"
+              minWidth={1.5}
+              maxWidth={2.8}
+              onBegin={() => setHasSignature(true)}
+              canvasProps={{
+                className: "block h-45 w-full cursor-crosshair touch-none",
+              }}
             />
           </div>
           {!hasSignature && (

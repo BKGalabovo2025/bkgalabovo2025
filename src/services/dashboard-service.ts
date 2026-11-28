@@ -1,3 +1,8 @@
+import {
+  isRecognizedRevenueSale,
+  isUnpaidSale,
+  roundCurrency,
+} from "@/lib/sale-predicates";
 import { Member, Product, Sale, ScheduleEvent } from "@/types";
 
 type TotalRevenue = {
@@ -29,9 +34,7 @@ export const getDashboardStats = (
   const activeMembersCount = safeMembers.filter(
     (m) => m && m.status === "active"
   ).length;
-  const unpaidSales = safeSales.filter(
-    (sale) => sale && sale.status !== "completed"
-  ).length;
+  const unpaidSales = safeSales.filter((sale) => isUnpaidSale(sale)).length;
   const lowStockCount = safeLowStock.length;
   const trainingsToday = safeEvents.length;
 
@@ -62,17 +65,13 @@ export const getDashboardStats = (
         ? 100
         : 0;
 
-  // --- Revenue Analysis (from completed sales only) ---
+  // --- Revenue Analysis (from completed+paid sales only) ---
   const calculateRevenue = (saleList: Sale[]) =>
-    saleList
-      .filter(
-        (sale) =>
-          sale &&
-          sale.status === "completed" &&
-          sale.isPaid === true &&
-          sale.type !== "camp_fee"
-      )
-      .reduce((sum, sale) => sum + (sale.totalAmount || 0), 0);
+    roundCurrency(
+      saleList
+        .filter((sale) => isRecognizedRevenueSale(sale))
+        .reduce((sum, sale) => sum + (sale.totalAmount || 0), 0)
+    );
 
   const revenueLast30Days = calculateRevenue(salesLast30Days);
   const revenuePrevious30Days = calculateRevenue(sales30To60DaysAgo);

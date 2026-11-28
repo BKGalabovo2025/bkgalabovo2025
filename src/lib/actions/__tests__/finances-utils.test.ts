@@ -13,6 +13,7 @@ describe("finances-utils", () => {
       {
         id: "sale-1",
         saleDate,
+        type: "general_service",
         status: "completed",
         isPaid: true,
         totalAmount: 100,
@@ -69,6 +70,7 @@ describe("finances-utils", () => {
       {
         id: "sale-1",
         saleDate: today,
+        type: "general_service",
         status: "completed",
         isPaid: true,
         totalAmount: 100,

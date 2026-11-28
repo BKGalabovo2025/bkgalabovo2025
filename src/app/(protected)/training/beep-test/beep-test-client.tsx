@@ -348,7 +348,35 @@ export default function BeepTestClient({
         });
       });
 
-      await Promise.all(promises);
+      const saveAllPromise = Promise.all(promises);
+
+      try {
+        localStorage.setItem(
+          `beep_test_draft_${activeBranch}`,
+          JSON.stringify({ savedAt: now, participants })
+        );
+      } catch {
+        // ignore storage quota errors
+      }
+
+      if (typeof navigator !== "undefined" && !navigator.onLine) {
+        await Promise.race([
+          saveAllPromise,
+          new Promise((resolve) => setTimeout(resolve, 1500)),
+        ]);
+        toast.info(
+          "Резултатите са запазени локално и ще се синхронизират автоматично при интернет!"
+        );
+        router.push("/training/beep-test/history");
+        return;
+      }
+
+      await saveAllPromise;
+      try {
+        localStorage.removeItem(`beep_test_draft_${activeBranch}`);
+      } catch {
+        // ignore
+      }
       toast.success("Резултатите са запазени успешно в досиетата!");
       router.push("/training/beep-test/history");
     } catch (error) {
@@ -691,7 +719,7 @@ export default function BeepTestClient({
               <div className="mb-1 text-xs font-bold tracking-widest text-zinc-400 uppercase">
                 Ниво : Совалка
               </div>
-              <div className="text-5xl font-black text-zinc-900 tabular-nums dark:text-white">
+              <div className="text-3xl sm:text-5xl font-black text-zinc-900 tabular-nums dark:text-white">
                 {beepState.level}{" "}
                 <span className="text-zinc-300 dark:text-zinc-700">:</span>{" "}
                 {beepState.shuttle}
@@ -709,7 +737,7 @@ export default function BeepTestClient({
               <div className="mb-1 text-xs font-bold tracking-widest text-zinc-400 uppercase">
                 Общо Време
               </div>
-              <div className="text-5xl font-black text-zinc-900 tabular-nums dark:text-white">
+              <div className="text-3xl sm:text-5xl font-black text-zinc-900 tabular-nums dark:text-white">
                 {formatTime(beepState.totalTimeMs)}
               </div>
             </div>

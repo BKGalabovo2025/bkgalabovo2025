@@ -8,6 +8,7 @@ import {
   FlipHorizontal,
   Loader2,
   QrCode,
+  Upload,
 } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -37,11 +38,13 @@ export function DocumentCameraScannerDialog({
   onCapture,
 }: DocumentCameraScannerDialogProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const scanningTimerRef = useRef<number | null>(null);
   const isProcessingRef = useRef(false);
 
   const [hasCamera, setHasCamera] = useState(true);
+  const [hasBarcodeDetector, setHasBarcodeDetector] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [facingMode, setFacingMode] = useState<"environment" | "user">(
     "environment"
@@ -142,9 +145,11 @@ export function DocumentCameraScannerDialog({
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const win = typeof window !== "undefined" ? (window as any) : {};
     if (!win.BarcodeDetector) {
-      // BarcodeDetector не се поддържа от браузъра — потребителят може да заснеме с бутона
+      setHasBarcodeDetector(false);
+      // BarcodeDetector не се поддържа от браузъра (напр. iOS Safari) — потребителят може да заснеме с бутона
       return;
     }
+    setHasBarcodeDetector(true);
 
     try {
       const detector = new win.BarcodeDetector({ formats: ["qr_code"] });
@@ -274,9 +279,26 @@ export function DocumentCameraScannerDialog({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, facingMode]);
 
+  const handleFallbackFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    stopStream();
+    onCapture(file, null);
+    onOpenChange(false);
+  };
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[95vh] w-[calc(100%-1.5rem)] sm:max-w-lg flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 p-0 text-white shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5 [&>button:last-child]:text-zinc-400 [&>button:last-child]:hover:text-white">
+      <DialogContent className="flex max-h-[95dvh] w-[calc(100%-1.5rem)] sm:max-w-lg flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 p-0 text-white shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5 [&>button:last-child]:text-zinc-400 [&>button:last-child]:hover:text-white">
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*"
+          capture="environment"
+          className="hidden"
+          onChange={handleFallbackFileChange}
+        />
         <DialogHeader className="shrink-0 flex flex-row items-center justify-between border-b border-zinc-800 bg-zinc-900/60 px-4 py-3 pr-10 sm:px-6 sm:pr-12">
           <div className="flex items-center gap-2.5">
             <div className="flex size-8 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-400">
@@ -320,8 +342,17 @@ export function DocumentCameraScannerDialog({
                   {/* Информационна табелка във визьора */}
                   <div className="absolute inset-x-0 bottom-3 flex justify-center px-2">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-[11px] font-medium text-emerald-300 backdrop-blur-md">
-                      <QrCode className="size-3.5 text-emerald-400" />
-                      Автоматично разпознаване на НАП QR код
+                      {hasBarcodeDetector ? (
+                        <>
+                          <QrCode className="size-3.5 text-emerald-400" />
+                          Автоматично разпознаване на НАП QR код
+                        </>
+                      ) : (
+                        <>
+                          <Camera className="size-3.5 text-emerald-400" />
+                          Позиционирайте документа и натиснете за снимка
+                        </>
+                      )}
                     </span>
                   </div>
                 </div>
@@ -349,14 +380,26 @@ export function DocumentCameraScannerDialog({
               <p className="max-w-xs text-xs text-zinc-300">
                 {errorMessage || "Няма достъп до камера."}
               </p>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => startCamera()}
-                className="mt-4 border-zinc-700 bg-zinc-800 text-xs text-zinc-200 hover:bg-zinc-700 hover:text-white"
-              >
-                Опитай отново
-              </Button>
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => startCamera()}
+                  className="border-zinc-700 bg-zinc-800 text-xs text-zinc-200 hover:bg-zinc-700 hover:text-white"
+                >
+                  Опитай отново
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="bg-emerald-600 text-xs text-white hover:bg-emerald-500"
+                >
+                  <Upload className="mr-1.5 size-3.5" />
+                  Снимай / Качи файл
+                </Button>
+              </div>
             </div>
           )}
         </div>
@@ -399,8 +442,19 @@ export function DocumentCameraScannerDialog({
             )}
           </Button>
 
-          {/* Бутон за смяна на камерата (предна/задна) */}
-          <div className="w-12 flex justify-end">
+          {/* Бутон за смяна на камерата / качване на файл */}
+          <div className="flex w-20 items-center justify-end gap-1">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={() => fileInputRef.current?.click()}
+              className="rounded-full text-zinc-300 hover:bg-zinc-800 hover:text-white"
+              title="Качи снимка или снимай с устройството"
+              aria-label="Качи снимка или снимай с устройството"
+            >
+              <Upload className="size-4" />
+            </Button>
             <Button
               type="button"
               variant="ghost"

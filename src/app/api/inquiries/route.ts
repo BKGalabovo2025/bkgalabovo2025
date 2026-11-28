@@ -124,6 +124,39 @@ export async function POST(request: Request) {
     };
 
     const adminDb = getAdminDb();
+
+    // Deduplicate identical inquiry submissions within 10 minutes
+    try {
+      const tenMinutesAgoMs = Date.now() - 10 * 60 * 1000;
+      const recentSnap = await adminDb
+        .collection("inquiries")
+        .where("phone", "==", data.phone)
+        .where("siteId", "==", inquiryRecord.siteId)
+        .limit(10)
+        .get();
+
+      const duplicateDoc = recentSnap.docs.find((d) => {
+        const existing = d.data() || {};
+        const createdMs = Date.parse(String(existing.createdAt || ""));
+        return (
+          existing.eventTitle === inquiryRecord.eventTitle &&
+          !Number.isNaN(createdMs) &&
+          createdMs >= tenMinutesAgoMs
+        );
+      });
+
+      if (duplicateDoc) {
+        return NextResponse.json({
+          success: true,
+          id: duplicateDoc.id,
+          deduplicated: true,
+          message: "Запитването вече е прието успешно.",
+        });
+      }
+    } catch {
+      // Allow submission to proceed if deduplication query/index is unavailable
+    }
+
     const docRef = await adminDb.collection("inquiries").add(inquiryRecord);
 
     // Send email notification asynchronously

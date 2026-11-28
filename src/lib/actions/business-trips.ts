@@ -3,6 +3,7 @@ import "server-only";
 
 import { revalidatePath } from "next/cache";
 
+import { logAuditEvent } from "@/lib/audit-logger";
 import { ensureAdmin } from "@/lib/auth-utils";
 import { isAutoDecision, isAutoProtocol } from "@/lib/business-trip-numbers";
 import { getAdminDb } from "@/lib/firebase-admin";
@@ -19,6 +20,63 @@ import {
 import type { Member } from "@/types/member.types";
 
 const FIRESTORE_BATCH_LIMIT = 400;
+
+function getSofiaYear(dateInput?: string): number {
+  const target = dateInput ? new Date(dateInput) : new Date();
+  const validDate = Number.isNaN(target.getTime()) ? new Date() : target;
+  const yearStr = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Sofia",
+    year: "numeric",
+  }).format(validDate);
+  return parseInt(yearStr, 10) || 2026;
+}
+
+async function allocateNextBusinessTripNumber(
+  adminDb: FirebaseFirestore.Firestore,
+  siteId: string,
+  year: number
+): Promise<number> {
+  const counterRef = adminDb
+    .collection("document_counters")
+    .doc(`business_trips__${siteId}__${year}`);
+
+  return adminDb.runTransaction(async (tx) => {
+    const counterSnap = await tx.get(counterRef);
+    let currentLast = counterSnap.exists
+      ? Number(counterSnap.data()?.lastNumber || 0)
+      : 0;
+
+    if (!counterSnap.exists) {
+      const existingSnap = await tx.get(
+        adminDb.collection("business_trips").where("siteId", "==", siteId)
+      );
+      existingSnap.docs.forEach((d) => {
+        const trip = d.data() as BusinessTrip;
+        const tripYear = getSofiaYear(
+          trip.startDate || trip.orderDate || trip.createdAt
+        );
+        if (tripYear === year && typeof trip.orderNumber === "number") {
+          if (trip.orderNumber > currentLast) {
+            currentLast = trip.orderNumber;
+          }
+        }
+      });
+    }
+
+    const nextNumber = currentLast + 1;
+    tx.set(
+      counterRef,
+      {
+        siteId,
+        year,
+        lastNumber: nextNumber,
+        updatedAt: new Date().toISOString(),
+      },
+      { merge: true }
+    );
+    return nextNumber;
+  });
+}
 
 function revalidateAccountingPaths(tripId?: string): void {
   try {
@@ -178,7 +236,10 @@ export async function renumberAllBusinessTripsChronologicallyAction(
     const trips: (BusinessTrip & { id: string })[] = [];
     tripsSnap.forEach((doc) => {
       const data = doc.data() as BusinessTrip;
-      if (!data.siteId || data.siteId === siteId) {
+      if (
+        (!data.siteId || data.siteId === siteId) &&
+        data.status !== "completed"
+      ) {
         trips.push({ id: doc.id, ...data });
       }
     });
@@ -411,8 +472,20 @@ export async function createBusinessTripAction(
     }
 
     const now = new Date().toISOString();
+    const siteId = data.siteId || "bkgalabovo";
+    const tripYear = getSofiaYear(data.startDate || data.orderDate || now);
+    const nextOrderNumber = await allocateNextBusinessTripNumber(
+      adminDb,
+      siteId,
+      tripYear
+    );
+
     const validatedData = BusinessTripSchema.omit({ id: true }).parse({
       ...data,
+      siteId,
+      orderNumber: data.orderNumber ?? nextOrderNumber,
+      usDecision: data.usDecision || `${nextOrderNumber}-УС`,
+      usProtocolNumber: data.usProtocolNumber || `${nextOrderNumber}-ПР`,
       signatures: {
         ...data.signatures,
         chairman: chairmanSig || undefined,
@@ -429,12 +502,13 @@ export async function createBusinessTripAction(
       .collection("business_trips")
       .add(sanitizedData);
 
-    const siteId = validatedData.siteId || "bkgalabovo";
-    const renumRes =
-      await renumberAllBusinessTripsChronologicallyAction(siteId);
-    if (!renumRes.success) {
-      await assignMissingBusinessTripNumbersAction(siteId);
-    }
+    await logAuditEvent({
+      action: "create_business_trip",
+      targetCollection: "business_trips",
+      targetId: docRef.id,
+      siteId,
+      details: `Създадена командировка № ${nextOrderNumber} (${validatedData.destination || ""})`,
+    }).catch(() => {});
 
     revalidateAccountingPaths(docRef.id);
     return { success: true, id: docRef.id };
@@ -514,7 +588,6 @@ export async function deleteBusinessTripAction(
     if (!tripSnap.exists) {
       return { success: true };
     }
-    const trip = tripSnap.data() as BusinessTrip;
 
     const expensesSnap = await adminDb
       .collection("trip_expenses")
@@ -530,17 +603,14 @@ export async function deleteBusinessTripAction(
       await batch.commit();
     }
 
-    try {
-      await renumberAllBusinessTripsChronologicallyAction(
-        trip.siteId || "bkgalabovo"
-      );
-    } catch (renumberErr) {
-      console.warn(
-        "Преномериране след изтриване на командировка пропуснато:",
-        renumberErr
-      );
-    }
+    await logAuditEvent({
+      action: "delete_business_trip",
+      targetCollection: "business_trips",
+      targetId: id,
+      details: `Изтрита командировка ID: ${id}`,
+    }).catch(() => {});
 
+    // Do not retroactively renumber existing/completed trips on deletion to preserve audit trail.
     revalidateAccountingPaths(id);
     return { success: true };
   } catch (error) {

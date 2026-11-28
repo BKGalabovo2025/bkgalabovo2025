@@ -1,3 +1,7 @@
+/**
+ * @deprecated Client-side ranking service kept for integration tests.
+ * Production flows should use `ranking-service.server.ts` / `rankings.ts`.
+ */
 import { getDocs, limit, query, where } from "firebase/firestore";
 
 import {

@@ -32,9 +32,11 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { BentoCard } from "@/components/ui/bento-card";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/context/auth-context";
+import { deleteSaleAction, updateSaleAction } from "@/lib/actions/sales";
 import { formatPrice } from "@/lib/currency";
 import { getMemberById } from "@/services/member-service";
-import { deleteSale, getSaleById, updateSale } from "@/services/sales-service";
+import { getSaleById } from "@/services/sales-service";
 import { Member, Sale } from "@/types";
 
 export interface SharedSaleDetailsProps {
@@ -56,6 +58,7 @@ export function SharedSaleDetails({
   const [isDeleting, setIsDeleting] = useState(false);
   const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
   const router = useRouter();
+  const { idToken } = useAuth();
 
   useEffect(() => {
     if (saleId) {
@@ -82,9 +85,17 @@ export function SharedSaleDetails({
   }, [saleId]);
 
   const handleDelete = async () => {
+    if (!idToken) {
+      toast.error("Липсва сесия за оторизация.");
+      return;
+    }
     setIsDeleting(true);
     try {
-      await deleteSale(saleId);
+      const res = await deleteSaleAction(saleId, idToken);
+      if (!res.success) {
+        toast.error(res.message || "Възникна грешка при изтриването.");
+        return;
+      }
       if (sale?.memberId && sale.memberId !== "GUEST_EXTERNAL") {
         mutate(sale.memberId);
       }
@@ -99,9 +110,20 @@ export function SharedSaleDetails({
   };
 
   const handleMarkAsPaid = async () => {
+    if (!idToken) {
+      toast.error("Липсва сесия за оторизация.");
+      return;
+    }
     setIsUpdatingStatus(true);
     try {
-      await updateSale(saleId, { status: "completed", isPaid: true });
+      const res = await updateSaleAction(saleId, idToken, {
+        status: "completed",
+        isPaid: true,
+      });
+      if (!res.success) {
+        toast.error(res.message || "Възникна грешка при актуализирането.");
+        return;
+      }
       setSale((prevSale) =>
         prevSale ? { ...prevSale, status: "completed", isPaid: true } : null
       );

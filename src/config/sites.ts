@@ -47,9 +47,15 @@ const SITES: Record<string, SiteConfig> = {
 
 import { useAppStore } from "@/store/use-app-store";
 
-export const getSiteConfig = (): SiteConfig => {
-  // Use the activeBranch from the store for runtime switching
-  // We use getState() to access it outside of React components
+/**
+ * Client-side helper to resolve the active branch SiteConfig from Zustand store.
+ * Server Components and Server Actions MUST pass explicit `siteId` (e.g. from `activeBranch` cookie)
+ * rather than relying on this helper.
+ */
+export const getSiteConfig = (explicitSiteId?: string): SiteConfig => {
+  if (explicitSiteId && SITES[explicitSiteId]) {
+    return SITES[explicitSiteId];
+  }
   const activeBranch = useAppStore.getState()?.activeBranch;
   const siteId =
     activeBranch || process.env.NEXT_PUBLIC_SITE_ID || "bkgalabovo";
@@ -63,6 +69,8 @@ const BKG_EXCLUSIVE_PREFIXES = [
   "/rankings",
   "/inventory",
   "/parents",
+  "/families",
+  "/accounting",
   "/schedule/courts",
   "/catalogs/trainings",
   "/catalogs/club-services",
@@ -73,7 +81,6 @@ const BKG_EXCLUSIVE_PREFIXES = [
 
 // Маршрути, валидни САМО за Recovery Zone
 const RZ_EXCLUSIVE_PREFIXES = [
-  "/recovery-zone",
   "/recovery",
   "/finances/recovery",
   "/declarations",

@@ -23,7 +23,9 @@ describe("PWA: Offline Resilience & Status Indicator", () => {
 
   it("should not render banner when network is online", () => {
     render(<OfflineStatusIndicator />);
-    const offlineMessage = screen.queryByText(/Работите в офлайн режим/i);
+    const offlineMessage = screen.queryByText(
+      /Няма интернет връзка \(офлайн режим\)/i
+    );
     expect(offlineMessage).toBeNull();
   });
 
@@ -35,7 +37,9 @@ describe("PWA: Offline Resilience & Status Indicator", () => {
       window.dispatchEvent(new Event("offline"));
     });
 
-    const offlineMessage = screen.getByText(/Работите в офлайн режим/i);
+    const offlineMessage = screen.getByText(
+      /Няма интернет връзка \(офлайн режим\)/i
+    );
     expect(offlineMessage).toBeInTheDocument();
   });
 
@@ -47,7 +51,9 @@ describe("PWA: Offline Resilience & Status Indicator", () => {
       setNavigatorOnline(false);
       window.dispatchEvent(new Event("offline"));
     });
-    expect(screen.getByText(/Работите в офлайн режим/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Няма интернет връзка \(офлайн режим\)/i)
+    ).toBeInTheDocument();
 
     // Recover online
     act(() => {
@@ -55,6 +61,8 @@ describe("PWA: Offline Resilience & Status Indicator", () => {
       window.dispatchEvent(new Event("online"));
     });
 
-    expect(screen.queryByText(/Работите в офлайн режим/i)).toBeNull();
+    expect(
+      screen.queryByText(/Няма интернет връзка \(офлайн режим\)/i)
+    ).toBeNull();
   });
 });

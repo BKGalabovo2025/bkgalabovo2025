@@ -12,6 +12,7 @@ import { z } from "zod";
 
 import { DonationReceiptEmail } from "@/components/emails/donation-receipt-email";
 import { clubInfo } from "@/config/club";
+import { logAuditEvent } from "@/lib/audit-logger";
 import {
   ensureAdmin,
   ensureAdminWithSite,
@@ -22,32 +23,50 @@ import { formatPrice } from "@/lib/currency";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { serverCache } from "@/lib/server-cache";
 
-const reservationSchema = z.object({
-  clientName: z.string().min(2),
-  clientPhone: z.string().min(9),
-  clientEmail: z.string().email().optional().or(z.literal("")),
-  courtId: z.number().min(1).max(6).optional(),
-  startTime: z.string(), // ISO string
-  endTime: z.string(), // ISO string
-  totalPrice: z.number(),
-  currency: z.string().default("EUR"),
-  status: z.string().default("unpaid"),
-  siteId: z.string(),
-  memberId: z.string().optional(),
-  paymentMethod: z.string().optional(),
-  serviceId: z.string().optional(),
-  serviceName: z.string().optional(),
-  selectedZone: z.string().optional(),
-  usedResources: z.any().optional(),
-  isExclusive: z.boolean().optional(),
-  bufferAfter: z.number().optional(),
-  price: z.number().optional(),
-  finalPrice: z.number().optional(),
-  client2Name: z.string().optional(),
-  client2Phone: z.string().optional(),
-  client2Zone: z.string().optional(),
-  client2Id: z.string().optional(),
-});
+const reservationSchema = z
+  .object({
+    clientName: z.string().min(2),
+    clientPhone: z.string().min(9),
+    clientEmail: z.string().email().optional().or(z.literal("")),
+    courtId: z.number().min(1).max(6).optional(),
+    startTime: z.string(), // ISO string
+    endTime: z.string(), // ISO string
+    totalPrice: z.number(),
+    currency: z.string().default("EUR"),
+    status: z.string().default("unpaid"),
+    siteId: z.string(),
+    memberId: z.string().optional(),
+    paymentMethod: z.string().optional(),
+    serviceId: z.string().optional(),
+    serviceName: z.string().optional(),
+    selectedZone: z.string().optional(),
+    usedResources: z.any().optional(),
+    isExclusive: z.boolean().optional(),
+    bufferAfter: z.number().optional(),
+    price: z.number().optional(),
+    finalPrice: z.number().optional(),
+    client2Name: z.string().optional(),
+    client2Phone: z.string().optional(),
+    client2Zone: z.string().optional(),
+    client2Id: z.string().optional(),
+  })
+  .refine(
+    (d) => new Date(d.startTime).getTime() < new Date(d.endTime).getTime(),
+    { message: "Крайният час трябва да е след началния час." }
+  );
+
+function toMillis(val: unknown): number {
+  if (!val) return 0;
+  if (val instanceof Timestamp) return val.toMillis();
+  if (typeof (val as { toMillis?: () => number }).toMillis === "function") {
+    return (val as { toMillis: () => number }).toMillis();
+  }
+  if (typeof (val as { toDate?: () => Date }).toDate === "function") {
+    return (val as { toDate: () => Date }).toDate().getTime();
+  }
+  const t = new Date(val as string | number | Date).getTime();
+  return Number.isNaN(t) ? 0 : t;
+}
 
 const blockedSlotSchema = z.object({
   title: z.string().min(3),
@@ -92,7 +111,8 @@ async function createSaleForReservation(
   user: any,
   reservationId: string,
   reservation: any,
-  paymentMethod?: string
+  paymentMethod?: string,
+  tx?: FirebaseFirestore.Transaction
 ) {
   const saleRef = db.collection("sales").doc();
   const totalPrice = reservation.totalPrice ?? reservation.price ?? 0;
@@ -109,7 +129,8 @@ async function createSaleForReservation(
   const durationHours =
     (endTime.getTime() - startTime.getTime()) / (1000 * 60 * 60);
   const quantity = Math.max(1, Math.round(durationHours));
-  const unitPrice = totalPrice / quantity;
+  const roundedTotal = Math.round((Number(totalPrice) || 0) * 100) / 100;
+  const unitPrice = Math.round((roundedTotal / quantity) * 100) / 100;
 
   const courtId = reservation.courtId;
   const productName = getProductNameForReservation(courtId, reservation);
@@ -130,7 +151,7 @@ async function createSaleForReservation(
     ],
     status: "completed",
     isPaid: true,
-    totalAmount: totalPrice,
+    totalAmount: roundedTotal,
     currency: "EUR",
     paymentMethod: paymentMethod || reservation.paymentMethod || "Cash",
     clientName: reservation.clientName || "Външен клиент",
@@ -149,14 +170,22 @@ async function createSaleForReservation(
     createdBy: { uid: user.uid, email: user.email },
   };
 
-  await saleRef.set(saleData);
-
-  // Update lastPaymentDate if not a guest
-  if (reservation.memberId && reservation.memberId !== "GUEST_EXTERNAL") {
-    const memberRef = db.collection("members").doc(reservation.memberId);
-    await memberRef.update({
-      lastPaymentDate: startTime.toISOString(),
-    });
+  if (tx) {
+    tx.set(saleRef, saleData);
+    if (reservation.memberId && reservation.memberId !== "GUEST_EXTERNAL") {
+      const memberRef = db.collection("members").doc(reservation.memberId);
+      tx.update(memberRef, {
+        lastPaymentDate: startTime.toISOString(),
+      });
+    }
+  } else {
+    await saleRef.set(saleData);
+    if (reservation.memberId && reservation.memberId !== "GUEST_EXTERNAL") {
+      const memberRef = db.collection("members").doc(reservation.memberId);
+      await memberRef.update({
+        lastPaymentDate: startTime.toISOString(),
+      });
+    }
   }
 
   return saleRef.id;
@@ -177,6 +206,16 @@ async function deleteSaleForReservation(db: any, reservationId: string) {
   }
 }
 
+function belongsToBranch(data: Record<string, any>, branchId: string): boolean {
+  if (branchId === "recoveryzone") {
+    return data.siteId === "recoveryzone" || Boolean(data.isRecoveryMember);
+  }
+  return (
+    (data.siteId || "bkgalabovo") !== "recoveryzone" ||
+    Boolean(data.isClubMember)
+  );
+}
+
 async function findOrCreateGuestProfile(
   db: any,
   user: any,
@@ -192,72 +231,72 @@ async function findOrCreateGuestProfile(
   const lastName = nameParts.slice(1).join(" ") || "Клиент";
   const branchId = siteId || "bkgalabovo";
 
-  // 1. Try searching by exact first and last name first
+  // 1. Try searching by exact first and last name within the target branch
   const nameSnapshot = await db
     .collection("members")
     .where("firstName", "==", firstName)
     .where("lastName", "==", lastName)
-    .limit(5)
+    .limit(10)
     .get();
-  if (!nameSnapshot.empty) {
+  const branchNameDocs = nameSnapshot.docs.filter((d: any) =>
+    belongsToBranch(d.data(), branchId)
+  );
+  if (branchNameDocs.length > 0) {
     const matchingDoc =
-      nameSnapshot.docs.find(
+      branchNameDocs.find(
         (d: any) => d.data().phone === phone || d.data().siteId === branchId
-      ) || nameSnapshot.docs[0];
+      ) || branchNameDocs[0];
     return matchingDoc.id;
   }
 
-  // 2. Try searching by phone number, BUT only accept if the name matches (or generic client name)
+  // 2. Try searching by phone number within the target branch, ONLY if name matches
   if (phone) {
     const phoneSnapshot = await db
       .collection("members")
       .where("phone", "==", phone)
-      .limit(5)
+      .limit(10)
       .get();
-    if (!phoneSnapshot.empty) {
-      const match = phoneSnapshot.docs.find((d: any) => {
-        const data = d.data();
-        const fn = (data.firstName || "").trim().toLowerCase();
-        const ln = (data.lastName || "").trim().toLowerCase();
-        return (
-          fn === firstName.toLowerCase() &&
-          (lastName === "Клиент" || ln === lastName.toLowerCase())
-        );
-      });
-      if (match) {
-        return match.id;
-      }
-      // If phone matches a different person (e.g. parent sharing phone with athlete child),
-      // do not hijack the child's profile! Create/find the separate guest profile below.
+    const match = phoneSnapshot.docs.find((d: any) => {
+      const data = d.data();
+      if (!belongsToBranch(data, branchId)) return false;
+      const fn = (data.firstName || "").trim().toLowerCase();
+      const ln = (data.lastName || "").trim().toLowerCase();
+      return (
+        fn === firstName.toLowerCase() &&
+        (lastName === "Клиент" || ln === lastName.toLowerCase())
+      );
+    });
+    if (match) {
+      return match.id;
     }
   }
 
-  // 3. Try searching by email, BUT only accept if the name matches
+  // 3. Try searching by email within the target branch, ONLY if name matches
   if (email) {
     const emailSnapshot = await db
       .collection("members")
       .where("email", "==", email)
-      .limit(5)
+      .limit(10)
       .get();
-    if (!emailSnapshot.empty) {
-      const match = emailSnapshot.docs.find((d: any) => {
-        const data = d.data();
-        const fn = (data.firstName || "").trim().toLowerCase();
-        const ln = (data.lastName || "").trim().toLowerCase();
-        return (
-          fn === firstName.toLowerCase() &&
-          (lastName === "Клиент" || ln === lastName.toLowerCase())
-        );
-      });
-      if (match) {
-        return match.id;
-      }
+    const match = emailSnapshot.docs.find((d: any) => {
+      const data = d.data();
+      if (!belongsToBranch(data, branchId)) return false;
+      const fn = (data.firstName || "").trim().toLowerCase();
+      const ln = (data.lastName || "").trim().toLowerCase();
+      return (
+        fn === firstName.toLowerCase() &&
+        (lastName === "Клиент" || ln === lastName.toLowerCase())
+      );
+    });
+    if (match) {
+      return match.id;
     }
   }
 
-  // 4. Create a new guest profile
+  // 4. Create a new guest profile (properly classified for recoveryzone vs bkgalabovo)
   const newMemberRef = db.collection("members").doc();
   const fullName = [firstName, lastName].filter(Boolean).join(" ");
+  const isRecovery = branchId === "recoveryzone";
   const guestData = {
     firstName,
     lastName,
@@ -265,8 +304,10 @@ async function findOrCreateGuestProfile(
     phone,
     email,
     isGuest: true,
-    memberType: "guest",
-    siteId: siteId || "bkgalabovo",
+    isRecoveryMember: isRecovery,
+    isClubMember: !isRecovery,
+    memberType: isRecovery ? "recovery" : "guest",
+    siteId: branchId,
     branchId,
     status: "active",
     hasSignedDeclaration: false,
@@ -285,24 +326,57 @@ async function checkReservationConflicts(
   db: any,
   validated: any,
   startTime: any,
-  endTime: any
+  endTime: any,
+  ignoreReservationId?: string,
+  tx?: FirebaseFirestore.Transaction
 ): Promise<string | null> {
   if (!validated.courtId) return null;
-  const reservationsRef = db.collection("reservations");
-  const conflictingRes = await reservationsRef
+  const q = db
+    .collection("reservations")
     .where("siteId", "==", validated.siteId)
     .where("courtId", "==", validated.courtId)
-    .where("startTime", "<", endTime)
-    .get();
+    .where("startTime", "<", endTime);
+  const conflictingRes = tx ? await tx.get(q) : await q.get();
+  const startMs = toMillis(startTime);
 
   const hasConflict = conflictingRes.docs.some((doc: any) => {
+    if (ignoreReservationId && doc.id === ignoreReservationId) return false;
     const res = doc.data();
-    return res.endTime > startTime;
+    if (res.status === "cancelled") return false;
+    return toMillis(res.endTime) > startMs;
   });
 
-  return hasConflict
-    ? "Избраният период се застъпва със съществуваща резервация."
-    : null;
+  if (hasConflict) {
+    return "Избраният период се застъпва със съществуваща резервация.";
+  }
+
+  // Also check club trainings/competitions in `events` for bkgalabovo courts
+  if (validated.siteId === "bkgalabovo") {
+    const endIso = new Date(toMillis(endTime)).toISOString();
+    const eventsQ = db
+      .collection("events")
+      .where("siteId", "==", "bkgalabovo")
+      .where("startDate", "<", endIso);
+    const eventsSnap = tx ? await tx.get(eventsQ) : await eventsQ.get();
+
+    const hasEventConflict = eventsSnap.docs.some((doc: any) => {
+      const ev = doc.data();
+      if (ev.isCancelled) return false;
+      if (ev.type !== "training" && ev.type !== "competition") return false;
+      const evEndMs = toMillis(ev.endDate || ev.startDate);
+      if (evEndMs <= startMs) return false;
+      if (Array.isArray(ev.courtIds) && ev.courtIds.length > 0) {
+        return ev.courtIds.includes(validated.courtId);
+      }
+      return true;
+    });
+
+    if (hasEventConflict) {
+      return "Избраният период се застъпва с планирана тренировка или турнир в залата.";
+    }
+  }
+
+  return null;
 }
 
 async function checkRecoveryInventory(
@@ -310,11 +384,13 @@ async function checkRecoveryInventory(
   validated: any,
   startTime: any,
   endTime: any,
-  ignoreReservationId?: string
+  ignoreReservationId?: string,
+  tx?: FirebaseFirestore.Transaction
 ): Promise<string | null> {
   if (validated.siteId !== "recoveryzone" || !validated.usedResources)
     return null;
-  const siteDoc = await db.collection("sites").doc("recoveryzone").get();
+  const siteRef = db.collection("sites").doc("recoveryzone");
+  const siteDoc = tx ? await tx.get(siteRef) : await siteRef.get();
   if (!siteDoc.exists) return null;
   const siteInfo = siteDoc.data() || {};
   if (!siteInfo.inventory) return null;
@@ -324,27 +400,44 @@ async function checkRecoveryInventory(
   const maxArms = siteInfo.inventory.attachments?.arms || 0;
   const maxHips = siteInfo.inventory.attachments?.hips || 0;
 
-  const overlappingRes = await db
+  const bufferMs = (Number(validated.bufferAfter) || 0) * 60_000;
+  const effectiveEndTime = Timestamp.fromMillis(toMillis(endTime) + bufferMs);
+
+  const q = db
     .collection("reservations")
     .where("siteId", "==", "recoveryzone")
-    .where("startTime", "<", endTime)
-    .get();
+    .where("startTime", "<", effectiveEndTime);
+  const overlappingRes = tx ? await tx.get(q) : await q.get();
 
+  const startMs = toMillis(startTime);
   let usedComp = 0,
     usedLegs = 0,
     usedArms = 0,
     usedHips = 0;
+  let exclusiveConflict = false;
 
   overlappingRes.docs.forEach((doc: any) => {
     if (ignoreReservationId && doc.id === ignoreReservationId) return;
     const res = doc.data();
-    if (res.endTime > startTime && res.usedResources) {
-      usedComp += res.usedResources.compressors || 0;
-      usedLegs += res.usedResources.attachments?.legs || 0;
-      usedArms += res.usedResources.attachments?.arms || 0;
-      usedHips += res.usedResources.attachments?.hips || 0;
+    if (res.status === "cancelled") return;
+    const resBufferMs = (Number(res.bufferAfter) || 0) * 60_000;
+    const resEndMs = toMillis(res.endTime) + resBufferMs;
+    if (resEndMs > startMs) {
+      if (res.isExclusive === true || validated.isExclusive === true) {
+        exclusiveConflict = true;
+      }
+      if (res.usedResources) {
+        usedComp += res.usedResources.compressors || 0;
+        usedLegs += res.usedResources.attachments?.legs || 0;
+        usedArms += res.usedResources.attachments?.arms || 0;
+        usedHips += res.usedResources.attachments?.hips || 0;
+      }
     }
   });
+
+  if (exclusiveConflict) {
+    return "Избраният час се застъпва с ексклузивна резервация в Recovery Zone.";
+  }
 
   const reqComp = validated.usedResources.compressors || 0;
   const reqLegs = validated.usedResources.attachments?.legs || 0;
@@ -367,21 +460,26 @@ async function checkBlockedSlots(
   db: any,
   validated: any,
   startTime: any,
-  endTime: any
+  endTime: any,
+  tx?: FirebaseFirestore.Transaction
 ): Promise<string | null> {
-  if (!validated.courtId) return null;
-  const blockedSlots = await db
+  const q = db
     .collection("blockedSlots")
     .where("siteId", "==", validated.siteId)
-    .where("startTime", "<", endTime)
-    .get();
+    .where("startTime", "<", endTime);
+  const blockedSlots = tx ? await tx.get(q) : await q.get();
+  const startMs = toMillis(startTime);
 
   const hasBlocked = blockedSlots.docs.some((doc: any) => {
     const slot = doc.data();
-    const overlapsTime = slot.endTime > startTime;
-    const appliesToCourt =
-      slot.courtIds.length === 0 || slot.courtIds.includes(validated.courtId);
-    return overlapsTime && appliesToCourt;
+    const overlapsTime = toMillis(slot.endTime) > startMs;
+    const courtIds: number[] = Array.isArray(slot.courtIds)
+      ? slot.courtIds
+      : [];
+    const appliesToResource = validated.courtId
+      ? courtIds.length === 0 || courtIds.includes(validated.courtId)
+      : courtIds.length === 0;
+    return overlapsTime && appliesToResource;
   });
 
   return hasBlocked ? "Избраният период е блокиран от администратор." : null;
@@ -398,9 +496,7 @@ export async function createReservationAction(
       user.email === "bkgalabovo2014@gmail.com" ||
       user.email === "recoveryzonebyzm@gmail.com";
 
-    const validated = reservationSchema.parse(data);
-
-    if (validated.status === "paid" && !isAdmin) {
+    if (data?.status === "paid" && !isAdmin) {
       return {
         success: false,
         message:
@@ -408,33 +504,11 @@ export async function createReservationAction(
       };
     }
 
+    const validated = reservationSchema.parse(data);
+
     const db = getAdminDb();
     const startTime = Timestamp.fromDate(new Date(validated.startTime));
     const endTime = Timestamp.fromDate(new Date(validated.endTime));
-
-    const conflictError = await checkReservationConflicts(
-      db,
-      validated,
-      startTime,
-      endTime
-    );
-    if (conflictError) return { success: false, message: conflictError };
-
-    const inventoryError = await checkRecoveryInventory(
-      db,
-      validated,
-      startTime,
-      endTime
-    );
-    if (inventoryError) return { success: false, message: inventoryError };
-
-    const blockedError = await checkBlockedSlots(
-      db,
-      validated,
-      startTime,
-      endTime
-    );
-    if (blockedError) return { success: false, message: blockedError };
 
     const reservationsRef = db.collection("reservations");
     let finalMemberId = validated.memberId;
@@ -460,40 +534,81 @@ export async function createReservationAction(
       );
     }
 
-    const docData = {
-      ...validated,
-      memberId: finalMemberId,
-      startTime,
-      endTime,
-      createdAt: Timestamp.now(),
-    };
+    const reservationId = await db.runTransaction(
+      async (tx: FirebaseFirestore.Transaction) => {
+        const conflictError = await checkReservationConflicts(
+          db,
+          validated,
+          startTime,
+          endTime,
+          undefined,
+          tx
+        );
+        if (conflictError) throw new Error(conflictError);
 
-    const newDoc = await reservationsRef.add(docData);
-    const reservationId = newDoc.id;
+        const inventoryError = await checkRecoveryInventory(
+          db,
+          validated,
+          startTime,
+          endTime,
+          undefined,
+          tx
+        );
+        if (inventoryError) throw new Error(inventoryError);
 
-    let saleId = "";
-    if (validated.status === "paid") {
-      saleId = await createSaleForReservation(
-        db,
-        user,
-        reservationId,
-        {
+        const blockedError = await checkBlockedSlots(
+          db,
+          validated,
+          startTime,
+          endTime,
+          tx
+        );
+        if (blockedError) throw new Error(blockedError);
+
+        const newResRef = reservationsRef.doc();
+        let saleId = "";
+        if (validated.status === "paid") {
+          saleId = await createSaleForReservation(
+            db,
+            user,
+            newResRef.id,
+            {
+              ...validated,
+              memberId: finalMemberId,
+            },
+            validated.paymentMethod,
+            tx
+          );
+        }
+
+        tx.set(newResRef, {
           ...validated,
           memberId: finalMemberId,
-        },
-        validated.paymentMethod
-      );
-      await reservationsRef.doc(reservationId).update({
-        saleId,
-        updatedAt: Timestamp.now(),
-      });
-    }
+          saleId,
+          startTime,
+          endTime,
+          createdAt: Timestamp.now(),
+        });
+
+        return newResRef.id;
+      }
+    );
 
     revalidatePath("/schedule/courts");
     revalidatePath("/schedule/recovery");
     // cache imported at top
     serverCache.invalidatePattern("sales:");
     serverCache.invalidatePattern("dashboard:");
+
+    await logAuditEvent({
+      action: "create_reservation",
+      targetCollection: "reservations",
+      targetId: reservationId,
+      siteId: validated.siteId,
+      details: `Създадена резервация за ${validated.clientName} (${validated.totalPrice} EUR, статус: ${validated.status})`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+    }).catch(() => {});
 
     return {
       success: true,
@@ -561,46 +676,6 @@ export async function updateReservationAction(
       };
     }
 
-    // Conflict check (excluding current)
-    let hasConflict = false;
-    if (validated.courtId) {
-      const conflictingRes = await reservationsRef
-        .where("siteId", "==", validated.siteId)
-        .where("courtId", "==", validated.courtId)
-        .where("startTime", "<", endTime)
-        .get();
-
-      hasConflict = conflictingRes.docs.some((doc: any) => {
-        if (doc.id === reservationId) return false;
-        const res = doc.data();
-        return res.endTime > startTime;
-      });
-    }
-
-    if (hasConflict) {
-      return {
-        success: false,
-        message: "Промяната се застъпва със съществуваща резервация.",
-      };
-    }
-
-    const blockedError = await checkBlockedSlots(
-      db,
-      validated,
-      startTime,
-      endTime
-    );
-    if (blockedError) return { success: false, message: blockedError };
-
-    const inventoryError = await checkRecoveryInventory(
-      db,
-      validated,
-      startTime,
-      endTime,
-      reservationId
-    );
-    if (inventoryError) return { success: false, message: inventoryError };
-
     let finalMemberId = validated.memberId;
     if (!finalMemberId || finalMemberId === "GUEST_EXTERNAL") {
       finalMemberId = await findOrCreateGuestProfile(
@@ -613,35 +688,82 @@ export async function updateReservationAction(
       );
     }
 
-    let saleId = oldReservation.saleId || "";
+    await db.runTransaction(async (tx: FirebaseFirestore.Transaction) => {
+      const resRef = reservationsRef.doc(reservationId);
+      const freshSnap = await tx.get(resRef);
+      if (!freshSnap.exists) {
+        throw new Error("Резервацията не е намерена.");
+      }
+      const freshOld = freshSnap.data()!;
 
-    if (validated.status === "paid") {
-      await deleteSaleForReservation(db, reservationId);
-      saleId = await createSaleForReservation(
+      const conflictError = await checkReservationConflicts(
         db,
-        user,
+        validated,
+        startTime,
+        endTime,
         reservationId,
-        {
-          ...validated,
-          memberId: finalMemberId,
-        },
-        validated.paymentMethod
+        tx
       );
-    } else if (
-      validated.status !== "paid" &&
-      oldReservation.status === "paid"
-    ) {
-      await deleteSaleForReservation(db, reservationId);
-      saleId = "";
-    }
+      if (conflictError) throw new Error(conflictError);
 
-    await reservationsRef.doc(reservationId).update({
-      ...validated,
-      memberId: finalMemberId,
-      startTime,
-      endTime,
-      saleId,
-      updatedAt: Timestamp.now(),
+      const blockedError = await checkBlockedSlots(
+        db,
+        validated,
+        startTime,
+        endTime,
+        tx
+      );
+      if (blockedError) throw new Error(blockedError);
+
+      const inventoryError = await checkRecoveryInventory(
+        db,
+        validated,
+        startTime,
+        endTime,
+        reservationId,
+        tx
+      );
+      if (inventoryError) throw new Error(inventoryError);
+
+      const needsSaleDelete =
+        validated.status === "paid" ||
+        (validated.status !== "paid" && freshOld.status === "paid");
+      const existingSalesSnap = needsSaleDelete
+        ? await tx.get(
+            db.collection("sales").where("reservationId", "==", reservationId)
+          )
+        : null;
+
+      // All reads complete — perform writes atomically
+      if (existingSalesSnap && !existingSalesSnap.empty) {
+        existingSalesSnap.docs.forEach((doc: any) => tx.delete(doc.ref));
+      }
+
+      let saleId = freshOld.saleId || "";
+      if (validated.status === "paid") {
+        saleId = await createSaleForReservation(
+          db,
+          user,
+          reservationId,
+          {
+            ...validated,
+            memberId: finalMemberId,
+          },
+          validated.paymentMethod,
+          tx
+        );
+      } else if (freshOld.status === "paid") {
+        saleId = "";
+      }
+
+      tx.update(resRef, {
+        ...validated,
+        memberId: finalMemberId,
+        startTime,
+        endTime,
+        saleId,
+        updatedAt: Timestamp.now(),
+      });
     });
 
     revalidatePath("/schedule/courts");
@@ -649,6 +771,16 @@ export async function updateReservationAction(
     // cache imported at top
     serverCache.invalidatePattern("sales:");
     serverCache.invalidatePattern("dashboard:");
+
+    await logAuditEvent({
+      action: "update_reservation",
+      targetCollection: "reservations",
+      targetId: reservationId,
+      siteId: validated.siteId,
+      details: `Редактирана резервация ID: ${reservationId} за ${validated.clientName} (${validated.totalPrice} EUR, статус: ${validated.status})`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+    }).catch(() => {});
 
     return { success: true, message: "Резервацията е актуализирана успешно." };
   } catch (error: unknown) {
@@ -664,7 +796,8 @@ export async function updateReservationAction(
 
 export async function deleteReservationAction(
   idToken: string,
-  reservationId: string
+  reservationId: string,
+  options?: { deletePackage?: boolean }
 ) {
   try {
     const user = await getAuthUser(idToken);
@@ -695,25 +828,54 @@ export async function deleteReservationAction(
     }
 
     const packageGroupId = resData?.packageGroupId;
+    const deleteWholePackage = Boolean(options?.deletePackage);
 
     let reservationIdsToDelete = [reservationId];
+    let shouldDeletePackageSale = true;
 
     if (packageGroupId) {
-      // If it's part of a package, delete all reservations in the package
       const packageRes = await db
         .collection("reservations")
         .where("packageGroupId", "==", packageGroupId)
         .get();
 
-      reservationIdsToDelete = packageRes.docs.map((doc: any) => doc.id);
-
-      // Delete the client_package document
-      await db.collection("client_packages").doc(packageGroupId).delete();
+      if (deleteWholePackage || packageRes.size <= 1) {
+        reservationIdsToDelete = packageRes.docs.map((doc: any) => doc.id);
+        await db.collection("client_packages").doc(packageGroupId).delete();
+      } else {
+        // Delete only the single reservation and decrement package session counts
+        shouldDeletePackageSale = false;
+        const pkgRef = db.collection("client_packages").doc(packageGroupId);
+        await db.runTransaction(async (tx) => {
+          const pkgSnap = await tx.get(pkgRef);
+          if (!pkgSnap.exists) return;
+          const pkgData = pkgSnap.data() || {};
+          const remainingCount = Math.max(
+            0,
+            (typeof pkgData.sessionsRemaining === "number"
+              ? pkgData.sessionsRemaining
+              : packageRes.size) - 1
+          );
+          const totalCount = Math.max(
+            remainingCount,
+            (typeof pkgData.sessionsTotal === "number"
+              ? pkgData.sessionsTotal
+              : packageRes.size) - 1
+          );
+          tx.update(pkgRef, {
+            sessionsTotal: totalCount,
+            sessionsRemaining: remainingCount,
+            ...(remainingCount === 0 ? { status: "completed" } : {}),
+          });
+        });
+      }
     }
 
     // Process deletions for all affected reservations
     for (const resId of reservationIdsToDelete) {
-      await deleteSaleForReservation(db, resId);
+      if (shouldDeletePackageSale) {
+        await deleteSaleForReservation(db, resId);
+      }
 
       // Delete any associated declarations
       const declarationsSnapshot = await db
@@ -867,12 +1029,22 @@ export async function markReservationAsPaidAction(
     if (!reservationDoc.exists) {
       throw new Error("Резервацията не е намерена.");
     }
-    const reservation = reservationDoc.data()!;
+    const initialReservation = reservationDoc.data()!;
 
-    if (reservation.packageGroupId) {
+    if (
+      initialReservation.status === "paid" ||
+      Boolean(initialReservation.saleId)
+    ) {
+      return {
+        success: false,
+        message: "Резервацията вече е маркирана като платена.",
+      };
+    }
+
+    if (initialReservation.packageGroupId) {
       return await updatePackageReservationsAction(
         idToken,
-        reservation.packageGroupId,
+        initialReservation.packageGroupId,
         {
           status: "paid",
           paymentMethod: "Cash",
@@ -880,33 +1052,42 @@ export async function markReservationAsPaidAction(
       );
     }
 
-    let finalMemberId = reservation.memberId;
+    let finalMemberId = initialReservation.memberId;
     if (!finalMemberId || finalMemberId === "GUEST_EXTERNAL") {
       finalMemberId = await findOrCreateGuestProfile(
         db,
         user,
-        reservation.clientName,
-        reservation.clientPhone,
-        reservation.clientEmail,
-        reservation.siteId
+        initialReservation.clientName,
+        initialReservation.clientPhone,
+        initialReservation.clientEmail,
+        initialReservation.siteId
       );
     }
 
-    const saleId = await createSaleForReservation(
-      db,
-      user,
-      reservationId,
-      {
-        ...reservation,
-        memberId: finalMemberId,
-      },
-      "Cash"
-    );
+    const resRef = db.collection("reservations").doc(reservationId);
+    await db.runTransaction(async (tx: FirebaseFirestore.Transaction) => {
+      const freshSnap = await tx.get(resRef);
+      if (!freshSnap.exists) {
+        throw new Error("Резервацията не е намерена.");
+      }
+      const freshRes = freshSnap.data()!;
+      if (freshRes.status === "paid" || Boolean(freshRes.saleId)) {
+        throw new Error("Резервацията вече е маркирана като платена.");
+      }
 
-    await db
-      .collection("reservations")
-      .doc(reservationId)
-      .update({
+      const saleId = await createSaleForReservation(
+        db,
+        user,
+        reservationId,
+        {
+          ...freshRes,
+          memberId: finalMemberId,
+        },
+        "Cash",
+        tx
+      );
+
+      tx.update(resRef, {
         status: "paid",
         memberId: finalMemberId,
         saleId,
@@ -916,6 +1097,7 @@ export async function markReservationAsPaidAction(
           userName: user.name || user.email || "Администратор",
         },
       });
+    });
 
     revalidatePath("/schedule/courts");
     revalidatePath("/schedule/recovery");
@@ -998,9 +1180,18 @@ export async function sendDonationReceiptEmailAction(
 
     await transporter.sendMail({
       from: clubInfo.name + " <" + process.env.EMAIL_USER + ">",
+      replyTo: process.env.EMAIL_USER,
       to: reservation.clientEmail,
       subject: "Документ за дарение - " + clubInfo.name,
       html: htmlContent,
+      text: [
+        `Документ за дарение - ${clubInfo.name}`,
+        `Клиент: ${reservation.clientName}`,
+        `${isRecovery ? "Услуга" : "Корт"}: ${isRecovery ? serviceName : courtIdText}`,
+        `Дата и час: ${formattedDate} ${timeRange}`,
+        `Сума: ${priceText}`,
+        donationText,
+      ].join("\n"),
     });
 
     return { success: true, message: "Имейлът е изпратен успешно." };
@@ -1038,117 +1229,7 @@ export async function createPackageReservationsAction(
     const firstRes = parsedReservations[0];
 
     // Inventory cache for Recovery Zone
-    let maxComp = 0;
-    let maxLegs = 0;
-    let maxArms = 0;
-    let maxHips = 0;
-    let hasInventoryCheck = false;
-
-    if (firstRes.siteId === "recoveryzone") {
-      const siteDoc = await db.collection("sites").doc("recoveryzone").get();
-      if (siteDoc.exists) {
-        const siteInfo = siteDoc.data() || {};
-        if (siteInfo.inventory) {
-          maxComp = siteInfo.inventory.compressors || 0;
-          maxLegs = siteInfo.inventory.attachments?.legs || 0;
-          maxArms = siteInfo.inventory.attachments?.arms || 0;
-          maxHips = siteInfo.inventory.attachments?.hips || 0;
-          hasInventoryCheck = true;
-        }
-      }
-    }
-
-    // Validation pass for all days before creating anything
-    for (let i = 0; i < parsedReservations.length; i++) {
-      const r = parsedReservations[i];
-      const rStartTime = Timestamp.fromDate(new Date(r.startTime));
-      const rEndTime = Timestamp.fromDate(new Date(r.endTime));
-
-      // Court Conflict Check
-      if (r.courtId) {
-        const conflictingRes = await db
-          .collection("reservations")
-          .where("siteId", "==", r.siteId)
-          .where("courtId", "==", r.courtId)
-          .where("startTime", "<", rEndTime)
-          .get();
-
-        const conflict = conflictingRes.docs.some((doc: any) => {
-          const res = doc.data();
-          return res.endTime > rStartTime;
-        });
-
-        if (conflict) {
-          throw new Error(
-            `Ден ${i + 1} се застъпва със съществуваща резервация.`
-          );
-        }
-
-        const blockedRef = db.collection("blockedSlots");
-        const blockedSlots = await blockedRef
-          .where("siteId", "==", r.siteId)
-          .where("startTime", "<", rEndTime)
-          .get();
-
-        const hasBlocked = blockedSlots.docs.some((doc: any) => {
-          const slot = doc.data();
-          const overlapsTime = slot.endTime > rStartTime;
-          const appliesToCourt =
-            slot.courtIds.length === 0 || slot.courtIds.includes(r.courtId!);
-          return overlapsTime && appliesToCourt;
-        });
-
-        if (hasBlocked) {
-          throw new Error(`Ден ${i + 1} е блокиран от администратор.`);
-        }
-      }
-
-      // Inventory Check
-      if (hasInventoryCheck && r.usedResources) {
-        const overlappingRes = await db
-          .collection("reservations")
-          .where("siteId", "==", "recoveryzone")
-          .where("startTime", "<", rEndTime)
-          .get();
-
-        let usedComp = 0;
-        let usedLegs = 0;
-        let usedArms = 0;
-        let usedHips = 0;
-
-        overlappingRes.docs.forEach((doc: any) => {
-          const res = doc.data();
-          if (res.endTime > rStartTime && res.usedResources) {
-            usedComp += res.usedResources.compressors || 0;
-            usedLegs += res.usedResources.attachments?.legs || 0;
-            usedArms += res.usedResources.attachments?.arms || 0;
-            usedHips += res.usedResources.attachments?.hips || 0;
-          }
-        });
-
-        const reqComp = r.usedResources.compressors || 0;
-        const reqLegs = r.usedResources.attachments?.legs || 0;
-        const reqArms = r.usedResources.attachments?.arms || 0;
-        const reqHips = r.usedResources.attachments?.hips || 0;
-
-        if (usedComp + reqComp > maxComp)
-          throw new Error(
-            `Ден ${i + 1}: Няма достатъчно компресори (търсени ${reqComp}, свободни ${Math.max(0, maxComp - usedComp)}).`
-          );
-        if (usedLegs + reqLegs > maxLegs)
-          throw new Error(
-            `Ден ${i + 1}: Няма достатъчно приставки КРАКА (свободни ${Math.max(0, maxLegs - usedLegs)}).`
-          );
-        if (usedArms + reqArms > maxArms)
-          throw new Error(
-            `Ден ${i + 1}: Няма достатъчно приставки РЪЦЕ (свободни ${Math.max(0, maxArms - usedArms)}).`
-          );
-        if (usedHips + reqHips > maxHips)
-          throw new Error(
-            `Ден ${i + 1}: Няма достатъчно приставки ТАЗ (свободни ${Math.max(0, maxHips - usedHips)}).`
-          );
-      }
-    }
+    const hasInventoryCheck = firstRes.siteId === "recoveryzone";
 
     let finalMemberId = firstRes.memberId;
     if (!finalMemberId || finalMemberId === "GUEST_EXTERNAL") {
@@ -1173,65 +1254,110 @@ export async function createPackageReservationsAction(
       );
     }
 
-    if (firstRes.status === "paid") {
-      saleId = await createSaleForReservation(
-        db,
-        user,
-        packageGroupId,
-        {
-          ...firstRes,
-          memberId: finalMemberId,
-        },
-        paymentMethod || "Cash"
-      );
-    }
+    await db.runTransaction(async (tx: FirebaseFirestore.Transaction) => {
+      // Transactional validation pass for all days before creating anything
+      for (let i = 0; i < parsedReservations.length; i++) {
+        const r = parsedReservations[i];
+        const rStartTime = Timestamp.fromDate(new Date(r.startTime));
+        const rEndTime = Timestamp.fromDate(new Date(r.endTime));
 
-    const batch = db.batch();
+        const conflictError = await checkReservationConflicts(
+          db,
+          r,
+          rStartTime,
+          rEndTime,
+          undefined,
+          tx
+        );
+        if (conflictError) {
+          throw new Error(
+            `Ден ${i + 1} се застъпва със съществуваща резервация.`
+          );
+        }
 
-    // Create a ClientPackage record
-    const clientPackageRef = db
-      .collection("client_packages")
-      .doc(packageGroupId);
-    batch.set(clientPackageRef, {
-      siteId: firstRes.siteId || "recoveryzone",
-      memberId: finalMemberId,
-      clientName: firstRes.clientName,
-      clientPhone: firstRes.clientPhone || "",
-      client2Name: firstRes.client2Name || "",
-      client2Phone: firstRes.client2Phone || "",
-      serviceId: firstRes.serviceId || "",
-      packageName: firstRes.serviceName || "Пакет",
-      sessionsTotal: parsedReservations.length,
-      sessionsRemaining: parsedReservations.length,
-      purchaseDate: Timestamp.now(),
-      status: "active",
-      pricePaid: firstRes.totalPrice ?? firstRes.price ?? 0,
-      currency: "EUR",
-      saleId: saleId,
-    });
+        const blockedError = await checkBlockedSlots(
+          db,
+          r,
+          rStartTime,
+          rEndTime,
+          tx
+        );
+        if (blockedError) {
+          throw new Error(`Ден ${i + 1} е блокиран от администратор.`);
+        }
 
-    for (const r of parsedReservations) {
-      const resRef = db.collection("reservations").doc();
-      const startTime = Timestamp.fromDate(new Date(r.startTime));
-      const endTime = Timestamp.fromDate(new Date(r.endTime));
+        if (hasInventoryCheck && r.usedResources) {
+          const invErr = await checkRecoveryInventory(
+            db,
+            r,
+            rStartTime,
+            rEndTime,
+            undefined,
+            tx
+          );
+          if (invErr) {
+            throw new Error(`Ден ${i + 1}: ${invErr}`);
+          }
+        }
+      }
 
-      batch.set(resRef, {
-        ...r,
+      // All reads complete — perform writes atomically
+      if (firstRes.status === "paid") {
+        saleId = await createSaleForReservation(
+          db,
+          user,
+          packageGroupId,
+          {
+            ...firstRes,
+            memberId: finalMemberId,
+          },
+          paymentMethod || "Cash",
+          tx
+        );
+      }
+
+      const clientPackageRef = db
+        .collection("client_packages")
+        .doc(packageGroupId);
+      tx.set(clientPackageRef, {
+        siteId: firstRes.siteId || "recoveryzone",
         memberId: finalMemberId,
-        packageGroupId,
-        saleId,
-        startTime,
-        endTime,
-        createdAt: Timestamp.now(),
-        updatedAt: Timestamp.now(),
-        createdBy: {
-          userId: user.uid,
-          userName: user.name || user.email || "Администратор",
-        },
+        clientName: firstRes.clientName,
+        clientPhone: firstRes.clientPhone || "",
+        client2Name: firstRes.client2Name || "",
+        client2Phone: firstRes.client2Phone || "",
+        serviceId: firstRes.serviceId || "",
+        packageName: firstRes.serviceName || "Пакет",
+        sessionsTotal: parsedReservations.length,
+        sessionsRemaining: parsedReservations.length,
+        purchaseDate: Timestamp.now(),
+        status: "active",
+        pricePaid: firstRes.totalPrice ?? firstRes.price ?? 0,
+        currency: "EUR",
+        saleId: saleId,
       });
-    }
 
-    await batch.commit();
+      for (const r of parsedReservations) {
+        const resRef = db.collection("reservations").doc();
+        const startTime = Timestamp.fromDate(new Date(r.startTime));
+        const endTime = Timestamp.fromDate(new Date(r.endTime));
+
+        tx.set(resRef, {
+          ...r,
+          memberId: finalMemberId,
+          packageGroupId,
+          saleId,
+          startTime,
+          endTime,
+          createdAt: Timestamp.now(),
+          updatedAt: Timestamp.now(),
+          createdBy: {
+            userId: user.uid,
+            userName: user.name || user.email || "Администратор",
+          },
+        });
+      }
+    });
 
     revalidatePath("/schedule/courts");
     revalidatePath("/schedule/recovery");
@@ -1438,10 +1564,12 @@ export async function checkRecoveryInventoryAction(
     let usedArms = 0;
     let usedHips = 0;
 
+    const startMs = toMillis(startTime);
     overlappingRes.docs.forEach((doc: any) => {
       if (ignoreReservationId && doc.id === ignoreReservationId) return;
       const res = doc.data();
-      if (res.endTime > startTime && res.usedResources) {
+      if (res.status === "cancelled") return;
+      if (toMillis(res.endTime) > startMs && res.usedResources) {
         usedComp += res.usedResources.compressors || 0;
         usedLegs += res.usedResources.attachments?.legs || 0;
         usedArms += res.usedResources.attachments?.arms || 0;

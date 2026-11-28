@@ -7,9 +7,11 @@ import { revalidatePath } from "next/cache";
 
 import { logAuditEvent } from "@/lib/audit-logger";
 import { ensureAdmin } from "@/lib/auth-utils";
+import { allocateDocumentNumber } from "@/lib/document-numbering";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { serializeFirestoreData } from "@/lib/serialize-utils";
 import { serverCache } from "@/lib/server-cache";
+import { isDocumentNumberKey } from "@/types/document-number.types";
 import type {
   DocumentRequest,
   DocumentType,
@@ -605,154 +607,187 @@ export async function submitSignedDocumentAction(input: {
     }
 
     const docSnap = snap.docs[0];
-    const docData = docSnap.data();
-
-    // Verify status is pending
-    if (docData.status === "completed") {
-      return {
-        success: false,
-        error:
-          "Този документ вече е бил подписан и не може да се променя повторно.",
-      };
-    }
-
-    if (docData.status === "cancelled") {
-      return {
-        success: false,
-        error: "Този линк е бил анулиран от администратор.",
-      };
-    }
-
-    // Check expiration
-    if (new Date(docData.expiresAt).getTime() < Date.now()) {
-      return {
-        success: false,
-        error: "Срокът за подписване на този линк е изтекъл.",
-      };
-    }
-
     const signedAt = new Date().toISOString();
 
-    // 1. Update the document request status to completed
-    const docUpdates: Record<string, unknown> = {
-      status: "completed",
-      viewedByParentAt: docData.viewedByParentAt || signedAt,
-      signedAt,
-      signatureUrl: signatureBase64,
-      secondParentSignatureUrl: input.secondParentSignatureBase64 || null,
-      memberSignatureUrl: input.memberSignatureBase64 || null,
-      parentData,
-      metadata: {
-        userAgent: input.metadata?.userAgent || "Unknown",
-        signedAtTimestamp: FieldValue.serverTimestamp(),
-      },
-    };
+    const txResult = await adminDb.runTransaction(async (tx) => {
+      const freshDocSnap = await tx.get(docSnap.ref);
+      if (!freshDocSnap.exists) {
+        return { error: "Документът не е намерен.", docData: null };
+      }
+      const docData = freshDocSnap.data()!;
 
-    // If membership application and participationType was chosen, compile the final text snapshot with the choice clearly checked
-    if (
-      docData.documentType === "membershipApplication" &&
-      parentData.participationType &&
-      typeof docData.documentLegalTextSnapshot === "string"
-    ) {
-      const selectedPlan = parentData.participationType;
-      const compiled = docData.documentLegalTextSnapshot.replace(
-        /•\s*Месечен абонамент[\s\S]*?•\s*Единично посещение[^\n]*/i,
-        `[✓] Избрана форма на участие: ${selectedPlan}`
-      );
-      docUpdates.documentLegalTextSnapshot = compiled;
-    }
+      if (docData.status === "completed") {
+        return {
+          error:
+            "Този документ вече е бил подписан и не може да се променя повторно.",
+          docData: null,
+        };
+      }
 
-    await docSnap.ref.update(docUpdates);
+      if (docData.status === "cancelled") {
+        return {
+          error: "Този линк е бил анулиран от администратор.",
+          docData: null,
+        };
+      }
 
-    // 2. Update member document flags in members collection
-    const memberRef = adminDb.collection("members").doc(docData.memberId);
-    const memberDoc = await memberRef.get();
+      if (new Date(docData.expiresAt).getTime() < Date.now()) {
+        return {
+          error: "Срокът за подписване на този линк е изтекъл.",
+          docData: null,
+        };
+      }
 
-    if (memberDoc.exists) {
-      const docType = docData.documentType as DocumentType;
-      const memberUpdates: Record<string, unknown> = {
-        updatedAt: FieldValue.serverTimestamp(),
+      const memberRef = adminDb.collection("members").doc(docData.memberId);
+      const memberDoc = await tx.get(memberRef);
+
+      const docUpdates: Record<string, unknown> = {
+        status: "completed",
+        viewedByParentAt: docData.viewedByParentAt || signedAt,
+        signedAt,
+        signatureUrl: signatureBase64,
+        secondParentSignatureUrl: input.secondParentSignatureBase64 || null,
+        memberSignatureUrl: input.memberSignatureBase64 || null,
+        parentData,
+        metadata: {
+          userAgent: input.metadata?.userAgent || "Unknown",
+          signedAtTimestamp: FieldValue.serverTimestamp(),
+        },
       };
 
-      if (parentData.participationType) {
-        memberUpdates.participationType = parentData.participationType;
+      if (
+        docData.documentType === "membershipApplication" &&
+        parentData.participationType &&
+        typeof docData.documentLegalTextSnapshot === "string"
+      ) {
+        const selectedPlan = parentData.participationType;
+        const compiled = docData.documentLegalTextSnapshot.replace(
+          /•\s*Месечен абонамент[\s\S]*?•\s*Единично посещение[^\n]*/i,
+          `[✓] Избрана форма на участие: ${selectedPlan}`
+        );
+        docUpdates.documentLegalTextSnapshot = compiled;
       }
 
-      // Update member profile with verified details from the signed document
-      if (parentData.parentName) {
-        memberUpdates.parentName = parentData.parentName;
-      }
-      if (parentData.parentPhone) {
-        memberUpdates.parentPhone = parentData.parentPhone;
-      }
-      if (parentData.parentEmail) {
-        memberUpdates.parentEmail = parentData.parentEmail;
-      }
-      if (parentData.parentAddress) {
-        memberUpdates.address = parentData.parentAddress;
-        memberUpdates.parentAddress = parentData.parentAddress;
-      }
-      if (parentData.secondParentName !== undefined) {
-        memberUpdates.secondParentName = parentData.secondParentName || null;
-      }
-      if (parentData.secondParentPhone !== undefined) {
-        memberUpdates.secondParentPhone = parentData.secondParentPhone || null;
+      tx.update(docSnap.ref, docUpdates);
+
+      if (memberDoc.exists) {
+        const docType = docData.documentType as DocumentType;
+        const memberUpdates: Record<string, unknown> = {
+          updatedAt: FieldValue.serverTimestamp(),
+        };
+
+        if (parentData.participationType) {
+          memberUpdates.participationType = parentData.participationType;
+        }
+
+        if (parentData.parentName) {
+          memberUpdates.parentName = parentData.parentName;
+        }
+        if (parentData.parentPhone) {
+          memberUpdates.parentPhone = parentData.parentPhone;
+        }
+        if (parentData.parentEmail) {
+          memberUpdates.parentEmail = parentData.parentEmail;
+        }
+        if (parentData.parentAddress) {
+          memberUpdates.address = parentData.parentAddress;
+          memberUpdates.parentAddress = parentData.parentAddress;
+        }
+        if (parentData.secondParentName !== undefined) {
+          memberUpdates.secondParentName = parentData.secondParentName || null;
+        }
+        if (parentData.secondParentPhone !== undefined) {
+          memberUpdates.secondParentPhone =
+            parentData.secondParentPhone || null;
+        }
+
+        if (docType === "membershipApplication") {
+          memberUpdates.hasMembershipApplication = true;
+          memberUpdates.membershipApplicationHandedAt = signedAt;
+          memberUpdates.membershipApplicationUrl = signatureBase64;
+          memberUpdates.membershipApplicationSignatureUrl = signatureBase64;
+        } else if (docType === "signedDeclaration") {
+          memberUpdates.hasSignedDeclaration = true;
+          memberUpdates.signedDeclarationHandedAt = signedAt;
+          memberUpdates.signedDeclarationUrl = signatureBase64;
+          memberUpdates.signedDeclarationSignatureUrl = signatureBase64;
+        } else if (docType === "safetyInstruction") {
+          memberUpdates.hasSafetyInstruction = true;
+          memberUpdates.safetyInstructionHandedAt = signedAt;
+          memberUpdates.safetyInstructionUrl = signatureBase64;
+          memberUpdates.safetyInstructionSignatureUrl = signatureBase64;
+          memberUpdates.safetyDeclarationSignatureUrl = signatureBase64;
+        } else if (docType === "travelDeclaration") {
+          memberUpdates.hasTravelDeclaration = true;
+          memberUpdates.travelDeclarationHandedAt = signedAt;
+          memberUpdates.travelDeclarationUrl = signatureBase64;
+          memberUpdates.travelDeclarationSignatureUrl = signatureBase64;
+        } else if (docType === "internalRules") {
+          memberUpdates.hasInternalRules = true;
+          memberUpdates.internalRulesHandedAt = signedAt;
+          memberUpdates.internalRulesUrl = signatureBase64;
+          memberUpdates.internalRulesSignatureUrl = signatureBase64;
+        } else if (docType === "terminationRequest") {
+          memberUpdates.hasTerminationRequest = true;
+          memberUpdates.terminationRequestHandedAt = signedAt;
+          memberUpdates.terminationRequestUrl = signatureBase64;
+          memberUpdates.terminationRequestSignatureUrl = signatureBase64;
+        } else if (docType === "amateurContract") {
+          memberUpdates.hasAmateurContract = true;
+          memberUpdates.amateurContractHandedAt = signedAt;
+          memberUpdates.amateurContractUrl = signatureBase64;
+          memberUpdates.amateurContractSignatureUrl = signatureBase64;
+        } else if (docType === "licenseApplication") {
+          memberUpdates.hasLicenseApplication = true;
+          memberUpdates.licenseApplicationHandedAt = signedAt;
+          memberUpdates.licenseApplicationUrl = signatureBase64;
+          memberUpdates.licenseApplicationSignatureUrl = signatureBase64;
+        }
+
+        if (input.secondParentSignatureBase64) {
+          memberUpdates[`${docType}SecondParentSignatureUrl`] =
+            input.secondParentSignatureBase64;
+        }
+        if (input.memberSignatureBase64) {
+          memberUpdates[`${docType}MemberSignatureUrl`] =
+            input.memberSignatureBase64;
+        }
+
+        tx.update(memberRef, memberUpdates);
       }
 
-      // Specific document updates
-      if (docType === "membershipApplication") {
-        memberUpdates.hasMembershipApplication = true;
-        memberUpdates.membershipApplicationHandedAt = signedAt;
-        memberUpdates.membershipApplicationUrl = signatureBase64;
-        memberUpdates.membershipApplicationSignatureUrl = signatureBase64;
-      } else if (docType === "signedDeclaration") {
-        memberUpdates.hasSignedDeclaration = true;
-        memberUpdates.signedDeclarationHandedAt = signedAt;
-        memberUpdates.signedDeclarationUrl = signatureBase64;
-        memberUpdates.signedDeclarationSignatureUrl = signatureBase64;
-      } else if (docType === "safetyInstruction") {
-        memberUpdates.hasSafetyInstruction = true;
-        memberUpdates.safetyInstructionHandedAt = signedAt;
-        memberUpdates.safetyInstructionUrl = signatureBase64;
-        memberUpdates.safetyInstructionSignatureUrl = signatureBase64;
-        memberUpdates.safetyDeclarationSignatureUrl = signatureBase64;
-      } else if (docType === "travelDeclaration") {
-        memberUpdates.hasTravelDeclaration = true;
-        memberUpdates.travelDeclarationHandedAt = signedAt;
-        memberUpdates.travelDeclarationUrl = signatureBase64;
-        memberUpdates.travelDeclarationSignatureUrl = signatureBase64;
-      } else if (docType === "internalRules") {
-        memberUpdates.hasInternalRules = true;
-        memberUpdates.internalRulesHandedAt = signedAt;
-        memberUpdates.internalRulesUrl = signatureBase64;
-        memberUpdates.internalRulesSignatureUrl = signatureBase64;
-      } else if (docType === "terminationRequest") {
-        memberUpdates.hasTerminationRequest = true;
-        memberUpdates.terminationRequestHandedAt = signedAt;
-        memberUpdates.terminationRequestUrl = signatureBase64;
-        memberUpdates.terminationRequestSignatureUrl = signatureBase64;
-      } else if (docType === "amateurContract") {
-        memberUpdates.hasAmateurContract = true;
-        memberUpdates.amateurContractHandedAt = signedAt;
-        memberUpdates.amateurContractUrl = signatureBase64;
-        memberUpdates.amateurContractSignatureUrl = signatureBase64;
-      } else if (docType === "licenseApplication") {
-        memberUpdates.hasLicenseApplication = true;
-        memberUpdates.licenseApplicationHandedAt = signedAt;
-        memberUpdates.licenseApplicationUrl = signatureBase64;
-        memberUpdates.licenseApplicationSignatureUrl = signatureBase64;
-      }
+      return { error: null, docData };
+    });
 
-      if (input.secondParentSignatureBase64) {
-        memberUpdates[`${docType}SecondParentSignatureUrl`] =
-          input.secondParentSignatureBase64;
-      }
-      if (input.memberSignatureBase64) {
-        memberUpdates[`${docType}MemberSignatureUrl`] =
-          input.memberSignatureBase64;
-      }
+    if (txResult.error || !txResult.docData) {
+      return { success: false, error: txResult.error || "Грешка при запис." };
+    }
+    const docData = txResult.docData;
 
-      await memberRef.update(memberUpdates);
+    // 2a. Allocate sequential document number for online-signed document
+    try {
+      if (
+        isDocumentNumberKey(docData.documentType) &&
+        !docData.documentNumber
+      ) {
+        const numberRecord = await allocateDocumentNumber(adminDb, {
+          siteId: docData.siteId || "bkgalabovo",
+          documentKey: docData.documentType,
+          memberId: docData.memberId,
+          memberName: docData.memberName || "Член на клуба",
+          channel: "online_link",
+        });
+        await adminDb.collection("document_requests").doc(docData.id).update({
+          documentNumber: numberRecord.number,
+          documentNumberId: numberRecord.id,
+        });
+      }
+    } catch (numErr) {
+      console.warn(
+        "Could not allocate online document number for request:",
+        docData.id,
+        numErr
+      );
     }
 
     // 2b. Update linked Parent Portal user activity so Admin immediately sees the signature in Parent Portal logs

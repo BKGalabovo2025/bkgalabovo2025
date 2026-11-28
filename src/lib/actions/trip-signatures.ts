@@ -4,9 +4,11 @@ import "server-only";
 import crypto from "crypto";
 import { FieldValue } from "firebase-admin/firestore";
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 
 import { ensureAdmin } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { serverCache } from "@/lib/server-cache";
 import type { PublicTripSignDataDTO } from "@/types/business-trip.types";
 
@@ -229,6 +231,19 @@ export async function getPublicTripSignDataAction(
   token: string
 ): Promise<ActionResponse<PublicTripSignDataDTO>> {
   try {
+    const hdrs = await headers();
+    const ip =
+      hdrs.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      hdrs.get("x-real-ip")?.trim() ||
+      "unknown";
+    const rate = await checkRateLimit(`trip-sign-read:${ip}`, 30, 60_000);
+    if (!rate.allowed) {
+      return {
+        success: false,
+        error: "Твърде много заявки. Моля, опитайте отново след малко.",
+      };
+    }
+
     if (!token || typeof token !== "string" || token.length < 8) {
       return { success: false, error: "Невалиден код за достъп." };
     }
@@ -417,20 +432,40 @@ async function propagateAthleteSignatureInternal(
     throw err;
   }
 
-  // 2. Query all business trips and filter by participant or coach/chairman roles
+  // 2. Query matching business trips via indexed array-contains (or siteId for chairman/coach)
   let updatedTripsCount = 0;
   try {
-    const tripsSnap = await adminDb
-      .collection("business_trips")
-      .limit(500)
-      .get();
+    const tripsCol = adminDb.collection("business_trips");
+    const candidateDocsMap = new Map<
+      string,
+      FirebaseFirestore.QueryDocumentSnapshot
+    >();
 
-    if (!tripsSnap.empty) {
+    if (isMiraGeorgieva) {
+      const miraSnap = await tripsCol
+        .where("siteId", "==", siteId || "bkgalabovo")
+        .limit(300)
+        .get();
+      for (const doc of miraSnap.docs) {
+        candidateDocsMap.set(doc.id, doc);
+      }
+    } else {
+      const [byNewField, byLegacyField] = await Promise.all([
+        tripsCol.where("participantsIds", "array-contains", memberId).get(),
+        tripsCol.where("participantIds", "array-contains", memberId).get(),
+      ]);
+      for (const doc of [...byNewField.docs, ...byLegacyField.docs]) {
+        candidateDocsMap.set(doc.id, doc);
+      }
+    }
+
+    const candidateDocs = Array.from(candidateDocsMap.values());
+    if (candidateDocs.length > 0) {
       const BATCH_SIZE = 400;
       let batch = adminDb.batch();
       let opCount = 0;
 
-      for (const doc of tripsSnap.docs) {
+      for (const doc of candidateDocs) {
         if (skipTripId && doc.id === skipTripId) continue;
         const data = doc.data();
 
@@ -517,6 +552,19 @@ export async function submitPublicTripSignatureAction(input: {
   signatureBase64: string;
 }): Promise<ActionResponse<{ updatedTripsCount?: number }>> {
   try {
+    const hdrs = await headers();
+    const ip =
+      hdrs.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      hdrs.get("x-real-ip")?.trim() ||
+      "unknown";
+    const rate = await checkRateLimit(`trip-sign-submit:${ip}`, 10, 60_000);
+    if (!rate.allowed) {
+      return {
+        success: false,
+        error: "Твърде много опити за подписване. Моля, изчакайте минута.",
+      };
+    }
+
     const { token, signatureBase64 } = input;
 
     if (!token || typeof token !== "string" || token.length < 8) {

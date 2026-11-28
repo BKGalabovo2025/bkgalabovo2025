@@ -1,5 +1,6 @@
 "use client";
 
+import { format } from "date-fns";
 import {
   AlignLeft,
   ArrowLeft,
@@ -58,8 +59,12 @@ export const getDefaultStartTime = () => {
 };
 
 export const getDefaultEndTime = (startTime: string) => {
-  const now = new Date(startTime);
-  return new Date(now.getTime() + 60 * 60 * 1000).toISOString().slice(0, 16);
+  const parsed = new Date(startTime);
+  if (Number.isNaN(parsed.getTime())) return "";
+  return format(
+    new Date(parsed.getTime() + 60 * 60 * 1000),
+    "yyyy-MM-dd'T'HH:mm"
+  );
 };
 
 export const toLocalISOString = (
@@ -68,8 +73,8 @@ export const toLocalISOString = (
   if (!dateString) return "";
   try {
     const date = new Date(dateString);
-    const tzoffset = new Date().getTimezoneOffset() * 60000;
-    return new Date(date.getTime() - tzoffset).toISOString().slice(0, 16);
+    if (Number.isNaN(date.getTime())) return "";
+    return format(date, "yyyy-MM-dd'T'HH:mm");
   } catch {
     return "";
   }

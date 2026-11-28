@@ -1,6 +1,7 @@
 "use server";
 import "server-only";
 
+import { logAuditEvent } from "@/lib/audit-logger";
 import { ensureAdmin } from "@/lib/auth-utils";
 import { allocateDocumentNumber } from "@/lib/document-numbering";
 import { getAdminDb } from "@/lib/firebase-admin";
@@ -52,6 +53,16 @@ export async function issueDocumentNumberAction(input: {
       memberName,
       channel: "print",
       issuedBy: { uid: user.uid, email: user.email || undefined },
+    });
+
+    await logAuditEvent({
+      action: "issue_document_number",
+      targetCollection: "document_numbers",
+      targetId: record.id,
+      siteId,
+      details: `Издаден документ № ${record.number} (${input.documentKey}) за ${memberName}`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
     });
 
     return { success: true, data: record };

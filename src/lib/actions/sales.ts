@@ -52,12 +52,39 @@ export async function createSaleAction(
       };
     }
 
-    const data = validatedFields.data;
+    const rawData = validatedFields.data;
+    const computedTotal =
+      rawData.items && rawData.items.length > 0
+        ? Math.round(
+            rawData.items.reduce(
+              (sum, item) =>
+                sum + (Number(item.price) || 0) * (Number(item.quantity) || 0),
+              0
+            ) * 100
+          ) / 100
+        : Math.round((Number(rawData.totalAmount) || 0) * 100) / 100;
+    const data = { ...rawData, totalAmount: computedTotal };
 
     const newSaleId: string = await writeWithFallback(async (db) => {
       const newSaleRef = db.collection("sales").doc();
       await db.runTransaction(async (transaction) => {
-        // 1. Perform all reads first
+        // 1. Perform all reads first (including receipt counter)
+        const saleSiteId = data.siteId || "bkgalabovo";
+        const saleYearStr = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Europe/Sofia",
+          year: "numeric",
+        }).format(new Date(data.saleDate));
+        const receiptCounterRef = db
+          .collection("document_counters")
+          .doc(`receipts__${saleSiteId}__${saleYearStr}`);
+        const receiptCounterSnap = await transaction.get(receiptCounterRef);
+        const nextReceiptSeq =
+          (receiptCounterSnap.exists
+            ? Number(receiptCounterSnap.data()?.lastNumber || 0)
+            : 0) + 1;
+        const receiptPrefix = saleSiteId === "recoveryzone" ? "RZ" : "BKG";
+        const receiptNumber = `${receiptPrefix}-${saleYearStr}-${String(nextReceiptSeq).padStart(4, "0")}`;
+
         const productUpdates = [];
         for (const item of data.items) {
           const productRef = db.collection("products").doc(item.productId);
@@ -81,9 +108,21 @@ export async function createSaleAction(
         }
 
         // 2. Perform all writes next
+        transaction.set(
+          receiptCounterRef,
+          {
+            siteId: saleSiteId,
+            year: Number(saleYearStr),
+            lastNumber: nextReceiptSeq,
+            updatedAt: new Date().toISOString(),
+          },
+          { merge: true }
+        );
+
         // a. Create the Sale record
         transaction.set(newSaleRef, {
           ...data,
+          receiptNumber,
           saleDate: Timestamp.fromDate(new Date(data.saleDate)),
           createdAt: FieldValue.serverTimestamp(),
           createdBy: { uid: user.uid, email: user.email },
@@ -169,6 +208,47 @@ export async function createSaleAction(
 /**
  * Updates an existing sale.
  */
+async function recalculateMembersLastPaymentDate(
+  adminDb: FirebaseFirestore.Firestore,
+  memberIds: string[]
+) {
+  const uniqueIds = Array.from(
+    new Set(memberIds.filter((id) => id && id !== "GUEST_EXTERNAL"))
+  );
+  for (const mId of uniqueIds) {
+    try {
+      const latestPaidSnap = await adminDb
+        .collection("sales")
+        .where("memberId", "==", mId)
+        .where("status", "==", "completed")
+        .orderBy("saleDate", "desc")
+        .limit(10)
+        .get();
+      const latestPaidDoc = latestPaidSnap.docs.find(
+        (d) => d.data().isPaid === true
+      );
+      const memberRef = adminDb.collection("members").doc(mId);
+      if (latestPaidDoc) {
+        const rawSaleDate = latestPaidDoc.data().saleDate;
+        const isoDate =
+          typeof rawSaleDate?.toDate === "function"
+            ? rawSaleDate.toDate().toISOString()
+            : typeof rawSaleDate === "string"
+              ? rawSaleDate
+              : new Date().toISOString();
+        await memberRef.update({ lastPaymentDate: isoDate });
+      } else {
+        await memberRef.update({ lastPaymentDate: FieldValue.delete() });
+      }
+    } catch (err) {
+      console.warn(
+        `[sales] Failed to recalculate lastPaymentDate for member ${mId}:`,
+        err
+      );
+    }
+  }
+}
+
 export async function updateSaleAction(
   id: string,
   idToken: string,
@@ -217,7 +297,18 @@ export async function updateSaleAction(
       };
     }
 
-    const data = validatedFields.data;
+    const rawData = validatedFields.data;
+    const computedTotal =
+      rawData.items && rawData.items.length > 0
+        ? Math.round(
+            rawData.items.reduce(
+              (sum, item) =>
+                sum + (Number(item.price) || 0) * (Number(item.quantity) || 0),
+              0
+            ) * 100
+          ) / 100
+        : Math.round((Number(rawData.totalAmount) || 0) * 100) / 100;
+    const data = { ...rawData, totalAmount: computedTotal };
 
     const dataToUpdate: Record<string, unknown> = { ...data };
     if (data.saleDate) {
@@ -467,7 +558,27 @@ export async function updateSaleAction(
           await attendanceBatch.commit();
         }
       }
+
+      if (targetMemberIds.length > 0) {
+        await recalculateMembersLastPaymentDate(adminDb, targetMemberIds);
+      }
     }
+
+    await logAuditEvent({
+      action: "update_sale",
+      targetCollection: "sales",
+      targetId: id,
+      siteId: (existingSale?.siteId as string) || "bkgalabovo",
+      details: `Редактирана продажба № ${id}: статус ${dataToUpdate.status || existingSale?.status}, платена: ${Boolean(dataToUpdate.isPaid)}, сума: ${dataToUpdate.totalAmount ?? existingSale?.totalAmount ?? 0} EUR`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+      metadata: {
+        previousAmount: existingSale?.totalAmount,
+        newAmount: dataToUpdate.totalAmount,
+        previousIsPaid: existingSale?.isPaid,
+        newIsPaid: dataToUpdate.isPaid,
+      },
+    });
 
     revalidatePath("/sales");
     revalidatePath(`/sales/${id}`);
@@ -632,9 +743,10 @@ export async function deleteSaleAction(
       }
     }
 
-    // 5. If this is a general service sale, unlink associated reservations and packages (do not delete them)
+    // 5. If this is a general or recovery service sale, unlink associated reservations and packages (do not delete them)
     if (
       deletedSaleData.type === "general_service" ||
+      deletedSaleData.type === "recovery_service" ||
       deletedSaleData.reservationId
     ) {
       const reservationId = deletedSaleData.reservationId;
@@ -702,6 +814,20 @@ export async function deleteSaleAction(
     });
 
     await historyBatch.commit();
+
+    // 7. Recalculate lastPaymentDate for affected member(s) if deleted sale was paid
+    if (deletedSaleData.isPaid) {
+      const affectedMemberIds: string[] = [
+        ...(Array.isArray(deletedSaleData.memberIdsForAttendance)
+          ? deletedSaleData.memberIdsForAttendance
+          : []),
+        ...(deletedSaleData.memberId ? [deletedSaleData.memberId] : []),
+        ...(deletedSaleData.memberIdForAttendance
+          ? [deletedSaleData.memberIdForAttendance]
+          : []),
+      ];
+      await recalculateMembersLastPaymentDate(adminDb, affectedMemberIds);
+    }
 
     // Audit log
     await logAuditEvent({
@@ -1026,6 +1152,17 @@ export async function createCampFeeSaleAction(
     };
 
     await saleRef.set(newSale);
+
+    await logAuditEvent({
+      action: "create_sale",
+      targetCollection: "sales",
+      targetId: saleRef.id,
+      siteId: newSale.siteId || "bkgalabovo",
+      details: `Регистрирана лагерна такса (продажба № ${saleRef.id}) за ${amount} EUR`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+      metadata: { amount, type: "camp_fee" },
+    });
 
     revalidatePath("/sales");
     revalidatePath("/club/team");

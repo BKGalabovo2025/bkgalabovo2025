@@ -57,11 +57,8 @@ export async function GET(request: Request) {
         continue;
       }
 
-      const baseUrl =
-        process.env.NEXT_PUBLIC_APP_URL ||
-        (process.env.NODE_ENV === "development"
-          ? "http://localhost:3000"
-          : "https://bkgalabovo2025.vercel.app");
+      const { getAppBaseUrl } = await import("@/lib/app-url");
+      const baseUrl = getAppBaseUrl();
 
       const coachIds = Array.from(
         new Set(tripsToRemind.map((t) => t.coachId).filter(Boolean) as string[])
@@ -87,6 +84,29 @@ export async function GET(request: Request) {
         const email = coachData.email;
         if (!email) continue;
 
+        const tripRef = adminDb.collection("business_trips").doc(trip.id);
+
+        // Idempotent lock inside a transaction so concurrent cron triggers cannot send duplicate emails
+        const lockAcquired = await adminDb.runTransaction(async (tx) => {
+          const freshSnap = await tx.get(tripRef);
+          if (!freshSnap.exists) return false;
+          const freshData = freshSnap.data() || {};
+          const freshLastSent = freshData.lastReminderSentAt
+            ? new Date(freshData.lastReminderSentAt)
+            : null;
+          if (freshLastSent && freshLastSent > sixDaysAgo) {
+            return false;
+          }
+          tx.update(tripRef, {
+            lastReminderSentAt: now.toISOString(),
+          });
+          return true;
+        });
+
+        if (!lockAcquired) {
+          continue;
+        }
+
         // Call our own /api/send-email endpoint using CRON_SECRET
         const response = await fetch(`${baseUrl}/api/send-email`, {
           method: "POST",
@@ -99,22 +119,19 @@ export async function GET(request: Request) {
             subject: `Напомняне: Неотчетена командировка "${trip.title}"`,
             template: "marketing", // Re-using marketing template for custom message
             data: {
+              siteId,
               memberName: trip.coachName || coachData.name,
-              messageText: `Здравейте, ${trip.coachName || coachData.name}.\n\nНапомняме Ви, че командировката "${trip.title}" до ${trip.destination} е приключила на ${new Date(trip.endDate).toLocaleDateString("bg-BG")}, но все още не е отчетена.\n\nМоля, влезте в системата и качете необходимите документи и разходи, за да приключите командировката.`,
+              messageText: `Здравейте, ${trip.coachName || coachData.name}.\n\nНапомняме Ви, че командировката "${trip.title}" до ${trip.destination} е приключила на ${new Date(trip.endDate).toLocaleDateString("bg-BG", { timeZone: "Europe/Sofia" })}, но все още не е отчетена.\n\nМоля, влезте в системата и качете необходимите документи и разходи, за да приключите командировката.`,
             },
           }),
         });
 
         if (response.ok) {
           emailsSent++;
-          await adminDb
-            .collection("business_trips")
-            .doc(trip.id)
-            .update({ lastReminderSentAt: now.toISOString() })
-            .catch((err) =>
-              console.warn("Failed to record lastReminderSentAt:", trip.id, err)
-            );
         } else {
+          await tripRef
+            .update({ lastReminderSentAt: trip.lastReminderSentAt || null })
+            .catch(() => {});
           console.error(
             "Failed to send reminder email for trip",
             trip.id,

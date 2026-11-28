@@ -28,6 +28,7 @@ interface ReservationDialogProviderProps {
   initialData?: Partial<ReservationFormValues>;
   onSave?: () => void;
   mode?: "courts" | "recovery";
+  defaultOpen?: boolean;
 }
 
 export const ReservationDialogProvider = ({
@@ -36,8 +37,9 @@ export const ReservationDialogProvider = ({
   initialData,
   onSave,
   mode,
+  defaultOpen = false,
 }: ReservationDialogProviderProps) => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(defaultOpen);
   const [searchTerm, setSearchTerm] = useState("");
   const [showMemberDropdown, setShowMemberDropdown] = useState(false);
   const [applyPaymentToPackage, setApplyPaymentToPackage] = useState(true);

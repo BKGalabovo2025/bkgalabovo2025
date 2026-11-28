@@ -50,6 +50,7 @@ async function findMatchingSaleForAttendee(
 
   for (const docSnap of byLabel.docs) {
     const sData = docSnap.data();
+    if (sData.isPaid !== true) continue;
     const targetIds =
       sData.memberIdsForAttendance ||
       (sData.memberIdForAttendance
@@ -72,6 +73,7 @@ async function findMatchingSaleForAttendee(
 
     for (const docSnap of byMonth.docs) {
       const sData = docSnap.data();
+      if (sData.isPaid !== true) continue;
       const targetIds =
         sData.memberIdsForAttendance ||
         (sData.memberIdForAttendance
@@ -118,6 +120,13 @@ export async function updateAttendeesAction(
       return {
         success: false,
         message: "Невалидни данни за събитието.",
+      };
+    }
+
+    if (eventData.isCancelled === true) {
+      return {
+        success: false,
+        message: "Не може да се отбелязват присъствия върху отменено събитие.",
       };
     }
 
@@ -181,15 +190,80 @@ export async function updateAttendeesAction(
       })
     );
 
-    const attendeeMemberIds = updatedAttendees.map((a) => a.memberId);
+    const finalAttendees = await db.runTransaction(
+      async (tx: FirebaseFirestore.Transaction) => {
+        const freshSnap = await tx.get(eventRef);
+        const freshList: Attendee[] = freshSnap.exists
+          ? (freshSnap.data()?.attendees as Attendee[]) || []
+          : [];
+        const byMemberId = new Map<string, Attendee>();
+        freshList.forEach((a) => {
+          if (a?.memberId) byMemberId.set(a.memberId, a);
+        });
+        updatedAttendees.forEach((a) => {
+          if (a?.memberId) {
+            const prev = byMemberId.get(a.memberId);
+            byMemberId.set(a.memberId, {
+              ...(prev || {}),
+              ...a,
+            });
+          }
+        });
+        const merged = Array.from(byMemberId.values()).filter(
+          (a) => a.attended
+        );
+        const mergedIds = merged.map((a) => a.memberId);
+        tx.update(eventRef, {
+          attendees: merged,
+          attendeeMemberIds: mergedIds,
+        });
+        return merged;
+      }
+    );
 
-    await eventRef.update({
-      attendees: updatedAttendees,
-      attendeeMemberIds,
-    });
+    // Bidirectional sync: if a planner_session is linked via scheduleEventId, sync training_attendance
+    try {
+      const linkedSessionsSnap = await db
+        .collection("planner_sessions")
+        .where("scheduleEventId", "==", eventId)
+        .get();
+
+      if (!linkedSessionsSnap.empty) {
+        const syncBatch = db.batch();
+        const eventSiteId = (eventData?.siteId as string) || "bkgalabovo";
+        const eventDateStr =
+          typeof eventData?.startDate === "string"
+            ? eventData.startDate
+            : nowIso;
+        linkedSessionsSnap.docs.forEach(
+          (sessionDoc: FirebaseFirestore.QueryDocumentSnapshot) => {
+            updatedAttendees.forEach((att) => {
+              const attRef = db
+                .collection("training_attendance")
+                .doc(`${sessionDoc.id}_${att.memberId}`);
+              syncBatch.set(
+                attRef,
+                {
+                  sessionId: sessionDoc.id,
+                  siteId: eventSiteId,
+                  memberId: att.memberId,
+                  date: eventDateStr,
+                  attended: Boolean(att.attended),
+                  updatedAt: nowIso,
+                },
+                { merge: true }
+              );
+            });
+          }
+        );
+        await syncBatch.commit();
+      }
+    } catch (syncErr) {
+      console.warn("Planner attendance sync warning:", syncErr);
+    }
 
     invalidateClubScheduleCaches();
-    return { success: true, updatedAttendees };
+    return { success: true, updatedAttendees: finalAttendees };
   } catch (error) {
     console.error("Error in updateAttendeesAction:", error);
     return {

@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint . --cache",
     "lint:css": "stylelint \"src/**/*.css\" --config stylelint.config.cjs",

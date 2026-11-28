@@ -27,15 +27,9 @@ const isRecoveryItem = (itemName: string | undefined): boolean => {
   return /recovery|възстанов|сауна|масаж|ледена|физио/i.test(itemName);
 };
 
-const isShopItem = (itemName: string | undefined): boolean => {
-  if (!itemName) return false;
-  return /перо|пера|ракета|грип|наплитане|сок|вода|енергийна|екстра|малка/i.test(
-    itemName
-  );
-};
-
 const formatTrendDate = (date: Date): string => {
   return date.toLocaleDateString("bg-BG", {
+    timeZone: "Europe/Sofia",
     day: "2-digit",
     month: "2-digit",
   });
@@ -46,15 +40,13 @@ function buildDailyRevenueTrend(sales: Sale[], days = 30): DailyRevenueTrend[] {
   const dailyTrendMap = new Map<string, number>();
 
   for (let i = days - 1; i >= 0; i -= 1) {
-    const day = new Date(now);
-    day.setDate(now.getDate() - i);
-    day.setHours(0, 0, 0, 0);
+    const day = new Date(now.getTime() - i * 24 * 60 * 60 * 1000);
     dailyTrendMap.set(formatTrendDate(day), 0);
   }
 
   sales.forEach((sale) => {
     const saleDate = new Date(sale.saleDate);
-    saleDate.setHours(0, 0, 0, 0);
+    if (Number.isNaN(saleDate.getTime())) return;
     const dateStr = formatTrendDate(saleDate);
     if (dailyTrendMap.has(dateStr)) {
       dailyTrendMap.set(
@@ -70,6 +62,11 @@ function buildDailyRevenueTrend(sales: Sale[], days = 30): DailyRevenueTrend[] {
   }));
 }
 
+import {
+  classifySaleRevenueCategory,
+  roundCurrency,
+} from "@/lib/sale-predicates";
+
 function calculateRevenueCategories(
   sales: Sale[],
   activeBranch: string
@@ -80,17 +77,20 @@ function calculateRevenueCategories(
 
   sales.forEach((sale) => {
     const amount = sale.totalAmount || 0;
+    const category = classifySaleRevenueCategory(sale);
 
-    const hasRecoveryItem = sale.items?.some((item) =>
-      isRecoveryItem(item.name)
-    );
-    if (hasRecoveryItem) {
+    if (category === "recovery") {
       recoveryRevenue += amount;
       return;
     }
-
-    const hasShopItem = sale.items?.some((item) => isShopItem(item.name));
-    if (hasShopItem) {
+    if (category === "shop") {
+      const hasLegacyRecovery = sale.items?.some((item) =>
+        isRecoveryItem(item.name)
+      );
+      if (hasLegacyRecovery) {
+        recoveryRevenue += amount;
+        return;
+      }
       shopRevenue += amount;
       return;
     }
@@ -102,7 +102,7 @@ function calculateRevenueCategories(
   const categories: CategoryRevenue[] = [
     {
       name: "Възстановяване",
-      value: Math.round(recoveryRevenue * 100) / 100,
+      value: roundCurrency(recoveryRevenue),
       color: isRecoveryZone
         ? DEFAULT_CATEGORY_COLORS.recoveryZoneRecovery
         : DEFAULT_CATEGORY_COLORS.recovery,

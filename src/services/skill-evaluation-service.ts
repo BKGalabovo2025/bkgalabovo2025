@@ -13,7 +13,8 @@ import { getMemberById, updateMember } from "./member-service";
 function calculatePoints(
   attendancesCount: number,
   beepTests: BeepTestResult[],
-  assessments: MemberAssessment[]
+  assessments: MemberAssessment[],
+  shadowSessionsCount = 0
 ): number {
   let score = attendancesCount;
   if (beepTests.length > 0) {
@@ -21,6 +22,7 @@ function calculatePoints(
     score += highestLevel * 10;
   }
   score += assessments.length * 5;
+  score += shadowSessionsCount * 3;
   return score;
 }
 
@@ -39,7 +41,8 @@ export async function evaluateMemberSkillLevelFromData(
   memberId: string,
   attendances: SessionAttendance[],
   beepTests: BeepTestResult[],
-  assessments: MemberAssessment[]
+  assessments: MemberAssessment[],
+  shadowSessionsCount = 0
 ): Promise<void> {
   const member = await getMemberById(memberId);
   if (!member) return;
@@ -47,7 +50,8 @@ export async function evaluateMemberSkillLevelFromData(
   if (
     attendances.length === 0 &&
     beepTests.length === 0 &&
-    assessments.length === 0
+    assessments.length === 0 &&
+    shadowSessionsCount === 0
   ) {
     if (!member.skillLevel) {
       await updateMember(memberId, {
@@ -58,7 +62,12 @@ export async function evaluateMemberSkillLevelFromData(
     return;
   }
 
-  const points = calculatePoints(attendances.length, beepTests, assessments);
+  const points = calculatePoints(
+    attendances.length,
+    beepTests,
+    assessments,
+    shadowSessionsCount
+  );
   const newSkillLevel = determineSkillLevel(points);
 
   if (
@@ -85,7 +94,7 @@ export async function evaluateMemberSkillLevel(
   const siteId = getSiteConfig().id;
   const db = getDb();
 
-  const [attSnap, beepSnap, assessSnap] = await Promise.all([
+  const [attSnap, beepSnap, assessSnap, shadowSnap] = await Promise.all([
     getDocs(
       query(
         collection(db, "training_attendance"),
@@ -107,6 +116,13 @@ export async function evaluateMemberSkillLevel(
         where("memberId", "==", memberId)
       )
     ),
+    getDocs(
+      query(
+        collection(db, "member_shadow_analytics"),
+        where("siteId", "==", siteId),
+        where("memberId", "==", memberId)
+      )
+    ),
   ]);
 
   const attendances = attSnap.docs.map((d) => d.data() as SessionAttendance);
@@ -117,6 +133,7 @@ export async function evaluateMemberSkillLevel(
     memberId,
     attendances,
     beepTests,
-    assessments
+    assessments,
+    shadowSnap.size
   );
 }

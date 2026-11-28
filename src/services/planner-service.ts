@@ -2,6 +2,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDoc,
   getDocs,
   orderBy,
   query,
@@ -182,6 +183,46 @@ export const plannerService = {
       });
     });
     await batch.commit();
+
+    // Bidirectional sync: if this planner_session is linked to a schedule event, mirror attendance to events.attendees
+    try {
+      const sessionSnap = await getDoc(doc(db, SESSIONS_COLLECTION, sessionId));
+      const scheduleEventId = sessionSnap.exists()
+        ? (sessionSnap.data()?.scheduleEventId as string | undefined)
+        : undefined;
+      if (scheduleEventId) {
+        const eventRef = doc(db, "events", scheduleEventId);
+        const eventSnap = await getDoc(eventRef);
+        if (eventSnap.exists()) {
+          const existingAttendees: Array<Record<string, unknown>> =
+            eventSnap.data()?.attendees || [];
+          const byMemberId = new Map<string, Record<string, unknown>>();
+          existingAttendees.forEach((a) => {
+            if (typeof a.memberId === "string") {
+              byMemberId.set(a.memberId, a);
+            }
+          });
+          attendanceData.forEach((att) => {
+            const prev = byMemberId.get(att.memberId) || {};
+            byMemberId.set(att.memberId, {
+              ...prev,
+              memberId: att.memberId,
+              name: (prev.name as string) || att.memberId,
+              attended: true,
+            });
+          });
+          const mergedAttendees = Array.from(byMemberId.values()).filter(
+            (a) => a.attended
+          );
+          await updateDoc(eventRef, {
+            attendees: mergedAttendees,
+            attendeeMemberIds: mergedAttendees.map((a) => a.memberId),
+          });
+        }
+      }
+    } catch (syncErr) {
+      console.warn("Schedule event attendance sync warning:", syncErr);
+    }
 
     // Auto-evaluate skill levels asynchronously.
     // We pass data directly to avoid circular import chains.

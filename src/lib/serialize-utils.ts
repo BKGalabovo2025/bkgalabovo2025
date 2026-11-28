@@ -1,3 +1,5 @@
+import { getSofiaDateString } from "@/lib/sofia-date";
+
 /**
  * serialize-utils.ts
  * ==================
@@ -65,21 +67,18 @@ export function formatDobString(val: unknown): string {
       "toDate" in val &&
       typeof (val as { toDate: () => Date }).toDate === "function"
     ) {
-      return (val as { toDate: () => Date })
-        .toDate()
-        .toISOString()
-        .split("T")[0];
+      return getSofiaDateString((val as { toDate: () => Date }).toDate());
     }
     if (
       "_seconds" in val &&
       typeof (val as { _seconds: unknown })._seconds === "number"
     ) {
       const sec = (val as { _seconds: number })._seconds;
-      return new Date(sec * 1000).toISOString().split("T")[0];
+      return getSofiaDateString(new Date(sec * 1000));
     }
   }
   if (val instanceof Date) {
-    return val.toISOString().split("T")[0];
+    return getSofiaDateString(val);
   }
   return String(val);
 }

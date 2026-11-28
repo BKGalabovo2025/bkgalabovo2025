@@ -137,10 +137,12 @@ export async function generateCertificateAiBackgroundBatchAction(
     const user = await ensureAdminWithSite(undefined, siteId);
     const userEmail = user.email || "admin";
 
+    const safeCount = Math.min(4, Math.max(1, Math.floor(count || 3)));
+
     const results = await generateCertificateAiBackgroundBatch({
       prompt,
       orientation,
-      count,
+      count: safeCount,
       batchOffset,
       provider,
     });

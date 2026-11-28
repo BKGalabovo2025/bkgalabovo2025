@@ -1,13 +1,49 @@
 // src/app/(protected)/finances/prices/page.tsx
 export const dynamic = "force-dynamic";
 
+import { cookies } from "next/headers";
+
 import { PageHeader } from "@/components/layout/page-header";
-import { getAllPrices } from "@/services/price-service";
+import { getSiteConfig } from "@/config/sites";
+import { getAdminDb } from "@/lib/firebase-admin";
+import { Price } from "@/types/index";
 
 import { PricesClientPage } from "./client-page";
 
+async function getServerPrices(): Promise<Price[]> {
+  const cookieStore = await cookies();
+  const activeBranch =
+    cookieStore.get("activeBranch")?.value ||
+    getSiteConfig().id ||
+    "bkgalabovo";
+  const adminDb = getAdminDb();
+
+  let queryRef: FirebaseFirestore.Query = adminDb.collection("prices");
+  if (activeBranch && activeBranch !== "all") {
+    queryRef = queryRef.where("siteId", "==", activeBranch);
+  }
+
+  const snap = await queryRef.get();
+  const prices: Price[] = snap.docs.map((doc) => {
+    const data = doc.data() || {};
+    return {
+      id: doc.id,
+      name: data.name || "Няма име",
+      description: data.description || "",
+      value: typeof data.value === "number" ? data.value : 0,
+      currency: data.currency || "EUR",
+      isActive: typeof data.isActive === "boolean" ? data.isActive : true,
+      updatedAt: data.updatedAt || new Date().toISOString(),
+      updatedBy: data.updatedBy || { userId: "system", userName: "System" },
+      siteId: data.siteId || activeBranch || "bkgalabovo",
+    };
+  });
+
+  return prices.sort((a, b) => a.name.localeCompare(b.name, "bg"));
+}
+
 export default async function PricesPage() {
-  const prices = await getAllPrices();
+  const prices = await getServerPrices();
 
   return (
     <div className="space-y-8 pb-12 duration-500 animate-in fade-in">

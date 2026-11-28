@@ -449,6 +449,16 @@ export function TournamentDetailsProvider({
   };
 
   const handleDeleteEntry = async (entryId: string) => {
+    const hasLinkedMatches = matches.some(
+      (m) => m.player1EntryId === entryId || m.player2EntryId === entryId
+    );
+    if (hasLinkedMatches) {
+      toast.error(
+        "Участникът не може да бъде изтрит, защото вече има генерирани мачове с него."
+      );
+      return;
+    }
+
     if (
       !(await confirmDialog(
         "Сигурни ли сте, че искате да изтриете този участник от турнира?"
@@ -460,8 +470,8 @@ export function TournamentDetailsProvider({
       await tournamentService.deleteTournamentEntry(entryId);
       toast.success("Участникът е премахнат.");
       setEntries((prev) => prev.filter((e) => e.id !== entryId));
-    } catch {
-      toast.error("Грешка при изтриване");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Грешка при изтриване");
     }
   };
 
@@ -495,10 +505,24 @@ export function TournamentDetailsProvider({
     winnerEntryId: string
   ) => {
     try {
-      await tournamentService.updateMatchScore(matchId, {
+      const savePromise = tournamentService.updateMatchScore(matchId, {
         score,
         winnerEntryId,
       });
+
+      if (typeof navigator !== "undefined" && !navigator.onLine) {
+        await Promise.race([
+          savePromise,
+          new Promise((resolve) => setTimeout(resolve, 1200)),
+        ]);
+        toast.info(
+          "Резултатът е записан офлайн и ще се синхронизира автоматично при връзка."
+        );
+        setSelectedMatch(null);
+        return;
+      }
+
+      await savePromise;
       toast.success("Резултатът е записан!");
       setSelectedMatch(null);
       await loadData();

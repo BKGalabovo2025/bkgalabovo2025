@@ -12,6 +12,53 @@ import { serverCache } from "@/lib/server-cache";
 import { getRevenueTrendData } from "@/services/dashboard-service";
 import { Member, Reminder, Sale, ScheduleEvent } from "@/types";
 
+function getSofiaDayContext(now: Date) {
+  const wallParts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Sofia",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  }).formatToParts(now);
+  const wp = (type: string) =>
+    Number(wallParts.find((p) => p.type === type)?.value || "0");
+  const year = wp("year");
+  const month = wp("month");
+  const day = wp("day");
+  const hour = wp("hour") === 24 ? 0 : wp("hour");
+
+  const sofiaAsUtcMs = Date.UTC(
+    year,
+    month - 1,
+    day,
+    hour,
+    wp("minute"),
+    wp("second")
+  );
+  const offsetMs = sofiaAsUtcMs - now.getTime();
+
+  const startOfDay = new Date(
+    Date.UTC(year, month - 1, day, 0, 0, 0, 0) - offsetMs
+  );
+  const endOfDay = new Date(
+    Date.UTC(year, month - 1, day, 23, 59, 59, 999) - offsetMs
+  );
+  const todayKey = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+  const startOfMonth = new Date(
+    Date.UTC(year, month - 1, 1, 0, 0, 0, 0) - offsetMs
+  );
+  const prevMonthYear = month === 1 ? year - 1 : year;
+  const prevMonthIdx = month === 1 ? 11 : month - 2;
+  const startOfPrevMonth = new Date(
+    Date.UTC(prevMonthYear, prevMonthIdx, 1, 0, 0, 0, 0) - offsetMs
+  );
+
+  return { startOfDay, endOfDay, todayKey, startOfMonth, startOfPrevMonth };
+}
+
 function snapToData<T>(doc: admin.firestore.QueryDocumentSnapshot): T {
   const data = doc.data();
   const convertTimestamps = (val: any): any => {
@@ -121,28 +168,13 @@ export async function getDashboardDataServerAction(activeBranch: string) {
     const adminDb = getAdminDb();
     const now = new Date();
 
-    // Date ranges
-    const startOfDay = new Date(
-      now.getFullYear(),
-      now.getMonth(),
-      now.getDate()
-    );
-    const endOfDay = new Date(
-      now.getFullYear(),
-      now.getMonth(),
-      now.getDate(),
-      23,
-      59,
-      59
-    );
-    const thirtyDaysAgo = new Date(now);
-    thirtyDaysAgo.setDate(now.getDate() - 30);
-    const sixtyDaysAgo = new Date(now);
-    sixtyDaysAgo.setDate(now.getDate() - 60);
+    // Date ranges in Europe/Sofia timezone
+    const { startOfDay, endOfDay, todayKey, startOfMonth, startOfPrevMonth } =
+      getSofiaDayContext(now);
+    const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+    const sixtyDaysAgo = new Date(now.getTime() - 60 * 24 * 60 * 60 * 1000);
     const sixMonthsAgo = new Date(now);
-    sixMonthsAgo.setMonth(now.getMonth() - 6);
-    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-    const startOfPrevMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+    sixMonthsAgo.setUTCMonth(sixMonthsAgo.getUTCMonth() - 6);
 
     const startStr = startOfDay.toISOString();
     const endStr = endOfDay.toISOString();
@@ -150,7 +182,6 @@ export async function getDashboardDataServerAction(activeBranch: string) {
     const sixtyDaysAgoStr = sixtyDaysAgo.toISOString();
 
     // Cache key: per branch + per day (stats are stable within a day)
-    const todayKey = startOfDay.toISOString().slice(0, 10);
     const cacheKey = `dashboard:${activeBranch}:${todayKey}`;
     const TTL_MS = 15 * 60 * 1000; // 15 minutes — reduces repeat reads and saves Firebase Quota
 
@@ -207,15 +238,36 @@ export async function getDashboardDataServerAction(activeBranch: string) {
 
       async () => {
         const fetchDashboardRaw = async () => {
-          // Base collection references
-          const siteFilter = activeBranch && activeBranch !== "bkgalabovo";
+          // Base collection references (strictly tenant-isolated)
+          const isRecoveryBranch = activeBranch === "recoveryzone";
 
           const col = (name: string): admin.firestore.Query => {
             const ref = adminDb.collection(name);
-            if (name === "members" || name === "families") {
-              return ref;
+            if (name === "members") {
+              return isRecoveryBranch
+                ? ref.where("isRecoveryMember", "==", true)
+                : ref;
             }
-            return siteFilter ? ref.where("siteId", "==", activeBranch) : ref;
+            if (name === "families") {
+              return isRecoveryBranch
+                ? ref.where("siteId", "==", "recoveryzone")
+                : ref;
+            }
+            return isRecoveryBranch
+              ? ref.where("siteId", "==", "recoveryzone")
+              : ref;
+          };
+
+          const belongsToActiveBranch = (doc: unknown): boolean => {
+            if (!doc || typeof doc !== "object") return false;
+            const rawSiteId = (doc as { siteId?: unknown }).siteId;
+            const docSiteId =
+              typeof rawSiteId === "string" && rawSiteId.trim() !== ""
+                ? rawSiteId
+                : "bkgalabovo";
+            return isRecoveryBranch
+              ? docSiteId === "recoveryzone"
+              : docSiteId !== "recoveryzone";
           };
 
           // в”Ђв”Ђ AGGREGATION QUERIES (count only вЂ” each costs 1 read) в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
@@ -272,8 +324,12 @@ export async function getDashboardDataServerAction(activeBranch: string) {
             // Last 5 sales for the "Recent Sales" widget
             col("sales").orderBy("saleDate", "desc").limit(5).get(),
 
-            // Up to 6 months of completed+paid sales for revenue stats & chart (bounded to save reads)
-            col("sales").where("status", "==", "completed").limit(150).get(),
+            // All completed sales in the last 6 months (uses composite index status + saleDate)
+            col("sales")
+              .where("status", "==", "completed")
+              .where("saleDate", ">=", sixMonthsAgo.toISOString())
+              .orderBy("saleDate", "asc")
+              .get(),
 
             // Active members (needed for overdue reminder generation)
             col("members").where("status", "==", "active").limit(150).get(),
@@ -307,33 +363,38 @@ export async function getDashboardDataServerAction(activeBranch: string) {
               .get(),
           ]);
 
-          // Map documents
-          const recentSales = recentSalesSnap.docs.map((d) =>
-            snapToData<Sale>(d)
-          );
+          // Map documents & enforce strict branch isolation
+          const recentSales = recentSalesSnap.docs
+            .map((d) => snapToData<Sale>(d))
+            .filter((s) => belongsToActiveBranch(s));
           const salesFor6Months = salesFor6MonthsSnap.docs
             .map((d) => snapToData<Sale>(d))
-            .filter((s): s is Sale => s !== null)
+            .filter((s): s is Sale => s !== null && belongsToActiveBranch(s))
             .filter((s) => new Date(s.saleDate) >= sixMonthsAgo)
             .sort(
               (a, b) =>
                 new Date(b.saleDate).getTime() - new Date(a.saleDate).getTime()
             );
-          const activeMembers = activeMembersSnap.docs.map((d) =>
-            snapToData<Member>(d)
-          );
-          const unpaidSales = activeSubsSnap.docs.map((d) =>
-            snapToData<Sale>(d)
-          );
-          const events = eventsSnap.docs.map((d) =>
-            snapToData<ScheduleEvent>(d)
-          );
-          const reservations = reservationsSnap.docs.map((d) =>
-            snapToData<any>(d)
-          );
-          const recentTrainings = recentTrainingsSnap.docs.map((d) =>
-            snapToData<ScheduleEvent>(d)
-          );
+          const activeMembers = activeMembersSnap.docs
+            .map((d) => snapToData<Member>(d))
+            .filter((m) =>
+              isRecoveryBranch
+                ? Boolean(m.isRecoveryMember)
+                : (m.siteId || "bkgalabovo") !== "recoveryzone" ||
+                  Boolean(m.isClubMember)
+            );
+          const unpaidSales = activeSubsSnap.docs
+            .map((d) => snapToData<Sale>(d))
+            .filter((s) => belongsToActiveBranch(s));
+          const events = eventsSnap.docs
+            .map((d) => snapToData<ScheduleEvent>(d))
+            .filter((e) => belongsToActiveBranch(e) && !e.isCancelled);
+          const reservations = reservationsSnap.docs
+            .map((d) => snapToData<any>(d))
+            .filter((r) => belongsToActiveBranch(r));
+          const recentTrainings = recentTrainingsSnap.docs
+            .map((d) => snapToData<ScheduleEvent>(d))
+            .filter((e) => belongsToActiveBranch(e) && !e.isCancelled);
 
           // Sort events by start date
           const sortedEvents = [...events].sort(
@@ -363,7 +424,9 @@ export async function getDashboardDataServerAction(activeBranch: string) {
           ).length;
           const todayCourtCount = reservations.filter((r) => r.courtId).length;
 
-          const allProducts = productsSnap.docs.map((d) => snapToData<any>(d));
+          const allProducts = productsSnap.docs
+            .map((d) => snapToData<any>(d))
+            .filter((p) => belongsToActiveBranch(p));
 
           // Low-stock products (client-side filter вЂ” products collection is small)
           const lowStockProducts = allProducts.filter((p) => {
@@ -415,10 +478,11 @@ export async function getDashboardDataServerAction(activeBranch: string) {
             .filter(
               (s) =>
                 s.isPaid === true &&
-                s.type === "general_service" &&
-                s.items?.some((i) =>
-                  i.productId?.startsWith("recovery_session_")
-                )
+                (s.type === "recovery_service" ||
+                  (s.type === "general_service" &&
+                    s.items?.some((i) =>
+                      i.productId?.startsWith("recovery_session_")
+                    )))
             )
             .reduce((sum, s) => sum + (s.totalAmount || 0), 0);
 
@@ -492,18 +556,24 @@ export async function getDashboardDataServerAction(activeBranch: string) {
             .get()
             .then((s) => s.data().count);
 
+          const salesLast30DaysList = salesFor6Months.filter(
+            (s) =>
+              new Date(s.saleDate) >= thirtyDaysAgo && s.type !== "camp_fee"
+          );
+          const revenueLast30Days = calcRevenue(salesLast30DaysList);
+
           const stats = {
             totalMembers: tMem,
             activeMembersCount: aMem,
             totalRevenue,
             unpaidSales: unpaidSalesCount.data().count,
-            revenueLast30Days: revenueCurrentMonth,
+            revenueLast30Days,
             revenueCurrentMonth,
             revenueChange,
             newMembersCount: newMemThis,
             newMembersLast30Days: newMemThis,
             newMembersChange,
-            salesLast30Days: salesCountCurrentMonth,
+            salesLast30Days: salesLast30DaysList.length,
             salesChange,
             lowStockCount: lowStockProducts.length,
             lowStockProducts: lowStockProducts.map((p) => ({

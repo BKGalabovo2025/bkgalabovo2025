@@ -11,16 +11,11 @@ import {
 
 import { getSiteConfig } from "@/config/sites";
 import {
-  BlockedSlot,
   ClientPackage,
   ClubService,
-  GeneralService,
-  InventoryEvent,
   Member,
   Price,
   PriceHistory,
-  Product,
-  Reservation,
   Sale,
   ScheduleEvent,
 } from "@/types";
@@ -46,7 +41,11 @@ function createConverter<T>(
           cleanData[k] = v;
         }
       }
-      return { ...cleanData, siteId: getSiteConfig().id };
+      const resolvedSiteId =
+        typeof cleanData.siteId === "string" && cleanData.siteId.trim() !== ""
+          ? cleanData.siteId
+          : getSiteConfig().id;
+      return { ...cleanData, siteId: resolvedSiteId };
     },
     fromFirestore: (snapshot, options) => {
       const data = snapshot.data(options) || {};
@@ -70,17 +69,11 @@ const saleConverter = createConverter<Sale>();
 
 const clubServiceConverter = createConverter<ClubService>();
 
-const productConverter = createConverter<Product>();
-
-const inventoryEventConverter = createConverter<InventoryEvent>();
-
 const tournamentConverter = createConverter<Tournament>();
 
 const entryConverter = createConverter<TournamentEntry>();
 
 const matchConverter = createConverter<Match>();
-
-const generalServiceConverter = createConverter<GeneralService>();
 
 const memberAssessmentConverter = createConverter<MemberAssessment>();
 
@@ -149,10 +142,6 @@ const eventConverter = createConverter<ScheduleEvent>();
 
 const clientPackageConverter = createConverter<ClientPackage>("recoveryzone");
 
-const reservationConverter = createConverter<Reservation>();
-
-const blockedSlotConverter = createConverter<BlockedSlot>();
-
 const signedDeclarationConverter = createConverter<SignedDeclaration>();
 
 const documentRequestConverter = createConverter<DocumentRequest>();
@@ -170,25 +159,11 @@ export const getSalesCollection = () =>
 export const getClubServicesCollection = () =>
   collection(getDb(), "clubServices").withConverter(clubServiceConverter);
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const getProductsCollection = () =>
-  collection(getDb(), "products").withConverter(productConverter);
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const getTournamentCollection = () =>
-  collection(getDb(), "tournaments").withConverter(tournamentConverter);
-
 export const getTournamentEntriesCollection = () =>
   collection(getDb(), "tournament_entries").withConverter(entryConverter);
 
 export const getTournamentMatchesCollection = () =>
   collection(getDb(), "tournament_matches").withConverter(matchConverter);
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const getInventoryEventsCollection = () =>
-  collection(getDb(), "inventory_events").withConverter(
-    inventoryEventConverter
-  );
 
 export const getEventsCollection = () =>
   collection(getDb(), "events").withConverter(eventConverter);
@@ -198,17 +173,6 @@ export const getTournamentsCollection = () =>
 
 const getClientPackagesCollection = () =>
   collection(getDb(), "client_packages").withConverter(clientPackageConverter);
-
-const getGeneralServicesCollection = () =>
-  collection(getDb(), "clubGeneralServices").withConverter(
-    generalServiceConverter
-  );
-
-const getReservationsCollection = () =>
-  collection(getDb(), "reservations").withConverter(reservationConverter);
-
-const getBlockedSlotsCollection = () =>
-  collection(getDb(), "blockedSlots").withConverter(blockedSlotConverter);
 
 const getSignedDeclarationsCollection = () =>
   collection(getDb(), "member_declarations").withConverter(
@@ -230,14 +194,6 @@ function createSiteQuery<T, D extends DocumentData>(
 export const getMembersQuery = () => createSiteQuery(getMembersCollection());
 
 export const getSalesQuery = () => createSiteQuery(getSalesCollection());
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const getClubServicesQuery = () => createSiteQuery(getClubServicesCollection());
-
-// export const getProductsQuery = () => createSiteQuery(getProductsCollection());
-
-// export const getInventoryEventsQuery = () =>
-//   createSiteQuery(getInventoryEventsCollection());
 
 export const getEventsQuery = () => createSiteQuery(getEventsCollection());
 
@@ -337,10 +293,6 @@ export const getClientPackagesQuery = (memberId?: string) => {
   return q;
 };
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const getGeneralServicesQuery = () =>
-  createSiteQuery(getGeneralServicesCollection());
-
 // ================= MEMBER ASSESSMENTS =================
 export const getMemberAssessmentsCollection = () =>
   collection(getDb(), "member_assessments").withConverter(
@@ -350,14 +302,11 @@ export const getMemberAssessmentsCollection = () =>
 export const getMemberAssessmentsQuery = () =>
   createSiteQuery(getMemberAssessmentsCollection());
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const getReservationsQuery = () => createSiteQuery(getReservationsCollection());
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const getBlockedSlotsQuery = () => createSiteQuery(getBlockedSlotsCollection());
-
 export const getSignedDeclarationsQuery = (memberId?: string) => {
-  let q = query(getSignedDeclarationsCollection());
+  let q = query(
+    getSignedDeclarationsCollection(),
+    where("siteId", "==", getSiteConfig().id)
+  );
   if (memberId) {
     q = query(q, where("memberId", "==", memberId));
   }
@@ -378,6 +327,7 @@ export const getMemberDocumentRequestsQuery = (memberId?: string) => {
   if (memberId) {
     q = query(
       getDocumentRequestsCollection(),
+      where("siteId", "==", getSiteConfig().id),
       where("memberId", "==", memberId),
       orderBy("createdAt", "desc")
     );

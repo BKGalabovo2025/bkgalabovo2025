@@ -286,13 +286,22 @@ export async function POST(request: Request) {
       auth: { user, pass },
     });
 
+    const mailSiteId = (data as { siteId?: string })?.siteId;
+    const isRecoverySite = mailSiteId === "recoveryzone";
+    const senderLabel = isRecoverySite
+      ? 'Администратор "Recovery Zone by ZM"'
+      : 'Администратор "Бадминтон Клуб Гълъбово"';
+    const bccAddress = isRecoverySite
+      ? process.env.RECOVERY_ARCHIVE_EMAIL?.trim() || undefined
+      : process.env.ADMIN_ARCHIVE_EMAIL || "bkgalabovo2014@gmail.com";
+
     await transporter.sendMail({
       from: {
-        name: 'Администратор "Бадминтон Клуб Гълъбово"',
+        name: senderLabel,
         address: user,
       },
       to,
-      bcc: process.env.ADMIN_ARCHIVE_EMAIL || "bkgalabovo2014@gmail.com",
+      ...(bccAddress ? { bcc: bccAddress } : {}),
       subject,
       html,
       text,

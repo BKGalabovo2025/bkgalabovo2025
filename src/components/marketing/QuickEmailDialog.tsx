@@ -66,22 +66,38 @@ export function QuickEmailDialog({
   // Personalize message for preview
   const getPersonalizedText = (text: string, r?: MarketingRecipient | null) => {
     if (!r) return text;
+    const baseUrl =
+      typeof window !== "undefined"
+        ? window.location.origin
+        : process.env.NEXT_PUBLIC_APP_URL || "";
+    const todayBg = new Date().toLocaleDateString("bg-BG", {
+      timeZone: "Europe/Sofia",
+    });
+    const feedbackUrl = baseUrl
+      ? `${baseUrl}/${senderProfile === "recoveryzone" ? "recovery-zone/reviews" : "club/reviews"}`
+      : senderProfile === "recoveryzone"
+        ? "/recovery-zone/reviews"
+        : "/club/reviews";
+    const portalUrl = baseUrl
+      ? `${baseUrl}/${senderProfile === "recoveryzone" ? "recovery-zone" : "club"}`
+      : senderProfile === "recoveryzone"
+        ? "/recovery-zone"
+        : "/club";
+
     return text
       .replace(/{ИМЕ}/g, r.name)
       .replace(/{ДЕТЕ}/g, r.childName || r.name)
-      .replace(/{СЪБИТИЕ}/g, "Клубно събитие")
-      .replace(/{ДАТА}/g, new Date().toLocaleDateString("bg-BG"))
-      .replace(/{ЧАС}/g, "18:00 ч.")
+      .replace(/{СЪБИТИЕ}/g, subject.trim() || "предстоящото събитие")
+      .replace(/{ДАТА}/g, todayBg)
+      .replace(/{ЧАС}/g, "по график")
       .replace(
         /{ЛОКАЦИЯ}/g,
         senderProfile === "recoveryzone"
           ? "Спортна зала „Енергетик“ - Recovery Zone by ZM"
           : 'Спортна зала „Енергетик"'
       )
-      .replace(
-        /{ЛИНК_АНКЕТА}/g,
-        "https://bkgalabovo2025.vercel.app/feedback/sample"
-      );
+      .replace(/{ЛИНК_АНКЕТА}/g, feedbackUrl)
+      .replace(/{ЛИНК}/g, portalUrl);
   };
 
   useEffect(() => {

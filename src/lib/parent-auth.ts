@@ -140,11 +140,21 @@ export async function clearParentSession(): Promise<void> {
 }
 
 /**
- * Generates a short-lived password reset token (valid for 1 hour).
+ * Generates a short-lived, single-use password reset token (valid for 1 hour).
  */
-export function generatePasswordResetToken(parentId: string): string {
+export function generatePasswordResetToken(
+  parentId: string,
+  pwdUpdatedAt?: string
+): string {
   const exp = Math.floor(Date.now() / 1000) + 3600; // 1 hour
-  const payload = JSON.stringify({ parentId, type: "password_reset", exp });
+  const jti = randomBytes(8).toString("hex");
+  const payload = JSON.stringify({
+    parentId,
+    type: "password_reset",
+    exp,
+    jti,
+    pwdUpdatedAt: pwdUpdatedAt || "",
+  });
   const encoded = Buffer.from(payload).toString("base64url");
   const signature = createHmac("sha256", getSecretKey())
     .update(encoded)
@@ -152,10 +162,18 @@ export function generatePasswordResetToken(parentId: string): string {
   return `${encoded}.${signature}`;
 }
 
+export interface PasswordResetTokenPayload {
+  parentId: string;
+  pwdUpdatedAt: string;
+  jti?: string;
+}
+
 /**
- * Validates a password reset token and returns the parentId.
+ * Validates a password reset token and returns its structured payload.
  */
-export function verifyPasswordResetToken(token: string): string | null {
+export function verifyPasswordResetTokenPayload(
+  token: string
+): PasswordResetTokenPayload | null {
   try {
     const [encoded, signature] = token.split(".");
     if (!encoded || !signature) return null;
@@ -164,8 +182,11 @@ export function verifyPasswordResetToken(token: string): string | null {
       .update(encoded)
       .digest("base64url");
 
+    const sigBuf = Buffer.from(signature);
+    const expectedBuf = Buffer.from(expectedSignature);
     if (
-      !timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSignature))
+      sigBuf.length !== expectedBuf.length ||
+      !timingSafeEqual(sigBuf, expectedBuf)
     ) {
       return null;
     }
@@ -177,9 +198,22 @@ export function verifyPasswordResetToken(token: string): string | null {
 
     const now = Math.floor(Date.now() / 1000);
     if (data.exp && data.exp < now) return null;
+    if (!data.parentId) return null;
 
-    return data.parentId || null;
+    return {
+      parentId: String(data.parentId),
+      pwdUpdatedAt:
+        typeof data.pwdUpdatedAt === "string" ? data.pwdUpdatedAt : "",
+      jti: typeof data.jti === "string" ? data.jti : undefined,
+    };
   } catch {
     return null;
   }
+}
+
+/**
+ * Validates a password reset token and returns the parentId.
+ */
+export function verifyPasswordResetToken(token: string): string | null {
+  return verifyPasswordResetTokenPayload(token)?.parentId || null;
 }

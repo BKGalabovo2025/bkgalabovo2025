@@ -388,8 +388,12 @@ export async function GET(request: Request) {
   }
 
   const { searchParams } = new URL(request.url);
+  const sofiaWeekday = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Sofia",
+    weekday: "short",
+  }).format(new Date());
   const isFullSync =
-    searchParams.get("full") === "true" || new Date().getDay() === 0; // Full sync on Sundays or via ?full=true
+    searchParams.get("full") === "true" || sofiaWeekday === "Sun"; // Full sync on Sofia Sundays or via ?full=true
   const restoreMissing = searchParams.get("restoreMissing") === "true";
 
   console.log(

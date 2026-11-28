@@ -97,9 +97,7 @@ export function DocumentSignerClient({
 
   const handleParentSigEnd = () => {
     if (sigCanvasRef.current && !sigCanvasRef.current.isEmpty()) {
-      setLiveParentSig(
-        sigCanvasRef.current.getTrimmedCanvas().toDataURL("image/png")
-      );
+      setLiveParentSig(sigCanvasRef.current.toDataURL("image/png"));
     }
   };
 
@@ -109,18 +107,14 @@ export function DocumentSignerClient({
       !secondParentSigCanvasRef.current.isEmpty()
     ) {
       setLiveSecondParentSig(
-        secondParentSigCanvasRef.current
-          .getTrimmedCanvas()
-          .toDataURL("image/png")
+        secondParentSigCanvasRef.current.toDataURL("image/png")
       );
     }
   };
 
   const handleAthleteSigEnd = () => {
     if (athleteSigCanvasRef.current && !athleteSigCanvasRef.current.isEmpty()) {
-      setLiveAthleteSig(
-        athleteSigCanvasRef.current.getTrimmedCanvas().toDataURL("image/png")
-      );
+      setLiveAthleteSig(athleteSigCanvasRef.current.toDataURL("image/png"));
     }
   };
 

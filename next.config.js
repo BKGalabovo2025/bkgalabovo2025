@@ -9,8 +9,9 @@ const withPWA = withPWAInit({
   dest: "public",
   disable: process.env.NODE_ENV === "development",
   register: true,
-  skipWaiting: true,
-  extendDefaultRuntimeCaching: true,
+  skipWaiting: false,
+  reloadOnOnline: false,
+  extendDefaultRuntimeCaching: false,
   workboxOptions: {
     navigateFallbackDenylist: [
       /^\/dashboard/,
@@ -27,15 +28,48 @@ const withPWA = withPWAInit({
       /^\/rankings/,
       /^\/reports/,
       /^\/settings/,
+      /^\/accounting/,
+      /^\/training/,
+      /^\/camps/,
+      /^\/declarations/,
+      /^\/certificates/,
+      /^\/documents/,
+      /^\/parents/,
+      /^\/partners/,
+      /^\/catalogs/,
+      /^\/feedback/,
+      /^\/marketing/,
+      /^\/inquiries/,
+      /^\/recovery/,
+      /^\/sign/,
+      /^\/sign-trip/,
       /^\/api/,
     ],
     runtimeCaching: [
+      {
+        // Никога не кешираме API, RSC или защитени/персонални маршрути в CacheStorage
+        urlPattern:
+          /^\/(?:api|dashboard|login|members|families|finances|sales|schedule|reservations|subscriptions|inventory|tournaments|rankings|reports|settings|accounting|training|camps|declarations|certificates|documents|parents|partners|catalogs|feedback|marketing|inquiries|recovery|sign|sign-trip)(?:\/|$)/i,
+        handler: "NetworkOnly",
+      },
+      {
+        // Статични Next.js чанкове
+        urlPattern: /^\/_next\/static\/.*/i,
+        handler: "CacheFirst",
+        options: {
+          cacheName: "next-static-assets",
+          expiration: {
+            maxEntries: 120,
+            maxAgeSeconds: 30 * 24 * 60 * 60,
+          },
+        },
+      },
       {
         // Пълно кеширане на всички 32 звукови файла за Shadow Training за работа в зала без интернет
         urlPattern: /^\/shadow\/.*\.(?:mp3|wav|ogg)$/i,
         handler: "CacheFirst",
         options: {
-          cacheName: "shadow-audio-cache",
+          cacheName: "shadow-audio-offline-v1",
           expiration: {
             maxEntries: 60,
             maxAgeSeconds: 90 * 24 * 60 * 60, // 90 дни офлайн наличност

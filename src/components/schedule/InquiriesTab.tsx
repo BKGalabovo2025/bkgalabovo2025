@@ -758,7 +758,7 @@ export function InquiriesTab({
                             title="Конвертирай запитването в нов член на клуба"
                           >
                             <Link
-                              href={`/members?createFromInquiry=1&name=${encodeURIComponent(inq.name || "")}&phone=${encodeURIComponent(inq.phone || "")}`}
+                              href={`/members/new?fromInquiry=${encodeURIComponent(inq.id || "")}&name=${encodeURIComponent(inq.name || "")}&phone=${encodeURIComponent(inq.phone || "")}&type=${inq.siteId === "recoveryzone" ? "recovery" : "club"}`}
                             >
                               <UserCheck className="mr-1 size-3.5" />
                               Създай Член
@@ -772,7 +772,7 @@ export function InquiriesTab({
                             title="Създай резервация с данните от запитването"
                           >
                             <Link
-                              href={`/schedule?createReservation=1&name=${encodeURIComponent(inq.name || "")}&phone=${encodeURIComponent(inq.phone || "")}`}
+                              href={`${inq.siteId === "recoveryzone" ? "/schedule/recovery" : "/schedule/courts"}?createReservation=1&name=${encodeURIComponent(inq.name || "")}&phone=${encodeURIComponent(inq.phone || "")}`}
                             >
                               <Calendar className="mr-1 size-3.5" />
                               Резервация

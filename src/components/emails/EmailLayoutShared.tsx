@@ -11,6 +11,8 @@ import {
   Text,
 } from "react-email";
 
+import { getAppBaseUrl } from "@/lib/app-url";
+
 export interface EmailLayoutSharedProps {
   previewText: string;
   headingText: string;
@@ -23,7 +25,7 @@ export const EmailLayoutShared: React.FC<EmailLayoutSharedProps> = ({
   previewText,
   headingText,
   isRecoveryZone = false,
-  baseUrl = "https://bkgalabovo2025.vercel.app/club",
+  baseUrl = `${getAppBaseUrl()}/club`,
   children,
 }) => {
   const brandColor = isRecoveryZone ? "#065f46" : "#1e3a8a"; // Emerald/Green vs Blue
@@ -40,7 +42,7 @@ export const EmailLayoutShared: React.FC<EmailLayoutSharedProps> = ({
     ? "recoveryzonebyzm@gmail.com"
     : "bk_galabovo@abv.bg";
   const brandUrl = isRecoveryZone
-    ? "https://bkgalabovo2025.vercel.app/recovery-zone"
+    ? `${getAppBaseUrl()}/recovery-zone`
     : baseUrl;
 
   const headerStyle = {

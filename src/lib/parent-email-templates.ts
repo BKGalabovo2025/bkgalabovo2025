@@ -59,6 +59,24 @@ export async function getClubSiteInfo(): Promise<{
   }
 }
 
+function htmlToPlainText(html: string): string {
+  return html
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(p|div|h1|h2|h3|h4|li|tr)>/gi, "\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#039;/gi, "'")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
 export async function sendParentPortalEmail({
   to,
   subject,
@@ -94,10 +112,11 @@ export async function sendParentPortalEmail({
         name: 'СНЦ "Бадминтон клуб Гълъбово" - Родителски портал',
         address: user,
       },
+      replyTo: user,
       to,
       subject,
       html,
-      text: text || subject,
+      text: text || htmlToPlainText(html) || subject,
     });
 
     return true;
@@ -258,14 +277,13 @@ export async function notifyAdminParentCreated({
   parentEmail,
   parentPhone,
   childName,
-  tempPassword,
 }: {
   parentName: string;
   parentRole: string;
   parentEmail: string;
   parentPhone: string;
   childName: string;
-  tempPassword: string;
+  tempPassword?: string;
 }) {
   const roleLabel =
     parentRole === "mother"
@@ -282,7 +300,7 @@ export async function notifyAdminParentCreated({
       <p style="margin: 6px 0;"><strong>Телефон:</strong> ${parentPhone}</p>
       <p style="margin: 6px 0;"><strong>Имейл:</strong> ${parentEmail}</p>
       <p style="margin: 6px 0;"><strong>Дете:</strong> ${childName}</p>
-      <p style="margin: 6px 0;"><strong>Временна парола:</strong> <span style="font-family: monospace; font-weight: bold; background: #fff; padding: 3px 8px; border-radius: 4px; border: 1px solid #cbd5e1;">${tempPassword}</span></p>
+      <p style="margin: 6px 0;"><strong>Статус на паролата:</strong> Изпратена е еднократна временна парола директно до имейла на родителя.</p>
     </div>
     <p style="font-size: 13px; color: #64748b;">На родителя беше изпратен автоматичен имейл с данните и линк за вход.</p>
   `);

@@ -5,6 +5,7 @@ import {
   Head,
   Heading,
   Html,
+  Link,
   Preview,
   Text,
 } from "react-email";
@@ -12,10 +13,12 @@ import {
 export interface MarketingEmailProps {
   memberName?: string;
   messageText: string;
+  unsubscribeUrl?: string;
 }
 
 export const MarketingEmail: React.FC<MarketingEmailProps> = ({
   messageText,
+  unsubscribeUrl,
 }) => {
   // Use a generic preview text (first 50 chars of the message or default)
   const previewText = messageText
@@ -42,6 +45,15 @@ export const MarketingEmail: React.FC<MarketingEmailProps> = ({
           <Text style={footer}>
             Това е автоматично съобщение. Моля, не отговаряйте директно на този
             имейл.
+            {unsubscribeUrl && (
+              <>
+                {" "}
+                •{" "}
+                <Link href={unsubscribeUrl} style={{ color: "#2563eb" }}>
+                  Отписване от известия
+                </Link>
+              </>
+            )}
           </Text>
         </Container>
       </Body>

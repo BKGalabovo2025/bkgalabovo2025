@@ -26,6 +26,7 @@ export function useDocumentNumber(documentKey: DocumentNumberKey) {
   const [record, setRecord] = useState<DocumentNumberRecord | null>(null);
   const [error, setError] = useState<string | null>(null);
   const startedRef = useRef(false);
+  const issuingRef = useRef(false);
 
   useEffect(() => {
     if (!user || !memberId || startedRef.current) return;
@@ -33,23 +34,38 @@ export function useDocumentNumber(documentKey: DocumentNumberKey) {
 
     (async () => {
       try {
-        const idToken = await user.getIdToken();
         const url = new URL(window.location.href);
         const existingId = url.searchParams.get("docNo");
+        if (!existingId) return;
 
-        if (existingId) {
-          const existing = await getIssuedDocumentNumberAction({
-            id: existingId,
-            memberId,
-            documentKey,
-            idToken,
-          });
-          if (existing.success && existing.data) {
-            setRecord(existing.data);
-            return;
-          }
+        const idToken = await user.getIdToken();
+        const existing = await getIssuedDocumentNumberAction({
+          id: existingId,
+          memberId,
+          documentKey,
+          idToken,
+        });
+        if (existing.success && existing.data) {
+          setRecord(existing.data);
         }
+      } catch (err) {
+        console.error("Document number lookup error:", err);
+      }
+    })();
+  }, [user, memberId, documentKey]);
 
+  useEffect(() => {
+    if (!user || !memberId) return;
+
+    const handleBeforePrint = async () => {
+      if (record || issuingRef.current) return;
+      issuingRef.current = true;
+      try {
+        const url = new URL(window.location.href);
+        const existingId = url.searchParams.get("docNo");
+        if (existingId) return;
+
+        const idToken = await user.getIdToken();
         const issued = await issueDocumentNumberAction({
           memberId,
           documentKey,
@@ -65,9 +81,16 @@ export function useDocumentNumber(documentKey: DocumentNumberKey) {
       } catch (err) {
         console.error("Document number error:", err);
         setError("Неуспешно издаване на номер.");
+      } finally {
+        issuingRef.current = false;
       }
-    })();
-  }, [user, memberId, documentKey]);
+    };
+
+    window.addEventListener("beforeprint", handleBeforePrint);
+    return () => {
+      window.removeEventListener("beforeprint", handleBeforePrint);
+    };
+  }, [user, memberId, documentKey, record]);
 
   return { record, error };
 }

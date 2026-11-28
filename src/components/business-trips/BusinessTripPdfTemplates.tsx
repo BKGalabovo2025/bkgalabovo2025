@@ -56,8 +56,8 @@ const EUR_BGN = 1.95583;
 
 // ─── Currency helpers ─────────────────────────────────────────────────────────
 const fmtEUR = (eur: number) => `€${eur.toFixed(2)} EUR`;
-const eurToBgn = (eur: number) => eur * EUR_BGN;
 const roundEUR = (eur: number) => Math.round(eur * 100) / 100;
+const eurToBgn = (eur: number) => roundEUR(eur * EUR_BGN);
 
 // ─── Bulgarian number to words (for Словом) ───────────────────────────────────
 const _ones = [
@@ -454,8 +454,8 @@ export function BusinessTripPdfTemplates({
     (sum, e) => sum + e.amountEUR,
     0
   );
-  const transportTotalEUR = baseTransportEUR + finalFuelEUR;
-  const transportTotalBGN = eurToBgn(baseTransportEUR) + finalFuelBGN;
+  const transportTotalEUR = roundEUR(baseTransportEUR + finalFuelEUR);
+  const transportTotalBGN = roundEUR(eurToBgn(baseTransportEUR) + finalFuelBGN);
 
   // Person-nights and person-days across non-excluded participants
   const totalPersonNights = allPeople.reduce((sum, p) => {
@@ -517,8 +517,12 @@ export function BusinessTripPdfTemplates({
     const personTransportEUR = isFirstPerson ? transportTotalEUR : 0;
     const personTransportBGN = isFirstPerson ? transportTotalBGN : 0;
 
-    const personTotalEUR = pDiemEURpp + pAcomEURpp + personTransportEUR;
-    const personTotalBGN = pDiemBGNpp + pAcomBGNpp + personTransportBGN;
+    const personTotalEUR = roundEUR(
+      pDiemEURpp + pAcomEURpp + personTransportEUR
+    );
+    const personTotalBGN = roundEUR(
+      pDiemBGNpp + pAcomBGNpp + personTransportBGN
+    );
 
     return {
       pDays,

@@ -2,7 +2,7 @@ import { getSiteConfig } from "@/config/sites";
 import { Member } from "@/types";
 
 import { getAllMembers } from "./member-service";
-import { hasMemberPaidForMonth } from "./sales-service";
+import { doesSaleCoverMonth, getSales } from "./sales-service";
 import { getEventsForPeriod } from "./schedule-service";
 
 export interface AttendanceReportItem {
@@ -11,7 +11,7 @@ export interface AttendanceReportItem {
 }
 
 /**
- * Генерира отчет за задълженията за даден месец и година.
+ * Генерира отчет за задълженията за даден месец и година с 2 паралелни четения (без N+1).
  * @param year Годината на проверката.
  * @param month Месецът на проверката (1-12).
  * @returns Масив от членове, които не са платили.
@@ -20,22 +20,32 @@ export const generateLiabilityReport = async (
   year: number,
   month: number
 ): Promise<Member[]> => {
-  const allMembers = await getAllMembers();
+  const [allMembers, allSales] = await Promise.all([
+    getAllMembers(),
+    getSales(),
+  ]);
 
-  // Създаваме масив от обещания, където всяко обещание проверява дали членът е платил.
-  const paymentChecks = await Promise.all(
-    allMembers.map(async (member) => {
-      const hasPaid = await hasMemberPaidForMonth(member.id, year, month);
-      return { member, hasPaid };
-    })
+  const paidMemberIds = new Set<string>();
+  for (const sale of allSales) {
+    if (!doesSaleCoverMonth(sale, year, month)) continue;
+    if (sale.memberId) {
+      paidMemberIds.add(sale.memberId);
+    }
+    const attendanceIds = (sale as { memberIdsForAttendance?: string[] })
+      .memberIdsForAttendance;
+    if (Array.isArray(attendanceIds)) {
+      for (const id of attendanceIds) {
+        if (id) paidMemberIds.add(id);
+      }
+    }
+  }
+
+  return allMembers.filter(
+    (member) =>
+      member.status === "active" &&
+      !member.isGuest &&
+      !paidMemberIds.has(member.id)
   );
-
-  // Филтрираме и връщаме само членовете, които не са платили.
-  const unpaidMembers = paymentChecks
-    .filter((check) => !check.hasPaid)
-    .map((check) => check.member);
-
-  return unpaidMembers;
 };
 
 /**
@@ -57,6 +67,7 @@ export const generateAttendanceReport = async (
   const attendanceByMember: { [memberId: string]: number } = {};
 
   for (const event of allEvents) {
+    if ((event as { isCancelled?: boolean }).isCancelled) continue;
     for (const attendee of event.attendees) {
       if (attendee.attended) {
         if (!attendanceByMember[attendee.memberId]) {

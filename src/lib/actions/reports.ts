@@ -7,6 +7,11 @@ import { ensureAdmin } from "@/lib/auth-utils";
 import { calculateTripExpensesSummary } from "@/lib/business-trip-calc";
 import { getCachedSalesForBranch } from "@/lib/db/sales";
 import { getAdminDb } from "@/lib/firebase-admin";
+import {
+  classifySaleRevenueCategory,
+  isRecognizedRevenueSale,
+  roundCurrency,
+} from "@/lib/sale-predicates";
 import { getAllMembersServer } from "@/services/member-service.server";
 import { Member, Sale } from "@/types";
 import { BusinessTrip, TripExpense } from "@/types/business-trip.types";
@@ -55,27 +60,35 @@ export async function generateFinancialReportAction(
       s.type === paymentType ||
       (!s.type && paymentType === "inventory");
 
-    return isInDateRange && isTypeMatch && s.type !== "camp_fee";
+    return isInDateRange && isTypeMatch;
   });
 
-  const paidSales = filteredSales.filter((s) => s.isPaid !== false);
-  const totalRevenue = paidSales.reduce((acc, s) => acc + s.totalAmount, 0);
+  const paidSales = filteredSales.filter(isRecognizedRevenueSale);
+  const totalRevenue = roundCurrency(
+    paidSales.reduce((acc, s) => acc + (s.totalAmount || 0), 0)
+  );
 
   let shopRev = 0;
   let trainingRev = 0;
   let generalRev = 0;
   let recoveryRev = 0;
+  let campRev = 0;
 
   for (const s of paidSales) {
-    const saleType = s.type as string | undefined;
-    if (saleType === "training_service") {
-      trainingRev += s.totalAmount;
-    } else if (saleType === "general_service") {
-      generalRev += s.totalAmount;
-    } else if (saleType === "recovery_service") {
-      recoveryRev += s.totalAmount;
+    const amt = s.totalAmount || 0;
+    if (s.type === "camp_fee") {
+      campRev += amt;
+      continue;
+    }
+    const category = classifySaleRevenueCategory(s);
+    if (category === "trainings") {
+      trainingRev += amt;
+    } else if (category === "recovery") {
+      recoveryRev += amt;
+    } else if (category === "courts" || category === "services") {
+      generalRev += amt;
     } else {
-      shopRev += s.totalAmount;
+      shopRev += amt;
     }
   }
 
@@ -84,6 +97,7 @@ export async function generateFinancialReportAction(
     { name: "Тренировки и Карти", value: trainingRev, color: "#10b981" },
     { name: "Услуги", value: generalRev, color: "#f59e0b" },
     { name: "Recovery Zone", value: recoveryRev, color: "#8b5cf6" },
+    { name: "Лагери", value: campRev, color: "#06b6d4" },
   ].filter((d) => d.value > 0);
 
   // Sort latest first and map member names to reduce client-side mapping
@@ -148,6 +162,7 @@ export async function generateFinancialReportAction(
 
     tripsSnap.docs.forEach((doc) => {
       const trip = { id: doc.id, ...doc.data() } as BusinessTrip;
+      if (trip.status === "draft") return;
       const tripDate = new Date(trip.startDate);
       const isInRange =
         (!startDate || tripDate >= startDate) &&

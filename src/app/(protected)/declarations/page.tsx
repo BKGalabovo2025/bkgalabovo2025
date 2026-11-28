@@ -1,6 +1,8 @@
 import { Metadata } from "next";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
+import { getSiteConfig } from "@/config/sites";
 import { getAllDeclarationsAction } from "@/lib/actions/declarations";
 import { getAuthUserFromSessionCookie } from "@/lib/auth-utils";
 
@@ -20,7 +22,13 @@ export default async function DeclarationsPage() {
     redirect("/login");
   }
 
-  const res = await getAllDeclarationsAction();
+  const cookieStore = await cookies();
+  const activeBranch =
+    cookieStore.get("activeBranch")?.value ||
+    getSiteConfig().id ||
+    "bkgalabovo";
+
+  const res = await getAllDeclarationsAction(activeBranch);
   const initialDeclarations = res.success && res.data ? res.data : [];
 
   return <DeclarationsClient initialDeclarations={initialDeclarations} />;

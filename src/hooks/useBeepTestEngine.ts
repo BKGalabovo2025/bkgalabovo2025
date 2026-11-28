@@ -15,15 +15,16 @@ const SHUTTLES_PER_LEVEL = [
   16,
 ];
 
-// Plays a loud, piercing beep sound using the Web Audio API
-const playBeep = (type: "normal" | "levelUp" = "normal") => {
+// Plays a loud, piercing beep sound using a shared Web Audio API AudioContext
+const playBeepWithContext = (
+  ctx: AudioContext | null,
+  type: "normal" | "levelUp" = "normal"
+) => {
+  if (!ctx) return;
   try {
-    const AudioContextClass =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext: typeof window.AudioContext })
-        .webkitAudioContext;
-    if (!AudioContextClass) return;
-    const ctx = new AudioContextClass();
+    if (ctx.state === "suspended") {
+      ctx.resume().catch(() => {});
+    }
     const osc = ctx.createOscillator();
     const gainNode = ctx.createGain();
 
@@ -31,35 +32,22 @@ const playBeep = (type: "normal" | "levelUp" = "normal") => {
     gainNode.connect(ctx.destination);
 
     if (type === "normal") {
-      // Square wave is much louder and more piercing than sine wave
       osc.type = "square";
-      // 1000 Hz is the standard frequency for the beep test
       osc.frequency.setValueAtTime(1000, ctx.currentTime);
-
-      // Full volume
       gainNode.gain.setValueAtTime(1, ctx.currentTime);
       osc.start(ctx.currentTime);
-
-      // Keep it loud for 0.4 seconds, then sharply fade out in 0.1s to avoid clicking
       gainNode.gain.setValueAtTime(1, ctx.currentTime + 0.4);
       gainNode.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 0.5);
-
       osc.stop(ctx.currentTime + 0.5);
     } else {
-      // Level Up beep: Long and intense, changing pitch
       osc.type = "square";
       osc.frequency.setValueAtTime(1000, ctx.currentTime);
       gainNode.gain.setValueAtTime(1, ctx.currentTime);
       osc.start(ctx.currentTime);
-
-      // Pitch jumps to signify Level Up
       osc.frequency.setValueAtTime(1300, ctx.currentTime + 0.3);
       osc.frequency.setValueAtTime(1600, ctx.currentTime + 0.6);
-
-      // Play for 1.0 second, then fade out
       gainNode.gain.setValueAtTime(1, ctx.currentTime + 1.0);
       gainNode.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 1.2);
-
       osc.stop(ctx.currentTime + 1.2);
     }
   } catch (e: unknown) {
@@ -81,6 +69,51 @@ export function useBeepTestEngine() {
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const startTimeRef = useRef<number>(0);
   const nextBeepTimeRef = useRef<number>(0);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const wakeLockRef = useRef<WakeLockSentinel | null>(null);
+
+  const getOrCreateAudioContext = useCallback((): AudioContext | null => {
+    try {
+      if (!audioCtxRef.current || audioCtxRef.current.state === "closed") {
+        const AudioContextClass =
+          window.AudioContext ||
+          (
+            window as unknown as {
+              webkitAudioContext: typeof window.AudioContext;
+            }
+          ).webkitAudioContext;
+        if (!AudioContextClass) return null;
+        audioCtxRef.current = new AudioContextClass();
+      }
+      if (audioCtxRef.current.state === "suspended") {
+        audioCtxRef.current.resume().catch(() => {});
+      }
+      return audioCtxRef.current;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  const requestWakeLock = useCallback(async () => {
+    try {
+      if (typeof navigator !== "undefined" && "wakeLock" in navigator) {
+        wakeLockRef.current = await navigator.wakeLock.request("screen");
+      }
+    } catch {
+      // Ignore if unsupported or denied
+    }
+  }, []);
+
+  const releaseWakeLock = useCallback(() => {
+    try {
+      if (wakeLockRef.current) {
+        wakeLockRef.current.release().catch(() => {});
+        wakeLockRef.current = null;
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
 
   const calculateShuttleTimeMs = (level: number) => {
     const speed = 8.0 + level * 0.5; // Level 1 = 8.5, Level 2 = 9.0
@@ -111,7 +144,8 @@ export function useBeepTestEngine() {
         }
 
         if (newLevel >= SHUTTLES_PER_LEVEL.length) {
-          playBeep("levelUp");
+          playBeepWithContext(audioCtxRef.current, "levelUp");
+          releaseWakeLock();
           return {
             ...prev,
             isPlaying: false,
@@ -121,7 +155,10 @@ export function useBeepTestEngine() {
           };
         }
 
-        playBeep(isLevelUp ? "levelUp" : "normal");
+        playBeepWithContext(
+          audioCtxRef.current,
+          isLevelUp ? "levelUp" : "normal"
+        );
 
         const newSpeed = 8.0 + newLevel * 0.5;
         const shuttleTimeMs = calculateShuttleTimeMs(newLevel);
@@ -148,7 +185,7 @@ export function useBeepTestEngine() {
     }
 
     timerRef.current = setTimeout(tick, 50); // High frequency check for accuracy
-  }, [state.isPlaying]);
+  }, [state.isPlaying, releaseWakeLock]);
 
   useEffect(() => {
     if (state.isPlaying) {
@@ -159,9 +196,32 @@ export function useBeepTestEngine() {
     };
   }, [state.isPlaying, tick]);
 
+  useEffect(() => {
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible" && state.isPlaying) {
+        requestWakeLock();
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
+  }, [state.isPlaying, requestWakeLock]);
+
+  useEffect(() => {
+    return () => {
+      releaseWakeLock();
+      if (audioCtxRef.current && audioCtxRef.current.state !== "closed") {
+        audioCtxRef.current.close().catch(() => {});
+      }
+    };
+  }, [releaseWakeLock]);
+
   const start = () => {
     if (state.isFinished) return;
-    playBeep("levelUp"); // Start sound
+    const ctx = getOrCreateAudioContext();
+    playBeepWithContext(ctx, "levelUp"); // Start sound (unlocks iOS AudioContext on user gesture)
+    requestWakeLock();
     startTimeRef.current = Date.now() - state.totalTimeMs;
 
     if (state.timeToNextBeep === 0) {
@@ -175,10 +235,12 @@ export function useBeepTestEngine() {
   };
 
   const pause = () => {
+    releaseWakeLock();
     setState((prev) => ({ ...prev, isPlaying: false }));
   };
 
   const reset = () => {
+    releaseWakeLock();
     setState({
       level: 1,
       shuttle: 1,

@@ -146,11 +146,17 @@ export async function getGlobalTrainingSessionsAction(
 
     const db = getAdminDb();
 
-    const snapshot = await db
-      .collection("trainings")
-      .orderBy("date", "desc")
-      .limit(limitCount)
-      .get();
+    const snapshot = siteId
+      ? await db
+          .collection("trainings")
+          .where("siteId", "==", siteId)
+          .limit(limitCount)
+          .get()
+      : await db
+          .collection("trainings")
+          .orderBy("date", "desc")
+          .limit(limitCount)
+          .get();
 
     const trainings = snapshot.docs
       .map((doc) => {
@@ -168,7 +174,8 @@ export async function getGlobalTrainingSessionsAction(
         if (t.type && t.type !== "shadow") return false;
         if (siteId && t.siteId && t.siteId !== siteId) return false;
         return true;
-      });
+      })
+      .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
 
     return { success: true, data: trainings };
   } catch (error: unknown) {
