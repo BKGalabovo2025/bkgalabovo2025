@@ -10,7 +10,10 @@ import { useTripDetails } from "@/components/business-trips/details/TripDetailsC
 import { TripReportDialog } from "@/components/business-trips/TripReportDialog";
 import { BentoCard } from "@/components/ui/bento-card";
 import { Button } from "@/components/ui/button";
-import { calculateTripExpensesSummary } from "@/lib/business-trip-calc";
+import {
+  calculateTripEarlyReturnCorrection,
+  calculateTripExpensesSummary,
+} from "@/lib/business-trip-calc";
 import { formatDateShort } from "@/lib/date-utils";
 
 export function TripReportView() {
@@ -28,6 +31,44 @@ export function TripReportView() {
   const [isGenerating, setIsGenerating] = useState(false);
 
   const summary = calculateTripExpensesSummary(trip, expenses);
+  const earlyCorrection = calculateTripEarlyReturnCorrection(trip);
+
+  const handlePrintOrDownloadCorrection = (
+    action: "download" | "preview" = "download"
+  ) => {
+    setIsGenerating(true);
+    setTimeout(() => {
+      const el = document.getElementById("pdf-correction-protocol-template");
+      if (el) {
+        import("@/lib/html-to-pdf").then((m) => {
+          const promise =
+            action === "preview"
+              ? m.previewPdfFromElement(el, "portrait")
+              : m.generatePdfFromElement(
+                  el,
+                  `Протокол_корекция_${trip.title}`,
+                  "portrait"
+                );
+          promise
+            .then(() => {
+              if (action === "download") {
+                toast.success("Протоколът за корекция е генериран успешно.");
+              }
+            })
+            .catch((e) => {
+              console.error(e);
+              toast.error("Грешка при генериране на протокола за корекция.");
+            })
+            .finally(() => {
+              setIsGenerating(false);
+            });
+        });
+      } else {
+        setIsGenerating(false);
+        toast.error("Шаблонът на протокола за корекция не бе намерен.");
+      }
+    }, 150);
+  };
 
   const handlePrintOrDownload = (
     action: "download" | "preview" = "download"
@@ -130,6 +171,20 @@ export function TripReportView() {
             )}
             Изтегли Доклад (PDF)
           </Button>
+
+          {earlyCorrection.hasCorrection && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => handlePrintOrDownloadCorrection("download")}
+              disabled={isGenerating}
+              className="rounded-xl border-amber-300 bg-amber-50/70 text-xs font-semibold text-amber-900 hover:bg-amber-100 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200"
+              title="Изтегли Констативен протокол за предсрочно приключване и корекция"
+            >
+              <Download className="mr-1.5 size-3.5" />
+              Протокол корекция (PDF)
+            </Button>
+          )}
         </div>
       </div>
 

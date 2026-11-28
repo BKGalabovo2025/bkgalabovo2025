@@ -492,21 +492,7 @@ async function propagateAthleteSignatureInternal(
 
         const tripUpdates: Record<string, unknown> = {};
 
-        // If member is Mira Georgieva, she signs as Chairman and as Coach across trips
-        if (isMiraGeorgieva) {
-          if (!data.signatures?.chairman || overwriteExisting) {
-            tripUpdates["signatures.chairman"] = signatureBase64;
-          }
-          const coachLower = (data.coachName || "").toLowerCase();
-          if (
-            (coachLower.includes("мира") || !data.coachName) &&
-            (!data.signatures?.coach || overwriteExisting)
-          ) {
-            tripUpdates["signatures.coach"] = signatureBase64;
-          }
-        }
-
-        // If participant or coachIsAthlete:
+        // Only propagate athlete signature when this member is a participant (never auto-apply chairman/coach signatures)
         if (isParticipant || (isMiraGeorgieva && data.coachIsAthlete)) {
           const existingSig =
             data.signatures?.athletes?.[memberId] ||

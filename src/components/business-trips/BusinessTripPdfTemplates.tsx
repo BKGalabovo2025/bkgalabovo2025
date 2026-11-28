@@ -11,6 +11,7 @@ import { getSiteConfig } from "@/config/sites";
 import {
   buildTripRouteDescription,
   buildTripRouteLabel,
+  calculateTripEarlyReturnCorrection,
   calculateTripTransportTotals,
   calculateTripVehiclesBreakdown,
   formatDestPlace,
@@ -21,6 +22,7 @@ import {
 } from "@/lib/business-trip-calc";
 import {
   getTripAttendanceNumber,
+  getTripCorrectionProtocolNumber,
   getTripDecisionNumber,
   getTripFuelNumber,
   getTripOrderNumber,
@@ -368,6 +370,11 @@ export function BusinessTripPdfTemplates({
       : (trip.vehicle?.distanceKm ?? 0);
   const singleKm = transportCalc.singleRoundTripKm;
   const actualTrips = transportCalc.actualTripsCount;
+  const plannedTrips = transportCalc.plannedTripsCount;
+  const plannedDistKm =
+    isDailyCommute && singleKm > 0 && plannedTrips > 0
+      ? Math.round(plannedTrips * singleKm * 10) / 10
+      : distKm;
 
   const eventLabel =
     (
@@ -397,17 +404,21 @@ export function BusinessTripPdfTemplates({
       ? fuelExpenses.reduce((sum, e) => sum + e.amountEUR, 0) /
         fuelExpenses.length
       : 0;
-  const avgPricePerLiterBGN = eurToBgn(avgPricePerLiterEUR);
   const vehiclesBreakdown = calculateTripVehiclesBreakdown(
     trip,
     avgPricePerLiterEUR,
-    coachName
+    coachName,
+    fuelExpenses
   );
   const hasMultipleVehicles = vehiclesBreakdown.length > 1;
   const totalFleetDistKm = vehiclesBreakdown.reduce(
     (sum, v) => sum + v.distanceKm,
     0
   );
+  const plannedTotalFleetDistKm =
+    isDailyCommute && plannedDistKm > 0 && distKm > 0
+      ? Math.round((totalFleetDistKm - distKm + plannedDistKm) * 10) / 10
+      : totalFleetDistKm;
   const totalLiters =
     Math.round(
       vehiclesBreakdown.reduce((sum, v) => sum + v.calcFuelLiters, 0) * 100
@@ -554,6 +565,8 @@ export function BusinessTripPdfTemplates({
   const fuelNum = getTripFuelNumber(trip);
   const attendanceNum = getTripAttendanceNumber(trip);
   const reportNum = getTripReportNumber(trip);
+  const correctionNum = getTripCorrectionProtocolNumber(trip);
+  const earlyCorrection = calculateTripEarlyReturnCorrection(trip);
 
   const orderDate = fmtDate(trip.orderDate || trip.createdAt || trip.startDate);
   const decisionDate = trip.usDecisionDate
@@ -622,39 +635,9 @@ export function BusinessTripPdfTemplates({
     "гр. Гълъбово, в седалището на сдружението";
   const meetingTime = trip.usMeetingTime?.trim() || "18:00 ч.";
 
-  // Master signature resolution for Mira Georgieva and general roles:
-  const miraMember = Object.values(membersDict).find(
-    (m) =>
-      (m.firstName?.trim() === "Мира" && m.lastName?.trim() === "Георгиева") ||
-      m.id === "2kNiT9VeLWOnK8kpnSsR"
-  );
-  const miraSig =
-    miraMember?.signature ||
-    trip.signatures?.chairman ||
-    trip.signatures?.coach ||
-    trip.signatures?.athletes?.["2kNiT9VeLWOnK8kpnSsR"];
-
-  const isCoachMira =
-    coachName.toLowerCase().includes("мира") ||
-    (coach &&
-      coach.firstName?.trim() === "Мира" &&
-      coach.lastName?.trim() === "Георгиева") ||
-    !trip.coachName;
-
-  const isChairmanMira =
-    mol.toLowerCase().includes("георгиева") ||
-    mol.toLowerCase().includes("мира") ||
-    chair.toLowerCase().includes("георгиева") ||
-    chair.toLowerCase().includes("мира");
-
-  const effectiveChairmanSig =
-    trip.signatures?.chairman ||
-    (isChairmanMira ? miraSig : undefined) ||
-    (isCoachMira ? trip.signatures?.coach : undefined);
-
-  const effectiveCoachSig =
-    trip.signatures?.coach ||
-    (isCoachMira ? miraSig || trip.signatures?.chairman : undefined);
+  // Use only signatures explicitly placed for this specific business trip
+  const effectiveChairmanSig = trip.signatures?.chairman;
+  const effectiveCoachSig = trip.signatures?.coach;
 
   const renderDecisionTransportText = () => {
     if (hasFuel) {
@@ -672,7 +655,10 @@ export function BusinessTripPdfTemplates({
             <strong>{vehiclesBreakdown.length} лични МПС</strong>: {carsDesc}.
             Общият разход за изразходвано гориво се отчита по официалните
             разходни норми на съответните МПС за маршрута <em>{routeLabel}</em>{" "}
-            (общо {totalFleetDistKm > 0 ? `${totalFleetDistKm} км` : "по отчет"}
+            (общо{" "}
+            {plannedTotalFleetDistKm > 0
+              ? `${plannedTotalFleetDistKm} км`
+              : "по отчет"}
             ) и се възстановява срещу представен пътен лист (Отчет за гориво) и
             разходооправдателен документ (включително при обща фактура /
             фискален бон на името на клуба).
@@ -692,10 +678,11 @@ export function BusinessTripPdfTemplates({
           , при разходна норма{" "}
           <strong>{fuelNorm > 0 ? fuelNorm : "0"} л/100 км</strong>. Разходът за
           изразходвано гориво се отчита по официални разходни норми за маршрута{" "}
-          <em>{routeLabel}</em> ({distKm > 0 ? `${distKm} км` : "по отчет"}) и
-          се възстановява на водача срещу представен пътен лист (Отчет за
-          гориво) и разходооправдателен документ (фактура / фискален бон на
-          името на клуба).{routeDescription ? ` ${routeDescription}` : ""}
+          <em>{routeLabel}</em> (
+          {plannedDistKm > 0 ? `${plannedDistKm} км` : "по отчет"}) и се
+          възстановява на водача срещу представен пътен лист (Отчет за гориво) и
+          разходооправдателен документ (фактура / фискален бон на името на
+          клуба).{routeDescription ? ` ${routeDescription}` : ""}
         </span>
       );
     }
@@ -742,10 +729,13 @@ export function BusinessTripPdfTemplates({
             </strong>
             : {carsDesc}. Общият разход за гориво се отчита по официални
             разходни норми за маршрута <em>{routeLabel}</em> (общо{" "}
-            {totalFleetDistKm > 0 ? `${totalFleetDistKm} км` : "по отчет"}) и се
-            възстановява срещу представен пътен лист и разходооправдателен
-            документ (включително при обща фактура / касов бон за заредено
-            гориво на името на клуба).
+            {plannedTotalFleetDistKm > 0
+              ? `${plannedTotalFleetDistKm} км`
+              : "по отчет"}
+            ) и се възстановява срещу представен пътен лист и
+            разходооправдателен документ (включително при обща фактура / касов
+            бон за заредено гориво на името на клуба).
+            {routeDescription ? ` ${routeDescription}` : ""}
           </p>
         );
       }
@@ -762,9 +752,11 @@ export function BusinessTripPdfTemplates({
           , с разходна норма{" "}
           <strong>{fuelNorm > 0 ? fuelNorm : "0"} л/100 км</strong>. Разходът за
           гориво се отчита по официални разходни норми за маршрута{" "}
-          <em>{routeLabel}</em> ({distKm > 0 ? `${distKm} км` : "по отчет"}) и
-          се възстановява срещу представен пътен лист и разходооправдателен
+          <em>{routeLabel}</em> (
+          {plannedDistKm > 0 ? `${plannedDistKm} км` : "по отчет"}) и се
+          възстановява срещу представен пътен лист и разходооправдателен
           документ (фактура / касов бон за заредено гориво на името на клуба).
+          {routeDescription ? ` ${routeDescription}` : ""}
         </p>
       );
     }
@@ -1904,21 +1896,18 @@ export function BusinessTripPdfTemplates({
             }
           }
 
-          const isPersonMira =
-            (p.name || "").toLowerCase().includes("мира") ||
-            p.ovKey === "2kNiT9VeLWOnK8kpnSsR" ||
-            (miraMember && p.ovKey === miraMember.id);
-
           const personSig =
             p.ovKey === "coach"
               ? effectiveCoachSig
               : trip.signatures?.athletes?.[p.ovKey] ||
                 (trip.signatures as Record<string, string> | undefined)?.[
                   p.ovKey
-                ] ||
-                (isPersonMira
-                  ? miraSig || effectiveCoachSig || effectiveChairmanSig
-                  : undefined);
+                ];
+
+          const personRouteLabel =
+            p.ovKey === "coach" || !coachOriginRoute
+              ? routeLabel
+              : `${trip.vehicle?.pickupPoint?.trim() || "гр. Гълъбово (Спортна зала „Енергетик“)"} — ${(trip.destination || "").trim() || "___________"} — ${trip.vehicle?.pickupPoint?.trim() || "гр. Гълъбово (Спортна зала „Енергетик“)"}`;
 
           return (
             <tr key={`${p.name}_${globalIndex}`}>
@@ -1933,7 +1922,7 @@ export function BusinessTripPdfTemplates({
                   overflowWrap: "break-word",
                 }}
               >
-                {routeLabel}
+                {personRouteLabel}
               </td>
               <td style={{ ...TD, textAlign: "center" }}>
                 {isFirstPerson && transportTotalEUR > 0
@@ -1983,11 +1972,13 @@ export function BusinessTripPdfTemplates({
                     src={personSig}
                     alt="Подпис"
                     style={{
-                      maxHeight: "20pt",
+                      maxHeight: "19pt",
                       maxWidth: "46pt",
                       objectFit: "contain",
                       margin: "0 auto",
                       display: "block",
+                      backgroundColor: "transparent",
+                      opacity: 0.82,
                     }}
                   />
                 ) : (
@@ -2305,6 +2296,36 @@ export function BusinessTripPdfTemplates({
                   </p>
                 </div>
               </div>
+
+              {earlyCorrection.hasCorrection && (
+                <div
+                  style={{
+                    marginTop: "4pt",
+                    fontSize: "6.8pt",
+                    borderTop: "1px dashed #000",
+                    paddingTop: "3pt",
+                    lineHeight: "1.25",
+                    color: "#000",
+                  }}
+                >
+                  <strong>
+                    Корекция по отчет (Протокол № {correctionNum}):
+                  </strong>{" "}
+                  Първоначално планирани {earlyCorrection.plannedDays} дни
+                  {isDailyCommute && earlyCorrection.plannedTripsCount > 0
+                    ? ` (${earlyCorrection.plannedTripsCount} курса / ${earlyCorrection.plannedDistKm} км)`
+                    : ""}{" "}
+                  по Нареждане № {orderNum}; реално отчетени{" "}
+                  {earlyCorrection.actualDays} дни
+                  {isDailyCommute && earlyCorrection.actualTripsCount > 0
+                    ? ` (${earlyCorrection.actualTripsCount} курса / ${earlyCorrection.actualDistKm} км)`
+                    : ""}{" "}
+                  съгласно Доклад № {reportNum} и Констативен протокол №{" "}
+                  {correctionNum}.
+                  {earlyCorrection.perDiemDiffEUR > 0 &&
+                    ` Неусвоеният остатък от дневни пари в размер на €${earlyCorrection.perDiemDiffEUR.toFixed(2)} (${eurToBgn(earlyCorrection.perDiemDiffEUR).toFixed(2)} лв.) не е изплатен / е възстановен в касата.`}
+                </div>
+              )}
 
               {nonFuelExpenses.length > 0 && (
                 <div
@@ -2827,7 +2848,7 @@ export function BusinessTripPdfTemplates({
                     {v.calcFuelLiters > 0 ? v.calcFuelLiters.toFixed(2) : ""}
                   </td>
                   <td style={{ ...TD, textAlign: "center" }}>
-                    {avgPricePerLiterEUR > 0 ? (
+                    {v.fuelPricePerLiterEUR > 0 ? (
                       <div
                         style={{
                           display: "flex",
@@ -2844,7 +2865,7 @@ export function BusinessTripPdfTemplates({
                             whiteSpace: "nowrap",
                           }}
                         >
-                          {avgPricePerLiterEUR.toFixed(2)} €
+                          {v.fuelPricePerLiterEUR.toFixed(2)} €
                         </span>
                         <span
                           style={{
@@ -2853,7 +2874,7 @@ export function BusinessTripPdfTemplates({
                             whiteSpace: "nowrap",
                           }}
                         >
-                          ({avgPricePerLiterBGN.toFixed(2)} лв.)
+                          ({v.fuelPricePerLiterBGN.toFixed(2)} лв.)
                         </span>
                       </div>
                     ) : (
@@ -3819,6 +3840,451 @@ export function BusinessTripPdfTemplates({
           </div>
         );
       })()}
+
+      {/* ═══════════════ 7. КОНСТАТИВЕН ПРОТОКОЛ ЗА ПРЕДСРОЧНО ПРИКЛЮЧВАНЕ И КОРЕКЦИЯ ═══════════════ */}
+      {earlyCorrection.hasCorrection && (
+        <div
+          id={`pdf-correction-protocol-template${idSuffix}`}
+          className="pdf-page bg-white text-black"
+          style={PAGE_A4_PAGE}
+        >
+          <div>
+            {/* Header */}
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "flex-start",
+                borderBottom: "1.5px solid #000",
+                paddingBottom: "6pt",
+                marginBottom: "8pt",
+              }}
+            >
+              <div
+                style={{ display: "flex", alignItems: "center", gap: "8pt" }}
+              >
+                <img
+                  src="/icons/LOGO.jpg"
+                  alt="Logo"
+                  style={{ height: "34pt", objectFit: "contain" }}
+                />
+                <div>
+                  <p
+                    style={{
+                      fontWeight: "700",
+                      fontSize: "10.5pt",
+                      margin: 0,
+                      color: "#000",
+                    }}
+                  >
+                    {formatOrgName(site.shortName, true)}
+                  </p>
+                  {site.bulstat && (
+                    <p
+                      style={{
+                        fontSize: "7.5pt",
+                        margin: "1pt 0 0 0",
+                        color: "#000",
+                      }}
+                    >
+                      БУЛСТАТ: {site.bulstat} | {site.contact.address}
+                    </p>
+                  )}
+                </div>
+              </div>
+              <div
+                style={{
+                  textAlign: "right",
+                  fontSize: "7.5pt",
+                  color: "#000",
+                  lineHeight: 1.35,
+                }}
+              >
+                <p style={{ margin: 0 }}>
+                  Нареждане № <strong>{orderNum}</strong> / {orderDate} г.
+                </p>
+                {formatDecisionWithDate(decisionNum) && (
+                  <p style={{ margin: 0 }}>
+                    Решение на УС {formatDecisionWithDate(decisionNum)}
+                  </p>
+                )}
+                <p style={{ margin: 0 }}>
+                  Доклад № <strong>{reportNum}</strong> | Ведомост №{" "}
+                  <strong>{statementNum}</strong>
+                </p>
+              </div>
+            </div>
+
+            {/* Title */}
+            <div style={{ textAlign: "center", marginBottom: "8pt" }}>
+              <p
+                style={{
+                  fontWeight: "800",
+                  fontSize: "12pt",
+                  letterSpacing: "1.5px",
+                  margin: 0,
+                  color: "#000",
+                }}
+              >
+                КОНСТАТИВЕН ПРОТОКОЛ № {correctionNum}
+              </p>
+              <p
+                style={{
+                  fontSize: "8.5pt",
+                  fontWeight: "600",
+                  margin: "2pt 0 0 0",
+                  color: "#000",
+                }}
+              >
+                за предсрочно приключване на командировка и корекция на
+                разходите
+              </p>
+              <p
+                style={{
+                  fontSize: "8pt",
+                  margin: "3pt 0 0 0",
+                  color: "#000",
+                }}
+              >
+                гр. Гълъбово, {fmtDate(trip.endDate)} г.
+              </p>
+            </div>
+
+            {/* Grounds */}
+            <p
+              style={{
+                fontSize: "8.5pt",
+                lineHeight: 1.4,
+                textAlign: "justify",
+                margin: "0 0 8pt 0",
+                color: "#000",
+              }}
+            >
+              Днес, {fmtDate(trip.endDate)} г., на основание Нареждане за
+              командировка № {orderNum} от {orderDate} г., Протокол №{" "}
+              {protocolNum} и Решение на Управителния съвет{" "}
+              {formatDecisionWithDate(decisionNum) || `№ ${decisionNum}`}, във
+              връзка с представения Доклад за извършената работа № {reportNum} и
+              официалните резултати от спортна проява{" "}
+              <strong>„{event?.title || trip.title}“</strong> в {destCity}, се
+              констатира следната промяна между предварително планираните и
+              реално отчетените параметри на командировката:
+            </p>
+
+            {/* Summary box */}
+            <div
+              style={{
+                border: "1px solid #000",
+                padding: "6pt 8pt",
+                marginBottom: "8pt",
+                backgroundColor: "#f8fafc",
+                fontSize: "8pt",
+                lineHeight: 1.4,
+              }}
+            >
+              <p style={{ margin: "0 0 2pt 0" }}>
+                • <strong>Продължителност:</strong> Планирани{" "}
+                <strong>{earlyCorrection.plannedDays}</strong> дни (от{" "}
+                {fmtDate(trip.startDate)} г. до {fmtDate(trip.endDate)} г.) →
+                Реално отчетени <strong>{earlyCorrection.actualDays}</strong>{" "}
+                {earlyCorrection.actualDays === 1 ? "ден" : "дни"} (причина:
+                предсрочно приключване / отпадане от турнира съгласно Доклад №{" "}
+                {reportNum}).
+              </p>
+              {isDailyCommute && earlyCorrection.plannedTripsCount > 0 && (
+                <p style={{ margin: "0 0 2pt 0" }}>
+                  • <strong>Ежедневно пътуване (курсове и пробег):</strong>{" "}
+                  Планирани <strong>{earlyCorrection.plannedTripsCount}</strong>{" "}
+                  курса ({earlyCorrection.plannedDistKm} км) → Реално
+                  осъществени{" "}
+                  <strong>{earlyCorrection.actualTripsCount}</strong>{" "}
+                  {earlyCorrection.actualTripsCount === 1 ? "курс" : "курса"} (
+                  {earlyCorrection.actualDistKm} км), разлика:{" "}
+                  <strong>
+                    {earlyCorrection.tripsDiff > 0 ? "-" : ""}
+                    {Math.abs(earlyCorrection.tripsDiff)}
+                  </strong>{" "}
+                  {Math.abs(earlyCorrection.tripsDiff) === 1 ? "курс" : "курса"}{" "}
+                  /{" "}
+                  <strong>
+                    {earlyCorrection.distDiffKm > 0 ? "-" : ""}
+                    {Math.abs(earlyCorrection.distDiffKm)} км
+                  </strong>
+                  .
+                </p>
+              )}
+              <p style={{ margin: 0 }}>
+                • <strong>Финансов ефект върху дневните пари:</strong> Планирани
+                €{earlyCorrection.plannedPerDiemTotalEUR.toFixed(2)} (
+                {eurToBgn(earlyCorrection.plannedPerDiemTotalEUR).toFixed(2)}{" "}
+                лв.) → Окончателно изплатени по Ведомост № {statementNum}: €
+                {earlyCorrection.actualPerDiemTotalEUR.toFixed(2)} (
+                {eurToBgn(earlyCorrection.actualPerDiemTotalEUR).toFixed(2)}{" "}
+                лв.).
+              </p>
+            </div>
+
+            {/* Comparative Table */}
+            <p
+              style={{
+                fontWeight: "700",
+                fontSize: "8.5pt",
+                margin: "0 0 4pt 0",
+                color: "#000",
+              }}
+            >
+              Сравнителна таблица на разходите по лица (План – Отчет – Разлика):
+            </p>
+            <table
+              style={{
+                width: "100%",
+                borderCollapse: "collapse",
+                fontSize: "7.5pt",
+                marginBottom: "8pt",
+              }}
+            >
+              <thead>
+                <tr>
+                  <th style={{ ...TH, width: "20pt" }}>№</th>
+                  <th style={{ ...TH, textAlign: "left" }}>Име и фамилия</th>
+                  <th style={{ ...TH, width: "65pt" }}>Длъжност</th>
+                  <th style={{ ...TH, width: "75pt" }}>План (EUR)</th>
+                  <th style={{ ...TH, width: "75pt" }}>Отчет (EUR)</th>
+                  <th style={{ ...TH, width: "80pt" }}>
+                    Разлика / Неизплатено (EUR)
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {allPeople.map((p, idx) => {
+                  const calc = allPersonCalcs[idx];
+                  const plannedPersonDiemEUR = hasPerDiem
+                    ? roundEUR(
+                        calc.pPerDiemRateEUR * earlyCorrection.plannedDays
+                      )
+                    : 0;
+                  const actualPersonDiemEUR = calc.pDiemEURpp;
+                  const diffPersonDiemEUR = roundEUR(
+                    plannedPersonDiemEUR - actualPersonDiemEUR
+                  );
+                  return (
+                    <tr key={`corr_${p.ovKey}_${idx}`}>
+                      <td style={{ ...TD, textAlign: "center" }}>{idx + 1}</td>
+                      <td style={TD}>{p.name}</td>
+                      <td style={{ ...TD, textAlign: "center" }}>{p.role}</td>
+                      <td style={{ ...TD, textAlign: "right" }}>
+                        {earlyCorrection.plannedDays} дн. × €
+                        {calc.pPerDiemRateEUR.toFixed(2)} = €
+                        {plannedPersonDiemEUR.toFixed(2)}
+                      </td>
+                      <td style={{ ...TD, textAlign: "right" }}>
+                        {calc.pDays} дн. × €{calc.pPerDiemRateEUR.toFixed(2)} =
+                        €{actualPersonDiemEUR.toFixed(2)}
+                      </td>
+                      <td
+                        style={{
+                          ...TD,
+                          textAlign: "right",
+                          fontWeight: "600",
+                        }}
+                      >
+                        €{diffPersonDiemEUR.toFixed(2)} (
+                        {eurToBgn(diffPersonDiemEUR).toFixed(2)} лв.)
+                      </td>
+                    </tr>
+                  );
+                })}
+                <tr style={{ backgroundColor: "#f1f5f9", fontWeight: "700" }}>
+                  <td colSpan={3} style={{ ...TD, textAlign: "right" }}>
+                    ОБЩО ДНЕВНИ ПАРИ:
+                  </td>
+                  <td style={{ ...TD, textAlign: "right" }}>
+                    €{earlyCorrection.plannedPerDiemTotalEUR.toFixed(2)}
+                  </td>
+                  <td style={{ ...TD, textAlign: "right" }}>
+                    €{earlyCorrection.actualPerDiemTotalEUR.toFixed(2)}
+                  </td>
+                  <td style={{ ...TD, textAlign: "right" }}>
+                    €{earlyCorrection.perDiemDiffEUR.toFixed(2)} (
+                    {eurToBgn(earlyCorrection.perDiemDiffEUR).toFixed(2)} лв.)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            {/* Accounting conclusion */}
+            <p
+              style={{
+                fontSize: "8.2pt",
+                lineHeight: 1.4,
+                textAlign: "justify",
+                margin: "0 0 8pt 0",
+                color: "#000",
+              }}
+            >
+              <strong>Счетоводно заключение:</strong> Окончателната Финансова
+              ведомост № {statementNum}
+              {hasFuel
+                ? ` и Пътният лист (отчет за гориво) № ${fuelNum}`
+                : ""}{" "}
+              са съставени и осчетоводени единствено за реално отчетените{" "}
+              {earlyCorrection.actualDays}{" "}
+              {earlyCorrection.actualDays === 1 ? "ден" : "дни"}
+              {isDailyCommute && earlyCorrection.actualTripsCount > 0
+                ? ` (${earlyCorrection.actualTripsCount} ${earlyCorrection.actualTripsCount === 1 ? "курс" : "курса"} / ${earlyCorrection.actualDistKm} км)`
+                : ""}
+              . Разликата в дневните пари в размер на{" "}
+              <strong>
+                €{earlyCorrection.perDiemDiffEUR.toFixed(2)} (
+                {eurToBgn(earlyCorrection.perDiemDiffEUR).toFixed(2)} лв.)
+              </strong>{" "}
+              не е изплатена на командированите лица (или при предоставен
+              предварителен аванс е възстановена в касата на клуба). Настоящият
+              протокол е неразделна част от отчетната документация към{" "}
+              счетоводството.
+            </p>
+          </div>
+
+          {/* Signatures */}
+          <div>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "flex-end",
+                gap: "12pt",
+                marginTop: "12pt",
+                paddingTop: "8pt",
+                borderTop: "1px solid #000",
+              }}
+            >
+              <div style={{ textAlign: "center", width: "32%" }}>
+                <p
+                  style={{
+                    fontSize: "7.5pt",
+                    fontWeight: "700",
+                    margin: "0 0 4pt 0",
+                  }}
+                >
+                  Съставил (Треньор / Ръководител):
+                </p>
+                <div
+                  style={{
+                    height: "28pt",
+                    display: "flex",
+                    alignItems: "flex-end",
+                    justifyContent: "center",
+                  }}
+                >
+                  {effectiveCoachSig ? (
+                    <img
+                      src={effectiveCoachSig}
+                      alt="signature"
+                      style={{
+                        height: "24pt",
+                        objectFit: "contain",
+                        backgroundColor: "transparent",
+                        opacity: 0.82,
+                      }}
+                    />
+                  ) : (
+                    <span style={{ fontSize: "7.5pt" }}>
+                      ..................................
+                    </span>
+                  )}
+                </div>
+                <p style={{ fontSize: "7pt", margin: "2pt 0 0 0" }}>
+                  / {coachName} /
+                </p>
+              </div>
+
+              <div style={{ textAlign: "center", width: "32%" }}>
+                <p
+                  style={{
+                    fontSize: "7.5pt",
+                    fontWeight: "700",
+                    margin: "0 0 4pt 0",
+                  }}
+                >
+                  Утвърдил (Председател на УС):
+                </p>
+                <div
+                  style={{
+                    height: "28pt",
+                    display: "flex",
+                    alignItems: "flex-end",
+                    justifyContent: "center",
+                  }}
+                >
+                  {effectiveChairmanSig ? (
+                    <img
+                      src={effectiveChairmanSig}
+                      alt="signature"
+                      style={{
+                        height: "24pt",
+                        objectFit: "contain",
+                        backgroundColor: "transparent",
+                        opacity: 0.82,
+                      }}
+                    />
+                  ) : (
+                    <span style={{ fontSize: "7.5pt" }}>
+                      ..................................
+                    </span>
+                  )}
+                </div>
+                <p style={{ fontSize: "7pt", margin: "2pt 0 0 0" }}>
+                  / {mol} /
+                </p>
+              </div>
+
+              <div style={{ textAlign: "center", width: "32%" }}>
+                <p
+                  style={{
+                    fontSize: "7.5pt",
+                    fontWeight: "700",
+                    margin: "0 0 4pt 0",
+                  }}
+                >
+                  Приел (Счетоводител / Касиер):
+                </p>
+                <div
+                  style={{
+                    height: "28pt",
+                    display: "flex",
+                    alignItems: "flex-end",
+                    justifyContent: "center",
+                  }}
+                >
+                  <span style={{ fontSize: "7.5pt" }}>
+                    ..................................
+                  </span>
+                </div>
+                <p style={{ fontSize: "7pt", margin: "2pt 0 0 0" }}>
+                  / .................................. /
+                </p>
+              </div>
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                fontSize: "6.5pt",
+                color: "#333",
+                marginTop: "6pt",
+                borderTop: "0.5px solid #ccc",
+                paddingTop: "3pt",
+              }}
+            >
+              <span>
+                {trip.title} — {site.shortName}
+              </span>
+              <span>Констативен протокол № {correctionNum}</span>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

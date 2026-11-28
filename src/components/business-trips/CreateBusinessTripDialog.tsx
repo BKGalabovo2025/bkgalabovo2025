@@ -64,7 +64,11 @@ const ROUTE_PRESETS = [
   { label: "Варна", destination: "гр. Варна", roundTripKm: 590 },
 ] as const;
 import { businessTripService } from "@/services/business-trip-service";
-import { BusinessTrip, BusinessTripSchema } from "@/types/business-trip.types";
+import {
+  BusinessTrip,
+  BusinessTripSchema,
+  TripExpense,
+} from "@/types/business-trip.types";
 import { ScheduleEvent } from "@/types/index";
 import { Member } from "@/types/member.types";
 
@@ -107,6 +111,7 @@ export function CreateBusinessTripDialog({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [vehiclePresets, setVehiclePresets] = useState<VehiclePreset[]>([]);
   const [isSavingPreset, setIsSavingPreset] = useState(false);
+  const [tripFuelExpenses, setTripFuelExpenses] = useState<TripExpense[]>([]);
 
   useEffect(() => {
     if (!open) return;
@@ -118,10 +123,24 @@ export function CreateBusinessTripDialog({
         }
       })
       .catch(() => {});
+    if (initialData?.id) {
+      businessTripService
+        .getExpensesByTrip(initialData.id)
+        .then((exps) => {
+          if (!cancelled) {
+            setTripFuelExpenses(exps.filter((e) => e.expenseType === "fuel"));
+          }
+        })
+        .catch(() => {
+          if (!cancelled) setTripFuelExpenses([]);
+        });
+    } else {
+      setTripFuelExpenses([]);
+    }
     return () => {
       cancelled = true;
     };
-  }, [open]);
+  }, [open, initialData?.id]);
 
   // Намираме всички деца/състезатели, които участват (изключваме треньорите)
   const participantIds = event.attendees
@@ -1528,6 +1547,54 @@ export function CreateBusinessTripDialog({
                       )}
                     />
 
+                    {tripFuelExpenses.length > 0 && (
+                      <FormField
+                        control={form.control as any}
+                        name="vehicle.fuelExpenseId"
+                        render={({ field }: any) => (
+                          <FormItem className="col-span-2">
+                            <FormLabel>
+                              Фактура за гориво (Основен автомобил)
+                            </FormLabel>
+                            <Select
+                              value={field.value || "__auto__"}
+                              onValueChange={(val) =>
+                                field.onChange(
+                                  val === "__auto__" ? undefined : val
+                                )
+                              }
+                            >
+                              <FormControl>
+                                <SelectTrigger>
+                                  <SelectValue placeholder="Автоматично (средна / обща цена)" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="__auto__">
+                                  Автоматично (средна / обща цена)
+                                </SelectItem>
+                                {tripFuelExpenses.map((exp) => (
+                                  <SelectItem
+                                    key={exp.id || exp.documentNumber}
+                                    value={exp.id || ""}
+                                  >
+                                    {exp.documentNumber
+                                      ? `Фактура/Бон № ${exp.documentNumber}`
+                                      : "Фактура за гориво"}{" "}
+                                    — {Number(exp.amountEUR || 0).toFixed(2)}{" "}
+                                    €/л
+                                    {exp.documentDate
+                                      ? ` (${exp.documentDate})`
+                                      : ""}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+                    )}
+
                     {/* Допълнителни автомобили (2-ри / 3-ти автомобил) */}
                     <div className="col-span-2 mt-2 space-y-3 border-t border-zinc-200/80 pt-3 dark:border-zinc-800">
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1787,6 +1854,65 @@ export function CreateBusinessTripDialog({
                                         </SelectItem>
                                       </SelectContent>
                                     </Select>
+                                  </FormItem>
+                                )}
+                              />
+
+                              <FormField
+                                control={form.control as any}
+                                name={`additionalVehicles.${avIndex}.fuelExpenseId`}
+                                render={({ field: feField }: any) => (
+                                  <FormItem className="sm:col-span-2">
+                                    <FormLabel>
+                                      Фактура за гориво (за Автомобил{" "}
+                                      {avIndex + 2})
+                                    </FormLabel>
+                                    {tripFuelExpenses.length > 0 ? (
+                                      <Select
+                                        value={feField.value || "__auto__"}
+                                        onValueChange={(val) =>
+                                          feField.onChange(
+                                            val === "__auto__" ? undefined : val
+                                          )
+                                        }
+                                      >
+                                        <FormControl>
+                                          <SelectTrigger>
+                                            <SelectValue placeholder="Автоматично (средна / обща цена)" />
+                                          </SelectTrigger>
+                                        </FormControl>
+                                        <SelectContent>
+                                          <SelectItem value="__auto__">
+                                            Автоматично (средна / обща цена)
+                                          </SelectItem>
+                                          {tripFuelExpenses.map((exp) => (
+                                            <SelectItem
+                                              key={exp.id || exp.documentNumber}
+                                              value={exp.id || ""}
+                                            >
+                                              {exp.documentNumber
+                                                ? `Фактура/Бон № ${exp.documentNumber}`
+                                                : "Фактура за гориво"}{" "}
+                                              —{" "}
+                                              {Number(
+                                                exp.amountEUR || 0
+                                              ).toFixed(2)}{" "}
+                                              €/л
+                                              {exp.documentDate
+                                                ? ` (${exp.documentDate})`
+                                                : ""}
+                                            </SelectItem>
+                                          ))}
+                                        </SelectContent>
+                                      </Select>
+                                    ) : (
+                                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                                        Добавете фактури за гориво в раздел
+                                        „Разходи“, за да изберете конкретна
+                                        фактура за този автомобил (иначе се
+                                        ползва общата/средната цена).
+                                      </p>
+                                    )}
                                   </FormItem>
                                 )}
                               />

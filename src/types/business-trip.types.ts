@@ -78,6 +78,8 @@ const VehicleInfoSchema = z.object({
   coachOriginCity: z.string().optional(),
   /** Пункт за качване/слизане на състезателите (по подразбиране гр. Гълъбово, СЗ „Енергетик“) */
   pickupPoint: z.string().optional(),
+  /** Избрана фактура за гориво за основния автомобил (ID от trip_expenses) */
+  fuelExpenseId: z.string().optional(),
 });
 
 /**
@@ -92,6 +94,8 @@ export const AdditionalVehicleSchema = z.object({
   fuelNorm: z.number().min(0).optional(),
   distanceKm: z.number().min(0).optional(),
   fuelType: z.string().optional(),
+  /** Избрана фактура за гориво за този автомобил (ID от trip_expenses) */
+  fuelExpenseId: z.string().optional(),
 });
 
 /**

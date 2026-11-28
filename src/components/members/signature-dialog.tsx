@@ -103,9 +103,9 @@ export const SignatureDialog = ({
 
             <SignatureCanvas
               ref={sigCanvasRef}
-              penColor="#0f172a"
-              minWidth={1.5}
-              maxWidth={2.8}
+              penColor="#1d4ed8"
+              minWidth={0.9}
+              maxWidth={1.6}
               onBegin={() => setHasSignature(true)}
               canvasProps={{
                 className: "block h-45 w-full cursor-crosshair touch-none",

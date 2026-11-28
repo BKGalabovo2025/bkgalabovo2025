@@ -3,11 +3,13 @@ import { differenceInCalendarDays } from "date-fns";
 import { getSiteConfig } from "@/config/sites";
 import {
   buildTripRouteLabel,
+  calculateTripEarlyReturnCorrection,
   formatDestPlace,
   isTripCoverageWithoutAccom,
   usesCoachOriginRoute,
 } from "@/lib/business-trip-calc";
 import {
+  getTripCorrectionProtocolNumber,
   getTripDecisionNumber,
   getTripOrderNumber,
 } from "@/lib/business-trip-numbers";
@@ -383,12 +385,20 @@ export function buildStaySectionText(
   const destStr = formatDestPlace(rawDest);
 
   const tripWord = actualTrips === 1 ? "курс" : "курса";
+  const tripsVerbLower =
+    actualTrips === 1
+      ? "осъществен е 1 курс"
+      : `осъществени са ${actualTrips} ${tripWord}`;
+  const tripsVerbUpper =
+    actualTrips === 1
+      ? "Осъществен е 1 курс"
+      : `Осъществени са ${actualTrips} ${tripWord}`;
 
   let transportLine = "";
   if (trip.transportType === "free") {
     if (isDailyCommute) {
       if (singleKm > 0) {
-        transportLine = `• Транспорт (ежедневно пътуване без нощувка): Организиран и осигурен безплатно (осъществени са ${actualTrips} ${tripWord} отиване и връщане по маршрут гр. Гълъбово – ${destStr} – гр. Гълъбово, 1 курс = ${singleKm} км, общо ${totalEffectiveKm} км, без транспортен разход за клуба).`;
+        transportLine = `• Транспорт (ежедневно пътуване без нощувка): Организиран и осигурен безплатно (${tripsVerbLower} отиване и връщане по маршрут гр. Гълъбово – ${destStr} – гр. Гълъбово, 1 курс = ${singleKm} км, общо ${totalEffectiveKm} км, без транспортен разход за клуба).`;
       } else {
         transportLine = `• Транспорт (ежедневно пътуване без нощувка): Организиран и осигурен безплатно от организатора/домакина за ${actualTrips} ${tripWord} (без транспортен разход за клуба).`;
       }
@@ -406,6 +416,12 @@ export function buildStaySectionText(
     const routeText = isCoachOrigin
       ? buildTripRouteLabel(trip, coachMember, destStr).replaceAll(" — ", " – ")
       : `гр. Гълъбово – ${destStr} – гр. Гълъбово`;
+    const pickupText =
+      trip.vehicle?.pickupPoint?.trim() ||
+      "гр. Гълъбово (Спортна зала „Енергетик“)";
+    const routeBreakdownText = isCoachOrigin
+      ? `маршрут на треньора/ръководителя: ${routeText}; маршрут на състезателите: ${pickupText} – ${destStr} – ${pickupText}`
+      : `маршрут ${routeText}`;
     const extraCars = (trip.additionalVehicles ?? []).filter(
       (av) =>
         Boolean(av.brand?.trim()) ||
@@ -431,13 +447,13 @@ export function buildStaySectionText(
             `${idx + 2}) ${av.brand || "МПС"} (${av.regNumber || "—"}, водач ${av.driverName || "—"})`
         ),
       ].join("; ");
-      transportLine = `• Транспорт с ${totalCars} лични МПС: Осъществено е пътуване по маршрут ${routeText} с ${carsSummary} (общо ${fleetTotalKm} км по пътен лист и обща разходна норма).`;
+      transportLine = `• Транспорт с ${totalCars} лични МПС: Осъществено е пътуване по ${routeBreakdownText} с ${carsSummary} (общо ${fleetTotalKm} км по пътен лист и обща разходна норма).`;
     } else if (isDailyCommute) {
       const commuteTypeWord =
         actualTrips === 1 ? "еднодневно пътуване" : "ежедневно пътуване";
-      transportLine = `• Транспорт с МПС (${commuteTypeWord} без нощувка): Осъществени са ${actualTrips} ${tripWord} (отиване и връщане) по маршрут ${routeText} (1 курс = ${singleKm} км, общо ${totalEffectiveKm} км по пътен лист).`;
+      transportLine = `• Транспорт с МПС (${commuteTypeWord} без нощувка): ${tripsVerbUpper} (отиване и връщане) по ${routeBreakdownText} (1 курс = ${singleKm} км, общо ${totalEffectiveKm} км по пътен лист).`;
     } else {
-      transportLine = `• Транспорт с МПС: Осъществено е двупосочно пътуване по маршрут ${routeText} (общо ${totalEffectiveKm} км по пътен лист).`;
+      transportLine = `• Транспорт с МПС: Осъществено е двупосочно пътуване по ${routeBreakdownText} (общо ${totalEffectiveKm} км по пътен лист).`;
     }
   } else if (trip.transportType === "public") {
     if (isDailyCommute) {
@@ -483,12 +499,19 @@ export function buildReportApplicationsText(
   const matchProtos = trip.matchProtocols || [];
   if (matchProtos.length > 0) {
     const names = matchProtos.map((p) => p.name).join("; ");
-    lines.push(`• Приложени: ${names};`);
+    lines.push(`• ${names};`);
   } else if (attachMatchProtocols || trip.attachMatchProtocols) {
     lines.push(`• Официално класиране от съответното състезание;`);
   }
 
-  // 2. Оригинални разходооправдателни документи (общо, без изброяване)
+  // 2. Констативен протокол за предсрочно приключване и корекция (само при разлика план vs. отчет)
+  if (calculateTripEarlyReturnCorrection(trip).hasCorrection) {
+    lines.push(
+      `• Констативен протокол за предсрочно приключване и корекция № ${getTripCorrectionProtocolNumber(trip)};`
+    );
+  }
+
+  // 3. Оригинални разходооправдателни документи (общо, без изброяване)
   lines.push(`• Оригиналните разходооправдателни документи.`);
 
   return lines.join("\n");

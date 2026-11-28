@@ -62,6 +62,12 @@ export function getTripReportNumber(trip: BusinessTrip): string {
   return base === "____" ? "____" : `${base}-ДК`;
 }
 
+/** Пореден номер на Констативния протокол за предсрочно приключване и корекция: „<№>-ОК“ */
+export function getTripCorrectionProtocolNumber(trip: BusinessTrip): string {
+  const base = getTripBaseNumber(trip);
+  return base === "____" ? "____" : `${base}-ОК`;
+}
+
 /**
  * Номер на Протокола от заседание на УС: ръчно въведеният (ако не е автогенериран), иначе „<№>-ПР“.
  * Например: "1-ПР"

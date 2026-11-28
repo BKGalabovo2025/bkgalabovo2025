@@ -80,11 +80,13 @@ import { getSiteConfig } from "@/config/sites";
 import { useAuth } from "@/context/auth-context";
 import { useDeepLinkHighlight } from "@/hooks/useDeepLinkHighlight";
 import {
+  calculateTripEarlyReturnCorrection,
   calculateTripExpensesSummary,
   calculateTripTransportTotals,
   getTripTotalTravelersCount,
   needsMultiVehicleNotice,
 } from "@/lib/business-trip-calc";
+import { getTripCorrectionProtocolNumber } from "@/lib/business-trip-numbers";
 import { formatDateShort } from "@/lib/date-utils";
 import {
   generatePdfFromElement,
@@ -1272,6 +1274,11 @@ export default function AccountingClient({
         width: 15,
         style: { numFmt: "0.00" },
       },
+      {
+        header: "Корекция / Забележка",
+        key: "correctionNote",
+        width: 34,
+      },
     ];
 
     sheet.getRow(1).font = { bold: true };
@@ -1291,6 +1298,10 @@ export default function AccountingClient({
         otherTotal,
         rowTotal,
       } = computeTripRowTotals(trip, exps);
+      const earlyCorr = calculateTripEarlyReturnCorrection(trip);
+      const correctionNote = earlyCorr.hasCorrection
+        ? `Констативен протокол № ${getTripCorrectionProtocolNumber(trip)} (${earlyCorr.actualDays}/${earlyCorr.plannedDays} дни)`
+        : "";
 
       sheet.addRow({
         date: formatDateShort(trip.startDate),
@@ -1306,6 +1317,7 @@ export default function AccountingClient({
         other: round2(otherTotal),
         totalEur: round2(rowTotal),
         totalBgn: round2(convertEurToBgn(rowTotal)),
+        correctionNote,
       });
     });
 
@@ -1321,6 +1333,7 @@ export default function AccountingClient({
       other: round2(kpis.totalOther),
       totalEur: round2(kpis.totalEur),
       totalBgn: round2(kpis.totalBgn),
+      correctionNote: "",
     });
     totalRow.font = { bold: true };
 
@@ -1490,6 +1503,15 @@ export default function AccountingClient({
         if (reportEl) {
           const blob = await getPdfBlobFromElement(reportEl, "portrait");
           tripFolder.file(`06_Доклад_отчет_${safeTitle}.pdf`, blob);
+        }
+
+        // Correction Protocol (Констативен протокол за предсрочно приключване и корекция, при промяна)
+        const correctionEl = document.getElementById(
+          `pdf-correction-protocol-template-${tId}`
+        );
+        if (correctionEl) {
+          const blob = await getPdfBlobFromElement(correctionEl, "portrait");
+          tripFolder.file(`06b_Протокол_корекция_${safeTitle}.pdf`, blob);
         }
 
         // Attachments
@@ -2589,8 +2611,9 @@ export default function AccountingClient({
                   г., се състави настоящият приемо-предавателен протокол,
                   удостоверяващ предаването на първични счетоводни документи
                   (фактури, фискални бонове, билети и др.), ведно с прилежащите
-                  им Заповеди за командировки, Пътни листи и отчети, доказващи
-                  извършените разходи за дейността на клуба{" "}
+                  им Заповеди за командировки, Пътни листи, отчети и констативни
+                  протоколи за предсрочно приключване и корекция (при промяна),
+                  доказващи извършените разходи за дейността на клуба{" "}
                   {isYearMode
                     ? `през ${format(selectedMonth, "yyyy")} г.`
                     : `през месец ${format(selectedMonth, "MMMM yyyy", { locale: bg })}.`}
@@ -2710,6 +2733,8 @@ export default function AccountingClient({
                       const hasDecisionDoc = Boolean(
                         trip.usDecision || trip.decisionDownloadedAt
                       );
+                      const earlyCorrection =
+                        calculateTripEarlyReturnCorrection(trip);
                       const docLabels: string[] = [
                         "Заповед",
                         "Ведомост",
@@ -2718,6 +2743,11 @@ export default function AccountingClient({
                       ];
                       if (hasDecisionDoc) docLabels.push("Решение УС");
                       if (hasFuelDoc) docLabels.push("Отчет гориво");
+                      if (earlyCorrection.hasCorrection) {
+                        docLabels.push(
+                          `Прот. корекция № ${getTripCorrectionProtocolNumber(trip)}`
+                        );
+                      }
                       if (tripExps.length > 0)
                         docLabels.push(`+${tripExps.length} разх. док.`);
                       const matchProtocolsCount =
@@ -2728,6 +2758,7 @@ export default function AccountingClient({
                         4 +
                         (hasDecisionDoc ? 1 : 0) +
                         (hasFuelDoc ? 1 : 0) +
+                        (earlyCorrection.hasCorrection ? 1 : 0) +
                         tripExps.length +
                         matchProtocolsCount;
 

@@ -413,34 +413,8 @@ export async function createBusinessTripAction(
       ...(data.signatures?.athletes || {}),
     };
 
-    let chairmanSig = data.signatures?.chairman || null;
-    let coachSig = data.signatures?.coach || null;
-
-    try {
-      if (!chairmanSig) {
-        const chairSnap = await adminDb
-          .collection("club_settings")
-          .doc("chairperson")
-          .get();
-        if (chairSnap.exists) {
-          const cData = chairSnap.data();
-          if (cData?.signatureUrl && typeof cData.signatureUrl === "string") {
-            chairmanSig = cData.signatureUrl;
-          }
-        }
-      }
-
-      const coachLower = (data.coachName || "").toLowerCase();
-      if (
-        !coachSig &&
-        (coachLower.includes("мира") || !data.coachName) &&
-        chairmanSig
-      ) {
-        coachSig = chairmanSig;
-      }
-    } catch {
-      // Ignore background signature fetch errors
-    }
+    const chairmanSig = data.signatures?.chairman || null;
+    const coachSig = data.signatures?.coach || null;
 
     if (
       Array.isArray(data.participantsIds) &&

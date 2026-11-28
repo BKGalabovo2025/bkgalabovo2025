@@ -35,9 +35,9 @@ export const SignatureCanvas = forwardRef<
   SignatureCanvasProps
 >(function SignatureCanvas(
   {
-    penColor = "#09090b",
-    minWidth = 1.4,
-    maxWidth = 2.6,
+    penColor = "#1d4ed8",
+    minWidth = 0.9,
+    maxWidth = 1.6,
     canvasProps,
     onBegin,
     onEnd,

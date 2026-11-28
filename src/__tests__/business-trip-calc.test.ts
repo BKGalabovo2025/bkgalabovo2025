@@ -4,6 +4,7 @@ import { SiteConfig } from "../config/sites";
 import {
   buildTripRouteDescription,
   buildTripRouteLabel,
+  calculateTripEarlyReturnCorrection,
   calculateTripExpensesSummary,
   calculateTripStatementTotals,
   calculateTripTransportTotals,
@@ -20,6 +21,7 @@ import {
 import {
   getTripAttendanceNumber,
   getTripBaseNumber,
+  getTripCorrectionProtocolNumber,
   getTripDecisionNumber,
   getTripFuelNumber,
   getTripOrderNumber,
@@ -35,6 +37,7 @@ import {
   isFemalePerson,
 } from "../lib/business-trip-protocol";
 import {
+  buildReportApplicationsText,
   buildStaySectionText,
   generateDefaultReportText,
 } from "../lib/business-trip-report";
@@ -885,7 +888,7 @@ describe("Business Trip Per Diem & Accounting Calculations", () => {
         "Пътуването и участието се осъществиха в режим на еднодневно пътуване (отиване и връщане без нощувка), с индивидуална промяна за част от отбора"
       );
       expect(fullReport).toContain(
-        "Приложени: Класиране -Държавно отборно първенство за момчета и момичета под 13 г..pdf"
+        "• Класиране -Държавно отборно първенство за момчета и момичета под 13 г..pdf"
       );
     });
   });
@@ -1314,6 +1317,176 @@ describe("Business Trip Per Diem & Accounting Calculations", () => {
       };
       expect(isFemalePerson("Мирослав Петров", membersDict)).toBe(false);
       expect(isFemalePerson("Мира Георгиева", membersDict)).toBe(true);
+    });
+  });
+
+  describe("calculateTripEarlyReturnCorrection & correction protocol", () => {
+    it("detects early return correction, computes diffs, and appends protocol to applications", () => {
+      const trip: BusinessTrip = {
+        id: "5BtwSQmI9Rlf5QwHao99",
+        siteId: "bkgalabovo",
+        orderNumber: 27,
+        title: "Държавно първенство",
+        destination: "град Първомай",
+        startDate: "2026-04-18T08:00:00.000Z",
+        endDate: "2026-04-19T18:00:00.000Z",
+        actualDays: 1,
+        coachId: "coach-1",
+        participantsIds: ["ath-1", "ath-2"],
+        transportType: "fuel_only",
+        expensesCoverage: "transport_and_food",
+        vehicle: {
+          commuteMode: "daily_commute",
+          singleRoundTripKm: 276,
+          plannedTripsCount: 2,
+          actualTripsCount: 1,
+          distanceKm: 276,
+          fuelNorm: 8,
+        },
+        financials: {
+          perDiemRateEUR: 11,
+          accommodationRateEUR: 0,
+          isCommercialActivity: false,
+        },
+        status: "approved",
+      };
+
+      expect(getTripCorrectionProtocolNumber(trip)).toBe("27-ОК");
+
+      const corr = calculateTripEarlyReturnCorrection(trip);
+      expect(corr.hasCorrection).toBe(true);
+      expect(corr.plannedDays).toBe(2);
+      expect(corr.actualDays).toBe(1);
+      expect(corr.daysDiff).toBe(1);
+      expect(corr.plannedTripsCount).toBe(2);
+      expect(corr.actualTripsCount).toBe(1);
+      expect(corr.plannedDistKm).toBe(552);
+      expect(corr.actualDistKm).toBe(276);
+      expect(corr.distDiffKm).toBe(276);
+      // 3 people * 11 EUR * 2 days = 66 EUR planned; 3 * 11 * 1 = 33 EUR actual -> diff = 33 EUR
+      expect(corr.plannedPerDiemTotalEUR).toBe(66);
+      expect(corr.actualPerDiemTotalEUR).toBe(33);
+      expect(corr.perDiemDiffEUR).toBe(33);
+
+      const apps = buildReportApplicationsText(trip, [], true);
+      expect(apps).toContain(
+        "• Констативен протокол за предсрочно приключване и корекция № 27-ОК;"
+      );
+    });
+
+    it("does not flag correction when actual matches planned", () => {
+      const normalTrip: BusinessTrip = {
+        id: "normal-1",
+        siteId: "bkgalabovo",
+        orderNumber: 28,
+        title: "Турнир",
+        destination: "Стара Загора",
+        startDate: "2026-04-18T08:00:00.000Z",
+        endDate: "2026-04-18T18:00:00.000Z",
+        actualDays: 1,
+        coachId: "coach-1",
+        participantsIds: ["ath-1"],
+        transportType: "fuel_only",
+        expensesCoverage: "transport_and_food",
+        vehicle: {
+          commuteMode: "daily_commute",
+          singleRoundTripKm: 100,
+          plannedTripsCount: 1,
+          actualTripsCount: 1,
+          distanceKm: 100,
+          fuelNorm: 8,
+        },
+        financials: {
+          perDiemRateEUR: 11,
+          accommodationRateEUR: 0,
+          isCommercialActivity: false,
+        },
+        status: "approved",
+      };
+
+      expect(calculateTripEarlyReturnCorrection(normalTrip).hasCorrection).toBe(
+        false
+      );
+      expect(buildReportApplicationsText(normalTrip, [], false)).not.toContain(
+        "Констативен протокол"
+      );
+    });
+
+    it("computes separate fuel costs per vehicle when distinct fuelExpenseId invoices are selected", () => {
+      const trip: BusinessTrip = {
+        id: "multi-fuel-1",
+        siteId: "bkgalabovo",
+        orderNumber: 29,
+        title: "Турнир с 2 МПС",
+        destination: "София",
+        startDate: "2026-04-18T08:00:00.000Z",
+        endDate: "2026-04-18T18:00:00.000Z",
+        coachId: "coach-1",
+        participantsIds: ["ath-1"],
+        transportType: "fuel_only",
+        expensesCoverage: "transport_only",
+        vehicle: {
+          brand: "Car 1",
+          regNumber: "A1111AA",
+          fuelType: "бензин А-95",
+          fuelNorm: 10,
+          distanceKm: 100, // 10 liters
+          fuelExpenseId: "exp-petrol",
+        },
+        additionalVehicles: [
+          {
+            driverId: "ath-1",
+            driverName: "Водач 2",
+            brand: "Car 2",
+            regNumber: "B2222BB",
+            fuelType: "газ",
+            fuelNorm: 10,
+            distanceKm: 100, // 10 liters
+            fuelExpenseId: "exp-lpg",
+          },
+        ],
+        financials: {
+          perDiemRateEUR: 0,
+          accommodationRateEUR: 0,
+          isCommercialActivity: false,
+        },
+        status: "approved",
+      };
+
+      const fuelExpenses = [
+        {
+          id: "exp-petrol",
+          tripId: "multi-fuel-1",
+          siteId: "bkgalabovo",
+          expenseType: "fuel" as const,
+          amountEUR: 1.8, // Petrol 1.80 EUR/L
+          documentNumber: "1001",
+        },
+        {
+          id: "exp-lpg",
+          tripId: "multi-fuel-1",
+          siteId: "bkgalabovo",
+          expenseType: "fuel" as const,
+          amountEUR: 0.8, // LPG 0.80 EUR/L
+          documentNumber: "1002",
+        },
+      ];
+
+      const breakdown = calculateTripVehiclesBreakdown(
+        trip,
+        1.3,
+        undefined,
+        fuelExpenses
+      );
+      expect(breakdown).toHaveLength(2);
+      expect(breakdown[0].fuelPricePerLiterEUR).toBeCloseTo(1.8, 2);
+      expect(breakdown[1].fuelPricePerLiterEUR).toBeCloseTo(0.8, 2);
+      // 10L * 1.80 EUR (via BGN rounding) ~ 18.00 EUR; 10L * 0.80 EUR ~ 8.00 EUR
+      expect(breakdown[0].calcFuelEUR).toBeCloseTo(18, 1);
+      expect(breakdown[1].calcFuelEUR).toBeCloseTo(8, 1);
+
+      const summary = calculateTripExpensesSummary(trip, fuelExpenses);
+      expect(summary.effectiveFuelEUR).toBeCloseTo(26, 1);
     });
   });
 });

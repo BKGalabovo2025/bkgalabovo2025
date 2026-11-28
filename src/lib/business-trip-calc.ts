@@ -299,6 +299,9 @@ export interface VehicleFuelBreakdownItem {
   fuelType: string;
   fuelNorm: number;
   distanceKm: number;
+  fuelExpenseId?: string;
+  fuelPricePerLiterEUR: number;
+  fuelPricePerLiterBGN: number;
   calcFuelLiters: number;
   calcFuelEUR: number;
   calcFuelBGN: number;
@@ -483,24 +486,41 @@ export function calculateTripTransportTotals(
 export function calculateTripVehiclesBreakdown(
   trip: BusinessTrip,
   fuelPricePerLiterEUR = 0,
-  coachNameOverride?: string
+  coachNameOverride?: string,
+  fuelExpenses?: TripExpense[]
 ): VehicleFuelBreakdownItem[] {
   const transportCalc = calculateTripTransportTotals(
     trip,
     fuelPricePerLiterEUR
   );
   const primaryDist = transportCalc.effectiveDistanceKm;
-  const roundedPricePerLiterBGN =
-    Math.round(fuelPricePerLiterEUR * EUR_TO_BGN_RATE * 100) / 100;
 
-  const computeCost = (liters: number) => {
+  const resolvePriceForVehicle = (selectedExpenseId?: string): number => {
+    if (selectedExpenseId && fuelExpenses && fuelExpenses.length > 0) {
+      const matched = fuelExpenses.find(
+        (e) => e.id === selectedExpenseId && e.expenseType === "fuel"
+      );
+      if (matched) return matched.amountEUR || 0;
+    }
+    return fuelPricePerLiterEUR;
+  };
+
+  const computeCost = (liters: number, unitPriceEUR: number) => {
     const exactLiters = Math.round(liters * 100) / 100;
-    const bgn = Math.round(liters * roundedPricePerLiterBGN * 100) / 100;
+    const roundedPriceBGN =
+      Math.round(unitPriceEUR * EUR_TO_BGN_RATE * 100) / 100;
+    const bgn = Math.round(liters * roundedPriceBGN * 100) / 100;
     const eur =
       bgn > 0
         ? Math.round((bgn / EUR_TO_BGN_RATE) * 100) / 100
-        : Math.round(liters * fuelPricePerLiterEUR * 100) / 100;
-    return { calcFuelLiters: exactLiters, calcFuelBGN: bgn, calcFuelEUR: eur };
+        : Math.round(liters * unitPriceEUR * 100) / 100;
+    return {
+      fuelPricePerLiterEUR: unitPriceEUR,
+      fuelPricePerLiterBGN: roundedPriceBGN,
+      calcFuelLiters: exactLiters,
+      calcFuelBGN: bgn,
+      calcFuelEUR: eur,
+    };
   };
 
   const isFuelOnly = trip.transportType === "fuel_only";
@@ -509,6 +529,8 @@ export function calculateTripVehiclesBreakdown(
     isFuelOnly && primaryDist > 0 && primaryNorm > 0
       ? (primaryDist / 100) * primaryNorm
       : 0;
+  const primaryExpenseId = trip.vehicle?.fuelExpenseId;
+  const primaryPriceEUR = resolvePriceForVehicle(primaryExpenseId);
 
   const items: VehicleFuelBreakdownItem[] = [
     {
@@ -525,7 +547,8 @@ export function calculateTripVehiclesBreakdown(
       fuelType: trip.vehicle?.fuelType || "бензин/дизел",
       fuelNorm: primaryNorm,
       distanceKm: primaryDist,
-      ...computeCost(primaryLiters),
+      fuelExpenseId: primaryExpenseId,
+      ...computeCost(primaryLiters, primaryPriceEUR),
     },
   ];
 
@@ -544,6 +567,7 @@ export function calculateTripVehiclesBreakdown(
     const avNorm = av.fuelNorm ?? 0;
     const avLiters =
       isFuelOnly && avDist > 0 && avNorm > 0 ? (avDist / 100) * avNorm : 0;
+    const avPriceEUR = resolvePriceForVehicle(av.fuelExpenseId);
     items.push({
       index: idx + 2,
       label: `Автомобил ${idx + 2}`,
@@ -555,7 +579,8 @@ export function calculateTripVehiclesBreakdown(
       fuelType: av.fuelType || trip.vehicle?.fuelType || "бензин/дизел",
       fuelNorm: avNorm,
       distanceKm: avDist,
-      ...computeCost(avLiters),
+      fuelExpenseId: av.fuelExpenseId,
+      ...computeCost(avLiters, avPriceEUR),
     });
   });
 
@@ -668,30 +693,24 @@ export function calculateTripExpensesSummary(
   );
 
   // Същата формула за гориво като в Пътния лист и Ведомостта (PDF), сумирана за всички МПС (1..3)
-  const isFuelOnly = trip.transportType === "fuel_only";
   const vehiclesBreakdown = calculateTripVehiclesBreakdown(
     trip,
-    avgFuelPricePerLiterEUR
+    avgFuelPricePerLiterEUR,
+    undefined,
+    fuelExpenses
   );
-  const totalLitersExact = isFuelOnly
-    ? vehiclesBreakdown.reduce(
-        (sum, v) =>
-          sum +
-          (v.distanceKm > 0 && v.fuelNorm > 0
-            ? (v.distanceKm / 100) * v.fuelNorm
-            : 0),
-        0
-      )
-    : 0;
-
-  const roundedPricePerLiterBGN =
-    Math.round(avgFuelPricePerLiterEUR * EUR_TO_BGN_RATE * 100) / 100;
+  const totalLitersExact =
+    Math.round(
+      vehiclesBreakdown.reduce((sum, v) => sum + v.calcFuelLiters, 0) * 100
+    ) / 100;
   const calcFuelBGN =
-    Math.round(totalLitersExact * roundedPricePerLiterBGN * 100) / 100;
+    Math.round(
+      vehiclesBreakdown.reduce((sum, v) => sum + v.calcFuelBGN, 0) * 100
+    ) / 100;
   const calcFuelEUR =
-    calcFuelBGN > 0
-      ? Math.round((calcFuelBGN / EUR_TO_BGN_RATE) * 100) / 100
-      : 0;
+    Math.round(
+      vehiclesBreakdown.reduce((sum, v) => sum + v.calcFuelEUR, 0) * 100
+    ) / 100;
 
   const invoicedPlusFuelEUR =
     Math.round((nonFuelExpensesEUR + calcFuelEUR) * 100) / 100;
@@ -836,7 +855,7 @@ export function buildTripRouteDescription(
   const pickup =
     trip.vehicle?.pickupPoint?.trim() ||
     "гр. Гълъбово (Спортна зала „Енергетик“)";
-  return `Маршрут с лично МПС: тръгване от ${origin} до ${pickup} за вземане на състезателите, придвижване до ${dest}, връщане на състезателите до ${pickup} и прибиране в ${origin}.`;
+  return `Маршрут на треньора/ръководителя с лично МПС: тръгване от ${origin} до ${pickup} за вземане на състезателите, придвижване до ${dest}, връщане на състезателите до ${pickup} и прибиране в ${origin}. Състезателите пътуват само по маршрута ${pickup} — ${dest} — ${pickup}.`;
 }
 
 /**
@@ -852,4 +871,152 @@ export function formatDestPlace(dest?: string | null): string {
     return trimmed;
   }
   return `гр. ${trimmed}`;
+}
+
+export interface TripEarlyReturnCorrection {
+  hasCorrection: boolean;
+  isDailyCommute: boolean;
+  plannedDays: number;
+  actualDays: number;
+  daysDiff: number;
+  plannedTripsCount: number;
+  actualTripsCount: number;
+  tripsDiff: number;
+  plannedDistKm: number;
+  actualDistKm: number;
+  distDiffKm: number;
+  plannedPerDiemTotalEUR: number;
+  actualPerDiemTotalEUR: number;
+  perDiemDiffEUR: number;
+}
+
+/**
+ * Изчислява дали командировката има предсрочно приключване / корекция
+ * (разлика между планираните и реално отчетените дни или курсове) и връща
+ * обобщените разлики за Констативния протокол и Ведомостта.
+ */
+export function calculateTripEarlyReturnCorrection(
+  trip: BusinessTrip
+): TripEarlyReturnCorrection {
+  const startD = new Date(trip.startDate);
+  const endD = new Date(trip.endDate);
+  const isStartValid = !isNaN(startD.getTime());
+  const isEndValid = !isNaN(endD.getTime());
+  const plannedDays =
+    isStartValid && isEndValid
+      ? Math.max(1, differenceInCalendarDays(endD, startD) + 1)
+      : 1;
+  const actualDays = trip.actualDays != null ? trip.actualDays : plannedDays;
+
+  const transportCalc = calculateTripTransportTotals(trip);
+  const isDailyCommute = transportCalc.isDailyCommute;
+  const plannedTripsCount = transportCalc.plannedTripsCount;
+  const actualTripsCount = transportCalc.actualTripsCount;
+  const actualDistKm =
+    transportCalc.effectiveDistanceKm > 0
+      ? transportCalc.effectiveDistanceKm
+      : (trip.vehicle?.distanceKm ?? 0);
+  const plannedDistKm =
+    isDailyCommute &&
+    transportCalc.singleRoundTripKm > 0 &&
+    plannedTripsCount > 0
+      ? Math.round(plannedTripsCount * transportCalc.singleRoundTripKm * 10) /
+        10
+      : actualDistKm;
+
+  const hasCorrection =
+    actualDays !== plannedDays ||
+    (isDailyCommute &&
+      plannedTripsCount > 0 &&
+      actualTripsCount !== plannedTripsCount);
+
+  const round2 = (v: number) => Math.round(v * 100) / 100;
+  const overrides = trip.participantOverrides ?? {};
+  const uniqueAthletes = (trip.participantsIds ?? []).filter(
+    (id) => id !== trip.coachId && id !== "coach"
+  );
+  const personKeys: string[] = ["coach", ...uniqueAthletes].filter(
+    (key) => !(overrides[key]?.excluded ?? false)
+  );
+
+  const basePerDiemEUR =
+    trip.expensesCoverage === "transport_only"
+      ? 0
+      : (trip.financials?.perDiemOverrideEUR ??
+        trip.financials?.perDiemRateEUR ??
+        0);
+  const { fullRate, noStayRate } = getEffectiveTripRates(basePerDiemEUR);
+  const coverageExcludesAccom = isTripCoverageWithoutAccom(
+    trip.expensesCoverage,
+    trip.financials?.accommodationRateEUR ?? 0,
+    basePerDiemEUR
+  );
+  const hasNoAccom = isDailyCommute || coverageExcludesAccom;
+  const plannedNights =
+    hasNoAccom || !isStartValid || !isEndValid
+      ? 0
+      : Math.max(0, differenceInCalendarDays(endD, startD));
+  const actualNights = hasNoAccom
+    ? 0
+    : trip.actualNights != null
+      ? trip.actualNights
+      : plannedNights;
+
+  let plannedPerDiemTotalEUR = 0;
+  let actualPerDiemTotalEUR = 0;
+
+  if (trip.expensesCoverage !== "transport_only" && basePerDiemEUR > 0) {
+    for (const key of personKeys) {
+      const pOv = overrides[key];
+      const pActualDays =
+        pOv?.actualDays != null && pOv.actualDays >= 0
+          ? pOv.actualDays
+          : actualDays;
+      const pActualNights =
+        pOv?.actualNights != null && pOv.actualNights >= 0
+          ? pOv.actualNights
+          : pOv?.stayedOvernight === false
+            ? 0
+            : actualNights;
+      const plannedIsNoStay =
+        plannedNights === 0 || pOv?.stayedOvernight === false;
+      const actualIsNoStay =
+        pActualNights === 0 || pOv?.stayedOvernight === false;
+      const plannedRate = resolvePersonRate(
+        pOv?.perDiemRateEUR,
+        plannedIsNoStay,
+        noStayRate,
+        fullRate
+      );
+      const actualRate = resolvePersonRate(
+        pOv?.perDiemRateEUR,
+        actualIsNoStay,
+        noStayRate,
+        fullRate
+      );
+      plannedPerDiemTotalEUR += round2(plannedRate * plannedDays);
+      actualPerDiemTotalEUR += round2(actualRate * pActualDays);
+    }
+  }
+
+  plannedPerDiemTotalEUR = round2(plannedPerDiemTotalEUR);
+  actualPerDiemTotalEUR = round2(actualPerDiemTotalEUR);
+  const perDiemDiffEUR = round2(plannedPerDiemTotalEUR - actualPerDiemTotalEUR);
+
+  return {
+    hasCorrection,
+    isDailyCommute,
+    plannedDays,
+    actualDays,
+    daysDiff: plannedDays - actualDays,
+    plannedTripsCount,
+    actualTripsCount,
+    tripsDiff: plannedTripsCount - actualTripsCount,
+    plannedDistKm,
+    actualDistKm,
+    distDiffKm: Math.round((plannedDistKm - actualDistKm) * 10) / 10,
+    plannedPerDiemTotalEUR,
+    actualPerDiemTotalEUR,
+    perDiemDiffEUR,
+  };
 }
