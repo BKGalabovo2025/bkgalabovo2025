@@ -41,6 +41,7 @@ const withPWA = withPWAInit({
       /^\/marketing/,
       /^\/inquiries/,
       /^\/recovery/,
+      /^\/recovery-zone/,
       /^\/sign/,
       /^\/sign-trip/,
       /^\/api/,
@@ -191,6 +192,7 @@ const nextConfig = {
       },
     ];
   },
+  turbopack: {},
   experimental: {
     serverActions: {
       // Vercel Hobby ограничава HTTP payload до 4.5MB — задаваме явен лимит

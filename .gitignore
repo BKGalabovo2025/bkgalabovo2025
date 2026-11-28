@@ -39,6 +39,12 @@ next-env.d.ts
 *-firebase-adminsdk-*.json
 serviceAccountKey*.json
 
+# pwa generated
+/public/sw.js
+/public/sw.js.map
+/public/workbox-*.js
+/public/workbox-*.js.map
+
 # temporary files
 env.download
 scripts/set-admin.cjs
