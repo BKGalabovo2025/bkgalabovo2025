@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { BACKUP_COLLECTIONS } from "@/app/api/cron/backup/route";
+import { BACKUP_COLLECTIONS } from "@/lib/backup-constants";
 
 describe("Backup System Logic & Security", () => {
   it("includes all canonical Firestore collections and excludes invalid names", () => {

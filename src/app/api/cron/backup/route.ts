@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { getSiteConfig } from "@/config/sites";
+import { BACKUP_COLLECTIONS } from "@/lib/backup-constants";
 import { getAdminDb } from "@/lib/firebase-admin";
 
 export const dynamic = "force-dynamic";
@@ -9,38 +10,6 @@ export const maxDuration = 300;
 const BACKUP_CHUNK_SIZE = 200;
 const BACKUP_RETENTION_DAYS = 30;
 const ALL_BACKUP_SITES = ["bkgalabovo", "recoveryzone"] as const;
-
-export const BACKUP_COLLECTIONS = [
-  "members",
-  "events",
-  "trainings",
-  "member_shadow_analytics",
-  "training_attendance",
-  "tournaments",
-  "tournament_entries",
-  "tournament_matches",
-  "reservations",
-  "blockedSlots",
-  "sales",
-  "prices",
-  "clubServices",
-  "clubGeneralServices",
-  "sessions",
-  "inquiries",
-  "feedback_submissions",
-  "feedback_campaigns",
-  "member_assessments",
-  "member_declarations",
-  "beep_test_results",
-  "theory_results",
-  "inventory",
-  "audit_logs",
-  "business_trips",
-  "trip_expenses",
-  "trip_signing_tokens",
-  "document_requests",
-  "document_templates",
-] as const;
 
 async function checkAuth(request: Request): Promise<boolean> {
   const authHeader = request.headers.get("authorization");
@@ -69,7 +38,7 @@ async function checkAuth(request: Request): Promise<boolean> {
   }
 }
 
-export async function executeBackup(siteId = getSiteConfig().id) {
+async function executeBackup(siteId = getSiteConfig().id) {
   const adminDb = getAdminDb();
   const now = new Date();
   const backupId = `backup_${siteId}_${now.toISOString().replace(/[:.]/g, "-")}`;

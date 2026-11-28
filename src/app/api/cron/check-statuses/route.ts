@@ -2,6 +2,7 @@ import { FieldValue } from "firebase-admin/firestore";
 import { NextResponse } from "next/server";
 
 import { getAdminDb } from "@/lib/firebase-admin";
+import { formatDateTime, processMemberStatus } from "@/lib/status-check-utils";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
@@ -9,7 +10,7 @@ export const maxDuration = 300;
 type FirestoreDateValue = { toDate?: () => Date } | string | Date | null;
 
 // This endpoint can be triggered by Vercel Cron or manually via UI
-export const getLastActivityDate = async (
+const getLastActivityDate = async (
   adminDb: FirebaseFirestore.Firestore,
   memberId: string,
   data: {
@@ -87,32 +88,6 @@ export const getLastActivityDate = async (
   }
 
   return lastActivityDate;
-};
-
-export const processMemberStatus = (
-  currentStatus: string,
-  lastActivityDate: Date,
-  thirtyDaysAgo: Date,
-  formatDateTime: () => string
-) => {
-  const isInactive = lastActivityDate < thirtyDaysAgo;
-  let newStatus = currentStatus;
-  let note = "";
-
-  if (isInactive && currentStatus === "active") {
-    newStatus = "inactive";
-    note = `\n[${formatDateTime()}] Системата автоматично промени статуса на "неактивен" поради липса на активност над 30 дни (последна активност: ${lastActivityDate.toLocaleDateString("bg-BG", { timeZone: "Europe/Sofia" })}).`;
-  } else if (!isInactive && currentStatus === "inactive") {
-    newStatus = "active";
-    note = `\n[${formatDateTime()}] Системата автоматично промени статуса на "активен" поради регистрирана нова активност (последна активност: ${lastActivityDate.toLocaleDateString("bg-BG", { timeZone: "Europe/Sofia" })}).`;
-  }
-
-  return { newStatus, note };
-};
-
-export const formatDateTime = () => {
-  const date = new Date();
-  return date.toLocaleString("bg-BG", { timeZone: "Europe/Sofia" });
 };
 
 const evaluateMemberChunk = async (
@@ -220,7 +195,7 @@ const applyChunkToBatch = (
   }
 };
 
-export const processMembersBatch = async (
+const processMembersBatch = async (
   adminDb: FirebaseFirestore.Firestore,
   membersDocs: FirebaseFirestore.QueryDocumentSnapshot[],
   thirtyDaysAgo: Date,

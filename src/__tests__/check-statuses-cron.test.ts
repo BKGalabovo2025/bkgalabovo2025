@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  formatDateTime,
-  processMemberStatus,
-} from "@/app/api/cron/check-statuses/route";
+import { formatDateTime, processMemberStatus } from "@/lib/status-check-utils";
 
 describe("check-statuses cron logic & boundary tests", () => {
   const mockNow = new Date("2026-09-18T10:00:00.000Z");

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { generateFallbackProgram } from "@/app/api/ai/generate-workout/route";
+import { generateFallbackProgram } from "@/lib/ai/workout-generator-core";
 import { renderWorkoutProgramHtml } from "@/lib/pdf/workout-program-pdf";
 import {
   buildAthleteContext,
@@ -548,7 +548,7 @@ describe("AI Workout Generator Suite", () => {
       expect(program.schedule).toHaveLength(3);
 
       // Verify every day has a valid calendarDate
-      program.schedule.forEach((day) => {
+      program.schedule.forEach((day: WorkoutProgram["schedule"][number]) => {
         expect(day.calendarDate).toBeDefined();
         expect(day.calendarDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       });
@@ -558,7 +558,8 @@ describe("AI Workout Generator Suite", () => {
 
       // Check competition matching
       const competitionDay = program.schedule.find(
-        (d) => d.calendarDate === "2026-09-12"
+        (d: WorkoutProgram["schedule"][number]) =>
+          d.calendarDate === "2026-09-12"
       );
       if (competitionDay) {
         expect(competitionDay.isCompetitionDay).toBe(true);

@@ -55,7 +55,7 @@ async function getRecoverySession(id: string): Promise<ClubService> {
 export default async function EditRecoverySessionPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
   const [data, site] = await Promise.all([
