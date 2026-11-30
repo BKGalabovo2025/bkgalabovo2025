@@ -4,11 +4,34 @@ import "server-only";
 // Cache invalidation trigger
 import crypto from "crypto";
 import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
+import { headers } from "next/headers";
 
 import { buildParentDashboardData } from "@/lib/actions/parent-portal-dashboard";
 import { getAppBaseUrl } from "@/lib/app-url";
 import { ensureAdmin } from "@/lib/auth-utils";
 import { getAdminDb, getAdminStorage } from "@/lib/firebase-admin";
+import { checkRateLimit } from "@/lib/rate-limit";
+
+async function getActionClientIp(): Promise<string> {
+  try {
+    const h = await headers();
+    const vercelIp = h.get("x-vercel-forwarded-for");
+    if (vercelIp) return vercelIp.split(",")[0]?.trim() || "unknown";
+    const realIp = h.get("x-real-ip")?.trim();
+    if (realIp) return realIp;
+    const xff = h.get("x-forwarded-for");
+    if (xff) {
+      const parts = xff
+        .split(",")
+        .map((p) => p.trim())
+        .filter(Boolean);
+      if (parts.length > 0) return parts[parts.length - 1];
+    }
+  } catch {
+    // Outside request scope (e.g. Vitest)
+  }
+  return "unknown";
+}
 import {
   clearParentSession,
   generatePasswordResetToken,
@@ -310,6 +333,19 @@ export async function parentLoginAction(
       return {
         success: false,
         error: "Моля, въведете телефон/имейл и парола.",
+      };
+    }
+
+    const clientIp = await getActionClientIp();
+    const rate = await checkRateLimit(
+      `parent-login:${clientIp}:${rawId.toLowerCase()}`,
+      10,
+      60_000
+    );
+    if (!rate.allowed) {
+      return {
+        success: false,
+        error: `Твърде много опити за вход. Опитайте след ${rate.retryAfter} сек.`,
       };
     }
 
@@ -1212,6 +1248,19 @@ export async function requestParentPasswordResetAction(emailOrPhone: string) {
     const raw = emailOrPhone.trim();
     if (!raw)
       return { success: false, error: "Моля, въведете имейл или телефон." };
+
+    const clientIp = await getActionClientIp();
+    const rate = await checkRateLimit(
+      `parent-reset:${clientIp}:${raw.toLowerCase()}`,
+      5,
+      60_000
+    );
+    if (!rate.allowed) {
+      return {
+        success: false,
+        error: `Твърде много заявки за нулиране. Опитайте след ${rate.retryAfter} сек.`,
+      };
+    }
 
     const adminDb = getAdminDb();
     let parentDoc: FirebaseFirestore.QueryDocumentSnapshot | null = null;

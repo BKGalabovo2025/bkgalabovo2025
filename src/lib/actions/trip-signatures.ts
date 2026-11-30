@@ -451,8 +451,14 @@ async function propagateAthleteSignatureInternal(
       }
     } else {
       const [byNewField, byLegacyField] = await Promise.all([
-        tripsCol.where("participantsIds", "array-contains", memberId).get(),
-        tripsCol.where("participantIds", "array-contains", memberId).get(),
+        tripsCol
+          .where("participantsIds", "array-contains", memberId)
+          .limit(500)
+          .get(),
+        tripsCol
+          .where("participantIds", "array-contains", memberId)
+          .limit(500)
+          .get(),
       ]);
       for (const doc of [...byNewField.docs, ...byLegacyField.docs]) {
         candidateDocsMap.set(doc.id, doc);
@@ -468,6 +474,7 @@ async function propagateAthleteSignatureInternal(
       for (const doc of candidateDocs) {
         if (skipTripId && doc.id === skipTripId) continue;
         const data = doc.data();
+        if (data.status === "completed") continue;
 
         // Check siteId matching: allow same siteId, legacy missing, or "default"
         const isSiteMatch =

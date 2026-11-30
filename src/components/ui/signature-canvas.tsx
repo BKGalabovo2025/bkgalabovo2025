@@ -249,6 +249,8 @@ export const SignatureCanvas = forwardRef<
   return (
     <canvas
       ref={canvasRef}
+      role="img"
+      aria-label="Поле за електронен подпис"
       {...restCanvasProps}
       className={className ? `touch-none ${className}` : "touch-none"}
       onPointerDown={handlePointerDown}

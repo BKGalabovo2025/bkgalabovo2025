@@ -182,11 +182,11 @@ export async function notifyAdminNewRequest(request: ParentAccessRequest) {
     <h2 style="color: #0f172a; margin-top: 0;">Нова заявка за родителски достъп 🔔</h2>
     <p>Получена е нова заявка за регистрация в Родителския портал на БК Гълъбово:</p>
     <div class="card">
-      <p><strong>Родител:</strong> ${request.parentName} (${roleLabel})</p>
-      <p><strong>Телефон:</strong> ${request.parentPhone}</p>
-      <p><strong>Имейл:</strong> ${request.parentEmail}</p>
-      <p><strong>Дете:</strong> ${request.childFullName}</p>
-      <p><strong>Рождена дата на детето:</strong> ${request.childBirthDate}</p>
+      <p><strong>Родител:</strong> ${escapeHtml(request.parentName)} (${escapeHtml(roleLabel)})</p>
+      <p><strong>Телефон:</strong> ${escapeHtml(request.parentPhone)}</p>
+      <p><strong>Имейл:</strong> ${escapeHtml(request.parentEmail)}</p>
+      <p><strong>Дете:</strong> ${escapeHtml(request.childFullName)}</p>
+      <p><strong>Рождена дата на детето:</strong> ${escapeHtml(request.childBirthDate)}</p>
       ${
         request.matchedMemberId
           ? `<p style="color: #16a34a;"><strong>✓ Открито съвпадение в базата</strong></p>`
@@ -211,11 +211,11 @@ export async function notifyParentApproved(
 ) {
   const html = await wrapEmailTemplate(`
     <h2 style="color: #16a34a; margin-top: 0;">Заявката ви за достъп е одобрена! 🎉</h2>
-    <p>Здравейте, <strong>${parentName}</strong>,</p>
-    <p>Администраторът одобри вашия достъп до профила на <strong>${childName}</strong>.</p>
+    <p>Здравейте, <strong>${escapeHtml(parentName)}</strong>,</p>
+    <p>Администраторът одобри вашия достъп до профила на <strong>${escapeHtml(childName)}</strong>.</p>
     <p>Вече можете да следите месечните присъствия, актуалните данни и график на тренировките, както и да уведомявате треньора при отсъствие.</p>
     <div class="button-container">
-      <a href="${loginUrl}" class="button">Вход в Родителския портал</a>
+      <a href="${escapeHtml(loginUrl)}" class="button">Вход в Родителския портал</a>
     </div>
     <p style="font-size: 13px; color: #64748b;">Можете да влезете със своя регистриран телефонен номер или имейл и паролата, която въведохте при подаване на заявката.</p>
   `);
@@ -244,19 +244,19 @@ export async function notifyParentCreatedManually({
 }) {
   const html = await wrapEmailTemplate(`
     <h2 style="color: #1d4ed8; margin-top: 0;">Вашият родителски достъп е готов! 🏸</h2>
-    <p>Здравейте, <strong>${parentName}</strong>,</p>
-    <p>Треньорът на клуба създаде за Вас профил в Родителския портал за състезателя <strong>${childName}</strong>.</p>
+    <p>Здравейте, <strong>${escapeHtml(parentName)}</strong>,</p>
+    <p>Треньорът на клуба създаде за Вас профил в Родителския портал за състезателя <strong>${escapeHtml(childName)}</strong>.</p>
     
     <div class="card" style="border-left: 4px solid #2563eb; background: #f0f7ff; padding: 18px; border-radius: 12px; margin: 20px 0;">
       <h3 style="margin-top: 0; color: #1e3a8a; font-size: 15px; font-weight: 800;">Вашите данни за вход в системата:</h3>
-      <p style="margin: 8px 0; font-size: 14px;"><strong>Потребител (Телефон или Имейл):</strong> ${parentPhone} или ${parentEmail}</p>
-      <p style="margin: 8px 0; font-size: 14px;"><strong>Временна парола:</strong> <span style="font-family: monospace; font-size: 17px; font-weight: bold; background: #ffffff; padding: 4px 10px; border-radius: 6px; border: 1px dashed #3b82f6; letter-spacing: 1px; color: #1e3a8a;">${tempPassword}</span></p>
+      <p style="margin: 8px 0; font-size: 14px;"><strong>Потребител (Телефон или Имейл):</strong> ${escapeHtml(parentPhone)} или ${escapeHtml(parentEmail)}</p>
+      <p style="margin: 8px 0; font-size: 14px;"><strong>Временна парола:</strong> <span style="font-family: monospace; font-size: 17px; font-weight: bold; background: #ffffff; padding: 4px 10px; border-radius: 6px; border: 1px dashed #3b82f6; letter-spacing: 1px; color: #1e3a8a;">${escapeHtml(tempPassword)}</span></p>
     </div>
 
     <p>След като влезете в портала, можете веднага да смените временната парола с нова от настройките на профила си.</p>
 
     <div class="button-container" style="text-align: center; margin: 28px 0;">
-      <a href="${loginUrl}" class="button" style="display: inline-block; background: #2563eb; color: #ffffff !important; font-weight: 700; text-decoration: none; padding: 14px 28px; border-radius: 10px; font-size: 15px;">Вход в Родителския портал</a>
+      <a href="${escapeHtml(loginUrl)}" class="button" style="display: inline-block; background: #2563eb; color: #ffffff !important; font-weight: 700; text-decoration: none; padding: 14px 28px; border-radius: 10px; font-size: 15px;">Вход в Родителския портал</a>
     </div>
 
     <p style="font-size: 13px; color: #64748b; line-height: 1.5;">
@@ -294,12 +294,12 @@ export async function notifyAdminParentCreated({
 
   const html = await wrapEmailTemplate(`
     <h2 style="color: #0f172a; margin-top: 0;">Създаден е нов родителски профил 📋</h2>
-    <p>Успешно създадохте родителски профил за състезателя <strong>${childName}</strong>:</p>
+    <p>Успешно създадохте родителски профил за състезателя <strong>${escapeHtml(childName)}</strong>:</p>
     <div class="card" style="padding: 16px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; margin: 18px 0;">
-      <p style="margin: 6px 0;"><strong>Родител:</strong> ${parentName} (${roleLabel})</p>
-      <p style="margin: 6px 0;"><strong>Телефон:</strong> ${parentPhone}</p>
-      <p style="margin: 6px 0;"><strong>Имейл:</strong> ${parentEmail}</p>
-      <p style="margin: 6px 0;"><strong>Дете:</strong> ${childName}</p>
+      <p style="margin: 6px 0;"><strong>Родител:</strong> ${escapeHtml(parentName)} (${escapeHtml(roleLabel)})</p>
+      <p style="margin: 6px 0;"><strong>Телефон:</strong> ${escapeHtml(parentPhone)}</p>
+      <p style="margin: 6px 0;"><strong>Имейл:</strong> ${escapeHtml(parentEmail)}</p>
+      <p style="margin: 6px 0;"><strong>Дете:</strong> ${escapeHtml(childName)}</p>
       <p style="margin: 6px 0;"><strong>Статус на паролата:</strong> Изпратена е еднократна временна парола директно до имейла на родителя.</p>
     </div>
     <p style="font-size: 13px; color: #64748b;">На родителя беше изпратен автоматичен имейл с данните и линк за вход.</p>

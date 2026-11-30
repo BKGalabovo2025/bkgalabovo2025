@@ -104,7 +104,9 @@ service cloud.firestore {
         allow read, write: if isAdmin() && collection in ['settings', 'families', 'audit_logs', 'email_logs', 'club_settings'];
 
         // 4. Публично четене, писане от админи със SiteId
-        allow read: if collection in ['sessions', 'tournaments', 'quizzes', 'theory_results', 'feedback_campaigns', 'certificates', 'sponsors'];
+        allow read: if collection in ['sessions', 'tournaments', 'quizzes', 'feedback_campaigns', 'certificates', 'sponsors'];
+        allow get: if collection == 'theory_results';
+        allow list: if collection == 'theory_results' && isAdmin() && checkResourceSiteAccess();
         allow create, update: if isAdmin() && hasValidSiteId() && collection in ['sessions', 'tournaments', 'quizzes', 'theory_results', 'feedback_campaigns', 'certificates', 'sponsors'] && hasAccessToSite(request.resource.data.siteId);
         allow delete: if isAdmin() && collection in ['sessions', 'tournaments', 'quizzes', 'theory_results', 'feedback_campaigns', 'certificates', 'sponsors'] && checkResourceSiteAccess();
         
@@ -121,18 +123,22 @@ service cloud.firestore {
         allow create: if collection == 'feedback_submissions' &&
           hasValidSiteId() &&
           request.resource.data.keys().hasAll(['siteId', 'campaignId']) &&
-          request.resource.data.campaignId is string;
+          request.resource.data.campaignId is string &&
+          (!('status' in request.resource.data) || request.resource.data.status == 'pending') &&
+          (!('showInPublic' in request.resource.data) || request.resource.data.showInPublic == false);
         allow read: if (collection == 'feedback_submissions' && resource.data.status == 'approved' && resource.data.showInPublic == true) || (isAdmin() && collection == 'feedback_submissions' && checkResourceSiteAccess());
-        allow update: if isAdmin() && collection == 'feedback_submissions';
-        allow delete: if isAdmin() && collection == 'feedback_submissions';
+        allow update: if isAdmin() && collection == 'feedback_submissions' && checkResourceSiteAccess() && hasValidSiteId() && hasAccessToSite(request.resource.data.siteId);
+        allow delete: if isAdmin() && collection == 'feedback_submissions' && checkResourceSiteAccess();
 
         // 5. Публично четене, писане от админи без SiteId
         allow read: if collection == 'sites';
         allow write: if isAdmin() && collection == 'sites';
 
-        // 6. Специфични за турнирите (четене от логнати, писане от админи)
+        // 6. Специфични за турнирите (четене от логнати, писане от админи със siteId проверка)
         allow read: if request.auth != null && collection in ['tournament_entries', 'tournament_matches'];
-        allow write: if isAdmin() && collection in ['tournament_entries', 'tournament_matches'];
+        allow create: if isAdmin() && collection in ['tournament_entries', 'tournament_matches'] && hasValidSiteId() && hasAccessToSite(request.resource.data.siteId);
+        allow update: if isAdmin() && collection in ['tournament_entries', 'tournament_matches'] && checkResourceSiteAccess() && hasValidSiteId() && hasAccessToSite(request.resource.data.siteId);
+        allow delete: if isAdmin() && collection in ['tournament_entries', 'tournament_matches'] && checkResourceSiteAccess();
       }
 
     // Изрично позволени под-колекции (wildcard paths), защитаваме ги и тях със siteId и admin

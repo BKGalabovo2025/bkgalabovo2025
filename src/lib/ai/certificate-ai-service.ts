@@ -334,10 +334,13 @@ async function generateViaGemini(
   try {
     const aspectRatio = orientation === "landscape" ? "16:9" : "9:16";
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${apiKey}`,
+      "https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict",
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
         body: JSON.stringify({
           instances: [
             {
@@ -468,10 +471,13 @@ export async function translateAndEnhanceBulgarianPrompt(params: {
         .trim()
         .slice(0, 500);
       const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${geminiApiKey}`,
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": geminiApiKey,
+          },
           signal: AbortSignal.timeout(15000),
           body: JSON.stringify({
             contents: [

@@ -129,21 +129,32 @@ export function useBeepTestEngine() {
     const timeRemaining = nextBeepTimeRef.current - now;
 
     if (timeRemaining <= 0) {
-      // BEEP!
+      // BEEP! Catch up through any missed shuttles if timer was throttled in background
       setState((prev) => {
-        let newShuttle = prev.shuttle + 1;
+        let tempNextBeep = nextBeepTimeRef.current;
+        let newShuttle = prev.shuttle;
         let newLevel = prev.level;
         let isLevelUp = false;
+        let isFinished = false;
+        let safety = 0;
 
-        const maxShuttles = SHUTTLES_PER_LEVEL[prev.level] || 16;
-
-        if (newShuttle > maxShuttles) {
-          newLevel++;
-          newShuttle = 1;
-          isLevelUp = true;
+        while (tempNextBeep <= now && safety < 50) {
+          safety++;
+          newShuttle++;
+          const maxShuttles = SHUTTLES_PER_LEVEL[newLevel] || 16;
+          if (newShuttle > maxShuttles) {
+            newLevel++;
+            newShuttle = 1;
+            isLevelUp = true;
+          }
+          if (newLevel >= SHUTTLES_PER_LEVEL.length) {
+            isFinished = true;
+            break;
+          }
+          tempNextBeep += calculateShuttleTimeMs(newLevel);
         }
 
-        if (newLevel >= SHUTTLES_PER_LEVEL.length) {
+        if (isFinished) {
           playBeepWithContext(audioCtxRef.current, "levelUp");
           releaseWakeLock();
           return {
@@ -161,10 +172,7 @@ export function useBeepTestEngine() {
         );
 
         const newSpeed = 8.0 + newLevel * 0.5;
-        const shuttleTimeMs = calculateShuttleTimeMs(newLevel);
-
-        // Compensate for any drift
-        nextBeepTimeRef.current = nextBeepTimeRef.current + shuttleTimeMs;
+        nextBeepTimeRef.current = tempNextBeep;
 
         return {
           ...prev,
@@ -172,7 +180,7 @@ export function useBeepTestEngine() {
           shuttle: newShuttle,
           speedKmH: newSpeed,
           totalTimeMs: elapsedTotal,
-          timeToNextBeep: shuttleTimeMs,
+          timeToNextBeep: Math.max(0, tempNextBeep - now),
         };
       });
     } else {
@@ -198,8 +206,13 @@ export function useBeepTestEngine() {
 
   useEffect(() => {
     const handleVisibility = () => {
-      if (document.visibilityState === "visible" && state.isPlaying) {
-        requestWakeLock();
+      if (document.visibilityState === "visible") {
+        if (audioCtxRef.current?.state === "suspended") {
+          audioCtxRef.current.resume().catch(() => {});
+        }
+        if (state.isPlaying) {
+          requestWakeLock();
+        }
       }
     };
     document.addEventListener("visibilitychange", handleVisibility);

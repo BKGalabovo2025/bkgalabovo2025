@@ -18,21 +18,48 @@ export async function getAuthUser(idToken: string) {
   }
 }
 
+export function isUserSuperAdmin(user: {
+  email?: unknown;
+  superAdmin?: unknown;
+  [key: string]: unknown;
+}): boolean {
+  return (
+    user.superAdmin === true ||
+    user.email === "bkgalabovo2014@gmail.com" ||
+    user.email === "recoveryzonebyzm@gmail.com"
+  );
+}
+
+export function extractAllowedSites(user: {
+  siteId?: unknown;
+  allowedSites?: unknown;
+  [key: string]: unknown;
+}): string[] {
+  const sites = new Set<string>();
+  if (typeof user.siteId === "string" && user.siteId.trim()) {
+    sites.add(user.siteId.trim());
+  }
+  if (Array.isArray(user.allowedSites)) {
+    for (const s of user.allowedSites) {
+      if (typeof s === "string" && s.trim()) sites.add(s.trim());
+    }
+  } else if (user.allowedSites && typeof user.allowedSites === "object") {
+    for (const [k, v] of Object.entries(
+      user.allowedSites as Record<string, unknown>
+    )) {
+      if (v === true && k.trim()) sites.add(k.trim());
+    }
+  }
+  return Array.from(sites);
+}
+
 export async function ensureAdmin(idToken?: string) {
   if (idToken) {
-    try {
-      const user = await getAuthUser(idToken);
-      // Проверка за администраторски права чрез Custom Claims или конкретен имейл
-      if (
-        user.admin ||
-        user.email === "bkgalabovo2014@gmail.com" ||
-        user.email === "recoveryzonebyzm@gmail.com"
-      ) {
-        return user;
-      }
-    } catch {
-      // При изтекъл или невалиден клиентски токен преминаваме към проверка на сигурна сесийна бисквитка
+    const user = await getAuthUser(idToken);
+    if (user.admin || isUserSuperAdmin(user)) {
+      return user;
     }
+    throw new Error("Нямате администраторски права.");
   }
   return await ensureAdminFromSession();
 }
@@ -72,20 +99,17 @@ export async function ensureAdminWithSite(
   requiredSiteId?: string
 ) {
   const user = await ensureAdmin(idToken);
-  const allowedSites = (user as { allowedSites?: string[] }).allowedSites;
-  if (
-    requiredSiteId &&
-    allowedSites &&
-    allowedSites.length > 0 &&
-    !allowedSites.includes(requiredSiteId)
-  ) {
-    throw new Error("Нямате достъп до този клон.");
+  if (requiredSiteId && !isUserSuperAdmin(user)) {
+    const allowedSites = extractAllowedSites(user);
+    if (allowedSites.length === 0 || !allowedSites.includes(requiredSiteId)) {
+      throw new Error("Нямате достъп до този клон.");
+    }
   }
   return user;
 }
 
 export async function ensureAdminFromSession() {
-  const user = await getAuthUserFromSessionCookie();
+  const user = await getAuthUserFromSessionCookie(true);
   if (!user) {
     throw new Error("Невалидна сесия. Моля, влезте отново.");
   }

@@ -21,6 +21,7 @@ import {
 } from "@/components/emails/reservation-confirmation-email";
 import { ensureAdmin } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 // Define the data types for each email template
 type EmailTemplateData = {
@@ -234,8 +235,33 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
+  const clientIp = getClientIp(request);
+  const { allowed } = await checkRateLimit(
+    `send-email:${clientIp}`,
+    30,
+    60_000
+  );
+  if (!allowed) {
+    return NextResponse.json(
+      {
+        error: "Твърде много заявки за изпращане на имейл. Опитайте по-късно.",
+      },
+      { status: 429 }
+    );
+  }
+
+  let logTo = "unknown";
+  let logSubject = "";
+  let logTemplate = "";
+  let logSiteId: string | undefined;
+
   try {
-    const body = await request.json();
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
+    }
     const baseResult = EmailSchema.safeParse(body);
 
     if (!baseResult.success) {
@@ -248,9 +274,16 @@ export async function POST(request: Request) {
       );
     }
 
+    const { to, subject, template, data, attachments } = baseResult.data;
+    const safeSubject = subject.replace(/[\r\n]+/g, " ").trim();
+    logTo = to;
+    logSubject = safeSubject;
+    logTemplate = template;
+    logSiteId = (data as { siteId?: string })?.siteId;
+
     const dataResult = EmailDataSchema.safeParse({
-      template: baseResult.data.template,
-      data: baseResult.data.data,
+      template,
+      data,
     });
 
     if (!dataResult.success) {
@@ -263,7 +296,6 @@ export async function POST(request: Request) {
       );
     }
 
-    const { to, subject, template, data, attachments } = baseResult.data;
     const { html, text } = await renderEmailTemplate(
       template,
       data as EmailTemplateData[typeof template]
@@ -302,19 +334,20 @@ export async function POST(request: Request) {
       },
       to,
       ...(bccAddress ? { bcc: bccAddress } : {}),
-      subject,
+      subject: safeSubject,
       html,
       text,
       attachments,
+      ...(template === "marketing"
+        ? {
+            headers: {
+              "List-Unsubscribe": `<mailto:${user}?subject=unsubscribe>`,
+            },
+          }
+        : {}),
     });
 
-    await recordEmailLog(
-      to,
-      subject,
-      template,
-      "delivered",
-      (data as { siteId?: string })?.siteId
-    );
+    await recordEmailLog(to, safeSubject, template, "delivered", logSiteId);
 
     return NextResponse.json(
       { message: "Email sent successfully" },
@@ -324,7 +357,14 @@ export async function POST(request: Request) {
     const e = error as Error & { code?: string };
     console.error("[send-email] Failed to send email:", e.message);
 
-    await recordEmailLog("unknown", "", "", "failed", undefined, e.message);
+    await recordEmailLog(
+      logTo,
+      logSubject,
+      logTemplate,
+      "failed",
+      logSiteId,
+      e.message
+    );
 
     let errorMessage = "Възникна грешка при изпращането на имейла.";
     if (e.code === "EAUTH") {

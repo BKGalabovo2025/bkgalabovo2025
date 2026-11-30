@@ -59,6 +59,15 @@ vi.mock("@/lib/actions/trainings", () => ({
   createTrainingSessionAction: vi.fn().mockResolvedValue({ success: true }),
 }));
 
+// Mock chairperson signature hook to avoid Next.js cookies() outside request scope
+vi.mock("@/hooks/useChairpersonSignature", () => ({
+  useChairpersonSignature: () => ({
+    signatureUrl: null,
+    isLoading: false,
+    error: null,
+  }),
+}));
+
 // Mock sonner toast
 vi.mock("sonner", () => ({
   toast: {
@@ -113,7 +122,7 @@ describe("ShadowWizard Component Flow", () => {
     render(<ShadowWizard initialMembers={mockMembers} />);
 
     // Screen 1: Setup
-    expect(screen.getByText("Интелигентен Настройчик")).toBeDefined();
+    expect(screen.getByText("Интелигентен Настройчик")).toBeInTheDocument();
 
     // Clicking start without players should alert via toast
     fireEvent.click(screen.getByText(/ГОТОВНОСТ ЗА СТАРТ/i));
@@ -128,21 +137,21 @@ describe("ShadowWizard Component Flow", () => {
     fireEvent.click(screen.getByText(/ГОТОВНОСТ ЗА СТАРТ/i));
 
     // Screen 2: Live Training Dashboard
-    expect(screen.getByText("ГОТОВНОСТ")).toBeDefined();
+    expect(screen.getByText("ГОТОВНОСТ")).toBeInTheDocument();
 
     // Click training START button
     const startTrainingBtn = screen.getByText("СТАРТ");
     fireEvent.click(startTrainingBtn);
 
     // Active Training State
-    expect(screen.getByText("Приготви се...")).toBeDefined();
+    expect(screen.getByText("Приготви се...")).toBeInTheDocument();
     expect(screen.getAllByText("Иван Петров").length).toBeGreaterThan(0); // Player is on court & header
 
     // End training early
     fireEvent.click(screen.getByText("СТОП"));
 
     // Auto-transition to Screen 3: Analytics
-    expect(screen.getByText("Тренировъчен Отчет")).toBeDefined();
+    expect(screen.getByText("Тренировъчен Отчет")).toBeInTheDocument();
 
     // Click save to database
     fireEvent.click(screen.getByText(/ЗАПИШИ В КЛУБНАТА БАЗА ДАННИ/i));
@@ -171,7 +180,7 @@ describe("ShadowWizard Component Flow", () => {
 
     // Advance through 10s countdown
     advanceSeconds(10);
-    expect(screen.getByText("РАБОТА")).toBeDefined();
+    expect(screen.getByText("РАБОТА")).toBeInTheDocument();
 
     // Advance 30s in working state
     advanceSeconds(30);
@@ -180,7 +189,7 @@ describe("ShadowWizard Component Flow", () => {
     fireEvent.click(screen.getByText("СТОП"));
 
     // Navigate to Analytics
-    expect(screen.getByText("Тренировъчен Отчет")).toBeDefined();
+    expect(screen.getByText("Тренировъчен Отчет")).toBeInTheDocument();
 
     fireEvent.click(screen.getByText(/ЗАПИШИ В КЛУБНАТА БАЗА ДАННИ/i));
 
@@ -214,14 +223,14 @@ describe("ShadowWizard Component Flow", () => {
     fireEvent.click(screen.getByText("СТОП"));
 
     // Check we are on the report screen
-    expect(screen.getByText("Тренировъчен Отчет")).toBeDefined();
-    expect(screen.getByText(/НЕ ЗАПИСВАЙ \/ ПРОПУСНИ/i)).toBeDefined();
+    expect(screen.getByText("Тренировъчен Отчет")).toBeInTheDocument();
+    expect(screen.getByText(/НЕ ЗАПИСВАЙ \/ ПРОПУСНИ/i)).toBeInTheDocument();
 
     // Click Discard
     fireEvent.click(screen.getByText(/НЕ ЗАПИСВАЙ \/ ПРОПУСНИ/i));
 
     // Should return back to setup screen without calling createTrainingSessionAction
-    expect(screen.getByText(/ГОТОВНОСТ ЗА СТАРТ/i)).toBeDefined();
+    expect(screen.getByText(/ГОТОВНОСТ ЗА СТАРТ/i)).toBeInTheDocument();
     expect(trainingsActions.createTrainingSessionAction).not.toHaveBeenCalled();
     expect(toast.info).toHaveBeenCalledWith(
       "Сесията беше приключена без запазване."
@@ -238,13 +247,13 @@ describe("ShadowWizard Component Flow", () => {
     fireEvent.click(screen.getByText("Иван Петров"));
     fireEvent.click(screen.getByText(/ГОТОВНОСТ ЗА СТАРТ/i));
 
-    expect(screen.getByText("ГОТОВНОСТ")).toBeDefined();
+    expect(screen.getByText("ГОТОВНОСТ")).toBeInTheDocument();
     fireEvent.click(screen.getByText("СТАРТ"));
-    expect(screen.getByText("Приготви се...")).toBeDefined();
+    expect(screen.getByText("Приготви се...")).toBeInTheDocument();
 
     // Stop Session 1 -> transitions to Analytics
     fireEvent.click(screen.getByText("СТОП"));
-    expect(screen.getByText("Тренировъчен Отчет")).toBeDefined();
+    expect(screen.getByText("Тренировъчен Отчет")).toBeInTheDocument();
 
     // Save Session 1 -> awaits createTrainingSessionAction and returns to Setup
     fireEvent.click(screen.getByText(/ЗАПИШИ В КЛУБНАТА БАЗА ДАННИ/i));
@@ -253,17 +262,17 @@ describe("ShadowWizard Component Flow", () => {
       expect(
         trainingsActions.createTrainingSessionAction
       ).toHaveBeenCalledTimes(1);
-      expect(screen.getByText(/ГОТОВНОСТ ЗА СТАРТ/i)).toBeDefined();
+      expect(screen.getByText(/ГОТОВНОСТ ЗА СТАРТ/i)).toBeInTheDocument();
     });
 
     // Session 2: Click start training again from Setup
     fireEvent.click(screen.getByText(/ГОТОВНОСТ ЗА СТАРТ/i));
 
     // Must land on Active Training screen in ГОТОВНОСТ state (not auto-skip to Analytics!)
-    expect(screen.getByText("ГОТОВНОСТ")).toBeDefined();
-    expect(screen.getByText("СТАРТ")).toBeDefined();
+    expect(screen.getByText("ГОТОВНОСТ")).toBeInTheDocument();
+    expect(screen.getByText("СТАРТ")).toBeInTheDocument();
 
     fireEvent.click(screen.getByText("СТАРТ"));
-    expect(screen.getByText("Приготви се...")).toBeDefined();
+    expect(screen.getByText("Приготви се...")).toBeInTheDocument();
   });
 });

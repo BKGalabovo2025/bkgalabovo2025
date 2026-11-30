@@ -65,9 +65,10 @@ export async function getAllDeclarationsAction(
   siteId?: string
 ): Promise<DeclarationActionResponse<SignedDeclaration[]>> {
   try {
-    const user = siteId
-      ? await ensureAdminWithSite(undefined, siteId)
-      : await ensureAdminFromSession();
+    const user = await ensureAdminWithSite(
+      undefined,
+      siteId && siteId !== "all" ? siteId : "bkgalabovo"
+    );
     if (!user) {
       return { success: false, message: "Неоторизиран достъп." };
     }
@@ -131,6 +132,10 @@ export async function deleteDeclarationAction(
     }
 
     const data = docSnap.data();
+    await ensureAdminWithSite(
+      undefined,
+      (data?.siteId as string | undefined) || "bkgalabovo"
+    );
     await docRef.delete();
 
     await logAuditEvent({

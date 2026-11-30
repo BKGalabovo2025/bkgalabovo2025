@@ -6,6 +6,7 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { z } from "zod";
 
 import { parseActionInput, siteIdSchema } from "@/lib/actions/zod-helpers";
+import { logAuditEvent } from "@/lib/audit-logger";
 import { ensureAdminFromSession } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { serverCache } from "@/lib/server-cache";
@@ -128,6 +129,16 @@ export async function createGeneralServiceAction(
     };
     await adminDb.collection("generalServiceHistory").add(event);
 
+    await logAuditEvent({
+      action: "create_general_service",
+      targetCollection: "clubGeneralServices",
+      targetId: docRef.id,
+      siteId: data.siteId,
+      details: `Създадена обща услуга "${data.name}"`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+    }).catch(() => {});
+
     serverCache.invalidate("catalog:clubGeneralServices");
     revalidatePath("/club/catalog");
     revalidateTag("catalog", "max");
@@ -183,6 +194,16 @@ export async function updateGeneralServiceAction(
     };
     await adminDb.collection("generalServiceHistory").add(event);
 
+    await logAuditEvent({
+      action: "update_general_service",
+      targetCollection: "clubGeneralServices",
+      targetId: id,
+      siteId: oldData.siteId || "bkgalabovo",
+      details: `Обновена обща услуга "${data.name || oldData.name}"`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+    }).catch(() => {});
+
     serverCache.invalidate("catalog:clubGeneralServices");
     revalidatePath("/club/catalog");
     revalidateTag("catalog", "max");
@@ -225,6 +246,16 @@ export async function deleteGeneralServiceAction(id: string) {
       userName: user.email || "Unknown",
     };
     await adminDb.collection("generalServiceHistory").add(event);
+
+    await logAuditEvent({
+      action: "delete_general_service",
+      targetCollection: "clubGeneralServices",
+      targetId: id,
+      siteId: oldData.siteId || "bkgalabovo",
+      details: `Изтрита обща услуга "${oldData.name}"`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+    }).catch(() => {});
 
     serverCache.invalidate("catalog:clubGeneralServices");
     revalidatePath("/club/catalog");
@@ -319,6 +350,16 @@ export async function executeGeneralServiceSaleAction(
 
     await batch.commit();
 
+    await logAuditEvent({
+      action: "create_general_service_sale",
+      targetCollection: "sales",
+      targetId: saleRef.id,
+      siteId: saleData.siteId || "bkgalabovo",
+      details: `Продажба на услуга "${serviceName}" (${saleData.totalAmount ?? 0} EUR) за ${clientName || "клиент"}`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+    }).catch(() => {});
+
     serverCache.invalidatePattern("sales:");
     serverCache.invalidatePattern("dashboard:");
     serverCache.invalidatePattern("parent-dashboard:");
@@ -339,13 +380,15 @@ export async function executeGeneralServiceSaleAction(
 
 export async function deleteGeneralServiceSaleAction(saleId: string) {
   try {
-    await ensureAdminFromSession();
+    const user = await ensureAdminFromSession();
 
     const adminDb = getAdminDb();
     const batch = adminDb.batch();
 
     // Изтриваме продажбата
     const saleRef = adminDb.collection("sales").doc(saleId);
+    const saleSnap = await saleRef.get();
+    const saleSiteId = (saleSnap.data()?.siteId as string) || "bkgalabovo";
     batch.delete(saleRef);
 
     // Изтриваме свързаното събитие в историята
@@ -359,6 +402,16 @@ export async function deleteGeneralServiceSaleAction(saleId: string) {
     });
 
     await batch.commit();
+
+    await logAuditEvent({
+      action: "delete_general_service_sale",
+      targetCollection: "sales",
+      targetId: saleId,
+      siteId: saleSiteId,
+      details: `Изтрита продажба на обща услуга (${saleId})`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+    }).catch(() => {});
 
     serverCache.invalidatePattern("sales:");
     serverCache.invalidatePattern("dashboard:");

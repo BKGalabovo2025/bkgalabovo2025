@@ -6,20 +6,23 @@ export const maxDuration = 60;
 import { getAdminDb } from "@/lib/firebase-admin";
 
 const QuizQuestionPayloadSchema = z.object({
-  id: z.string(),
-  text: z.string(),
-  options: z.array(z.string()).optional(),
+  id: z.string().max(128),
+  text: z.string().max(500),
+  options: z.array(z.string().max(300)).max(20).optional(),
   correctAnswer: z.number().optional(),
-  type: z.string(),
+  type: z.string().max(64),
   points: z.number().optional(),
 });
 
 const AiFeedbackRequestSchema = z.object({
-  resultId: z.string().min(1),
-  shareToken: z.string().optional(),
-  quizTitle: z.string(),
-  questions: z.array(QuizQuestionPayloadSchema),
-  userAnswers: z.record(z.string(), z.union([z.number(), z.string()])),
+  resultId: z.string().min(1).max(128),
+  shareToken: z.string().max(256).optional(),
+  quizTitle: z.string().max(200),
+  questions: z.array(QuizQuestionPayloadSchema).max(50),
+  userAnswers: z.record(
+    z.string().max(128),
+    z.union([z.number(), z.string().max(2000)])
+  ),
   autoScore: z.number(),
   maxAutoScore: z.number(),
 });
@@ -221,10 +224,13 @@ ${promptDetails || "Няма грешни затворени въпроси."}
 
   try {
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
         signal: AbortSignal.timeout(15000),
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],

@@ -3,7 +3,7 @@ import "server-only";
 
 import { cookies } from "next/headers";
 
-import { ensureAdmin } from "@/lib/auth-utils";
+import { ensureAdminWithSite } from "@/lib/auth-utils";
 import { calculateTripExpensesSummary } from "@/lib/business-trip-calc";
 import { getCachedSalesForBranch } from "@/lib/db/sales";
 import { getAdminDb } from "@/lib/firebase-admin";
@@ -30,9 +30,9 @@ export async function generateFinancialReportAction(
   endDateStr: string | null,
   paymentType: string = "all"
 ): Promise<FinancialReportData> {
-  await ensureAdmin();
   const cookieStore = await cookies();
   const activeBranch = cookieStore.get("activeBranch")?.value || "bkgalabovo";
+  await ensureAdminWithSite(undefined, activeBranch);
 
   const [allSales, allMembers] = await Promise.all([
     getCachedSalesForBranch(activeBranch),
@@ -41,11 +41,60 @@ export async function generateFinancialReportAction(
 
   const memberMap = new Map<string, Member>(allMembers.map((m) => [m.id!, m]));
 
-  const startDate = startDateStr ? new Date(startDateStr) : null;
-  if (startDate) startDate.setHours(0, 0, 0, 0);
+  const getSofiaDayBoundary = (dateStr: string, endOfDay: boolean): Date => {
+    const parsed = new Date(dateStr);
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Europe/Sofia",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(parsed);
+    const yp = Number(parts.find((p) => p.type === "year")?.value || "1970");
+    const mp = Number(parts.find((p) => p.type === "month")?.value || "1");
+    const dp = Number(parts.find((p) => p.type === "day")?.value || "1");
+    const wallUtc = Date.UTC(
+      yp,
+      mp - 1,
+      dp,
+      endOfDay ? 23 : 0,
+      endOfDay ? 59 : 0,
+      endOfDay ? 59 : 0,
+      endOfDay ? 999 : 0
+    );
+    const getSofiaOffsetAt = (utcMs: number) => {
+      const p = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Europe/Sofia",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      }).formatToParts(new Date(utcMs));
+      const g = (t: string) =>
+        Number(p.find((x) => x.type === t)?.value || "0");
+      const h = g("hour") === 24 ? 0 : g("hour");
+      return (
+        Date.UTC(
+          g("year"),
+          g("month") - 1,
+          g("day"),
+          h,
+          g("minute"),
+          g("second")
+        ) - utcMs
+      );
+    };
+    const off1 = getSofiaOffsetAt(wallUtc);
+    const off2 = getSofiaOffsetAt(wallUtc - off1);
+    return new Date(wallUtc - off2);
+  };
 
-  const endDate = endDateStr ? new Date(endDateStr) : null;
-  if (endDate) endDate.setHours(23, 59, 59, 999);
+  const startDate = startDateStr
+    ? getSofiaDayBoundary(startDateStr, false)
+    : null;
+  const endDate = endDateStr ? getSofiaDayBoundary(endDateStr, true) : null;
 
   // Filter on the server
   const filteredSales = allSales.filter((s) => {
@@ -63,7 +112,11 @@ export async function generateFinancialReportAction(
     return isInDateRange && isTypeMatch;
   });
 
-  const paidSales = filteredSales.filter(isRecognizedRevenueSale);
+  const paidSales = filteredSales.filter(
+    (s) =>
+      isRecognizedRevenueSale(s) ||
+      (s.status === "completed" && s.isPaid === true && s.type === "camp_fee")
+  );
   const totalRevenue = roundCurrency(
     paidSales.reduce((acc, s) => acc + (s.totalAmount || 0), 0)
   );
@@ -93,11 +146,23 @@ export async function generateFinancialReportAction(
   }
 
   const chartData = [
-    { name: "Екипировка и Магазин", value: shopRev, color: "#2563eb" },
-    { name: "Тренировки и Карти", value: trainingRev, color: "#10b981" },
-    { name: "Услуги", value: generalRev, color: "#f59e0b" },
-    { name: "Recovery Zone", value: recoveryRev, color: "#8b5cf6" },
-    { name: "Лагери", value: campRev, color: "#06b6d4" },
+    {
+      name: "Екипировка и Магазин",
+      value: roundCurrency(shopRev),
+      color: "#2563eb",
+    },
+    {
+      name: "Тренировки и Карти",
+      value: roundCurrency(trainingRev),
+      color: "#10b981",
+    },
+    { name: "Услуги", value: roundCurrency(generalRev), color: "#f59e0b" },
+    {
+      name: "Recovery Zone",
+      value: roundCurrency(recoveryRev),
+      color: "#8b5cf6",
+    },
+    { name: "Лагери", value: roundCurrency(campRev), color: "#06b6d4" },
   ].filter((d) => d.value > 0);
 
   // Sort latest first and map member names to reduce client-side mapping
@@ -178,11 +243,13 @@ export async function generateFinancialReportAction(
     console.warn("Неуспешно зареждане на разходи по командировки:", err);
   }
 
+  const roundedTripsExpenses = roundCurrency(tripsExpensesTotal);
+
   return {
     total: totalRevenue,
-    tripsExpensesTotal,
+    tripsExpensesTotal: roundedTripsExpenses,
     tripsCount,
-    netBalance: totalRevenue - tripsExpensesTotal,
+    netBalance: roundCurrency(totalRevenue - roundedTripsExpenses),
     chartData,
     sales: enrichedSales,
   };

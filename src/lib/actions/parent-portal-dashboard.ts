@@ -1146,7 +1146,10 @@ export async function buildParentDashboardData(
 
                   return {
                     id: s.id,
-                    receiptNumber: (s.id || "").substring(0, 8).toUpperCase(),
+                    receiptNumber: String(
+                      s.receiptNumber ||
+                        (s.id || "").substring(0, 8).toUpperCase()
+                    ),
                     date: rawDate,
                     issueDate,
                     amount: Number(amount.toFixed(2)),

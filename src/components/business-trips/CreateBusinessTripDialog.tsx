@@ -15,7 +15,6 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { toast } from "sonner";
-import { z } from "zod";
 
 import { BoardMembersInput } from "@/components/business-trips/BoardMembersInput";
 import { Badge } from "@/components/ui/badge";
@@ -53,39 +52,16 @@ import {
 } from "@/lib/actions/business-trips";
 import { COACH_ORIGIN_ROUND_TRIP_KM } from "@/lib/business-trip-calc";
 import { DEFAULT_BOARD_MEMBERS_TEXT } from "@/lib/business-trip-protocol";
-
-const ROUTE_PRESETS = [
-  { label: "София", destination: "гр. София", roundTripKm: 520 },
-  { label: "Пловдив", destination: "гр. Пловдив", roundTripKm: 210 },
-  { label: "Стара Загора", destination: "гр. Стара Загора", roundTripKm: 84 },
-  { label: "Хасково", destination: "гр. Хасково", roundTripKm: 96 },
-  { label: "Първомай", destination: "гр. Първомай", roundTripKm: 140 },
-  { label: "Бургас", destination: "гр. Бургас", roundTripKm: 350 },
-  { label: "Варна", destination: "гр. Варна", roundTripKm: 590 },
-] as const;
 import { businessTripService } from "@/services/business-trip-service";
-import {
-  BusinessTrip,
-  BusinessTripSchema,
-  TripExpense,
-} from "@/types/business-trip.types";
+import { BusinessTrip, TripExpense } from "@/types/business-trip.types";
 import { ScheduleEvent } from "@/types/index";
 import { Member } from "@/types/member.types";
 
-// Ние разширяваме базовата схема с полета, които съществуват само в UI формата
-const FormSchema = BusinessTripSchema.extend({
-  expensesCoverage: z.enum([
-    "transport_only",
-    "food_only",
-    "food_and_sleep",
-    "transport_and_food",
-    "transport_food_sleep",
-  ]),
-  hasEntryFee: z.boolean().default(false),
-  entryFeePerPersonEUR: z.number().min(0).optional(),
-});
-
-type FormValues = z.infer<typeof FormSchema>;
+import {
+  FormSchema,
+  type FormValues,
+  ROUTE_PRESETS,
+} from "./create-trip-schema";
 
 export interface CreateBusinessTripDialogProps {
   open: boolean;

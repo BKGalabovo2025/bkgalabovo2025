@@ -12,6 +12,6 @@ describe("Home Page", () => {
         <Page />
       </LanguageProvider>
     );
-    expect(container).toBeDefined();
+    expect(container.firstChild).toBeInTheDocument();
   });
 });

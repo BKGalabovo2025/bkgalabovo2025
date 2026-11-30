@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -112,30 +113,39 @@ export function CatalogInquiryDialog({
     e.preventDefault();
     setErrorMessage(null);
 
-    if (!name.trim()) {
-      setErrorMessage(
-        lang === "en"
-          ? "Please enter your name."
-          : "Моля, въведете Вашето име и фамилия."
-      );
-      return;
-    }
+    const schema = z
+      .object({
+        name: z
+          .string()
+          .trim()
+          .min(
+            2,
+            lang === "en"
+              ? "Please enter your name (at least 2 characters)."
+              : "Моля, въведете Вашето име и фамилия."
+          ),
+        phone: z
+          .string()
+          .trim()
+          .min(
+            6,
+            lang === "en"
+              ? "Please enter a valid phone number."
+              : "Моля, въведете коректен телефон за връзка."
+          ),
+        childAge: z.string().trim().optional(),
+      })
+      .refine((v) => !(isTraining && target === "child" && !v.childAge), {
+        message:
+          lang === "en"
+            ? "Please specify child's age."
+            : "Моля, посочете възрастта на детето.",
+        path: ["childAge"],
+      });
 
-    if (!phone.trim() || phone.trim().length < 6) {
-      setErrorMessage(
-        lang === "en"
-          ? "Please enter a valid phone number."
-          : "Моля, въведете коректен телефон за връзка."
-      );
-      return;
-    }
-
-    if (isTraining && target === "child" && !childAge.trim()) {
-      setErrorMessage(
-        lang === "en"
-          ? "Please specify child's age."
-          : "Моля, посочете възрастта на детето."
-      );
+    const parsed = schema.safeParse({ name, phone, childAge });
+    if (!parsed.success) {
+      setErrorMessage(parsed.error.issues[0]?.message || "Невалидни данни.");
       return;
     }
 

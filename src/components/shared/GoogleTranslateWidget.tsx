@@ -125,6 +125,9 @@ export function GoogleTranslateWidget() {
         // Ignore storage errors
       }
     } else {
+      if (getCookieConsent() !== "accepted") {
+        return;
+      }
       // Set cookies for translation
       document.cookie = `googtrans=/bg/${lang}; path=/`;
       document.cookie = `googtrans=/bg/${lang}; domain=.${window.location.hostname}; path=/`;

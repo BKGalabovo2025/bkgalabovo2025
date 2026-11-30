@@ -6,6 +6,15 @@ import {
   verifyUnsubscribeToken,
 } from "@/lib/marketing-unsubscribe";
 
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 async function recordUnsubscribe(token: string) {
   const verified = verifyUnsubscribeToken(token);
   if (!verified) {
@@ -36,13 +45,13 @@ export async function GET(request: Request) {
 
   if (!result.ok) {
     return new NextResponse(
-      `<!DOCTYPE html><html lang="bg"><body style="font-family:sans-serif;padding:40px;text-align:center;"><h2>${result.error}</h2></body></html>`,
+      `<!DOCTYPE html><html lang="bg"><body style="font-family:sans-serif;padding:40px;text-align:center;"><h2>${escapeHtml(result.error)}</h2></body></html>`,
       { status: 400, headers: { "Content-Type": "text/html; charset=utf-8" } }
     );
   }
 
   return new NextResponse(
-    `<!DOCTYPE html><html lang="bg"><body style="font-family:sans-serif;padding:40px;text-align:center;"><h2>Успешно се отписахте от маркетинговите известия</h2><p>Имейл адресът <strong>${result.email}</strong> няма да получава бъдещи рекламни кампании.</p></body></html>`,
+    `<!DOCTYPE html><html lang="bg"><body style="font-family:sans-serif;padding:40px;text-align:center;"><h2>Успешно се отписахте от маркетинговите известия</h2><p>Имейл адресът <strong>${escapeHtml(result.email)}</strong> няма да получава бъдещи рекламни кампании.</p></body></html>`,
     { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } }
   );
 }

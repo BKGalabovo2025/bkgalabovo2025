@@ -121,9 +121,7 @@ export async function assignMissingBusinessTripNumbersAction(
     const stamp = (t: BusinessTrip) =>
       t.orderDate || t.startDate || t.createdAt || "";
     const yearOf = (t: BusinessTrip) =>
-      new Date(
-        t.orderDate || t.startDate || t.createdAt || Date.now()
-      ).getFullYear();
+      getSofiaYear(t.orderDate || t.startDate || t.createdAt);
 
     const maxByYear: Record<number, number> = {};
     trips.forEach((t) => {
@@ -424,24 +422,22 @@ export async function createBusinessTripAction(
         (id) => !athleteSignatures[id]
       );
       if (missingIds.length > 0) {
-        await Promise.all(
-          missingIds.map(async (id) => {
-            try {
-              const memberSnap = await adminDb
-                .collection("members")
-                .doc(id)
-                .get();
-              if (memberSnap.exists) {
-                const mData = memberSnap.data();
-                if (mData?.signature && typeof mData.signature === "string") {
-                  athleteSignatures[id] = mData.signature;
-                }
+        try {
+          const memberRefs = missingIds.map((id) =>
+            adminDb.collection("members").doc(id)
+          );
+          const memberSnaps = await adminDb.getAll(...memberRefs);
+          for (const memberSnap of memberSnaps) {
+            if (memberSnap.exists) {
+              const mData = memberSnap.data();
+              if (mData?.signature && typeof mData.signature === "string") {
+                athleteSignatures[memberSnap.id] = mData.signature;
               }
-            } catch {
-              // Silently continue if single lookup fails
             }
-          })
-        );
+          }
+        } catch {
+          // Silently continue if batch lookup fails
+        }
       }
     }
 
@@ -503,7 +499,7 @@ export async function updateBusinessTripAction(
   data: Partial<BusinessTrip>
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    await ensureAdmin();
+    const adminUser = await ensureAdmin();
     const adminDb = getAdminDb();
 
     const sanitizedData = JSON.parse(JSON.stringify(data)) as Record<
@@ -536,6 +532,15 @@ export async function updateBusinessTripAction(
     }
 
     await adminDb.collection("business_trips").doc(id).update(updatePayload);
+    await logAuditEvent({
+      action: "update_business_trip",
+      targetCollection: "business_trips",
+      targetId: id,
+      siteId: (data.siteId as string) || "bkgalabovo",
+      details: `Обновена командировка (${Object.keys(safeValidatedData).join(", ")})`,
+      userId: adminUser.uid,
+      userEmail: adminUser.email || undefined,
+    }).catch(() => {});
     revalidateAccountingPaths(id);
     return { success: true };
   } catch (error) {

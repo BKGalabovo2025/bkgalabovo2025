@@ -22,6 +22,7 @@ export default function GlobalError({
           stack: error.stack,
           path: window.location.pathname,
           context: `Digest: ${error.digest || "N/A"}`,
+          severity: "critical",
         });
       } catch (err) {
         console.error("Неуспешно репортване на грешката:", err);

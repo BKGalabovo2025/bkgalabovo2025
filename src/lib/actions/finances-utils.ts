@@ -38,9 +38,19 @@ const formatTrendDate = (date: Date): string => {
 function buildDailyRevenueTrend(sales: Sale[], days = 30): DailyRevenueTrend[] {
   const now = new Date();
   const dailyTrendMap = new Map<string, number>();
+  const sofiaParts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Sofia",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(now);
+  const sy = Number(sofiaParts.find((p) => p.type === "year")?.value || "2026");
+  const sm = Number(sofiaParts.find((p) => p.type === "month")?.value || "1");
+  const sd = Number(sofiaParts.find((p) => p.type === "day")?.value || "1");
 
   for (let i = days - 1; i >= 0; i -= 1) {
-    const day = new Date(now.getTime() - i * 24 * 60 * 60 * 1000);
+    // Use 12:00 UTC on each Sofia calendar day so DST transitions never skip/duplicate days
+    const day = new Date(Date.UTC(sy, sm - 1, sd - i, 12, 0, 0));
     dailyTrendMap.set(formatTrendDate(day), 0);
   }
 

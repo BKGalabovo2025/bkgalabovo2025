@@ -288,16 +288,15 @@ export const marketingService = {
         });
 
         if (snapshot.empty || hasBadmintonContent) {
-          try {
-            for (const docSnap of snapshot.docs) {
-              await deleteDoc(docSnap.ref).catch(() => {});
+          if (snapshot.empty) {
+            try {
+              await seedDefaultTemplates(
+                "recoveryzone",
+                DEFAULT_RECOVERY_TEMPLATES
+              );
+            } catch {
+              // Silently fall back to in-memory templates
             }
-            await seedDefaultTemplates(
-              "recoveryzone",
-              DEFAULT_RECOVERY_TEMPLATES
-            );
-          } catch {
-            // Silently fall back to in-memory templates
           }
           return getInMemoryTemplates("recoveryzone");
         }
@@ -640,7 +639,6 @@ export const marketingService = {
 
         const dedupeKey = trigger || title.toLowerCase();
         if (seenKeys.has(dedupeKey) || seenIds.has(docId)) {
-          deleteDoc(docSnap.ref).catch(() => {});
           continue;
         }
         seenKeys.add(dedupeKey);

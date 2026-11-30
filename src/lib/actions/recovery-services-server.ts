@@ -3,6 +3,7 @@ import "server-only";
 
 import * as admin from "firebase-admin";
 
+import { logAuditEvent } from "@/lib/audit-logger";
 import { ensureAdminFromSession } from "@/lib/auth-utils";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { getAdminDb } from "@/lib/firebase-admin";
@@ -188,9 +189,20 @@ export async function deleteRecoveryPackageAction(
   packageId: string
 ) {
   try {
-    await ensureAdminFromSession();
+    const user = await ensureAdminFromSession();
     const adminDb = getAdminDb();
     await adminDb.collection("client_packages").doc(packageId).delete();
+
+    await logAuditEvent({
+      action: "delete_recovery_package",
+      targetCollection: "client_packages",
+      targetId: packageId,
+      siteId: "recoveryzone",
+      details: `Изтрит клиентски пакет (${packageId})`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+    }).catch(() => {});
+
     return { success: true };
   } catch (error: unknown) {
     return {
@@ -210,7 +222,7 @@ export async function updateRecoveryClientCommunicationAction(
   }
 ) {
   try {
-    await ensureAdminFromSession();
+    const user = await ensureAdminFromSession();
     const adminDb = getAdminDb();
     await adminDb
       .collection("clients")
@@ -219,6 +231,17 @@ export async function updateRecoveryClientCommunicationAction(
         ...data,
         updatedAt: new Date().toISOString(),
       });
+
+    await logAuditEvent({
+      action: "update_recovery_client_communication",
+      targetCollection: "clients",
+      targetId: clientId,
+      siteId: "recoveryzone",
+      details: `Обновен комуникационен статус на клиент (${data.communicationStatus})`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+    }).catch(() => {});
+
     return { success: true };
   } catch (error: unknown) {
     return {

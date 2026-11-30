@@ -97,31 +97,62 @@ function formatMacrocycleText(
   return text;
 }
 
-const WorkoutExerciseOutputSchema = z.object({
-  name: z.string().min(1),
-  sets: z.union([z.number(), z.string()]).optional(),
-  repsOrDuration: z.string().optional(),
-  restSeconds: z.number().optional(),
-  intensityNote: z.string().optional(),
-  targetZone: z.string().optional(),
-});
+const WorkoutExerciseOutputSchema = z
+  .object({
+    name: z.string().min(1),
+    sets: z.union([z.number(), z.string()]).optional(),
+    repsOrDuration: z.string().optional(),
+    restSec: z.number().optional(),
+    restSeconds: z.number().optional(),
+    techniqueTip: z.string().optional(),
+    intensityNote: z.string().optional(),
+    targetWeakness: z.string().optional(),
+    targetZone: z.string().optional(),
+  })
+  .passthrough();
 
-const WorkoutDayOutputSchema = z.object({
-  dayNumber: z.number().optional(),
-  date: z.string().optional(),
-  focus: z.string().optional(),
-  warmup: z.array(WorkoutExerciseOutputSchema).optional(),
-  mainBlock: z.array(WorkoutExerciseOutputSchema).optional(),
-  cooldown: z.array(WorkoutExerciseOutputSchema).optional(),
-  isRestDay: z.boolean().optional(),
-  coachNotes: z.string().optional(),
-});
+const WorkoutDayOutputSchema = z
+  .object({
+    dayNumber: z.number().optional(),
+    dayName: z.string().optional(),
+    calendarDate: z.string().optional(),
+    date: z.string().optional(),
+    isCompetitionDay: z.boolean().optional(),
+    competitionTitle: z.string().nullable().optional(),
+    focus: z.string().optional(),
+    intensity: z.enum(["low", "medium", "high"]).optional(),
+    durationMinutes: z.number().optional(),
+    warmup: z
+      .array(z.union([z.string(), WorkoutExerciseOutputSchema]))
+      .optional(),
+    exercises: z.array(WorkoutExerciseOutputSchema).optional(),
+    mainBlock: z.array(WorkoutExerciseOutputSchema).optional(),
+    cooldown: z
+      .array(z.union([z.string(), WorkoutExerciseOutputSchema]))
+      .optional(),
+    isRestDay: z.boolean().optional(),
+    coachNotes: z.string().optional(),
+  })
+  .passthrough();
 
 export const WorkoutProgramOutputSchema = z
   .object({
     programTitle: z.string().min(1).optional(),
     summary: z.string().optional(),
+    startDate: z.string().optional(),
+    endDate: z.string().optional(),
     schedule: z.array(WorkoutDayOutputSchema).min(1),
+    safetyAudit: z
+      .object({
+        activeRestrictions: z.array(z.string()).optional(),
+        fatigueDeloadActive: z.boolean().optional(),
+        taperingActive: z.boolean().optional(),
+        coachSafetyNotes: z.string().optional(),
+      })
+      .passthrough()
+      .optional(),
+    recoveryRecommendations: z.array(z.string()).optional(),
+    theoryAssignment: z.string().optional(),
   })
   .passthrough();
 
@@ -207,6 +238,7 @@ export function buildGeminiPrompt(context: AthleteGeminiContext): string {
 - Теоретични пропуски: ${quizDeficitsText}
 - Психологически статус/анкети: ${context.wellnessSurvey?.recentFeedbackText ? wrapUntrustedText(context.wellnessSurvey.recentFeedbackText, 400) : "Нормален тонус и мотивация"}
 - Налично оборудване: ${context.availableEquipment.join(", ")}
+- Бележки от треньора: ${wrapUntrustedText(context.targetOptions.notes, 400)}
 
 ### КЛУБЕН ГРАФИК И СЪБИТИЯ ЗА ПЕРИОДА (${startDateStr} до ${endDateStr}):
 ${schedulePeriodEventsText}
@@ -294,7 +326,7 @@ ${formatCatalogSample(context.catalogExercisesSample)}
   "endDate": "${endDateStr}",
   "targetAthlete": {
     "id": "${context.profile.id}",
-    "name": "${context.profile.fullName}",
+    "name": ${JSON.stringify(wrapUntrustedText(context.profile.fullName, 100))},
     "age": ${context.profile.age},
     "ageGroup": "${context.profile.ageGroup}",
     "skillLevel": "${context.profile.skillLevel}"

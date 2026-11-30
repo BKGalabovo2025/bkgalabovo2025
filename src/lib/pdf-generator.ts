@@ -1,6 +1,3 @@
-import fontkit from "@pdf-lib/fontkit";
-import { PDFDocument, rgb } from "pdf-lib";
-
 export async function fillDeclarationPdf(data: {
   name: string;
   phone: string;
@@ -8,6 +5,10 @@ export async function fillDeclarationPdf(data: {
   signatureUrl?: string;
   parentSignatureUrl?: string;
 }): Promise<string> {
+  const [{ default: fontkit }, { PDFDocument, rgb }] = await Promise.all([
+    import("@pdf-lib/fontkit"),
+    import("pdf-lib"),
+  ]);
   // Fetch the original blank PDF
   const existingPdfBytes = await fetch(
     "/declaration/Декларация за информирано съгласие BG ENG.pdf"

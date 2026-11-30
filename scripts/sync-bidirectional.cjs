@@ -232,9 +232,16 @@ async function syncBidirectionalCollection(
   }
 
   // 2. Проверяваме документите от Резервната (Backup), липсващи в Основната
+  // Защита срещу възкресяване на изтрити записи (напр. GDPR / почистване):
+  // Без --restore-missing връщаме към Основната само записи, обновени в последните 48 часа.
+  const restoreMissing = process.argv.includes("--restore-missing");
+  const recentCutoffMs = Date.now() - 48 * 60 * 60 * 1000;
   for (const [id, bData] of backupDocs.entries()) {
     if (!primaryDocs.has(id)) {
-      toWriteToPrimary.push({ id, data: bData, reason: "missing_in_primary" });
+      const bTime = getDocTime(bData);
+      if (restoreMissing || (bTime > 0 && bTime >= recentCutoffMs)) {
+        toWriteToPrimary.push({ id, data: bData, reason: "missing_in_primary" });
+      }
     }
   }
 

@@ -3,7 +3,11 @@ import { NextRequest, NextResponse } from "next/server";
 import pathPosix from "path/posix";
 
 import { getSiteConfig } from "@/config/sites";
-import { getAuthUser } from "@/lib/auth-utils";
+import {
+  extractAllowedSites,
+  getAuthUser,
+  isUserSuperAdmin,
+} from "@/lib/auth-utils";
 import { getAdminStorage } from "@/lib/firebase-admin";
 
 const FIRESTORE_MAX_FILE_SIZE = 15 * 1024 * 1024; // 15MB max per file using Firestore chunking
@@ -225,7 +229,7 @@ export async function GET(request: NextRequest) {
       searchParams.get("type") === "image";
 
     const adminDb = (await import("@/lib/firebase-admin")).getAdminDb();
-    let resolvedSiteId = siteId;
+    const resolvedSiteId = siteId;
     let docSnap = await adminDb
       .collection("sites")
       .doc(siteId)
@@ -233,42 +237,7 @@ export async function GET(request: NextRequest) {
       .doc(fileId)
       .get();
 
-    // Fallback 1: Try default or bkgalabovo siteId
-    if (!docSnap.exists && siteId !== "default") {
-      try {
-        const fallbackSnap = await adminDb
-          .collection("sites")
-          .doc("default")
-          .collection("uploaded_files")
-          .doc(fileId)
-          .get();
-        if (fallbackSnap.exists) {
-          docSnap = fallbackSnap;
-          resolvedSiteId = "default";
-        }
-      } catch {
-        // ignore
-      }
-    }
-
-    if (!docSnap.exists && siteId !== "bkgalabovo") {
-      try {
-        const galabovoSnap = await adminDb
-          .collection("sites")
-          .doc("bkgalabovo")
-          .collection("uploaded_files")
-          .doc(fileId)
-          .get();
-        if (galabovoSnap.exists) {
-          docSnap = galabovoSnap;
-          resolvedSiteId = "bkgalabovo";
-        }
-      } catch {
-        // ignore
-      }
-    }
-
-    // Fallback 2: If primary is exhausted or doc not found, check backup DB directly
+    // Fallback: If primary is exhausted or doc not found, check backup DB for the same siteId
     if (!docSnap.exists) {
       try {
         const { getBackupDb } = await import("@/lib/firebase-admin-backup");
@@ -282,18 +251,6 @@ export async function GET(request: NextRequest) {
             .get();
           if (bSnap.exists) {
             docSnap = bSnap;
-            resolvedSiteId = siteId;
-          } else if (siteId !== "bkgalabovo") {
-            const bGalabovoSnap = await backupDb
-              .collection("sites")
-              .doc("bkgalabovo")
-              .collection("uploaded_files")
-              .doc(fileId)
-              .get();
-            if (bGalabovoSnap.exists) {
-              docSnap = bGalabovoSnap;
-              resolvedSiteId = "bkgalabovo";
-            }
           }
         }
       } catch {
@@ -350,17 +307,14 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // 2. Tenant isolation check (for protected private files)
+    // 2. Strict Admin + Tenant isolation check (for protected private files)
     if (user && !isPublicMedia) {
-      const allowedSites = (user as { allowedSites?: string[] }).allowedSites;
-      const isSuperAdmin =
-        user.email === "bkgalabovo2014@gmail.com" ||
-        user.email === "recoveryzonebyzm@gmail.com";
+      const allowedSites = extractAllowedSites(user);
+      const isSuperAdmin = isUserSuperAdmin(user);
       if (
-        !isSuperAdmin &&
-        allowedSites &&
-        allowedSites.length > 0 &&
-        !allowedSites.includes(resolvedSiteId)
+        !isUserAdmin(user) ||
+        (!isSuperAdmin &&
+          (allowedSites.length === 0 || !allowedSites.includes(resolvedSiteId)))
       ) {
         return NextResponse.json(
           { error: "Forbidden: Нямате достъп до файловете на този клон." },
@@ -393,7 +347,9 @@ export async function GET(request: NextRequest) {
         "Content-Type": fileDoc?.contentType || "application/octet-stream",
         "Content-Disposition": `${disposition}; filename="${safeFileName}"; filename*=UTF-8''${safeFileName}`,
         "X-Content-Type-Options": "nosniff",
-        "Cache-Control": "public, max-age=31536000, immutable",
+        "Cache-Control": isPublicMedia
+          ? "public, max-age=31536000, immutable"
+          : "private, no-store",
       },
     });
   } catch (error: unknown) {
@@ -483,18 +439,15 @@ export async function POST(request: NextRequest) {
       const adminAuth = (await import("@/lib/firebase-admin")).getAdminAuth();
       const decodedToken = await adminAuth.verifyIdToken(token);
       const adminUser = isUserAdmin(decodedToken);
-      const userSiteId =
-        (decodedToken as { siteId?: string; allowedSites?: string[] }).siteId ||
-        getSiteConfig().id;
-      const userSites = Array.from(
-        new Set(
-          [
-            userSiteId,
-            ...((decodedToken as { allowedSites?: string[] }).allowedSites ||
-              []),
-          ].filter(Boolean) as string[]
-        )
-      );
+      const userSites = isUserSuperAdmin(decodedToken)
+        ? Array.from(
+            new Set([
+              "bkgalabovo",
+              "recoveryzone",
+              ...extractAllowedSites(decodedToken),
+            ])
+          )
+        : extractAllowedSites(decodedToken);
       const allowedPaths = [
         `avatars/${decodedToken.uid}/`,
         `avatars/${decodedToken.uid}`,
@@ -583,18 +536,15 @@ export async function POST(request: NextRequest) {
     const adminAuth = (await import("@/lib/firebase-admin")).getAdminAuth();
     const decodedToken = await adminAuth.verifyIdToken(token);
     const adminUser = isUserAdmin(decodedToken);
-    const userSiteId =
-      (decodedToken as { siteId?: string; allowedSites?: string[] }).siteId ||
-      getSiteConfig().id;
-
-    const userSites = Array.from(
-      new Set(
-        [
-          userSiteId,
-          ...((decodedToken as { allowedSites?: string[] }).allowedSites || []),
-        ].filter(Boolean) as string[]
-      )
-    );
+    const userSites = isUserSuperAdmin(decodedToken)
+      ? Array.from(
+          new Set([
+            "bkgalabovo",
+            "recoveryzone",
+            ...extractAllowedSites(decodedToken),
+          ])
+        )
+      : extractAllowedSites(decodedToken);
 
     const allowedPaths = [
       `avatars/${decodedToken.uid}/`,
@@ -629,10 +579,12 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: true, downloadUrl });
     }
 
+    const pathMatch = /^sites\/([^/]+)\//.exec(normalizedPath);
+    const targetSiteId = pathMatch?.[1] || userSites[0] || "bkgalabovo";
     const downloadUrl = await saveFileToFirestore(
       file,
       normalizedPath,
-      userSiteId
+      targetSiteId
     );
     return NextResponse.json({ success: true, downloadUrl });
   } catch (error: unknown) {
@@ -672,12 +624,24 @@ export async function DELETE(request: NextRequest) {
     const adminAuth = (await import("@/lib/firebase-admin")).getAdminAuth();
     const decodedToken = await adminAuth.verifyIdToken(token);
     const adminUser = isUserAdmin(decodedToken);
-    const userSiteId =
-      (decodedToken as { siteId?: string; allowedSites?: string[] }).siteId ||
-      getSiteConfig().id;
+    const userSites = isUserSuperAdmin(decodedToken)
+      ? Array.from(
+          new Set([
+            "bkgalabovo",
+            "recoveryzone",
+            ...extractAllowedSites(decodedToken),
+          ])
+        )
+      : extractAllowedSites(decodedToken);
+    const requestedSiteId = new URL(request.url).searchParams.get("siteId");
+    const targetSiteId = requestedSiteId || userSites[0];
 
     if (fileId) {
-      if (!adminUser) {
+      if (
+        !adminUser ||
+        !targetSiteId ||
+        (!isUserSuperAdmin(decodedToken) && !userSites.includes(targetSiteId))
+      ) {
         return NextResponse.json(
           { success: false, error: "Forbidden: Admin access required" },
           { status: 403 }
@@ -686,7 +650,7 @@ export async function DELETE(request: NextRequest) {
       const adminDb = (await import("@/lib/firebase-admin")).getAdminDb();
       const targetDocRef = adminDb
         .collection("sites")
-        .doc(userSiteId)
+        .doc(targetSiteId)
         .collection("uploaded_files")
         .doc(fileId);
 
@@ -713,16 +677,6 @@ export async function DELETE(request: NextRequest) {
         { status: 400 }
       );
     }
-
-    const userSites = Array.from(
-      new Set(
-        [
-          (decodedToken as { siteId?: string }).siteId,
-          ...((decodedToken as { allowedSites?: string[] }).allowedSites || []),
-          getSiteConfig().id,
-        ].filter(Boolean) as string[]
-      )
-    );
 
     const allowedPaths = [
       `avatars/${decodedToken.uid}/`,

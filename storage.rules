@@ -45,9 +45,9 @@ service firebase.storage {
       allow write: if isAdmin() && hasAccessToSite(siteId);
     }
 
-    // 4. Глобален достъп само за администратори
+    // 4. Глобален достъп само за супер-администратори (изолация по клон за останалите)
     match /{allPaths=**} {
-      allow read, write: if isAdmin();
+      allow read, write: if isSuperAdmin();
     }
   }
 }

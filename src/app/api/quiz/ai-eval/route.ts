@@ -8,10 +8,10 @@ import { getAuthUser } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
 
 const EvalRequestSchema = z.object({
-  resultId: z.string().min(1),
-  questionText: z.string().min(1),
-  tacticalAnswer: z.string().min(1),
-  maxPoints: z.number().int().min(1).default(28),
+  resultId: z.string().min(1).max(128),
+  questionText: z.string().min(1).max(1000),
+  tacticalAnswer: z.string().min(1).max(2000),
+  maxPoints: z.number().int().min(1).max(100).default(28),
 });
 
 interface AiEvalResult {
@@ -54,10 +54,13 @@ ${safeAnswer}
 }`;
 
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
         signal: AbortSignal.timeout(15000),
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],

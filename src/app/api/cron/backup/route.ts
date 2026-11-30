@@ -89,10 +89,19 @@ async function executeBackup(siteId = getSiteConfig().id) {
         } catch {
           try {
             const fallbackSnap = await adminDb.collection(colName).get();
-            const docs = fallbackSnap.docs.map((doc) => ({
-              _id: doc.id,
-              ...doc.data(),
-            }));
+            const docs = fallbackSnap.docs
+              .filter((doc) => {
+                const rawSiteId = doc.data()?.siteId;
+                const docSiteId =
+                  typeof rawSiteId === "string" && rawSiteId.trim() !== ""
+                    ? rawSiteId
+                    : "bkgalabovo";
+                return docSiteId === siteId;
+              })
+              .map((doc) => ({
+                _id: doc.id,
+                ...doc.data(),
+              }));
             stats[colName] = docs.length;
             collectionsData[colName] = docs;
           } catch (err) {
@@ -188,13 +197,14 @@ async function executeBackup(siteId = getSiteConfig().id) {
     for (const oldDoc of oldBackupsSnap.docs) {
       const subCols = await oldDoc.ref.collection("collections").get();
       if (!subCols.empty) {
-        const batch = adminDb.batch();
-        subCols.docs.forEach((c) => batch.delete(c.ref));
-        batch.delete(oldDoc.ref);
-        await batch.commit();
-      } else {
-        await oldDoc.ref.delete();
+        for (let i = 0; i < subCols.docs.length; i += 400) {
+          const chunk = subCols.docs.slice(i, i + 400);
+          const batch = adminDb.batch();
+          chunk.forEach((c) => batch.delete(c.ref));
+          await batch.commit();
+        }
       }
+      await oldDoc.ref.delete();
     }
   } catch (retErr) {
     console.warn("[backup] Retention cleanup warning:", retErr);

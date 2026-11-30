@@ -31,6 +31,7 @@ export async function GET(request: Request) {
         .collection("business_trips")
         .where("status", "in", ["draft", "approved"])
         .where("siteId", "==", siteId)
+        .limit(200)
         .get();
 
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -110,6 +111,7 @@ export async function GET(request: Request) {
         // Call our own /api/send-email endpoint using CRON_SECRET
         const response = await fetch(`${baseUrl}/api/send-email`, {
           method: "POST",
+          signal: AbortSignal.timeout(15_000),
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${process.env.CRON_SECRET}`,

@@ -21,11 +21,17 @@ export default function HomePage() {
     "@type": "Organization",
     name: "Бадминтон клуб Гълъбово & Recovery Zone by ZM",
     url: "https://bkgalabovo2025.vercel.app",
-    logo: "https://bkgalabovo2025.vercel.app/icons/icon-512.webp",
+    logo: "https://bkgalabovo2025.vercel.app/icons/icon-512x512.png",
   };
 
   return (
     <div className="relative flex min-h-screen flex-col justify-between overflow-x-hidden bg-zinc-950 bg-[radial-gradient(ellipse_80%_80%_at_0%_0%,rgba(37,99,235,0.12),transparent_50%),radial-gradient(ellipse_80%_80%_at_100%_100%,rgba(16,185,129,0.10),transparent_50%)] text-white selection:bg-zinc-800 font-[system-ui,-apple-system,BlinkMacSystemFont,'Segoe_UI',Roboto,sans-serif]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-zinc-950 focus:shadow-lg"
+      >
+        Към основното съдържание
+      </a>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -62,7 +68,10 @@ export default function HomePage() {
       </header>
 
       {/* Main */}
-      <main className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 py-1.5 sm:px-6 md:py-2">
+      <main
+        id="main-content"
+        className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 py-1.5 sm:px-6 md:py-2"
+      >
         <div className="flex w-full flex-col items-center">
           {/* Tagline */}
           <h1 className="my-2 max-w-3xl text-center text-4xl font-light tracking-tight text-white leading-tight sm:text-5xl md:my-2.5 md:text-6xl font-[system-ui,-apple-system,BlinkMacSystemFont,'Segoe_UI',Roboto,sans-serif]">
@@ -158,9 +167,18 @@ export default function HomePage() {
           © {new Date().getFullYear()} Бадминтон клуб Гълъбово & Recovery Zone
           by ZM
         </span>
-        <span className="text-[10px] tracking-widest text-zinc-400 uppercase">
-          Град Гълъбово
-        </span>
+        <div className="flex flex-wrap items-center justify-center gap-4 text-[10px] tracking-widest text-zinc-400 uppercase">
+          <Link
+            href="/privacy-policy"
+            className="transition-colors hover:text-zinc-200"
+          >
+            Поверителност
+          </Link>
+          <Link href="/terms" className="transition-colors hover:text-zinc-200">
+            Условия
+          </Link>
+          <span>Град Гълъбово</span>
+        </div>
       </footer>
     </div>
   );

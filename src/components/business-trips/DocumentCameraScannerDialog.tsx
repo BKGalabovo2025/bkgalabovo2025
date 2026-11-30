@@ -434,6 +434,7 @@ export function DocumentCameraScannerDialog({
             onClick={() => captureFrame(detectedQr)}
             className="flex size-14 items-center justify-center rounded-full bg-emerald-600 p-0 text-white shadow-lg ring-4 ring-emerald-500/30 transition-transform active:scale-95 hover:bg-emerald-500 disabled:opacity-50"
             title="Снимай документа"
+            aria-label="Снимай документа"
           >
             {isProcessing ? (
               <Loader2 className="size-6 animate-spin text-white" />

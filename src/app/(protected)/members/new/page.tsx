@@ -22,6 +22,7 @@ function NewMemberContent() {
   const searchParams = useSearchParams();
   const familyId = searchParams.get("familyId");
   const type = searchParams.get("type");
+  const fromInquiry = searchParams.get("fromInquiry");
   const inquiryName = searchParams.get("name");
   const inquiryPhone = searchParams.get("phone");
   const { idToken } = useAuth();
@@ -43,6 +44,20 @@ function NewMemberContent() {
       const result = await createMemberAction(idToken, data);
 
       if (result.success && result.data?.id) {
+        if (fromInquiry) {
+          fetch("/api/inquiries", {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${idToken}`,
+            },
+            body: JSON.stringify({
+              id: fromInquiry,
+              status: "enrolled",
+              memberId: result.data.id,
+            }),
+          }).catch(() => {});
+        }
         toast.success("Членът е записан успешно!");
         if (type === "guest") {
           router.push(`/members/${result.data.id}`);

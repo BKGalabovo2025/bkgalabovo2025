@@ -54,45 +54,50 @@ export function useDocumentNumber(documentKey: DocumentNumberKey) {
     })();
   }, [user, memberId, documentKey]);
 
+  const ensureDocumentNumberIssued = async () => {
+    if (!user || !memberId || record || issuingRef.current) return;
+    issuingRef.current = true;
+    try {
+      const url = new URL(window.location.href);
+      const existingId = url.searchParams.get("docNo");
+      if (existingId) return;
+
+      const idToken = await user.getIdToken();
+      const issued = await issueDocumentNumberAction({
+        memberId,
+        documentKey,
+        idToken,
+      });
+      if (issued.success && issued.data) {
+        setRecord(issued.data);
+        url.searchParams.set("docNo", issued.data.id);
+        window.history.replaceState(null, "", url.toString());
+      } else {
+        setError(issued.error || "Неуспешно издаване на номер.");
+      }
+    } catch (err) {
+      console.error("Document number error:", err);
+      setError("Неуспешно издаване на номер.");
+    } finally {
+      issuingRef.current = false;
+    }
+  };
+
   useEffect(() => {
     if (!user || !memberId) return;
 
-    const handleBeforePrint = async () => {
-      if (record || issuingRef.current) return;
-      issuingRef.current = true;
-      try {
-        const url = new URL(window.location.href);
-        const existingId = url.searchParams.get("docNo");
-        if (existingId) return;
-
-        const idToken = await user.getIdToken();
-        const issued = await issueDocumentNumberAction({
-          memberId,
-          documentKey,
-          idToken,
-        });
-        if (issued.success && issued.data) {
-          setRecord(issued.data);
-          url.searchParams.set("docNo", issued.data.id);
-          window.history.replaceState(null, "", url.toString());
-        } else {
-          setError(issued.error || "Неуспешно издаване на номер.");
-        }
-      } catch (err) {
-        console.error("Document number error:", err);
-        setError("Неуспешно издаване на номер.");
-      } finally {
-        issuingRef.current = false;
-      }
+    const handleBeforePrint = () => {
+      void ensureDocumentNumberIssued();
     };
 
     window.addEventListener("beforeprint", handleBeforePrint);
     return () => {
       window.removeEventListener("beforeprint", handleBeforePrint);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, memberId, documentKey, record]);
 
-  return { record, error };
+  return { record, error, ensureDocumentNumberIssued };
 }
 
 interface DocumentNumberBadgeProps {

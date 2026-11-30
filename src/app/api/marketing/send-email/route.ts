@@ -4,7 +4,7 @@ import { z } from "zod";
 
 export const maxDuration = 60;
 
-import { ensureAdminFromSession, ensureAdminWithSite } from "@/lib/auth-utils";
+import { ensureAdminWithSite } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { signUnsubscribeToken } from "@/lib/marketing-unsubscribe";
 
@@ -30,6 +30,10 @@ const SendEmailSchema = z.object({
   templateTitle: z.string().max(150).optional(),
   siteId: z.enum(["bkgalabovo", "recoveryzone"]).default("bkgalabovo"),
   senderProfile: z.enum(["bkgalabovo", "recoveryzone"]).optional(),
+  idempotencyKey: z.string().max(128).optional(),
+  eventTitle: z.string().max(200).optional(),
+  eventDate: z.string().max(50).optional(),
+  eventTime: z.string().max(50).optional(),
 });
 
 export async function POST(request: Request) {
@@ -51,13 +55,8 @@ export async function POST(request: Request) {
       );
     }
 
-    if (token) {
-      const decoded = await ensureAdminWithSite(token, parsed.data.siteId);
-      adminUid = decoded.uid;
-    } else {
-      const session = await ensureAdminFromSession();
-      adminUid = session.uid;
-    }
+    const decoded = await ensureAdminWithSite(token, parsed.data.siteId);
+    adminUid = decoded.uid;
 
     const {
       recipients,
@@ -86,6 +85,10 @@ export async function POST(request: Request) {
       host: "smtp.gmail.com",
       port: 465,
       secure: true,
+      pool: true,
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
       auth: { user: emailUser, pass: emailPass },
     });
 
@@ -101,6 +104,26 @@ export async function POST(request: Request) {
     const borderColor = isRecovery ? "#27272a" : "#e2e8f0";
 
     const adminDb = getAdminDb();
+    const idempotencyKey = parsed.data.idempotencyKey?.trim();
+    if (idempotencyKey) {
+      const idemRef = adminDb
+        .collection("email_campaigns_idempotency")
+        .doc(`${siteId}__${idempotencyKey}`);
+      const idemSnap = await idemRef.get();
+      if (idemSnap.exists) {
+        return NextResponse.json({
+          success: true,
+          deduplicated: true,
+          message: "Тази имейл кампания вече е изпратена.",
+        });
+      }
+      await idemRef.set({
+        siteId,
+        createdAt: new Date().toISOString(),
+        adminUid,
+      });
+    }
+
     const now = new Date().toISOString();
     let sentCount = 0;
     let failedCount = 0;
@@ -120,6 +143,7 @@ export async function POST(request: Request) {
     const unsubSnap = await adminDb
       .collection("marketing_unsubscribes")
       .where("siteId", "==", siteId)
+      .limit(5000)
       .get();
     const unsubscribedEmails = new Set(
       unsubSnap.docs
@@ -174,9 +198,14 @@ export async function POST(request: Request) {
           const personalizedMessage = messageText
             .replace(/{ИМЕ}/g, r.name)
             .replace(/{ДЕТЕ}/g, r.childName || r.name)
-            .replace(/{СЪБИТИЕ}/g, subject.trim() || "предстоящото събитие")
-            .replace(/{ДАТА}/g, todayBg)
-            .replace(/{ЧАС}/g, "по график")
+            .replace(
+              /{СЪБИТИЕ}/g,
+              parsed.data.eventTitle?.trim() ||
+                subject.trim() ||
+                "предстоящото събитие"
+            )
+            .replace(/{ДАТА}/g, parsed.data.eventDate?.trim() || todayBg)
+            .replace(/{ЧАС}/g, parsed.data.eventTime?.trim() || "по график")
             .replace(/{ЛОКАЦИЯ}/g, locationText)
             .replace(/{ЛИНК_АНКЕТА}/g, feedbackLink)
             .replace(/{ЛИНК}/g, portalLink);

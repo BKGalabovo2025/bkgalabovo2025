@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { z } from "zod";
 
-import { ensureAdminFromSession, ensureAdminWithSite } from "@/lib/auth-utils";
+import { ensureAdminWithSite } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
@@ -328,15 +328,8 @@ export async function GET(request: Request) {
     const authHeader = request.headers.get("authorization");
     const token = authHeader?.split("Bearer ")[1];
 
-    // Check either Bearer token or session cookie with site check
-    if (token) {
-      await ensureAdminWithSite(
-        token,
-        siteId === "all" ? "bkgalabovo" : siteId
-      );
-    } else {
-      await ensureAdminFromSession();
-    }
+    // Enforce both Bearer token and session cookie with site check
+    await ensureAdminWithSite(token, siteId === "all" ? "bkgalabovo" : siteId);
 
     const fetchInquiriesRaw = async (targetSiteId: string) => {
       const adminDb = getAdminDb();
@@ -428,9 +421,6 @@ export async function PATCH(request: Request) {
   try {
     const authHeader = request.headers.get("authorization");
     const token = authHeader?.split("Bearer ")[1];
-    if (!token) {
-      await ensureAdminFromSession();
-    }
 
     const body = await request.json();
     const { id, status, ...fields } = body;
@@ -449,11 +439,9 @@ export async function PATCH(request: Request) {
         { status: 404 }
       );
     }
-    if (token) {
-      const docSiteId =
-        (docSnap.data()?.siteId as string | undefined) || "bkgalabovo";
-      await ensureAdminWithSite(token, docSiteId);
-    }
+    const docSiteId =
+      (docSnap.data()?.siteId as string | undefined) || "bkgalabovo";
+    await ensureAdminWithSite(token, docSiteId);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const updateData: Record<string, any> = {};
 
@@ -529,9 +517,6 @@ export async function DELETE(request: Request) {
   try {
     const authHeader = request.headers.get("authorization");
     const token = authHeader?.split("Bearer ")[1];
-    if (!token) {
-      await ensureAdminFromSession();
-    }
 
     const { searchParams } = new URL(request.url);
     let id = searchParams.get("id");
@@ -554,11 +539,9 @@ export async function DELETE(request: Request) {
     const adminDb = getAdminDb();
     const docRef = adminDb.collection("inquiries").doc(id);
     const docSnap = await docRef.get();
-    if (token) {
-      const docSiteId =
-        (docSnap.data()?.siteId as string | undefined) || "bkgalabovo";
-      await ensureAdminWithSite(token, docSiteId);
-    }
+    const docSiteId =
+      (docSnap.data()?.siteId as string | undefined) || "bkgalabovo";
+    await ensureAdminWithSite(token, docSiteId);
     await docRef.delete();
 
     try {

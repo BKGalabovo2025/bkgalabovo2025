@@ -4,11 +4,13 @@ import "server-only";
 import crypto from "crypto";
 import { FieldValue } from "firebase-admin/firestore";
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 
 import { logAuditEvent } from "@/lib/audit-logger";
 import { ensureAdmin } from "@/lib/auth-utils";
 import { allocateDocumentNumber } from "@/lib/document-numbering";
 import { getAdminDb } from "@/lib/firebase-admin";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { serializeFirestoreData } from "@/lib/serialize-utils";
 import { serverCache } from "@/lib/server-cache";
 import { isDocumentNumberKey } from "@/types/document-number.types";
@@ -25,6 +27,38 @@ import {
 } from "@/types/document-request.types";
 import type { ActionResult } from "@/types/document-template.types";
 import { DEFAULT_OFFICIAL_TEMPLATES } from "@/types/document-template.types";
+
+async function getDocRequestClientIp(): Promise<string> {
+  try {
+    const h = await headers();
+    const vercelIp = h.get("x-vercel-forwarded-for");
+    if (vercelIp) return vercelIp.split(",")[0]?.trim() || "unknown";
+    const realIp = h.get("x-real-ip")?.trim();
+    if (realIp) return realIp;
+    const xff = h.get("x-forwarded-for");
+    if (xff) {
+      const parts = xff
+        .split(",")
+        .map((p) => p.trim())
+        .filter(Boolean);
+      if (parts.length > 0) return parts[parts.length - 1];
+    }
+  } catch {
+    // Outside request scope (e.g. Vitest)
+  }
+  return "unknown";
+}
+
+const SIGNATURE_DATA_URL_REGEX = /^data:image\/(png|jpeg|webp);base64,/i;
+const MAX_SIGNATURE_LENGTH = 1_500_000;
+
+function isValidSignatureDataUrl(val: unknown): val is string {
+  return (
+    typeof val === "string" &&
+    val.length <= MAX_SIGNATURE_LENGTH &&
+    SIGNATURE_DATA_URL_REGEX.test(val)
+  );
+}
 
 /**
  * Creates a new document signing request for a member (Admin only).
@@ -342,6 +376,15 @@ export async function getPublicDocumentRequestAction(
       return { success: false, error: "Невалиден код за достъп." };
     }
 
+    const clientIp = await getDocRequestClientIp();
+    const rate = await checkRateLimit(`doc-req-get:${clientIp}`, 30, 60_000);
+    if (!rate.allowed) {
+      return {
+        success: false,
+        error: "Твърде много заявки. Моля, опитайте по-късно.",
+      };
+    }
+
     const adminDb = getAdminDb();
     const snap = await adminDb
       .collection("document_requests")
@@ -578,11 +621,38 @@ export async function submitSignedDocumentAction(input: {
       return { success: false, error: "Невалиден токен." };
     }
 
-    // Validate signature string (must be data URL or valid base64 image)
-    if (!signatureBase64 || !signatureBase64.startsWith("data:image/")) {
+    const clientIp = await getDocRequestClientIp();
+    const rate = await checkRateLimit(`doc-req-sign:${clientIp}`, 15, 60_000);
+    if (!rate.allowed) {
       return {
         success: false,
-        error: "Моля, положете валиден електронен подпис.",
+        error: "Твърде много опити. Моля, изчакайте минута.",
+      };
+    }
+
+    // Validate signature string (must be PNG/JPEG/WEBP data URL within size cap)
+    if (!isValidSignatureDataUrl(signatureBase64)) {
+      return {
+        success: false,
+        error: "Моля, положете валиден електронен подпис (PNG/JPEG/WEBP).",
+      };
+    }
+    if (
+      input.secondParentSignatureBase64 &&
+      !isValidSignatureDataUrl(input.secondParentSignatureBase64)
+    ) {
+      return {
+        success: false,
+        error: "Невалиден формат на подписа на втория родител.",
+      };
+    }
+    if (
+      input.memberSignatureBase64 &&
+      !isValidSignatureDataUrl(input.memberSignatureBase64)
+    ) {
+      return {
+        success: false,
+        error: "Невалиден формат на подписа на състезателя.",
       };
     }
 
@@ -777,7 +847,7 @@ export async function submitSignedDocumentAction(input: {
           memberName: docData.memberName || "Член на клуба",
           channel: "online_link",
         });
-        await adminDb.collection("document_requests").doc(docData.id).update({
+        await docSnap.ref.update({
           documentNumber: numberRecord.number,
           documentNumberId: numberRecord.id,
         });
@@ -785,7 +855,7 @@ export async function submitSignedDocumentAction(input: {
     } catch (numErr) {
       console.warn(
         "Could not allocate online document number for request:",
-        docData.id,
+        docSnap.id,
         numErr
       );
     }
@@ -1162,13 +1232,10 @@ export async function signAsPresidentAction(input: {
       return { success: false, error: "Липсва ID на документа." };
     }
 
-    if (
-      !input.signatureBase64 ||
-      !input.signatureBase64.startsWith("data:image/")
-    ) {
+    if (!isValidSignatureDataUrl(input.signatureBase64)) {
       return {
         success: false,
-        error: "Моля, положете валиден подпис на председател.",
+        error: "Моля, положете валиден подпис на председател (PNG/JPEG/WEBP).",
       };
     }
 

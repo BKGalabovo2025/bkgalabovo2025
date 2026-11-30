@@ -63,11 +63,10 @@ Disallow: /*?*
 
 # Allow public informational club pages
 Allow: /
-Allow: /catalogs
-Allow: /tournaments
-Allow: /rankings
 Allow: /club
+Allow: /club/catalog
 Allow: /recovery-zone
+Allow: /recovery-zone/catalog
 
 Disallow: /accounting/
 Disallow: /certificates/

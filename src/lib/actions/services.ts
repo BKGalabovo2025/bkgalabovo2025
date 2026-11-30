@@ -6,6 +6,7 @@ import { FieldValue } from "firebase-admin/firestore";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
+import { logAuditEvent } from "@/lib/audit-logger";
 import { ensureAdmin } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { serverCache } from "@/lib/server-cache";
@@ -173,6 +174,16 @@ export async function createClubService(
       `Създадена услуга: ${data.name}`
     );
 
+    await logAuditEvent({
+      action: "create_club_service",
+      targetCollection: "clubServices",
+      targetId: serviceId,
+      siteId: (data.siteId as string) || "bkgalabovo",
+      details: `Създадена клубна услуга "${data.name}"`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+    }).catch(() => {});
+
     serverCache.invalidate("clubServices");
     serverCache.invalidate("catalog:clubServices");
     serverCache.invalidate("catalog:sessions");
@@ -248,6 +259,16 @@ export async function updateClubService(
       `Обновена услуга: ${data.name}`
     );
 
+    await logAuditEvent({
+      action: "update_club_service",
+      targetCollection: "clubServices",
+      targetId: id,
+      siteId: (data.siteId as string) || "bkgalabovo",
+      details: `Обновена клубна услуга "${data.name}"`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+    }).catch(() => {});
+
     serverCache.invalidate("clubServices");
     serverCache.invalidate("catalog:clubServices");
     serverCache.invalidate("catalog:sessions");
@@ -300,6 +321,16 @@ export async function deleteClubService(idToken: string, id: string) {
       "delete",
       `Изтрита услуга: ${serviceData?.name}`
     );
+
+    await logAuditEvent({
+      action: "delete_club_service",
+      targetCollection: "clubServices",
+      targetId: id,
+      siteId: (serviceData?.siteId as string) || "bkgalabovo",
+      details: `Изтрита клубна услуга "${serviceData?.name || id}"`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+    }).catch(() => {});
 
     serverCache.invalidate("clubServices");
     serverCache.invalidate("catalog:clubServices");
@@ -422,6 +453,16 @@ export async function createRecoverySession(
       `Създадена процедура: ${data.name}`
     );
 
+    await logAuditEvent({
+      action: "create_recovery_session",
+      targetCollection: "sessions",
+      targetId: sessionId,
+      siteId: "recoveryzone",
+      details: `Създадена процедура "${data.name}"`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+    }).catch(() => {});
+
     serverCache.invalidate("recoveryServices");
     serverCache.invalidate("catalog:clubServices");
     serverCache.invalidate("catalog:sessions");
@@ -500,6 +541,16 @@ export async function updateRecoverySession(
       changesDesc
     );
 
+    await logAuditEvent({
+      action: "update_recovery_session",
+      targetCollection: "sessions",
+      targetId: id,
+      siteId: "recoveryzone",
+      details: `Обновена процедура "${data.name}"`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+    }).catch(() => {});
+
     serverCache.invalidate("recoveryServices");
     serverCache.invalidate("catalog:clubServices");
     serverCache.invalidate("catalog:sessions");
@@ -537,6 +588,17 @@ export async function deleteRecoverySession(idToken: string, id: string) {
       "delete",
       `Изтрита процедура: ${serviceName}`
     );
+
+    await logAuditEvent({
+      action: "delete_recovery_session",
+      targetCollection: "sessions",
+      targetId: id,
+      siteId: "recoveryzone",
+      details: `Изтрита процедура "${serviceName}"`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+    }).catch(() => {});
+
     serverCache.invalidate("recoveryServices");
     serverCache.invalidate("catalog:clubServices");
     serverCache.invalidate("catalog:sessions");
@@ -837,6 +899,16 @@ export async function executeTrainingSaleAction(
 
     // 5. Update the member's lastPaymentDate if this sale is paid
     await updateMembersLastPaymentDate(adminDb, saleData, targetMemberIds);
+
+    await logAuditEvent({
+      action: "execute_training_sale",
+      targetCollection: "sales",
+      targetId: saleRef.id,
+      siteId: (saleData.siteId as string) || "bkgalabovo",
+      details: `Продажба на тренировъчна услуга (${saleData.totalAmount ?? 0} EUR) за ${targetMemberIds.length} члена`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+    }).catch(() => {});
 
     serverCache.invalidatePattern("sales:");
     serverCache.invalidatePattern("members:");

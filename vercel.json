@@ -6,7 +6,11 @@
     },
     {
       "path": "/api/cron/backup",
-      "schedule": "0 21 * * 0"
+      "schedule": "0 20 * * 0"
+    },
+    {
+      "path": "/api/cron/cleanup-uploads",
+      "schedule": "0 3 * * *"
     }
   ]
 }

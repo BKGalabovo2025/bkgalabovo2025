@@ -298,21 +298,24 @@ export async function updateSaleAction(
     }
 
     const rawData = validatedFields.data;
-    const computedTotal =
-      rawData.items && rawData.items.length > 0
-        ? Math.round(
-            rawData.items.reduce(
-              (sum, item) =>
-                sum + (Number(item.price) || 0) * (Number(item.quantity) || 0),
-              0
-            ) * 100
-          ) / 100
-        : Math.round((Number(rawData.totalAmount) || 0) * 100) / 100;
-    const data = { ...rawData, totalAmount: computedTotal };
+    const data: Record<string, unknown> = { ...rawData };
+    if (rawData.items && rawData.items.length > 0) {
+      data.totalAmount =
+        Math.round(
+          rawData.items.reduce(
+            (sum, item) =>
+              sum + (Number(item.price) || 0) * (Number(item.quantity) || 0),
+            0
+          ) * 100
+        ) / 100;
+    } else if (rawData.totalAmount !== undefined) {
+      data.totalAmount =
+        Math.round((Number(rawData.totalAmount) || 0) * 100) / 100;
+    }
 
     const dataToUpdate: Record<string, unknown> = { ...data };
-    if (data.saleDate) {
-      dataToUpdate.saleDate = Timestamp.fromDate(new Date(data.saleDate));
+    if (rawData.saleDate) {
+      dataToUpdate.saleDate = Timestamp.fromDate(new Date(rawData.saleDate));
     }
     dataToUpdate.updatedAt = FieldValue.serverTimestamp();
 
@@ -1034,11 +1037,11 @@ export async function getReceiptDetailsServerAction(saleId: string) {
           (id) => id !== sale.memberId
         );
         if (otherMemberIds.length > 0) {
-          // Взимаме останалите членове на семейството
-          const otherMembersPromises = otherMemberIds.map((id) =>
-            adminDb.collection("members").doc(id).get()
+          // Взимаме останалите членове на семейството с 1 batch getAll заявка
+          const otherMemberRefs = otherMemberIds.map((id) =>
+            adminDb.collection("members").doc(id)
           );
-          const otherMembersSnaps = await Promise.all(otherMembersPromises);
+          const otherMembersSnaps = await adminDb.getAll(...otherMemberRefs);
           otherMembersSnaps.forEach((mSnap) => {
             const m = snapToData<Member>(mSnap);
             if (m) familyMembers.push(m);
@@ -1078,7 +1081,8 @@ export async function getServiceSalesAction(
   activeBranch: string
 ) {
   try {
-    const user = await ensureAdminFromSession();
+    const targetBranch = activeBranch || "bkgalabovo";
+    const user = await ensureAdminWithSite(undefined, targetBranch);
     if (!user) throw new Error("Неоторизиран достъп.");
 
     const adminDb = getAdminDb();
@@ -1086,14 +1090,20 @@ export async function getServiceSalesAction(
       .collection("sales")
       .where("type", "==", serviceType);
 
-    if (activeBranch && activeBranch !== "bkgalabovo") {
-      query = query.where("siteId", "==", activeBranch);
+    if (targetBranch !== "bkgalabovo") {
+      query = query.where("siteId", "==", targetBranch);
     }
 
     const snapshot = await query.get();
     const sales = snapshot.docs
       .map((doc) => snapToData<Sale>(doc))
-      .filter((s): s is Sale => s !== null)
+      .filter(
+        (s): s is Sale =>
+          s !== null &&
+          (targetBranch === "recoveryzone"
+            ? s.siteId === "recoveryzone"
+            : s.siteId !== "recoveryzone")
+      )
       .sort(
         (a, b) =>
           new Date(b.saleDate).getTime() - new Date(a.saleDate).getTime()
@@ -1122,6 +1132,14 @@ export async function createCampFeeSaleAction(
   try {
     const user = await ensureAdminFromSession();
 
+    if (!Number.isFinite(amount) || amount <= 0) {
+      return {
+        success: false,
+        message: "Невалидна сума за лагерна такса.",
+      };
+    }
+    const safeAmount = Math.round(amount * 100) / 100;
+
     const adminDb = getAdminDb();
     const now = new Date().toISOString();
 
@@ -1137,15 +1155,15 @@ export async function createCampFeeSaleAction(
       isPaid: true,
       paymentMethod: "В брой",
       status: "completed",
-      totalAmount: amount,
+      totalAmount: safeAmount,
       items: [
         {
           id: `item-${Date.now()}`,
           productId: eventId,
           name: `${eventTitle} - ${feeTypeLabel}`,
-          price: amount,
+          price: safeAmount,
           quantity: 1,
-          total: amount,
+          total: safeAmount,
         },
       ],
       createdBy: { uid: user.uid, email: user.email },

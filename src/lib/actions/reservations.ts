@@ -31,7 +31,7 @@ const reservationSchema = z
     courtId: z.number().min(1).max(6).optional(),
     startTime: z.string(), // ISO string
     endTime: z.string(), // ISO string
-    totalPrice: z.number(),
+    totalPrice: z.number().min(0, "Цената не може да бъде отрицателна."),
     currency: z.string().default("EUR"),
     status: z.string().default("unpaid"),
     siteId: z.string(),
@@ -42,9 +42,9 @@ const reservationSchema = z
     selectedZone: z.string().optional(),
     usedResources: z.any().optional(),
     isExclusive: z.boolean().optional(),
-    bufferAfter: z.number().optional(),
-    price: z.number().optional(),
-    finalPrice: z.number().optional(),
+    bufferAfter: z.number().min(0).optional(),
+    price: z.number().min(0).optional(),
+    finalPrice: z.number().min(0).optional(),
     client2Name: z.string().optional(),
     client2Phone: z.string().optional(),
     client2Zone: z.string().optional(),
@@ -135,8 +135,24 @@ async function createSaleForReservation(
   const courtId = reservation.courtId;
   const productName = getProductNameForReservation(courtId, reservation);
 
-  const saleData = {
-    siteId: reservation.siteId || "bkgalabovo",
+  const saleSiteId = reservation.siteId || "bkgalabovo";
+  const saleYearStr = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Sofia",
+    year: "numeric",
+  }).format(startTime);
+  const receiptCounterRef = db
+    .collection("document_counters")
+    .doc(`receipts__${saleSiteId}__${saleYearStr}`);
+  const receiptPrefix = saleSiteId === "recoveryzone" ? "RZ" : "BKG";
+
+  const hasMember =
+    Boolean(reservation.memberId) && reservation.memberId !== "GUEST_EXTERNAL";
+  const memberRef = hasMember
+    ? db.collection("members").doc(reservation.memberId!)
+    : null;
+
+  const baseSaleData = {
+    siteId: saleSiteId,
     memberId: reservation.memberId || "GUEST_EXTERNAL",
     saleDate: Timestamp.fromDate(startTime),
     items: [
@@ -170,22 +186,50 @@ async function createSaleForReservation(
     createdBy: { uid: user.uid, email: user.email },
   };
 
+  const applyWithTx = async (activeTx: FirebaseFirestore.Transaction) => {
+    const counterSnap = (await activeTx.get(
+      receiptCounterRef
+    )) as unknown as FirebaseFirestore.DocumentSnapshot;
+    const memberSnap = memberRef
+      ? ((await activeTx.get(
+          memberRef
+        )) as unknown as FirebaseFirestore.DocumentSnapshot)
+      : null;
+    const nextSeq =
+      (counterSnap.exists ? Number(counterSnap.data()?.lastNumber || 0) : 0) +
+      1;
+    const receiptNumber = `${receiptPrefix}-${saleYearStr}-${String(nextSeq).padStart(4, "0")}`;
+
+    activeTx.set(
+      receiptCounterRef,
+      {
+        siteId: saleSiteId,
+        year: Number(saleYearStr),
+        lastNumber: nextSeq,
+        updatedAt: new Date().toISOString(),
+      },
+      { merge: true }
+    );
+    activeTx.set(saleRef, {
+      ...baseSaleData,
+      receiptNumber,
+    });
+
+    if (memberRef && memberSnap && memberSnap.exists) {
+      const existingLast = memberSnap.data()?.lastPaymentDate;
+      const existingMs = existingLast ? new Date(existingLast).getTime() : 0;
+      if (!existingMs || startTime.getTime() >= existingMs) {
+        activeTx.update(memberRef, {
+          lastPaymentDate: startTime.toISOString(),
+        });
+      }
+    }
+  };
+
   if (tx) {
-    tx.set(saleRef, saleData);
-    if (reservation.memberId && reservation.memberId !== "GUEST_EXTERNAL") {
-      const memberRef = db.collection("members").doc(reservation.memberId);
-      tx.update(memberRef, {
-        lastPaymentDate: startTime.toISOString(),
-      });
-    }
+    await applyWithTx(tx);
   } else {
-    await saleRef.set(saleData);
-    if (reservation.memberId && reservation.memberId !== "GUEST_EXTERNAL") {
-      const memberRef = db.collection("members").doc(reservation.memberId);
-      await memberRef.update({
-        lastPaymentDate: startTime.toISOString(),
-      });
-    }
+    await db.runTransaction(applyWithTx);
   }
 
   return saleRef.id;
@@ -507,6 +551,31 @@ export async function createReservationAction(
     const validated = reservationSchema.parse(data);
 
     const db = getAdminDb();
+
+    // За не-админи: при наличие на serviceId проверяваме каталожната цена на сървъра
+    if (!isAdmin && validated.serviceId) {
+      const serviceCol =
+        validated.siteId === "recoveryzone"
+          ? "recoveryServices"
+          : "clubGeneralServices";
+      const svcSnap = await db
+        .collection(serviceCol)
+        .doc(validated.serviceId)
+        .get();
+      if (svcSnap.exists) {
+        const svcData = svcSnap.data() || {};
+        const catalogPrice =
+          typeof svcData.priceEUR === "number"
+            ? svcData.priceEUR
+            : typeof svcData.price === "number"
+              ? svcData.price
+              : null;
+        if (catalogPrice !== null && catalogPrice > 0) {
+          validated.totalPrice = Math.round(catalogPrice * 100) / 100;
+          validated.price = validated.totalPrice;
+        }
+      }
+    }
     const startTime = Timestamp.fromDate(new Date(validated.startTime));
     const endTime = Timestamp.fromDate(new Date(validated.endTime));
 
@@ -642,6 +711,31 @@ export async function updateReservationAction(
     const validated = reservationSchema.parse(data);
 
     const db = getAdminDb();
+
+    // За не-админи: при наличие на serviceId проверяваме каталожната цена на сървъра
+    if (!isAdmin && validated.serviceId) {
+      const serviceCol =
+        validated.siteId === "recoveryzone"
+          ? "recoveryServices"
+          : "clubGeneralServices";
+      const svcSnap = await db
+        .collection(serviceCol)
+        .doc(validated.serviceId)
+        .get();
+      if (svcSnap.exists) {
+        const svcData = svcSnap.data() || {};
+        const catalogPrice =
+          typeof svcData.priceEUR === "number"
+            ? svcData.priceEUR
+            : typeof svcData.price === "number"
+              ? svcData.price
+              : null;
+        if (catalogPrice !== null && catalogPrice > 0) {
+          validated.totalPrice = Math.round(catalogPrice * 100) / 100;
+          validated.price = validated.totalPrice;
+        }
+      }
+    }
     const startTime = Timestamp.fromDate(new Date(validated.startTime));
     const endTime = Timestamp.fromDate(new Date(validated.endTime));
 
@@ -826,12 +920,20 @@ export async function deleteReservationAction(
         message: "Нямате права да изтриете тази резервация.",
       };
     }
+    if (!isAdmin && resData?.status === "paid") {
+      return {
+        success: false,
+        message:
+          "Не можете да изтриете вече платена резервация. Свържете се с администратор.",
+      };
+    }
 
     const packageGroupId = resData?.packageGroupId;
     const deleteWholePackage = Boolean(options?.deletePackage);
 
     let reservationIdsToDelete = [reservationId];
     let shouldDeletePackageSale = true;
+    let packageSaleIdToDelete: string | undefined;
 
     if (packageGroupId) {
       const packageRes = await db
@@ -841,7 +943,21 @@ export async function deleteReservationAction(
 
       if (deleteWholePackage || packageRes.size <= 1) {
         reservationIdsToDelete = packageRes.docs.map((doc: any) => doc.id);
-        await db.collection("client_packages").doc(packageGroupId).delete();
+        const pkgRef = db.collection("client_packages").doc(packageGroupId);
+        const pkgSnap = await pkgRef.get();
+        packageSaleIdToDelete = pkgSnap.exists
+          ? (pkgSnap.data()?.saleId as string | undefined)
+          : undefined;
+        await pkgRef.delete();
+        // Пакетната продажба е записана с reservationId === packageGroupId
+        await deleteSaleForReservation(db, packageGroupId);
+        if (packageSaleIdToDelete) {
+          const saleRef = db.collection("sales").doc(packageSaleIdToDelete);
+          const saleSnap = await saleRef.get();
+          if (saleSnap.exists) {
+            await saleRef.delete();
+          }
+        }
       } else {
         // Delete only the single reservation and decrement package session counts
         shouldDeletePackageSale = false;
@@ -900,6 +1016,16 @@ export async function deleteReservationAction(
     // cache imported at top
     serverCache.invalidatePattern("sales:");
     serverCache.invalidatePattern("dashboard:");
+
+    await logAuditEvent({
+      action: "delete_reservation",
+      targetCollection: "reservations",
+      targetId: reservationId,
+      siteId: resData?.siteId || "bkgalabovo",
+      details: `Изтрита резервация (${reservationIdsToDelete.length} бр.) за ${resData?.clientName || "клиент"}`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+    }).catch(() => {});
 
     return {
       success: true,
@@ -1105,6 +1231,16 @@ export async function markReservationAsPaidAction(
     serverCache.invalidatePattern("sales:");
     serverCache.invalidatePattern("dashboard:");
 
+    await logAuditEvent({
+      action: "mark_reservation_paid",
+      targetCollection: "reservations",
+      targetId: reservationId,
+      siteId: initialReservation.siteId || "bkgalabovo",
+      details: `Маркирана платена резервация за ${initialReservation.clientName || "клиент"} (${initialReservation.totalPrice ?? 0} EUR)`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+    }).catch(() => {});
+
     return { success: true, message: "Резервацията е маркирана като платена." };
   } catch (error: unknown) {
     return {
@@ -1214,6 +1350,10 @@ export async function createPackageReservationsAction(
 ) {
   try {
     const user = await getAuthUser(idToken);
+    const isAdmin =
+      user.admin === true ||
+      user.email === "bkgalabovo2014@gmail.com" ||
+      user.email === "recoveryzonebyzm@gmail.com";
     const db = getAdminDb();
 
     if (!reservationsData || reservationsData.length === 0) {
@@ -1227,6 +1367,38 @@ export async function createPackageReservationsAction(
       reservationSchema.parse(r)
     );
     const firstRes = parsedReservations[0];
+
+    if (!isAdmin && parsedReservations.some((r) => r.status === "paid")) {
+      return {
+        success: false,
+        message:
+          "Само администратори могат да създават предварително платени резервации.",
+      };
+    }
+
+    // Проверка за вътрешно припокриване между часовете в самия пакет
+    for (let i = 0; i < parsedReservations.length; i++) {
+      const a = parsedReservations[i];
+      const aStart = new Date(a.startTime).getTime();
+      const aEnd = new Date(a.endTime).getTime();
+      for (let j = i + 1; j < parsedReservations.length; j++) {
+        const b = parsedReservations[j];
+        const bStart = new Date(b.startTime).getTime();
+        const bEnd = new Date(b.endTime).getTime();
+        if (aStart < bEnd && aEnd > bStart) {
+          if (a.siteId !== "recoveryzone" && a.courtId === b.courtId) {
+            throw new Error(
+              `Ден ${i + 1} и Ден ${j + 1} се застъпват за един и същ корт.`
+            );
+          }
+          if (a.siteId === "recoveryzone" && (a.isExclusive || b.isExclusive)) {
+            throw new Error(
+              `Ден ${i + 1} и Ден ${j + 1} се застъпват за ексклузивна процедура.`
+            );
+          }
+        }
+      }
+    }
 
     // Inventory cache for Recovery Zone
     const hasInventoryCheck = firstRes.siteId === "recoveryzone";
@@ -1364,6 +1536,16 @@ export async function createPackageReservationsAction(
     serverCache.invalidatePattern("sales:");
     serverCache.invalidatePattern("dashboard:");
 
+    await logAuditEvent({
+      action: "create_package_reservations",
+      targetCollection: "reservations",
+      targetId: packageGroupId,
+      siteId: firstRes.siteId || "bkgalabovo",
+      details: `Създаден пакет от ${parsedReservations.length} резервации за ${firstRes.clientName || "клиент"}`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+    }).catch(() => {});
+
     return { success: true, message: "Пакетът е създаден успешно." };
   } catch (error: unknown) {
     console.error("Create Package Error:", error);
@@ -1468,6 +1650,16 @@ export async function updatePackageReservationsAction(
     revalidatePath("/schedule/recovery");
     serverCache.invalidatePattern("sales:");
     serverCache.invalidatePattern("dashboard:");
+
+    await logAuditEvent({
+      action: "update_package_reservations",
+      targetCollection: "reservations",
+      targetId: packageGroupId,
+      siteId: firstRes.siteId || "bkgalabovo",
+      details: `Актуализиран пакет резервации (${reservationsSnap.size} бр., статус: ${data.status ?? firstRes.status})`,
+      userId: user.uid,
+      userEmail: user.email || undefined,
+    }).catch(() => {});
 
     return { success: true, message: "Пакетът е актуализиран успешно." };
   } catch (error: unknown) {

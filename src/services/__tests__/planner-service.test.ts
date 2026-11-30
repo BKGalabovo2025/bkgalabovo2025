@@ -10,6 +10,7 @@ vi.mock("firebase/firestore", async (importOriginal) => {
   const actual: any = await importOriginal();
   return {
     ...actual,
+    getDoc: vi.fn().mockResolvedValue({ exists: () => false }),
     getDocs: vi.fn(),
     doc: vi.fn((_, _path, id) => ({ id: id || "mock-doc-id" })),
     setDoc: vi.fn(),
@@ -115,6 +116,51 @@ describe("plannerService", () => {
 
       expect(mockBatch.set).toHaveBeenCalledTimes(1);
       expect(mockBatch.commit).toHaveBeenCalled();
+    });
+
+    it("saveAttendanceBatch syncs attendee name and paymentStatus to linked schedule event", async () => {
+      const mockBatch = { set: vi.fn(), commit: vi.fn() };
+      vi.mocked(firestore.writeBatch).mockReturnValue(
+        mockBatch as unknown as ReturnType<typeof firestore.writeBatch>
+      );
+      vi.mocked(firestore.getDoc)
+        .mockResolvedValueOnce({
+          exists: () => true,
+          data: () => ({ scheduleEventId: "evt1" }),
+        } as unknown as Awaited<ReturnType<typeof firestore.getDoc>>)
+        .mockResolvedValueOnce({
+          exists: () => true,
+          data: () => ({ attendees: [] }),
+        } as unknown as Awaited<ReturnType<typeof firestore.getDoc>>)
+        .mockResolvedValueOnce({
+          exists: () => true,
+          data: () => ({ firstName: "Иван", lastName: "Иванов" }),
+        } as unknown as Awaited<ReturnType<typeof firestore.getDoc>>);
+
+      await plannerService.saveAttendanceBatch("site1", "sess1", [
+        {
+          memberId: "m1",
+          date: "2026-08-01",
+          rpe: 5,
+          effort: 5,
+          medicalStatus: "healthy",
+        },
+      ]);
+
+      expect(firestore.updateDoc).toHaveBeenCalledWith(
+        expect.objectContaining({ id: "evt1" }),
+        expect.objectContaining({
+          attendees: [
+            expect.objectContaining({
+              memberId: "m1",
+              name: "Иван Иванов",
+              attended: true,
+              paymentStatus: "unpaid",
+            }),
+          ],
+          attendeeMemberIds: ["m1"],
+        })
+      );
     });
   });
 

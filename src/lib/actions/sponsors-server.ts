@@ -65,7 +65,11 @@ export async function getSponsorsAction(
 
     const snapshot = await readWithFallback(
       (db) =>
-        db.collection(SPONSORS_COLLECTION).where("siteId", "==", siteId).get(),
+        db
+          .collection(SPONSORS_COLLECTION)
+          .where("siteId", "==", siteId)
+          .limit(100)
+          .get(),
       "getSponsors"
     );
 

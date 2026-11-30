@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { generateFallbackProgram } from "@/lib/ai/workout-generator-core";
+import {
+  generateFallbackProgram,
+  WorkoutProgramOutputSchema,
+} from "@/lib/ai/workout-generator-core";
 import { renderWorkoutProgramHtml } from "@/lib/pdf/workout-program-pdf";
 import {
   buildAthleteContext,
@@ -624,6 +627,53 @@ describe("AI Workout Generator Suite", () => {
         expect(html).toContain("Състезател");
         expect(html).toContain("pdf-page");
       }).not.toThrow();
+    });
+
+    it("WorkoutProgramOutputSchema accepts Gemini prompt-format JSON (warmup/cooldown strings, exercises, intensity)", () => {
+      const geminiJson = {
+        programTitle: "Индивидуална седмична програма",
+        startDate: "2026-12-01",
+        endDate: "2026-12-07",
+        safetyAudit: {
+          activeRestrictions: [],
+          fatigueDeloadActive: false,
+          taperingActive: false,
+          coachSafetyNotes: "Няма",
+        },
+        schedule: [
+          {
+            dayNumber: 1,
+            dayName: "Седмица 1, Ден 1: Понеделник",
+            calendarDate: "2026-12-01",
+            isCompetitionDay: false,
+            competitionTitle: null,
+            focus: "Техника и бързина",
+            intensity: "medium",
+            durationMinutes: 60,
+            warmup: ["Леко бягане 5 мин", "Динамичен стречинг"],
+            exercises: [
+              {
+                name: "Придвижване към мрежата (shadow)",
+                sets: 3,
+                repsOrDuration: "45 сек",
+                restSec: 60,
+                techniqueTip: "Нисък център на тежестта",
+                targetWeakness: "Преход",
+              },
+            ],
+            cooldown: ["Разпускане и стречинг"],
+          },
+        ],
+        recoveryRecommendations: ["Хидратация и сън"],
+        theoryAssignment: "Анализ на сервис",
+      };
+
+      const parsed = WorkoutProgramOutputSchema.safeParse(geminiJson);
+      expect(parsed.success).toBe(true);
+      if (parsed.success) {
+        expect(parsed.data.schedule[0].exercises).toHaveLength(1);
+        expect(parsed.data.schedule[0].intensity).toBe("medium");
+      }
     });
   });
 });

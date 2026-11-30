@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import React, { useState } from "react";
 import { toast } from "sonner";
+import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -233,21 +234,29 @@ export function RecoveryInquiryDialog({
     e.preventDefault();
     setErrorMessage(null);
 
-    if (!name.trim() || name.trim().length < 2) {
-      setErrorMessage("Моля, въведете име и фамилия.");
-      return;
-    }
+    const schema = z.object({
+      name: z.string().trim().min(2, "Моля, въведете име и фамилия."),
+      phone: z
+        .string()
+        .trim()
+        .min(6, "Моля, въведете валиден телефонен номер."),
+      contraindicationsAcknowledged: z.literal(true, {
+        error: "Моля, потвърдете, че сте запознати с противопоказанията.",
+      }),
+    });
 
-    if (!clientPhone.trim() || clientPhone.trim().length < 6) {
-      setErrorMessage("Моля, въведете валиден телефонен номер.");
-      return;
-    }
+    const parsed = schema.safeParse({
+      name,
+      phone: clientPhone,
+      contraindicationsAcknowledged,
+    });
 
-    if (!contraindicationsAcknowledged) {
-      setErrorMessage(
-        "Моля, потвърдете, че сте запознати с противопоказанията."
-      );
-      setShowContraindications(true);
+    if (!parsed.success) {
+      const firstIssue = parsed.error.issues[0];
+      setErrorMessage(firstIssue?.message || "Моля, попълнете коректни данни.");
+      if (firstIssue?.path.includes("contraindicationsAcknowledged")) {
+        setShowContraindications(true);
+      }
       return;
     }
 

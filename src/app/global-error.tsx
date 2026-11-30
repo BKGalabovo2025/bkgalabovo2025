@@ -2,6 +2,8 @@
 
 import { useEffect } from "react";
 
+import { logSystemError } from "@/lib/actions/error-logging";
+
 export default function GlobalError({
   error,
   reset,
@@ -16,6 +18,13 @@ export default function GlobalError({
       stack: error.stack,
       timestamp: new Date().toISOString(),
     });
+    logSystemError({
+      message: error.message || "Critical Root Layout Error",
+      stack: error.stack,
+      path: typeof window !== "undefined" ? window.location.pathname : "/",
+      context: `GlobalError Digest: ${error.digest || "N/A"}`,
+      severity: "critical",
+    }).catch(() => {});
   }, [error]);
 
   return (

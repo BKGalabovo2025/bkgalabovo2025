@@ -12,6 +12,9 @@ const withPWA = withPWAInit({
   skipWaiting: false,
   reloadOnOnline: false,
   extendDefaultRuntimeCaching: false,
+  fallbacks: {
+    document: "/offline",
+  },
   workboxOptions: {
     navigateFallbackDenylist: [
       /^\/dashboard/,
@@ -192,7 +195,6 @@ const nextConfig = {
       },
     ];
   },
-  turbopack: {},
   experimental: {
     serverActions: {
       // Vercel Hobby ограничава HTTP payload до 4.5MB — задаваме явен лимит

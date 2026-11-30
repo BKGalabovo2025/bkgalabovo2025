@@ -138,7 +138,7 @@ async function requestGeminiProgram(
   context: AthleteGeminiContext
 ): Promise<WorkoutProgram | null> {
   const prompt = buildGeminiPrompt(context);
-  const models = ["gemini-2.0-flash", "gemini-1.5-flash"];
+  const models = ["gemini-2.0-flash", "gemini-2.5-flash"];
 
   for (const model of models) {
     try {
@@ -182,7 +182,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const body = await req.json();
+    let body: unknown;
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
+    }
     const validated = RequestSchema.safeParse(body);
 
     if (!validated.success) {

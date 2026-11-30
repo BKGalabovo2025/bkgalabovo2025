@@ -376,8 +376,17 @@ async function tryInMemoryIndexFallback(
   originalErr: unknown
 ): Promise<unknown | null> {
   const url = extractIndexUrl(originalErr);
+  const queryPath = steps
+    .filter(
+      (s) =>
+        s.method === "collection" ||
+        s.method === "where" ||
+        s.method === "orderBy"
+    )
+    .map((s) => `${s.method}(${s.args.map((a) => String(a)).join(",")})`)
+    .join(".");
   console.warn(
-    `[firestore-failover] ⚠️ Missing composite index detected! Applying in-memory sort fallback.\nIndex URL: ${url ?? "N/A"}`
+    `[firestore-failover] ⚠️ Missing composite index detected for [${queryPath}]! Applying in-memory sort fallback (performance degradation).\nIndex URL: ${url ?? "N/A"}`
   );
 
   const orderBys: OrderBySpec[] = steps

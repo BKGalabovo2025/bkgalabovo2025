@@ -202,15 +202,39 @@ export const plannerService = {
               byMemberId.set(a.memberId, a);
             }
           });
-          attendanceData.forEach((att) => {
-            const prev = byMemberId.get(att.memberId) || {};
-            byMemberId.set(att.memberId, {
-              ...prev,
-              memberId: att.memberId,
-              name: (prev.name as string) || att.memberId,
-              attended: true,
-            });
-          });
+          await Promise.all(
+            attendanceData.map(async (att) => {
+              const prev = byMemberId.get(att.memberId) || {};
+              let resolvedName = (prev.name as string) || "";
+              if (!resolvedName) {
+                try {
+                  const memberSnap = await getDoc(
+                    doc(db, "members", att.memberId)
+                  );
+                  if (memberSnap.exists()) {
+                    const m = memberSnap.data() as {
+                      firstName?: string;
+                      lastName?: string;
+                      name?: string;
+                    };
+                    resolvedName =
+                      `${m.firstName || ""} ${m.lastName || ""}`.trim() ||
+                      m.name ||
+                      "";
+                  }
+                } catch {
+                  // Ignore member lookup failure
+                }
+              }
+              byMemberId.set(att.memberId, {
+                ...prev,
+                memberId: att.memberId,
+                name: resolvedName || att.memberId,
+                attended: true,
+                paymentStatus: (prev.paymentStatus as string) || "unpaid",
+              });
+            })
+          );
           const mergedAttendees = Array.from(byMemberId.values()).filter(
             (a) => a.attended
           );

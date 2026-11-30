@@ -12,6 +12,45 @@ import { serverCache } from "@/lib/server-cache";
 import { getRevenueTrendData } from "@/services/dashboard-service";
 import { Member, Reminder, Sale, ScheduleEvent } from "@/types";
 
+function sofiaWallToUtc(
+  year: number,
+  month: number,
+  day: number,
+  hour: number,
+  minute: number,
+  second: number,
+  ms: number
+): Date {
+  const wallUtc = Date.UTC(year, month - 1, day, hour, minute, second, ms);
+  const getSofiaOffsetAt = (utcMs: number) => {
+    const p = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Europe/Sofia",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    }).formatToParts(new Date(utcMs));
+    const g = (t: string) => Number(p.find((x) => x.type === t)?.value || "0");
+    const h = g("hour") === 24 ? 0 : g("hour");
+    return (
+      Date.UTC(
+        g("year"),
+        g("month") - 1,
+        g("day"),
+        h,
+        g("minute"),
+        g("second")
+      ) - utcMs
+    );
+  };
+  const off1 = getSofiaOffsetAt(wallUtc);
+  const off2 = getSofiaOffsetAt(wallUtc - off1);
+  return new Date(wallUtc - off2);
+}
+
 function getSofiaDayContext(now: Date) {
   const wallParts = new Intl.DateTimeFormat("en-US", {
     timeZone: "Europe/Sofia",
@@ -28,32 +67,21 @@ function getSofiaDayContext(now: Date) {
   const year = wp("year");
   const month = wp("month");
   const day = wp("day");
-  const hour = wp("hour") === 24 ? 0 : wp("hour");
 
-  const sofiaAsUtcMs = Date.UTC(
-    year,
-    month - 1,
-    day,
-    hour,
-    wp("minute"),
-    wp("second")
-  );
-  const offsetMs = sofiaAsUtcMs - now.getTime();
-
-  const startOfDay = new Date(
-    Date.UTC(year, month - 1, day, 0, 0, 0, 0) - offsetMs
-  );
-  const endOfDay = new Date(
-    Date.UTC(year, month - 1, day, 23, 59, 59, 999) - offsetMs
-  );
+  const startOfDay = sofiaWallToUtc(year, month, day, 0, 0, 0, 0);
+  const endOfDay = sofiaWallToUtc(year, month, day, 23, 59, 59, 999);
   const todayKey = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-  const startOfMonth = new Date(
-    Date.UTC(year, month - 1, 1, 0, 0, 0, 0) - offsetMs
-  );
+  const startOfMonth = sofiaWallToUtc(year, month, 1, 0, 0, 0, 0);
   const prevMonthYear = month === 1 ? year - 1 : year;
-  const prevMonthIdx = month === 1 ? 11 : month - 2;
-  const startOfPrevMonth = new Date(
-    Date.UTC(prevMonthYear, prevMonthIdx, 1, 0, 0, 0, 0) - offsetMs
+  const prevMonth = month === 1 ? 12 : month - 1;
+  const startOfPrevMonth = sofiaWallToUtc(
+    prevMonthYear,
+    prevMonth,
+    1,
+    0,
+    0,
+    0,
+    0
   );
 
   return { startOfDay, endOfDay, todayKey, startOfMonth, startOfPrevMonth };
@@ -144,7 +172,7 @@ function getUnpaidTrainingReminders(
         reminders.push({
           id: `unpaid-training-${training.id}-${attendee.memberId}`,
           title: "Неплатено посещение",
-          description: `${attendee.name} присъства на тренировка на ${new Date(training.startDate).toLocaleDateString("bg-BG")}, но няма отчетено плащане.`,
+          description: `${attendee.name} присъства на тренировка на ${new Date(training.startDate).toLocaleDateString("bg-BG", { timeZone: "Europe/Sofia" })}, но няма отчетено плащане.`,
           dueDate: new Date().toISOString(),
           isCompleted: false,
           type: "warning",
@@ -246,16 +274,20 @@ export async function getDashboardDataServerAction(activeBranch: string) {
             if (name === "members") {
               return isRecoveryBranch
                 ? ref.where("isRecoveryMember", "==", true)
-                : ref;
+                : ref.where("isClubMember", "==", true);
             }
             if (name === "families") {
-              return isRecoveryBranch
-                ? ref.where("siteId", "==", "recoveryzone")
-                : ref;
+              return ref.where(
+                "siteId",
+                "==",
+                isRecoveryBranch ? "recoveryzone" : "bkgalabovo"
+              );
             }
-            return isRecoveryBranch
-              ? ref.where("siteId", "==", "recoveryzone")
-              : ref;
+            return ref.where(
+              "siteId",
+              "==",
+              isRecoveryBranch ? "recoveryzone" : "bkgalabovo"
+            );
           };
 
           const belongsToActiveBranch = (doc: unknown): boolean => {
@@ -277,7 +309,6 @@ export async function getDashboardDataServerAction(activeBranch: string) {
             newMembersThisMonthCount,
             newMembersPrevMonthCount,
             unpaidSalesCount,
-            trainingsCount,
             guestsCount,
             familiesCount,
             recoveryMembersCount,
@@ -293,14 +324,8 @@ export async function getDashboardDataServerAction(activeBranch: string) {
               .where("registrationDate", "<", thirtyDaysAgoStr)
               .count()
               .get(),
-            // Count sales that are NOT completed (pending/overdue)
-            col("sales").where("status", "==", "pending").count().get(),
-            col("events")
-              .where("startDate", ">=", startStr)
-              .where("startDate", "<=", endStr)
-              .where("type", "==", "training")
-              .count()
-              .get(),
+            // Count unpaid sales consistently with isPaid === false
+            col("sales").where("isPaid", "==", false).count().get(),
             col("members").where("isGuest", "==", true).count().get(),
             col("families").count().get(),
             col("members").where("isRecoveryMember", "==", true).count().get(),
@@ -582,7 +607,7 @@ export async function getDashboardDataServerAction(activeBranch: string) {
               stock: p.stock || 0,
               restockThreshold: p.restockThreshold || 0,
             })),
-            trainingsToday: trainingsCount.data().count,
+            trainingsToday: todayTrainingsCount,
             totalGuests,
             totalFamilies,
             totalClubMembers,

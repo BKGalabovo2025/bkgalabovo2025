@@ -62,7 +62,6 @@ jobs:
 
       - name: Prettier Format Check
         run: npm run format:check
-        continue-on-error: true
 
   unit-and-security-tests:
     name: Vitest Unit & Multi-Tenancy Suite

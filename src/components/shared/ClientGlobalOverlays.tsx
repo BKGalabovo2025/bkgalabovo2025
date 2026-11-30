@@ -66,9 +66,9 @@ export function ClientGlobalOverlays() {
         <>
           <OfflineStatusIndicator />
           <Toaster richColors closeButton position="top-right" />
-          {analyticsConsented &&
-            process.env.NODE_ENV === "production" &&
-            process.env.VERCEL && <Analytics />}
+          {analyticsConsented && process.env.NODE_ENV === "production" && (
+            <Analytics />
+          )}
         </>
       )}
     </>

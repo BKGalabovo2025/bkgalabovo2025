@@ -30,6 +30,7 @@ vi.mock("@/lib/firebase-admin", () => {
   return {
     getAdminDb: () => ({
       collection: () => ({
+        add: vi.fn(async () => ({ id: "audit-1" })),
         doc: () => ({
           get: getDocMock,
         }),

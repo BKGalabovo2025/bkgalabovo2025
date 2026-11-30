@@ -111,7 +111,10 @@ export async function getDocumentTemplatesAction(
 
     // Dynamically enrich internalRules and membershipApplication templates with live fees from clubServices
     try {
-      const servicesSnap = await adminDb.collection("clubServices").get();
+      const servicesSnap = await adminDb
+        .collection("clubServices")
+        .limit(200)
+        .get();
       if (!servicesSnap.empty) {
         const rawServices = servicesSnap.docs.map((d) => {
           const data = d.data();

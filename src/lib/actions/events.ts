@@ -1,8 +1,7 @@
 "use server";
 import "server-only";
 
-import { format, getYear } from "date-fns";
-import { bg } from "date-fns/locale";
+import { getYear } from "date-fns";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
@@ -140,14 +139,23 @@ export async function updateAttendeesAction(
       d = new Date();
     }
 
-    // Generate the month label (e.g., "Май 2026") AND month key (e.g., "2026-05")
-    const monthLabel =
-      format(d, "LLLL", { locale: bg }).charAt(0).toUpperCase() +
-      format(d, "LLLL", { locale: bg }).slice(1) +
-      " " +
-      getYear(d);
+    // Generate the month label (e.g., "Май 2026") AND month key (e.g., "2026-05") in Europe/Sofia
+    const sofiaParts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Europe/Sofia",
+      year: "numeric",
+      month: "2-digit",
+    }).formatToParts(d);
+    const sofiaYear =
+      sofiaParts.find((p) => p.type === "year")?.value || String(getYear(d));
+    const sofiaMonthNum =
+      sofiaParts.find((p) => p.type === "month")?.value || "01";
+    const bgMonthRaw = new Intl.DateTimeFormat("bg-BG", {
+      timeZone: "Europe/Sofia",
+      month: "long",
+    }).format(d);
+    const monthLabel = `${bgMonthRaw.charAt(0).toUpperCase()}${bgMonthRaw.slice(1)} ${sofiaYear}`;
 
-    const monthKey = format(d, "yyyy-MM"); // e.g. "2026-05"
+    const monthKey = `${sofiaYear}-${sofiaMonthNum}`; // e.g. "2026-05"
     const nowIso = new Date().toISOString();
 
     // Process attendees and check for active subscriptions
