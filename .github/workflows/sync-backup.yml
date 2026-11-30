@@ -37,13 +37,14 @@ jobs:
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
           FIREBASE_BACKUP_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_BACKUP_SERVICE_ACCOUNT_JSON }}
+          FULL_SYNC: ${{ inputs.full_sync }}
         run: |
           if [ -z "$FIREBASE_SERVICE_ACCOUNT_JSON" ] || [ -z "$FIREBASE_BACKUP_SERVICE_ACCOUNT_JSON" ]; then
             echo "❌ Липсват GitHub Secrets: FIREBASE_SERVICE_ACCOUNT_JSON или FIREBASE_BACKUP_SERVICE_ACCOUNT_JSON."
             echo "Добавете ги в Settings -> Secrets and variables -> Actions, за да работи автоматичната синхронизация."
             exit 1
           fi
-          if [ "${{ inputs.full_sync }}" = "true" ]; then
+          if [ "$FULL_SYNC" = "true" ]; then
             node scripts/sync-bidirectional.cjs --full
           else
             node scripts/sync-bidirectional.cjs

@@ -63,7 +63,14 @@ jobs:
           NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: "bkgalabovo2025.appspot.com"
           NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: "123456789"
           NEXT_PUBLIC_FIREBASE_APP_ID: "1:123456789:web:test"
-        run: node scripts/lighthouse-audit.js --shard=${{ matrix.shard }}/4 --local ${{ inputs.force && '--force' || '' }}
+          SHARD: ${{ matrix.shard }}
+          INPUT_FORCE: ${{ inputs.force }}
+        run: |
+          if [ "$INPUT_FORCE" = "true" ]; then
+            node scripts/lighthouse-audit.js --shard="$SHARD/4" --local --force
+          else
+            node scripts/lighthouse-audit.js --shard="$SHARD/4" --local
+          fi
 
       - name: Save Lighthouse Reports Cache
         if: always()

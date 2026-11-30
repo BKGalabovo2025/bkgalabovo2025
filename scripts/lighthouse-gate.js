@@ -136,9 +136,17 @@ async function runGate() {
     }
 
     console.log("Стартиране на локален производствен сървър на порт 3001...");
-    server = spawn(`${npxCmd} next start -p 3001`, {
+    const nextBin = path.join(
+      process.cwd(),
+      "node_modules",
+      "next",
+      "dist",
+      "bin",
+      "next"
+    );
+    server = spawn(process.execPath, [nextBin, "start", "-p", "3001"], {
       stdio: "ignore",
-      shell: true,
+      shell: false,
     });
 
     let ready = false;

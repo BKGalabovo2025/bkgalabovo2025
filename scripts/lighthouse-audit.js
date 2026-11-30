@@ -603,10 +603,17 @@ async function run() {
     }
 
     console.log("\n--- Стъпка 2: Стартиране на сървъра на порт 3001 ---");
-    const npxCmd = process.platform === "win32" ? "npx.cmd" : "npx";
-    server = spawn(npxCmd, ["next", "start", "-p", "3001"], {
+    const nextBin = path.join(
+      process.cwd(),
+      "node_modules",
+      "next",
+      "dist",
+      "bin",
+      "next"
+    );
+    server = spawn(process.execPath, [nextBin, "start", "-p", "3001"], {
       stdio: "ignore",
-      shell: process.platform === "win32",
+      shell: false,
     });
 
     console.log("Изчакване на готовност на локалния сървър на порт 3001...");
