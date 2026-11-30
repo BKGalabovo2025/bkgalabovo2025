@@ -181,14 +181,20 @@ export function GenerateDocumentLinkDialog({
           {/* Document & Member pill */}
           <div className="rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/80 p-3.5 space-y-1.5 text-xs">
             <div className="flex justify-between items-center">
-              <span className="text-zinc-500 dark:text-zinc-400">Документ:</span>
+              <span className="text-zinc-500 dark:text-zinc-400">
+                Документ:
+              </span>
               <span className="font-semibold text-zinc-900 dark:text-zinc-100">
                 {documentTitle}
               </span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-zinc-500 dark:text-zinc-400">Състезател:</span>
-              <span className="font-semibold text-zinc-900 dark:text-zinc-100">{memberName}</span>
+              <span className="text-zinc-500 dark:text-zinc-400">
+                Състезател:
+              </span>
+              <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                {memberName}
+              </span>
             </div>
           </div>
 

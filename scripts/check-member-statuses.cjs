@@ -116,14 +116,15 @@ async function main() {
       console.warn(
         "⚠️ Квотата на основната Firestore е изчерпана и няма резервна база. Проверката се пропуска до възстановяване на квотата (дневно рестартиране)."
       );
-      console.log("::warning::Firestore quota exceeded - member status check skipped");
+      console.log(
+        "::warning::Firestore quota exceeded - member status check skipped"
+      );
       return;
     }
     console.warn(
       "⚠️ Квотата на основната Firestore е изчерпана. Четене от резервната база..."
     );
-    [membersSnap, recentSalesSnap, recentEventsSnap] =
-      await loadData(backupDb);
+    [membersSnap, recentSalesSnap, recentEventsSnap] = await loadData(backupDb);
     readFromBackup = true;
   }
 
@@ -162,7 +163,11 @@ async function main() {
     if (currentStatus !== "active" && currentStatus !== "inactive") continue;
 
     let lastActivityDate = new Date(0);
-    for (const f of [d.registrationDate, d.lastActivityDate, d.lastPaymentDate]) {
+    for (const f of [
+      d.registrationDate,
+      d.lastActivityDate,
+      d.lastPaymentDate,
+    ]) {
       const dt = parseDate(f);
       if (dt > lastActivityDate) lastActivityDate = dt;
     }

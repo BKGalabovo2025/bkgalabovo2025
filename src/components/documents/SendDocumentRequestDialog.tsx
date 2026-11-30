@@ -249,13 +249,17 @@ export function SendDocumentRequestDialog({
             <div className="mt-2 space-y-4">
               <div className="rounded-2xl border border-emerald-100 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/30 p-4 space-y-1.5 text-xs">
                 <div className="flex justify-between items-center">
-                  <span className="text-zinc-500 dark:text-zinc-400">Документ:</span>
+                  <span className="text-zinc-500 dark:text-zinc-400">
+                    Документ:
+                  </span>
                   <span className="font-bold text-emerald-950 dark:text-emerald-200">
                     {documentTitle}
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-zinc-500 dark:text-zinc-400">Състезател:</span>
+                  <span className="text-zinc-500 dark:text-zinc-400">
+                    Състезател:
+                  </span>
                   <span className="font-bold text-zinc-900 dark:text-zinc-100">
                     {selectedMember ? formatFullName(selectedMember) : ""}
                   </span>

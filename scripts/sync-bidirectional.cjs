@@ -240,7 +240,11 @@ async function syncBidirectionalCollection(
     if (!primaryDocs.has(id)) {
       const bTime = getDocTime(bData);
       if (restoreMissing || (bTime > 0 && bTime >= recentCutoffMs)) {
-        toWriteToPrimary.push({ id, data: bData, reason: "missing_in_primary" });
+        toWriteToPrimary.push({
+          id,
+          data: bData,
+          reason: "missing_in_primary",
+        });
       }
     }
   }
@@ -305,14 +309,18 @@ async function runBidirectionalSync(options = {}) {
       ? options.full
       : process.argv.includes("--full");
 
-  console.log("===============================================================");
+  console.log(
+    "==============================================================="
+  );
   console.log(
     isFullSync
       ? "🚀 ПЪЛНА ДВУПОСОЧНА СИНХРОНИЗАЦИЯ (--full)"
       : "🚀 ИКОНОМИЧНА ДВУПОСОЧНА СИНХРОНИЗАЦИЯ (count-check)"
   );
   console.log("   Основна (Primary)  <=====>  Резервна (Backup)");
-  console.log("===============================================================");
+  console.log(
+    "==============================================================="
+  );
 
   const { primaryDb, backupDb, primaryProject, backupProject } = initApps();
   console.log(`📡 Основна база:  ${primaryProject}`);
@@ -335,20 +343,26 @@ async function runBidirectionalSync(options = {}) {
       if (res.skipped) skippedCount++;
     } catch (err) {
       if (err.message && err.message.includes("RESOURCE_EXHAUSTED")) {
-        console.log("\n⚠️ Квотата на основната база е изчерпана. Спираме процеса.");
+        console.log(
+          "\n⚠️ Квотата на основната база е изчерпана. Спираме процеса."
+        );
         break;
       }
       console.error(`Грешка при ${col}:`, err);
     }
   }
 
-  console.log("\n\n===============================================================");
+  console.log(
+    "\n\n==============================================================="
+  );
   console.log("🏁 ОБОБЩЕНИЕ НА ДВУПОСОЧНАТА СИНХРОНИЗАЦИЯ:");
   console.log(`   ⏭️  Пропуснати колекции (без промяна): ${skippedCount}`);
   console.log(`   ➡️  Прехвърлени/обновени към Резервната: ${totalToBackup}`);
   console.log(`   ⬅️  Прехвърлени/обновени към Основната:   ${totalToPrimary}`);
   console.log("   ✅ Двете бази данни са в 100% огледален синхрон!");
-  console.log("===============================================================");
+  console.log(
+    "==============================================================="
+  );
 }
 
 if (require.main === module) {
@@ -360,4 +374,8 @@ if (require.main === module) {
     });
 }
 
-module.exports = { runBidirectionalSync, syncBidirectionalCollection, COLLECTIONS_TO_SYNC };
+module.exports = {
+  runBidirectionalSync,
+  syncBidirectionalCollection,
+  COLLECTIONS_TO_SYNC,
+};

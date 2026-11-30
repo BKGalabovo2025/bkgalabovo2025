@@ -4,18 +4,18 @@
 
 ## 1. Инвентаризация на файловете >100 KB в `src/`
 
-| Файл | Размер | Основни отговорности за разделяне |
-| :--- | ---: | :--- |
-| `src/components/business-trips/BusinessTripPdfTemplates.tsx` | 157.2 KB | HTML/Print шаблони за заповед, авансов отчет, протокол, декларация и решение |
-| `src/components/training/shadow/ShadowSetupForm.tsx` | 136.8 KB | Избор на играч, пресети, настройки на таймера, зони на корта и аудио опции |
-| `src/app/(protected)/certificates/components/TemplateWizardDialog.tsx` | 125.0 KB | Стъпки на wizard-а, позициониране на полета, шрифтове/цветове и preview |
-| `src/app/(protected)/accounting/AccountingClient.tsx` | 122.0 KB | Табове за командировки, продажби, отчети, документи и филтри |
-| `src/lib/exercises/all.ts` | 117.9 KB | Статичен каталог с BWF упражнения по категории |
-| `src/components/documents/OfficialDocumentRenderer.tsx` | 116.3 KB | Визуализация и печат на различните типове официални документи |
-| `src/components/business-trips/CreateBusinessTripDialog.tsx` | 113.9 KB | Основна форма, участници, транспорт/маршрут и финансови параметри |
-| `src/app/(protected)/training/planner/create-session-wizard.tsx` | 107.1 KB | Избор на група/дата, конструктор на упражнения и синхронизация с график |
-| `src/components/business-trips/BusinessTripManagerDialog.tsx` | 103.6 KB | Управление на разходи, подписи, документи и статус на командировка |
-| `src/app/(protected)/certificates/components/UploadVoucherTab.tsx` | 101.1 KB | Качване на PDF/изображение, избор на клиент/пакет и издаване |
+| Файл                                                                   |   Размер | Основни отговорности за разделяне                                            |
+| :--------------------------------------------------------------------- | -------: | :--------------------------------------------------------------------------- |
+| `src/components/business-trips/BusinessTripPdfTemplates.tsx`           | 157.2 KB | HTML/Print шаблони за заповед, авансов отчет, протокол, декларация и решение |
+| `src/components/training/shadow/ShadowSetupForm.tsx`                   | 136.8 KB | Избор на играч, пресети, настройки на таймера, зони на корта и аудио опции   |
+| `src/app/(protected)/certificates/components/TemplateWizardDialog.tsx` | 125.0 KB | Стъпки на wizard-а, позициониране на полета, шрифтове/цветове и preview      |
+| `src/app/(protected)/accounting/AccountingClient.tsx`                  | 122.0 KB | Табове за командировки, продажби, отчети, документи и филтри                 |
+| `src/lib/exercises/all.ts`                                             | 117.9 KB | Статичен каталог с BWF упражнения по категории                               |
+| `src/components/documents/OfficialDocumentRenderer.tsx`                | 116.3 KB | Визуализация и печат на различните типове официални документи                |
+| `src/components/business-trips/CreateBusinessTripDialog.tsx`           | 113.9 KB | Основна форма, участници, транспорт/маршрут и финансови параметри            |
+| `src/app/(protected)/training/planner/create-session-wizard.tsx`       | 107.1 KB | Избор на група/дата, конструктор на упражнения и синхронизация с график      |
+| `src/components/business-trips/BusinessTripManagerDialog.tsx`          | 103.6 KB | Управление на разходи, подписи, документи и статус на командировка           |
+| `src/app/(protected)/certificates/components/UploadVoucherTab.tsx`     | 101.1 KB | Качване на PDF/изображение, избор на клиент/пакет и издаване                 |
 
 ---
 

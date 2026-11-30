@@ -164,7 +164,9 @@ export function ViewSignedDocumentDialog({
             </h2>
             <p className="text-xs text-zinc-500 dark:text-zinc-400">
               Състезател:{" "}
-              <strong className="text-zinc-900 dark:text-zinc-100">{currentReq.memberName}</strong>
+              <strong className="text-zinc-900 dark:text-zinc-100">
+                {currentReq.memberName}
+              </strong>
               {signedDateStr && ` • Подписан: ${signedDateStr} ч.`}
             </p>
           </div>

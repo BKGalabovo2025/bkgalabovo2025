@@ -25,6 +25,20 @@ jobs:
           SEMGREP_ENABLE_VERSION_CHECK: "0"
           SEMGREP_SEND_METRICS: "off"
 
+      - name: Print Semgrep findings
+        if: failure() && hashFiles('semgrep.sarif') != ''
+        run: |
+          python3 -c "
+          import json
+          data = json.load(open('semgrep.sarif'))
+          for run in data.get('runs', []):
+              for r in run.get('results', []):
+                  loc = r.get('locations', [{}])[0].get('physicalLocation', {})
+                  uri = loc.get('artifactLocation', {}).get('uri', '?')
+                  line = loc.get('region', {}).get('startLine', '?')
+                  print(f\"{r.get('ruleId')} | {uri}:{line} | {r.get('message', {}).get('text', '')}\")
+          "
+
       - name: Upload SARIF file
         if: always() && hashFiles('semgrep.sarif') != ''
         uses: github/codeql-action/upload-sarif@v4

@@ -3,7 +3,10 @@ const fs = require("fs");
 const path = require("path");
 
 function getEnv() {
-  const envContent = fs.readFileSync(path.join(__dirname, "..", ".env.local"), "utf8");
+  const envContent = fs.readFileSync(
+    path.join(__dirname, "..", ".env.local"),
+    "utf8"
+  );
   const env = {};
   for (const line of envContent.split("\n")) {
     const trimmed = line.trim();
@@ -12,7 +15,10 @@ function getEnv() {
     if (eqIdx !== -1) {
       let key = trimmed.slice(0, eqIdx).trim();
       let val = trimmed.slice(eqIdx + 1).trim();
-      if ((val.startsWith("'") && val.endsWith("'")) || (val.startsWith('"') && val.endsWith('"'))) {
+      if (
+        (val.startsWith("'") && val.endsWith("'")) ||
+        (val.startsWith('"') && val.endsWith('"'))
+      ) {
         val = val.slice(1, -1);
       }
       env[key] = val;
@@ -26,31 +32,49 @@ async function testDbs() {
 
   // Primary
   const primarySa = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT_JSON);
-  if (primarySa.private_key) primarySa.private_key = primarySa.private_key.replace(/\\n/g, "\n");
-  const primaryApp = admin.initializeApp({ credential: admin.credential.cert(primarySa) }, "primary-check");
+  if (primarySa.private_key)
+    primarySa.private_key = primarySa.private_key.replace(/\\n/g, "\n");
+  const primaryApp = admin.initializeApp(
+    { credential: admin.credential.cert(primarySa) },
+    "primary-check"
+  );
   const primaryDb = primaryApp.firestore();
 
   // Backup
   const backupSa = JSON.parse(env.FIREBASE_BACKUP_SERVICE_ACCOUNT_JSON);
-  if (backupSa.private_key) backupSa.private_key = backupSa.private_key.replace(/\\n/g, "\n");
-  const backupApp = admin.initializeApp({ credential: admin.credential.cert(backupSa) }, "backup-check");
+  if (backupSa.private_key)
+    backupSa.private_key = backupSa.private_key.replace(/\\n/g, "\n");
+  const backupApp = admin.initializeApp(
+    { credential: admin.credential.cert(backupSa) },
+    "backup-check"
+  );
   const backupDb = backupApp.firestore();
 
-  console.log("=== Проверка на Основна База (" + primarySa.project_id + ") ===");
+  console.log(
+    "=== Проверка на Основна База (" + primarySa.project_id + ") ==="
+  );
   let primaryAlive = false;
   try {
     const primaryTest = await primaryDb.collection("sites").limit(1).get();
-    console.log("✅ Основната база отговаря! Намерени сайтове:", primaryTest.size);
+    console.log(
+      "✅ Основната база отговаря! Намерени сайтове:",
+      primaryTest.size
+    );
     primaryAlive = true;
   } catch (err) {
     console.log("⚠️ Основната база върна грешка:", err.message);
   }
 
-  console.log("\n=== Проверка на Резервна База (" + backupSa.project_id + ") ===");
+  console.log(
+    "\n=== Проверка на Резервна База (" + backupSa.project_id + ") ==="
+  );
   let backupAlive = false;
   try {
     const backupTest = await backupDb.collection("sites").limit(1).get();
-    console.log("✅ Резервната база отговаря! Намерени сайтове:", backupTest.size);
+    console.log(
+      "✅ Резервната база отговаря! Намерени сайтове:",
+      backupTest.size
+    );
     backupAlive = true;
   } catch (err) {
     console.log("⚠️ Резервната база върна грешка:", err.message);
@@ -68,7 +92,7 @@ async function testDbs() {
     "clubServices",
     "prices",
     "events",
-    "sales"
+    "sales",
   ];
   console.log("\n=== Сравнение на брой документи по колекции ===");
   console.log("Колекция              | Основна   | Резервна");
@@ -82,7 +106,10 @@ async function testDbs() {
       const pSnap = await primaryDb.collection(col).get();
       pCount = pSnap.size;
     } catch (e) {
-      pCount = e.message && e.message.includes("RESOURCE_EXHAUSTED") ? "EXHAUSTED" : "ERR";
+      pCount =
+        e.message && e.message.includes("RESOURCE_EXHAUSTED")
+          ? "EXHAUSTED"
+          : "ERR";
     }
 
     try {
@@ -92,7 +119,9 @@ async function testDbs() {
       bCount = "ERR";
     }
 
-    console.log(`${col.padEnd(21)} | ${String(pCount).padEnd(9)} | ${String(bCount).padEnd(8)}`);
+    console.log(
+      `${col.padEnd(21)} | ${String(pCount).padEnd(9)} | ${String(bCount).padEnd(8)}`
+    );
   }
 }
 

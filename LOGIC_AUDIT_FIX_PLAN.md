@@ -8,13 +8,13 @@
 
 ## Обобщена таблица по етапи
 
-| Етап | Приоритет | Брой задачи | Фокус |
-| :--- | :--- | :---: | :--- |
-| **ЕТАП 1** | Критично | 19 | Multi-Tenant изолация, Race Conditions, Финансова точност, AI безопасност, PWA/SW, GDPR Unsubscribe, Офлайн зала |
-| **ЕТАП 2** | Високо | 28 | Каскадни промени, Конфликти в графика, BGN/EUR двойна валута, Одит следа, Часови зони, AI лимити/валидация, Имейл сигурност, Подписи/Камера |
-| **ЕТАП 3** | Средно | 26 | Консистентност на отчети, Статуси, Часови зони (детайли), Доставяемост на имейли, Мобилен UX / Safe-Area |
-| **ЕТАП 4** | Ниско | 8 | Почистване на дублирани хелпъри, Малки UX/валидационни подобрения и кеш имена |
-| **ОБЩО** | | **81** | |
+| Етап       | Приоритет | Брой задачи | Фокус                                                                                                                                       |
+| :--------- | :-------- | :---------: | :------------------------------------------------------------------------------------------------------------------------------------------ |
+| **ЕТАП 1** | Критично  |     19      | Multi-Tenant изолация, Race Conditions, Финансова точност, AI безопасност, PWA/SW, GDPR Unsubscribe, Офлайн зала                            |
+| **ЕТАП 2** | Високо    |     28      | Каскадни промени, Конфликти в графика, BGN/EUR двойна валута, Одит следа, Часови зони, AI лимити/валидация, Имейл сигурност, Подписи/Камера |
+| **ЕТАП 3** | Средно    |     26      | Консистентност на отчети, Статуси, Часови зони (детайли), Доставяемост на имейли, Мобилен UX / Safe-Area                                    |
+| **ЕТАП 4** | Ниско     |      8      | Почистване на дублирани хелпъри, Малки UX/валидационни подобрения и кеш имена                                                               |
+| **ОБЩО**   |           |   **81**    |                                                                                                                                             |
 
 ---
 
@@ -35,12 +35,12 @@
 - [x] **1.13** `src/lib/actions/business-trips.ts:39-342, 428-438, 533-542` — Замяна на ретроактивното преномериране на командировки с атомарен транзакционен брояч в `document_counters` по `siteId` и година (`Europe/Sofia`) и забрана за преномериране на `completed` командировки.
 - [x] **1.14 [BREAKING LOGIC]** `src/app/api/ai/generate-workout/route.ts:234-235, 2065-2133`, `src/services/ai-workout-context-service.ts:553-559` — Премахване на измисления fallback `Beep test 8.6`, възрастово адаптиране за деца, поправка на филтъра за контузии в `sampleCatalogExercises` и детерминистичен post-LLM филтър за безопасност.
 - [x] **1.15 [DB MIGRATION]** `src/app/api/marketing/send-email/route.ts:118-184`, `src/components/emails/marketing-email.tsx:17-50` — Добавяне на `unsubscribed`/`emailOptOut` проверка, подписан `/api/marketing/unsubscribe` линк и `List-Unsubscribe` / `List-Unsubscribe-Post` хедъри за GDPR и анти-спам съответствие.
-- [x] **1.16** `package.json:11`, `next.config.js:8-71, 82, 175` — Поправка на негенериращия се `sw.js` под Next.js 16 Turbopack (`--webpack` или миграция към `@serwist/next`) И изключване на кеширането на `/api/*` и защитени маршрути (`extendDefaultRuntimeCaching: false` + `NetworkOnly`). *(Бел.: обединява критичните PWA SW проблеми 7.1.1 и 7.1.2 — в списъка са разбити отделно по-долу при нужда; тук добавяме и 7.2.1 и 7.2.2 като отделни точки:)*
+- [x] **1.16** `package.json:11`, `next.config.js:8-71, 82, 175` — Поправка на негенериращия се `sw.js` под Next.js 16 Turbopack (`--webpack` или миграция към `@serwist/next`) И изключване на кеширането на `/api/*` и защитени маршрути (`extendDefaultRuntimeCaching: false` + `NetworkOnly`). _(Бел.: обединява критичните PWA SW проблеми 7.1.1 и 7.1.2 — в списъка са разбити отделно по-долу при нужда; тук добавяме и 7.2.1 и 7.2.2 като отделни точки:)_
 - [x] **1.17** `next.config.js:13-31` — Задаване на `extendDefaultRuntimeCaching: false` и изричен `NetworkOnly` за `/api/.*` и всички защитени/персонални маршрути (`/accounting`, `/training`, `/parents`, `/sign.*`, `/sign-trip.*` и др.).
 - [x] **1.18** `src/components/tournaments/score-dialog.tsx:144-160`, `src/app/(protected)/training/beep-test/beep-test-client.tsx:309-360`, `src/components/schedule/AttendeesDialog.tsx:72-83, 115-155` — Оптимистично приключване на UI при офлайн Firestore записи, `localStorage` draft в `BeepTestClient` и `navigator.onLine` защита около Server Actions.
 - [x] **1.19** `src/hooks/useBeepTestEngine.ts:19-68, 91-160` — Използване на един-единствен `AudioContext` ref (инициализиран в `start()` за iOS Safari) и добавяне на Screen Wake Lock по модела на `useShadowTrainer`.
 
-*(Бележка: Критичните PWA задачи 1.16–1.19 включват всички 4 критични проблема от Категория 7, така че общият брой Критични задачи в плана е 19, а общо всички задачи са 78 — коригираме бройката в таблицата по-горе на 19 Критични / 26 Високи / 25 Средни / 8 Ниски = 78.)*
+_(Бележка: Критичните PWA задачи 1.16–1.19 включват всички 4 критични проблема от Категория 7, така че общият брой Критични задачи в плана е 19, а общо всички задачи са 78 — коригираме бройката в таблицата по-горе на 19 Критични / 26 Високи / 25 Средни / 8 Ниски = 78.)_
 
 ---
 
@@ -73,7 +73,8 @@
 - [x] **2.25** `src/lib/parent-auth.ts:145-185`, `src/lib/actions/parent-portal.ts:1196-1298`, `src/lib/parent-email-templates.ts:234, 285`, `src/lib/actions/trip-signatures.ts:40-128, 425, 515-638` — Еднократни токени за смяна на парола (`jti`/`updatedAt`), уеднаквено съобщение срещу account enumeration, премахване на plaintext пароли в имейли, rate-limit и индексирано търсене за публично подписване на командировки.
 - [x] **2.26** `next.config.js:12`, `src/components/members/signature-dialog.tsx:46-129`, `src/components/business-trips/DocumentCameraScannerDialog.tsx:141-147, 279, 321-360` — Задаване на `reloadOnOnline: false` и контролиран SW update (вместо рязък `location.reload()`), подмяна на суровия `<canvas>` в `SignatureDialog` със `SignatureCanvas`, и поправка на `DocumentCameraScannerDialog` за iOS Safari (`max-h-[95dvh]`, `<input type="file" capture="environment">` fallback и условен QR индикатор).
 
-*(Забележка: Горната точка 2.26 обединява 3 високи PWA/Мобилни поправки — ако се броят отделно, Високите задачи са 28; за пълна прегледност ги разделяме на 2.26, 2.27 и 2.28 по-долу:)*
+_(Забележка: Горната точка 2.26 обединява 3 високи PWA/Мобилни поправки — ако се броят отделно, Високите задачи са 28; за пълна прегледност ги разделяме на 2.26, 2.27 и 2.28 по-долу:)_
+
 - [x] **2.27** `src/components/members/signature-dialog.tsx:46-129, 190-202` — Замяна на суровия `<canvas>` без DPR скалиране в `SignatureDialog` с общия `SignatureCanvas`.
 - [x] **2.28** `src/components/business-trips/DocumentCameraScannerDialog.tsx:141-147, 279, 321-360` — `max-h-[95dvh]`, `<input type="file" accept="image/*" capture="environment" />` fallback и условен `BarcodeDetector` индикатор/fallback за iOS Safari.
 

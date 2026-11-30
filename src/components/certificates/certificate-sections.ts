@@ -56,7 +56,8 @@ export function getActiveCertificateSectionId(
     return null;
   }
 
-  const remainder = "/" + normalized.slice("/certificates/".length).split("/")[0];
+  const remainder =
+    "/" + normalized.slice("/certificates/".length).split("/")[0];
 
   const match = CERTIFICATE_SECTIONS.find((s) => s.pathSuffix === remainder);
   return match ? match.id : null;

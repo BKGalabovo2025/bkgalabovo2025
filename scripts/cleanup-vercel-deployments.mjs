@@ -32,11 +32,7 @@ try {
 const PROJECT_NAME = "bkgalabovo2025";
 
 function getVercelToken() {
-  return (
-    process.env.VERCEL_TOKEN ||
-    process.env.VERCEL_AUTH_TOKEN ||
-    ""
-  );
+  return process.env.VERCEL_TOKEN || process.env.VERCEL_AUTH_TOKEN || "";
 }
 
 function runCleanup() {
@@ -62,7 +58,10 @@ function runCleanup() {
       timeout: 60000,
     });
 
-    if (output.includes("No deployments found") || output.includes("Found 0 deployments")) {
+    if (
+      output.includes("No deployments found") ||
+      output.includes("Found 0 deployments")
+    ) {
       console.log("✅ Всичко е чисто: активен е само текущият деплоймънт.");
     } else {
       console.log(output.trim());
@@ -91,17 +90,24 @@ function runCleanup() {
       combined.includes("blocked") ||
       combined.includes("paused")
     ) {
-      console.log("ℹ️ Vercel токенът е неактивен или акаунтът е временно спрян. Пропускане.");
+      console.log(
+        "ℹ️ Vercel токенът е неактивен или акаунтът е временно спрян. Пропускане."
+      );
       return;
     }
 
     if (combined.includes("EACCES") || combined.includes("connect")) {
-      console.log("ℹ️ Няма достъп до мрежата за Vercel CLI. Пропускане на почистването.");
+      console.log(
+        "ℹ️ Няма достъп до мрежата за Vercel CLI. Пропускане на почистването."
+      );
       return;
     }
 
     // Redact any token from error message before logging
-    const safeMsg = (err.message || "").replace(/--token\s+"[^"]*"/g, '--token "[REDACTED]"');
+    const safeMsg = (err.message || "").replace(
+      /--token\s+"[^"]*"/g,
+      '--token "[REDACTED]"'
+    );
     console.warn("ℹ️ Пропускане на Vercel почистване:", safeMsg);
   }
 }

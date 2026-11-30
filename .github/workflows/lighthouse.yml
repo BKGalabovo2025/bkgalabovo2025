@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: 'Принудителен одит на всички страници (без пропускане на кеша)?'
+        description: "Принудителен одит на всички страници (без пропускане на кеша)?"
         type: boolean
         default: false
 
