@@ -172,18 +172,71 @@ export function TripReportView() {
             Изтегли Доклад (PDF)
           </Button>
 
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              const el = document.getElementById("pdf-report-template");
+              if (!el) return toast.error("Шаблонът не бе намерен.");
+              setIsGenerating(true);
+              import("@/lib/html-to-word")
+                .then((m) =>
+                  m.generateWordFromElement(
+                    el,
+                    `Доклад_Командировка_${trip.title}`,
+                    "portrait"
+                  )
+                )
+                .catch(() => toast.error("Грешка при генериране на Word."))
+                .finally(() => setIsGenerating(false));
+            }}
+            disabled={isGenerating}
+            className="rounded-xl border-blue-200 text-xs font-bold text-blue-700 hover:bg-blue-50 dark:border-blue-800 dark:text-blue-300"
+          >
+            <Download className="mr-1.5 size-3.5" />
+            Доклад (Word)
+          </Button>
+
           {earlyCorrection.hasCorrection && (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => handlePrintOrDownloadCorrection("download")}
-              disabled={isGenerating}
-              className="rounded-xl border-amber-300 bg-amber-50/70 text-xs font-semibold text-amber-900 hover:bg-amber-100 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200"
-              title="Изтегли Констативен протокол за предсрочно приключване и корекция"
-            >
-              <Download className="mr-1.5 size-3.5" />
-              Протокол корекция (PDF)
-            </Button>
+            <>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => handlePrintOrDownloadCorrection("download")}
+                disabled={isGenerating}
+                className="rounded-xl border-amber-300 bg-amber-50/70 text-xs font-semibold text-amber-900 hover:bg-amber-100 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200"
+                title="Изтегли Констативен протокол за предсрочно приключване и корекция"
+              >
+                <Download className="mr-1.5 size-3.5" />
+                Протокол корекция (PDF)
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  const el = document.getElementById(
+                    "pdf-correction-protocol-template"
+                  );
+                  if (!el) return toast.error("Шаблонът не бе намерен.");
+                  setIsGenerating(true);
+                  import("@/lib/html-to-word")
+                    .then((m) =>
+                      m.generateWordFromElement(
+                        el,
+                        `Протокол_корекция_${trip.title}`,
+                        "portrait"
+                      )
+                    )
+                    .catch(() => toast.error("Грешка при генериране на Word."))
+                    .finally(() => setIsGenerating(false));
+                }}
+                disabled={isGenerating}
+                className="rounded-xl border-amber-300 text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:border-amber-700/60 dark:text-blue-300"
+              >
+                <Download className="mr-1.5 size-3.5" />
+                Протокол корекция (Word)
+              </Button>
+            </>
           )}
         </div>
       </div>

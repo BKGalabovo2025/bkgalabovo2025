@@ -34,8 +34,10 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useAuth } from "@/context/auth-context";
 import { saveDirectAthleteSignatureAction } from "@/lib/actions/trip-signatures";
+import { calculateTripEarlyReturnCorrection } from "@/lib/business-trip-calc";
 import {
   getTripAttendanceNumber,
+  getTripCorrectionProtocolNumber,
   getTripDecisionNumber,
   getTripFuelNumber,
   getTripOrderNumber,
@@ -347,17 +349,17 @@ export function BusinessTripManagerDialog({
     }, 100);
   };
 
-  const handlePreviewPdf = (
-    trip: BusinessTrip,
-    type:
-      | "protocol"
-      | "decision"
-      | "order"
-      | "statement"
-      | "fuel"
-      | "attendance"
-      | "report"
-  ) => {
+  type PreviewPdfType =
+    | "protocol"
+    | "decision"
+    | "order"
+    | "statement"
+    | "fuel"
+    | "attendance"
+    | "report"
+    | "correction";
+
+  const handlePreviewPdf = (trip: BusinessTrip, type: PreviewPdfType) => {
     setIsGeneratingPdf(true);
     setSelectedTripForPdf(trip);
 
@@ -370,6 +372,8 @@ export function BusinessTripManagerDialog({
       else if (type === "statement") elId = "pdf-statement-template-manager";
       else if (type === "attendance") elId = "pdf-attendance-template-manager";
       else if (type === "report") elId = "pdf-report-template-manager";
+      else if (type === "correction")
+        elId = "pdf-correction-protocol-template-manager";
 
       const el = document.getElementById(elId);
       if (el) {
@@ -383,6 +387,88 @@ export function BusinessTripManagerDialog({
             })
             .finally(() => setIsGeneratingPdf(false));
         });
+      } else {
+        setIsGeneratingPdf(false);
+      }
+    }, 100);
+  };
+
+  const handleDownloadWord = (
+    trip: BusinessTrip,
+    type:
+      | "protocol"
+      | "decision"
+      | "order"
+      | "statement"
+      | "fuel"
+      | "attendance"
+      | "report"
+      | "correction"
+  ) => {
+    setIsGeneratingPdf(true);
+    setSelectedTripForPdf(trip);
+
+    setTimeout(() => {
+      const configMap: Record<
+        typeof type,
+        {
+          elId: string;
+          filename: string;
+          orientation: "portrait" | "landscape";
+        }
+      > = {
+        protocol: {
+          elId: "pdf-board-protocol-template-manager",
+          filename: `Протокол_УС_${getTripProtocolNumber(trip)}_${trip.title}`,
+          orientation: "portrait",
+        },
+        decision: {
+          elId: "pdf-board-decision-template-manager",
+          filename: `Решение_УС_${getTripDecisionNumber(trip)}_${trip.title}`,
+          orientation: "portrait",
+        },
+        order: {
+          elId: "pdf-order-template-manager",
+          filename: `Нареждане_${getTripOrderNumber(trip)}_${trip.title}`,
+          orientation: "portrait",
+        },
+        statement: {
+          elId: "pdf-statement-template-manager",
+          filename: `Ведомост_${getTripStatementNumber(trip)}_${trip.title}`,
+          orientation: "landscape",
+        },
+        fuel: {
+          elId: "pdf-fuel-report-template-manager",
+          filename: `Отчет_Гориво_${getTripFuelNumber(trip)}_${trip.title}`,
+          orientation: "landscape",
+        },
+        attendance: {
+          elId: "pdf-attendance-template-manager",
+          filename: `Присъствен_Лист_${getTripAttendanceNumber(trip)}_${trip.title}`,
+          orientation: "portrait",
+        },
+        report: {
+          elId: "pdf-report-template-manager",
+          filename: `Доклад_Отчет_${getTripReportNumber(trip)}_${trip.title}`,
+          orientation: "portrait",
+        },
+        correction: {
+          elId: "pdf-correction-protocol-template-manager",
+          filename: `Протокол_Корекция_${getTripCorrectionProtocolNumber(trip)}_${trip.title}`,
+          orientation: "portrait",
+        },
+      };
+
+      const { elId, filename, orientation } = configMap[type];
+      const el = document.getElementById(elId);
+      if (el) {
+        import("@/lib/html-to-word")
+          .then((m) => m.generateWordFromElement(el, filename, orientation))
+          .catch((e) => {
+            console.error(e);
+            toast.error("Грешка при генериране на Word документ.");
+          })
+          .finally(() => setIsGeneratingPdf(false));
       } else {
         setIsGeneratingPdf(false);
       }
@@ -491,6 +577,35 @@ export function BusinessTripManagerDialog({
     }, 100);
   };
 
+  const handlePrintCorrectionProtocol = (trip: BusinessTrip) => {
+    setIsGeneratingPdf(true);
+    setSelectedTripForPdf(trip);
+    setTimeout(() => {
+      const el = document.getElementById(
+        "pdf-correction-protocol-template-manager"
+      );
+      if (el) {
+        import("@/lib/html-to-pdf").then((m) => {
+          const num = getTripCorrectionProtocolNumber(trip);
+          m.generatePdfFromElement(
+            el,
+            `Протокол_Корекция_${num}_${trip.title}`,
+            "portrait"
+          )
+            .catch((e) => {
+              console.error(e);
+              toast.error("Грешка при генериране на PDF документ.");
+            })
+            .finally(() => {
+              setIsGeneratingPdf(false);
+            });
+        });
+      } else {
+        setIsGeneratingPdf(false);
+      }
+    }, 100);
+  };
+
   const handleEmailPdf = (
     trip: BusinessTrip,
     type:
@@ -501,6 +616,7 @@ export function BusinessTripManagerDialog({
       | "fuel"
       | "attendance"
       | "report"
+      | "correction"
   ) => {
     const email = window.prompt(
       "Моля, въведете имейл адрес, на който да изпратим документа:",
@@ -525,6 +641,8 @@ export function BusinessTripManagerDialog({
       else if (type === "statement") elId = "pdf-statement-template-manager";
       else if (type === "attendance") elId = "pdf-attendance-template-manager";
       else if (type === "report") elId = "pdf-report-template-manager";
+      else if (type === "correction")
+        elId = "pdf-correction-protocol-template-manager";
 
       const el = document.getElementById(elId);
       if (el) {
@@ -546,6 +664,8 @@ export function BusinessTripManagerDialog({
                 filename = `Присъствен_Лист_${trip.title}.pdf`;
               else if (type === "report")
                 filename = `Доклад_Отчет_${trip.title}.pdf`;
+              else if (type === "correction")
+                filename = `Протокол_Корекция_${trip.title}.pdf`;
 
               const attachmentContent = base64Data.split(",")[1] || base64Data; // Extract pure base64
 
@@ -919,6 +1039,18 @@ export function BusinessTripManagerDialog({
                             </Button>
                             <Button
                               variant="outline"
+                              size="sm"
+                              title="Свали като Word (.doc) за редакция"
+                              className="h-8 rounded-none border-r-0 px-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-950/30"
+                              onClick={() =>
+                                handleDownloadWord(trip, "protocol")
+                              }
+                              disabled={isGeneratingPdf || isSendingEmail}
+                            >
+                              Word
+                            </Button>
+                            <Button
+                              variant="outline"
                               size="icon"
                               disabled={isTripLocked}
                               title="Редактирай протокола (дата, членове, място, текст)"
@@ -992,6 +1124,18 @@ export function BusinessTripManagerDialog({
                             </Button>
                             <Button
                               variant="outline"
+                              size="sm"
+                              title="Свали като Word (.doc) за редакция"
+                              className="h-8 rounded-none border-r-0 px-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-950/30"
+                              onClick={() =>
+                                handleDownloadWord(trip, "decision")
+                              }
+                              disabled={isGeneratingPdf || isSendingEmail}
+                            >
+                              Word
+                            </Button>
+                            <Button
+                              variant="outline"
                               size="icon"
                               disabled={isTripLocked}
                               title="Редактирай Решение на УС (мотиви, решение, дата)"
@@ -1057,6 +1201,16 @@ export function BusinessTripManagerDialog({
                               {trip.orderDownloadedAt
                                 ? `Нареждане ${getTripOrderNumber(trip)} (Изтеглено ${format(new Date(trip.orderDownloadedAt), "dd.MM.yyyy, HH:mm")})`
                                 : `Нареждане ${getTripOrderNumber(trip)} (PDF)`}
+                            </Button>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              title="Свали като Word (.doc) за редакция"
+                              className="h-8 rounded-none border-r-0 px-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-950/30"
+                              onClick={() => handleDownloadWord(trip, "order")}
+                              disabled={isGeneratingPdf || isSendingEmail}
+                            >
+                              Word
                             </Button>
                             <Button
                               variant="outline"
@@ -1128,6 +1282,18 @@ export function BusinessTripManagerDialog({
                               {trip.statementDownloadedAt
                                 ? `Ведомост ${getTripStatementNumber(trip)} (Изтеглено ${format(new Date(trip.statementDownloadedAt), "dd.MM.yyyy, HH:mm")})`
                                 : `Ведомост ${getTripStatementNumber(trip)} (PDF)`}
+                            </Button>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              title="Свали като Word (.doc) за редакция"
+                              className="h-8 rounded-none border-r-0 px-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-950/30"
+                              onClick={() =>
+                                handleDownloadWord(trip, "statement")
+                              }
+                              disabled={isGeneratingPdf || isSendingEmail}
+                            >
+                              Word
                             </Button>
                             <Button
                               variant={
@@ -1214,6 +1380,18 @@ export function BusinessTripManagerDialog({
                             </Button>
                             <Button
                               variant="outline"
+                              size="sm"
+                              title="Свали като Word (.doc) за редакция"
+                              className="h-8 rounded-none border-r-0 px-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-950/30"
+                              onClick={() =>
+                                handleDownloadWord(trip, "attendance")
+                              }
+                              disabled={isGeneratingPdf || isSendingEmail}
+                            >
+                              Word
+                            </Button>
+                            <Button
+                              variant="outline"
                               size="icon"
                               disabled={isTripLocked}
                               title="Редактирай присъствения списък (състезатели)"
@@ -1286,6 +1464,16 @@ export function BusinessTripManagerDialog({
                             </Button>
                             <Button
                               variant="outline"
+                              size="sm"
+                              title="Свали като Word (.doc) за редакция"
+                              className="h-8 rounded-none border-r-0 px-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-950/30"
+                              onClick={() => handleDownloadWord(trip, "report")}
+                              disabled={isGeneratingPdf || isSendingEmail}
+                            >
+                              Word
+                            </Button>
+                            <Button
+                              variant="outline"
                               size="icon"
                               disabled={isTripLocked}
                               title="Редактирай текст на Доклада"
@@ -1316,6 +1504,62 @@ export function BusinessTripManagerDialog({
                               <Mail className="size-4" />
                             </Button>
                           </div>
+
+                          {/* Констативен протокол за предсрочно приключване и корекция */}
+                          {calculateTripEarlyReturnCorrection(trip)
+                            .hasCorrection && (
+                            <div className="flex items-center">
+                              <Button
+                                variant="outline"
+                                size="icon"
+                                title="Преглед на Констативен протокол за корекция"
+                                className="size-8 rounded-r-none border-r-0 border-amber-300 bg-amber-50 px-0 text-amber-800 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-300"
+                                onClick={() =>
+                                  handlePreviewPdf(trip, "correction")
+                                }
+                                disabled={isGeneratingPdf || isSendingEmail}
+                              >
+                                <Eye className="size-4" />
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() =>
+                                  handlePrintCorrectionProtocol(trip)
+                                }
+                                disabled={isGeneratingPdf || isSendingEmail}
+                                className="rounded-none border-x-0 border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-300"
+                              >
+                                <FileDown className="mr-2 size-4" />
+                                Протокол корекция{" "}
+                                {getTripCorrectionProtocolNumber(trip)} (PDF)
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                title="Свали като Word (.doc) за редакция"
+                                className="h-8 rounded-none border-r-0 border-amber-300 bg-amber-50 px-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:border-amber-800 dark:bg-amber-950/30 dark:text-blue-300"
+                                onClick={() =>
+                                  handleDownloadWord(trip, "correction")
+                                }
+                                disabled={isGeneratingPdf || isSendingEmail}
+                              >
+                                Word
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="icon"
+                                title="Изпрати по имейл"
+                                className="size-8 rounded-l-none border-l border-amber-300 bg-amber-50 px-0 text-amber-800 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-300"
+                                onClick={() =>
+                                  handleEmailPdf(trip, "correction")
+                                }
+                                disabled={isGeneratingPdf || isSendingEmail}
+                              >
+                                <Mail className="size-4" />
+                              </Button>
+                            </div>
+                          )}
 
                           {/* Официално класиране от състезанието */}
                           {trip.attachMatchProtocols &&
@@ -1481,6 +1725,16 @@ export function BusinessTripManagerDialog({
                                 {trip.fuelDownloadedAt
                                   ? `Пътен лист ${getTripFuelNumber(trip)} (Изтеглено ${format(new Date(trip.fuelDownloadedAt), "dd.MM.yyyy, HH:mm")})`
                                   : `Пътен лист ${getTripFuelNumber(trip)} (PDF)`}
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                title="Свали като Word (.doc) за редакция"
+                                className="h-8 rounded-none border-r-0 px-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-950/30"
+                                onClick={() => handleDownloadWord(trip, "fuel")}
+                                disabled={isGeneratingPdf || isSendingEmail}
+                              >
+                                Word
                               </Button>
                               <Button
                                 variant="outline"

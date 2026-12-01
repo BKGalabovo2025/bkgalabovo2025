@@ -159,6 +159,56 @@ export function TripProtocolView() {
             )}
             Изтегли Протокол (PDF)
           </Button>
+
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              const el = document.getElementById("pdf-board-protocol-template");
+              if (!el) return toast.error("Шаблонът не бе намерен.");
+              setIsGenerating("protocol-download");
+              import("@/lib/html-to-word")
+                .then((m) =>
+                  m.generateWordFromElement(
+                    el,
+                    `Протокол_УС_${protocolNum}_${trip.title}`,
+                    "portrait"
+                  )
+                )
+                .catch(() => toast.error("Грешка при генериране на Word."))
+                .finally(() => setIsGenerating(null));
+            }}
+            disabled={Boolean(isGenerating)}
+            className="rounded-xl border-blue-200 text-xs font-bold text-blue-700 hover:bg-blue-50 dark:border-blue-800 dark:text-blue-300"
+          >
+            <Download className="mr-1.5 size-3.5" />
+            Протокол (Word)
+          </Button>
+
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              const el = document.getElementById("pdf-board-decision-template");
+              if (!el) return toast.error("Шаблонът не бе намерен.");
+              setIsGenerating("decision-download");
+              import("@/lib/html-to-word")
+                .then((m) =>
+                  m.generateWordFromElement(
+                    el,
+                    `Решение_УС_${decisionNum}_${trip.title}`,
+                    "portrait"
+                  )
+                )
+                .catch(() => toast.error("Грешка при генериране на Word."))
+                .finally(() => setIsGenerating(null));
+            }}
+            disabled={Boolean(isGenerating)}
+            className="rounded-xl border-blue-200 text-xs font-bold text-blue-700 hover:bg-blue-50 dark:border-blue-800 dark:text-blue-300"
+          >
+            <Download className="mr-1.5 size-3.5" />
+            Решение (Word)
+          </Button>
         </div>
       </div>
 

@@ -2140,6 +2140,7 @@ export function BusinessTripPdfTemplates({
                 <div
                   style={{
                     marginTop: "4pt",
+                    marginBottom: "4pt",
                     fontSize: "6.8pt",
                     borderTop: "1px dashed #000",
                     paddingTop: "3pt",
@@ -2147,22 +2148,14 @@ export function BusinessTripPdfTemplates({
                     color: "#000",
                   }}
                 >
-                  <strong>
-                    Корекция по отчет (Протокол № {correctionNum}):
-                  </strong>{" "}
-                  Първоначално планирани {earlyCorrection.plannedDays} дни
-                  {isDailyCommute && earlyCorrection.plannedTripsCount > 0
-                    ? ` (${earlyCorrection.plannedTripsCount} курса / ${earlyCorrection.plannedDistKm} км)`
-                    : ""}{" "}
-                  по Нареждане № {orderNum}; реално отчетени{" "}
-                  {earlyCorrection.actualDays} дни
-                  {isDailyCommute && earlyCorrection.actualTripsCount > 0
-                    ? ` (${earlyCorrection.actualTripsCount} курса / ${earlyCorrection.actualDistKm} км)`
-                    : ""}{" "}
-                  съгласно Доклад № {reportNum} и Констативен протокол №{" "}
-                  {correctionNum}.
-                  {earlyCorrection.perDiemDiffEUR > 0 &&
-                    ` Неусвоеният остатък от дневни пари в размер на €${earlyCorrection.perDiemDiffEUR.toFixed(2)} (${eurToBgn(earlyCorrection.perDiemDiffEUR).toFixed(2)} лв.) не е изплатен / е възстановен в касата.`}
+                  <strong>Основание за корекция:</strong> Констативен протокол №{" "}
+                  {correctionNum} и Доклад № {reportNum} (отчетени{" "}
+                  {earlyCorrection.actualDays} от {earlyCorrection.plannedDays}{" "}
+                  дни по Нареждане № {orderNum}
+                  {earlyCorrection.perDiemDiffEUR > 0
+                    ? `; неусвоен остатък от дневни пари €${earlyCorrection.perDiemDiffEUR.toFixed(2)} (${eurToBgn(earlyCorrection.perDiemDiffEUR).toFixed(2)} лв.) не е изплатен`
+                    : ""}
+                  ).
                 </div>
               )}
 
@@ -2317,16 +2310,20 @@ export function BusinessTripPdfTemplates({
         ).length;
 
         // How many people can fit on the last page (with signatures & attached docs):
-        const maxOnLastPage = nonFuelExpensesCount > 2 ? 6 : 7;
+        const hasExtraFooterBlock =
+          nonFuelExpensesCount > 2 || earlyCorrection.hasCorrection;
+        const maxOnLastPage =
+          nonFuelExpensesCount > 2 && earlyCorrection.hasCorrection
+            ? 5
+            : hasExtraFooterBlock
+              ? 6
+              : 7;
         // How many people can fit on earlier pages (table + subtotal only):
         const maxOnNormalPage = 11;
 
         let pageChunks: { people: typeof allPeople; startIndex: number }[] = [];
 
-        if (
-          totalPeople <= 7 &&
-          !(totalPeople > 5 && nonFuelExpensesCount > 2)
-        ) {
+        if (totalPeople <= maxOnLastPage) {
           // Fits safely on 1 single page
           pageChunks = [{ people: allPeople, startIndex: 0 }];
         } else if (totalPeople <= maxOnNormalPage + maxOnLastPage) {
@@ -2425,6 +2422,7 @@ export function BusinessTripPdfTemplates({
                       borderTop: "1px solid #000",
                       paddingTop: "3pt",
                       marginTop: "auto",
+                      flexShrink: 0,
                     }}
                   >
                     <span>

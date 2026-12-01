@@ -4,12 +4,18 @@ import "server-only";
 import * as admin from "firebase-admin";
 import { revalidateTag, unstable_cache } from "next/cache";
 
+import {
+  isClubMemberProfile,
+  isGuestProfile,
+  isRecoveryProfile,
+} from "@/components/members/list/member-list-sections";
 import { ensureAdminFromSession } from "@/lib/auth-utils";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { getAdminDb } from "@/lib/firebase-admin";
 import { checkIsMemberOverdue } from "@/lib/membership-utils";
 import { serverCache } from "@/lib/server-cache";
 import { getRevenueTrendData } from "@/services/dashboard-service";
+import { getAllMembersServer } from "@/services/member-service.server";
 import { Member, Reminder, Sale, ScheduleEvent } from "@/types";
 
 function sofiaWallToUtc(
@@ -303,33 +309,30 @@ export async function getDashboardDataServerAction(activeBranch: string) {
           };
 
           // в”Ђв”Ђ AGGREGATION QUERIES (count only вЂ” each costs 1 read) в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
-          const [
-            totalMembersCount,
-            activeMembersCount,
-            newMembersThisMonthCount,
-            newMembersPrevMonthCount,
-            unpaidSalesCount,
-            guestsCount,
-            familiesCount,
-            recoveryMembersCount,
-          ] = await Promise.all([
-            col("members").count().get(),
-            col("members").where("status", "==", "active").count().get(),
-            col("members")
-              .where("registrationDate", ">=", thirtyDaysAgoStr)
-              .count()
-              .get(),
-            col("members")
-              .where("registrationDate", ">=", sixtyDaysAgoStr)
-              .where("registrationDate", "<", thirtyDaysAgoStr)
-              .count()
-              .get(),
-            // Count unpaid sales consistently with isPaid === false
-            col("sales").where("isPaid", "==", false).count().get(),
-            col("members").where("isGuest", "==", true).count().get(),
-            col("families").count().get(),
-            col("members").where("isRecoveryMember", "==", true).count().get(),
-          ]);
+          const [allMembers, unpaidSalesCount, totalFamilies] =
+            await Promise.all([
+              getAllMembersServer(
+                isRecoveryBranch ? "recoveryzone" : undefined
+              ),
+              // Count unpaid sales consistently with isPaid === false
+              col("sales").where("isPaid", "==", false).count().get(),
+              isRecoveryBranch
+                ? adminDb
+                    .collection("families")
+                    .where("siteId", "==", "recoveryzone")
+                    .count()
+                    .get()
+                    .then((s) => s.data().count)
+                : adminDb
+                    .collection("families")
+                    .get()
+                    .then(
+                      (snap) =>
+                        snap.docs.filter(
+                          (d) => d.data()?.siteId !== "recoveryzone"
+                        ).length
+                    ),
+            ]);
 
           // в”Ђв”Ђ DOCUMENT QUERIES (only what must be displayed) в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
           const adminStartOfDay =
@@ -561,10 +564,19 @@ export async function getDashboardDataServerAction(activeBranch: string) {
                 ? 100
                 : 0;
 
-          const tMem = totalMembersCount.data().count;
-          const aMem = activeMembersCount.data().count;
-          const newMemThis = newMembersThisMonthCount.data().count;
-          const newMemPrev = newMembersPrevMonthCount.data().count;
+          const tMem = allMembers.length;
+          const aMem = allMembers.filter((m) => m.status === "active").length;
+          const newMemThis = allMembers.filter(
+            (m) =>
+              typeof m.registrationDate === "string" &&
+              m.registrationDate >= thirtyDaysAgoStr
+          ).length;
+          const newMemPrev = allMembers.filter(
+            (m) =>
+              typeof m.registrationDate === "string" &&
+              m.registrationDate >= sixtyDaysAgoStr &&
+              m.registrationDate < thirtyDaysAgoStr
+          ).length;
           const newMembersChange =
             newMemPrev > 0
               ? ((newMemThis - newMemPrev) / newMemPrev) * 100
@@ -572,14 +584,10 @@ export async function getDashboardDataServerAction(activeBranch: string) {
                 ? 100
                 : 0;
 
-          const totalGuests = guestsCount.data().count;
-          const totalFamilies = familiesCount.data().count;
-          const totalRecovery = recoveryMembersCount.data().count;
-          const totalClubMembers = await col("members")
-            .where("isClubMember", "==", true)
-            .count()
-            .get()
-            .then((s) => s.data().count);
+          const totalGuests = allMembers.filter(isGuestProfile).length;
+          const totalRecovery = allMembers.filter(isRecoveryProfile).length;
+          const totalClubMembers =
+            allMembers.filter(isClubMemberProfile).length;
 
           const salesLast30DaysList = salesFor6Months.filter(
             (s) =>
