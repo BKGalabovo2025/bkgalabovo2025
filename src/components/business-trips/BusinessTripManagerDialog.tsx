@@ -433,7 +433,7 @@ export function BusinessTripManagerDialog({
           orientation: "portrait",
         },
         statement: {
-          elId: "pdf-statement-template-manager",
+          elId: "word-statement-template-manager",
           filename: `Ведомост_${getTripStatementNumber(trip)}_${trip.title}`,
           orientation: "landscape",
         },

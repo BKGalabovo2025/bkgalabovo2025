@@ -1602,7 +1602,7 @@ export function BusinessTripPdfTemplates({
       {/* ══════════════════════════════════════════════════════
           DOC 2: ВЕДОМОСТ ЗА ИЗПЛАТЕНИ СУМИ (1 или 2 страници А4)
       ══════════════════════════════════════════════════════ */}
-      {(() => {
+      {(["pdf", "word"] as const).map((statementVariant) => {
         const renderDualAmount = (
           eur: number,
           bgn: number,
@@ -2313,11 +2313,13 @@ export function BusinessTripPdfTemplates({
         const hasExtraFooterBlock =
           nonFuelExpensesCount > 2 || earlyCorrection.hasCorrection;
         const maxOnLastPage =
-          nonFuelExpensesCount > 2 && earlyCorrection.hasCorrection
+          statementVariant === "word"
             ? 5
-            : hasExtraFooterBlock
-              ? 6
-              : 7;
+            : nonFuelExpensesCount > 2 && earlyCorrection.hasCorrection
+              ? 5
+              : hasExtraFooterBlock
+                ? 6
+                : 7;
         // How many people can fit on earlier pages (table + subtotal only):
         const maxOnNormalPage = 11;
 
@@ -2362,7 +2364,9 @@ export function BusinessTripPdfTemplates({
 
         return (
           <div
-            id={`pdf-statement-template${idSuffix}`}
+            key={statementVariant}
+            data-word-only={statementVariant === "word" ? "true" : undefined}
+            id={`${statementVariant}-statement-template${idSuffix}`}
             style={{
               width: "297mm",
               backgroundColor: "#fff",
@@ -2437,7 +2441,7 @@ export function BusinessTripPdfTemplates({
             })}
           </div>
         );
-      })()}
+      })}
 
       {/* ══════════════════════════════════════════════════════
           DOC 3: ОТЧЕТ ЗА ГОРИВО (само за fuel_only)

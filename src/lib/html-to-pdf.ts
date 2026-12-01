@@ -203,6 +203,61 @@ async function renderElementToCanvas(
 }
 
 /**
+ * Renders an HTML element to page images (JPEG data URIs) using exactly the same
+ * pipeline as the PDF export, so other formats (e.g. Word) look identical.
+ */
+export async function renderElementToPageImages(
+  element: HTMLElement
+): Promise<string[]> {
+  const cleanCSS = collectCleanCss();
+  const childPages = Array.from(
+    element.querySelectorAll<HTMLElement>(".pdf-page")
+  );
+  let targets: HTMLElement[] = [element];
+  if (childPages.length > 0) {
+    targets = childPages;
+  }
+  const images: string[] = [];
+  for (const pageEl of targets) {
+    const canvas = await renderElementToCanvas(pageEl, cleanCSS);
+    if (!canvas || canvas.width === 0 || canvas.height === 0) {
+      throw new Error("Елементът на страницата няма видими размери (0x0).");
+    }
+    images.push(canvas.toDataURL("image/jpeg", 0.98));
+  }
+  return images;
+}
+
+function collectCleanCss(): string {
+  let allCSS = "";
+  for (let i = 0; i < document.styleSheets.length; i++) {
+    const sheet = document.styleSheets[i];
+    try {
+      const rules = sheet.cssRules || sheet.rules;
+      for (let j = 0; j < rules.length; j++) {
+        allCSS += rules[j].cssText + "\n";
+      }
+    } catch {
+      // Ignore CORS protected stylesheets
+    }
+  }
+  return allCSS
+    .replace(
+      /color:\s*(?:lab|oklch|lch|oklab)\([^)]+\)/gi,
+      "color: rgb(0, 0, 0)"
+    )
+    .replace(
+      /background-color:\s*(?:lab|oklch|lch|oklab)\([^)]+\)/gi,
+      "background-color: transparent"
+    )
+    .replace(
+      /border-color:\s*(?:lab|oklch|lch|oklab)\([^)]+\)/gi,
+      "border-color: rgb(203, 213, 225)"
+    )
+    .replace(/(?:lab|oklch|lch|oklab)\([^)]+\)/gi, "inherit");
+}
+
+/**
  * Shared helper to create a jsPDF instance from an HTML element.
  * Supports multi-page PDF generation via .pdf-page elements or paginated canvas slicing.
  */
