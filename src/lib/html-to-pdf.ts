@@ -411,8 +411,10 @@ export async function previewPdfFromElement(
   const pdf = await createPdf(element, orientation);
   const blob = pdf.output("blob");
   const blobUrl = URL.createObjectURL(blob);
-  const win = window.open(blobUrl, "_blank", "noopener,noreferrer");
-  if (!win) {
+  const win = window.open(blobUrl, "_blank");
+  if (win) {
+    win.opener = null;
+  } else {
     const a = document.createElement("a");
     a.href = blobUrl;
     a.target = "_blank";

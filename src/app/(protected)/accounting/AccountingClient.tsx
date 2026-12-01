@@ -84,7 +84,16 @@ import {
   getTripTotalTravelersCount,
   needsMultiVehicleNotice,
 } from "@/lib/business-trip-calc";
-import { getTripCorrectionProtocolNumber } from "@/lib/business-trip-numbers";
+import {
+  getTripAttendanceNumber,
+  getTripCorrectionProtocolNumber,
+  getTripDecisionNumber,
+  getTripFuelNumber,
+  getTripOrderNumber,
+  getTripProtocolNumber,
+  getTripReportNumber,
+  getTripStatementNumber,
+} from "@/lib/business-trip-numbers";
 import { formatDateShort } from "@/lib/date-utils";
 import {
   generatePdfFromElement,
@@ -384,8 +393,11 @@ export default function AccountingClient({
   const effectiveManageId = searchParams.get("manageTrip") || targetDeepLinkId;
 
   useEffect(() => {
-    if (loading || !wantsModal || !effectiveManageId || deepLinkHandled.current)
+    if (!wantsModal) {
+      deepLinkHandled.current = false;
       return;
+    }
+    if (loading || !effectiveManageId || deepLinkHandled.current) return;
     const trip = trips.find((t) => t.id === effectiveManageId);
     deepLinkHandled.current = true;
     if (trip) {
@@ -414,6 +426,7 @@ export default function AccountingClient({
     const ev =
       events.find((e) => e.id === trip.eventId) ||
       buildFallbackEventForTrip(trip);
+    deepLinkHandled.current = true;
     setSelectedEvent(ev);
     setSelectedTripId(trip.id || null);
     setIsTripManagerOpen(true);
@@ -2242,160 +2255,180 @@ export default function AccountingClient({
                     </tr>
                   </thead>
                   <tbody>
-                    {filteredTrips.map((trip, idx) => {
-                      const coach = membersDict[trip.coachId];
-                      const coachName = coach
-                        ? `${coach.firstName} ${coach.lastName}`
-                        : "Неизвестен";
-                      const sDate = parseISO(trip.startDate);
-                      const eDate = parseISO(trip.endDate);
-                      const tripExps = expenses[trip.id!] || [];
-                      const { total } = computeTripRowTotals(trip, tripExps);
+                    {[...filteredTrips]
+                      .sort(
+                        (a, b) =>
+                          (a.startDate || "").localeCompare(
+                            b.startDate || ""
+                          ) || (a.orderNumber ?? 0) - (b.orderNumber ?? 0)
+                      )
+                      .map((trip, idx) => {
+                        const coach = membersDict[trip.coachId];
+                        const coachName = coach
+                          ? `${coach.firstName} ${coach.lastName}`
+                          : "Неизвестен";
+                        const sDate = parseISO(trip.startDate);
+                        const eDate = parseISO(trip.endDate);
+                        const tripExps = expenses[trip.id!] || [];
+                        const { total } = computeTripRowTotals(trip, tripExps);
 
-                      const hasFuelDoc = Boolean(
-                        trip.vehicle?.distanceKm || trip.vehicle?.brand
-                      );
-                      const hasDecisionDoc = Boolean(
-                        trip.usDecision || trip.decisionDownloadedAt
-                      );
-                      const earlyCorrection =
-                        calculateTripEarlyReturnCorrection(trip);
-                      const docLabels: string[] = [
-                        "Заповед",
-                        "Ведомост",
-                        "Присъств. лист",
-                        "Доклад",
-                      ];
-                      if (hasDecisionDoc) docLabels.push("Решение УС");
-                      if (hasFuelDoc) docLabels.push("Отчет гориво");
-                      if (earlyCorrection.hasCorrection) {
-                        docLabels.push(
-                          `Прот. корекция № ${getTripCorrectionProtocolNumber(trip)}`
+                        const hasFuelDoc = trip.transportType === "fuel_only";
+                        const hasDecisionDoc = Boolean(
+                          trip.usDecision || trip.decisionDownloadedAt
                         );
-                      }
-                      if (tripExps.length > 0)
-                        docLabels.push(`+${tripExps.length} разх. док.`);
-                      const matchProtocolsCount =
-                        trip.matchProtocols?.length || 0;
-                      if (matchProtocolsCount > 0)
-                        docLabels.push(`+${matchProtocolsCount} спортни прот.`);
-                      const totalDocsCount =
-                        4 +
-                        (hasDecisionDoc ? 1 : 0) +
-                        (hasFuelDoc ? 1 : 0) +
-                        (earlyCorrection.hasCorrection ? 1 : 0) +
-                        tripExps.length +
-                        matchProtocolsCount;
+                        const earlyCorrection =
+                          calculateTripEarlyReturnCorrection(trip);
+                        const docLabels: string[] = [
+                          `Протокол УС № ${getTripProtocolNumber(trip)}`,
+                        ];
+                        if (hasDecisionDoc) {
+                          docLabels.push(
+                            `Решение УС № ${getTripDecisionNumber(trip)}`
+                          );
+                        }
+                        docLabels.push(
+                          `Нареждане № ${getTripOrderNumber(trip)}`,
+                          `Ведомост № ${getTripStatementNumber(trip)}`,
+                          `Присъствен лист № ${getTripAttendanceNumber(trip)}`
+                        );
+                        if (hasFuelDoc) {
+                          docLabels.push(
+                            `Пътен лист № ${getTripFuelNumber(trip)}`
+                          );
+                        }
+                        docLabels.push(`Доклад № ${getTripReportNumber(trip)}`);
+                        if (earlyCorrection.hasCorrection) {
+                          docLabels.push(
+                            `Протокол корекция № ${getTripCorrectionProtocolNumber(trip)}`
+                          );
+                        }
+                        if (tripExps.length > 0)
+                          docLabels.push(`+${tripExps.length} разх. док.`);
+                        const matchProtocolsCount =
+                          trip.matchProtocols?.length || 0;
+                        if (matchProtocolsCount > 0)
+                          docLabels.push(
+                            `+${matchProtocolsCount} спортни прот.`
+                          );
+                        const totalDocsCount =
+                          5 +
+                          (hasDecisionDoc ? 1 : 0) +
+                          (hasFuelDoc ? 1 : 0) +
+                          (earlyCorrection.hasCorrection ? 1 : 0) +
+                          tripExps.length +
+                          matchProtocolsCount;
 
-                      return (
-                        <tr key={trip.id}>
-                          <td
-                            style={{
-                              border: "1px solid #000",
-                              padding: cellPadding,
-                              verticalAlign: "middle",
-                              textAlign: "center",
-                              color: "#000",
-                            }}
-                          >
-                            {idx + 1}
-                          </td>
-                          <td
-                            style={{
-                              border: "1px solid #000",
-                              padding: cellPadding,
-                              verticalAlign: "middle",
-                              color: "#000",
-                            }}
-                          >
-                            <div
-                              style={{ fontWeight: "600", lineHeight: "1.2" }}
-                            >
-                              {trip.title}
-                            </div>
-                            <div
+                        return (
+                          <tr key={trip.id}>
+                            <td
                               style={{
-                                fontSize: "6.5pt",
-                                marginTop: "1pt",
-                              }}
-                            >
-                              {format(sDate, "dd.MM.yyyy")}
-                              {eDate &&
-                                trip.endDate !== trip.startDate &&
-                                ` до ${format(eDate, "dd.MM.yyyy")}`}
-                              {trip.destination ? ` в ${trip.destination}` : ""}
-                            </div>
-                          </td>
-                          <td
-                            style={{
-                              border: "1px solid #000",
-                              padding: cellPadding,
-                              verticalAlign: "middle",
-                              color: "#000",
-                            }}
-                          >
-                            {coachName}
-                          </td>
-                          <td
-                            style={{
-                              border: "1px solid #000",
-                              padding: cellPadding,
-                              verticalAlign: "middle",
-                              textAlign: "center",
-                              color: "#000",
-                            }}
-                          >
-                            {trip.financials.isCommercialActivity
-                              ? "Стопанска"
-                              : "Нестопанска"}
-                          </td>
-                          <td
-                            style={{
-                              border: "1px solid #000",
-                              padding: cellPadding,
-                              verticalAlign: "middle",
-                              textAlign: "center",
-                              color: "#000",
-                            }}
-                          >
-                            <div style={{ fontWeight: "700" }}>
-                              {totalDocsCount} бр.
-                            </div>
-                            <div
-                              style={{
-                                fontSize: "6pt",
+                                border: "1px solid #000",
+                                padding: cellPadding,
+                                verticalAlign: "middle",
+                                textAlign: "center",
                                 color: "#000",
-                                marginTop: "1pt",
-                                lineHeight: "1.1",
                               }}
                             >
-                              ({docLabels.join(", ")})
-                            </div>
-                          </td>
-                          <td
-                            style={{
-                              border: "1px solid #000",
-                              padding: cellPadding,
-                              verticalAlign: "middle",
-                              textAlign: "right",
-                              color: "#000",
-                              fontWeight: "600",
-                            }}
-                          >
-                            <div>€{total.toFixed(2)}</div>
-                            <div
+                              {idx + 1}
+                            </td>
+                            <td
                               style={{
-                                fontSize: "9px",
-                                fontWeight: "400",
-                                color: "#555",
+                                border: "1px solid #000",
+                                padding: cellPadding,
+                                verticalAlign: "middle",
+                                color: "#000",
                               }}
                             >
-                              {convertEurToBgn(total).toFixed(2)} лв.
-                            </div>
-                          </td>
-                        </tr>
-                      );
-                    })}
+                              <div
+                                style={{ fontWeight: "600", lineHeight: "1.2" }}
+                              >
+                                {trip.title}
+                              </div>
+                              <div
+                                style={{
+                                  fontSize: "6.5pt",
+                                  marginTop: "1pt",
+                                }}
+                              >
+                                {format(sDate, "dd.MM.yyyy")}
+                                {eDate &&
+                                  trip.endDate !== trip.startDate &&
+                                  ` до ${format(eDate, "dd.MM.yyyy")}`}
+                                {trip.destination
+                                  ? ` в ${trip.destination}`
+                                  : ""}
+                              </div>
+                            </td>
+                            <td
+                              style={{
+                                border: "1px solid #000",
+                                padding: cellPadding,
+                                verticalAlign: "middle",
+                                color: "#000",
+                              }}
+                            >
+                              {coachName}
+                            </td>
+                            <td
+                              style={{
+                                border: "1px solid #000",
+                                padding: cellPadding,
+                                verticalAlign: "middle",
+                                textAlign: "center",
+                                color: "#000",
+                              }}
+                            >
+                              {trip.financials.isCommercialActivity
+                                ? "Стопанска"
+                                : "Нестопанска"}
+                            </td>
+                            <td
+                              style={{
+                                border: "1px solid #000",
+                                padding: cellPadding,
+                                verticalAlign: "middle",
+                                textAlign: "center",
+                                color: "#000",
+                              }}
+                            >
+                              <div style={{ fontWeight: "700" }}>
+                                {totalDocsCount} бр.
+                              </div>
+                              <div
+                                style={{
+                                  fontSize: "6pt",
+                                  color: "#000",
+                                  marginTop: "1pt",
+                                  lineHeight: "1.1",
+                                }}
+                              >
+                                ({docLabels.join(", ")})
+                              </div>
+                            </td>
+                            <td
+                              style={{
+                                border: "1px solid #000",
+                                padding: cellPadding,
+                                verticalAlign: "middle",
+                                textAlign: "right",
+                                color: "#000",
+                                fontWeight: "600",
+                              }}
+                            >
+                              <div>€{total.toFixed(2)}</div>
+                              <div
+                                style={{
+                                  fontSize: "9px",
+                                  fontWeight: "400",
+                                  color: "#555",
+                                }}
+                              >
+                                {convertEurToBgn(total).toFixed(2)} лв.
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
                     <tr style={{ fontWeight: "bold", color: "#000" }}>
                       <td
                         colSpan={5}
@@ -2551,7 +2584,6 @@ export default function AccountingClient({
                 setIsTripManagerOpen(open);
                 if (!open) {
                   setSelectedTripId(null);
-                  deepLinkHandled.current = false;
                   updateParams({
                     tripId: null,
                     modal: null,
