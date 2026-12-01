@@ -34,7 +34,10 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useAuth } from "@/context/auth-context";
 import { saveDirectAthleteSignatureAction } from "@/lib/actions/trip-signatures";
-import { calculateTripEarlyReturnCorrection } from "@/lib/business-trip-calc";
+import {
+  calculateTripEarlyReturnCorrection,
+  calculateTripTransportTotals,
+} from "@/lib/business-trip-calc";
 import {
   getTripAttendanceNumber,
   getTripCorrectionProtocolNumber,
@@ -962,7 +965,7 @@ export function BusinessTripManagerDialog({
                                 </span>
                                 <span className="text-[11px] text-blue-800 dark:text-blue-300">
                                   {trip.vehicle?.commuteMode === "daily_commute"
-                                    ? `При отпадане курсовете и дневните се преизчисляват автоматично (текущо: ${trip.vehicle.actualTripsCount ?? trip.actualDays ?? 1} курса = ${trip.vehicle.distanceKm ?? 0} км).`
+                                    ? `При отпадане курсовете и дневните се преизчисляват автоматично (текущо: ${trip.vehicle.actualTripsCount ?? trip.actualDays ?? 1} курса = ${calculateTripTransportTotals(trip).effectiveDistanceKm} км).`
                                     : "Коригирайте присъствените дни във ведомостта — системата автоматично актуализира доклада и сумите."}
                                 </span>
                               </div>

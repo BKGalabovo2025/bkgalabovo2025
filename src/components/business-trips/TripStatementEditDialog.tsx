@@ -210,8 +210,8 @@ export function TripStatementEditDialog({
           initialKm = trip.vehicle.singleRoundTripKm;
         } else if (trip.vehicle?.distanceKm) {
           initialKm =
-            isDailyCommute && defDays > 0
-              ? Math.round((trip.vehicle.distanceKm / defDays) * 10) / 10
+            isDailyCommute && plannedDays > 0
+              ? Math.round((trip.vehicle.distanceKm / plannedDays) * 10) / 10
               : trip.vehicle.distanceKm;
         }
         setCustomSingleKm(initialKm);

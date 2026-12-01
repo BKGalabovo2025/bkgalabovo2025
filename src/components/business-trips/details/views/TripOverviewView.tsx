@@ -143,22 +143,27 @@ export function TripOverviewView() {
   const normalizeParticipantIds = (ids: string[]) =>
     Array.from(
       new Set(
-        ids.filter(
-          (id) =>
-            Boolean(id) &&
-            id !== "coach" &&
-            (trip.coachIsAthlete ? true : id !== trip.coachId)
-        )
+        ids.filter((id) => {
+          if (!id || id === "coach") return false;
+          if (membersDict[id]?.isCoach) {
+            return Boolean(trip.coachIsAthlete && id === trip.coachId);
+          }
+          return trip.coachIsAthlete ? true : id !== trip.coachId;
+        })
       )
     ).sort();
-  const rawEventAttendees = event?.attendeeMemberIds || [];
+  const rawEventAttendees =
+    event?.attendees && event.attendees.length > 0
+      ? event.attendees
+          .filter((a) => a.attended !== false)
+          .map((a) => a.memberId)
+      : event?.attendeeMemberIds || [];
   const normalizedEventAttendees = normalizeParticipantIds(rawEventAttendees);
   const normalizedTripParticipants = normalizeParticipantIds(
     trip.participantsIds || []
   );
   const attendeesDiffer = Boolean(
     event &&
-    normalizedEventAttendees.length > 0 &&
     normalizedEventAttendees.join(",") !== normalizedTripParticipants.join(",")
   );
   const hasScheduleDrift = datesDiffer || locationDiffers || attendeesDiffer;
@@ -173,9 +178,7 @@ export function TripOverviewView() {
         ...(event.location?.trim()
           ? { destination: event.location.trim() }
           : {}),
-        ...(normalizedEventAttendees.length > 0
-          ? { participantsIds: normalizedEventAttendees }
-          : {}),
+        participantsIds: normalizedEventAttendees,
       });
       toast.success("Данните са синхронизирани с графика.");
       await refreshData();

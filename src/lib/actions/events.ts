@@ -32,6 +32,118 @@ function invalidateClubScheduleCaches() {
   revalidatePath("/reports");
 }
 
+async function syncLinkedBusinessTripsParticipants(
+  db: ReturnType<typeof getAdminDb>,
+  eventId: string,
+  attendees: Attendee[]
+) {
+  try {
+    const tripsSnap = await db
+      .collection("business_trips")
+      .where("eventId", "==", eventId)
+      .get();
+    if (tripsSnap.empty) return;
+
+    const attendedIds = Array.from(
+      new Set(
+        attendees.filter((a) => a.attended && a.memberId).map((a) => a.memberId)
+      )
+    );
+
+    const memberMeta = new Map<
+      string,
+      { isCoach: boolean; signature?: string }
+    >();
+    if (attendedIds.length > 0) {
+      const memberRefs = attendedIds.map((id) =>
+        db.collection("members").doc(id)
+      );
+      const memberSnaps = await db.getAll(...memberRefs);
+      for (const snap of memberSnaps) {
+        if (snap.exists) {
+          const m = snap.data() || {};
+          memberMeta.set(snap.id, {
+            isCoach: Boolean(m.isCoach),
+            signature:
+              typeof m.signature === "string" && m.signature
+                ? m.signature
+                : undefined,
+          });
+        }
+      }
+    }
+
+    const nowIso = new Date().toISOString();
+    const batch = db.batch();
+    const updatedTripIds: string[] = [];
+
+    for (const tripDoc of tripsSnap.docs) {
+      const tripData = tripDoc.data() || {};
+      if (tripData.status === "completed") continue;
+
+      const coachIsAthlete = Boolean(tripData.coachIsAthlete);
+      const coachId =
+        typeof tripData.coachId === "string" ? tripData.coachId : "";
+
+      const nextParticipantsIds = attendedIds.filter((id) => {
+        if (id === "coach") return false;
+        const meta = memberMeta.get(id);
+        if (meta?.isCoach) {
+          return coachIsAthlete && id === coachId;
+        }
+        return true;
+      });
+
+      const prevParticipantsIds: string[] = Array.isArray(
+        tripData.participantsIds
+      )
+        ? tripData.participantsIds
+        : [];
+      const prevSorted = [...prevParticipantsIds].sort().join(",");
+      const nextSorted = [...nextParticipantsIds].sort().join(",");
+
+      const existingSignatures =
+        (
+          tripData.signatures as
+            { athletes?: Record<string, string> } | undefined
+        )?.athletes || {};
+      const nextSignatures: Record<string, string> = { ...existingSignatures };
+      let signaturesChanged = false;
+      for (const id of nextParticipantsIds) {
+        if (!nextSignatures[id]) {
+          const sig = memberMeta.get(id)?.signature;
+          if (sig) {
+            nextSignatures[id] = sig;
+            signaturesChanged = true;
+          }
+        }
+      }
+
+      if (prevSorted === nextSorted && !signaturesChanged) continue;
+
+      const updatePayload: Record<string, unknown> = {
+        participantsIds: nextParticipantsIds,
+        updatedAt: nowIso,
+      };
+      if (signaturesChanged) {
+        updatePayload["signatures.athletes"] = nextSignatures;
+      }
+      batch.update(tripDoc.ref, updatePayload);
+      updatedTripIds.push(tripDoc.id);
+    }
+
+    if (updatedTripIds.length > 0) {
+      await batch.commit();
+      revalidatePath("/accounting", "layout");
+      for (const tripId of updatedTripIds) {
+        revalidatePath(`/accounting/trips/${tripId}`, "layout");
+      }
+    }
+  } catch (err) {
+    console.warn("Linked business trips sync warning:", err);
+  }
+}
+
 async function findMatchingSaleForAttendee(
   db: import("firebase-admin/firestore").Firestore,
   attendee: Attendee,
@@ -269,6 +381,8 @@ export async function updateAttendeesAction(
     } catch (syncErr) {
       console.warn("Planner attendance sync warning:", syncErr);
     }
+
+    await syncLinkedBusinessTripsParticipants(db, eventId, finalAttendees);
 
     invalidateClubScheduleCaches();
     return { success: true, updatedAttendees: finalAttendees };
@@ -515,6 +629,8 @@ export async function syncShadowAttendanceToScheduleAction(
       attendeeMemberIds: Array.from(memberIdsSet),
       updatedAt: new Date().toISOString(),
     });
+
+    await syncLinkedBusinessTripsParticipants(db, eventId, existingAttendees);
 
     invalidateClubScheduleCaches();
     return {

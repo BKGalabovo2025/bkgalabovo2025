@@ -52,6 +52,7 @@ import {
 } from "@/lib/actions/business-trips";
 import { COACH_ORIGIN_ROUND_TRIP_KM } from "@/lib/business-trip-calc";
 import { DEFAULT_BOARD_MEMBERS_TEXT } from "@/lib/business-trip-protocol";
+import { updateReportTextStaySection } from "@/lib/business-trip-report";
 import { businessTripService } from "@/services/business-trip-service";
 import { BusinessTrip, TripExpense } from "@/types/business-trip.types";
 import { ScheduleEvent } from "@/types/index";
@@ -330,7 +331,8 @@ export function CreateBusinessTripDialog({
         }
       }
 
-      const tripPayload = {
+      const rawReportText = values.reportText?.trim() || undefined;
+      const baseTripPayload = {
         ...values,
         participantsIds: effectiveParticipantsIds,
         signatures: {
@@ -345,7 +347,7 @@ export function CreateBusinessTripDialog({
         usDecisionDate: values.usDecisionDate?.trim() || undefined,
         usProtocolNumber: values.usProtocolNumber?.trim() || undefined,
         usDecisionNotes: values.usDecisionNotes?.trim() || undefined,
-        reportText: values.reportText?.trim() || undefined,
+        reportText: rawReportText,
         additionalVehicles:
           values.transportType === "fuel_only" &&
           Array.isArray(values.additionalVehicles) &&
@@ -366,6 +368,21 @@ export function CreateBusinessTripDialog({
           entryFeeEUR: computedEntryFee,
         },
       };
+
+      const tripPayload =
+        isEditMode && rawReportText
+          ? {
+              ...baseTripPayload,
+              reportText: updateReportTextStaySection(
+                rawReportText,
+                {
+                  ...initialData,
+                  ...baseTripPayload,
+                } as BusinessTrip,
+                membersDict
+              ),
+            }
+          : baseTripPayload;
 
       if (isEditMode && initialData?.id) {
         // Режим Редактиране
@@ -491,9 +508,18 @@ export function CreateBusinessTripDialog({
                                     )
                                   ) + 1
                                 );
+                                const activeTripsCount =
+                                  form.getValues("vehicle.actualTripsCount") ??
+                                  plannedDays;
+                                form.setValue(
+                                  "vehicle.plannedTripsCount",
+                                  plannedDays
+                                );
                                 form.setValue(
                                   "vehicle.distanceKm",
-                                  effectiveRoundTripKm * plannedDays
+                                  Math.round(
+                                    effectiveRoundTripKm * activeTripsCount * 10
+                                  ) / 10
                                 );
                               } else {
                                 form.setValue(
@@ -1033,16 +1059,29 @@ export function CreateBusinessTripDialog({
                                   singleKm
                                 );
                               }
+                              const existingActual = form.getValues(
+                                "vehicle.actualTripsCount"
+                              );
+                              const effectiveCourses =
+                                existingActual != null && existingActual > 1
+                                  ? existingActual
+                                  : plannedDays;
                               form.setValue(
                                 "vehicle.plannedTripsCount",
                                 plannedDays
                               );
                               form.setValue(
+                                "vehicle.actualTripsCount",
+                                effectiveCourses
+                              );
+                              form.setValue(
                                 "vehicle.distanceKm",
-                                singleKm * plannedDays
+                                Math.round(singleKm * effectiveCourses * 10) /
+                                  10
                               );
                             } else {
                               form.setValue("vehicle.plannedTripsCount", 1);
+                              form.setValue("vehicle.actualTripsCount", 1);
                               form.setValue("vehicle.distanceKm", singleKm);
                             }
                           }}
@@ -1125,13 +1164,17 @@ export function CreateBusinessTripDialog({
                                       )
                                     ) + 1
                                   );
+                                  const effectiveCourses =
+                                    form.getValues(
+                                      "vehicle.actualTripsCount"
+                                    ) ?? plannedDays;
                                   form.setValue(
                                     "vehicle.plannedTripsCount",
                                     plannedDays
                                   );
                                   form.setValue(
                                     "vehicle.distanceKm",
-                                    val * plannedDays
+                                    Math.round(val * effectiveCourses * 10) / 10
                                   );
                                 }}
                               />
@@ -1205,6 +1248,7 @@ export function CreateBusinessTripDialog({
                                 field.onChange(val);
                                 form.setValue("vehicle.singleRoundTripKm", val);
                                 form.setValue("vehicle.plannedTripsCount", 1);
+                                form.setValue("vehicle.actualTripsCount", 1);
                               }}
                             />
                           </FormControl>
@@ -1398,8 +1442,11 @@ export function CreateBusinessTripDialog({
                                         1,
                                         Number(
                                           form.getValues(
-                                            "vehicle.plannedTripsCount"
-                                          )
+                                            "vehicle.actualTripsCount"
+                                          ) ??
+                                            form.getValues(
+                                              "vehicle.plannedTripsCount"
+                                            )
                                         ) || 1
                                       )
                                     : 1;

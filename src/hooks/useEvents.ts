@@ -529,7 +529,9 @@ export const useEvents = () => {
       let originalUpcoming: ScheduleEvent[] = [];
       let originalPast: ScheduleEvent[] = [];
 
-      const attendeeMemberIds = newAttendees.map((a) => a.memberId);
+      const attendeeMemberIds = newAttendees
+        .filter((a) => a.attended)
+        .map((a) => a.memberId);
       const updatedAttendees = newAttendees.map((a) => {
         const member = members.find((m) => m.id === a.memberId);
         return {
@@ -577,13 +579,16 @@ export const useEvents = () => {
 
         // If the server auto-updated payment statuses, sync optimistic state
         if (result.updatedAttendees) {
+          const serverMemberIds = result.updatedAttendees
+            .filter((a) => a.attended)
+            .map((a) => a.memberId);
           const finalUpdater = (currentEvents: ScheduleEvent[]) =>
             currentEvents.map((e) =>
               e.id === eventId
                 ? {
                     ...e,
                     attendees: result.updatedAttendees,
-                    attendeeMemberIds,
+                    attendeeMemberIds: serverMemberIds,
                   }
                 : e
             );
