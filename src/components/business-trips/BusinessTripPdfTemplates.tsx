@@ -3119,27 +3119,66 @@ export function BusinessTripPdfTemplates({
               </p>
 
               {/* Списък със състезатели */}
-              <div
-                style={{
-                  marginBottom: "8pt",
-                  fontSize: athletes.length > 12 ? "8pt" : "9pt",
-                  lineHeight: "1.3",
-                  ...(isTwoCols
-                    ? {
-                        display: "grid",
-                        gridTemplateColumns: "1fr 1fr",
-                        columnGap: "24pt",
-                        rowGap: athletes.length > 14 ? "1pt" : "2pt",
-                      }
-                    : {}),
-                }}
-              >
-                {athletes.map((p, i) => (
-                  <p key={i} style={{ margin: isTwoCols ? 0 : "1.5pt 0" }}>
-                    {i + 1}. {p.name}
-                  </p>
-                ))}
-              </div>
+              {isTwoCols ? (
+                <div
+                  style={{
+                    marginBottom: "8pt",
+                    fontSize: athletes.length > 12 ? "8pt" : "9pt",
+                    lineHeight: "1.3",
+                    display: "grid",
+                    gridTemplateColumns: "1fr 1fr",
+                    columnGap: "24pt",
+                    alignItems: "start",
+                  }}
+                >
+                  <div>
+                    {athletes
+                      .slice(0, Math.ceil(athletes.length / 2))
+                      .map((p, i) => (
+                        <p
+                          key={i}
+                          style={{
+                            margin: athletes.length > 14 ? "0.5pt 0" : "1pt 0",
+                          }}
+                        >
+                          {i + 1}. {p.name}
+                        </p>
+                      ))}
+                  </div>
+                  <div>
+                    {athletes
+                      .slice(Math.ceil(athletes.length / 2))
+                      .map((p, i) => {
+                        const num = Math.ceil(athletes.length / 2) + i + 1;
+                        return (
+                          <p
+                            key={num}
+                            style={{
+                              margin:
+                                athletes.length > 14 ? "0.5pt 0" : "1pt 0",
+                            }}
+                          >
+                            {num}. {p.name}
+                          </p>
+                        );
+                      })}
+                  </div>
+                </div>
+              ) : (
+                <div
+                  style={{
+                    marginBottom: "8pt",
+                    fontSize: "9pt",
+                    lineHeight: "1.3",
+                  }}
+                >
+                  {athletes.map((p, i) => (
+                    <p key={i} style={{ margin: "1.5pt 0" }}>
+                      {i + 1}. {p.name}
+                    </p>
+                  ))}
+                </div>
+              )}
 
               {/* Удостоверение от ръководителя */}
               <div style={{ marginBottom: "10pt", fontSize: "9.5pt" }}>
@@ -3158,22 +3197,38 @@ export function BusinessTripPdfTemplates({
                 </p>
                 <p style={{ margin: "2pt 0" }}>от които:</p>
                 <ul style={{ margin: "2pt 0 2pt 18pt", padding: 0 }}>
-                  <li style={{ margin: "1pt 0" }}>
-                    Треньорски състав / Ръководители:{" "}
-                    <strong>
-                      {
-                        allPeople.filter(
-                          (p) =>
-                            p.role.includes("Треньор") ||
-                            p.role.includes("Ръководител")
-                        ).length
-                      }
-                    </strong>
-                  </li>
-                  <li style={{ margin: "1pt 0" }}>
-                    Състезатели: <strong>{athletes.length}</strong>
-                    {trip.coachIsAthlete ? " (вкл. играещ ръководител)" : ""}
-                  </li>
+                  {(() => {
+                    const coachesCount = allPeople.filter(
+                      (p) =>
+                        p.role.includes("Треньор") ||
+                        p.role.includes("Ръководител")
+                    ).length;
+                    return (
+                      <>
+                        <li style={{ margin: "1pt 0" }}>
+                          Треньорски състав / Ръководители:{" "}
+                          <strong>{coachesCount}</strong>
+                          {trip.coachIsAthlete
+                            ? " (играещ ръководител — включен и като състезател)"
+                            : ""}
+                        </li>
+                        <li style={{ margin: "1pt 0" }}>
+                          {trip.coachIsAthlete ? (
+                            <>
+                              Други състезатели:{" "}
+                              <strong>{otherAthletes.length}</strong> (общо{" "}
+                              {athletes.length} състезатели вкл. играещия
+                              ръководител)
+                            </>
+                          ) : (
+                            <>
+                              Състезатели: <strong>{athletes.length}</strong>
+                            </>
+                          )}
+                        </li>
+                      </>
+                    );
+                  })()}
                 </ul>
               </div>
             </div>

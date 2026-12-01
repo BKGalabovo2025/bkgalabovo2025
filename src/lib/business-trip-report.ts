@@ -564,6 +564,9 @@ export function generateDefaultReportText(
   const athletesCount = athletesNames.length;
   const athletesStr =
     athletesCount > 0 ? athletesNames.join(", ") : "състезателите на клуба";
+  const delegationSummary = trip.coachIsAthlete
+    ? `с обща делегация от ${athletesCount} командировани лица (в т.ч. играещият ръководител и ${otherAthletesNames.length} състезатели): ${athletesStr}`
+    : `с делегация от ${athletesCount} командировани състезатели: ${athletesStr}`;
 
   const startStr = fmtDate(trip.startDate);
   const endStr = fmtDate(trip.endDate);
@@ -592,7 +595,7 @@ export function generateDefaultReportText(
   );
 
   return `1. ПРОВЕЖДАНЕ И ОФИЦИАЛНО УЧАСТИЕ:
-В периода от ${startStr} г. до ${endStr} г. представителният отбор на ${formatOrgName(site.name)} взе официално участие в състезанието ${trip.title}, проведено в ${destCity}. Турнирът се организира от ${organizer} с клуб домакин ${hostClub}. Участието се осъществи въз основа на Заповед за командировка № ${orderNum} от ${orderDate} г. и Решение на УС № ${decisionNum} от ${decisionDate} г.${protocolNum ? `${protocolNum}.` : ""} Отборът бе ръководен от ${coachName} (${coachRole}) с делегация от ${athletesCount} командировани състезатели: ${athletesStr}.
+В периода от ${startStr} г. до ${endStr} г. представителният отбор на ${formatOrgName(site.name)} взе официално участие в състезанието ${trip.title}, проведено в ${destCity}. Турнирът се организира от ${organizer} с клуб домакин ${hostClub}. Участието се осъществи въз основа на Заповед за командировка № ${orderNum} от ${orderDate} г. и Решение на УС № ${decisionNum} от ${decisionDate} г.${protocolNum ? `${protocolNum}.` : ""} Отборът бе ръководен от ${coachName} (${coachRole}) ${delegationSummary}.
 
 2. СПОРТНО-ТЕХНИЧЕСКИ РЕЗУЛТАТИ И ПРЕДСТАВЯНЕ:
 Състезателите на клуба взеха участие в утвърдените турнирни дисциплини съгласно официалната Наредба (регламент) на ${organizer}. Отборът демонстрира отлична състезателна подготовка, висок спортен дух, отборен синхрон и стриктна дисциплина на и извън корта. Всички срещи се проведоха при спазване на състезателния правилник и указанията на треньора. Поставените цели за турнира и спортно-техническото представяне са изпълнени успешно, а постигнатите резултати са отразени в официалното класиране.
