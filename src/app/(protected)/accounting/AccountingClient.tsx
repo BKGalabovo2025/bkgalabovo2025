@@ -188,6 +188,24 @@ export default function AccountingClient({
     (d: Date) => updateParams({ month: format(d, "yyyy-MM") }),
     [updateParams]
   );
+
+  const monthOptions = useMemo(
+    () => [
+      { value: "0", label: "Януари" },
+      { value: "1", label: "Февруари" },
+      { value: "2", label: "Март" },
+      { value: "3", label: "Април" },
+      { value: "4", label: "Май" },
+      { value: "5", label: "Юни" },
+      { value: "6", label: "Юли" },
+      { value: "7", label: "Август" },
+      { value: "8", label: "Септември" },
+      { value: "9", label: "Октомври" },
+      { value: "10", label: "Ноември" },
+      { value: "11", label: "Декември" },
+    ],
+    []
+  );
   const setStatusFilter = (val: string) =>
     updateParams({ status: val === "all" ? null : val });
   const onlyIncomplete = searchParams.get("incomplete") === "1";
@@ -1443,11 +1461,70 @@ export default function AccountingClient({
           >
             <ChevronLeft className="size-3.5" />
           </Button>
-          <div className="min-w-28 text-center text-xs font-semibold capitalize text-zinc-900 dark:text-zinc-100">
-            {periodMode === "year"
-              ? `${format(selectedMonth, "yyyy")} г.`
-              : format(selectedMonth, "MMMM yyyy", { locale: bg })}
-          </div>
+          {periodMode === "month" && (
+            <Select
+              value={String(selectedMonth.getMonth())}
+              onValueChange={(val) =>
+                setSelectedMonth(
+                  new Date(selectedMonth.getFullYear(), Number(val), 1)
+                )
+              }
+            >
+              <SelectTrigger
+                aria-label="Избор на месец"
+                className="h-7.5 w-32 rounded-lg text-xs font-semibold"
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {monthOptions.map((m) => (
+                  <SelectItem key={m.value} value={m.value} className="text-xs">
+                    {m.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
+          <Select
+            value={String(selectedMonth.getFullYear())}
+            onValueChange={(val) =>
+              setSelectedMonth(
+                new Date(Number(val), selectedMonth.getMonth(), 1)
+              )
+            }
+          >
+            <SelectTrigger
+              aria-label="Избор на година"
+              className="h-7.5 w-22 rounded-lg text-xs font-semibold"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {(() => {
+                const yearsSet = new Set<number>([
+                  2025,
+                  new Date().getFullYear(),
+                  new Date().getFullYear() + 1,
+                  selectedMonth.getFullYear(),
+                ]);
+                trips.forEach((t) => {
+                  const y = new Date(t.startDate).getFullYear();
+                  if (!Number.isNaN(y) && y > 2000) yearsSet.add(y);
+                });
+                events.forEach((e) => {
+                  const y = new Date(e.startDate).getFullYear();
+                  if (!Number.isNaN(y) && y > 2000) yearsSet.add(y);
+                });
+                return Array.from(yearsSet)
+                  .sort((a, b) => b - a)
+                  .map((y) => (
+                    <SelectItem key={y} value={String(y)} className="text-xs">
+                      {y} г.
+                    </SelectItem>
+                  ));
+              })()}
+            </SelectContent>
+          </Select>
           <Button
             variant="outline"
             size="icon"
