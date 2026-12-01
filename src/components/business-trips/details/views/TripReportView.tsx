@@ -14,6 +14,10 @@ import {
   calculateTripEarlyReturnCorrection,
   calculateTripExpensesSummary,
 } from "@/lib/business-trip-calc";
+import {
+  getTripCorrectionProtocolNumber,
+  getTripReportNumber,
+} from "@/lib/business-trip-numbers";
 import { formatDateShort } from "@/lib/date-utils";
 
 export function TripReportView() {
@@ -29,6 +33,10 @@ export function TripReportView() {
     closeDialog,
   } = useTripDetails();
   const [isGenerating, setIsGenerating] = useState(false);
+  const [generatingWord, setGeneratingWord] = useState<
+    "report" | "correction" | null
+  >(null);
+  const isBusy = isGenerating || Boolean(generatingWord);
 
   const summary = calculateTripExpensesSummary(trip, expenses);
   const earlyCorrection = calculateTripEarlyReturnCorrection(trip);
@@ -151,7 +159,7 @@ export function TripReportView() {
             variant="outline"
             size="sm"
             onClick={() => handlePrintOrDownload("preview")}
-            disabled={isGenerating}
+            disabled={isBusy}
             className="rounded-xl border-zinc-200 text-xs font-semibold dark:border-zinc-800"
             title="Преглед в нов прозорец за печат"
           >
@@ -161,7 +169,7 @@ export function TripReportView() {
 
           <Button
             onClick={() => handlePrintOrDownload("download")}
-            disabled={isGenerating}
+            disabled={isBusy}
             className="rounded-xl bg-blue-600 text-xs font-bold text-white hover:bg-blue-700"
           >
             {isGenerating ? (
@@ -178,22 +186,26 @@ export function TripReportView() {
             onClick={() => {
               const el = document.getElementById("pdf-report-template");
               if (!el) return toast.error("Шаблонът не бе намерен.");
-              setIsGenerating(true);
+              setGeneratingWord("report");
               import("@/lib/html-to-word")
                 .then((m) =>
                   m.generateWordFromElement(
                     el,
-                    `Доклад_Командировка_${trip.title}`,
+                    `Доклад_Отчет_${getTripReportNumber(trip)}_${trip.title}`,
                     "portrait"
                   )
                 )
                 .catch(() => toast.error("Грешка при генериране на Word."))
-                .finally(() => setIsGenerating(false));
+                .finally(() => setGeneratingWord(null));
             }}
-            disabled={isGenerating}
+            disabled={isBusy}
             className="rounded-xl border-blue-200 text-xs font-bold text-blue-700 hover:bg-blue-50 dark:border-blue-800 dark:text-blue-300"
           >
-            <Download className="mr-1.5 size-3.5" />
+            {generatingWord === "report" ? (
+              <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+            ) : (
+              <Download className="mr-1.5 size-3.5" />
+            )}
             Доклад (Word)
           </Button>
 
@@ -203,7 +215,7 @@ export function TripReportView() {
                 variant="outline"
                 size="sm"
                 onClick={() => handlePrintOrDownloadCorrection("download")}
-                disabled={isGenerating}
+                disabled={isBusy}
                 className="rounded-xl border-amber-300 bg-amber-50/70 text-xs font-semibold text-amber-900 hover:bg-amber-100 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200"
                 title="Изтегли Констативен протокол за предсрочно приключване и корекция"
               >
@@ -218,22 +230,26 @@ export function TripReportView() {
                     "pdf-correction-protocol-template"
                   );
                   if (!el) return toast.error("Шаблонът не бе намерен.");
-                  setIsGenerating(true);
+                  setGeneratingWord("correction");
                   import("@/lib/html-to-word")
                     .then((m) =>
                       m.generateWordFromElement(
                         el,
-                        `Протокол_корекция_${trip.title}`,
+                        `Протокол_Корекция_${getTripCorrectionProtocolNumber(trip)}_${trip.title}`,
                         "portrait"
                       )
                     )
                     .catch(() => toast.error("Грешка при генериране на Word."))
-                    .finally(() => setIsGenerating(false));
+                    .finally(() => setGeneratingWord(null));
                 }}
-                disabled={isGenerating}
+                disabled={isBusy}
                 className="rounded-xl border-amber-300 text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:border-amber-700/60 dark:text-blue-300"
               >
-                <Download className="mr-1.5 size-3.5" />
+                {generatingWord === "correction" ? (
+                  <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+                ) : (
+                  <Download className="mr-1.5 size-3.5" />
+                )}
                 Протокол корекция (Word)
               </Button>
             </>

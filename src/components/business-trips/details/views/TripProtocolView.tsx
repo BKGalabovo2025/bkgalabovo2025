@@ -166,7 +166,7 @@ export function TripProtocolView() {
             onClick={() => {
               const el = document.getElementById("pdf-board-protocol-template");
               if (!el) return toast.error("Шаблонът не бе намерен.");
-              setIsGenerating("protocol-download");
+              setIsGenerating("protocol-word");
               import("@/lib/html-to-word")
                 .then((m) =>
                   m.generateWordFromElement(
@@ -181,7 +181,11 @@ export function TripProtocolView() {
             disabled={Boolean(isGenerating)}
             className="rounded-xl border-blue-200 text-xs font-bold text-blue-700 hover:bg-blue-50 dark:border-blue-800 dark:text-blue-300"
           >
-            <Download className="mr-1.5 size-3.5" />
+            {isGenerating === "protocol-word" ? (
+              <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+            ) : (
+              <Download className="mr-1.5 size-3.5" />
+            )}
             Протокол (Word)
           </Button>
 
@@ -191,7 +195,7 @@ export function TripProtocolView() {
             onClick={() => {
               const el = document.getElementById("pdf-board-decision-template");
               if (!el) return toast.error("Шаблонът не бе намерен.");
-              setIsGenerating("decision-download");
+              setIsGenerating("decision-word");
               import("@/lib/html-to-word")
                 .then((m) =>
                   m.generateWordFromElement(
@@ -206,7 +210,11 @@ export function TripProtocolView() {
             disabled={Boolean(isGenerating)}
             className="rounded-xl border-blue-200 text-xs font-bold text-blue-700 hover:bg-blue-50 dark:border-blue-800 dark:text-blue-300"
           >
-            <Download className="mr-1.5 size-3.5" />
+            {isGenerating === "decision-word" ? (
+              <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+            ) : (
+              <Download className="mr-1.5 size-3.5" />
+            )}
             Решение (Word)
           </Button>
         </div>

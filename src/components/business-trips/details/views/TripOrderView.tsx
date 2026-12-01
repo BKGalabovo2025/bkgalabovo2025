@@ -24,6 +24,8 @@ export function TripOrderView() {
     openDialog,
   } = useTripDetails();
   const [isGenerating, setIsGenerating] = useState(false);
+  const [isGeneratingWord, setIsGeneratingWord] = useState(false);
+  const isBusy = isGenerating || isGeneratingWord;
 
   const num = getTripOrderNumber(trip);
   const isDailyCommute = trip.vehicle?.commuteMode === "daily_commute";
@@ -108,7 +110,7 @@ export function TripOrderView() {
             variant="outline"
             size="sm"
             onClick={() => handlePrintOrDownload("preview")}
-            disabled={isGenerating}
+            disabled={isBusy}
             className="rounded-xl border-zinc-200 text-xs font-semibold dark:border-zinc-800"
             title="Преглед на заповедта в нов прозорец за печат"
           >
@@ -118,7 +120,7 @@ export function TripOrderView() {
 
           <Button
             onClick={() => handlePrintOrDownload("download")}
-            disabled={isGenerating}
+            disabled={isBusy}
             className="rounded-xl bg-blue-600 text-xs font-bold text-white hover:bg-blue-700"
           >
             {isGenerating ? (
@@ -135,22 +137,26 @@ export function TripOrderView() {
             onClick={() => {
               const el = document.getElementById("pdf-order-template");
               if (!el) return toast.error("Шаблонът не бе намерен.");
-              setIsGenerating(true);
+              setIsGeneratingWord(true);
               import("@/lib/html-to-word")
                 .then((m) =>
                   m.generateWordFromElement(
                     el,
-                    `Заповед_${num}_${trip.title}`,
+                    `Нареждане_${num}_${trip.title}`,
                     "portrait"
                   )
                 )
                 .catch(() => toast.error("Грешка при генериране на Word."))
-                .finally(() => setIsGenerating(false));
+                .finally(() => setIsGeneratingWord(false));
             }}
-            disabled={isGenerating}
+            disabled={isBusy}
             className="rounded-xl border-blue-200 text-xs font-bold text-blue-700 hover:bg-blue-50 dark:border-blue-800 dark:text-blue-300"
           >
-            <Download className="mr-1.5 size-3.5" />
+            {isGeneratingWord ? (
+              <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+            ) : (
+              <Download className="mr-1.5 size-3.5" />
+            )}
             Word (.doc)
           </Button>
         </div>

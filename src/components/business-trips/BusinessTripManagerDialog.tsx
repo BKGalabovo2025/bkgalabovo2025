@@ -471,6 +471,7 @@ export function BusinessTripManagerDialog({
           .finally(() => setIsGeneratingPdf(false));
       } else {
         setIsGeneratingPdf(false);
+        toast.error("Шаблонът за Word документ не бе намерен.");
       }
     }, 100);
   };

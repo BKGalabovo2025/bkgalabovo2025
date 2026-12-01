@@ -25,8 +25,8 @@ const SAFE_FONTS = [
 
 interface Ctx {
   colorCtx: CanvasRenderingContext2D | null;
-  /** First-seen column widths per column count, so every page's table matches. */
-  grids: Map<number, number[]>;
+  /** First-seen column widths per column count + header signature, so multi-page split tables line up without distorting unrelated tables. */
+  grids: Map<string, number[]>;
 }
 
 function gridEdges(table: HTMLTableElement): number[] {
@@ -68,11 +68,7 @@ function escapeHtml(text: string): string {
 
 function toRgb(ctx: Ctx, color: string): string {
   if (!color || color === "transparent") return "transparent";
-  if (/^rgba?\(/.test(color) || /^#/.test(color)) {
-    const m = color.match(/rgba\(\s*\d+,\s*\d+,\s*\d+,\s*([\d.]+)\)/);
-    if (m && Number(m[1]) === 0) return "transparent";
-    return color;
-  }
+  if (/^#[0-9a-f]{3,8}$/i.test(color)) return color;
   const c = ctx.colorCtx;
   if (!c) return "#000000";
   c.clearRect(0, 0, 1, 1);
@@ -81,6 +77,13 @@ function toRgb(ctx: Ctx, color: string): string {
   c.fillRect(0, 0, 1, 1);
   const d = c.getImageData(0, 0, 1, 1).data;
   if (d[3] === 0) return "transparent";
+  if (d[3] < 255) {
+    const a = d[3] / 255;
+    const r = Math.round(d[0] * a + 255 * (1 - a));
+    const g = Math.round(d[1] * a + 255 * (1 - a));
+    const b = Math.round(d[2] * a + 255 * (1 - a));
+    return `rgb(${r},${g},${b})`;
+  }
   return `rgb(${d[0]},${d[1]},${d[2]})`;
 }
 
@@ -290,7 +293,7 @@ function convertCellChild(child: HTMLElement, ctx: Ctx): string {
   if (child.tagName === "IMG") return imgHtml(child as HTMLImageElement);
   if (child.tagName === "TABLE")
     return convertTable(child as HTMLTableElement, ctx);
-  return convertBlock(child, ctx, false);
+  return convertBlock(child, ctx);
 }
 
 function convertRowContainer(el: HTMLElement, ctx: Ctx): string {
@@ -411,14 +414,20 @@ function convertTable(el: HTMLTableElement, ctx: Ctx): string {
   const rect = el.getBoundingClientRect();
   const collapsed = cs.borderCollapse === "collapse";
 
-  // Shared column grid: first table with this column count defines the widths
-  // so the tables on every page line up exactly.
+  // Shared column grid: first table with this column count + header signature
+  // defines the widths so multi-page split tables line up without affecting unrelated tables.
   const edges = gridEdges(el);
   const ownWidths = edges.slice(1).map((e, i) => e - edges[i]);
-  let sharedWidths = ctx.grids.get(ownWidths.length);
+  const headerSig = el.rows[0]
+    ? Array.from(el.rows[0].cells)
+        .map((c) => (c.textContent ?? "").trim().replace(/\s+/g, " "))
+        .join("|")
+    : "";
+  const gridKey = `${ownWidths.length}:${headerSig}`;
+  let sharedWidths = ctx.grids.get(gridKey);
   if (!sharedWidths) {
     sharedWidths = ownWidths;
-    ctx.grids.set(ownWidths.length, ownWidths);
+    ctx.grids.set(gridKey, ownWidths);
   }
   const sharedTotal = sharedWidths.reduce((a, b) => a + b, 0) || 1;
   const scale = rect.width / sharedTotal;
@@ -473,7 +482,7 @@ function convertTable(el: HTMLTableElement, ctx: Ctx): string {
   const tableWidth =
     parentWidth > 0 && rect.width >= parentWidth - 2 ? "100%" : pt(rect.width);
   const table = `<table cellpadding="0" cellspacing="0" style="width:${tableWidth};border-collapse:${collapsed ? "collapse" : "separate"};table-layout:fixed">${colgroup}${rowsHtml}</table>`;
-  return wrapBox(el, cs, table, ctx).replace(/^/, "");
+  return wrapBox(el, cs, table, ctx);
 }
 
 function convertElement(el: HTMLElement, ctx: Ctx): string {
@@ -629,7 +638,8 @@ export async function generateWordFromElement(
   cloned.classList.remove("hidden");
   cloned.style.display = "block";
   host.appendChild(cloned);
-  document.documentElement.classList.remove("dark");
+  const hadDark = document.documentElement.classList.contains("dark");
+  if (hadDark) document.documentElement.classList.remove("dark");
   document.body.appendChild(host);
 
   const canvas = document.createElement("canvas");
@@ -694,6 +704,7 @@ export async function generateWordFromElement(
       .join("\n");
   } finally {
     document.body.removeChild(host);
+    if (hadDark) document.documentElement.classList.add("dark");
   }
 
   const pageSize = isLandscape ? "297mm 210mm" : "210mm 297mm";
