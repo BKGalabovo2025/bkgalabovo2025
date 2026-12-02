@@ -1,6 +1,7 @@
 import { FieldValue } from "firebase-admin/firestore";
 import { NextResponse } from "next/server";
 
+import { recordCronRun } from "@/lib/cron-telemetry";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { formatDateTime, processMemberStatus } from "@/lib/status-check-utils";
 
@@ -328,6 +329,12 @@ export async function GET(request: Request) {
       );
     }
 
+    await recordCronRun("check-statuses", "success", {
+      processedCount: totalProcessedCount,
+      deactivatedCount: totalDeactivatedCount,
+      activatedCount: totalActivatedCount,
+    });
+
     return NextResponse.json({
       message: "Автоматичната проверка завърши успешно.",
       processedCount: totalProcessedCount,
@@ -336,6 +343,7 @@ export async function GET(request: Request) {
     });
   } catch (error: unknown) {
     console.error("Cron Error:", error);
+    await recordCronRun("check-statuses", "error");
     return NextResponse.json(
       { error: "Status check execution failed" },
       { status: 500 }

@@ -5,8 +5,11 @@ import { FieldValue } from "firebase-admin/firestore";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
-import { getSiteConfig } from "@/config/sites";
-import { ensureAdmin, ensureAdminFromSession } from "@/lib/auth-utils";
+import {
+  ensureAdmin,
+  ensureAdminFromSession,
+  ensureAdminWithSite,
+} from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { serverCache } from "@/lib/server-cache";
 import {
@@ -811,13 +814,12 @@ export async function recordShadowAgilityAssessmentAction(
   }
 ) {
   try {
-    const user = await ensureAdmin(idToken || "");
+    const user = await ensureAdminWithSite(idToken || "", "bkgalabovo");
     const db = getAdminDb();
-    const siteConfig = getSiteConfig();
 
     const score = Math.round(params.timeSec * 10) / 10;
     const docData = {
-      siteId: siteConfig.id,
+      siteId: "bkgalabovo",
       memberId: params.memberId,
       memberName: params.memberName,
       date: params.date || new Date().toISOString(),

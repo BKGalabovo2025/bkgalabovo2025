@@ -37,18 +37,18 @@ export function PageHeader({
                 {crumb.href ? (
                   <BreadcrumbLink
                     href={crumb.href}
-                    className="text-[11px] font-medium tracking-wider text-zinc-500 uppercase transition-colors hover:text-primary dark:text-zinc-400"
+                    className="text-[11px] font-medium tracking-wider text-muted-foreground uppercase transition-colors hover:text-primary"
                   >
                     {crumb.label}
                   </BreadcrumbLink>
                 ) : (
-                  <BreadcrumbPage className="text-[11px] font-medium tracking-wider text-zinc-800 uppercase dark:text-white">
+                  <BreadcrumbPage className="text-[11px] font-medium tracking-wider text-foreground uppercase">
                     {crumb.label}
                   </BreadcrumbPage>
                 )}
               </BreadcrumbItem>
               {index < breadcrumbs.length - 1 && (
-                <BreadcrumbSeparator className="text-zinc-300" />
+                <BreadcrumbSeparator className="text-border" />
               )}
             </React.Fragment>
           ))}
@@ -56,11 +56,11 @@ export function PageHeader({
       </Breadcrumb>
       <div className="flex flex-col justify-between gap-2.5 sm:gap-3 xl:flex-row xl:items-end">
         <div className="min-w-0 flex-1 space-y-0.5 sm:space-y-1">
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
             {title}
           </h1>
           {description && (
-            <p className="max-w-3xl text-[11px] sm:text-xs leading-relaxed font-light text-zinc-500 dark:text-zinc-400">
+            <p className="max-w-3xl text-[11px] sm:text-xs leading-relaxed font-light text-muted-foreground">
               {description}
             </p>
           )}

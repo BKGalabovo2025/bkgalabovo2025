@@ -631,13 +631,13 @@ export async function deleteSaleAction(
       throw new Error("Продажбата не бе намерена.");
     }
     const preSaleData = preSnap.data()!;
-    const allowedSites = (user as { allowedSites?: string[] }).allowedSites;
-    if (
-      preSaleData.siteId &&
-      allowedSites &&
-      allowedSites.length > 0 &&
-      !allowedSites.includes(preSaleData.siteId)
-    ) {
+    const targetSiteId =
+      typeof preSaleData.siteId === "string" && preSaleData.siteId
+        ? preSaleData.siteId
+        : "bkgalabovo";
+    try {
+      await ensureAdminWithSite(idToken, targetSiteId);
+    } catch {
       return {
         success: false,
         message: "Нямате достъп до този клон.",
@@ -677,8 +677,21 @@ export async function deleteSaleAction(
       }
 
       // 3. Perform writes (Write phase)
-      // a. Delete the sale document
-      transaction.delete(saleRef);
+      // a. Soft-void paid sales (preserving receiptNumber & financial trail) or delete unpaid drafts
+      if (saleData.isPaid === true) {
+        transaction.update(saleRef, {
+          status: "cancelled",
+          isPaid: false,
+          voidedAt: new Date().toISOString(),
+          voidedBy: {
+            uid: user.uid,
+            email: user.email || null,
+          },
+          updatedAt: FieldValue.serverTimestamp(),
+        });
+      } else {
+        transaction.delete(saleRef);
+      }
 
       // b. Update stock and write inventory correction events
       for (const update of productUpdates) {
@@ -1130,7 +1143,7 @@ export async function createCampFeeSaleAction(
   feeTypeLabel: string
 ) {
   try {
-    const user = await ensureAdminFromSession();
+    const user = await ensureAdminWithSite(undefined, "bkgalabovo");
 
     if (!Number.isFinite(amount) || amount <= 0) {
       return {
@@ -1142,8 +1155,17 @@ export async function createCampFeeSaleAction(
 
     const adminDb = getAdminDb();
     const now = new Date().toISOString();
+    const saleYearStr = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Europe/Sofia",
+      year: "numeric",
+    }).format(new Date(now));
 
     const saleRef = adminDb.collection("sales").doc();
+    const receiptCounterRef = adminDb
+      .collection("document_counters")
+      .doc(`receipts__bkgalabovo__${saleYearStr}`);
+
+    let allocatedReceiptNumber = "";
     const newSale = {
       siteId: "bkgalabovo",
       memberId: memberId,
@@ -1169,17 +1191,42 @@ export async function createCampFeeSaleAction(
       createdBy: { uid: user.uid, email: user.email },
     };
 
-    await saleRef.set(newSale);
+    await adminDb.runTransaction(async (transaction) => {
+      const counterSnap = await transaction.get(receiptCounterRef);
+      const nextReceiptSeq =
+        (counterSnap.exists ? Number(counterSnap.data()?.lastNumber || 0) : 0) +
+        1;
+      allocatedReceiptNumber = `BKG-${saleYearStr}-${String(nextReceiptSeq).padStart(4, "0")}`;
+
+      transaction.set(
+        receiptCounterRef,
+        {
+          lastNumber: nextReceiptSeq,
+          siteId: "bkgalabovo",
+          year: Number(saleYearStr),
+          updatedAt: now,
+        },
+        { merge: true }
+      );
+      transaction.set(saleRef, {
+        ...newSale,
+        receiptNumber: allocatedReceiptNumber,
+      });
+    });
 
     await logAuditEvent({
       action: "create_sale",
       targetCollection: "sales",
       targetId: saleRef.id,
       siteId: newSale.siteId || "bkgalabovo",
-      details: `Регистрирана лагерна такса (продажба № ${saleRef.id}) за ${amount} EUR`,
+      details: `Регистрирана лагерна такса (продажба № ${allocatedReceiptNumber || saleRef.id}) за ${amount} EUR`,
       userId: user.uid,
       userEmail: user.email || undefined,
-      metadata: { amount, type: "camp_fee" },
+      metadata: {
+        amount,
+        type: "camp_fee",
+        receiptNumber: allocatedReceiptNumber,
+      },
     });
 
     revalidatePath("/sales");

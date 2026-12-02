@@ -26,7 +26,7 @@ export function ModuleHubBar({ hub, className }: ModuleHubBarProps) {
     <nav
       aria-label={config.ariaLabel}
       className={cn(
-        "no-scrollbar flex w-full items-center gap-1 overflow-x-auto rounded-2xl border border-zinc-200/80 bg-white/80 p-1 shadow-2xs backdrop-blur-sm sm:w-fit dark:border-zinc-800 dark:bg-zinc-900/70",
+        "no-scrollbar flex w-full items-center gap-1 overflow-x-auto rounded-2xl border border-border bg-card/80 p-1 shadow-2xs backdrop-blur-sm sm:w-fit",
         className
       )}
     >
@@ -43,8 +43,8 @@ export function ModuleHubBar({ hub, className }: ModuleHubBarProps) {
             className={cn(
               "inline-flex items-center rounded-xl px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-all",
               isActive
-                ? "bg-zinc-900 text-white shadow-xs dark:bg-zinc-100 dark:text-zinc-950"
-                : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                ? "bg-foreground text-background shadow-xs"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground"
             )}
           >
             {tab.label}

@@ -35,7 +35,7 @@ export function AccountingNav({ className }: { className?: string }) {
     <nav
       aria-label="Навигация в счетоводни отчети"
       className={cn(
-        "no-scrollbar flex w-full items-center gap-1.5 overflow-x-auto rounded-2xl border border-zinc-200/80 bg-zinc-100/90 p-1.5 sm:w-fit dark:border-zinc-800 dark:bg-zinc-900/60",
+        "no-scrollbar flex w-full items-center gap-1 overflow-x-auto rounded-2xl border border-border bg-card/80 p-1 shadow-2xs backdrop-blur-sm sm:w-fit",
         className
       )}
     >
@@ -49,18 +49,18 @@ export function AccountingNav({ className }: { className?: string }) {
             aria-current={isActive ? "page" : undefined}
             title={section.tooltip}
             className={cn(
-              "group inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold whitespace-nowrap transition-all duration-200",
+              "group inline-flex items-center gap-2 rounded-xl px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-all duration-200",
               isActive
-                ? "bg-white text-zinc-950 shadow-xs dark:bg-zinc-800 dark:text-white"
-                : "text-zinc-600 hover:bg-white/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/50 dark:hover:text-zinc-200"
+                ? "bg-foreground text-background shadow-xs"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground"
             )}
           >
             <Icon
               className={cn(
                 "size-4 shrink-0",
                 isActive
-                  ? "text-emerald-600 dark:text-emerald-400"
-                  : "text-zinc-400 dark:text-zinc-500"
+                  ? "text-emerald-400 dark:text-emerald-600"
+                  : "text-muted-foreground"
               )}
             />
             <span>{section.label}</span>

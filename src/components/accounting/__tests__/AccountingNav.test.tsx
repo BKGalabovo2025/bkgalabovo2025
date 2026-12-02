@@ -74,36 +74,32 @@ describe("AccountingNav", () => {
     ).toHaveAttribute("aria-current", "page");
   });
 
-  it("поддържа dark: класове за навигацията, активния таб, неактивните табове и иконите", () => {
+  it("поддържа семантични дизайн токени за навигацията, активния таб, неактивните табове и иконите", () => {
     mockUsePathname.mockReturnValue("/accounting/non-commercial");
     render(<AccountingNav className="custom-nav-class" />);
 
     const nav = screen.getByRole("navigation", {
       name: "Навигация в счетоводни отчети",
     });
-    expect(nav).toHaveClass(
-      "custom-nav-class",
-      "dark:border-zinc-800",
-      "dark:bg-zinc-900/60"
-    );
+    expect(nav).toHaveClass("custom-nav-class", "border-border", "bg-card/80");
 
     const activeLink = screen.getByRole("link", {
       name: "Нестопанска дейност",
     });
-    expect(activeLink).toHaveClass("dark:bg-zinc-800", "dark:text-white");
+    expect(activeLink).toHaveClass("bg-foreground", "text-background");
     const activeIcon = activeLink.querySelector("svg");
-    expect(activeIcon).toHaveClass("dark:text-emerald-400");
+    expect(activeIcon).toHaveClass("text-emerald-400");
 
     const inactiveLink = screen.getByRole("link", {
       name: "Стопанска дейност",
     });
     expect(inactiveLink).toHaveClass(
-      "dark:text-zinc-400",
-      "dark:hover:bg-zinc-800/50",
-      "dark:hover:text-zinc-200"
+      "text-muted-foreground",
+      "hover:bg-muted",
+      "hover:text-foreground"
     );
     const inactiveIcon = inactiveLink.querySelector("svg");
-    expect(inactiveIcon).toHaveClass("dark:text-zinc-500");
+    expect(inactiveIcon).toHaveClass("text-muted-foreground");
   });
 
   it("запазва разрешените query параметри (month, status, incomplete, view) и игнорира останалите", () => {

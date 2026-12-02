@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { recordCronRun } from "@/lib/cron-telemetry";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { logger } from "@/lib/logger";
 
@@ -53,11 +54,13 @@ export async function GET(request: Request) {
       }
     }
 
+    await recordCronRun("cleanup-uploads", "success", { cleanedDocs });
     logger.info("Orphaned upload cleanup completed", "cleanup-uploads", {
       cleanedDocs,
     });
     return NextResponse.json({ success: true, cleanedDocs });
   } catch (err) {
+    await recordCronRun("cleanup-uploads", "error");
     logger.error("Cleanup uploads cron failed", "cleanup-uploads", err);
     return NextResponse.json(
       { success: false, error: "Cleanup failed" },

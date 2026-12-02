@@ -714,6 +714,14 @@ export function BusinessTripManagerDialog({
   };
 
   const handleDelete = async (tripId: string) => {
+    const targetTrip = businessTrips.find((t) => t.id === tripId);
+    if (targetTrip?.status === "completed") {
+      toast.error(
+        "Приключена командировка не може да бъде изтрита преди отключване."
+      );
+      setTripPendingDelete(null);
+      return;
+    }
     setIsDeleting(true);
     try {
       await businessTripService.deleteTrip(tripId);
@@ -1044,7 +1052,7 @@ export function BusinessTripManagerDialog({
                             <Button
                               variant="outline"
                               size="sm"
-                              title="Свали като Word (.doc) за редакция"
+                              title="Свали за Microsoft Word (.doc) — препоръчва се отваряне с MS Word"
                               className="h-8 rounded-none border-r-0 px-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-950/30"
                               onClick={() =>
                                 handleDownloadWord(trip, "protocol")
@@ -1129,7 +1137,7 @@ export function BusinessTripManagerDialog({
                             <Button
                               variant="outline"
                               size="sm"
-                              title="Свали като Word (.doc) за редакция"
+                              title="Свали за Microsoft Word (.doc) — препоръчва се отваряне с MS Word"
                               className="h-8 rounded-none border-r-0 px-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-950/30"
                               onClick={() =>
                                 handleDownloadWord(trip, "decision")
@@ -1209,7 +1217,7 @@ export function BusinessTripManagerDialog({
                             <Button
                               variant="outline"
                               size="sm"
-                              title="Свали като Word (.doc) за редакция"
+                              title="Свали за Microsoft Word (.doc) — препоръчва се отваряне с MS Word"
                               className="h-8 rounded-none border-r-0 px-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-950/30"
                               onClick={() => handleDownloadWord(trip, "order")}
                               disabled={isGeneratingPdf || isSendingEmail}
@@ -1290,7 +1298,7 @@ export function BusinessTripManagerDialog({
                             <Button
                               variant="outline"
                               size="sm"
-                              title="Свали като Word (.doc) за редакция"
+                              title="Свали за Microsoft Word (.doc) — препоръчва се отваряне с MS Word"
                               className="h-8 rounded-none border-r-0 px-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-950/30"
                               onClick={() =>
                                 handleDownloadWord(trip, "statement")
@@ -1385,7 +1393,7 @@ export function BusinessTripManagerDialog({
                             <Button
                               variant="outline"
                               size="sm"
-                              title="Свали като Word (.doc) за редакция"
+                              title="Свали за Microsoft Word (.doc) — препоръчва се отваряне с MS Word"
                               className="h-8 rounded-none border-r-0 px-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-950/30"
                               onClick={() =>
                                 handleDownloadWord(trip, "attendance")
@@ -1469,7 +1477,7 @@ export function BusinessTripManagerDialog({
                             <Button
                               variant="outline"
                               size="sm"
-                              title="Свали като Word (.doc) за редакция"
+                              title="Свали за Microsoft Word (.doc) — препоръчва се отваряне с MS Word"
                               className="h-8 rounded-none border-r-0 px-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-950/30"
                               onClick={() => handleDownloadWord(trip, "report")}
                               disabled={isGeneratingPdf || isSendingEmail}
@@ -1541,7 +1549,7 @@ export function BusinessTripManagerDialog({
                               <Button
                                 variant="outline"
                                 size="sm"
-                                title="Свали като Word (.doc) за редакция"
+                                title="Свали за Microsoft Word (.doc) — препоръчва се отваряне с MS Word"
                                 className="h-8 rounded-none border-r-0 border-amber-300 bg-amber-50 px-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:border-amber-800 dark:bg-amber-950/30 dark:text-blue-300"
                                 onClick={() =>
                                   handleDownloadWord(trip, "correction")
@@ -1733,7 +1741,7 @@ export function BusinessTripManagerDialog({
                               <Button
                                 variant="outline"
                                 size="sm"
-                                title="Свали като Word (.doc) за редакция"
+                                title="Свали за Microsoft Word (.doc) — препоръчва се отваряне с MS Word"
                                 className="h-8 rounded-none border-r-0 px-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-950/30"
                                 onClick={() => handleDownloadWord(trip, "fuel")}
                                 disabled={isGeneratingPdf || isSendingEmail}
@@ -1915,7 +1923,15 @@ export function BusinessTripManagerDialog({
                           <div className="col-span-full flex items-center gap-3 rounded-lg border border-red-200 bg-red-50 p-3 text-sm dark:border-red-900 dark:bg-red-950">
                             <Trash2 className="size-4 shrink-0 text-red-500" />
                             <p className="flex-1 text-red-700 dark:text-red-300">
-                              Сигурни ли сте? Това ще изтрие командировката
+                              Сигурни ли сте? Това ще изтрие командировката,{" "}
+                              <strong>
+                                {(expensesMap[trip.id!] || []).length} разход(а)
+                              </strong>{" "}
+                              и{" "}
+                              <strong>
+                                {trip.matchProtocols?.length || 0} прикачени
+                                протокола
+                              </strong>{" "}
                               завинаги от базата данни.
                             </p>
                             <Button

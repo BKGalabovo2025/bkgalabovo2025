@@ -23,6 +23,15 @@ vi.mock("firebase/firestore", async (importOriginal) => {
       set: vi.fn(),
       commit: vi.fn(),
     })),
+    runTransaction: vi.fn(async (_db, cb) =>
+      cb({
+        get: vi.fn(async () => ({
+          exists: () => true,
+          data: () => ({ responseCount: 0, averageRating: 0 }),
+        })),
+        update: vi.fn(),
+      })
+    ),
   };
 });
 

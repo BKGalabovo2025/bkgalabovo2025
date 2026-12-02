@@ -280,22 +280,32 @@ export async function GET(request: NextRequest) {
     const resolvedMime = (
       fileDoc?.contentType || "application/octet-stream"
     ).toLowerCase();
+
+    const isExplicitPrivatePath =
+      filePath.includes("expenses") ||
+      filePath.includes("medical") ||
+      filePath.includes("declarations") ||
+      filePath.includes("documents") ||
+      filePath.includes("trips") ||
+      filePath.includes("invoices") ||
+      filePath.includes("receipts") ||
+      filePath.includes("signatures");
+
     const isPublicMedia =
-      (resolvedMime.startsWith("image/") && resolvedMime !== "image/svg+xml") ||
-      filePath.includes("avatars") ||
-      filePath.includes("sponsors") ||
-      filePath.includes("media") ||
-      filePath.includes("certificates") ||
-      filePath.includes("vouchers") ||
-      filePath.includes("events") ||
-      filePath.includes("schedule") ||
-      filePath.includes("tournaments") ||
-      filePath.includes("protocols") ||
-      fileNameLower.includes("наредба") ||
-      fileNameLower.includes("naredba") ||
-      fileNameLower.includes("протокол") ||
-      fileNameLower.includes("pravilnik") ||
-      fileNameLower.includes("правилник");
+      !isExplicitPrivatePath &&
+      resolvedMime !== "image/svg+xml" &&
+      (filePath.includes("avatars/") ||
+        filePath.includes("sponsors/") ||
+        filePath.includes("media/") ||
+        filePath.includes("certificates/") ||
+        filePath.includes("vouchers/") ||
+        filePath.includes("events/") ||
+        filePath.includes("schedule/") ||
+        filePath.includes("tournaments/") ||
+        fileNameLower.includes("наредба") ||
+        fileNameLower.includes("naredba") ||
+        fileNameLower.includes("pravilnik") ||
+        fileNameLower.includes("правилник"));
 
     if (!user && !isPublicMedia) {
       return NextResponse.json(

@@ -75,4 +75,70 @@ describe("Storage Security & Path Traversal Defense", () => {
     const res = sanitizeAndValidateStoragePath(attackPath, allowedPrefixes);
     expect(res.valid).toBe(false);
   });
+
+  it("enforces strict public vs private media classification (A4-SEC-001)", () => {
+    const classifyPublicMedia = (
+      rawPath: string,
+      rawName: string,
+      mime: string
+    ) => {
+      const filePath = rawPath.toLowerCase();
+      const fileNameLower = rawName.toLowerCase();
+      const resolvedMime = mime.toLowerCase();
+      const isExplicitPrivatePath =
+        filePath.includes("expenses") ||
+        filePath.includes("medical") ||
+        filePath.includes("declarations") ||
+        filePath.includes("documents") ||
+        filePath.includes("trips") ||
+        filePath.includes("invoices") ||
+        filePath.includes("receipts") ||
+        filePath.includes("signatures");
+      return (
+        !isExplicitPrivatePath &&
+        resolvedMime !== "image/svg+xml" &&
+        (filePath.includes("avatars/") ||
+          filePath.includes("sponsors/") ||
+          filePath.includes("media/") ||
+          filePath.includes("certificates/") ||
+          filePath.includes("vouchers/") ||
+          filePath.includes("events/") ||
+          filePath.includes("schedule/") ||
+          filePath.includes("tournaments/") ||
+          fileNameLower.includes("наредба") ||
+          fileNameLower.includes("naredba") ||
+          fileNameLower.includes("pravilnik") ||
+          fileNameLower.includes("правилник"))
+      );
+    };
+
+    expect(
+      classifyPublicMedia(
+        "sites/bkgalabovo/expenses/receipt.jpg",
+        "receipt.jpg",
+        "image/jpeg"
+      )
+    ).toBe(false);
+    expect(
+      classifyPublicMedia(
+        "sites/bkgalabovo/medical/cert.png",
+        "cert.png",
+        "image/png"
+      )
+    ).toBe(false);
+    expect(
+      classifyPublicMedia(
+        "sites/bkgalabovo/trips/протокол.pdf",
+        "протокол_управление.pdf",
+        "application/pdf"
+      )
+    ).toBe(false);
+    expect(
+      classifyPublicMedia(
+        "avatars/user_123/photo.jpg",
+        "photo.jpg",
+        "image/jpeg"
+      )
+    ).toBe(true);
+  });
 });

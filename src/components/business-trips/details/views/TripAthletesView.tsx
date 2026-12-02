@@ -3,6 +3,7 @@
 import {
   Check,
   CheckCircle2,
+  FileText,
   Pencil,
   PenTool,
   Sparkles,
@@ -182,6 +183,18 @@ export function TripAthletesView() {
                 : `Приложи съхранени (${missingAthletesWithStoredSig.length})`}
             </Button>
           )}
+
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => openDialog("manager")}
+            className="rounded-xl border-zinc-200 text-xs font-semibold dark:border-zinc-800"
+            title="Отвори Пълен мениджър за PDF и Word експорт на Ведомост и Присъствен лист"
+          >
+            <FileText className="mr-1.5 size-3.5 text-blue-600 dark:text-blue-400" />
+            Експорт (PDF / Word)
+          </Button>
 
           <Button
             type="button"

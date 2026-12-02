@@ -205,26 +205,12 @@ export async function generateFinancialReportAction(
   let tripsCount = 0;
   try {
     const adminDb = getAdminDb();
-    const [tripsSnap, expensesSnap] = await Promise.all([
-      adminDb
-        .collection("business_trips")
-        .where("siteId", "==", activeBranch)
-        .get(),
-      adminDb
-        .collection("trip_expenses")
-        .where("siteId", "==", activeBranch)
-        .get(),
-    ]);
+    const tripsSnap = await adminDb
+      .collection("business_trips")
+      .where("siteId", "==", activeBranch)
+      .get();
 
-    const expensesByTrip: Record<string, TripExpense[]> = {};
-    expensesSnap.docs.forEach((doc) => {
-      const exp = { id: doc.id, ...doc.data() } as TripExpense;
-      if (exp.tripId) {
-        if (!expensesByTrip[exp.tripId]) expensesByTrip[exp.tripId] = [];
-        expensesByTrip[exp.tripId].push(exp);
-      }
-    });
-
+    const matchingTrips: { id: string; trip: BusinessTrip }[] = [];
     tripsSnap.docs.forEach((doc) => {
       const trip = { id: doc.id, ...doc.data() } as BusinessTrip;
       if (trip.status === "draft") return;
@@ -232,10 +218,31 @@ export async function generateFinancialReportAction(
       const isInRange =
         (!startDate || tripDate >= startDate) &&
         (!endDate || tripDate <= endDate);
-      if (!isInRange) return;
+      if (isInRange) {
+        matchingTrips.push({ id: doc.id, trip });
+      }
+    });
 
+    const expensesByTrip: Record<string, TripExpense[]> = {};
+    const matchingTripIds = matchingTrips.map((m) => m.id);
+    for (let i = 0; i < matchingTripIds.length; i += 30) {
+      const chunk = matchingTripIds.slice(i, i + 30);
+      const expSnap = await adminDb
+        .collection("trip_expenses")
+        .where("tripId", "in", chunk)
+        .get();
+      expSnap.docs.forEach((doc) => {
+        const exp = { id: doc.id, ...doc.data() } as TripExpense;
+        if (exp.tripId) {
+          if (!expensesByTrip[exp.tripId]) expensesByTrip[exp.tripId] = [];
+          expensesByTrip[exp.tripId].push(exp);
+        }
+      });
+    }
+
+    matchingTrips.forEach(({ id, trip }) => {
       tripsCount += 1;
-      const tripExps = expensesByTrip[doc.id] || [];
+      const tripExps = expensesByTrip[id] || [];
       const summary = calculateTripExpensesSummary(trip, tripExps);
       tripsExpensesTotal += summary.totalEstimatedCostEUR;
     });

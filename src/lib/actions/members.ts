@@ -999,3 +999,142 @@ export async function uploadAdminMedicalCertificateAction(input: {
     };
   }
 }
+
+/**
+ * Safely merges a duplicate member profile (`sourceMemberId`) into `targetMemberId`,
+ * reassigning sales, reservations, document requests, declarations, and certificates,
+ * and archiving the source profile with an audit trail.
+ */
+export async function mergeMembersAction(
+  sourceMemberId: string,
+  targetMemberId: string,
+  siteId = "bkgalabovo"
+): Promise<{
+  success: boolean;
+  reassignedCount?: number;
+  error?: string;
+}> {
+  try {
+    if (
+      !sourceMemberId ||
+      !targetMemberId ||
+      sourceMemberId === targetMemberId
+    ) {
+      return {
+        success: false,
+        error: "Невалидни идентификатори за обединяване на профили.",
+      };
+    }
+
+    const user = await ensureAdminWithSite(undefined, siteId);
+    const adminDb = getAdminDb();
+
+    const sourceRef = adminDb.collection("members").doc(sourceMemberId);
+    const targetRef = adminDb.collection("members").doc(targetMemberId);
+    const [sourceSnap, targetSnap] = await Promise.all([
+      sourceRef.get(),
+      targetRef.get(),
+    ]);
+
+    if (!sourceSnap.exists || !targetSnap.exists) {
+      return {
+        success: false,
+        error: "Единият или двата профила не са намерени.",
+      };
+    }
+
+    const sourceData = sourceSnap.data() || {};
+    const targetData = targetSnap.data() || {};
+
+    const collectionsToReassign = [
+      "sales",
+      "reservations",
+      "document_requests",
+      "signed_declarations",
+      "certificates",
+    ];
+
+    const snaps = await Promise.all(
+      collectionsToReassign.map((colName) =>
+        adminDb
+          .collection(colName)
+          .where("memberId", "==", sourceMemberId)
+          .get()
+      )
+    );
+
+    const refsToUpdate: admin.firestore.DocumentReference[] = [];
+    snaps.forEach((snap) => {
+      snap.docs.forEach((d) => refsToUpdate.push(d.ref));
+    });
+
+    const mergedBranchIds = Array.from(
+      new Set([
+        ...(Array.isArray(targetData.branchIds) ? targetData.branchIds : []),
+        ...(Array.isArray(sourceData.branchIds) ? sourceData.branchIds : []),
+      ])
+    );
+
+    const nowIso = new Date().toISOString();
+    const batchSize = 400;
+    for (let i = 0; i < refsToUpdate.length; i += batchSize) {
+      const batch = adminDb.batch();
+      refsToUpdate.slice(i, i + batchSize).forEach((ref) => {
+        batch.update(ref, {
+          memberId: targetMemberId,
+          mergedFromMemberId: sourceMemberId,
+          updatedAt: nowIso,
+        });
+      });
+      await batch.commit();
+    }
+
+    const finalBatch = adminDb.batch();
+    finalBatch.update(targetRef, {
+      branchIds: mergedBranchIds,
+      isClubMember: Boolean(targetData.isClubMember || sourceData.isClubMember),
+      isRecoveryMember: Boolean(
+        targetData.isRecoveryMember || sourceData.isRecoveryMember
+      ),
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+    finalBatch.update(sourceRef, {
+      status: "inactive",
+      mergedIntoMemberId: targetMemberId,
+      mergedAt: nowIso,
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+    await finalBatch.commit();
+
+    await logAuditEvent({
+      action: "update_member",
+      targetCollection: "members",
+      targetId: targetMemberId,
+      siteId,
+      userId: user.uid,
+      userEmail: user.email || "admin@bkgalabovo.com",
+      details: `Обединен дублиран профил ${sourceMemberId} -> ${targetMemberId} (${refsToUpdate.length} прехвърлени записа)`,
+      metadata: {
+        sourceMemberId,
+        targetMemberId,
+        reassignedCount: refsToUpdate.length,
+      },
+    });
+
+    serverCache.invalidatePattern("members:");
+    revalidatePath("/members");
+    revalidatePath(`/members/${targetMemberId}`);
+    revalidatePath(`/members/${sourceMemberId}`);
+
+    return { success: true, reassignedCount: refsToUpdate.length };
+  } catch (error) {
+    console.error("mergeMembersAction error:", error);
+    return {
+      success: false,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Грешка при обединяване на профилите.",
+    };
+  }
+}
