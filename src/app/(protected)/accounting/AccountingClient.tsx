@@ -557,20 +557,8 @@ export default function AccountingClient({
   }, [trips]);
 
   const numberingIssuesCount = useMemo(() => {
-    if (trips.length === 0) return 0;
-    const orderCountsByYear = new Map<string, number>();
-    trips.forEach((t) => {
-      if (t.orderNumber) {
-        const key = `${getTripCalendarYear(t)}-${t.orderNumber}`;
-        orderCountsByYear.set(key, (orderCountsByYear.get(key) || 0) + 1);
-      }
-    });
-    return trips.filter((t) => {
-      if (!t.orderNumber) return true;
-      const key = `${getTripCalendarYear(t)}-${t.orderNumber}`;
-      return (orderCountsByYear.get(key) || 0) > 1;
-    }).length;
-  }, [trips]);
+    return chronologicalPreview.filter((item) => item.changed).length;
+  }, [chronologicalPreview]);
 
   const handleStatusChange = async (
     trip: BusinessTrip,
@@ -1374,10 +1362,10 @@ export default function AccountingClient({
               size="sm"
               onClick={handleRenumberAllChronologically}
               className="col-span-2 h-8 justify-center gap-1.5 rounded-lg border-amber-300 bg-amber-50/80 px-2.5 text-xs font-semibold text-amber-800 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300 dark:hover:bg-amber-950/70 sm:col-span-1"
-              title="Има командировки без номер или с дублиран номер на заповед. Кликнете за преглед и преномериране."
+              title="Има командировки без номер, с дублиран или хронологично разместен номер. Кликнете за преглед и преномериране."
             >
               <AlertTriangle className="size-3.5 shrink-0" />
-              <span>{numberingIssuesCount} без/дубл. №</span>
+              <span>{numberingIssuesCount} за преномериране</span>
             </Button>
           )}
           {(() => {
