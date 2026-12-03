@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, Eye, Loader2, Pencil } from "lucide-react";
+import { CalendarClock, Download, Eye, Loader2, Pencil } from "lucide-react";
 import Link from "next/link";
 import React, { useState } from "react";
 import { toast } from "sonner";
@@ -139,6 +139,22 @@ export function TripReportView() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={isLocked}
+            onClick={() => openDialog("statement")}
+            className="rounded-xl border-amber-300 bg-amber-50/70 text-xs font-semibold text-amber-900 hover:bg-amber-100 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200"
+            title={
+              isLocked
+                ? "Командировката е заключена. Отключете я за корекции."
+                : "Отчетете реалните дни, нощувки и ранно прибиране (за Доклада и Констативния протокол)"
+            }
+          >
+            <CalendarClock className="mr-1.5 size-3.5" />
+            Реални дни / нощувки
+          </Button>
+
           <Button
             variant="outline"
             size="sm"

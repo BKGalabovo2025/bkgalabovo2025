@@ -43,7 +43,7 @@ const FIELD_HINT: Record<FieldKey, string> = {
   event: "събитие / турнир / тренировъчен процес",
 };
 
-const MULTILINE: FieldKey[] = ["event"];
+const MULTILINE: FieldKey[] = ["school", "event"];
 
 const todayIso = () => new Date().toISOString().slice(0, 10);
 
@@ -123,9 +123,11 @@ export const SchoolLetterPrint = ({
     if (!ev) return;
     const fromStr = formatSofiaDateFromIso(ev.startDate);
     const toStr = formatSofiaDateFromIso(ev.endDate) || fromStr;
-    const eventLabel = ev.location?.trim()
-      ? `${ev.title} (${ev.location.trim()})`
-      : ev.title;
+    const loc = ev.location?.trim();
+    const eventLabel =
+      loc && !ev.title.toLowerCase().includes(loc.toLowerCase())
+        ? `${ev.title} (${loc})`
+        : ev.title;
     setValues((prev) => ({
       ...prev,
       dateFrom: fromStr,
@@ -252,14 +254,23 @@ export const SchoolLetterPrint = ({
   const renderField = (key: FieldKey) => {
     const value = values[key];
     if (MULTILINE.includes(key)) {
+      const cols = key === "school" ? 36 : 64;
+      const estimatedRows = Math.max(
+        key === "event" ? 2 : 1,
+        Math.ceil((value.length || 1) / cols)
+      );
       return (
         <textarea
           value={value}
-          rows={2}
+          rows={estimatedRows}
           placeholder={FIELD_HINT[key]}
           aria-label={FIELD_HINT[key]}
           onChange={(e) => setValue(key, e.target.value)}
-          className="mt-1 block w-full resize-none border-0 border-b border-dotted border-slate-700 bg-transparent px-1 font-bold text-slate-950 outline-none placeholder:font-normal placeholder:text-slate-400 focus:bg-amber-50 print:border-slate-800 print:placeholder:text-transparent"
+          className={
+            key === "school"
+              ? "block w-full resize-none border-0 border-b border-dotted border-slate-700 bg-transparent p-0.5 text-left font-bold leading-snug text-slate-950 outline-none placeholder:font-normal placeholder:text-slate-400 focus:bg-amber-50 print:border-slate-800 print:placeholder:text-transparent"
+              : "mt-1 block w-full resize-none border-0 border-b border-dotted border-slate-700 bg-transparent px-1 font-bold text-slate-950 outline-none placeholder:font-normal placeholder:text-slate-400 focus:bg-amber-50 print:border-slate-800 print:placeholder:text-transparent"
+          }
         />
       );
     }
@@ -276,10 +287,25 @@ export const SchoolLetterPrint = ({
     );
   };
 
-  // Filter out the initial addressee lines from generic line rendering to show them in a dedicated block
-  const bodyLines = lines.filter(
-    (l) => !l.includes("До ДИРЕКТОРА") && !l.includes("{{school}}")
-  );
+  // Filter out addressee lines, placeholder rule lines, and legacy footer signature lines
+  // because SchoolLetterPrint renders dedicated addressee and signature blocks.
+  const bodyLines = lines.filter((l) => {
+    const trimmed = l.trim();
+    if (!trimmed) return false;
+    if (trimmed.includes("До ДИРЕКТОРА") || trimmed.includes("{{school}}")) {
+      return false;
+    }
+    if (/^[\s_–—-]+$/u.test(trimmed)) {
+      return false;
+    }
+    if (/^гр\.\s*Гълъбово$/iu.test(trimmed)) {
+      return false;
+    }
+    if (/^председател\s*:/iu.test(trimmed)) {
+      return false;
+    }
+    return true;
+  });
 
   const renderBodyLine = (line: string, idx: number) => {
     if (!line.trim()) return <div key={idx} className="h-2" />;
@@ -308,7 +334,13 @@ export const SchoolLetterPrint = ({
       >
         {parts.map((part, i) => {
           const match = part.match(/^\{\{(\w+)\}\}$/);
-          if (!match) return <span key={i}>{part}</span>;
+          if (!match) {
+            const prevPart = i > 0 ? parts[i - 1] : "";
+            if (prevPart === "{{event}}" && part.trim() === ".") {
+              return null;
+            }
+            return <span key={i}>{part}</span>;
+          }
           const key = match[1] as FieldKey;
           return key in values ? (
             <span key={i}>{renderField(key)}</span>
@@ -358,20 +390,49 @@ export const SchoolLetterPrint = ({
                   ? "Няма налични събития в графика"
                   : "— Изберете събитие от графика за автоматично попълване —"}
               </option>
-              {scheduleEvents.map((ev) => {
-                const isParticipant =
-                  (Array.isArray(ev.attendeeMemberIds) &&
-                    ev.attendeeMemberIds.includes(memberId)) ||
-                  (Array.isArray(ev.attendees) &&
-                    ev.attendees.some((a) => a.memberId === memberId));
-                const dateLabel = formatSofiaDateFromIso(ev.startDate);
-                return (
-                  <option key={ev.id} value={ev.id}>
-                    {isParticipant ? "✓ " : ""}[{dateLabel}] {ev.title}
-                    {ev.location ? ` — ${ev.location}` : ""}
-                  </option>
-                );
-              })}
+              {scheduleEvents.filter((ev) => ev.type !== "training").length >
+                0 && (
+                <optgroup label="Състезания, лагери и събития">
+                  {scheduleEvents
+                    .filter((ev) => ev.type !== "training")
+                    .map((ev) => {
+                      const isParticipant =
+                        (Array.isArray(ev.attendeeMemberIds) &&
+                          ev.attendeeMemberIds.includes(memberId)) ||
+                        (Array.isArray(ev.attendees) &&
+                          ev.attendees.some((a) => a.memberId === memberId));
+                      const dateLabel = formatSofiaDateFromIso(ev.startDate);
+                      return (
+                        <option key={ev.id} value={ev.id}>
+                          {isParticipant ? "✓ " : ""}[{dateLabel}] {ev.title}
+                          {ev.location ? ` — ${ev.location}` : ""}
+                        </option>
+                      );
+                    })}
+                </optgroup>
+              )}
+              {scheduleEvents.filter((ev) => ev.type === "training").length >
+                0 && (
+                <optgroup label="Тренировки">
+                  {scheduleEvents
+                    .filter((ev) => ev.type === "training")
+                    .slice(0, 30)
+                    .map((ev) => {
+                      const isParticipant =
+                        (Array.isArray(ev.attendeeMemberIds) &&
+                          ev.attendeeMemberIds.includes(memberId)) ||
+                        (Array.isArray(ev.attendees) &&
+                          ev.attendees.some((a) => a.memberId === memberId));
+                      const dateLabel = formatSofiaDateFromIso(ev.startDate);
+                      return (
+                        <option key={ev.id} value={ev.id}>
+                          {isParticipant ? "✓ " : ""}[{dateLabel}] {ev.title}
+                          {ev.location ? ` — ${ev.location}` : ""}
+                        </option>
+                      );
+                    })}
+                </optgroup>
+              )}
             </select>
           </div>
           <p>
@@ -404,9 +465,7 @@ export const SchoolLetterPrint = ({
           <p className="font-bold tracking-wider text-slate-950 text-[10.5pt] uppercase">
             ДО ДИРЕКТОРА НА
           </p>
-          <div className="border-b border-dotted border-slate-600 pb-0.5 font-bold">
-            {renderField("school")}
-          </div>
+          <div className="font-bold">{renderField("school")}</div>
           <p className="text-[8.5pt] text-slate-500 italic">
             / наименование на учебното заведение /
           </p>

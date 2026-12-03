@@ -637,10 +637,11 @@ export function TripStatementEditDialog({
             </div>
             <div className="min-w-0">
               <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
-                Редактиране на Ведомост и Нощувки
+                Отчитане на реални дни, нощувки и ранно прибиране
               </DialogTitle>
               <DialogDescription className="truncate text-xs text-zinc-500 dark:text-zinc-400">
-                Коригирайте реалните дни и нощи на участниците
+                Обновява Доклада, Констативния протокол и Пътния лист
+                (първоначалната Ведомост остава по Решението)
               </DialogDescription>
             </div>
           </div>
