@@ -12,7 +12,7 @@ import {
   ensureAdminFromSession,
   ensureAdminWithSite,
 } from "@/lib/auth-utils";
-import { getAdminDb, getAdminStorage } from "@/lib/firebase-admin";
+import { getAdminDb } from "@/lib/firebase-admin";
 import { getBackupDb } from "@/lib/firebase-admin-backup";
 import { serializeFirestoreData } from "@/lib/serialize-utils";
 import { serverCache } from "@/lib/server-cache";
@@ -937,27 +937,21 @@ export async function uploadAdminMedicalCertificateAction(input: {
       return { success: false, error: "Членът не е намерен." };
     }
 
-    let fileUrl = input.fileBase64;
-    try {
-      const storage = getAdminStorage();
-      const bucket = storage.bucket();
-      const [header, base64Data] = input.fileBase64.split(",");
-      if (base64Data) {
-        const mimeType = header?.match(/:(.*?);/)?.[1] || "image/jpeg";
-        const ext = mimeType.includes("pdf") ? "pdf" : "jpg";
-        const filename = `medical-certificates/${input.memberId}_${Date.now()}.${ext}`;
-        const file = bucket.file(filename);
-        await file.save(Buffer.from(base64Data, "base64"), {
-          contentType: mimeType,
-          public: true,
-          metadata: { cacheControl: "public, max-age=31536000" },
-        });
-        fileUrl = `https://storage.googleapis.com/${bucket.name}/${filename}`;
-      }
-    } catch (storageErr) {
-      console.warn("Storage upload fallback to base64:", storageErr);
-      fileUrl = input.fileBase64;
-    }
+    const memberData = memberDoc.data() || {};
+    const memberSiteId =
+      typeof memberData.siteId === "string" && memberData.siteId
+        ? memberData.siteId
+        : "bkgalabovo";
+    await ensureAdminWithSite(input.idToken, memberSiteId);
+
+    const { savePrivateMedicalCertificate } =
+      await import("@/lib/medical-upload");
+    const fileUrl = await savePrivateMedicalCertificate({
+      siteId: memberSiteId,
+      memberId: input.memberId,
+      fileBase64: input.fileBase64,
+      fileName: input.fileName,
+    });
 
     const now = new Date().toISOString();
     await memberRef.update({

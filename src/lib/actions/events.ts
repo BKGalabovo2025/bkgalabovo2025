@@ -5,7 +5,7 @@ import { getYear } from "date-fns";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
-import { ensureAdmin } from "@/lib/auth-utils";
+import { ensureAdmin, ensureAdminWithSite } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { serverCache } from "@/lib/server-cache";
 import { Attendee } from "@/types";
@@ -450,14 +450,16 @@ export async function createEventAction(
   eventData: Record<string, unknown>
 ) {
   try {
-    await ensureAdmin(idToken);
     const parsed = EventPayloadSchema.safeParse(eventData);
     if (!parsed.success) {
       return { success: false, message: "Невалидни данни за събитие." };
     }
+    const targetSiteId = parsed.data.siteId || "bkgalabovo";
+    await ensureAdminWithSite(idToken, targetSiteId);
     const db = getAdminDb();
     const ref = await db.collection("events").add({
       ...parsed.data,
+      siteId: targetSiteId,
       createdAt: new Date().toISOString(),
     });
     invalidateClubScheduleCaches();
@@ -481,20 +483,26 @@ export async function updateEventAction(
   eventData: Record<string, unknown>
 ) {
   try {
-    await ensureAdmin(idToken);
     const idParsed = z.string().min(1).max(128).safeParse(eventId);
     const parsed = EventPayloadSchema.partial().safeParse(eventData);
     if (!idParsed.success || !parsed.success) {
       return { success: false, message: "Невалидни данни за обновяване." };
     }
     const db = getAdminDb();
-    await db
-      .collection("events")
-      .doc(idParsed.data)
-      .update({
-        ...parsed.data,
-        updatedAt: new Date().toISOString(),
-      });
+    const eventRef = db.collection("events").doc(idParsed.data);
+    const eventSnap = await eventRef.get();
+    if (!eventSnap.exists) {
+      return { success: false, message: "Събитието не е намерено." };
+    }
+    const eventSiteId =
+      typeof eventSnap.data()?.siteId === "string" && eventSnap.data()?.siteId
+        ? (eventSnap.data()!.siteId as string)
+        : "bkgalabovo";
+    await ensureAdminWithSite(idToken, eventSiteId);
+    await eventRef.update({
+      ...parsed.data,
+      updatedAt: new Date().toISOString(),
+    });
     invalidateClubScheduleCaches();
     return { success: true, message: "Събитието е обновено успешно." };
   } catch (err) {
@@ -505,8 +513,17 @@ export async function updateEventAction(
 
 export async function deleteEventAction(idToken: string, eventId: string) {
   try {
-    await ensureAdmin(idToken);
     const db = getAdminDb();
+    const eventRef = db.collection("events").doc(eventId);
+    const eventSnap = await eventRef.get();
+    if (!eventSnap.exists) {
+      return { success: false, message: "Събитието не е намерено." };
+    }
+    const eventSiteId =
+      typeof eventSnap.data()?.siteId === "string" && eventSnap.data()?.siteId
+        ? (eventSnap.data()!.siteId as string)
+        : "bkgalabovo";
+    await ensureAdminWithSite(idToken, eventSiteId);
 
     // Проверка за обвързана командировка в модул „Счетоводство“
     const linkedTripsSnap = await db

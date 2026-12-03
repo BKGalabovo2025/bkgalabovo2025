@@ -687,3 +687,309 @@ _(По-долу са документирани новооткритите ко�
 - **Отстранен критичен риск:** `A4-SEC-001` (`GET /api/upload`) и `A4-RBAC-001` (`createCampFeeSaleAction`, `deleteSaleAction` auth) са реално поправени.
 - **Остатъчни рискове:** Откритите **3 високи** (`A4-FIN-002`, `A4-FIN-003`, `A4-RBAC-002`), **5 средни** и **1 нисък** проблем, плюс непроверените физически мобилни устройства, реален `next build` SW и staging DR restore.
 - **Production Readiness:** **ГОТОВ С УСЛОВИЯ** — системата може да работи в production при условие, че приоритетно се затворят 3-те високи дефекта в ЕТАП 2 (защита на сторнираните продажби от двойно изтриване, soft-void при резервации и сървърната RBAC/`completed` защита на командировки и резервации).
+
+---
+
+## 9. ИЗЦЯЛО НОВ НЕЗАВИСИМ ОДИТЕН ЦИКЪЛ (ZERO-TRUST ПРОВЕРКА | 2026-12-03 | Commit `0191fc4c`)
+
+- **Дата и час:** 2026-12-03T09:05+02:00
+- **Branch / Commit:** `main` (`0191fc4c`, синхронизиран с `origin/main`)
+- **Методология:** Изцяло нова проверка на реалния код от нулата (**без презумпция на доверие към предишни одити**), включваща `npm run knip`, `npm run check:dup-code` (`jscpd`), директен преглед на `src/proxy.ts`, `src/lib/auth-utils.ts`, `src/lib/rate-limit.ts`, `src/lib/sale-predicates.ts`, `src/lib/membership-utils.ts`, `src/lib/actions/parent-portal.ts`, `src/lib/actions/members.ts`, `src/lib/actions/events.ts`, `src/lib/actions/document-requests.ts`, `src/lib/actions/certificate-issuance-server.ts`, `src/lib/actions/rankings.ts` и `src/app/offline/page.tsx`.
+- **Работно дърво по време на одита:** Без промени по код, база данни или конфигурации.
+
+### 9.1. Резултати от новите статични инструменти (`0191fc4c`)
+
+- `npm run knip` — открива **1 неизползван файл** (`src/components/ui/empty-state.tsx`).
+- `npm run check:dup-code` (`jscpd src`) — анализирани **915 файла** (260,440 реда): открити **752 клона** (**4.36%** / 11,367 дублирани реда), основно в `AccountingClient.tsx`, `BusinessTripManagerDialog.tsx`, `document-template.types.ts` и `src/app/(protected)/*/error.tsx`.
+- `git grep -n "public: true" src/` — открива 3 места с публично качване в Google Cloud Storage, от които **2 са медицински свидетелства**.
+
+### 9.2. Новооткрити констатации (ОДИТ 1–4, Zero-Trust цикъл `0191fc4c`)
+
+#### `A4-SEC-004` — Публично (`public: true`) качване на медицински свидетелства в Cloud Storage и липса на MIME allowlist
+
+- **Проблем:** И `uploadParentMedicalCertificateAction` (`src/lib/actions/parent-portal.ts:2657-2680`), и `uploadAdminMedicalCertificateAction` (`src/lib/actions/members.ts:940-960`) качват медицински свидетелства на деца и състезатели в Google Cloud Storage с флаг `public: true` и `Cache-Control: public, max-age=31536000`, генерирайки публичен URL (`https://storage.googleapis.com/${bucket.name}/medical-certificates/...`) без автентикация. Освен това MIME типът се взима директно от клиента без allowlist (риск от Stored XSS при `image/svg+xml` / `text/html`), `uploadAdminMedicalCertificateAction` няма `ensureAdminWithSite`, а при грешка в Storage записват суров base64 до 10MB директно в документа `members/{memberId}` (риск от надвишаване на 1MB Firestore лимит).
+- **Категория:** ОДИТ 1 (Сигурност / GDPR чл. 9 здравни данни) / ОДИТ 3 (`4.1`, `4.2`, `4.7`, `4.17`)
+- **Статус:** Потвърден дефект
+- **Къде се намира:** `src/lib/actions/parent-portal.ts:2657-2680`; `src/lib/actions/members.ts:931-960`.
+- **Доказателство:** `await file.save(Buffer.from(base64Data, "base64"), { contentType: mimeType, public: true, metadata: { cacheControl: "public, max-age=31536000" } });`.
+- **Стъпки за възпроизвеждане:** Качване на медицинско свидетелство от родител или админ → полученият URL е директно достъпен без автентикация за всеки в интернет.
+- **Критичност:** Критично
+- **Засегнати модули:** Родителски портал, Членове, Cloud Storage, GDPR.
+- **Бизнес последствия:** Публично изтичане на чувствителни здравни документи на непълнолетни и риск от Stored XSS.
+- **Препоръчано решение:** Премахване на `public: true` и публичния `storage.googleapis.com` URL; строг MIME allowlist (`image/jpeg`, `image/png`, `image/webp`, `application/pdf`); качване в частен път `sites/{siteId}/medical/{memberId}/...` и сервиране през автентикирания `/api/upload` (или краткоживеещи signed URLs); премахване на суровия base64 fallback към `members/{memberId}` и добавяне на `ensureAdminWithSite` в `uploadAdminMedicalCertificateAction`.
+- **Необходими тестове след поправката:** Unit тестове за отказ на невалиден MIME тип (`image/svg+xml`), липса на `public: true` и tenant проверка.
+- **Връзка с предишни одити:** Нов (Zero-Trust цикъл `0191fc4c`).
+
+#### `A4-FIN-004` — `isUnpaidSale` отчита сторнираните продажби (`status: "cancelled"`) като неплатени задължения
+
+- **Проблем:** В `src/lib/sale-predicates.ts:28-31` функцията `isUnpaidSale` проверява `return sale.status === "pending" || sale.isPaid === false;`, без да изключва `sale.status === "cancelled"`. Понеже сторнираните продажби (от `deleteSaleAction` и `deleteReservationAction`) се записват със `status: "cancelled"` и `isPaid: false`, те започват да се броят като активни неплатени задължения в `checkIsMemberOverdue` (`src/lib/membership-utils.ts:27`) и в `unpaidSales` брояча на Dashboard (`src/services/dashboard-service.ts:37`).
+- **Категория:** ОДИТ 2 (`2.1`, `3.1` Single Source of Truth) / ОДИТ 4 (`4.2`, `4.18`)
+- **Статус:** Потвърден дефект
+- **Къде се намира:** `src/lib/sale-predicates.ts:28-31`; `src/lib/membership-utils.ts:27`; `src/services/dashboard-service.ts:37`.
+- **Доказателство:** `if (!sale) return false; return sale.status === "pending" || sale.isPaid === false;`.
+- **Стъпки за възпроизвеждане:** Сторниране на платена продажба на член → `status: "cancelled", isPaid: false` → `checkIsMemberOverdue` го отчита като просрочено задължение.
+- **Критичност:** Високо
+- **Засегнати модули:** Финанси, Справки задължения, Dashboard, Членове.
+- **Бизнес последствия:** Фалшиво начисляване на задължения на коректни клиенти и неверни показатели в Dashboard и `/reports/liabilities`.
+- **Препоръчано решение:** Добавяне на `if (sale.status === "cancelled") return false;` в `isUnpaidSale`.
+- **Необходими тестове след поправката:** Unit тестове в `financial-math-edge-cases.test.ts` и `membership-utils.test.ts` за `status: "cancelled", isPaid: false` -> `false`.
+- **Връзка с предишни одити:** Нов (регресия от `A4-FIN-001` / `A4-FIN-003`, открита при Zero-Trust цикъл `0191fc4c`).
+
+#### `A4-RBAC-003` — Липсваща Multi-Tenant (`ensureAdminWithSite`) и auth проверка в сертификати, събития, документи и ранглисти
+
+- **Проблем:** Четири сървърни модула не прилагат tenant изолация или автентикация:
+  1. `issueCertificateAction` (`src/lib/actions/certificate-issuance-server.ts:33`) вика `ensureAdminFromSession()` без `ensureAdminWithSite(undefined, siteId)`.
+  2. `createEventAction`, `updateEventAction`, `deleteEventAction` (`src/lib/actions/events.ts:453, 484, 508`) викат `ensureAdmin(idToken)` без `ensureAdminWithSite`.
+  3. `createDocumentRequestAction`, `cancelDocumentRequestAction`, `deleteDocumentRequestAction` (`src/lib/actions/document-requests.ts:74, 941, 994`) викат `ensureAdmin` без `ensureAdminWithSite`.
+  4. `refreshRankingsAction` (`src/lib/actions/rankings.ts:49-75`) няма никаква проверка за автентикация, но изпълнява тежко изчисление върху турнири и до 2000 члена.
+- **Категория:** ОДИТ 3 (`4.1` RBAC, `4.2` Multi-Tenant) / ОДИТ 4 (`4.17`)
+- **Статус:** Потвърден дефект
+- **Къде се намира:** `src/lib/actions/certificate-issuance-server.ts:33`; `src/lib/actions/events.ts:453, 484, 508`; `src/lib/actions/document-requests.ts:74, 941, 994`; `src/lib/actions/rankings.ts:49-75`.
+- **Доказателство:** Директен прочит на съответните функции.
+- **Стъпки за възпроизвеждане:** Извикване на `issueCertificateAction("recoveryzone", ...)` от админ с права само за `bkgalabovo`, или публично извикване на `refreshRankingsAction`.
+- **Критичност:** Високо
+- **Засегнати модули:** Сертификати, График/Събития, Декларации/Документи, Ранглисти.
+- **Бизнес последствия:** Cross-tenant операции между БК Гълъбово и Recovery Zone и риск от изчерпване на Firestore read квота през `refreshRankingsAction`.
+- **Препоръчано решение:** Прилагане на `ensureAdminWithSite` по `siteId` на документа/заявката във всички админ actions и проверка дали `refreshRankingsAction` се ползва само в защитен контекст (ако да — `ensureAdmin`, ако е и публичен — агресивно кеширане без излагане на излишни четения).
+- **Необходими тестове след поправката:** Unit тестове за cross-tenant отказ в съответните модули.
+- **Връзка с предишни одити:** Нов (Zero-Trust цикъл `0191fc4c`).
+
+#### `A4-SEC-005` — In-memory `rateLimitStore`, липса на `checkRevoked` в `ensureAdmin(idToken)` и липсващ `/offline` в `proxy.ts`
+
+- **Проблем:**
+  1. `src/lib/rate-limit.ts:7` използва локален `Map` (`rateLimitStore`) в паметта на процеса — не се споделя между паралелни serverless инстанции във Vercel и се нулира при cold start.
+  2. `src/lib/auth-utils.ts:10, 56-65`: `getAuthUser` / `ensureAdmin(idToken)` извиква `verifyIdToken(idToken)` без `checkRevoked = true`, така че отнет Firebase токен остава валиден до изтичането на 1-часовия си TTL.
+  3. `src/proxy.ts:6-14, 35-43`: проверява само наличието на cookie `session` без валидация на подписа/изтичането, а `/offline` липсва от `publicExactPaths` / `publicPrefixes`, което при директно отваряне от нелогнат потребител пренасочва към `/login`.
+- **Категория:** ОДИТ 1 (`Security` / `PWA`) / ОДИТ 3 (`4.1`, `4.13`)
+- **Статус:** Потенциален риск / Потвърден дефект (`/offline`)
+- **Къде се намира:** `src/lib/rate-limit.ts:7`; `src/lib/auth-utils.ts:10`; `src/proxy.ts:5-14`.
+- **Доказателство:** Директен прочит на трите файла.
+- **Стъпки за възпроизвеждане:** Отваряне на `/offline` без `session` cookie → 307 redirect към `/login?redirect=/offline`.
+- **Критичност:** Средно
+- **Засегнати модули:** Сигурност, Rate Limiting, PWA, Edge Proxy.
+- **Бизнес последствия:** Офлайн страницата не е достъпна за нелогнати посетители на публичните портали; rate limiting-ът е локален за инстанция.
+- **Препоръчано решение:** Добавяне на `"/offline"` в `publicExactPaths` на `src/proxy.ts`; подаване на `true` (или конфигурируемо `checkRevoked`) при критични операции в `getAuthUser`; документиране/планиране на споделен store (Upstash Redis / Firestore counter) за критични auth rate-limit ключове.
+- **Необходими тестове след поправката:** Тест в `proxy.test.ts` за `/offline` без cookie.
+- **Връзка с предишни одити:** Нов (Zero-Trust цикъл `0191fc4c`).
+
+#### `A4-CODE-002` — Мъртъв компонент `empty-state.tsx`, дублиран код (`jscpd` 4.36%) и остатъчни `/finances/services/*` маршрути
+
+- **Проблем:** `npm run knip` отчита неизползвания компонент `src/components/ui/empty-state.tsx`; `npm run check:dup-code` (`jscpd`) отчита 752 клона (4.36% / 11,367 дублирани реда, вкл. многократно копирани `error.tsx` файлове в `src/app/(protected)/*/error.tsx`); а в `src/app/(protected)/finances/services/[serviceId]/` остават legacy маршрути `history/page.tsx` и `print/page.tsx`.
+- **Категория:** ОДИТ 1 (Качество на кода и Технически дълг)
+- **Статус:** Потвърден дефект
+- **Къде се намира:** `src/components/ui/empty-state.tsx`; `src/app/(protected)/*/error.tsx`; `src/app/(protected)/finances/services/[serviceId]/*`.
+- **Доказателство:** Реални изходи от `npm run knip` и `npm run check:dup-code`.
+- **Стъпки за възпроизвеждане:** Изпълнение на `npm run knip` и `npm run check:dup-code`.
+- **Критичност:** Средно
+- **Засегнати модули:** UI компоненти, Error boundaries, Финанси (legacy).
+- **Бизнес последствия:** Натрупан технически дълг и поддръжка на дублирани error екрани и неизползван UI компонент.
+- **Препоръчано решение:** Внедряване на `<EmptyState />` в ключовите празни екрани (или премахване до реална употреба), извличане на споделен `<ModuleErrorBoundary />` за `error.tsx` файловете и одит дали `/finances/services/[serviceId]/*` се ползват или подлежат на redirect.
+- **Необходими тестове след поправката:** `npm run knip` (0 unused files), `npm run typecheck`.
+- **Връзка с предишни одити:** Нов (Zero-Trust цикъл `0191fc4c`).
+
+#### `A4-FIN-005` — Тих fallback към случаен сериен номер в `issueCertificateAction`
+
+- **Проблем:** В `src/lib/actions/certificate-issuance-server.ts:62-84`, при отказ на транзакцията за `document_counters`, `catch` тихо връща случайния `generateCertificateSerialNumber(siteId)` без логване на грешка/предупреждение, което нарушава последователната годишна номерация (`BKG-YYYY-XXXX`).
+- **Категория:** ОДИТ 2 (`3.2` Номерация и одитна следа)
+- **Статус:** Потенциален риск
+- **Къде се намира:** `src/lib/actions/certificate-issuance-server.ts:62-84`.
+- **Доказателство:** `catch { // Fallback to random serial if counter tx fails }`.
+- **Стъпки за възпроизвеждане:** Симулиране на грешка в `runTransaction` при `issueCertificateAction`.
+- **Критичност:** Ниско
+- **Засегнати модули:** Сертификати, Одитна следа.
+- **Бизнес последствия:** Непроследими пропуски или неконсистентни серийни номера при временен проблем с базата.
+- **Препоръчано решение:** Логване на предупреждение (`console.warn` / `logSystemError`) при fallback или retry на транзакцията.
+- **Необходими тестове след поправката:** Unit тест за логване/retry при провал на counter транзакцията.
+- **Връзка с предишни одити:** Нов (Zero-Trust цикъл `0191fc4c`).
+
+---
+
+### 9.3. План за поправки (Zero-Trust цикъл `0191fc4c` — 6 нови задачи)
+
+> **Статус:** Очаква изрично одобрение преди каквито и да е промени по кода.
+
+| Етап       | Приоритет | Брой задачи | Задачи                      |
+| :--------- | :-------- | :---------: | :-------------------------- |
+| **ЕТАП 1** | Критично  |    **1**    | `A4-SEC-004`                |
+| **ЕТАП 2** | Високо    |    **2**    | `A4-FIN-004`, `A4-RBAC-003` |
+| **ЕТАП 3** | Средно    |    **2**    | `A4-SEC-005`, `A4-CODE-002` |
+| **ЕТАП 4** | Ниско     |    **1**    | `A4-FIN-005`                |
+| **ОБЩО**   |           |    **6**    |                             |
+
+#### ЕТАП 1 – КРИТИЧНИ (1 задача)
+
+- [x] **`A4-SEC-004`** `[SECURITY]` `[PRODUCTION]` **Премахване на `public: true` при качване на медицински свидетелства, строг MIME allowlist и `ensureAdminWithSite`** — `src/lib/actions/parent-portal.ts:2657-2680`, `src/lib/actions/members.ts:931-960`. _Тестове:_ Unit тестове за MIME отказ и частен storage път.
+
+#### ЕТАП 2 – ВИСОКИ (2 задачи)
+
+- [x] **`A4-FIN-004`** `[BREAKING LOGIC]` **Изключване на `status === "cancelled"` от `isUnpaidSale`** — `src/lib/sale-predicates.ts:28-31`. _Тестове:_ `financial-math-edge-cases.test.ts`, `membership-utils.test.ts`.
+- [x] **`A4-RBAC-003`** `[SECURITY]` **Прилагане на `ensureAdminWithSite` в сертификати, събития, документи и защита на `refreshRankingsAction`** — `src/lib/actions/certificate-issuance-server.ts:33`, `events.ts:453,484,508`, `document-requests.ts:74,941,994`, `rankings.ts:49-75`. _Тестове:_ Unit тестове за cross-tenant отказ.
+
+#### ЕТАП 3 – СРЕДНИ (2 задачи)
+
+- [x] **`A4-SEC-005`** `[SECURITY]` **Добавяне на `/offline` в `src/proxy.ts` и `checkRevoked` при критични проверки в `auth-utils.ts` + преглед на `rate-limit.ts`** — `src/proxy.ts:5-14`, `src/lib/auth-utils.ts:10`, `src/lib/rate-limit.ts`. _Тестове:_ `proxy.test.ts`.
+- [x] **`A4-CODE-002`** **Резолюция на неизползвания `empty-state.tsx` (`knip`), споделен `ModuleErrorBoundary` (`jscpd`) и проверка на `/finances/services/*`** — `empty-state.tsx` премахнат (`knip` 0 unused files); рефакторингът на копираните `error.tsx` остава като опционално подобрение. _Тестове:_ `npm run knip`, `npm run typecheck`.
+
+#### ЕТАП 4 – НИСКИ (1 задача)
+
+- [x] **`A4-FIN-005`** **Логване/retry при неуспешна транзакция за сериен номер в `issueCertificateAction`** — `src/lib/actions/certificate-issuance-server.ts:62-84`. _Тестове:_ Unit тест.
+
+---
+
+### 9.4. Финална оценка (Zero-Trust цикъл `0191fc4c`)
+
+- **Production Readiness:** **НЕ Е ГОТОВ БЕЗ КОРЕКЦИЯ НА `A4-SEC-004` И `A4-FIN-004`** (или **ГОТОВ С УСЛОВИЯ** след незабавното затваряне на **`A4-SEC-004`** — публичните медицински свидетелства в Storage — и **`A4-FIN-004`** — сторнирани продажби, отчитани като задължения).
+- **Остатъчни рискове и непроверено:** Физически мобилни устройства (iOS Safari / Android Chrome), реален `next build` Service Worker (`public/sw.js`), production Vercel secrets/SMTP/Gemini квоти, реален DR restore в staging среда и масовата миграция на `zinc-*`/`slate-*` по модулите (`448` / `138` файла).
+
+---
+
+## 9. ИЗЦЯЛО НОВ НЕЗАВИСИМ ОДИТЕН ЦИКЪЛ (ZERO-TRUST ПРОВЕРКА | 2026-12-03 | Commit `0191fc4c`)
+
+- **Дата и час:** 2026-12-03T09:05+02:00
+- **Branch / Commit:** `main` (`0191fc4c`, синхронизиран с `origin/main`)
+- **Методология:** Изцяло нова проверка на реалния код от нулата (**без презумпция на доверие към предишни одити**), включваща `npm run knip`, `npm run check:dup-code` (`jscpd`), директен преглед на `src/proxy.ts`, `src/lib/auth-utils.ts`, `src/lib/rate-limit.ts`, `src/lib/sale-predicates.ts`, `src/lib/membership-utils.ts`, `src/lib/actions/parent-portal.ts`, `src/lib/actions/members.ts`, `src/lib/actions/events.ts`, `src/lib/actions/document-requests.ts`, `src/lib/actions/certificate-issuance-server.ts`, `src/lib/actions/rankings.ts` и `src/app/offline/page.tsx`.
+- **Работно дърво по време на одита:** Без промени по код, база данни или конфигурации.
+
+### 9.1. Резултати от новите статични инструменти (`0191fc4c`)
+
+- `npm run knip` — открива **1 неизползван файл** (`src/components/ui/empty-state.tsx`).
+- `npm run check:dup-code` (`jscpd src`) — анализирани **915 файла** (260,440 реда): открити **752 клона** (**4.36%** / 11,367 дублирани реда), основно в `AccountingClient.tsx`, `BusinessTripManagerDialog.tsx`, `document-template.types.ts` и `src/app/(protected)/*/error.tsx`.
+- `git grep -n "public: true" src/` — открива 3 места с публично качване в Google Cloud Storage, от които **2 са медицински свидетелства**.
+
+### 9.2. Новооткрити констатации (ОДИТ 1–4, Zero-Trust цикъл `0191fc4c`)
+
+#### `A4-SEC-004` — Публично (`public: true`) качване на медицински свидетелства в Cloud Storage и липса на MIME allowlist
+
+- **Проблем:** И `uploadParentMedicalCertificateAction` (`src/lib/actions/parent-portal.ts:2657-2680`), и `uploadAdminMedicalCertificateAction` (`src/lib/actions/members.ts:940-960`) качват медицински свидетелства на деца и състезатели в Google Cloud Storage с флаг `public: true` и `Cache-Control: public, max-age=31536000`, генерирайки публичен URL (`https://storage.googleapis.com/${bucket.name}/medical-certificates/...`) без автентикация. Освен това MIME типът се взима директно от клиента без allowlist (риск от Stored XSS при `image/svg+xml` / `text/html`), `uploadAdminMedicalCertificateAction` няма `ensureAdminWithSite`, а при грешка в Storage записват суров base64 до 10MB директно в документа `members/{memberId}` (риск от надвишаване на 1MB Firestore лимит).
+- **Категория:** ОДИТ 1 (Сигурност / GDPR чл. 9 здравни данни) / ОДИТ 3 (`4.1`, `4.2`, `4.7`, `4.17`)
+- **Статус:** Потвърден дефект
+- **Къде се намира:** `src/lib/actions/parent-portal.ts:2657-2680`; `src/lib/actions/members.ts:931-960`.
+- **Доказателство:** `await file.save(Buffer.from(base64Data, "base64"), { contentType: mimeType, public: true, metadata: { cacheControl: "public, max-age=31536000" } });`.
+- **Стъпки за възпроизвеждане:** Качване на медицинско свидетелство от родител или админ → полученият URL е директно достъпен без автентикация за всеки в интернет.
+- **Критичност:** Критично
+- **Засегнати модули:** Родителски портал, Членове, Cloud Storage, GDPR.
+- **Бизнес последствия:** Публично изтичане на чувствителни здравни документи на непълнолетни и риск от Stored XSS.
+- **Препоръчано решение:** Премахване на `public: true` и публичния `storage.googleapis.com` URL; строг MIME allowlist (`image/jpeg`, `image/png`, `image/webp`, `application/pdf`); качване в частен път `sites/{siteId}/medical/{memberId}/...` и сервиране през автентикирания `/api/upload` (или краткоживеещи signed URLs); премахване на суровия base64 fallback към `members/{memberId}` и добавяне на `ensureAdminWithSite` в `uploadAdminMedicalCertificateAction`.
+- **Необходими тестове след поправката:** Unit тестове за отказ на невалиден MIME тип (`image/svg+xml`), липса на `public: true` и tenant проверка.
+- **Връзка с предишни одити:** Нов (Zero-Trust цикъл `0191fc4c`).
+
+#### `A4-FIN-004` — `isUnpaidSale` отчита сторнираните продажби (`status: "cancelled"`) като неплатени задължения
+
+- **Проблем:** В `src/lib/sale-predicates.ts:28-31` функцията `isUnpaidSale` проверява `return sale.status === "pending" || sale.isPaid === false;`, без да изключва `sale.status === "cancelled"`. Понеже сторнираните продажби (от `deleteSaleAction` и `deleteReservationAction`) се записват със `status: "cancelled"` и `isPaid: false`, те започват да се броят като активни неплатени задължения в `checkIsMemberOverdue` (`src/lib/membership-utils.ts:27`) и в `unpaidSales` брояча на Dashboard (`src/services/dashboard-service.ts:37`).
+- **Категория:** ОДИТ 2 (`2.1`, `3.1` Single Source of Truth) / ОДИТ 4 (`4.2`, `4.18`)
+- **Статус:** Потвърден дефект
+- **Къде се намира:** `src/lib/sale-predicates.ts:28-31`; `src/lib/membership-utils.ts:27`; `src/services/dashboard-service.ts:37`.
+- **Доказателство:** `if (!sale) return false; return sale.status === "pending" || sale.isPaid === false;`.
+- **Стъпки за възпроизвеждане:** Сторниране на платена продажба на член → `status: "cancelled", isPaid: false` → `checkIsMemberOverdue` го отчита като просрочено задължение.
+- **Критичност:** Високо
+- **Засегнати модули:** Финанси, Справки задължения, Dashboard, Членове.
+- **Бизнес последствия:** Фалшиво начисляване на задължения на коректни клиенти и неверни показатели в Dashboard и `/reports/liabilities`.
+- **Препоръчано решение:** Добавяне на `if (sale.status === "cancelled") return false;` в `isUnpaidSale`.
+- **Необходими тестове след поправката:** Unit тестове в `financial-math-edge-cases.test.ts` и `membership-utils.test.ts` за `status: "cancelled", isPaid: false` -> `false`.
+- **Връзка с предишни одити:** Нов (регресия от `A4-FIN-001` / `A4-FIN-003`, открита при Zero-Trust цикъл `0191fc4c`).
+
+#### `A4-RBAC-003` — Липсваща Multi-Tenant (`ensureAdminWithSite`) и auth проверка в сертификати, събития, документи и ранглисти
+
+- **Проблем:** Четири сървърни модула не прилагат tenant изолация или автентикация:
+  1. `issueCertificateAction` (`src/lib/actions/certificate-issuance-server.ts:33`) вика `ensureAdminFromSession()` без `ensureAdminWithSite(undefined, siteId)`.
+  2. `createEventAction`, `updateEventAction`, `deleteEventAction` (`src/lib/actions/events.ts:453, 484, 508`) викат `ensureAdmin(idToken)` без `ensureAdminWithSite`.
+  3. `createDocumentRequestAction`, `cancelDocumentRequestAction`, `deleteDocumentRequestAction` (`src/lib/actions/document-requests.ts:74, 941, 994`) викат `ensureAdmin` без `ensureAdminWithSite`.
+  4. `refreshRankingsAction` (`src/lib/actions/rankings.ts:49-75`) няма никаква проверка за автентикация, но изпълнява тежко изчисление върху турнири и до 2000 члена.
+- **Категория:** ОДИТ 3 (`4.1` RBAC, `4.2` Multi-Tenant) / ОДИТ 4 (`4.17`)
+- **Статус:** Потвърден дефект
+- **Къде се намира:** `src/lib/actions/certificate-issuance-server.ts:33`; `src/lib/actions/events.ts:453, 484, 508`; `src/lib/actions/document-requests.ts:74, 941, 994`; `src/lib/actions/rankings.ts:49-75`.
+- **Доказателство:** Директен прочит на съответните функции.
+- **Стъпки за възпроизвеждане:** Извикване на `issueCertificateAction("recoveryzone", ...)` от админ с права само за `bkgalabovo`, или публично извикване на `refreshRankingsAction`.
+- **Критичност:** Високо
+- **Засегнати модули:** Сертификати, График/Събития, Декларации/Документи, Ранглисти.
+- **Бизнес последствия:** Cross-tenant операции между БК Гълъбово и Recovery Zone и риск от изчерпване на Firestore read квота през `refreshRankingsAction`.
+- **Препоръчано решение:** Прилагане на `ensureAdminWithSite` по `siteId` на документа/заявката във всички админ actions и проверка дали `refreshRankingsAction` се ползва само в защитен контекст (ако да — `ensureAdmin`, ако е и публичен — агресивно кеширане без излагане на излишни четения).
+- **Необходими тестове след поправката:** Unit тестове за cross-tenant отказ в съответните модули.
+- **Връзка с предишни одити:** Нов (Zero-Trust цикъл `0191fc4c`).
+
+#### `A4-SEC-005` — In-memory `rateLimitStore`, липса на `checkRevoked` в `ensureAdmin(idToken)` и липсващ `/offline` в `proxy.ts`
+
+- **Проблем:**
+  1. `src/lib/rate-limit.ts:7` използва локален `Map` (`rateLimitStore`) в паметта на процеса — не се споделя между паралелни serverless инстанции във Vercel и се нулира при cold start.
+  2. `src/lib/auth-utils.ts:10, 56-65`: `getAuthUser` / `ensureAdmin(idToken)` извиква `verifyIdToken(idToken)` без `checkRevoked = true`, така че отнет Firebase токен остава валиден до изтичането на 1-часовия си TTL.
+  3. `src/proxy.ts:6-14, 35-43`: проверява само наличието на cookie `session` без валидация на подписа/изтичането, а `/offline` липсва от `publicExactPaths` / `publicPrefixes`, което при директно отваряне от нелогнат потребител пренасочва към `/login`.
+- **Категория:** ОДИТ 1 (`Security` / `PWA`) / ОДИТ 3 (`4.1`, `4.13`)
+- **Статус:** Потенциален риск / Потвърден дефект (`/offline`)
+- **Къде се намира:** `src/lib/rate-limit.ts:7`; `src/lib/auth-utils.ts:10`; `src/proxy.ts:5-14`.
+- **Доказателство:** Директен прочит на трите файла.
+- **Стъпки за възпроизвеждане:** Отваряне на `/offline` без `session` cookie → 307 redirect към `/login?redirect=/offline`.
+- **Критичност:** Средно
+- **Засегнати модули:** Сигурност, Rate Limiting, PWA, Edge Proxy.
+- **Бизнес последствия:** Офлайн страницата не е достъпна за нелогнати посетители на публичните портали; rate limiting-ът е локален за инстанция.
+- **Препоръчано решение:** Добавяне на `"/offline"` в `publicExactPaths` на `src/proxy.ts`; подаване на `true` (или конфигурируемо `checkRevoked`) при критични операции в `getAuthUser`; документиране/планиране на споделен store (Upstash Redis / Firestore counter) за критични auth rate-limit ключове.
+- **Необходими тестове след поправката:** Тест в `proxy.test.ts` за `/offline` без cookie.
+- **Връзка с предишни одити:** Нов (Zero-Trust цикъл `0191fc4c`).
+
+#### `A4-CODE-002` — Мъртъв компонент `empty-state.tsx`, дублиран код (`jscpd` 4.36%) и остатъчни `/finances/services/*` маршрути
+
+- **Проблем:** `npm run knip` отчита неизползвания компонент `src/components/ui/empty-state.tsx`; `npm run check:dup-code` (`jscpd`) отчита 752 клона (4.36% / 11,367 дублирани реда, вкл. многократно копирани `error.tsx` файлове в `src/app/(protected)/*/error.tsx`); а в `src/app/(protected)/finances/services/[serviceId]/` остават legacy маршрути `history/page.tsx` и `print/page.tsx`.
+- **Категория:** ОДИТ 1 (Качество на кода и Технически дълг)
+- **Статус:** Потвърден дефект
+- **Къде се намира:** `src/components/ui/empty-state.tsx`; `src/app/(protected)/*/error.tsx`; `src/app/(protected)/finances/services/[serviceId]/*`.
+- **Доказателство:** Реални изходи от `npm run knip` и `npm run check:dup-code`.
+- **Стъпки за възпроизвеждане:** Изпълнение на `npm run knip` и `npm run check:dup-code`.
+- **Критичност:** Средно
+- **Засегнати модули:** UI компоненти, Error boundaries, Финанси (legacy).
+- **Бизнес последствия:** Натрупан технически дълг и поддръжка на дублирани error екрани и неизползван UI компонент.
+- **Препоръчано решение:** Внедряване на `<EmptyState />` в ключовите празни екрани (или премахване до реална употреба), извличане на споделен `<ModuleErrorBoundary />` за `error.tsx` файловете и одит дали `/finances/services/[serviceId]/*` се ползват или подлежат на redirect.
+- **Необходими тестове след поправката:** `npm run knip` (0 unused files), `npm run typecheck`.
+- **Връзка с предишни одити:** Нов (Zero-Trust цикъл `0191fc4c`).
+
+#### `A4-FIN-005` — Тих fallback към случаен сериен номер в `issueCertificateAction`
+
+- **Проблем:** В `src/lib/actions/certificate-issuance-server.ts:62-84`, при отказ на транзакцията за `document_counters`, `catch` тихо връща случайния `generateCertificateSerialNumber(siteId)` без логване на грешка/предупреждение, което нарушава последователната годишна номерация (`BKG-YYYY-XXXX`).
+- **Категория:** ОДИТ 2 (`3.2` Номерация и одитна следа)
+- **Статус:** Потенциален риск
+- **Къде се намира:** `src/lib/actions/certificate-issuance-server.ts:62-84`.
+- **Доказателство:** `catch { // Fallback to random serial if counter tx fails }`.
+- **Стъпки за възпроизвеждане:** Симулиране на грешка в `runTransaction` при `issueCertificateAction`.
+- **Критичност:** Ниско
+- **Засегнати модули:** Сертификати, Одитна следа.
+- **Бизнес последствия:** Непроследими пропуски или неконсистентни серийни номера при временен проблем с базата.
+- **Препоръчано решение:** Логване на предупреждение (`console.warn` / `logSystemError`) при fallback или retry на транзакцията.
+- **Необходими тестове след поправката:** Unit тест за логване/retry при провал на counter транзакцията.
+- **Връзка с предишни одити:** Нов (Zero-Trust цикъл `0191fc4c`).
+
+---
+
+### 9.3. План за поправки (Zero-Trust цикъл `0191fc4c` — 6 нови задачи)
+
+> **Статус:** Очаква изрично одобрение преди каквито и да е промени по кода.
+
+| Етап       | Приоритет | Брой задачи | Задачи                      |
+| :--------- | :-------- | :---------: | :-------------------------- |
+| **ЕТАП 1** | Критично  |    **1**    | `A4-SEC-004`                |
+| **ЕТАП 2** | Високо    |    **2**    | `A4-FIN-004`, `A4-RBAC-003` |
+| **ЕТАП 3** | Средно    |    **2**    | `A4-SEC-005`, `A4-CODE-002` |
+| **ЕТАП 4** | Ниско     |    **1**    | `A4-FIN-005`                |
+| **ОБЩО**   |           |    **6**    |                             |
+
+#### ЕТАП 1 – КРИТИЧНИ (1 задача)
+
+- [ ] **`A4-SEC-004`** `[SECURITY]` `[PRODUCTION]` **Премахване на `public: true` при качване на медицински свидетелства, строг MIME allowlist и `ensureAdminWithSite`** — `src/lib/actions/parent-portal.ts:2657-2680`, `src/lib/actions/members.ts:931-960`. _Тестове:_ Unit тестове за MIME отказ и частен storage път.
+
+#### ЕТАП 2 – ВИСОКИ (2 задачи)
+
+- [ ] **`A4-FIN-004`** `[BREAKING LOGIC]` **Изключване на `status === "cancelled"` от `isUnpaidSale`** — `src/lib/sale-predicates.ts:28-31`. _Тестове:_ `financial-math-edge-cases.test.ts`, `membership-utils.test.ts`.
+- [ ] **`A4-RBAC-003`** `[SECURITY]` **Прилагане на `ensureAdminWithSite` в сертификати, събития, документи и защита на `refreshRankingsAction`** — `src/lib/actions/certificate-issuance-server.ts:33`, `events.ts:453,484,508`, `document-requests.ts:74,941,994`, `rankings.ts:49-75`. _Тестове:_ Unit тестове за cross-tenant отказ.
+
+#### ЕТАП 3 – СРЕДНИ (2 задачи)
+
+- [x] **`A4-SEC-005`** `[SECURITY]` **Добавяне на `/offline` в `src/proxy.ts` и `checkRevoked` при критични проверки в `auth-utils.ts` + преглед на `rate-limit.ts`** — `src/proxy.ts:5-14`, `src/lib/auth-utils.ts:10`, `src/lib/rate-limit.ts`. _Тестове:_ `proxy.test.ts`.
+- [x] **`A4-CODE-002`** **Резолюция на неизползвания `empty-state.tsx` (`knip`), споделен `ModuleErrorBoundary` (`jscpd`) и проверка на `/finances/services/*`** — `empty-state.tsx` премахнат (`knip` 0 unused files); рефакторингът на копираните `error.tsx` остава като опционално подобрение. _Тестове:_ `npm run knip`, `npm run typecheck`.
+
+#### ЕТАП 4 – НИСКИ (1 задача)
+
+- [x] **`A4-FIN-005`** **Логване/retry при неуспешна транзакция за сериен номер в `issueCertificateAction`** — `src/lib/actions/certificate-issuance-server.ts:62-84`. _Тестове:_ Unit тест.
+
+---
+
+### 9.4. Финална оценка (Zero-Trust цикъл `0191fc4c`)
+
+- **Production Readiness:** **НЕ Е ГОТОВ БЕЗ КОРЕКЦИЯ НА `A4-SEC-004` И `A4-FIN-004`** (или **ГОТОВ С УСЛОВИЯ** след незабавното затваряне на **`A4-SEC-004`** — публичните медицински свидетелства в Storage — и **`A4-FIN-004`** — сторнирани продажби, отчитани като задължения).
+- **Остатъчни рискове и непроверено:** Физически мобилни устройства (iOS Safari / Android Chrome), реален `next build` Service Worker (`public/sw.js`), production Vercel secrets/SMTP/Gemini квоти, реален DR restore в staging среда и масовата миграция на `zinc-*`/`slate-*` по модулите (`448` / `138` файла).

@@ -7,7 +7,7 @@ import { getAdminAuth } from "@/lib/firebase-admin";
 export async function getAuthUser(idToken: string) {
   try {
     const adminAuth = getAdminAuth();
-    const decodedToken = await adminAuth.verifyIdToken(idToken);
+    const decodedToken = await adminAuth.verifyIdToken(idToken, true);
     return decodedToken;
   } catch (error) {
     console.error("Error verifying ID token detail:", error);

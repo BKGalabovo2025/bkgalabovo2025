@@ -7,7 +7,7 @@ import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 
 import { logAuditEvent } from "@/lib/audit-logger";
-import { ensureAdmin } from "@/lib/auth-utils";
+import { ensureAdmin, ensureAdminWithSite } from "@/lib/auth-utils";
 import { allocateDocumentNumber } from "@/lib/document-numbering";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { checkRateLimit } from "@/lib/rate-limit";
@@ -90,6 +90,11 @@ export async function createDocumentRequestAction(input: {
     }
 
     const memberData = memberDoc.data() || {};
+    const memberSiteId =
+      typeof memberData.siteId === "string" && memberData.siteId
+        ? memberData.siteId
+        : "bkgalabovo";
+    await ensureAdminWithSite(input.idToken, memberSiteId);
     const memberName =
       (memberData.name as string) ||
       [memberData.firstName, memberData.middleName, memberData.lastName]
@@ -949,6 +954,11 @@ export async function cancelDocumentRequestAction(input: {
     }
 
     const data = snap.data() || {};
+    const docSiteId =
+      typeof data.siteId === "string" && data.siteId
+        ? data.siteId
+        : "bkgalabovo";
+    await ensureAdminWithSite(input.idToken, docSiteId);
     if (data.status === "completed") {
       return {
         success: false,
@@ -1005,6 +1015,11 @@ export async function deleteDocumentRequestAction(input: {
     }
 
     const docData = snap.data() || {};
+    const docSiteId =
+      typeof docData.siteId === "string" && docData.siteId
+        ? docData.siteId
+        : "bkgalabovo";
+    await ensureAdminWithSite(input.idToken, docSiteId);
 
     // 1. If completed, clean member profile fields if no other completed request exists
     if (docData.memberId && docData.status === "completed") {

@@ -9,7 +9,7 @@ import { headers } from "next/headers";
 import { buildParentDashboardData } from "@/lib/actions/parent-portal-dashboard";
 import { getAppBaseUrl } from "@/lib/app-url";
 import { ensureAdmin } from "@/lib/auth-utils";
-import { getAdminDb, getAdminStorage } from "@/lib/firebase-admin";
+import { getAdminDb } from "@/lib/firebase-admin";
 import { checkRateLimit } from "@/lib/rate-limit";
 
 async function getActionClientIp(): Promise<string> {
@@ -2654,30 +2654,19 @@ export async function uploadParentMedicalCertificateAction(input: {
       return { success: false, error: "Състезателят не е намерен." };
     }
 
-    let fileUrl = input.fileBase64;
-    try {
-      const storage = getAdminStorage();
-      const bucket = storage.bucket();
-      const [header, base64Data] = input.fileBase64.split(",");
-      if (base64Data) {
-        const mimeType = header?.match(/:(.*?);/)?.[1] || "image/jpeg";
-        const ext = mimeType.includes("pdf") ? "pdf" : "jpg";
-        const filename = `medical-certificates/${input.memberId}_${Date.now()}.${ext}`;
-        const file = bucket.file(filename);
-        await file.save(Buffer.from(base64Data, "base64"), {
-          contentType: mimeType,
-          public: true,
-          metadata: { cacheControl: "public, max-age=31536000" },
-        });
-        fileUrl = `https://storage.googleapis.com/${bucket.name}/${filename}`;
-      }
-    } catch (storageErr) {
-      console.warn(
-        "Storage upload fallback for parent medical cert:",
-        storageErr
-      );
-      fileUrl = input.fileBase64;
-    }
+    const memberSiteId =
+      typeof memberDoc.data()?.siteId === "string" && memberDoc.data()?.siteId
+        ? (memberDoc.data()!.siteId as string)
+        : "bkgalabovo";
+
+    const { savePrivateMedicalCertificate } =
+      await import("@/lib/medical-upload");
+    const fileUrl = await savePrivateMedicalCertificate({
+      siteId: memberSiteId,
+      memberId: input.memberId,
+      fileBase64: input.fileBase64,
+      fileName: input.fileName,
+    });
 
     const now = new Date().toISOString();
     await memberRef.update({

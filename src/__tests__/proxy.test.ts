@@ -6,6 +6,7 @@ import { proxy } from "../proxy";
 describe("Edge Proxy (src/proxy.ts - Next.js 16)", () => {
   it.each([
     ["root path", "http://localhost:3000/"],
+    ["offline path", "http://localhost:3000/offline"],
     ["login path", "http://localhost:3000/login"],
     ["quiz path", "http://localhost:3000/quiz/test-token"],
     ["landing schedule path", "http://localhost:3000/club/schedule"],

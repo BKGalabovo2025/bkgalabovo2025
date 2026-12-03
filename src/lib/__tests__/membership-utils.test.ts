@@ -99,4 +99,22 @@ describe("membership-utils - checkIsMemberOverdue", () => {
     // Should include main member item without prefix
     expect(result.reason).toContain("Абонамент Иван");
   });
+
+  it("ignores cancelled (voided) sales even when isPaid is false (A4-FIN-004)", () => {
+    const sales: Sale[] = [
+      {
+        id: "sale-void-1",
+        memberId: "member-1",
+        status: "cancelled",
+        isPaid: false,
+        totalAmount: 100,
+        saleDate: new Date().toISOString(),
+        items: [{ name: "Анулиран абонамент" }],
+      } as unknown as Sale,
+    ];
+
+    const result = checkIsMemberOverdue(mockMember, [], sales);
+    expect(result.isOverdue).toBe(false);
+    expect(result.reason).toBe("Няма чакащи задължения");
+  });
 });

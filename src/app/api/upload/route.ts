@@ -308,13 +308,41 @@ export async function GET(request: NextRequest) {
         fileNameLower.includes("правилник"));
 
     if (!user && !isPublicMedia) {
-      return NextResponse.json(
-        {
-          error:
-            "Unauthorized: Влизането в профил е задължително за достъп до прикачени документи.",
-        },
-        { status: 401 }
-      );
+      // Allow authenticated parent portal session to read medical certificates of their linked children
+      let authorizedParent = false;
+      if (filePath.startsWith("medical/") && fileDoc?.memberId) {
+        try {
+          const { getParentSession } = await import("@/lib/parent-auth");
+          const parentSession = await getParentSession();
+          if (parentSession) {
+            const adminDb = (await import("@/lib/firebase-admin")).getAdminDb();
+            const parentSnap = await adminDb
+              .collection("parent_users")
+              .doc(parentSession.parentId)
+              .get();
+            const linkedIds: string[] = Array.isArray(
+              parentSnap.data()?.linkedMemberIds
+            )
+              ? (parentSnap.data()!.linkedMemberIds as string[])
+              : [];
+            if (linkedIds.includes(String(fileDoc.memberId))) {
+              authorizedParent = true;
+            }
+          }
+        } catch {
+          authorizedParent = false;
+        }
+      }
+
+      if (!authorizedParent) {
+        return NextResponse.json(
+          {
+            error:
+              "Unauthorized: Влизането в профил е задължително за достъп до прикачени документи.",
+          },
+          { status: 401 }
+        );
+      }
     }
 
     // 2. Strict Admin + Tenant isolation check (for protected private files)

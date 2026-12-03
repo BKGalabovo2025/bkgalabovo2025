@@ -49,6 +49,7 @@ function getPeriodFilter(
 export async function refreshRankingsAction(
   period: string = "all"
 ): Promise<{ rankings: RankingEntry[]; updatedAt: string }> {
+  await ensureAdminWithSite(undefined, "bkgalabovo");
   const filter = getPeriodFilter(period);
 
   const [rankingsData, membersData] = await Promise.all([

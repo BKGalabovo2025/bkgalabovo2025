@@ -26,7 +26,7 @@ export function isRecognizedRevenueSale(
  * Single Source of Truth: Unpaid / Pending Sale
  */
 export function isUnpaidSale(sale: Partial<Sale> | null | undefined): boolean {
-  if (!sale) return false;
+  if (!sale || sale.status === "cancelled") return false;
   return sale.status === "pending" || sale.isPaid === false;
 }
 

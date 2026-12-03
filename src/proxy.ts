@@ -2,7 +2,7 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
 // Public root and prefixes that do not require authenticated session
-const publicExactPaths = ["/"];
+const publicExactPaths = ["/", "/offline"];
 const publicPrefixes = [
   "/login",
   "/quiz",

@@ -5,7 +5,7 @@ import * as admin from "firebase-admin";
 import QRCode from "qrcode";
 
 import { logAuditEvent } from "@/lib/audit-logger";
-import { ensureAdminFromSession } from "@/lib/auth-utils";
+import { ensureAdminFromSession, ensureAdminWithSite } from "@/lib/auth-utils";
 import { writeWithFallback } from "@/lib/db-failover";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { getBackupDb } from "@/lib/firebase-admin-backup";
@@ -30,7 +30,7 @@ export async function issueCertificateAction(
   input: IssueCertificateInput
 ): Promise<{ success: boolean; data?: IssuedCertificate; error?: string }> {
   try {
-    const user = await ensureAdminFromSession();
+    const user = await ensureAdminWithSite(undefined, siteId);
     const adminDb = getAdminDb();
     const issuerEmail = user.email || "admin@bkgalabovo.bg";
     const issuerName = user.name || "Клубен Администратор";
@@ -79,8 +79,11 @@ export async function issueCertificateAction(
       });
       const prefix = siteId === "recoveryzone" ? "RZ" : "BKG";
       serialNumber = `${prefix}-${certYearStr}-${String(nextCertSeq).padStart(4, "0")}`;
-    } catch {
-      // Fallback to random serial if counter tx fails
+    } catch (counterErr) {
+      console.warn(
+        "[issueCertificateAction] Counter transaction failed, falling back to random serial:",
+        counterErr
+      );
     }
 
     // 3. Спонсори: използваме вече предадените от клиента (branding.partnerLogos)
