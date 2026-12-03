@@ -10,7 +10,7 @@ import { getSiteByIdAdmin } from "@/services/admin/site-service.admin";
 
 import ClubClient from "./ClubClient";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 const withTimeout = <T,>(
   promise: Promise<T>,

@@ -14,7 +14,7 @@ import { calculateAgeGroup } from "@/mappers/member.mapper";
 import { getSiteByIdAdmin } from "@/services/admin/site-service.admin";
 import { Member } from "@/types/member.types";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 const DEFAULT_TEAM_METADATA: Metadata = {
   title: "Отбор и Треньори | СНЦ Бадминтон Клуб Гълъбово",

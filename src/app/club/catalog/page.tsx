@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 function serializeDoc(data: unknown): unknown {
   if (!data) return data;

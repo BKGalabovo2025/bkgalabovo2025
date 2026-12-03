@@ -8,7 +8,7 @@ import { TeamSection } from "@/components/recovery/TeamSection";
 import { getSiteByIdAdmin } from "@/services/admin/site-service.admin";
 import { Site } from "@/types/site.types";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
   return {

@@ -9,7 +9,7 @@ import { getSiteByIdAdmin } from "@/services/admin/site-service.admin";
 
 import RecoveryReviewsClient from "./RecoveryReviewsClient";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Отзиви от клиенти | Recovery Zone by ZM",

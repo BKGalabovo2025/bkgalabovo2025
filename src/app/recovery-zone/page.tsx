@@ -14,7 +14,7 @@ import { getSiteByIdAdmin } from "@/services/admin/site-service.admin";
 
 import RecoveryZoneClient from "./RecoveryZoneClient";
 
-export const revalidate = 300; // ISR: Revalidate every 5 minutes
+export const revalidate = 3600; // ISR: Revalidate every 1 hour (admin mutations use revalidatePath)
 
 export const metadata: Metadata = {
   title: "Recovery Zone by ZM | Професионално Възстановяване",

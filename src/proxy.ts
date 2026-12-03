@@ -44,6 +44,33 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Match all request paths except api, _next/static, _next/image, favicon.ico, manifest.json
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|manifest.json).*)"],
+  // Run proxy only on protected admin routes; public portals, static assets, and APIs bypass Edge CPU overhead.
+  matcher: [
+    "/dashboard/:path*",
+    "/members/:path*",
+    "/families/:path*",
+    "/inquiries/:path*",
+    "/schedule/:path*",
+    "/reservations/:path*",
+    "/sales/:path*",
+    "/catalogs/:path*",
+    "/finances/:path*",
+    "/inventory/:path*",
+    "/reports/:path*",
+    "/accounting/:path*",
+    "/training/:path*",
+    "/tournaments/:path*",
+    "/rankings/:path*",
+    "/certificates/:path*",
+    "/documents/:path*",
+    "/declarations/:path*",
+    "/marketing/:path*",
+    "/feedback",
+    "/recovery/:path*",
+    "/settings/:path*",
+    "/parents/:path*",
+    "/partners/:path*",
+    "/camps/:path*",
+    "/subscriptions/:path*",
+  ],
 };
