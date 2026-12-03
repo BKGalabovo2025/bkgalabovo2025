@@ -917,15 +917,21 @@ export function BusinessTripManagerDialog({
                           {/* Номера на съпътстващите документи */}
                           <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-zinc-600 dark:text-zinc-400">
                             <span className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
-                              Заповед:{" "}
+                              Протокол:{" "}
                               <strong className="text-zinc-900 dark:text-zinc-100">
-                                {getTripOrderNumber(trip)}
+                                {getTripProtocolNumber(trip)}
                               </strong>
                             </span>
                             <span className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
                               Решение:{" "}
                               <strong className="text-zinc-900 dark:text-zinc-100">
                                 {getTripDecisionNumber(trip)}
+                              </strong>
+                            </span>
+                            <span className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
+                              Заповед:{" "}
+                              <strong className="text-zinc-900 dark:text-zinc-100">
+                                {getTripOrderNumber(trip)}
                               </strong>
                             </span>
                             <span className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
@@ -954,6 +960,15 @@ export function BusinessTripManagerDialog({
                                 {getTripReportNumber(trip)}
                               </strong>
                             </span>
+                            {calculateTripEarlyReturnCorrection(trip)
+                              .hasCorrection && (
+                              <span className="rounded bg-amber-100 px-1.5 py-0.5 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                                Корекция:{" "}
+                                <strong>
+                                  {getTripCorrectionProtocolNumber(trip)}
+                                </strong>
+                              </span>
+                            )}
                           </div>
                           {/* ── Checklist panel ── */}
                           <TripChecklistPanel
