@@ -6,6 +6,7 @@ import {
   notifyAdminParentSessionReport,
   ParentSessionReportData,
 } from "@/lib/parent-email-templates";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -26,8 +27,6 @@ const SessionReportSchema = z.object({
     .max(100),
 });
 
-const reportRateMap = new Map<string, { count: number; resetAt: number }>();
-
 export async function POST(req: Request) {
   try {
     const session = await getParentSession();
@@ -38,18 +37,16 @@ export async function POST(req: Request) {
       );
     }
 
-    const now = Date.now();
-    const rl = reportRateMap.get(session.parentId);
-    if (rl && rl.resetAt > now) {
-      if (rl.count >= 10) {
-        return NextResponse.json(
-          { success: false, error: "Too many requests" },
-          { status: 429 }
-        );
-      }
-      rl.count += 1;
-    } else {
-      reportRateMap.set(session.parentId, { count: 1, resetAt: now + 300_000 });
+    const rate = await checkRateLimit(
+      `parent-session-report:${session.parentId}`,
+      10,
+      300_000
+    );
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { success: false, error: "Too many requests" },
+        { status: 429 }
+      );
     }
 
     const rawBody = await req.json();
@@ -61,7 +58,10 @@ export async function POST(req: Request) {
       );
     }
 
-    const body: ParentSessionReportData = parsed.data;
+    const body: ParentSessionReportData = {
+      ...parsed.data,
+      parentEmail: session.email || parsed.data.parentEmail,
+    };
     if (body.actions.length === 0) {
       return NextResponse.json({
         success: true,

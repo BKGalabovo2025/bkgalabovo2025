@@ -4,7 +4,7 @@ import "server-only";
 import { revalidatePath } from "next/cache";
 
 import { logAuditEvent } from "@/lib/audit-logger";
-import { ensureAdmin } from "@/lib/auth-utils";
+import { ensureAdmin, ensureAdminWithSite } from "@/lib/auth-utils";
 import { isAutoDecision, isAutoProtocol } from "@/lib/business-trip-numbers";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { serializeFirestoreData } from "@/lib/serialize-utils";
@@ -98,7 +98,7 @@ export async function assignMissingBusinessTripNumbersAction(
   siteId: string = "bkgalabovo"
 ): Promise<{ success: boolean; count?: number; error?: string }> {
   try {
-    await ensureAdmin();
+    await ensureAdminWithSite(undefined, siteId);
     const adminDb = getAdminDb();
     const tripsSnap = await adminDb
       .collection("business_trips")
@@ -568,12 +568,31 @@ export async function deleteBusinessTripAction(
       return { success: true };
     }
 
-    const expensesSnap = await adminDb
-      .collection("trip_expenses")
-      .where("tripId", "==", id)
-      .get();
+    const tripData = tripSnap.data() || {};
+    const tripSiteId =
+      typeof tripData.siteId === "string" && tripData.siteId
+        ? tripData.siteId
+        : "bkgalabovo";
+    await ensureAdminWithSite(undefined, tripSiteId);
 
-    const refsToDelete = [...expensesSnap.docs.map((d) => d.ref), tripRef];
+    if (tripData.status === "completed") {
+      return {
+        success: false,
+        error:
+          "Приключена командировка не може да бъде изтрита. Отключете я първо.",
+      };
+    }
+
+    const [expensesSnap, tokensSnap] = await Promise.all([
+      adminDb.collection("trip_expenses").where("tripId", "==", id).get(),
+      adminDb.collection("trip_signing_tokens").where("tripId", "==", id).get(),
+    ]);
+
+    const refsToDelete = [
+      ...expensesSnap.docs.map((d) => d.ref),
+      ...tokensSnap.docs.map((d) => d.ref),
+      tripRef,
+    ];
     for (let i = 0; i < refsToDelete.length; i += FIRESTORE_BATCH_LIMIT) {
       const batch = adminDb.batch();
       refsToDelete

@@ -235,7 +235,41 @@ async function createSaleForReservation(
   return saleRef.id;
 }
 
-async function deleteSaleForReservation(db: any, reservationId: string) {
+async function voidOrDeleteSaleDoc(
+  writer: {
+    update: (ref: any, data: Record<string, any>) => unknown;
+    delete: (ref: any) => unknown;
+  },
+  doc: { ref: any; data: () => Record<string, any> | undefined },
+  user?: { uid?: string; email?: string | null }
+) {
+  const data = doc.data() || {};
+  if (data.isPaid === true || Boolean(data.receiptNumber)) {
+    if (data.status !== "cancelled") {
+      writer.update(doc.ref, {
+        status: "cancelled",
+        isPaid: false,
+        voidedAt: new Date().toISOString(),
+        ...(user?.uid
+          ? {
+              voidedBy: {
+                uid: user.uid,
+                email: user.email || null,
+              },
+            }
+          : {}),
+      });
+    }
+  } else {
+    writer.delete(doc.ref);
+  }
+}
+
+async function deleteSaleForReservation(
+  db: any,
+  reservationId: string,
+  user?: { uid?: string; email?: string | null }
+) {
   const salesRef = db.collection("sales");
   const salesSnapshot = await salesRef
     .where("reservationId", "==", reservationId)
@@ -244,7 +278,7 @@ async function deleteSaleForReservation(db: any, reservationId: string) {
   if (!salesSnapshot.empty) {
     const batch = db.batch();
     salesSnapshot.docs.forEach((doc: any) => {
-      batch.delete(doc.ref);
+      voidOrDeleteSaleDoc(batch, doc, user);
     });
     await batch.commit();
   }
@@ -830,7 +864,9 @@ export async function updateReservationAction(
 
       // All reads complete — perform writes atomically
       if (existingSalesSnap && !existingSalesSnap.empty) {
-        existingSalesSnap.docs.forEach((doc: any) => tx.delete(doc.ref));
+        existingSalesSnap.docs.forEach((doc: any) =>
+          voidOrDeleteSaleDoc(tx, doc, user)
+        );
       }
 
       let saleId = freshOld.saleId || "";
@@ -920,6 +956,20 @@ export async function deleteReservationAction(
         message: "Нямате права да изтриете тази резервация.",
       };
     }
+    if (isAdmin) {
+      const resSiteId =
+        typeof resData?.siteId === "string" && resData.siteId
+          ? resData.siteId
+          : "bkgalabovo";
+      try {
+        await ensureAdminWithSite(idToken, resSiteId);
+      } catch {
+        return {
+          success: false,
+          message: "Нямате права да изтриете резервация от този клон.",
+        };
+      }
+    }
     if (!isAdmin && resData?.status === "paid") {
       return {
         success: false,
@@ -934,6 +984,8 @@ export async function deleteReservationAction(
     let reservationIdsToDelete = [reservationId];
     let shouldDeletePackageSale = true;
     let packageSaleIdToDelete: string | undefined;
+    const atomicBatch = db.batch();
+    let hasBatchOps = false;
 
     if (packageGroupId) {
       const packageRes = await db
@@ -948,14 +1000,21 @@ export async function deleteReservationAction(
         packageSaleIdToDelete = pkgSnap.exists
           ? (pkgSnap.data()?.saleId as string | undefined)
           : undefined;
-        await pkgRef.delete();
+        atomicBatch.delete(pkgRef);
+        hasBatchOps = true;
         // Пакетната продажба е записана с reservationId === packageGroupId
-        await deleteSaleForReservation(db, packageGroupId);
+        const pkgSalesSnap = await db
+          .collection("sales")
+          .where("reservationId", "==", packageGroupId)
+          .get();
+        pkgSalesSnap.docs.forEach((doc: any) => {
+          voidOrDeleteSaleDoc(atomicBatch, doc, user);
+        });
         if (packageSaleIdToDelete) {
           const saleRef = db.collection("sales").doc(packageSaleIdToDelete);
           const saleSnap = await saleRef.get();
           if (saleSnap.exists) {
-            await saleRef.delete();
+            voidOrDeleteSaleDoc(atomicBatch, saleSnap, user);
           }
         }
       } else {
@@ -987,10 +1046,17 @@ export async function deleteReservationAction(
       }
     }
 
-    // Process deletions for all affected reservations
+    // Process deletions for all affected reservations atomically in one batch
     for (const resId of reservationIdsToDelete) {
       if (shouldDeletePackageSale) {
-        await deleteSaleForReservation(db, resId);
+        const resSalesSnap = await db
+          .collection("sales")
+          .where("reservationId", "==", resId)
+          .get();
+        resSalesSnap.docs.forEach((doc: any) => {
+          voidOrDeleteSaleDoc(atomicBatch, doc, user);
+          hasBatchOps = true;
+        });
       }
 
       // Delete any associated declarations
@@ -1000,14 +1066,17 @@ export async function deleteReservationAction(
         .get();
 
       if (!declarationsSnapshot.empty) {
-        const batch = db.batch();
         declarationsSnapshot.docs.forEach((doc: any) => {
-          batch.delete(doc.ref);
+          atomicBatch.delete(doc.ref);
         });
-        await batch.commit();
       }
 
-      await db.collection("reservations").doc(resId).delete();
+      atomicBatch.delete(db.collection("reservations").doc(resId));
+      hasBatchOps = true;
+    }
+
+    if (hasBatchOps) {
+      await atomicBatch.commit();
     }
 
     revalidatePath("/schedule/courts");
@@ -1595,10 +1664,12 @@ export async function updatePackageReservationsAction(
       );
     } else if (data.status === "unpaid" && firstRes.status === "paid") {
       if (saleId) {
-        await deleteSaleForReservation(db, packageGroupId);
+        await deleteSaleForReservation(db, packageGroupId, user);
         const saleSnap = await db.collection("sales").doc(saleId).get();
         if (saleSnap.exists) {
-          await saleSnap.ref.delete();
+          const voidBatch = db.batch();
+          voidOrDeleteSaleDoc(voidBatch, saleSnap, user);
+          await voidBatch.commit();
         }
         saleId = "";
       }

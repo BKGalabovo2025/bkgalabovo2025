@@ -1046,22 +1046,60 @@ export async function mergeMembersAction(
     const sourceData = sourceSnap.data() || {};
     const targetData = targetSnap.data() || {};
 
+    const belongsToBranch = (data: Record<string, unknown>) => {
+      if (siteId === "recoveryzone") {
+        return data.siteId === "recoveryzone" || Boolean(data.isRecoveryMember);
+      }
+      return (
+        (data.siteId || "bkgalabovo") !== "recoveryzone" ||
+        Boolean(data.isClubMember)
+      );
+    };
+
+    if (!belongsToBranch(sourceData) || !belongsToBranch(targetData)) {
+      return {
+        success: false,
+        error: "Единият или двата профила не принадлежат към избрания клон.",
+      };
+    }
+
     const collectionsToReassign = [
       "sales",
       "reservations",
       "document_requests",
       "signed_declarations",
       "certificates",
+      "member_declarations",
+      "memberSubscriptions",
+      "parent_requests",
+      "parent_absences",
+      "parent_corrections",
+      "tournament_entries",
+      "beep_test_results",
+      "member_assessments",
+      "member_shadow_analytics",
+      "training_attendance",
+      "theory_results",
     ];
 
-    const snaps = await Promise.all(
-      collectionsToReassign.map((colName) =>
-        adminDb
-          .collection(colName)
-          .where("memberId", "==", sourceMemberId)
-          .get()
-      )
-    );
+    const [snaps, eventsSnap, parentUsersSnap] = await Promise.all([
+      Promise.all(
+        collectionsToReassign.map((colName) =>
+          adminDb
+            .collection(colName)
+            .where("memberId", "==", sourceMemberId)
+            .get()
+        )
+      ),
+      adminDb
+        .collection("events")
+        .where("attendeeMemberIds", "array-contains", sourceMemberId)
+        .get(),
+      adminDb
+        .collection("parent_users")
+        .where("linkedMemberIds", "array-contains", sourceMemberId)
+        .get(),
+    ]);
 
     const refsToUpdate: admin.firestore.DocumentReference[] = [];
     snaps.forEach((snap) => {
@@ -1076,6 +1114,41 @@ export async function mergeMembersAction(
     );
 
     const nowIso = new Date().toISOString();
+    const arrayUpdates: {
+      ref: admin.firestore.DocumentReference;
+      payload: Record<string, unknown>;
+    }[] = [];
+
+    eventsSnap.docs.forEach((d) => {
+      const attendees = Array.isArray(d.data()?.attendeeMemberIds)
+        ? (d.data().attendeeMemberIds as string[])
+        : [];
+      const nextAttendees = Array.from(
+        new Set(
+          attendees.map((id) => (id === sourceMemberId ? targetMemberId : id))
+        )
+      );
+      arrayUpdates.push({
+        ref: d.ref,
+        payload: { attendeeMemberIds: nextAttendees, updatedAt: nowIso },
+      });
+    });
+
+    parentUsersSnap.docs.forEach((d) => {
+      const linked = Array.isArray(d.data()?.linkedMemberIds)
+        ? (d.data().linkedMemberIds as string[])
+        : [];
+      const nextLinked = Array.from(
+        new Set(
+          linked.map((id) => (id === sourceMemberId ? targetMemberId : id))
+        )
+      );
+      arrayUpdates.push({
+        ref: d.ref,
+        payload: { linkedMemberIds: nextLinked, updatedAt: nowIso },
+      });
+    });
+
     const batchSize = 400;
     for (let i = 0; i < refsToUpdate.length; i += batchSize) {
       const batch = adminDb.batch();
@@ -1085,6 +1158,14 @@ export async function mergeMembersAction(
           mergedFromMemberId: sourceMemberId,
           updatedAt: nowIso,
         });
+      });
+      await batch.commit();
+    }
+
+    for (let i = 0; i < arrayUpdates.length; i += batchSize) {
+      const batch = adminDb.batch();
+      arrayUpdates.slice(i, i + batchSize).forEach(({ ref, payload }) => {
+        batch.update(ref, payload);
       });
       await batch.commit();
     }

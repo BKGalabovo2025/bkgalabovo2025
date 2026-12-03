@@ -205,10 +205,20 @@ export async function generateFinancialReportAction(
   let tripsCount = 0;
   try {
     const adminDb = getAdminDb();
-    const tripsSnap = await adminDb
+    let tripsQuery: FirebaseFirestore.Query = adminDb
       .collection("business_trips")
-      .where("siteId", "==", activeBranch)
-      .get();
+      .where("siteId", "==", activeBranch);
+    if (startDate) {
+      tripsQuery = tripsQuery.where(
+        "startDate",
+        ">=",
+        startDate.toISOString().slice(0, 10)
+      );
+    }
+    if (endDate) {
+      tripsQuery = tripsQuery.where("startDate", "<=", endDate.toISOString());
+    }
+    const tripsSnap = await tripsQuery.get();
 
     const matchingTrips: { id: string; trip: BusinessTrip }[] = [];
     tripsSnap.docs.forEach((doc) => {

@@ -484,3 +484,206 @@ _(По-долу са документирани новооткритите ко�
 1. Изпълнение на реален `npm run build` и проверка на генерирания Service Worker (`public/sw.js`) в офлайн режим.
 2. Изпълнение на безопасен Disaster Recovery restore тест в изолиран staging Firebase проект.
 3. Поетапно внедряване на одобрената единна дизайн система (`A4-DESIGN-001` → `A4-DESIGN-002` → `A4-DESIGN-003`).
+
+---
+
+## 8. НОВ НЕЗАВИСИМ ОДИТЕН ЦИКЪЛ (2026-12-03 | Commit `7a320fb6`)
+
+- **Дата на одита:** 2026-12-03
+- **Branch:** `main` (`origin/main` синхронизиран)
+- **Commit:** `7a320fb6` (`style: format AUDIT_4_MASTER.md with Prettier`, след `27834bba` и `3d11acc4`)
+- **Работно дърво при старта:** Чисто (по време на одита не са променяни код, база данни, конфигурации или реални данни).
+
+### 8.1. Изпълнени проверки и верификация на средата (`7a320fb6`)
+
+- **Реално изпълнени недеструктивни проверки:**
+  - `npm run typecheck` (`tsc --noEmit`) — **0 грешки**.
+  - `npm run lint` (`eslint . --cache`) — **0 грешки**.
+  - `npm run lint:css` (`stylelint "src/**/*.css"`) — **0 грешки**.
+  - `npm run check:circular` (`madge --circular --extensions ts,tsx src`) — **1,176 файла обработени, 0 циклични зависимости**.
+  - `npm run check:deps` (`dependency-cruiser --config .dependency-cruiser.cjs src`) — **1,254 модула / 6,558 зависимости, 0 нарушения**.
+  - `npm test` (`vitest run`) — **109 тестови файла / 754 теста преминаха успешно** (чист изход и за `feedback-service.test.ts`).
+  - `npm run security-check` (`npm audit --audit-level=critical --omit=dev`) — **0 critical / 0 high**, **10 moderate** (`glob`, `minimatch` през `exceljs` и `@ducanh2912/next-pwa`).
+  - Статични измервания на дизайн системата (`git grep` в `src/`): `zinc-*` в **448** файла, `slate-*` в **138** файла, `gray-*` в **5** файла, `rounded-xl` **2,181** срещания, `rounded-2xl` **1,117** срещания, произволни hex класове **13** срещания.
+- **Непроверимо в този цикъл:** физически мобилни устройства (iOS Safari / Android Chrome), реален `next build` Service Worker (`public/sw.js`), production Vercel secrets/SMTP/Gemini квоти и реален DR restore върху staging среда.
+
+### 8.2. Верификация на поправките от предходния цикъл (`7c0631f8` → `7a320fb6`)
+
+- **Потвърдено отстранени:**
+  - `A4-SEC-001` (`src/app/api/upload/route.ts:284-308`): въведени `isExplicitPrivatePath` и тесен публичен allowlist без wildcard `image/*` и без `"протокол"`.
+  - `A4-RBAC-001` (`src/lib/actions/sales.ts:638-645, 1146-1210`): `deleteSaleAction` и `createCampFeeSaleAction` прилагат `ensureAdminWithSite` и транзакционно издават `receiptNumber`.
+  - `A4-CODE-001` (`src/app/(protected)/finances/recovery/page.tsx`, `prices/page.tsx`): заменени с `redirect("/catalogs/recovery")` и `redirect("/catalogs")`.
+  - `A4-TEN-001` (`src/lib/actions/trainings.ts:817`): заменено `getSiteConfig()` с `ensureAdminWithSite(idToken || "", "bkgalabovo")`.
+  - `A4-TST-001` (`src/services/__tests__/feedback-service.test.ts`): тестът минава без `stderr` грешка.
+  - `A4-UX-001` (`src/components/business-trips/details/views/*`): добавени преки бутони за експорт.
+- **Частично отстранени (със специфични остатъци, описани като нови констатации по-долу):**
+  - `A4-FIN-001` → остават пропуски при повторен `deleteSaleAction` (`A4-FIN-002`) и в `reservations.ts` (`A4-FIN-003`).
+  - `A4-PERF-001` (`src/lib/actions/reports.ts:208-211`) → `trip_expenses` е batched по 30, но `business_trips` все още се чете изцяло за клона без `.where("startDate", ...)`.
+  - `A4-OPS-001` (`src/lib/actions/business-trips.ts:558-605`) → UI диалогът има защита, но сървърният `deleteBusinessTripAction` допуска триене на `completed` командировка (`A4-RBAC-002`).
+  - `A4-AUTO-001` (`src/app/api/cron/*`) → `recordCronRun` е добавен само в `check-statuses` и `cleanup-uploads`, но липсва в `backup`, `reminders` и `sync-backup` (`A4-AUTO-002`).
+  - `A4-MDM-001` (`src/lib/actions/members.ts:1049-1065`) → `mergeMembersAction` прехвърля само 5 от всички свързани колекции (`A4-MDM-002`).
+  - `A4-DESIGN-001..003` (`src/components/ui/card.tsx:14`) → `BentoCard`/`Button`/`EmptyState` са обновени, но `Card` все още е `rounded-lg shadow-sm`, а 448 файла ползват `zinc-*` (`A4-DESIGN-004`).
+
+### 8.3. Нови констатации (ОДИТ 1–4, цикъл `7a320fb6`)
+
+#### `A4-FIN-002` — Повторно извикване на `deleteSaleAction` върху вече сторнирана продажба я изтрива физически и дублира складови наличности
+
+- **Проблем:** В `deleteSaleAction`, ако `saleData.isPaid === true`, продажбата се маркира със `status: "cancelled"` и `isPaid: false`. При повторно извикване на `deleteSaleAction` за същия `id` (вече `status: "cancelled"`, `isPaid: false`), кодът влиза в `else { transaction.delete(saleRef); }`, изтрива физически сторнирания запис (заличавайки `receiptNumber`) и повторно увеличава `products.stock` + записва втори `correction` запис в `inventory_events`.
+- **Категория:** ОДИТ 2 (Финансова и счетоводна логика) / ОДИТ 4 (`4.2`, `4.14`)
+- **Статус:** Потвърден дефект
+- **Къде се намира:** `src/lib/actions/sales.ts:681-713`.
+- **Доказателство:** `if (saleData.isPaid === true) { transaction.update(saleRef, { status: "cancelled", isPaid: false, ... }); } else { transaction.delete(saleRef); }` без проверка `if (saleData.status === "cancelled") throw new Error(...)`.
+- **Стъпки за възпроизвеждане:** Сторниране на платена продажба с продукт (наличност се връща +1) → повторно извикване на `deleteSaleAction` със същото ID → записът изчезва, а наличността се увеличава с още +1.
+- **Критичност:** Високо
+- **Засегнати модули:** Продажби, Склад (`inventory_events`), Финансови отчети.
+- **Бизнес последствия:** Нарушаване на складовите наличности и загуба на сторнирани касови документи/номерация.
+- **Препоръчано решение:** Ранна проверка в транзакцията: `if (saleData.status === "cancelled") { throw new Error("Продажбата вече е анулирана."); }` (или idempotent отказ без промяна на наличности и без `transaction.delete`).
+- **Необходими тестове след поправката:** Unit тест в `sales.test.ts` за отказ при повторно извикване на `deleteSaleAction` върху `status: "cancelled"` продажба.
+- **Връзка с предишни одити:** Свързан с `A4-FIN-001`.
+
+#### `A4-FIN-003` — Физическо изтриване на платени продажби и неатомарно триене в `reservations.ts`
+
+- **Проблем:** `updateReservationAction` (`src/lib/actions/reservations.ts:832-834`) и `deleteReservationAction` (`src/lib/actions/reservations.ts:953-993`) все още изтриват физически платени документи в `sales` (`tx.delete(doc.ref)` / `saleRef.delete()`) вместо soft-void (`status: "cancelled"`), а `deleteReservationAction` изпълнява изтриването на `client_packages`, `sales`, `member_declarations` и `reservations` извън обща транзакция.
+- **Категория:** ОДИТ 2 (`2.2`, `3.1`) / ОДИТ 4 (`4.2`, `4.19`)
+- **Статус:** Потвърден дефект
+- **Къде се намира:** `src/lib/actions/reservations.ts:832-834, 944-1010`.
+- **Доказателство:** `existingSalesSnap.docs.forEach((doc: any) => tx.delete(doc.ref));` и последователни `await pkgRef.delete()`, `await deleteSaleForReservation(...)`, `await saleRef.delete()`, `await db.collection("reservations").doc(resId).delete()`.
+- **Стъпки за възпроизвеждане:** Изтриване на платена резервация или пакет → свързаният `sales` запис с `receiptNumber` изчезва физически.
+- **Критичност:** Високо
+- **Засегнати модули:** Резервации, Продажби, Пакети (`client_packages`), Финансова отчетност.
+- **Бизнес последствия:** Дупки в номерацията на разписките и риск от частично изтрити данни (пакет изтрит, резервация останала) при временен срив.
+- **Препоръчано решение:** Прилагане на soft-void (`status: "cancelled"`, `isPaid: false`, `voidedAt`) за платени продажби при отмяна/изтриване на резервация и обединяване на операциите в `runTransaction` / `batch`.
+- **Необходими тестове след поправката:** Тестове в `reservations.test.ts`, потвърждаващи запазването на сторниран `sales` документ при триене на платена резервация.
+- **Връзка с предишни одити:** Разширява `A4-FIN-001`.
+
+#### `A4-RBAC-002` — Липсващи сървърни проверки (`siteId` изолация и защита на `completed` командировки) в `business-trips.ts` и `reservations.ts`
+
+- **Проблем:**
+  1. `deleteBusinessTripAction` (`src/lib/actions/business-trips.ts:558-605`) вика само `ensureAdmin()`, не проверява `ensureAdminWithSite(..., tripSiteId)`, не блокира изтриване на приключена (`status === "completed"`) командировка на сървъра (защитата е само в UI диалога) и не изтрива свързаните `trip_signing_tokens`.
+  2. `assignMissingBusinessTripNumbersAction` (`src/lib/actions/business-trips.ts:97-119`) вика `ensureAdmin()` без `ensureAdminWithSite(undefined, siteId)` и зарежда до 1000 документа без `.where("siteId", ...)`.
+  3. `deleteReservationAction` (`src/lib/actions/reservations.ts:897-922`) проверява `isAdmin` глобално, без `ensureAdminWithSite(idToken, resData.siteId)` — админ на един клон може да изтрие резервация на другия клон.
+- **Категория:** ОДИТ 3 (`4.1` RBAC, `4.2` Multi-Tenant) / ОДИТ 4 (`4.3`, `4.9`)
+- **Статус:** Потвърден дефект
+- **Къде се намира:** `src/lib/actions/business-trips.ts:97-119, 558-605`; `src/lib/actions/reservations.ts:897-922`.
+- **Доказателство:** Липсват `ensureAdminWithSite` и `if (tripSnap.data()?.status === "completed") return { success: false, ... }` в `deleteBusinessTripAction`.
+- **Стъпки за възпроизвеждане:** Директно извикване на `deleteBusinessTripAction(completedTripId)` или `deleteReservationAction` от админ с права само за другия клон.
+- **Критичност:** Високо
+- **Засегнати модули:** Командировки, Резервации, Multi-Tenant сигурност.
+- **Бизнес последствия:** Възможност за заобикаляне на UI защитата и изтриване на осчетоводена командировка или cross-tenant изтриване на резервации.
+- **Препоръчано решение:** Добавяне на `ensureAdminWithSite` по `siteId` на документа в трите функции, сървърна забрана за триене на `status === "completed"` командировки (освен след изрично отключване) и почистване на `trip_signing_tokens`.
+- **Необходими тестове след поправката:** Unit тестове за отказ при `completed` командировка и cross-tenant админ.
+- **Връзка с предишни одити:** Свързан с `A4-OPS-001` и `A3-RBAC-003`.
+
+#### `A4-SEC-002` — Локален rate limiter и доверяване на клиентски подател в `POST /api/parents/session-report`
+
+- **Проблем:** `POST /api/parents/session-report` използва локален in-memory `Map` (`reportRateMap`) без почистване на изтекли записи (несподелен между serverless инстанции и с риск от неограничен растеж) вместо централизирания `checkRateLimit`, и препраща директно подадените от клиента `parentName` и `parentEmail` в имейла към админа, вместо да използва автентикираните данни от `session`.
+- **Категория:** ОДИТ 1 (`Security` / `API`) / ОДИТ 3 (`4.1`, `4.17`)
+- **Статус:** Потвърден дефект
+- **Къде се намира:** `src/app/api/parents/session-report/route.ts:29-73`.
+- **Доказателство:** `const reportRateMap = new Map<string, ...>();` и `const body: ParentSessionReportData = parsed.data; await notifyAdminParentSessionReport(body);`.
+- **Стъпки за възпроизвеждане:** Автентикиран родител подава POST към `/api/parents/session-report` с произволен `parentName` / `parentEmail`.
+- **Критичност:** Средно
+- **Засегнати модули:** Родителски портал, Имейл известия.
+- **Бизнес последствия:** Възможност за подвеждащо име/имейл в админ отчета и неефективен rate limit в production serverless среда.
+- **Препоръчано решение:** Замяна на `reportRateMap` с `checkRateLimit(\`parent-report:\${session.parentId}\`, 10, 300_000)`и подмяна/валидиране на`parentEmail`/`parentName`от`session` или Firestore документа на родителя.
+- **Необходими тестове след поправката:** Допълване на `src/__tests__/api-routes-security.test.ts` за проверка на `checkRateLimit` и извлечената от сесията самоличност.
+- **Връзка с предишни одити:** Нов (независим цикъл `7a320fb6`).
+
+#### `A4-AUTO-002` — Непълна Cron телеметрия в `backup`, `reminders` и `sync-backup`
+
+- **Проблем:** `src/lib/cron-telemetry.ts` дефинира `CronJobId` за 5 задачи (`check-statuses`, `sync-backup`, `backup`, `cleanup-uploads`, `reminders`), но `recordCronRun(...)` се извиква само в `check-statuses/route.ts` и `cleanup-uploads/route.ts`. Останалите 3 cron маршрута (`backup`, `reminders`, `sync-backup`) не записват своя статус в `system_cron_runs`.
+- **Категория:** ОДИТ 3 (`4.7` Observability) / ОДИТ 4 (`4.6` Надеждност на автоматизациите)
+- **Статус:** Потвърден дефект
+- **Къде се намира:** `src/app/api/cron/backup/route.ts`, `src/app/api/cron/reminders/route.ts`, `src/app/api/cron/sync-backup/route.ts`.
+- **Доказателство:** `git grep -n "recordCronRun" src/` връща само `cron-telemetry.ts`, `check-statuses/route.ts` и `cleanup-uploads/route.ts`.
+- **Стъпки за възпроизвеждане:** Заявка към `/api/health` не показва състояние за `backup`, `reminders` и `sync-backup`.
+- **Критичност:** Средно
+- **Засегнати модули:** Cron задачи, `/api/health`, Наблюдаемост.
+- **Бизнес последствия:** Тих отказ на седмичния бекъп, напомнянията за командировки или дневната синхронизация с резервната база остава невидим в `/api/health`.
+- **Препоръчано решение:** Добавяне на `await recordCronRun("<job>", "success" | "error", ...)` в `backup/route.ts`, `reminders/route.ts` и `sync-backup/route.ts`.
+- **Необходими тестове след поправката:** Unit тестове за проверка на записите в `system_cron_runs` при успех и грешка.
+- **Връзка с предишни одити:** Продължение на `A4-AUTO-001`.
+
+#### `A4-MDM-002` — Непълно обединяване на свързани колекции и липсваща tenant проверка в `mergeMembersAction`
+
+- **Проблем:** `mergeMembersAction` (`src/lib/actions/members.ts:1049-1065`) прехвърля само 5 колекции (`sales`, `reservations`, `document_requests`, `signed_declarations`, `certificates`), но пропуска `member_declarations`, `memberSubscriptions`, `parent_requests`, `parent_absences`, `parent_corrections`, `tournament_entries`, `beep_test_results`, `member_assessments`, `member_shadow_analytics`, `training_attendance`, `theory_results`, както и масивите `events.attendeeMemberIds` и `parent_users.linkedMemberIds`. Също така не проверява дали `sourceData.siteId` и `targetData.siteId` съответстват на подадения `siteId`.
+- **Категория:** ОДИТ 2 (`2.2`) / ОДИТ 4 (`4.10` Master Data Management)
+- **Статус:** Потвърден дефект
+- **Къде се намира:** `src/lib/actions/members.ts:1008-1107`.
+- **Доказателство:** `const collectionsToReassign = ["sales", "reservations", "document_requests", "signed_declarations", "certificates"];`.
+- **Стъпки за възпроизвеждане:** Обединяване на два профила с абонаменти, турнирни участия, оценки или свързан родителски профил → тези данни остават под стария `sourceMemberId`.
+- **Критичност:** Средно
+- **Засегнати модули:** Членове, Абонаменти, Родителски портал, Турнири, Тренировки.
+- **Бизнес последствия:** Разкъсана спортна и родителска история след merge на дублиран профил.
+- **Препоръчано решение:** Разширяване на `collectionsToReassign` с останалите колекции с `memberId`, обновяване на `parent_users.linkedMemberIds` и `events.attendeeMemberIds`, и проверка на `siteId` на двата профила.
+- **Необходими тестове след поправката:** Интеграционен тест за `mergeMembersAction` с абонамент, оценка и родителски достъп.
+- **Връзка с предишни одити:** Продължение на `A4-MDM-001`.
+
+#### `A4-SEC-003` — Умерени уязвимости в транзитивни зависимости (`glob`, `minimatch`)
+
+- **Проблем:** `npm audit --audit-level=critical --omit=dev` отчита 10 moderate уязвимости в `glob` (`9.0.0 - 14.0.5`) и `minimatch` (`7.0.0 - 11.0.7`), внасяни транзитивно през `exceljs` и `@ducanh2912/next-pwa` (0 critical / 0 high).
+- **Категория:** ОДИТ 1 (`Security` / `Technical Debt`)
+- **Статус:** Потенциален риск
+- **Къде се намира:** `package.json`, `package-lock.json` (`exceljs`, `@ducanh2912/next-pwa`).
+- **Доказателство:** Реален изход от `npm run security-check` (`10 moderate severity vulnerabilities`).
+- **Критичност:** Ниско
+- **Засегнати модули:** Build/PWA и Excel експорт зависимости.
+- **Бизнес последствия:** Ниска вероятност за реална експлоатация (засяга build-time `workbox-build` и `archiver` glob шаблони), но генерира предупреждения в одити за сигурност.
+- **Препоръчано решение:** Проследяване на upstream обновления за `exceljs` / `@ducanh2912/next-pwa` и използване на `overrides` в `package.json` само след проверка за съвместимост на `npm run build`.
+- **Необходими тестове след поправката:** `npm audit --omit=dev` и `npm run build`.
+- **Връзка с предишни одити:** Нов (независим цикъл `7a320fb6`).
+
+#### `A4-DESIGN-004` — Недовършена миграция на `Card` и хардкоднати `zinc-*`/`slate-*` класове в модулите
+
+- **Проблем:** Базовите `BentoCard`, `PageHeader`, `ModuleHubBar`, `Button` и `EmptyState` вече ползват семантични токени, но `Card` (`src/components/ui/card.tsx:14`) все още използва `rounded-lg border bg-card text-card-foreground shadow-sm` (различни радиус и сянка спрямо `BentoCard`), а в самите модули остават **448** файла със `zinc-*`, **138** със `slate-*`, **2,181** `rounded-xl` и **1,117** `rounded-2xl` overrides.
+- **Категория:** ОДИТ 4 (`4.21` Единна дизайн система)
+- **Статус:** Потвърден дефект
+- **Къде се намира:** `src/components/ui/card.tsx:14` и модулните компоненти в `src/components/*`, `src/app/(protected)/*`.
+- **Доказателство:** Директен прочит на `card.tsx:14` и `git grep` измервания към `7a320fb6`.
+- **Критичност:** Средно
+- **Засегнати модули:** Всички UI модули.
+- **Бизнес последствия:** Частично уеднаквена дизайн система — новите shell елементи и старите модули се разминават визуално, особено при тъмна тема.
+- **Препоръчано решение:** Уеднаквяване на `Card` с `BentoCard` (`rounded-2xl border-border shadow-none` или ясно разделен вариант) и поетапна миграция на модулите от `zinc-*`/`slate-*` към семантични токени.
+- **Необходими тестове след поправката:** `npm run lint`, Lighthouse contrast checks и визуален преглед.
+- **Връзка с предишни одити:** Продължение на `A4-DESIGN-001` и `A4-DESIGN-002`.
+
+---
+
+### 8.4. Обновен План за поправки (нови отворени задачи към `7a320fb6`)
+
+> **Статус:** Очаква изрично одобрение преди промени по кода.
+
+| Етап       | Приоритет | Брой задачи | Задачи                                                                                               |
+| :--------- | :-------- | :---------: | :--------------------------------------------------------------------------------------------------- |
+| **ЕТАП 1** | Критично  |    **0**    | _(Критичната `A4-SEC-001` е потвърдено отстранена)_                                                  |
+| **ЕТАП 2** | Високо    |    **3**    | `A4-FIN-002`, `A4-FIN-003`, `A4-RBAC-002`                                                            |
+| **ЕТАП 3** | Средно    |    **5**    | `A4-SEC-002`, `A4-AUTO-002`, `A4-MDM-002`, `A4-PERF-001` (остатък `business_trips`), `A4-DESIGN-004` |
+| **ЕТАП 4** | Ниско     |    **1**    | `A4-SEC-003`                                                                                         |
+| **ОБЩО**   |           |    **9**    |                                                                                                      |
+
+#### ЕТАП 2 – ВИСОКИ (3 задачи)
+
+- [x] **`A4-FIN-002`** `[BREAKING LOGIC]` **Блокиране на повторно триене/сторно на вече анулирана продажба (`status === "cancelled"`)** — `src/lib/actions/sales.ts:681-713` — Проверка в транзакцията да не се влиза в `transaction.delete` и да не се връщат повторно наличности при `status === "cancelled"`. _Тестове:_ `sales.test.ts`. _Зависимости:_ Няма.
+- [x] **`A4-FIN-003`** `[BREAKING LOGIC]` `[DATA SYNC]` **Soft-void вместо физическо триене на платени продажби и атомарност в `reservations.ts`** — `src/lib/actions/reservations.ts:832-834, 944-1010` — Сторниране на платени `sales` и обединяване на изтриването в транзакция/batch. _Тестове:_ `reservations.test.ts`. _Зависимости:_ `A4-FIN-002`.
+- [x] **`A4-RBAC-002`** `[SECURITY]` **Сървърна `siteId` изолация и защита на `completed` командировки** — `src/lib/actions/business-trips.ts:97-119, 558-605`; `src/lib/actions/reservations.ts:897-922` — `ensureAdminWithSite`, забрана за триене на `completed` командировки на сървъра и почистване на `trip_signing_tokens`. _Тестове:_ Unit тестове за RBAC и `completed` командировки. _Зависимости:_ Няма.
+
+#### ЕТАП 3 – СРЕДНИ (5 задачи)
+
+- [x] **`A4-SEC-002`** `[SECURITY]` **Замяна на `reportRateMap` с `checkRateLimit` и валидиране на подателя от сесията в `/api/parents/session-report`** — `src/app/api/parents/session-report/route.ts:29-73`. _Тестове:_ `api-routes-security.test.ts`.
+- [x] **`A4-AUTO-002`** `[PRODUCTION]` **Добавяне на `recordCronRun` в `backup`, `reminders` и `sync-backup`** — `src/app/api/cron/backup/route.ts`, `reminders/route.ts`, `sync-backup/route.ts`. _Тестове:_ Unit тестове за `system_cron_runs`.
+- [x] **`A4-MDM-002`** `[DATA SYNC]` **Пълен обхват на колекциите и `siteId` проверка в `mergeMembersAction`** — `src/lib/actions/members.ts:1049-1065`. _Тестове:_ Интеграционен тест за merge.
+- [x] **`A4-PERF-001`** _(остатък)_ **Филтриране по `startDate` на заявката за `business_trips` в `generateFinancialReportAction`** — `src/lib/actions/reports.ts:208-211`. _Тестове:_ Unit тест с mock Firestore.
+- [x] **`A4-DESIGN-004`** `[DESIGN SYSTEM]` `[UI CONSISTENCY]` **Уеднаквяване на `Card` с `BentoCard` и поетапна миграция на `zinc-*`/`slate-*` по модули** — `src/components/ui/card.tsx:14` _(уеднаквен базовият `Card` компонент; масовата миграция на `zinc-*`/`slate-*` по модулите остава по преценка за отделен спринт)_. _Тестове:_ `npm run lint`, Lighthouse contrast.
+
+#### ЕТАП 4 – НИСКИ (1 задача)
+
+- [x] **`A4-SEC-003`** **Проследяване/обновяване на транзитивните `glob`/`minimatch` зависимости (10 moderate)** — `package.json`, `package-lock.json` _(проверено с `npm audit fix --dry-run --omit=dev`: 0 critical/high; 10 moderate само в транзитивните `glob`/`minimatch` под `exceljs@4.4.0` и `@ducanh2912/next-pwa@10.2.9`, без наличен non-breaking fix — остава за upstream update)_. _Тестове:_ `npm run security-check`.
+
+---
+
+### 8.5. Финална оценка (`2026-12-03`, commit `7a320fb6`)
+
+- **Техническа основа и тестове:** Стабилна (`0` TS/ESLint/Stylelint грешки, `0` циклични зависимости, `0` dependency-cruiser нарушения, **109/109 тестови файла / 754/754 теста** преминават, `0` critical/high CVE).
+- **Отстранен критичен риск:** `A4-SEC-001` (`GET /api/upload`) и `A4-RBAC-001` (`createCampFeeSaleAction`, `deleteSaleAction` auth) са реално поправени.
+- **Остатъчни рискове:** Откритите **3 високи** (`A4-FIN-002`, `A4-FIN-003`, `A4-RBAC-002`), **5 средни** и **1 нисък** проблем, плюс непроверените физически мобилни устройства, реален `next build` SW и staging DR restore.
+- **Production Readiness:** **ГОТОВ С УСЛОВИЯ** — системата може да работи в production при условие, че приоритетно се затворят 3-те високи дефекта в ЕТАП 2 (защита на сторнираните продажби от двойно изтриване, soft-void при резервации и сървърната RBAC/`completed` защита на командировки и резервации).

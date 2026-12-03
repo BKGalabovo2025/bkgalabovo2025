@@ -653,6 +653,11 @@ export async function deleteSaleAction(
         throw new Error("Продажбата не бе намерена.");
       }
       const saleData = saleDoc.data()!;
+      if (saleData.status === "cancelled") {
+        throw new Error(
+          "Продажбата вече е анулирана и не може да бъде изтрита повторно."
+        );
+      }
       deletedSaleData = saleData;
       const items = saleData.items || [];
 

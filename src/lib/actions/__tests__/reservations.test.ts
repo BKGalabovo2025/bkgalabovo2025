@@ -8,6 +8,8 @@ const {
   mockTxUpdate,
   mockDelete,
   mockQueryGet,
+  mockBatchUpdate,
+  mockEnsureAdminWithSite,
 } = vi.hoisted(() => ({
   mockGetAuthUser: vi.fn(),
   mockGetAdminDb: vi.fn(),
@@ -16,6 +18,8 @@ const {
   mockTxUpdate: vi.fn(),
   mockDelete: vi.fn(),
   mockQueryGet: vi.fn(),
+  mockBatchUpdate: vi.fn(),
+  mockEnsureAdminWithSite: vi.fn(),
 }));
 
 vi.mock("next/cache", () => ({
@@ -26,7 +30,7 @@ vi.mock("@/lib/auth-utils", () => ({
   getAuthUser: mockGetAuthUser,
   ensureAdmin: vi.fn(),
   ensureAdminFromSession: vi.fn(),
-  ensureAdminWithSite: vi.fn(),
+  ensureAdminWithSite: mockEnsureAdminWithSite,
 }));
 
 vi.mock("@/lib/audit-logger", () => ({
@@ -101,7 +105,14 @@ describe("Reservations Server Actions (AUDIT-3 A3-FRD-001 & A2-CON-002)", () => 
               };
             }
             if (colName === "sales" && docId === "sale-pkg-1") {
-              return { exists: true, data: () => ({}) };
+              return {
+                exists: true,
+                ref: { id: "sale-pkg-1" },
+                data: () => ({
+                  isPaid: true,
+                  receiptNumber: "RZ-2026-0001",
+                }),
+              };
             }
             return { exists: false, data: () => ({}) };
           }),
@@ -136,7 +147,12 @@ describe("Reservations Server Actions (AUDIT-3 A3-FRD-001 & A2-CON-002)", () => 
                 docs: [
                   {
                     id: "sale-pkg-1",
+                    data: () => ({
+                      isPaid: true,
+                      receiptNumber: "RZ-2026-0001",
+                    }),
                     ref: {
+                      id: "sale-pkg-1",
                       delete: vi.fn(async () => {
                         deletedSaleIds.push("sale-pkg-1");
                       }),
@@ -159,6 +175,7 @@ describe("Reservations Server Actions (AUDIT-3 A3-FRD-001 & A2-CON-002)", () => 
         cb(mockTx)
       ),
       batch: vi.fn(() => ({
+        update: mockBatchUpdate,
         delete: vi.fn(),
         commit: vi.fn(async () => {}),
       })),
@@ -213,8 +230,13 @@ describe("Reservations Server Actions (AUDIT-3 A3-FRD-001 & A2-CON-002)", () => 
     );
   });
 
-  it("deleteReservationAction deletes package-level sale when deleting whole package", async () => {
+  it("deleteReservationAction soft-voids package-level paid sale when deleting whole package (A4-FIN-003)", async () => {
     mockGetAuthUser.mockResolvedValueOnce({
+      uid: "admin-1",
+      email: "bkgalabovo2014@gmail.com",
+      admin: true,
+    });
+    mockEnsureAdminWithSite.mockResolvedValueOnce({
       uid: "admin-1",
       email: "bkgalabovo2014@gmail.com",
       admin: true,
@@ -225,7 +247,31 @@ describe("Reservations Server Actions (AUDIT-3 A3-FRD-001 & A2-CON-002)", () => 
     });
 
     expect(res).toMatchObject({ success: true });
-    expect(deletedSaleIds).toContain("sale-pkg-1");
+    expect(mockEnsureAdminWithSite).toHaveBeenCalledWith(
+      "admin-token",
+      "recoveryzone"
+    );
+    expect(deletedSaleIds).toHaveLength(0);
+    expect(mockBatchUpdate).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "sale-pkg-1" }),
+      expect.objectContaining({
+        status: "cancelled",
+        isPaid: false,
+      })
+    );
+  });
+
+  it("deleteReservationAction rejects cross-tenant admin deletion (A4-RBAC-002)", async () => {
+    mockGetAuthUser.mockResolvedValueOnce({
+      uid: "admin-bkg",
+      email: "coach@bkg.bg",
+      admin: true,
+    });
+    mockEnsureAdminWithSite.mockRejectedValueOnce(new Error("Forbidden"));
+
+    const res = await deleteReservationAction("admin-token", "res-1");
+    expect(res.success).toBe(false);
+    expect(res.message).toContain("Нямате права");
   });
 
   it("deleteReservationAction forbids non-admin owner from deleting a paid reservation", async () => {

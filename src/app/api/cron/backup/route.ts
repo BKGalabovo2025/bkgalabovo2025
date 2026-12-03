@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import { getSiteConfig } from "@/config/sites";
 import { BACKUP_COLLECTIONS } from "@/lib/backup-constants";
+import { recordCronRun } from "@/lib/cron-telemetry";
 import { getAdminDb } from "@/lib/firebase-admin";
 
 export const dynamic = "force-dynamic";
@@ -240,6 +241,11 @@ export async function GET(request: Request) {
       results.push(await executeBackup(siteId));
     }
 
+    await recordCronRun("backup", "success", {
+      sites: sitesToBackup,
+      backupsCount: results.length,
+    });
+
     return NextResponse.json({
       message: "Автоматичният бекъп завърши успешно.",
       backups: results,
@@ -247,6 +253,7 @@ export async function GET(request: Request) {
     });
   } catch (error: unknown) {
     console.error("Backup Cron Error:", error);
+    await recordCronRun("backup", "error");
     return NextResponse.json(
       { error: "Backup execution failed" },
       { status: 500 }

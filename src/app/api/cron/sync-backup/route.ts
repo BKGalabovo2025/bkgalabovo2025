@@ -10,6 +10,7 @@
  */
 import { NextResponse } from "next/server";
 
+import { recordCronRun } from "@/lib/cron-telemetry";
 import { getRawAdminDb } from "@/lib/firebase-admin";
 import { getBackupDb } from "@/lib/firebase-admin-backup";
 
@@ -374,6 +375,10 @@ export async function GET(request: Request) {
       console.warn(
         "[sync-backup] ⚠️ Основната база е все още изчерпана — пропускаме синхронизацията."
       );
+      await recordCronRun("sync-backup", "error", {
+        quotaExhausted: true,
+      });
+
       return NextResponse.json({
         success: false,
         quotaExhausted: true,
@@ -470,6 +475,11 @@ export async function GET(request: Request) {
   } catch {
     // Не е критично ако логът не се запише
   }
+
+  await recordCronRun("sync-backup", quotaHit ? "error" : "success", {
+    totalSynced,
+    quotaHit,
+  });
 
   return NextResponse.json({
     success: !quotaHit,

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { recordCronRun } from "@/lib/cron-telemetry";
 import { getAdminDb } from "@/lib/firebase-admin";
 
 export const dynamic = "force-dynamic";
@@ -146,9 +147,11 @@ export async function GET(request: Request) {
       console.log(`Site ${siteId}: ${emailsSent} trip reminder emails sent`);
     }
 
+    await recordCronRun("reminders", "success", { totalEmailsSent });
     return NextResponse.json({ message: `Reminders sent: ${totalEmailsSent}` });
   } catch (error) {
     console.error("Cron reminders error:", error);
+    await recordCronRun("reminders", "error");
     return NextResponse.json(
       { error: "Internal Server Error" },
       { status: 500 }

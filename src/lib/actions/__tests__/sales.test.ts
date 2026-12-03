@@ -233,4 +233,34 @@ describe("Sales Server Actions (AUDIT-3 A2-CON-001 & A3-FRD-001)", () => {
       })
     );
   });
+
+  it("deleteSaleAction rejects double-void/deletion of already cancelled sale (A4-FIN-002)", async () => {
+    mockDocGet.mockResolvedValueOnce({
+      exists: true,
+      data: () => ({
+        siteId: "bkgalabovo",
+        isPaid: false,
+        status: "cancelled",
+        receiptNumber: "BKG-2026-0015",
+        totalAmount: 100,
+        items: [{ productId: "prod-1", name: "Ракета", quantity: 1 }],
+      }),
+    });
+    mockTransactionGet.mockResolvedValueOnce({
+      exists: true,
+      data: () => ({
+        siteId: "bkgalabovo",
+        isPaid: false,
+        status: "cancelled",
+        receiptNumber: "BKG-2026-0015",
+        totalAmount: 100,
+        items: [{ productId: "prod-1", name: "Ракета", quantity: 1 }],
+      }),
+    });
+
+    const res = await deleteSaleAction("sale-cancelled-1", "valid-token");
+    expect(res.success).toBe(false);
+    expect(res.message).toContain("вече е анулирана");
+    expect(mockTransactionUpdate).not.toHaveBeenCalled();
+  });
 });
