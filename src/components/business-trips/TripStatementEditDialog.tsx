@@ -640,8 +640,8 @@ export function TripStatementEditDialog({
                 Отчитане на реални дни, нощувки и ранно прибиране
               </DialogTitle>
               <DialogDescription className="truncate text-xs text-zinc-500 dark:text-zinc-400">
-                Обновява Доклада, Констативния протокол и Пътния лист
-                (първоначалната Ведомост остава по Решението)
+                Обновява Доклада, Констативния протокол, Пътния лист и
+                окончателната Ведомост
               </DialogDescription>
             </div>
           </div>

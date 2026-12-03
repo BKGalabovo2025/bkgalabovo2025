@@ -331,6 +331,8 @@ export function BusinessTripPdfTemplates({
   } else {
     accomRatePerNightEUR = accomEUR;
   }
+  const accomRatePerNightBGN =
+    Math.round(eurToBgn(accomRatePerNightEUR) * 100) / 100;
 
   // Individual person calculation function
   const getPersonCalc = (p: (typeof allPeople)[0], globalIndex: number) => {
@@ -391,75 +393,10 @@ export function BusinessTripPdfTemplates({
     };
   };
 
-  const plannedPersonCalcs = allPeople.map((_, idx) => {
-    const isFirstPerson = idx === 0;
-    const { fullRate, noStayRate } = getEffectiveTripRates(perDiemEUR);
-    const pPerDiemRateEUR = plannedNights === 0 ? noStayRate : fullRate;
-    const pPerDiemRateBGN = eurToBgn(pPerDiemRateEUR);
-
-    const pDiemEURpp = hasPerDiem ? roundEUR(pPerDiemRateEUR * plannedDays) : 0;
-    const pDiemBGNpp = Math.round(eurToBgn(pDiemEURpp) * 100) / 100;
-
-    const pAcomEURpp =
-      hasPlannedAccom && accomEUR > 0 ? roundEUR(accomEUR * plannedNights) : 0;
-    const pAcomBGNpp = Math.round(eurToBgn(pAcomEURpp) * 100) / 100;
-
-    const plannedFuelEUR =
-      isDailyCommute && totalFleetDistKm > 0
-        ? roundEUR((finalFuelEUR * plannedTotalFleetDistKm) / totalFleetDistKm)
-        : finalFuelEUR;
-    const plannedFuelBGN =
-      isDailyCommute && totalFleetDistKm > 0
-        ? roundEUR((finalFuelBGN * plannedTotalFleetDistKm) / totalFleetDistKm)
-        : finalFuelBGN;
-    const plannedTransportEUR = roundEUR(baseTransportEUR + plannedFuelEUR);
-    const plannedTransportBGN = roundEUR(
-      eurToBgn(baseTransportEUR) + plannedFuelBGN
-    );
-
-    const personTransportEUR = isFirstPerson ? plannedTransportEUR : 0;
-    const personTransportBGN = isFirstPerson ? plannedTransportBGN : 0;
-
-    const personTotalEUR = roundEUR(
-      pDiemEURpp + pAcomEURpp + personTransportEUR
-    );
-    const personTotalBGN = roundEUR(
-      pDiemBGNpp + pAcomBGNpp + personTransportBGN
-    );
-
-    return {
-      pDays: plannedDays,
-      pNights: plannedNights,
-      isNoStay: plannedNights === 0,
-      pPerDiemRateEUR,
-      pPerDiemRateBGN,
-      pDiemEURpp,
-      pDiemBGNpp,
-      pAcomEURpp,
-      pAcomBGNpp,
-      personTransportEUR,
-      personTransportBGN,
-      plannedTransportEUR,
-      plannedTransportBGN,
-      personTotalEUR,
-      personTotalBGN,
-    };
-  });
-
-  const plannedTransportTotalEUR =
-    plannedPersonCalcs[0]?.plannedTransportEUR ?? transportTotalEUR;
-  const plannedTransportTotalBGN =
-    plannedPersonCalcs[0]?.plannedTransportBGN ?? transportTotalBGN;
-  const plannedGrandEUR = plannedPersonCalcs.reduce(
-    (sum, c) => sum + c.personTotalEUR,
-    0
-  );
-  const plannedGrandBGN = plannedPersonCalcs.reduce(
-    (sum, c) => sum + c.personTotalBGN,
-    0
-  );
-
   const allPersonCalcs = allPeople.map((p, idx) => getPersonCalc(p, idx));
+
+  const grandEUR = allPersonCalcs.reduce((sum, c) => sum + c.personTotalEUR, 0);
+  const grandBGN = allPersonCalcs.reduce((sum, c) => sum + c.personTotalBGN, 0);
 
   const orderNum = getTripOrderNumber(trip);
   const decisionNum = getTripDecisionNumber(trip);
@@ -1768,14 +1705,17 @@ export function BusinessTripPdfTemplates({
             pAcomBGNpp,
             personTotalEUR,
             personTotalBGN,
-          } = plannedPersonCalcs[globalIndex];
+          } = getPersonCalc(p, globalIndex);
 
           let accomRateCell: React.ReactNode = "—";
           let accomTotalCell: React.ReactNode = "—";
 
-          if (hasPlannedAccom) {
-            if (pNights > 0 && accomEUR > 0) {
-              accomRateCell = renderDualAmount(accomEUR, accomBGN);
+          if (hasAccom) {
+            if (pNights > 0 && accomRatePerNightEUR > 0) {
+              accomRateCell = renderDualAmount(
+                accomRatePerNightEUR,
+                accomRatePerNightBGN
+              );
               accomTotalCell = renderDualAmount(pAcomEURpp, pAcomBGNpp);
             } else if (pNights === 0) {
               accomRateCell = (
@@ -1827,18 +1767,18 @@ export function BusinessTripPdfTemplates({
                 {personRouteLabel}
               </td>
               <td style={{ ...TD, textAlign: "center" }}>
-                {isFirstPerson && plannedTransportTotalEUR > 0
+                {isFirstPerson && transportTotalEUR > 0
                   ? renderDualAmount(
-                      plannedTransportTotalEUR / 2,
-                      plannedTransportTotalBGN / 2
+                      transportTotalEUR / 2,
+                      transportTotalBGN / 2
                     )
                   : ""}
               </td>
               <td style={{ ...TD, textAlign: "center" }}>
-                {isFirstPerson && plannedTransportTotalEUR > 0
+                {isFirstPerson && transportTotalEUR > 0
                   ? renderDualAmount(
-                      plannedTransportTotalEUR / 2,
-                      plannedTransportTotalBGN / 2
+                      transportTotalEUR / 2,
+                      transportTotalBGN / 2
                     )
                   : ""}
               </td>
@@ -1854,7 +1794,7 @@ export function BusinessTripPdfTemplates({
                 {hasPerDiem ? renderDualAmount(pDiemEURpp, pDiemBGNpp) : "—"}
               </td>
               <td style={{ ...TD, textAlign: "center" }}>
-                {hasPlannedAccom ? pNights : "—"}
+                {hasAccom ? pNights : "—"}
               </td>
               <td style={{ ...TD, textAlign: "center" }}>{accomRateCell}</td>
               <td style={{ ...TD, textAlign: "center" }}>{accomTotalCell}</td>
@@ -1897,11 +1837,11 @@ export function BusinessTripPdfTemplates({
           hasTransport: boolean,
           startIndex: number = 0
         ) => {
-          const sliceCalcs = slice.map(
-            (_, idx) => plannedPersonCalcs[startIndex + idx]
+          const sliceCalcs = slice.map((p, idx) =>
+            getPersonCalc(p, startIndex + idx)
           );
-          const sliceTransportEUR = hasTransport ? plannedTransportTotalEUR : 0;
-          const sliceTransportBGN = hasTransport ? plannedTransportTotalBGN : 0;
+          const sliceTransportEUR = hasTransport ? transportTotalEUR : 0;
+          const sliceTransportBGN = hasTransport ? transportTotalBGN : 0;
           const sliceDays = sliceCalcs.reduce((s, c) => s + c.pDays, 0);
           const slicePerDiemEUR = sliceCalcs.reduce(
             (s, c) => s + c.pDiemEURpp,
@@ -1965,11 +1905,11 @@ export function BusinessTripPdfTemplates({
                   : "—"}
               </td>
               <td style={{ ...TD, textAlign: "center" }}>
-                {hasPlannedAccom ? sliceNights : "—"}
+                {hasAccom ? sliceNights : "—"}
               </td>
               <td style={{ ...TD, textAlign: "center" }}>—</td>
               <td style={{ ...TD, textAlign: "center" }}>
-                {hasPlannedAccom ? (
+                {hasAccom ? (
                   sliceAccomEUR > 0 ? (
                     renderDualAmount(sliceAccomEUR, sliceAccomBGN, true)
                   ) : (
@@ -1990,24 +1930,21 @@ export function BusinessTripPdfTemplates({
         };
 
         const renderGrandTotalRow = () => {
-          const totalDays = plannedPersonCalcs.reduce((s, c) => s + c.pDays, 0);
-          const totalDiemEUR = plannedPersonCalcs.reduce(
+          const totalDays = allPersonCalcs.reduce((s, c) => s + c.pDays, 0);
+          const totalDiemEUR = allPersonCalcs.reduce(
             (s, c) => s + c.pDiemEURpp,
             0
           );
-          const totalDiemBGN = plannedPersonCalcs.reduce(
+          const totalDiemBGN = allPersonCalcs.reduce(
             (s, c) => s + c.pDiemBGNpp,
             0
           );
-          const totalNights = plannedPersonCalcs.reduce(
-            (s, c) => s + c.pNights,
-            0
-          );
-          const totalAccomEUR = plannedPersonCalcs.reduce(
+          const totalNights = allPersonCalcs.reduce((s, c) => s + c.pNights, 0);
+          const totalAccomEUR = allPersonCalcs.reduce(
             (s, c) => s + c.pAcomEURpp,
             0
           );
-          const totalAccomBGN = plannedPersonCalcs.reduce(
+          const totalAccomBGN = allPersonCalcs.reduce(
             (s, c) => s + c.pAcomBGNpp,
             0
           );
@@ -2021,19 +1958,19 @@ export function BusinessTripPdfTemplates({
                 ВСИЧКО:
               </td>
               <td style={{ ...TD, textAlign: "center" }}>
-                {plannedTransportTotalEUR > 0
+                {transportTotalEUR > 0
                   ? renderDualAmount(
-                      plannedTransportTotalEUR / 2,
-                      plannedTransportTotalBGN / 2,
+                      transportTotalEUR / 2,
+                      transportTotalBGN / 2,
                       true
                     )
                   : "—"}
               </td>
               <td style={{ ...TD, textAlign: "center" }}>
-                {plannedTransportTotalEUR > 0
+                {transportTotalEUR > 0
                   ? renderDualAmount(
-                      plannedTransportTotalEUR / 2,
-                      plannedTransportTotalBGN / 2,
+                      transportTotalEUR / 2,
+                      transportTotalBGN / 2,
                       true
                     )
                   : "—"}
@@ -2048,11 +1985,11 @@ export function BusinessTripPdfTemplates({
                   : "—"}
               </td>
               <td style={{ ...TD, textAlign: "center" }}>
-                {hasPlannedAccom ? totalNights : "—"}
+                {hasAccom ? totalNights : "—"}
               </td>
               <td style={{ ...TD, textAlign: "center" }}>—</td>
               <td style={{ ...TD, textAlign: "center" }}>
-                {hasPlannedAccom ? (
+                {hasAccom ? (
                   totalAccomEUR > 0 ? (
                     renderDualAmount(totalAccomEUR, totalAccomBGN, true)
                   ) : (
@@ -2065,7 +2002,7 @@ export function BusinessTripPdfTemplates({
                 )}
               </td>
               <td style={{ ...TD, textAlign: "center" }}>
-                {renderDualAmount(plannedGrandEUR, plannedGrandBGN, true)}
+                {renderDualAmount(grandEUR, grandBGN, true)}
               </td>
               <td style={TD}>&nbsp;</td>
             </tr>
@@ -2081,8 +2018,8 @@ export function BusinessTripPdfTemplates({
             <div style={{ marginTop: "4pt" }}>
               <p style={{ fontSize: "7.5pt", margin: "2pt 0" }}>
                 <strong>Словом: </strong>
-                {plannedGrandEUR > 0
-                  ? `${numToWordsBG(plannedGrandEUR, true)} (${numToWordsBG(plannedGrandBGN, false)})`
+                {grandEUR > 0
+                  ? `${numToWordsBG(grandEUR, true)} (${numToWordsBG(grandBGN, false)})`
                   : "...................."}
               </p>
 
@@ -4005,11 +3942,10 @@ export function BusinessTripPdfTemplates({
                 </p>
               )}
               <p style={{ margin: 0 }}>
-                • <strong>Финансов ефект върху дневните пари:</strong> Начислени
-                по Ведомост № {statementNum}: €
-                {earlyCorrection.plannedPerDiemTotalEUR.toFixed(2)} (
+                • <strong>Финансов ефект върху дневните пари:</strong> Планирани
+                €{earlyCorrection.plannedPerDiemTotalEUR.toFixed(2)} (
                 {eurToBgn(earlyCorrection.plannedPerDiemTotalEUR).toFixed(2)}{" "}
-                лв.) → Окончателно отчетени по Доклад № {reportNum}: €
+                лв.) → Окончателно изплатени по Ведомост № {statementNum}: €
                 {earlyCorrection.actualPerDiemTotalEUR.toFixed(2)} (
                 {eurToBgn(earlyCorrection.actualPerDiemTotalEUR).toFixed(2)}{" "}
                 лв.).
