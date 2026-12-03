@@ -1,7 +1,8 @@
 "use client";
 
+import { Calendar } from "lucide-react";
 import { useParams } from "next/navigation";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 
 import { PrintableDocumentShell } from "@/components/members/documents/PrintableDocumentShell";
 import {
@@ -12,7 +13,9 @@ import { ClubOfficialDocumentHeader } from "@/components/shared/members/ClubOffi
 import { useChairpersonSignature } from "@/hooks/useChairpersonSignature";
 import { useMemberProfile } from "@/hooks/useMemberProfile";
 import { getDocumentTemplatesAction } from "@/lib/actions/document-templates";
+import { getEventsFeedAction } from "@/lib/actions/events";
 import { formatFullName } from "@/lib/utils";
+import type { ScheduleEvent } from "@/types";
 import {
   DOCUMENT_NUMBER_LABELS,
   type DocumentNumberKey,
@@ -48,6 +51,28 @@ const formatBgDate = (iso: string) => {
   if (!iso) return "";
   const [y, m, d] = iso.split("-");
   return `${d}.${m}.${y}`;
+};
+
+const formatSofiaDateFromIso = (isoStr?: string) => {
+  if (!isoStr) return "";
+  const parsed = new Date(isoStr);
+  if (Number.isNaN(parsed.getTime())) return "";
+  const isoDay = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Sofia",
+  }).format(parsed);
+  return formatBgDate(isoDay);
+};
+
+const normalizeTemplatePlaceholders = (raw: string): string => {
+  if (raw.includes("{{memberName}}")) return raw;
+  return raw
+    .replace(/(учени\/кът\/чката\s+)_{3,}/u, "$1{{memberName}}")
+    .replace(/(от\s+)_{3,}(\s+клас)/u, "$1{{grade}}$2")
+    .replace(
+      /(за времето от\s+)_{3,}(\s+до\s+)_{3,}/u,
+      "$1{{dateFrom}}$2{{dateTo}}"
+    )
+    .replace(/(участие в\s+)_{3,}/u, "$1{{event}}");
 };
 
 interface SchoolLetterPrintProps {
@@ -91,6 +116,23 @@ export const SchoolLetterPrint = ({
   });
   const [date, setDate] = useState<string>(todayIso());
   const [initialized, setInitialized] = useState(false);
+  const [scheduleEvents, setScheduleEvents] = useState<ScheduleEvent[]>([]);
+  const [selectedEventId, setSelectedEventId] = useState<string>("");
+
+  const applyScheduleEvent = useCallback((ev: ScheduleEvent | undefined) => {
+    if (!ev) return;
+    const fromStr = formatSofiaDateFromIso(ev.startDate);
+    const toStr = formatSofiaDateFromIso(ev.endDate) || fromStr;
+    const eventLabel = ev.location?.trim()
+      ? `${ev.title} (${ev.location.trim()})`
+      : ev.title;
+    setValues((prev) => ({
+      ...prev,
+      dateFrom: fromStr,
+      dateTo: toStr,
+      event: eventLabel,
+    }));
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -119,7 +161,73 @@ export const SchoolLetterPrint = ({
     setInitialized(true);
   }, [member, initialized]);
 
-  const lines = useMemo(() => content.split("\n"), [content]);
+  useEffect(() => {
+    if (!member) return;
+    let active = true;
+    const siteId =
+      typeof (member as { siteId?: unknown }).siteId === "string" &&
+      (member as { siteId?: string }).siteId
+        ? (member as { siteId?: string }).siteId!
+        : "bkgalabovo";
+
+    getEventsFeedAction({ siteId, timeframe: "all" })
+      .then((res) => {
+        if (!active || !res.success || !Array.isArray(res.events)) return;
+        const rawEvents = (res.events as ScheduleEvent[]).filter(
+          (ev) => !ev.isCancelled
+        );
+
+        const isMemberParticipant = (ev: ScheduleEvent) =>
+          (Array.isArray(ev.attendeeMemberIds) &&
+            ev.attendeeMemberIds.includes(memberId)) ||
+          (Array.isArray(ev.attendees) &&
+            ev.attendees.some((a) => a.memberId === memberId));
+
+        const nowMs = Date.now();
+        const sorted = [...rawEvents].sort((a, b) => {
+          const aPart = isMemberParticipant(a) ? 0 : 1;
+          const bPart = isMemberParticipant(b) ? 0 : 1;
+          if (aPart !== bPart) return aPart - bPart;
+
+          const aUpcoming =
+            new Date(a.endDate || a.startDate).getTime() >= nowMs ? 0 : 1;
+          const bUpcoming =
+            new Date(b.endDate || b.startDate).getTime() >= nowMs ? 0 : 1;
+          if (aUpcoming !== bUpcoming) return aUpcoming - bUpcoming;
+
+          return (
+            new Date(b.startDate).getTime() - new Date(a.startDate).getTime()
+          );
+        });
+
+        setScheduleEvents(sorted);
+
+        // Auto-select if there is an upcoming competition/camp/event for this member
+        const autoMatch = sorted.find(
+          (ev) =>
+            isMemberParticipant(ev) &&
+            new Date(ev.endDate || ev.startDate).getTime() >=
+              nowMs - 24 * 60 * 60 * 1000 &&
+            (ev.type === "competition" ||
+              ev.type === "camp" ||
+              ev.type === "event")
+        );
+        if (autoMatch) {
+          setSelectedEventId(autoMatch.id);
+          applyScheduleEvent(autoMatch);
+        }
+      })
+      .catch((err) => console.error("Error loading schedule events:", err));
+
+    return () => {
+      active = false;
+    };
+  }, [member, memberId, applyScheduleEvent]);
+
+  const lines = useMemo(
+    () => normalizeTemplatePlaceholders(content).split("\n"),
+    [content]
+  );
 
   if (loading) {
     return (
@@ -225,11 +333,53 @@ export const SchoolLetterPrint = ({
       printLineHeight="1.45"
       printAreaClassName="font-serif text-[11pt] leading-relaxed"
       screenHint={
-        <>
-          Официален клубен образец v{version}. Полетата са редактируеми директно
-          в документа. Името и училището се попълват автоматично от профила на
-          члена.
-        </>
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <label
+              htmlFor="school-letter-event-select"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-700 dark:text-zinc-200"
+            >
+              <Calendar className="size-3.5 text-blue-600 dark:text-blue-400" />
+              Събитие от графика:
+            </label>
+            <select
+              id="school-letter-event-select"
+              value={selectedEventId}
+              onChange={(e) => {
+                const nextId = e.target.value;
+                setSelectedEventId(nextId);
+                const found = scheduleEvents.find((ev) => ev.id === nextId);
+                applyScheduleEvent(found);
+              }}
+              className="h-8 max-w-full rounded-lg border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-800 outline-none focus:border-blue-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+            >
+              <option value="">
+                {scheduleEvents.length === 0
+                  ? "Няма налични събития в графика"
+                  : "— Изберете събитие от графика за автоматично попълване —"}
+              </option>
+              {scheduleEvents.map((ev) => {
+                const isParticipant =
+                  (Array.isArray(ev.attendeeMemberIds) &&
+                    ev.attendeeMemberIds.includes(memberId)) ||
+                  (Array.isArray(ev.attendees) &&
+                    ev.attendees.some((a) => a.memberId === memberId));
+                const dateLabel = formatSofiaDateFromIso(ev.startDate);
+                return (
+                  <option key={ev.id} value={ev.id}>
+                    {isParticipant ? "✓ " : ""}[{dateLabel}] {ev.title}
+                    {ev.location ? ` — ${ev.location}` : ""}
+                  </option>
+                );
+              })}
+            </select>
+          </div>
+          <p>
+            Официален клубен образец v{version}. Изберете събитие от графика или
+            редактирайте полетата директно в документа. Името и училището се
+            попълват автоматично от профила на члена.
+          </p>
+        </div>
       }
       toolbarActions={
         <ChairpersonSignatureControl

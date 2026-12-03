@@ -1405,19 +1405,9 @@ export const MemberDocumentsTab = ({
               : purpose
           }
           submitLabel="Печат"
-          onPrint={() =>
-            handlePrintDocumentTemplate(
-              tpl,
-              null,
-              `/members/${member.id}/${path}`
-            )
-          }
+          onPrint={() => window.open(`/members/${member.id}/${path}`, "_blank")}
           onToggle={() =>
-            handlePrintDocumentTemplate(
-              tpl,
-              null,
-              `/members/${member.id}/${path}`
-            )
+            window.open(`/members/${member.id}/${path}`, "_blank")
           }
         />
       ))}

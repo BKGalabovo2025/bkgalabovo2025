@@ -194,7 +194,9 @@ export function BusinessTripPdfTemplates({
     ? 0
     : trip.actualNights != null
       ? trip.actualNights
-      : plannedNights;
+      : trip.actualDays != null && numDays < plannedDays
+        ? Math.min(plannedNights, Math.max(0, numDays - 1))
+        : plannedNights;
 
   const perDiemEUR = roundEUR(basePerDiemEUR);
   const perDiemBGN = eurToBgn(perDiemEUR);
@@ -3912,6 +3914,33 @@ export function BusinessTripPdfTemplates({
                   .
                 </p>
               )}
+              {earlyCorrection.plannedNights > 0 && (
+                <p style={{ margin: "0 0 2pt 0" }}>
+                  • <strong>Нощувки и фактури за настаняване:</strong> Планирани
+                  по Решение/Нареждане до{" "}
+                  <strong>{earlyCorrection.plannedNights}</strong>{" "}
+                  {earlyCorrection.plannedNights === 1 ? "нощувка" : "нощувки"}{" "}
+                  → Реално осъществени{" "}
+                  <strong>{earlyCorrection.actualNights}</strong>{" "}
+                  {earlyCorrection.actualNights === 1 ? "нощувка" : "нощувки"}
+                  {accomExpenses.length > 0 && (
+                    <>
+                      {" "}
+                      (отчетени с{" "}
+                      {accomExpenses
+                        .map(
+                          (e) =>
+                            `фактура № ${e.documentNumber || "—"}${e.documentDate ? ` / ${fmtDate(e.documentDate)} г.` : ""}${e.stayDate ? ` за ${e.stayDate}` : ""} (€${e.amountEUR.toFixed(2)})`
+                        )
+                        .join("; ")}
+                      )
+                    </>
+                  )}
+                  {earlyCorrection.nightsDiff > 0 &&
+                    `; разлика: -${earlyCorrection.nightsDiff} ${earlyCorrection.nightsDiff === 1 ? "нощувка" : "нощувки"} (неизползвана и нефактурирана поради предсрочното приключване)`}
+                  .
+                </p>
+              )}
               <p style={{ margin: 0 }}>
                 • <strong>Финансов ефект върху дневните пари:</strong> Планирани
                 €{earlyCorrection.plannedPerDiemTotalEUR.toFixed(2)} (
@@ -4031,6 +4060,9 @@ export function BusinessTripPdfTemplates({
               {earlyCorrection.actualDays === 1 ? "ден" : "дни"}
               {isDailyCommute && earlyCorrection.actualTripsCount > 0
                 ? ` (${earlyCorrection.actualTripsCount} ${earlyCorrection.actualTripsCount === 1 ? "курс" : "курса"} / ${earlyCorrection.actualDistKm} км)`
+                : ""}
+              {earlyCorrection.plannedNights > 0
+                ? `. За настаняване се признават единствено реално ползваните ${earlyCorrection.actualNights} ${earlyCorrection.actualNights === 1 ? "нощувка" : "нощувки"} (€${actualAccomTotalEUR.toFixed(2)} / ${eurToBgn(actualAccomTotalEUR).toFixed(2)} лв.) съгласно представените разходооправдателни документи, вместо планираните до ${earlyCorrection.plannedNights} ${earlyCorrection.plannedNights === 1 ? "нощувка" : "нощувки"}`
                 : ""}
               . Разликата в дневните пари в размер на{" "}
               <strong>

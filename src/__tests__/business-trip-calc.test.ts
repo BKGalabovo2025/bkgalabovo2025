@@ -1412,6 +1412,37 @@ describe("Business Trip Per Diem & Accounting Calculations", () => {
       );
     });
 
+    it("derives actualNights = 1 (plannedNights = 2, nightsDiff = 1) when planned 3-day trip ends after 2 actualDays without explicit actualNights", () => {
+      const earlyTrip: BusinessTrip = {
+        id: "early-nights-1",
+        siteId: "bkgalabovo",
+        orderNumber: 8,
+        title: "ДЛШ под 19",
+        destination: "София",
+        startDate: "2026-02-20T07:00:00.000Z",
+        endDate: "2026-02-22T15:00:00.000Z",
+        actualDays: 2,
+        coachId: "coach-1",
+        participantsIds: ["ath-1", "ath-2"],
+        transportType: "free",
+        expensesCoverage: "all",
+        financials: {
+          perDiemRateEUR: 22,
+          accommodationRateEUR: 50,
+          isCommercialActivity: false,
+        },
+        status: "draft",
+      };
+
+      const corr = calculateTripEarlyReturnCorrection(earlyTrip);
+      expect(corr.hasCorrection).toBe(true);
+      expect(corr.plannedDays).toBe(3);
+      expect(corr.actualDays).toBe(2);
+      expect(corr.plannedNights).toBe(2);
+      expect(corr.actualNights).toBe(1);
+      expect(corr.nightsDiff).toBe(1);
+    });
+
     it("computes separate fuel costs per vehicle when distinct fuelExpenseId invoices are selected", () => {
       const trip: BusinessTrip = {
         id: "multi-fuel-1",

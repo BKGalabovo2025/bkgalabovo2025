@@ -219,7 +219,9 @@ export function calculateTripStatementTotals(
     ? 0
     : trip.actualNights != null
       ? trip.actualNights
-      : plannedNights;
+      : trip.actualDays != null && defDays < plannedDays
+        ? Math.min(plannedNights, Math.max(0, defDays - 1))
+        : plannedNights;
 
   const overrides = trip.participantOverrides ?? {};
   // Треньорът винаги е отделен запис с ключ "coach".
@@ -879,6 +881,9 @@ export interface TripEarlyReturnCorrection {
   plannedDays: number;
   actualDays: number;
   daysDiff: number;
+  plannedNights: number;
+  actualNights: number;
+  nightsDiff: number;
   plannedTripsCount: number;
   actualTripsCount: number;
   tripsDiff: number;
@@ -924,12 +929,6 @@ export function calculateTripEarlyReturnCorrection(
         10
       : actualDistKm;
 
-  const hasCorrection =
-    actualDays !== plannedDays ||
-    (isDailyCommute &&
-      plannedTripsCount > 0 &&
-      actualTripsCount !== plannedTripsCount);
-
   const round2 = (v: number) => Math.round(v * 100) / 100;
   const overrides = trip.participantOverrides ?? {};
   const uniqueAthletes = (trip.participantsIds ?? []).filter(
@@ -960,7 +959,16 @@ export function calculateTripEarlyReturnCorrection(
     ? 0
     : trip.actualNights != null
       ? trip.actualNights
-      : plannedNights;
+      : trip.actualDays != null && actualDays < plannedDays
+        ? Math.min(plannedNights, Math.max(0, actualDays - 1))
+        : plannedNights;
+
+  const hasCorrection =
+    actualDays !== plannedDays ||
+    actualNights !== plannedNights ||
+    (isDailyCommute &&
+      plannedTripsCount > 0 &&
+      actualTripsCount !== plannedTripsCount);
 
   let plannedPerDiemTotalEUR = 0;
   let actualPerDiemTotalEUR = 0;
@@ -1009,6 +1017,9 @@ export function calculateTripEarlyReturnCorrection(
     plannedDays,
     actualDays,
     daysDiff: plannedDays - actualDays,
+    plannedNights,
+    actualNights,
+    nightsDiff: plannedNights - actualNights,
     plannedTripsCount,
     actualTripsCount,
     tripsDiff: plannedTripsCount - actualTripsCount,
