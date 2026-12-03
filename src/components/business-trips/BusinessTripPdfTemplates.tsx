@@ -433,16 +433,6 @@ export function BusinessTripPdfTemplates({
     return `${cleanNum} от ${cleanDate} г.`;
   };
 
-  const getProtocolHeader = (): string => {
-    const raw = protocolNum;
-    const cleanNum = raw.startsWith("№") ? raw : `№ ${raw}`;
-    if (cleanNum.includes("/") || cleanNum.toLowerCase().includes("от")) {
-      return cleanNum;
-    }
-    const cleanDate = decisionDate.replace(/\s*г\.?$/u, "").trim();
-    return `${cleanNum} / ${cleanDate} г.`;
-  };
-
   const destCity = trip.destination || "___________";
   const coachOriginRoute = usesCoachOriginRoute(trip, coach);
   const routeLabel = buildTripRouteLabel(trip, coach);
@@ -687,7 +677,7 @@ export function BusinessTripPdfTemplates({
               color: "#000",
             }}
           >
-            П Р О Т О К О Л
+            П Р О Т О К О Л № {protocolNum}
           </p>
           <p
             style={{
@@ -701,7 +691,7 @@ export function BusinessTripPdfTemplates({
             {formatOrgName(site.name, true)}
           </p>
           <p style={{ fontSize: "10pt", marginTop: "2pt", color: "#000" }}>
-            <span>{getProtocolHeader()}</span>
+            <span>от {decisionDate.replace(/\s*г\.?$/u, "").trim()} г.</span>
           </p>
         </div>
 
@@ -949,7 +939,7 @@ export function BusinessTripPdfTemplates({
               color: "#000",
             }}
           >
-            Р Е Ш Е Н И Е
+            Р Е Ш Е Н И Е № {decisionNum}
           </p>
           <p
             style={{
@@ -962,7 +952,7 @@ export function BusinessTripPdfTemplates({
             НА УПРАВИТЕЛНИЯ СЪВЕТ НА {formatOrgName(site.name, true)}
           </p>
           <p style={{ fontSize: "10pt", marginTop: "2pt", color: "#000" }}>
-            <span>{getDecisionHeader()}</span>
+            <span>от {decisionDate.replace(/\s*г\.?$/u, "").trim()} г.</span>
           </p>
         </div>
 
@@ -1314,10 +1304,21 @@ export function BusinessTripPdfTemplates({
                 margin: 0,
               }}
             >
-              Н А Р Е Ж Д А Н Е
+              Н А Р Е Ж Д А Н Е № {orderNum}
             </p>
-            <p style={{ fontSize: "11pt", marginTop: "3pt", color: "#000" }}>
-              № {orderNum} / {orderDate} г.
+            <p
+              style={{
+                fontSize: "9.5pt",
+                fontWeight: "700",
+                marginTop: "2pt",
+                marginBottom: 0,
+                color: "#000",
+              }}
+            >
+              ЗА КОМАНДИРОВКА В СТРАНАТА
+            </p>
+            <p style={{ fontSize: "10pt", marginTop: "2pt", color: "#000" }}>
+              от {orderDate.replace(/\s*г\.?$/u, "").trim()} г.
             </p>
           </div>
           <p
@@ -3488,12 +3489,14 @@ export function BusinessTripPdfTemplates({
               </p>
               <p
                 style={{
-                  fontSize: "7pt",
+                  fontSize: "7.5pt",
                   color: "#000",
-                  margin: "1pt 0 0 0",
+                  margin: "1.5pt 0 0 0",
                 }}
               >
-                (съгласно Наредбата за командировките в страната)
+                към Нареждане № {orderNum} от{" "}
+                {orderDate.replace(/\s*г\.?$/u, "").trim()} г. (съгласно
+                Наредбата за командировките в страната)
               </p>
             </div>
 

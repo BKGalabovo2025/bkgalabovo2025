@@ -95,7 +95,7 @@ export function TripProtocolView() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
-            Решение и Протокол на Управителния съвет № {protocolNum}
+            Протокол № {protocolNum} и Решение № {decisionNum} на УС
           </h2>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
             Официален протокол за гласуване и одобрение на командировъчните

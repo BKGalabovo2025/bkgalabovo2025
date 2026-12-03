@@ -1753,7 +1753,7 @@ export default function AccountingClient({
             <TableHeader className="bg-zinc-50/95 dark:bg-zinc-900/95">
               <TableRow className="border-b text-[11px]">
                 <TableHead className="w-20 px-2.5 py-2">Дата</TableHead>
-                <TableHead className="min-w-40 max-w-60 px-2.5 py-2">
+                <TableHead className="min-w-56 px-2.5 py-2">
                   Командировка
                 </TableHead>
                 <TableHead className="min-w-25 max-w-35 px-2.5 py-2">
@@ -1823,11 +1823,11 @@ export default function AccountingClient({
                       <TableCell className="whitespace-nowrap px-2.5 py-1.5 font-medium text-zinc-600 dark:text-zinc-400">
                         {formatDateShort(trip.startDate)}
                       </TableCell>
-                      <TableCell className="min-w-40 max-w-60 px-2.5 py-1.5">
-                        <div className="flex items-center gap-1.5">
+                      <TableCell className="min-w-56 px-2.5 py-1.5">
+                        <div className="flex items-start gap-1.5">
                           <Badge
                             variant="outline"
-                            className="shrink-0 border-zinc-200 bg-zinc-50 px-1.5 py-0 font-mono text-[10px] font-semibold text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                            className="mt-0.5 shrink-0 border-zinc-200 bg-zinc-50 px-1.5 py-0 font-mono text-[10px] font-semibold text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
                             title={
                               trip.orderNumber
                                 ? `Заповед № ${trip.orderNumber}`
@@ -1838,18 +1838,14 @@ export default function AccountingClient({
                           </Badge>
                           <Link
                             href={`/accounting/trips/${trip.id}`}
-                            className="block truncate font-medium text-zinc-900 hover:text-blue-600 hover:underline dark:text-zinc-100 dark:hover:text-blue-400"
-                            title={trip.title}
+                            className="font-medium leading-snug text-zinc-900 hover:text-blue-600 hover:underline dark:text-zinc-100 dark:hover:text-blue-400"
                           >
                             {trip.title}
                           </Link>
                         </div>
-                        <div className="flex items-center gap-1.5 flex-wrap">
+                        <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
                           {trip.destination && (
-                            <span
-                              className="truncate text-[10px] text-zinc-400"
-                              title={trip.destination}
-                            >
+                            <span className="text-[10px] text-zinc-400">
                               📍 {trip.destination}
                             </span>
                           )}

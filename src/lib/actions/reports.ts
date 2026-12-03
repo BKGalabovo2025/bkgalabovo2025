@@ -218,7 +218,20 @@ export async function generateFinancialReportAction(
     if (endDate) {
       tripsQuery = tripsQuery.where("startDate", "<=", endDate.toISOString());
     }
-    const tripsSnap = await tripsQuery.get();
+    let tripsSnap: FirebaseFirestore.QuerySnapshot;
+    try {
+      tripsSnap = await tripsQuery.get();
+    } catch (indexErr) {
+      console.warn(
+        "[reports] Falling back to siteId-only business_trips query due to missing composite index:",
+        indexErr instanceof Error ? indexErr.message : indexErr
+      );
+      tripsSnap = await adminDb
+        .collection("business_trips")
+        .where("siteId", "==", activeBranch)
+        .limit(500)
+        .get();
+    }
 
     const matchingTrips: { id: string; trip: BusinessTrip }[] = [];
     tripsSnap.docs.forEach((doc) => {
