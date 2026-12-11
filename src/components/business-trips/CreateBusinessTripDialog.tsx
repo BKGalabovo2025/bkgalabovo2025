@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { differenceInCalendarDays } from "date-fns";
+import { differenceInCalendarDays, format } from "date-fns";
 import {
   AlertTriangle,
   Car,
@@ -1112,7 +1112,7 @@ export function CreateBusinessTripDialog({
                               <strong>1 пълен курс (отиване и връщане)</strong>{" "}
                               — системата автоматично го умножава по броя
                               състезателни дни. При по-ранно отпадане, курсовете
-                              се коригират лесно във ведомостта!
+                              се коригират лесно в Доклада!
                             </>
                           ) : (
                             <>
@@ -1179,9 +1179,56 @@ export function CreateBusinessTripDialog({
                                 }}
                               />
                             </FormControl>
-                            <FormDescription className="text-[10px]">
-                              Въведете общо за 1 ден (отиване до турнира +
-                              връщане вкъщи).
+                            <FormDescription className="text-[10px] space-y-1">
+                              <span className="block">
+                                Въведете общо за 1 ден (отиване до турнира +
+                                връщане вкъщи).
+                              </span>
+                              {form.watch("transportType") === "fuel_only" &&
+                                form.watch("vehicle.includeCoachOriginLeg") !==
+                                  false && (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      const curSingle =
+                                        Number(field.value) || 0;
+                                      const nextSingle =
+                                        curSingle + COACH_ORIGIN_ROUND_TRIP_KM;
+                                      field.onChange(nextSingle);
+                                      const plannedDays = Math.max(
+                                        1,
+                                        differenceInCalendarDays(
+                                          new Date(
+                                            form.getValues("endDate") ||
+                                              event.endDate
+                                          ),
+                                          new Date(
+                                            form.getValues("startDate") ||
+                                              event.startDate
+                                          )
+                                        ) + 1
+                                      );
+                                      const effectiveCourses =
+                                        form.getValues(
+                                          "vehicle.actualTripsCount"
+                                        ) ?? plannedDays;
+                                      form.setValue(
+                                        "vehicle.plannedTripsCount",
+                                        plannedDays
+                                      );
+                                      form.setValue(
+                                        "vehicle.distanceKm",
+                                        Math.round(
+                                          nextSingle * effectiveCourses * 10
+                                        ) / 10
+                                      );
+                                    }}
+                                    className="inline-flex items-center gap-1 rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300"
+                                  >
+                                    + Добави {COACH_ORIGIN_ROUND_TRIP_KM} км
+                                    (Хасково ↔ Гълъбово)
+                                  </button>
+                                )}
                             </FormDescription>
                             <FormMessage />
                           </FormItem>
@@ -1252,9 +1299,40 @@ export function CreateBusinessTripDialog({
                               }}
                             />
                           </FormControl>
-                          <FormDescription className="text-[10px]">
-                            Въведете общите километри за целия турнир (отиване в
-                            началото + прибиране в края).
+                          <FormDescription className="text-[10px] space-y-1">
+                            <span className="block">
+                              Въведете общите километри за целия турнир (отиване
+                              в началото + прибиране в края).
+                            </span>
+                            {form.watch("transportType") === "fuel_only" &&
+                              form.watch("vehicle.includeCoachOriginLeg") !==
+                                false && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const cur = Number(field.value) || 0;
+                                    const next =
+                                      cur + COACH_ORIGIN_ROUND_TRIP_KM;
+                                    field.onChange(next);
+                                    form.setValue(
+                                      "vehicle.singleRoundTripKm",
+                                      next
+                                    );
+                                    form.setValue(
+                                      "vehicle.plannedTripsCount",
+                                      1
+                                    );
+                                    form.setValue(
+                                      "vehicle.actualTripsCount",
+                                      1
+                                    );
+                                  }}
+                                  className="inline-flex items-center gap-1 rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300"
+                                >
+                                  + Добави {COACH_ORIGIN_ROUND_TRIP_KM} км
+                                  (Хасково ↔ Гълъбово)
+                                </button>
+                              )}
                           </FormDescription>
                           <FormMessage />
                         </FormItem>
@@ -1607,7 +1685,7 @@ export function CreateBusinessTripDialog({
                                     — {Number(exp.amountEUR || 0).toFixed(2)}{" "}
                                     €/л
                                     {exp.documentDate
-                                      ? ` (${exp.documentDate})`
+                                      ? ` (${format(new Date(exp.documentDate), "dd.MM.yyyy")} г.)`
                                       : ""}
                                   </SelectItem>
                                 ))}
