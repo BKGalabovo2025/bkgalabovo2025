@@ -316,22 +316,29 @@ export async function updateAttendeesAction(
         const freshList: Attendee[] = freshSnap.exists
           ? (freshSnap.data()?.attendees as Attendee[]) || []
           : [];
-        const byMemberId = new Map<string, Attendee>();
+        const freshByMemberId = new Map<string, Attendee>();
         freshList.forEach((a) => {
-          if (a?.memberId) byMemberId.set(a.memberId, a);
+          if (a?.memberId) freshByMemberId.set(a.memberId, a);
         });
-        updatedAttendees.forEach((a) => {
-          if (a?.memberId) {
-            const prev = byMemberId.get(a.memberId);
-            byMemberId.set(a.memberId, {
+        const merged = updatedAttendees
+          .filter((a) => Boolean(a?.memberId && a.attended))
+          .map((a) => {
+            const prev = freshByMemberId.get(a.memberId);
+            return {
               ...(prev || {}),
               ...a,
-            });
-          }
-        });
-        const merged = Array.from(byMemberId.values()).filter(
-          (a) => a.attended
-        );
+              ...(prev?.paymentStatus && !a.paymentStatus
+                ? { paymentStatus: prev.paymentStatus }
+                : {}),
+              ...(prev?.paymentType && !a.paymentType
+                ? { paymentType: prev.paymentType }
+                : {}),
+              ...(prev?.paymentDate && !a.paymentDate
+                ? { paymentDate: prev.paymentDate }
+                : {}),
+              ...(prev?.saleId && !a.saleId ? { saleId: prev.saleId } : {}),
+            };
+          });
         const mergedIds = merged.map((a) => a.memberId);
         tx.update(eventRef, {
           attendees: merged,

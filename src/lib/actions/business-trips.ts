@@ -1231,3 +1231,159 @@ export async function saveTripVehiclePresetAction(
     };
   }
 }
+
+/**
+ * Adds athletes discovered in uploaded tournament protocols/standings
+ * to both the business trip (participantsIds) and the linked schedule event.
+ */
+export async function addMissingAthletesFromProtocolAction(
+  tripId: string,
+  memberIds: string[]
+): Promise<{ success: boolean; addedCount?: number; error?: string }> {
+  try {
+    const cleanIds = Array.from(
+      new Set(memberIds.filter((id) => typeof id === "string" && id.trim()))
+    );
+    if (cleanIds.length === 0) {
+      return { success: true, addedCount: 0 };
+    }
+
+    const adminDb = getAdminDb();
+    const tripRef = adminDb.collection("business_trips").doc(tripId);
+    const tripSnap = await tripRef.get();
+    if (!tripSnap.exists) {
+      return { success: false, error: "Командировката не е намерена." };
+    }
+
+    const tripData = tripSnap.data() as BusinessTrip;
+    const siteId = tripData.siteId || "bkgalabovo";
+    await ensureAdminWithSite(undefined, siteId);
+
+    if (tripData.status === "completed") {
+      return {
+        success: false,
+        error:
+          "Приключена командировка е заключена. Отключете я преди добавяне на участници.",
+      };
+    }
+
+    const memberRefs = cleanIds.map((id) =>
+      adminDb.collection("members").doc(id)
+    );
+    const memberSnaps = await adminDb.getAll(...memberRefs);
+    const membersById = new Map<string, Member>();
+    for (const snap of memberSnaps) {
+      if (snap.exists) {
+        membersById.set(snap.id, { id: snap.id, ...snap.data() } as Member);
+      }
+    }
+
+    const nowIso = new Date().toISOString();
+    const existingParticipantIds = new Set(tripData.participantsIds || []);
+    const nextParticipantsIds = [...(tripData.participantsIds || [])];
+    const nextSignatures = { ...(tripData.signatures?.athletes || {}) };
+    let tripAdded = 0;
+
+    for (const id of cleanIds) {
+      const m = membersById.get(id);
+      if (!m) continue;
+      if (m.isCoach && id === tripData.coachId && !tripData.coachIsAthlete) {
+        continue;
+      }
+      if (!existingParticipantIds.has(id)) {
+        existingParticipantIds.add(id);
+        nextParticipantsIds.push(id);
+        tripAdded++;
+      }
+      if (
+        !nextSignatures[id] &&
+        typeof m.signature === "string" &&
+        m.signature
+      ) {
+        nextSignatures[id] = m.signature;
+      }
+    }
+
+    const batch = adminDb.batch();
+    batch.update(tripRef, {
+      participantsIds: nextParticipantsIds,
+      "signatures.athletes": nextSignatures,
+      updatedAt: nowIso,
+    });
+
+    let eventAdded = 0;
+    if (tripData.eventId) {
+      const eventRef = adminDb.collection("events").doc(tripData.eventId);
+      const eventSnap = await eventRef.get();
+      if (eventSnap.exists) {
+        const eventData = eventSnap.data() || {};
+        const existingAttendees = Array.isArray(eventData.attendees)
+          ? [...(eventData.attendees as Array<Record<string, unknown>>)]
+          : [];
+        const existingEventIds = new Set(
+          existingAttendees.map((a) => String(a.memberId || ""))
+        );
+
+        for (const id of cleanIds) {
+          if (existingEventIds.has(id)) {
+            const idx = existingAttendees.findIndex((a) => a.memberId === id);
+            if (idx !== -1 && !existingAttendees[idx].attended) {
+              existingAttendees[idx] = {
+                ...existingAttendees[idx],
+                attended: true,
+              };
+              eventAdded++;
+            }
+            continue;
+          }
+          const m = membersById.get(id);
+          if (!m) continue;
+          const fullName =
+            [m.firstName, m.middleName, m.lastName]
+              .filter(Boolean)
+              .join(" ")
+              .trim() ||
+            m.name ||
+            "Unknown";
+          existingAttendees.push({
+            memberId: id,
+            name: fullName,
+            attended: true,
+            ...(m.isCoach ? { paymentStatus: "paid" } : {}),
+          });
+          existingEventIds.add(id);
+          eventAdded++;
+        }
+
+        const attendeeMemberIds = existingAttendees
+          .filter((a) => Boolean(a.attended) && typeof a.memberId === "string")
+          .map((a) => String(a.memberId));
+
+        batch.update(eventRef, {
+          attendees: existingAttendees,
+          attendeeMemberIds,
+          updatedAt: nowIso,
+        });
+      }
+    }
+
+    await batch.commit();
+    revalidateAccountingPaths(tripId);
+    try {
+      revalidatePath("/schedule");
+    } catch {
+      // ignore outside request context
+    }
+
+    return { success: true, addedCount: Math.max(tripAdded, eventAdded) };
+  } catch (error) {
+    console.error("Error in addMissingAthletesFromProtocolAction:", error);
+    return {
+      success: false,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Грешка при добавяне на участниците",
+    };
+  }
+}

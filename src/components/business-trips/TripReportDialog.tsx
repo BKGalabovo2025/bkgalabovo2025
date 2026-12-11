@@ -2,6 +2,8 @@
 
 import { format } from "date-fns";
 import {
+  AlertTriangle,
+  CheckCircle2,
   Download,
   Eye,
   FileText,
@@ -12,6 +14,8 @@ import {
   Trash2,
   Trophy,
   Upload,
+  UserCheck,
+  UserPlus,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -31,12 +35,16 @@ import {
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/context/auth-context";
-import { getTournamentResultsSummaryAction } from "@/lib/actions/business-trips";
+import {
+  addMissingAthletesFromProtocolAction,
+  getTournamentResultsSummaryAction,
+} from "@/lib/actions/business-trips";
 import {
   buildStaySectionText,
   generateDefaultReportText,
   updateReportTextStaySection,
 } from "@/lib/business-trip-report";
+import type { ProtocolVerificationReport } from "@/lib/protocol-athlete-matcher";
 import { businessTripService } from "@/services/business-trip-service";
 import {
   BusinessTrip,
@@ -80,6 +88,10 @@ export function TripReportDialog({
   const [isUploading, setIsUploading] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isImportingResults, setIsImportingResults] = useState(false);
+  const [isVerifyingProtocols, setIsVerifyingProtocols] = useState(false);
+  const [isSyncingMissing, setIsSyncingMissing] = useState(false);
+  const [verificationReport, setVerificationReport] =
+    useState<ProtocolVerificationReport | null>(null);
   const [viewerDoc, setViewerDoc] = useState<{
     url: string;
     name?: string;
@@ -100,6 +112,7 @@ export function TripReportDialog({
     const hasProtocols = Boolean(trip.attachMatchProtocols);
     setAttachMatchProtocols(hasProtocols);
     setProtocols(trip.matchProtocols || []);
+    setVerificationReport(null);
 
     if (trip.reportText && trip.reportText.trim() !== "") {
       setReportText(trip.reportText);
@@ -239,11 +252,92 @@ export function TripReportDialog({
 
       toast.success("Протоколите бяха качени успешно!", { id: uploadToast });
       onRefresh?.();
+      void handleVerifyProtocols(true);
     } catch (err) {
       console.error(err);
       toast.error("Грешка при качване на протокола.", { id: uploadToast });
     } finally {
       setIsUploading(false);
+    }
+  };
+
+  const handleVerifyProtocols = async (silent = false) => {
+    if (!trip?.id) return;
+    setIsVerifyingProtocols(true);
+    const loadingToast = silent
+      ? null
+      : toast.loading("Сверяване на имената от протоколите...");
+    try {
+      const res = await fetch("/api/ai/verify-trip-protocols", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
+        },
+        body: JSON.stringify({ tripId: trip.id }),
+      });
+      const json = (await res.json()) as {
+        success?: boolean;
+        report?: ProtocolVerificationReport;
+        error?: string;
+      };
+      if (!res.ok || !json.success || !json.report) {
+        throw new Error(json.error || "Неуспешна проверка на протоколите.");
+      }
+      setVerificationReport(json.report);
+      if (json.report.missingInTripOrEvent.length > 0) {
+        toast.warning(
+          `Открити са ${json.report.missingInTripOrEvent.length} състезатели от протокола, които липсват в командировката или графика.`,
+          loadingToast ? { id: loadingToast } : undefined
+        );
+      } else if (!silent) {
+        toast.success(
+          `Сверката завърши: ${json.report.matchedInBoth.length} състезатели са в пълен синхрон.`,
+          loadingToast ? { id: loadingToast } : undefined
+        );
+      } else if (loadingToast) {
+        toast.dismiss(loadingToast);
+      }
+    } catch (err) {
+      console.error(err);
+      if (!silent) {
+        toast.error(
+          err instanceof Error
+            ? err.message
+            : "Грешка при проверка на протоколите.",
+          loadingToast ? { id: loadingToast } : undefined
+        );
+      }
+    } finally {
+      setIsVerifyingProtocols(false);
+    }
+  };
+
+  const handleAddMissingFromProtocol = async (memberIds: string[]) => {
+    if (!trip?.id || memberIds.length === 0) return;
+    setIsSyncingMissing(true);
+    try {
+      const res = await addMissingAthletesFromProtocolAction(
+        trip.id,
+        memberIds
+      );
+      if (!res.success) {
+        throw new Error(res.error || "Неуспешно добавяне.");
+      }
+      toast.success(
+        "Липсващите състезатели са добавени в командировката и в графика!"
+      );
+      onRefresh?.();
+      await handleVerifyProtocols(true);
+    } catch (err) {
+      console.error(err);
+      toast.error(
+        err instanceof Error
+          ? err.message
+          : "Грешка при добавяне на състезателите."
+      );
+    } finally {
+      setIsSyncingMissing(false);
     }
   };
 
@@ -418,13 +512,13 @@ export function TripReportDialog({
                     </p>
                   </div>
 
-                  <div>
+                  <div className="flex flex-wrap items-center gap-2">
                     <input
                       type="file"
                       id="protocol-file-upload"
                       name="protocol-file-upload"
                       aria-label="Качване на съдийски протоколи"
-                      accept="image/*,.pdf"
+                      accept="image/*,.pdf,.rtf,.xlsx,.xls,.csv,.txt"
                       multiple
                       className="hidden"
                       disabled={isUploading}
@@ -450,11 +544,36 @@ export function TripReportDialog({
                         ) : (
                           <>
                             <Upload className="size-3.5" />
-                            <span>Качи протокол (PDF / снимка)</span>
+                            <span>
+                              Качи протокол (PDF / RTF / снимка / Excel)
+                            </span>
                           </>
                         )}
                       </label>
                     </Button>
+
+                    {protocols.length > 0 && (
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        disabled={isVerifyingProtocols || isUploading}
+                        onClick={() => handleVerifyProtocols(false)}
+                        className="h-8 gap-1.5 border-emerald-300 bg-emerald-50/70 text-xs font-medium text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300"
+                      >
+                        {isVerifyingProtocols ? (
+                          <>
+                            <Loader2 className="size-3.5 animate-spin" />
+                            <span>Сверяване...</span>
+                          </>
+                        ) : (
+                          <>
+                            <UserCheck className="size-3.5" />
+                            <span>Свери с командировката и графика</span>
+                          </>
+                        )}
+                      </Button>
+                    )}
                   </div>
                 </div>
 
@@ -551,7 +670,128 @@ export function TripReportDialog({
                 ) : (
                   <div className="rounded-md border border-dashed border-zinc-200 py-3 text-center text-xs text-zinc-400 dark:border-zinc-800">
                     Няма качени протоколи. Натиснете „Качи протокол“, за да
-                    прикачите PDF или снимка от турнира.
+                    прикачите PDF, снимка или Excel от турнира.
+                  </div>
+                )}
+
+                {/* Панел за сверка на участниците от протокола */}
+                {verificationReport && (
+                  <div className="mt-2 space-y-2 rounded-lg border border-zinc-200 bg-zinc-50/70 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-900/50">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                        Сверка на участниците от протоколите (
+                        {verificationReport.totalExtracted} открити от БК
+                        Гълъбово)
+                      </span>
+                      {verificationReport.missingInTripOrEvent.length > 0 && (
+                        <Button
+                          type="button"
+                          size="sm"
+                          disabled={isSyncingMissing}
+                          onClick={() =>
+                            handleAddMissingFromProtocol(
+                              verificationReport.missingInTripOrEvent.map(
+                                (m) => m.memberId
+                              )
+                            )
+                          }
+                          className="h-7 gap-1 bg-amber-600 px-2.5 text-[11px] font-semibold text-white hover:bg-amber-700"
+                        >
+                          {isSyncingMissing ? (
+                            <Loader2 className="size-3 animate-spin" />
+                          ) : (
+                            <UserPlus className="size-3" />
+                          )}
+                          Добави всички липсващи (
+                          {verificationReport.missingInTripOrEvent.length})
+                        </Button>
+                      )}
+                    </div>
+
+                    {verificationReport.missingInTripOrEvent.length > 0 ? (
+                      <div className="space-y-1.5 rounded-md border border-amber-200 bg-amber-50/80 p-2.5 dark:border-amber-900/50 dark:bg-amber-950/30">
+                        <p className="flex items-center gap-1.5 font-semibold text-amber-900 dark:text-amber-200">
+                          <AlertTriangle className="size-3.5 shrink-0" />
+                          Липсват в командировката или графика:
+                        </p>
+                        <div className="space-y-1">
+                          {verificationReport.missingInTripOrEvent.map((m) => (
+                            <div
+                              key={m.memberId}
+                              className="flex flex-wrap items-center justify-between gap-2 rounded bg-white/80 px-2 py-1 dark:bg-zinc-950/60"
+                            >
+                              <div className="min-w-0">
+                                <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                                  {m.memberName}
+                                </span>{" "}
+                                <span className="text-[11px] text-amber-800 dark:text-amber-300">
+                                  (
+                                  {[
+                                    !m.inTrip && "липсва в командировката",
+                                    !m.inEvent && "липсва в графика",
+                                  ]
+                                    .filter(Boolean)
+                                    .join(" и ")}
+                                  )
+                                </span>
+                              </div>
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="outline"
+                                disabled={isSyncingMissing}
+                                onClick={() =>
+                                  handleAddMissingFromProtocol([m.memberId])
+                                }
+                                className="h-6 gap-1 border-amber-300 px-2 text-[11px] text-amber-900 hover:bg-amber-100 dark:border-amber-800 dark:text-amber-200"
+                              >
+                                <UserPlus className="size-3" />
+                                Добави
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ) : (
+                      verificationReport.matchedInBoth.length > 0 && (
+                        <p className="flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-400">
+                          <CheckCircle2 className="size-3.5 shrink-0" />
+                          Всички {verificationReport.matchedInBoth.length}{" "}
+                          разпознати състезатели от БК Гълъбово присъстват и в
+                          командировката, и в графика.
+                        </p>
+                      )
+                    )}
+
+                    {verificationReport.unmatchedFromProtocol.length > 0 && (
+                      <div className="text-[11px] text-zinc-600 dark:text-zinc-400">
+                        <span className="font-semibold">
+                          Неразпознати в картотеката (от протокола):{" "}
+                        </span>
+                        {verificationReport.unmatchedFromProtocol
+                          .map((u) => u.name)
+                          .join(", ")}
+                      </div>
+                    )}
+
+                    {verificationReport.missingFromProtocolMembers.length >
+                      0 && (
+                      <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                        <span className="font-semibold">
+                          В командировката/графика, но не са открити в качените
+                          файлове:{" "}
+                        </span>
+                        {verificationReport.missingFromProtocolMembers
+                          .map((m) => m.memberName)
+                          .join(", ")}
+                      </div>
+                    )}
+
+                    {verificationReport.warnings.length > 0 && (
+                      <div className="text-[11px] text-amber-700 dark:text-amber-400">
+                        {verificationReport.warnings.join(" • ")}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
