@@ -67,3 +67,4 @@ test-results/
 *.zip
 storybook-static/
 playwright-report/
+local-cloud-backup/

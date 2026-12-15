@@ -6,6 +6,7 @@ import {
   Eye,
   FileText,
   Landmark,
+  Link2,
   Loader2,
   Plus,
   Receipt,
@@ -31,6 +32,13 @@ import { detectStandingDocType } from "@/components/schedule/EventStandingsDialo
 import { Badge } from "@/components/ui/badge";
 import { BentoCard } from "@/components/ui/bento-card";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -46,9 +54,14 @@ import {
   createManualInvoiceAction,
   deleteManualInvoiceAction,
   getInvoicesWarehouseAction,
+  getTripsForInvoiceLinkingAction,
+  type InvoiceTripLinkOption,
+  linkInvoiceToTripAction,
 } from "@/lib/actions/invoices";
 import { uploadFile } from "@/services/storage-service";
 import {
+  DOCUMENT_KIND_LABELS,
+  type DocumentKind,
   INVOICE_CATEGORY_LABELS,
   type InvoiceCategory,
   type WarehouseInvoice,
@@ -56,7 +69,13 @@ import {
 
 type SourceFilter = "all" | "manual" | "trip" | "free" | "allocated";
 
-export default function InvoicesWarehouseClient() {
+export default function InvoicesWarehouseClient({
+  embedded = false,
+  onInvoicesChanged,
+}: {
+  embedded?: boolean;
+  onInvoicesChanged?: () => void;
+}) {
   const site = getSiteConfig();
   const { idToken } = useAuth();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -70,6 +89,8 @@ export default function InvoicesWarehouseClient() {
 
   // Upload / Create form state
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isParsingFile, setIsParsingFile] = useState(false);
+  const [documentKind, setDocumentKind] = useState<DocumentKind>("invoice");
   const [category, setCategory] = useState<InvoiceCategory>("shuttlecocks");
   const [description, setDescription] = useState("");
   const [supplierName, setSupplierName] = useState("");
@@ -81,6 +102,15 @@ export default function InvoicesWarehouseClient() {
   const [previewInvoice, setPreviewInvoice] = useState<WarehouseInvoice | null>(
     null
   );
+
+  // Свързване на фактура с конкретна командировка
+  const [linkingInvoice, setLinkingInvoice] = useState<WarehouseInvoice | null>(
+    null
+  );
+  const [tripOptions, setTripOptions] = useState<InvoiceTripLinkOption[]>([]);
+  const [isLoadingTrips, setIsLoadingTrips] = useState(false);
+  const [selectedTripId, setSelectedTripId] = useState("");
+  const [isLinkingTrip, setIsLinkingTrip] = useState(false);
 
   const loadInvoices = useCallback(async () => {
     setIsLoading(true);
@@ -102,6 +132,59 @@ export default function InvoicesWarehouseClient() {
   useEffect(() => {
     loadInvoices();
   }, [loadInvoices]);
+
+  const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] || null;
+    setSelectedFile(file);
+    if (!file) return;
+
+    setIsParsingFile(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      const res = await fetch("/api/ai/parse-invoice", {
+        method: "POST",
+        body: formData,
+      });
+      const json = await res.json();
+      if (res.ok && json.success && json.data) {
+        const d = json.data as {
+          documentKind?: DocumentKind;
+          category?: InvoiceCategory;
+          description?: string;
+          supplierName?: string;
+          documentNumber?: string;
+          documentDate?: string;
+          amountEUR?: number;
+        };
+        if (d.documentKind) setDocumentKind(d.documentKind);
+        if (d.category) setCategory(d.category);
+        if (d.description) setDescription(d.description);
+        if (d.supplierName) setSupplierName(d.supplierName);
+        if (d.documentNumber) setDocumentNumber(d.documentNumber);
+        if (d.documentDate) setDocumentDate(d.documentDate);
+        if (typeof d.amountEUR === "number" && d.amountEUR > 0) {
+          setAmountEUR(d.amountEUR.toFixed(2));
+        }
+        toast.success(
+          "Полетата са попълнени автоматично от файла! Проверете и натиснете Запиши."
+        );
+      } else {
+        if (json.detail) {
+          console.warn("[parse-invoice] detail:", json.detail);
+        }
+        toast.info(
+          json.error ||
+            "Файлът е прикачен, но не можа да се разчете автоматично — попълнете полетата ръчно."
+        );
+      }
+    } catch (err) {
+      console.error("Invoice parse error:", err);
+      toast.info("Файлът е прикачен. Попълнете полетата ръчно при нужда.");
+    } finally {
+      setIsParsingFile(false);
+    }
+  };
 
   const handleCreateInvoice = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -130,6 +213,7 @@ export default function InvoicesWarehouseClient() {
       const res = await createManualInvoiceAction({
         siteId: site.id,
         year: selectedYear,
+        documentKind,
         category,
         description: description.trim() || INVOICE_CATEGORY_LABELS[category],
         supplierName,
@@ -150,6 +234,7 @@ export default function InvoicesWarehouseClient() {
         setSelectedFile(null);
         if (fileInputRef.current) fileInputRef.current.value = "";
         await loadInvoices();
+        onInvoicesChanged?.();
       } else {
         toast.error(res.error || "Грешка при запис на фактурата");
       }
@@ -166,8 +251,73 @@ export default function InvoicesWarehouseClient() {
     if (res.success) {
       toast.success("Фактурата е премахната.");
       setInvoices((prev) => prev.filter((item) => item.id !== inv.id));
+      onInvoicesChanged?.();
     } else {
       toast.error(res.error || "Грешка при изтриване");
+    }
+  };
+
+  const handleOpenLinkTrip = async (inv: WarehouseInvoice) => {
+    setLinkingInvoice(inv);
+    setSelectedTripId("");
+    setIsLoadingTrips(true);
+    try {
+      const res = await getTripsForInvoiceLinkingAction(selectedYear, site.id);
+      if (res.success && res.trips) {
+        // Подреждаме командировките така, че тези със сходна дата/ключова дума да са най-отгоре
+        const invMonth = inv.documentDate ? inv.documentDate.slice(0, 7) : "";
+        const descWords = inv.description
+          .toLowerCase()
+          .split(/\s+/)
+          .filter((w) => w.length >= 3);
+        const sorted = [...res.trips].sort((a, b) => {
+          const score = (t: InvoiceTripLinkOption) => {
+            let s = 0;
+            if (invMonth && t.startDate?.startsWith(invMonth)) s += 5;
+            const titleLower = t.title.toLowerCase();
+            descWords.forEach((w) => {
+              if (titleLower.includes(w)) s += 3;
+            });
+            return s;
+          };
+          return score(b) - score(a);
+        });
+        setTripOptions(sorted);
+        if (sorted.length > 0) setSelectedTripId(sorted[0].id);
+      } else {
+        toast.error(res.error || "Грешка при зареждане на командировките");
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error("Грешка при зареждане на командировките");
+    } finally {
+      setIsLoadingTrips(false);
+    }
+  };
+
+  const handleConfirmLinkTrip = async () => {
+    if (!linkingInvoice || !selectedTripId) return;
+    setIsLinkingTrip(true);
+    try {
+      const res = await linkInvoiceToTripAction(
+        linkingInvoice.id,
+        selectedTripId
+      );
+      if (res.success) {
+        toast.success(
+          "Фактурата е свързана успешно с командировката и е добавена към нейните разходи!"
+        );
+        setLinkingInvoice(null);
+        await loadInvoices();
+        onInvoicesChanged?.();
+      } else {
+        toast.error(res.error || "Грешка при свързване");
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error("Грешка при свързване с командировката");
+    } finally {
+      setIsLinkingTrip(false);
     }
   };
 
@@ -207,17 +357,60 @@ export default function InvoicesWarehouseClient() {
   }, [invoices, filteredInvoices]);
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-6 px-3 py-4 sm:p-6">
-      <PageHeader
-        title="Годишен склад за фактури"
-        description="Всички ръчно качени фактури (пера, МТО, наеми, нощувки, гориво) и фактури, извлечени автоматично от командировките."
-        breadcrumbs={[
-          { label: "Начало", href: "/dashboard" },
-          { label: "Счетоводство", href: "/accounting" },
-          { label: "Фактури" },
-        ]}
-      >
-        <div className="flex flex-wrap items-center gap-2">
+    <div
+      className={
+        embedded
+          ? "space-y-6"
+          : "mx-auto w-full max-w-7xl space-y-6 px-3 py-4 sm:p-6"
+      }
+    >
+      {!embedded ? (
+        <>
+          <PageHeader
+            title="Годишен склад за фактури"
+            description="Всички ръчно качени фактури (пера, МТО, наеми, нощувки, гориво) и фактури, извлечени автоматично от командировките."
+            breadcrumbs={[
+              { label: "Начало", href: "/dashboard" },
+              { label: "Счетоводство", href: "/accounting" },
+              { label: "Фактури" },
+            ]}
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              <Select
+                value={String(selectedYear)}
+                onValueChange={(v) => setSelectedYear(Number(v))}
+              >
+                <SelectTrigger className="h-9 w-24 text-xs font-semibold">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="2025">2025 г.</SelectItem>
+                  <SelectItem value="2026">2026 г.</SelectItem>
+                  <SelectItem value="2027">2027 г.</SelectItem>
+                </SelectContent>
+              </Select>
+
+              <Link href="/reports/subsidies">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-9 gap-1.5 text-xs font-semibold"
+                >
+                  <Landmark className="size-3.5 text-indigo-600" />
+                  Към Конструктора за субсидии
+                </Button>
+              </Link>
+            </div>
+          </PageHeader>
+
+          <AccountingNav />
+        </>
+      ) : (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs text-zinc-500">
+            Всички ръчно качени фактури и фактури, извлечени автоматично от
+            командировките.
+          </p>
           <Select
             value={String(selectedYear)}
             onValueChange={(v) => setSelectedYear(Number(v))}
@@ -231,21 +424,8 @@ export default function InvoicesWarehouseClient() {
               <SelectItem value="2027">2027 г.</SelectItem>
             </SelectContent>
           </Select>
-
-          <Link href="/reports/subsidies">
-            <Button
-              variant="outline"
-              size="sm"
-              className="h-9 gap-1.5 text-xs font-semibold"
-            >
-              <Landmark className="size-3.5 text-indigo-600" />
-              Към Конструктора за субсидии
-            </Button>
-          </Link>
         </div>
-      </PageHeader>
-
-      <AccountingNav />
+      )}
 
       {/* Обобщени карти */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -297,7 +477,8 @@ export default function InvoicesWarehouseClient() {
         <div className="flex items-center gap-2 mb-3">
           <Receipt className="size-4 text-indigo-600" />
           <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-            Качи нова фактура в склада ({selectedYear} г.)
+            Качи нов документ в склада ({selectedYear} г. — фактура или платежно
+            нареждане)
           </h2>
         </div>
 
@@ -305,6 +486,25 @@ export default function InvoicesWarehouseClient() {
           onSubmit={handleCreateInvoice}
           className="grid grid-cols-1 gap-3 sm:grid-cols-12"
         >
+          <div className="sm:col-span-3 space-y-1">
+            <Label className="text-[11px] text-zinc-500">Вид документ</Label>
+            <Select
+              value={documentKind}
+              onValueChange={(v) => setDocumentKind(v as DocumentKind)}
+            >
+              <SelectTrigger className="h-9 text-xs">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {Object.entries(DOCUMENT_KIND_LABELS).map(([k, label]) => (
+                  <SelectItem key={k} value={k}>
+                    {label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
           <div className="sm:col-span-3 space-y-1">
             <Label className="text-[11px] text-zinc-500">Категория</Label>
             <Select
@@ -336,7 +536,7 @@ export default function InvoicesWarehouseClient() {
             />
           </div>
 
-          <div className="sm:col-span-3 space-y-1">
+          <div className="sm:col-span-2 space-y-1">
             <Label className="text-[11px] text-zinc-500">Доставчик</Label>
             <Input
               value={supplierName}
@@ -390,20 +590,27 @@ export default function InvoicesWarehouseClient() {
               ref={fileInputRef}
               type="file"
               accept=".pdf,.png,.jpg,.jpeg,.webp"
-              onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
+              onChange={handleFileSelect}
               className="hidden"
             />
             <Button
               type="button"
               variant="outline"
+              disabled={isParsingFile}
               onClick={() => fileInputRef.current?.click()}
               className="h-9 w-full justify-start gap-2 truncate text-xs"
             >
-              <Upload className="size-3.5 shrink-0" />
+              {isParsingFile ? (
+                <Loader2 className="size-3.5 shrink-0 animate-spin text-indigo-600" />
+              ) : (
+                <Upload className="size-3.5 shrink-0" />
+              )}
               <span className="truncate">
-                {selectedFile
-                  ? selectedFile.name
-                  : "Избери файл (по желание)..."}
+                {isParsingFile
+                  ? "Разчитане на фактурата с AI..."
+                  : selectedFile
+                    ? selectedFile.name
+                    : "Избери файл (авто-попълване)..."}
               </span>
             </Button>
           </div>
@@ -494,26 +701,37 @@ export default function InvoicesWarehouseClient() {
                     <Badge
                       variant="outline"
                       className={
-                        inv.source === "trip"
-                          ? "border-blue-200 bg-blue-50 text-blue-700 text-[10px]"
+                        inv.documentKind === "payment_order"
+                          ? "border-teal-200 bg-teal-50 text-teal-800 text-[10px]"
                           : "border-purple-200 bg-purple-50 text-purple-700 text-[10px]"
                       }
                     >
-                      {inv.source === "trip"
-                        ? `Командировка № ${inv.tripOrderNumber || "—"}`
-                        : "Ръчно качена"}
+                      {inv.documentKind === "payment_order"
+                        ? "Платежно нареждане"
+                        : "Фактура"}
                     </Badge>
                     <Badge variant="outline" className="text-[10px]">
                       {INVOICE_CATEGORY_LABELS[inv.category]}
                     </Badge>
+                    {inv.tripId && (
+                      <Badge
+                        variant="outline"
+                        className="border-blue-200 bg-blue-50 text-blue-700 text-[10px]"
+                      >
+                        Командировка № {inv.tripOrderNumber || "—"}
+                      </Badge>
+                    )}
                     <span className="font-semibold text-zinc-900 dark:text-zinc-100">
                       {inv.description}
                     </span>
-                    {inv.supplierName && (
-                      <span className="text-zinc-500">
-                        · {inv.supplierName}
-                      </span>
-                    )}
+                    {inv.supplierName &&
+                      !inv.description
+                        .toLowerCase()
+                        .includes(inv.supplierName.trim().toLowerCase()) && (
+                        <span className="text-zinc-500">
+                          · {inv.supplierName}
+                        </span>
+                      )}
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500">
@@ -541,6 +759,20 @@ export default function InvoicesWarehouseClient() {
                       </>
                     )}
                   </div>
+
+                  {inv.fuelUnitPriceEUR !== undefined && (
+                    <p className="text-[11px] font-medium text-indigo-700 dark:text-indigo-400">
+                      Пътен лист:{" "}
+                      {inv.fuelDistanceKm !== undefined
+                        ? `${inv.fuelDistanceKm} км · `
+                        : ""}
+                      {inv.fuelLiters !== undefined
+                        ? `${inv.fuelLiters.toFixed(2)} л × `
+                        : "Цена/л: "}
+                      {inv.fuelUnitPriceEUR.toFixed(2)} €/л ={" "}
+                      <strong>{inv.amountEUR.toFixed(2)} €</strong>
+                    </p>
+                  )}
 
                   {inv.allocations.length > 0 && (
                     <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
@@ -592,6 +824,20 @@ export default function InvoicesWarehouseClient() {
                     </span>
                   )}
 
+                  {inv.source === "manual" && !inv.tripId && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => handleOpenLinkTrip(inv)}
+                      className="h-8 gap-1 border-blue-200 bg-blue-50/70 text-[11px] font-medium text-blue-700 hover:bg-blue-100"
+                      title="Свържи с конкретна командировка"
+                    >
+                      <Link2 className="size-3.5" />
+                      Към командировка
+                    </Button>
+                  )}
+
                   {inv.source === "manual" && (
                     <Button
                       type="button"
@@ -624,6 +870,85 @@ export default function InvoicesWarehouseClient() {
           )}
         />
       )}
+
+      <Dialog
+        open={!!linkingInvoice}
+        onOpenChange={(open) => !open && setLinkingInvoice(null)}
+      >
+        <DialogContent className="sm:max-w-lg rounded-2xl">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-base font-bold">
+              <Link2 className="size-4 text-blue-600" />
+              Свързване с конкретна командировка
+            </DialogTitle>
+            <DialogDescription className="text-xs">
+              {linkingInvoice
+                ? `„${linkingInvoice.description}“ (${linkingInvoice.amountEUR.toFixed(2)} €) ще бъде добавена и към разходите на избраната командировка.`
+                : ""}
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4 py-2">
+            {isLoadingTrips ? (
+              <div className="flex items-center justify-center py-6 text-xs text-zinc-500">
+                <Loader2 className="mr-2 size-4 animate-spin" />
+                Зареждане на командировките за {selectedYear} г....
+              </div>
+            ) : tripOptions.length === 0 ? (
+              <p className="text-xs text-zinc-500">
+                Няма намерени командировки за {selectedYear} г.
+              </p>
+            ) : (
+              <div className="space-y-1.5">
+                <Label className="text-xs">Изберете командировка</Label>
+                <Select
+                  value={selectedTripId}
+                  onValueChange={setSelectedTripId}
+                >
+                  <SelectTrigger className="h-10 text-xs">
+                    <SelectValue placeholder="Изберете командировка..." />
+                  </SelectTrigger>
+                  <SelectContent className="max-h-72">
+                    {tripOptions.map((t) => (
+                      <SelectItem key={t.id} value={t.id} className="text-xs">
+                        № {t.orderNumber} ·{" "}
+                        {t.startDate ? t.startDate.split("T")[0] : "—"} ·{" "}
+                        {t.title} ({t.destination})
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
+
+            <div className="flex justify-end gap-2 pt-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setLinkingInvoice(null)}
+                className="h-9 text-xs"
+              >
+                Отказ
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                disabled={isLinkingTrip || !selectedTripId || isLoadingTrips}
+                onClick={handleConfirmLinkTrip}
+                className="h-9 gap-1.5 bg-blue-600 text-xs text-white hover:bg-blue-700"
+              >
+                {isLinkingTrip ? (
+                  <Loader2 className="size-3.5 animate-spin" />
+                ) : (
+                  <Link2 className="size-3.5" />
+                )}
+                Свържи с командировката
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

@@ -31,6 +31,7 @@
     "vercel:clean": "node scripts/cleanup-vercel-deployments.mjs",
     "sync:backup": "node scripts/sync-bidirectional.cjs",
     "sync:backup:full": "node scripts/sync-bidirectional.cjs --full",
+    "backup:local": "node scripts/backup-everything-local.cjs",
     "check:statuses": "node scripts/check-member-statuses.cjs",
     "icons:generate": "node scripts/generate-icons.js",
     "check:circular": "madge --circular --extensions ts,tsx src",

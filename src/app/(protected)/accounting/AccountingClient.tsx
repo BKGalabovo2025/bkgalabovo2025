@@ -1396,9 +1396,9 @@ export default function AccountingClient({
         </div>
       </PageHeader>
 
-      <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-2 xl:flex-row xl:items-center xl:justify-between">
         <AccountingNav />
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex shrink-0 flex-wrap items-center gap-1.5">
           <Button
             asChild
             variant="outline"

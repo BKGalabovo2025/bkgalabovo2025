@@ -12,6 +12,7 @@ export const SUBSIDY_CATEGORY_LABELS: Record<SubsidyExternalCategory, string> =
 
 export interface SubsidyExpenseItem {
   id: string;
+  documentKind?: "invoice" | "payment_order";
   category: SubsidyExternalCategory;
   description: string;
   amountEUR: number;
@@ -23,6 +24,14 @@ export interface SubsidyExpenseItem {
   subsidyPoint?: string;
 }
 
+export interface SubsidyCapSettings {
+  enabled: boolean;
+  recoveryMaxPercent: number;
+  mtoMaxPercent: number;
+  salaryMaxPercent: number;
+  orgMaxPercent: number;
+}
+
 export interface SubsidyReport {
   id: string;
   siteId: string;
@@ -32,6 +41,7 @@ export interface SubsidyReport {
   totalAmountEUR: number;
   externalExpenses: SubsidyExpenseItem[];
   selectedTripIds: string[];
+  capSettings?: SubsidyCapSettings;
   notes?: string;
   createdAt: string;
   updatedAt: string;

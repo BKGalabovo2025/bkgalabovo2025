@@ -3,13 +3,15 @@ export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import InvoicesWarehouseClient from "@/components/accounting/InvoicesWarehouseClient";
+import { AccountingNav } from "@/components/accounting/AccountingNav";
+import { PageHeader } from "@/components/layout/page-header";
+import { SubsidiesAndInvoicesWorkspace } from "@/components/reports/SubsidiesAndInvoicesWorkspace";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = {
-  title: "Склад за фактури | Счетоводство | БК Гълъбово",
+  title: "Фактури и Субсидии | Счетоводство | БК Гълъбово",
   description:
-    "Годишен регистър на всички фактури (ръчно качени и от командировки) с проследяване по субсидии.",
+    "Годишен склад за фактури (ръчно качени и от командировки) и конструктор за отчитане на субсидии на едно място.",
 };
 
 export default function AccountingInvoicesPage() {
@@ -22,7 +24,19 @@ export default function AccountingInvoicesPage() {
         </div>
       }
     >
-      <InvoicesWarehouseClient />
+      <div className="mx-auto w-full max-w-7xl space-y-6 px-3 py-4 sm:p-6">
+        <PageHeader
+          title="Фактури и Субсидии"
+          description="Годишен склад за фактури (пера, МТО, наеми, нощувки, гориво) и конструктор за отчитане на субсидии."
+          breadcrumbs={[
+            { label: "Начало", href: "/dashboard" },
+            { label: "Счетоводство", href: "/accounting" },
+            { label: "Фактури и Субсидии" },
+          ]}
+        />
+        <AccountingNav />
+        <SubsidiesAndInvoicesWorkspace defaultTab="invoices" />
+      </div>
     </Suspense>
   );
 }

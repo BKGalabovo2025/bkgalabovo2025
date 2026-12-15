@@ -16,6 +16,7 @@ import {
   getTripStatementNumber,
 } from "@/lib/business-trip-numbers";
 import { getAdminDb } from "@/lib/firebase-admin";
+import { serverCache } from "@/lib/server-cache";
 import type { BusinessTrip, TripExpense } from "@/types/business-trip.types";
 import type { SubsidyReport, SubsidyTripOption } from "@/types/subsidy.types";
 
@@ -32,87 +33,167 @@ export async function getSubsidyWorkspaceAction(
     await ensureAdmin();
     const adminDb = getAdminDb();
     const cleanSiteId = siteId || "bkgalabovo";
+    const cacheKey = `subsidy:${cleanSiteId}:${year}`;
 
-    const [reportsSnap, tripsSnap, expensesSnap] = await Promise.all([
-      adminDb
-        .collection("subsidy_reports")
-        .where("siteId", "==", cleanSiteId)
-        .limit(100)
-        .get(),
-      adminDb
-        .collection("business_trips")
-        .where("siteId", "==", cleanSiteId)
-        .limit(1000)
-        .get(),
-      adminDb
-        .collection("trip_expenses")
-        .where("siteId", "==", cleanSiteId)
-        .limit(3000)
-        .get(),
-    ]);
+    const cached = await serverCache.get<{
+      reports: SubsidyReport[];
+      trips: SubsidyTripOption[];
+    }>(
+      cacheKey,
+      async () => {
+        const docKey = `${cleanSiteId}_${year}`;
+        const cacheDoc = await adminDb
+          .collection("subsidy_workspace_cache")
+          .doc(docKey)
+          .get();
+        const cachedData = cacheDoc.exists
+          ? (cacheDoc.data() as {
+              updatedAt?: string;
+              reports?: SubsidyReport[];
+              trips?: SubsidyTripOption[];
+            })
+          : null;
 
-    const reports: SubsidyReport[] = reportsSnap.docs
-      .map((d) => ({
-        id: d.id,
-        ...(d.data() as Omit<SubsidyReport, "id">),
-      }))
-      .filter((r) => Number(r.year) === year)
-      .sort((a, b) =>
-        String(b.updatedAt || "").localeCompare(String(a.updatedAt || ""))
-      );
+        if (
+          cachedData?.updatedAt &&
+          Array.isArray(cachedData.reports) &&
+          Array.isArray(cachedData.trips)
+        ) {
+          const [subLatest, tripLatest, expLatest] = await Promise.allSettled([
+            adminDb
+              .collection("subsidy_reports")
+              .orderBy("updatedAt", "desc")
+              .limit(1)
+              .get(),
+            adminDb
+              .collection("business_trips")
+              .orderBy("updatedAt", "desc")
+              .limit(1)
+              .get(),
+            adminDb
+              .collection("trip_expenses")
+              .orderBy("updatedAt", "desc")
+              .limit(1)
+              .get(),
+          ]);
 
-    const expensesByTrip = new Map<string, TripExpense[]>();
-    expensesSnap.docs.forEach((d) => {
-      const exp = { id: d.id, ...(d.data() as Omit<TripExpense, "id">) };
-      if (!exp.tripId) return;
-      const list = expensesByTrip.get(exp.tripId) || [];
-      list.push(exp);
-      expensesByTrip.set(exp.tripId, list);
-    });
+          const timestamps: string[] = [];
+          for (const res of [subLatest, tripLatest, expLatest]) {
+            if (res.status === "fulfilled" && !res.value.empty) {
+              const ts = res.value.docs[0].data()?.updatedAt;
+              if (typeof ts === "string") timestamps.push(ts);
+            }
+          }
+          const latestSourceAt = timestamps.sort().pop();
+          if (!latestSourceAt || latestSourceAt <= cachedData.updatedAt) {
+            return { reports: cachedData.reports, trips: cachedData.trips };
+          }
+        }
 
-    const trips: SubsidyTripOption[] = [];
-    tripsSnap.docs.forEach((d) => {
-      const trip = { id: d.id, ...(d.data() as Omit<BusinessTrip, "id">) };
-      if (getTripCalendarYear(trip) !== year) return;
-      const tripExps = expensesByTrip.get(d.id) || [];
-      const calc = computeTripRowTotals(trip, tripExps);
+        const [reportsSnap, tripsSnap, expensesSnap] = await Promise.all([
+          adminDb
+            .collection("subsidy_reports")
+            .where("siteId", "==", cleanSiteId)
+            .limit(100)
+            .get(),
+          adminDb
+            .collection("business_trips")
+            .where("siteId", "==", cleanSiteId)
+            .limit(1000)
+            .get(),
+          adminDb
+            .collection("trip_expenses")
+            .where("siteId", "==", cleanSiteId)
+            .limit(3000)
+            .get(),
+        ]);
 
-      trips.push({
-        id: d.id,
-        orderNumber: getTripOrderNumber(trip) || "—",
-        decisionNumber: getTripDecisionNumber(trip),
-        protocolNumber: getTripProtocolNumber(trip),
-        statementNumber: getTripStatementNumber(trip),
-        fuelNumber: getTripFuelNumber(trip),
-        reportNumber: getTripReportNumber(trip),
-        title: trip.title || "Командировка",
-        destination: trip.destination || "—",
-        startDate: trip.startDate || "",
-        endDate: trip.endDate || "",
-        perDiemTotal: round2(calc.perDiemTotal),
-        accomTotal: round2(calc.accomTotal),
-        fuelTotal: round2(calc.fuelTotal),
-        entryTotal: round2(calc.entryTotal),
-        otherTotal: round2(calc.otherTotal),
-        totalEUR: round2(calc.rowTotal),
-        expenses: tripExps.map((e) => ({
-          id: e.id || "",
-          expenseType: e.expenseType,
-          ...(e.documentNumber ? { documentNumber: e.documentNumber } : {}),
-          ...(e.documentDate ? { documentDate: e.documentDate } : {}),
-          ...(e.supplierName ? { supplierName: e.supplierName } : {}),
-          amountEUR: round2(Number(e.amountEUR) || 0),
-          ...(e.attachmentUrl ? { attachmentUrl: e.attachmentUrl } : {}),
-          ...(e.attachmentName ? { attachmentName: e.attachmentName } : {}),
-        })),
-      });
-    });
+        const reports: SubsidyReport[] = reportsSnap.docs
+          .map((d) => ({
+            id: d.id,
+            ...(d.data() as Omit<SubsidyReport, "id">),
+          }))
+          .filter((r) => Number(r.year) === year)
+          .sort((a, b) =>
+            String(b.updatedAt || "").localeCompare(String(a.updatedAt || ""))
+          );
 
-    trips.sort((a, b) =>
-      String(a.startDate || "").localeCompare(String(b.startDate || ""))
+        const expensesByTrip = new Map<string, TripExpense[]>();
+        expensesSnap.docs.forEach((d) => {
+          const exp = { id: d.id, ...(d.data() as Omit<TripExpense, "id">) };
+          if (!exp.tripId) return;
+          const list = expensesByTrip.get(exp.tripId) || [];
+          list.push(exp);
+          expensesByTrip.set(exp.tripId, list);
+        });
+
+        const trips: SubsidyTripOption[] = [];
+        tripsSnap.docs.forEach((d) => {
+          const trip = { id: d.id, ...(d.data() as Omit<BusinessTrip, "id">) };
+          if (getTripCalendarYear(trip) !== year) return;
+          const tripExps = expensesByTrip.get(d.id) || [];
+          const calc = computeTripRowTotals(trip, tripExps);
+
+          trips.push({
+            id: d.id,
+            orderNumber: getTripOrderNumber(trip) || "—",
+            decisionNumber: getTripDecisionNumber(trip),
+            protocolNumber: getTripProtocolNumber(trip),
+            statementNumber: getTripStatementNumber(trip),
+            fuelNumber: getTripFuelNumber(trip),
+            reportNumber: getTripReportNumber(trip),
+            title: trip.title || "Командировка",
+            destination: trip.destination || "—",
+            startDate: trip.startDate || "",
+            endDate: trip.endDate || "",
+            perDiemTotal: round2(calc.perDiemTotal),
+            accomTotal: round2(calc.accomTotal),
+            fuelTotal: round2(calc.fuelTotal),
+            entryTotal: round2(calc.entryTotal),
+            otherTotal: round2(calc.otherTotal),
+            totalEUR: round2(calc.rowTotal),
+            expenses: tripExps.map((e) => ({
+              id: e.id || "",
+              expenseType: e.expenseType,
+              ...(e.documentNumber ? { documentNumber: e.documentNumber } : {}),
+              ...(e.documentDate ? { documentDate: e.documentDate } : {}),
+              ...(e.supplierName ? { supplierName: e.supplierName } : {}),
+              amountEUR: round2(Number(e.amountEUR) || 0),
+              ...(e.attachmentUrl ? { attachmentUrl: e.attachmentUrl } : {}),
+              ...(e.attachmentName ? { attachmentName: e.attachmentName } : {}),
+            })),
+          });
+        });
+
+        trips.sort((a, b) =>
+          String(a.startDate || "").localeCompare(String(b.startDate || ""))
+        );
+
+        try {
+          await adminDb
+            .collection("subsidy_workspace_cache")
+            .doc(`${cleanSiteId}_${year}`)
+            .set(
+              JSON.parse(
+                JSON.stringify({
+                  siteId: cleanSiteId,
+                  year,
+                  updatedAt: new Date().toISOString(),
+                  reports,
+                  trips,
+                })
+              )
+            );
+        } catch (cacheErr) {
+          console.warn("Failed to write subsidy_workspace_cache:", cacheErr);
+        }
+
+        return { reports, trips };
+      },
+      10 * 60_000
     );
 
-    return { success: true, reports, trips };
+    return { success: true, reports: cached.reports, trips: cached.trips };
   } catch (error) {
     console.error("Error in getSubsidyWorkspaceAction:", error);
     return {
@@ -193,6 +274,7 @@ export async function saveSubsidyReportAction(
         totalAmountEUR: Number(report.totalAmountEUR) || 0,
         externalExpenses: incomingExpenses,
         selectedTripIds: incomingTripIds,
+        ...(report.capSettings ? { capSettings: report.capSettings } : {}),
         notes: report.notes || "",
         createdAt: report.createdAt || now,
         updatedAt: now,
@@ -204,12 +286,16 @@ export async function saveSubsidyReportAction(
         .collection("subsidy_reports")
         .doc(report.id)
         .set(cleanPayload, { merge: true });
+      serverCache.invalidatePattern("subsidy:");
+      serverCache.invalidatePattern("invoices:");
       return { success: true, id: report.id };
     }
 
     const docRef = await adminDb
       .collection("subsidy_reports")
       .add(cleanPayload);
+    serverCache.invalidatePattern("subsidy:");
+    serverCache.invalidatePattern("invoices:");
     return { success: true, id: docRef.id };
   } catch (error) {
     console.error("Error in saveSubsidyReportAction:", error);
@@ -233,6 +319,8 @@ export async function deleteSubsidyReportAction(
       return { success: true };
     }
     await adminDb.collection("subsidy_reports").doc(id).delete();
+    serverCache.invalidatePattern("subsidy:");
+    serverCache.invalidatePattern("invoices:");
     return { success: true };
   } catch (error) {
     console.error("Error in deleteSubsidyReportAction:", error);

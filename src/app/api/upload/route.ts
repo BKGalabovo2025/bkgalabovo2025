@@ -1,5 +1,7 @@
 import crypto from "crypto";
+import fs from "fs/promises";
 import { NextRequest, NextResponse } from "next/server";
+import path from "path";
 import pathPosix from "path/posix";
 
 import { getSiteConfig } from "@/config/sites";
@@ -259,6 +261,64 @@ export async function GET(request: NextRequest) {
     }
 
     if (!docSnap.exists) {
+      // In local development, fall back to local-cloud-backup/files/<siteId> for authenticated admins
+      // when Primary Firestore is quota-exhausted and Backup Firestore lacks the file.
+      if (
+        process.env.NODE_ENV !== "production" &&
+        user &&
+        isUserAdmin(user) &&
+        /^[a-zA-Z0-9_-]+$/.test(fileId) &&
+        /^[a-zA-Z0-9_-]+$/.test(resolvedSiteId)
+      ) {
+        const allowedSites = extractAllowedSites(user);
+        const isSuperAdmin = isUserSuperAdmin(user);
+        if (isSuperAdmin || allowedSites.includes(resolvedSiteId)) {
+          try {
+            const backupFilesDir = path.join(
+              process.cwd(),
+              "local-cloud-backup",
+              "files",
+              resolvedSiteId
+            );
+            const entries = await fs.readdir(backupFilesDir);
+            const match = entries.find((entry) =>
+              entry.startsWith(`${fileId}_`)
+            );
+            if (match) {
+              const fullPath = path.join(backupFilesDir, match);
+              const fileBuffer = await fs.readFile(fullPath);
+              const ext = path.extname(match).toLowerCase();
+              const mimeMap: Record<string, string> = {
+                ".pdf": "application/pdf",
+                ".png": "image/png",
+                ".jpg": "image/jpeg",
+                ".jpeg": "image/jpeg",
+                ".webp": "image/webp",
+                ".gif": "image/gif",
+                ".avif": "image/avif",
+              };
+              const contentType = mimeMap[ext] || "application/octet-stream";
+              const resolvedName =
+                fileName || match.slice(fileId.length + 1) || "document";
+              const encodedName = encodeURIComponent(resolvedName);
+              const disposition = SAFE_INLINE_MIMES.has(contentType)
+                ? "inline"
+                : "attachment";
+              return new NextResponse(new Uint8Array(fileBuffer), {
+                status: 200,
+                headers: {
+                  "Content-Type": contentType,
+                  "Content-Disposition": `${disposition}; filename*=UTF-8''${encodedName}`,
+                  "Cache-Control": "private, max-age=60",
+                },
+              });
+            }
+          } catch {
+            // Fall through to standard 404/fallback handling
+          }
+        }
+      }
+
       if (isImageRequest) {
         // Return a clean fallback avatar SVG so browser/UI never receives a broken 404
         const fallbackSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none"><rect width="128" height="128" rx="28" fill="#F1F5F9"/><circle cx="64" cy="50" r="22" fill="#94A3B8"/><path d="M28 110c0-19.882 16.118-36 36-36s36 16.118 36 36" fill="#94A3B8"/></svg>`;

@@ -1,8 +1,10 @@
 "use client";
 
+import JSZip from "jszip";
 import {
   CheckCircle2,
   ExternalLink,
+  FileArchive,
   FileDown,
   Loader2,
   Printer,
@@ -52,6 +54,7 @@ export const SubsidyPrintPackageDialog: React.FC<
 > = ({ isOpen, onClose, report, selectedTrips, totals }) => {
   const packageRef = useRef<HTMLDivElement>(null);
   const [isExportingPdf, setIsExportingPdf] = useState(false);
+  const [isExportingZip, setIsExportingZip] = useState(false);
 
   const isExactZero = Math.abs(totals.finalBalance) < 0.01;
 
@@ -95,8 +98,10 @@ export const SubsidyPrintPackageDialog: React.FC<
 
   (report.externalExpenses || []).forEach((e: SubsidyExpenseItem) => {
     if (e.attachmentUrl) {
+      const kindLabel =
+        e.documentKind === "payment_order" ? "Платежно нареждане" : "Фактура";
       allAttachments.push({
-        section: SUBSIDY_CATEGORY_LABELS[e.category],
+        section: `${kindLabel} · ${SUBSIDY_CATEGORY_LABELS[e.category]}`,
         label: e.description,
         docNum: e.documentNumber,
         url: e.attachmentUrl,
@@ -172,6 +177,57 @@ export const SubsidyPrintPackageDialog: React.FC<
     }
   };
 
+  const handleDownloadZip = async () => {
+    if (allAttachments.length === 0) {
+      toast.info("Няма прикачени файлове (фактури или платежни) за сваляне.");
+      return;
+    }
+    setIsExportingZip(true);
+    try {
+      const zip = new JSZip();
+      let added = 0;
+      for (let i = 0; i < allAttachments.length; i++) {
+        const att = allAttachments[i];
+        let fetchUrl = att.url;
+        const idx = fetchUrl.indexOf("/api/upload");
+        if (idx !== -1) fetchUrl = fetchUrl.slice(idx);
+
+        const res = await fetch(fetchUrl);
+        if (!res.ok) continue;
+        const blob = await res.blob();
+        const rawName = att.name || `document_${i + 1}.pdf`;
+        const safeName = rawName.replace(/[<>:"/\\|?*]/g, "_");
+        const prefix = String(i + 1).padStart(2, "0");
+        const folder = att.section.startsWith("Командировка")
+          ? "02_Komandirovki_Fakturi"
+          : "01_Fakturi_i_Platezhni";
+        zip.file(`${folder}/${prefix}_${safeName}`, blob);
+        added++;
+      }
+
+      if (added === 0) {
+        toast.error("Не можаха да се изтеглят прикачените файлове.");
+        return;
+      }
+
+      const content = await zip.generateAsync({ type: "blob" });
+      const url = URL.createObjectURL(content);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Paket_dokumenti_${report.year}_subsidia.zip`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast.success(`Свалени са ${added} файла (фактури и платежни) в ZIP!`);
+    } catch (err) {
+      console.error("ZIP export error:", err);
+      toast.error("Грешка при създаването на ZIP пакета.");
+    } finally {
+      setIsExportingZip(false);
+    }
+  };
+
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="flex max-h-[92vh] w-[calc(100%-1.25rem)] sm:max-w-5xl flex-col gap-0 overflow-hidden rounded-2xl p-0">
@@ -214,6 +270,21 @@ export const SubsidyPrintPackageDialog: React.FC<
                   <FileDown className="size-3.5" />
                 )}
                 Свали PDF
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={isExportingZip}
+                onClick={handleDownloadZip}
+                className="h-9 gap-1.5 text-xs"
+              >
+                {isExportingZip ? (
+                  <Loader2 className="size-3.5 animate-spin" />
+                ) : (
+                  <FileArchive className="size-3.5" />
+                )}
+                Свали фактури + платежни (.ZIP)
               </Button>
             </div>
           </div>
@@ -357,6 +428,12 @@ export const SubsidyPrintPackageDialog: React.FC<
                               {idx + 1}
                             </td>
                             <td className="border border-zinc-400 p-1.5">
+                              {item.documentKind === "payment_order"
+                                ? "[Платежно] "
+                                : ""}
+                              {item.subsidyPoint
+                                ? `${item.subsidyPoint} — `
+                                : ""}
                               {item.description}
                             </td>
                             <td className="border border-zinc-400 p-1.5">

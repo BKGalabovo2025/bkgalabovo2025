@@ -7,6 +7,7 @@ import {
   Eye,
   FileDown,
   FileText,
+  Info,
   Landmark,
   Loader2,
   Plus,
@@ -46,7 +47,9 @@ import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
@@ -57,6 +60,15 @@ import {
   saveSubsidyReportAction,
 } from "@/lib/actions/subsidies";
 import { generatePdfFromElement } from "@/lib/html-to-pdf";
+import {
+  computeSubsidyPointLimits,
+  getDefaultCapSettings,
+  getDefaultPointCodeForCategory,
+  getSubsidyPointByCode,
+  SUBSIDY_POINT_GROUPS,
+  SUBSIDY_POINTS,
+  type SubsidyPointGroupId,
+} from "@/lib/subsidy-points";
 import {
   findBestTripCombinations,
   type SubsidyCombinationSuggestion,
@@ -120,9 +132,8 @@ export default function SubsidiesReport({
   const [excludeUsedInOtherSubsidies, setExcludeUsedInOtherSubsidies] =
     useState<boolean>(true);
 
-  // Нова форма за външен разход
-  const [newCategory, setNewCategory] =
-    useState<SubsidyExternalCategory>("rent");
+  // Нова форма за външен разход (по точки 4.1 – 4.7)
+  const [newPointCode, setNewPointCode] = useState<string>("4.5");
   const [newDescription, setNewDescription] = useState("");
   const [newAmount, setNewAmount] = useState("");
   const [newDocNumber, setNewDocNumber] = useState("");
@@ -133,16 +144,18 @@ export default function SubsidiesReport({
     WarehouseInvoice[]
   >([]);
   const [isInvoicePickerOpen, setIsInvoicePickerOpen] = useState(false);
+  const [isLoadingInvoices, setIsLoadingInvoices] = useState(false);
   const [invoiceSearch, setInvoiceSearch] = useState("");
   const [showOnlyFreeInvoices, setShowOnlyFreeInvoices] = useState(true);
-  const [pickerPointMap, setPickerPointMap] = useState<
-    Record<string, SubsidyExternalCategory>
-  >({});
+  const [pickerPointMap, setPickerPointMap] = useState<Record<string, string>>(
+    {}
+  );
   const [previewDoc, setPreviewDoc] = useState<{
     name: string;
     url: string;
   } | null>(null);
   const [isPrintPackageOpen, setIsPrintPackageOpen] = useState(false);
+  const [isEditingCaps, setIsEditingCaps] = useState(false);
 
   const printableRef = useRef<HTMLDivElement>(null);
 
@@ -150,14 +163,9 @@ export default function SubsidiesReport({
     async (year: number, preferredId?: string) => {
       setIsLoading(true);
       setSuggestions([]);
+      setWarehouseInvoices([]);
       try {
-        const [res, invRes] = await Promise.all([
-          getSubsidyWorkspaceAction(year, siteId),
-          getInvoicesWarehouseAction(year, siteId),
-        ]);
-        if (invRes.success && invRes.invoices) {
-          setWarehouseInvoices(invRes.invoices);
-        }
+        const res = await getSubsidyWorkspaceAction(year, siteId);
         if (res.success) {
           const loadedReports = res.reports || [];
           const loadedTrips = res.trips || [];
@@ -237,11 +245,17 @@ export default function SubsidiesReport({
       return;
     }
 
+    const pt = getSubsidyPointByCode(newPointCode);
+    const category: SubsidyExternalCategory = pt?.category || "other";
+
     const item: SubsidyExpenseItem = {
       id: uuidv4(),
-      category: newCategory,
+      category,
+      subsidyPoint: pt?.shortLabel || newPointCode,
       description:
-        newDescription.trim() || SUBSIDY_CATEGORY_LABELS[newCategory],
+        newDescription.trim() ||
+        pt?.shortLabel ||
+        SUBSIDY_CATEGORY_LABELS[category],
       amountEUR: round2(amountNum),
       ...(newDocNumber.trim() ? { documentNumber: newDocNumber.trim() } : {}),
       ...(newDocDate ? { documentDate: newDocDate } : {}),
@@ -268,14 +282,20 @@ export default function SubsidiesReport({
     setSuggestions([]);
   };
 
-  const mapInvoiceCatToSubsidyCat = (
-    cat: WarehouseInvoice["category"]
-  ): SubsidyExternalCategory => {
-    if (cat === "rent") return "rent";
-    if (cat === "salary") return "salary";
-    if (cat === "utility") return "utility";
-    if (cat === "shuttlecocks" || cat === "mto") return "mto";
-    return "other";
+  const handleOpenInvoicePicker = async () => {
+    setIsInvoicePickerOpen(true);
+    if (warehouseInvoices.length > 0) return;
+    setIsLoadingInvoices(true);
+    try {
+      const invRes = await getInvoicesWarehouseAction(selectedYear, siteId);
+      if (invRes.success && invRes.invoices) {
+        setWarehouseInvoices(invRes.invoices);
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setIsLoadingInvoices(false);
+    }
   };
 
   const handlePickInvoice = (inv: WarehouseInvoice) => {
@@ -287,12 +307,15 @@ export default function SubsidiesReport({
       return;
     }
 
-    const chosenCat =
-      pickerPointMap[inv.id] || mapInvoiceCatToSubsidyCat(inv.category);
-    const pointLabel = `т. ${SUBSIDY_CATEGORY_LABELS[chosenCat]}`;
+    const chosenCode =
+      pickerPointMap[inv.id] || getDefaultPointCodeForCategory(inv.category);
+    const pt = getSubsidyPointByCode(chosenCode);
+    const chosenCat: SubsidyExternalCategory = pt?.category || "other";
+    const pointLabel = pt?.shortLabel || chosenCode;
 
     const item: SubsidyExpenseItem = {
       id: uuidv4(),
+      documentKind: inv.documentKind || "invoice",
       category: chosenCat,
       description: inv.supplierName
         ? `${inv.description} (${inv.supplierName})`
@@ -828,11 +851,14 @@ export default function SubsidiesReport({
               type="button"
               variant="outline"
               size="sm"
-              onClick={() => setIsInvoicePickerOpen(true)}
+              onClick={handleOpenInvoicePicker}
               className="h-9 gap-1.5 border-indigo-200 bg-indigo-50/70 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-300"
             >
               <Receipt className="size-3.5" />
-              Избери от Склада с фактури ({warehouseInvoices.length})
+              Избери от Склада с фактури
+              {warehouseInvoices.length > 0
+                ? ` (${warehouseInvoices.length})`
+                : ""}
             </Button>
             <Link href="/accounting/invoices">
               <Button variant="ghost" size="sm" className="h-9 text-xs">
@@ -843,21 +869,31 @@ export default function SubsidiesReport({
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-12">
-          <div className="sm:col-span-3">
-            <Select
-              value={newCategory}
-              onValueChange={(v) =>
-                setNewCategory(v as SubsidyExternalCategory)
-              }
-            >
+          <div className="sm:col-span-4">
+            <Select value={newPointCode} onValueChange={setNewPointCode}>
               <SelectTrigger className="h-9 text-xs">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent>
-                {Object.entries(SUBSIDY_CATEGORY_LABELS).map(([k, label]) => (
-                  <SelectItem key={k} value={k}>
-                    {label}
-                  </SelectItem>
+              <SelectContent className="max-h-80">
+                {(
+                  Object.keys(SUBSIDY_POINT_GROUPS) as SubsidyPointGroupId[]
+                ).map((groupId) => (
+                  <SelectGroup key={groupId}>
+                    <SelectLabel className="text-[10px] font-bold text-indigo-700 dark:text-indigo-400">
+                      {SUBSIDY_POINT_GROUPS[groupId]}
+                    </SelectLabel>
+                    {SUBSIDY_POINTS.filter((p) => p.group === groupId).map(
+                      (p) => (
+                        <SelectItem
+                          key={p.code}
+                          value={p.code}
+                          className="text-xs"
+                        >
+                          {p.shortLabel}
+                        </SelectItem>
+                      )
+                    )}
+                  </SelectGroup>
                 ))}
               </SelectContent>
             </Select>
@@ -866,7 +902,7 @@ export default function SubsidiesReport({
             <Input
               value={newDescription}
               onChange={(e) => setNewDescription(e.target.value)}
-              placeholder="Описание (напр. Наем зала)"
+              placeholder="Описание (напр. Наем зала / Пера)"
               className="h-9 text-xs"
             />
           </div>
@@ -881,11 +917,11 @@ export default function SubsidiesReport({
               className="h-9 text-xs font-semibold"
             />
           </div>
-          <div className="sm:col-span-2">
+          <div className="sm:col-span-1">
             <Input
               value={newDocNumber}
               onChange={(e) => setNewDocNumber(e.target.value)}
-              placeholder="№ фактура/док."
+              placeholder="№ док."
               className="h-9 text-xs"
             />
           </div>
@@ -901,6 +937,222 @@ export default function SubsidiesReport({
           </div>
         </div>
 
+        {/* Контрол на процентните лимити (само за ММС, с възможност за промяна на % всяка година) */}
+        {totals.subsidy > 0 &&
+          (() => {
+            const capSettings =
+              activeReport.capSettings ||
+              getDefaultCapSettings(totals.subsidy, activeReport.grantor);
+            const updateCapSettings = (patch: Partial<typeof capSettings>) => {
+              setActiveReport((prev) => ({
+                ...prev,
+                capSettings: {
+                  ...capSettings,
+                  ...patch,
+                },
+              }));
+            };
+
+            return (
+              <div className="mt-4 space-y-2.5 border-t border-zinc-100 pt-3 dark:border-zinc-800">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label className="flex items-center gap-2 text-xs font-medium text-zinc-700 dark:text-zinc-300 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={capSettings.enabled}
+                      onChange={(e) =>
+                        updateCapSettings({ enabled: e.target.checked })
+                      }
+                      className="rounded border-zinc-300"
+                    />
+                    <span>
+                      Следи процентни лимити по ММС (по избор, променят се всяка
+                      година)
+                    </span>
+                  </label>
+
+                  {capSettings.enabled && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setIsEditingCaps((v) => !v)}
+                      className="h-7 px-2.5 text-[11px] text-indigo-700 hover:bg-indigo-50 dark:text-indigo-400"
+                    >
+                      {isEditingCaps ? "Готово" : "Настрой % за годината"}
+                    </Button>
+                  )}
+                </div>
+
+                {capSettings.enabled && isEditingCaps && (
+                  <div className="grid grid-cols-2 gap-2 rounded-xl border border-indigo-200/80 bg-indigo-50/40 p-3 sm:grid-cols-4 dark:border-indigo-900/50 dark:bg-indigo-950/20">
+                    <div className="space-y-1">
+                      <Label className="text-[10px] text-zinc-500">
+                        т. 4.1.6 Възстановяване (%)
+                      </Label>
+                      <Input
+                        type="number"
+                        min="0"
+                        max="100"
+                        step="0.5"
+                        value={capSettings.recoveryMaxPercent}
+                        onChange={(e) =>
+                          updateCapSettings({
+                            recoveryMaxPercent: Number(e.target.value) || 0,
+                          })
+                        }
+                        className="h-8 text-xs font-semibold"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-[10px] text-zinc-500">
+                        т. 4.4 МТО (%)
+                      </Label>
+                      <Input
+                        type="number"
+                        min="0"
+                        max="100"
+                        step="0.5"
+                        value={capSettings.mtoMaxPercent}
+                        onChange={(e) =>
+                          updateCapSettings({
+                            mtoMaxPercent: Number(e.target.value) || 0,
+                          })
+                        }
+                        className="h-8 text-xs font-semibold"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-[10px] text-zinc-500">
+                        т. 4.6 Възнаграждения (%)
+                      </Label>
+                      <Input
+                        type="number"
+                        min="0"
+                        max="100"
+                        step="0.5"
+                        value={capSettings.salaryMaxPercent}
+                        onChange={(e) =>
+                          updateCapSettings({
+                            salaryMaxPercent: Number(e.target.value) || 0,
+                          })
+                        }
+                        className="h-8 text-xs font-semibold"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-[10px] text-zinc-500">
+                        т. 4.7 Организационни (%)
+                      </Label>
+                      <Input
+                        type="number"
+                        min="0"
+                        max="100"
+                        step="0.5"
+                        value={capSettings.orgMaxPercent}
+                        onChange={(e) =>
+                          updateCapSettings({
+                            orgMaxPercent: Number(e.target.value) || 0,
+                          })
+                        }
+                        className="h-8 text-xs font-semibold"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {capSettings.enabled && (
+                  <div className="space-y-2 rounded-xl border border-sky-200/70 bg-sky-50/40 p-3 dark:border-sky-900/50 dark:bg-sky-950/15">
+                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-sky-800 dark:text-sky-300">
+                      <Info className="size-3.5 shrink-0" />
+                      <span>
+                        Информативен контрол на таваните по ММС (не променя
+                        сумите на разходите)
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                      {computeSubsidyPointLimits(
+                        totals.subsidy,
+                        activeReport.externalExpenses || [],
+                        capSettings
+                      ).map((lim) => {
+                        const pctRatio =
+                          lim.maxPercent > 0
+                            ? Math.min(
+                                100,
+                                (lim.usedPercent / lim.maxPercent) * 100
+                              )
+                            : 0;
+                        const isNearLimit = !lim.exceeded && pctRatio >= 85;
+                        const widthClass =
+                          pctRatio <= 0
+                            ? "w-0"
+                            : pctRatio < 15
+                              ? "w-[10%]"
+                              : pctRatio < 35
+                                ? "w-1/4"
+                                : pctRatio < 60
+                                  ? "w-1/2"
+                                  : pctRatio < 85
+                                    ? "w-3/4"
+                                    : pctRatio < 100
+                                      ? "w-[90%]"
+                                      : "w-full";
+                        return (
+                          <div
+                            key={lim.id}
+                            className={cn(
+                              "rounded-xl border px-3 py-2 text-[11px]",
+                              lim.exceeded
+                                ? "border-rose-300 bg-rose-50/90 text-rose-900 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200"
+                                : isNearLimit
+                                  ? "border-amber-300 bg-amber-50/90 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
+                                  : "border-sky-200/90 bg-white/90 text-sky-950 dark:border-sky-800/70 dark:bg-zinc-900/70 dark:text-sky-100"
+                            )}
+                          >
+                            <div className="flex items-center justify-between gap-1 font-semibold">
+                              <span className="truncate">{lim.label}</span>
+                              <span
+                                className={cn(
+                                  "shrink-0 rounded-md px-1.5 py-0.5 text-[10px]",
+                                  lim.exceeded
+                                    ? "bg-rose-200/70 text-rose-900"
+                                    : isNearLimit
+                                      ? "bg-amber-200/70 text-amber-900"
+                                      : "bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-200"
+                                )}
+                              >
+                                {lim.usedPercent.toFixed(1)}%
+                              </span>
+                            </div>
+                            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-sky-100 dark:bg-zinc-800">
+                              <div
+                                className={cn(
+                                  "h-full rounded-full transition-all",
+                                  widthClass,
+                                  lim.exceeded
+                                    ? "bg-rose-500"
+                                    : isNearLimit
+                                      ? "bg-amber-500"
+                                      : "bg-sky-500"
+                                )}
+                              />
+                            </div>
+                            <p className="mt-1 text-[10px] opacity-85">
+                              {lim.usedAmountEUR.toFixed(2)} € / макс.{" "}
+                              {lim.maxAmountEUR.toFixed(2)} €
+                              {lim.exceeded ? " (Надвишен!)" : ""}
+                            </p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })()}
+
         {activeReport.externalExpenses.length > 0 ? (
           <div className="mt-4 divide-y divide-zinc-100 rounded-xl border border-zinc-200/80 dark:divide-zinc-800 dark:border-zinc-800">
             {activeReport.externalExpenses.map((item) => (
@@ -910,7 +1162,8 @@ export default function SubsidiesReport({
               >
                 <div className="flex flex-wrap items-center gap-2 min-w-0">
                   <Badge variant="outline" className="text-[10px]">
-                    {SUBSIDY_CATEGORY_LABELS[item.category]}
+                    {item.subsidyPoint ||
+                      SUBSIDY_CATEGORY_LABELS[item.category]}
                   </Badge>
                   <span className="font-semibold text-zinc-900 dark:text-zinc-100">
                     {item.description}
@@ -1360,6 +1613,12 @@ export default function SubsidiesReport({
           </div>
 
           <div className="flex-1 overflow-y-auto p-4 space-y-2">
+            {isLoadingInvoices && (
+              <div className="flex items-center justify-center py-8 text-xs text-zinc-500">
+                <Loader2 className="mr-2 size-4 animate-spin" />
+                Зареждане на склада с фактури...
+              </div>
+            )}
             {warehouseInvoices
               .filter((inv) => {
                 const usedElsewhere = inv.allocations.some(
@@ -1382,9 +1641,9 @@ export default function SubsidiesReport({
                 const otherAllocation = inv.allocations.find(
                   (a) => a.subsidyId !== activeReport.id
                 );
-                const selectedCat =
+                const selectedPointCode =
                   pickerPointMap[inv.id] ||
-                  mapInvoiceCatToSubsidyCat(inv.category);
+                  getDefaultPointCodeForCategory(inv.category);
 
                 return (
                   <div
@@ -1445,25 +1704,40 @@ export default function SubsidiesReport({
                         </Button>
                       )}
                       <Select
-                        value={selectedCat}
+                        value={selectedPointCode}
                         onValueChange={(v) =>
                           setPickerPointMap((prev) => ({
                             ...prev,
-                            [inv.id]: v as SubsidyExternalCategory,
+                            [inv.id]: v,
                           }))
                         }
                       >
-                        <SelectTrigger className="h-8 w-36 text-[11px]">
+                        <SelectTrigger className="h-8 w-52 text-[11px]">
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent>
-                          {Object.entries(SUBSIDY_CATEGORY_LABELS).map(
-                            ([k, label]) => (
-                              <SelectItem key={k} value={k}>
-                                т. {label}
-                              </SelectItem>
-                            )
-                          )}
+                        <SelectContent className="max-h-80">
+                          {(
+                            Object.keys(
+                              SUBSIDY_POINT_GROUPS
+                            ) as SubsidyPointGroupId[]
+                          ).map((groupId) => (
+                            <SelectGroup key={groupId}>
+                              <SelectLabel className="text-[10px] font-bold text-indigo-700 dark:text-indigo-400">
+                                {SUBSIDY_POINT_GROUPS[groupId]}
+                              </SelectLabel>
+                              {SUBSIDY_POINTS.filter(
+                                (p) => p.group === groupId
+                              ).map((p) => (
+                                <SelectItem
+                                  key={p.code}
+                                  value={p.code}
+                                  className="text-xs"
+                                >
+                                  {p.shortLabel}
+                                </SelectItem>
+                              ))}
+                            </SelectGroup>
+                          ))}
                         </SelectContent>
                       </Select>
                       <Button

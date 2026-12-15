@@ -35,7 +35,7 @@ export function AccountingNav({ className }: { className?: string }) {
     <nav
       aria-label="Навигация в счетоводни отчети"
       className={cn(
-        "no-scrollbar flex w-full items-center gap-1 overflow-x-auto rounded-2xl border border-border bg-card/80 p-1 shadow-2xs backdrop-blur-sm sm:w-fit",
+        "no-scrollbar flex w-full shrink-0 items-center gap-1 overflow-x-auto rounded-2xl border border-border bg-card/80 p-1 shadow-2xs backdrop-blur-sm sm:w-fit",
         className
       )}
     >

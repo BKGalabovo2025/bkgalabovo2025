@@ -36,10 +36,9 @@ export const ACCOUNTING_SECTIONS: readonly AccountingSectionConfig[] = [
   },
   {
     id: "invoices",
-    label: "Фактури (Склад)",
+    label: "Фактури",
     pathSuffix: "invoices",
-    tooltip:
-      "Годишен склад за фактури (ръчно качени и автоматично извлечени от командировки)",
+    tooltip: "Годишен склад за фактури и конструктор за отчитане на субсидии",
     icon: Receipt,
   },
 ] as const;
