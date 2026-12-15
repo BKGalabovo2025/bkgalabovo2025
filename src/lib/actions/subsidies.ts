@@ -22,7 +22,8 @@ import type { SubsidyReport, SubsidyTripOption } from "@/types/subsidy.types";
 
 export async function getSubsidyWorkspaceAction(
   year: number = 2026,
-  siteId: string = "bkgalabovo"
+  siteId: string = "bkgalabovo",
+  forceRefresh: boolean = false
 ): Promise<{
   success: boolean;
   reports?: SubsidyReport[];
@@ -34,6 +35,9 @@ export async function getSubsidyWorkspaceAction(
     const adminDb = getAdminDb();
     const cleanSiteId = siteId || "bkgalabovo";
     const cacheKey = `subsidy:${cleanSiteId}:${year}`;
+    if (forceRefresh) {
+      serverCache.invalidate(cacheKey);
+    }
 
     const cached = await serverCache.get<{
       reports: SubsidyReport[];
@@ -42,11 +46,13 @@ export async function getSubsidyWorkspaceAction(
       cacheKey,
       async () => {
         const docKey = `${cleanSiteId}_${year}`;
-        const cacheDoc = await adminDb
-          .collection("subsidy_workspace_cache")
-          .doc(docKey)
-          .get();
-        const cachedData = cacheDoc.exists
+        const cacheDoc = forceRefresh
+          ? null
+          : await adminDb
+              .collection("subsidy_workspace_cache")
+              .doc(docKey)
+              .get();
+        const cachedData = cacheDoc?.exists
           ? (cacheDoc.data() as {
               updatedAt?: string;
               reports?: SubsidyReport[];
@@ -193,7 +199,7 @@ export async function getSubsidyWorkspaceAction(
 
         return { reports, trips };
       },
-      10 * 60_000
+      15_000
     );
 
     return { success: true, reports: cached.reports, trips: cached.trips };

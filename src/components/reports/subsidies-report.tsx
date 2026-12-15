@@ -160,12 +160,12 @@ export default function SubsidiesReport({
   const printableRef = useRef<HTMLDivElement>(null);
 
   const loadWorkspace = useCallback(
-    async (year: number, preferredId?: string) => {
+    async (year: number, preferredId?: string, forceRefresh = false) => {
       setIsLoading(true);
       setSuggestions([]);
       setWarehouseInvoices([]);
       try {
-        const res = await getSubsidyWorkspaceAction(year, siteId);
+        const res = await getSubsidyWorkspaceAction(year, siteId, forceRefresh);
         if (res.success) {
           const loadedReports = res.reports || [];
           const loadedTrips = res.trips || [];
@@ -557,6 +557,21 @@ export default function SubsidiesReport({
                 </SelectContent>
               </Select>
             )}
+
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => loadWorkspace(selectedYear, activeReport.id, true)}
+              disabled={isLoading}
+              title="Презареди актуалните командировки и отчети от базата данни"
+              className="h-9 gap-1.5 text-xs"
+            >
+              <RotateCcw
+                className={cn("size-3.5", isLoading && "animate-spin")}
+              />
+              Обнови
+            </Button>
 
             <Button
               type="button"

@@ -1049,6 +1049,52 @@ export function createResilientFirestoreProxy(
           );
       }
 
+      if (prop === "getAll") {
+        return async (...args: unknown[]) => {
+          if (args.length === 0) return [];
+          const lastArg = args[args.length - 1];
+          const hasOptions =
+            lastArg &&
+            typeof lastArg === "object" &&
+            typeof (lastArg as { path?: unknown }).path !== "string";
+          const refs = (hasOptions ? args.slice(0, -1) : args) as Array<{
+            path?: string;
+          }>;
+          const options = hasOptions ? [lastArg] : [];
+          if (refs.length === 0) return [];
+
+          const activeDb = getActiveFirestore(target, getBackupDb);
+          const mapRefsForDb = (dbInstance: admin.firestore.Firestore) =>
+            refs.map((r) =>
+              r && typeof r.path === "string"
+                ? dbInstance.doc(r.path)
+                : (r as admin.firestore.DocumentReference)
+            );
+
+          try {
+            return await (activeDb.getAll as AnyFn)(
+              ...mapRefsForDb(activeDb),
+              ...options
+            );
+          } catch (err) {
+            if (activeDb === target && isQuotaError(err)) {
+              markPrimaryQuotaExhausted();
+              const backupDb = getBackupDb();
+              if (backupDb) {
+                console.log(
+                  "[firestore-failover] 🔀 Primary quota exceeded. Replaying getAll() on backup Firestore..."
+                );
+                return await (backupDb.getAll as AnyFn)(
+                  ...mapRefsForDb(backupDb),
+                  ...options
+                );
+              }
+            }
+            throw err;
+          }
+        };
+      }
+
       if (prop === "runTransaction") {
         return <T>(
           updateFunction: (
