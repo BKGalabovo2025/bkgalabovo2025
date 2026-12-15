@@ -342,6 +342,8 @@ async function loadUploadedFileBuffer(
   }
 }
 
+type TournamentLevel = "zonal" | "state" | "national" | "international";
+
 /**
  * Парсва текста от протокол и извлича класиранията и медалистите
  * единствено за състезатели с клубна принадлежност „Бадминтон клуб Гълъбово” / „БК Гълъбово” / „Galabovo”.
@@ -350,11 +352,13 @@ function extractMedalsFromProtocolText(
   rawText: string,
   trip: {
     id: string;
+    eventId?: string;
     title: string;
     startDate?: string;
-    tournamentType: "zonal" | "state" | "national" | "international";
+    tournamentType: TournamentLevel;
   },
-  protocolFileName: string
+  protocolFileName: string,
+  protocolFileUrl?: string
 ): CompetitionMedal[] {
   const medals: CompetitionMedal[] = [];
   const lines = rawText.split("\n");
@@ -496,6 +500,7 @@ function extractMedalsFromProtocolText(
           medals.push({
             id: medalId,
             tripId: trip.id,
+            ...(trip.eventId ? { eventId: trip.eventId } : {}),
             tournamentName: trip.title,
             tournamentType: trip.tournamentType,
             date: (trip.startDate || "").split("T")[0],
@@ -506,6 +511,9 @@ function extractMedalsFromProtocolText(
             place: numericPlace,
             placementText: placeStr,
             sourceAttachmentName: protocolFileName,
+            ...(protocolFileUrl
+              ? { sourceAttachmentUrl: protocolFileUrl }
+              : {}),
             notes: currentCategory,
           });
         }
@@ -520,6 +528,8 @@ function extractMedalsFromProtocolText(
  * Извлича 100% реален годишен отчет за избраната година
  * директно от базата данни и качените протоколи.
  */
+const ANNUAL_REPORT_SCHEMA_VERSION = 2;
+
 export async function getAnnualReportAction(
   year: number = 2026,
   coachId?: string,
@@ -533,14 +543,63 @@ export async function getAnnualReportAction(
     const docKey = `${cleanSiteId}_${year}_${coachId || "default"}`;
 
     // 1. Проверяваме дали вече има записан отчет в annual_reports
-    if (!forceRescan) {
-      const savedDoc = await adminDb
-        .collection("annual_reports")
-        .doc(docKey)
-        .get();
-      if (savedDoc.exists) {
-        const data = savedDoc.data() as AnnualReportData;
-        return { success: true, data: { ...data, id: savedDoc.id } };
+    const savedDoc = await adminDb
+      .collection("annual_reports")
+      .doc(docKey)
+      .get();
+    const savedData = savedDoc.exists
+      ? (savedDoc.data() as AnnualReportData)
+      : null;
+
+    if (
+      !forceRescan &&
+      savedData &&
+      savedData.schemaVersion === ANNUAL_REPORT_SCHEMA_VERSION &&
+      savedData.updatedAt
+    ) {
+      // Лека проверка само по 3 последни документа (3 четения вместо хиляди)
+      const [latestEventRes, latestTripRes, latestAttendanceRes] =
+        await Promise.allSettled([
+          adminDb
+            .collection("events")
+            .orderBy("updatedAt", "desc")
+            .limit(1)
+            .get(),
+          adminDb
+            .collection("business_trips")
+            .orderBy("updatedAt", "desc")
+            .limit(1)
+            .get(),
+          adminDb
+            .collection("training_attendance")
+            .orderBy("createdAt", "desc")
+            .limit(1)
+            .get(),
+        ]);
+
+      const timestamps: string[] = [];
+      if (
+        latestEventRes.status === "fulfilled" &&
+        !latestEventRes.value.empty
+      ) {
+        const ts = latestEventRes.value.docs[0].data()?.updatedAt;
+        if (typeof ts === "string") timestamps.push(ts);
+      }
+      if (latestTripRes.status === "fulfilled" && !latestTripRes.value.empty) {
+        const ts = latestTripRes.value.docs[0].data()?.updatedAt;
+        if (typeof ts === "string") timestamps.push(ts);
+      }
+      if (
+        latestAttendanceRes.status === "fulfilled" &&
+        !latestAttendanceRes.value.empty
+      ) {
+        const ts = latestAttendanceRes.value.docs[0].data()?.createdAt;
+        if (typeof ts === "string") timestamps.push(ts);
+      }
+
+      const latestSourceAt = timestamps.sort().pop();
+      if (!latestSourceAt || latestSourceAt <= savedData.updatedAt) {
+        return { success: true, data: { ...savedData, id: savedDoc.id } };
       }
     }
 
@@ -923,10 +982,84 @@ export async function getAnnualReportAction(
 
     // -------------------------------------------------------------
     // РАЗДЕЛ 6: АНАЛИЗ НА РЕЗУЛТАТИТЕ (МЕДАЛИ И СЪСТЕЗАНИЯ)
-    // Сканиране на ВСИЧКИ командировки и реално четене на качествени протоколи
+    // Сканиране на ВСИЧКИ командировки и самостоятелни състезания от графика
     // -------------------------------------------------------------
     const detectedMedals: CompetitionMedal[] = [];
     const tripsStatusList: TripRankingStatus[] = [];
+    const linkedEventIds = new Set<string>();
+
+    const eventsById = new Map<string, ScheduleEvent>();
+    eventsSnap.docs.forEach((d) => {
+      eventsById.set(d.id, {
+        id: d.id,
+        ...(d.data() as Omit<ScheduleEvent, "id">),
+      });
+    });
+
+    const classifyTournamentType = (title: string): TournamentLevel => {
+      const titleLower = (title || "").toLowerCase();
+      if (
+        titleLower.includes("международ") ||
+        titleLower.includes("international") ||
+        titleLower.includes("kasabyan")
+      ) {
+        return "international";
+      }
+      if (
+        titleLower.includes("държавн") ||
+        titleLower.includes("длп") ||
+        titleLower.includes("доп") ||
+        titleLower.includes("длш")
+      ) {
+        return "state";
+      }
+      if (titleLower.includes("зоналн") || titleLower.includes("зона")) {
+        return "zonal";
+      }
+      return "national";
+    };
+
+    const extractRtfProtocolMedals = async (
+      protocols: { name: string; url: string }[],
+      source: {
+        id: string;
+        eventId?: string;
+        title: string;
+        startDate?: string;
+        tournamentType: TournamentLevel;
+      }
+    ): Promise<number> => {
+      let count = 0;
+      for (const proto of protocols) {
+        const protoNameLower = (proto.name || "").toLowerCase();
+        if (protoNameLower.endsWith(".rtf")) {
+          const buffer = await loadUploadedFileBuffer(proto.url, cleanSiteId);
+          if (buffer) {
+            let rawRtf = "";
+            try {
+              rawRtf = new TextDecoder("windows-1251").decode(buffer);
+            } catch {
+              rawRtf = new TextDecoder("utf-8").decode(buffer);
+            }
+            const plainText = parseRtfToPlainText(rawRtf);
+            const extracted = extractMedalsFromProtocolText(
+              plainText,
+              source,
+              proto.name,
+              proto.url
+            );
+
+            extracted.forEach((m) => {
+              if (!detectedMedals.some((dm) => dm.id === m.id)) {
+                detectedMedals.push(m);
+                count++;
+              }
+            });
+          }
+        }
+      }
+      return count;
+    };
 
     for (const d of tripsSnap.docs) {
       const trip = { id: d.id, ...(d.data() as BusinessTrip) };
@@ -936,7 +1069,25 @@ export async function getAnnualReportAction(
       if (!dObj || dObj.getFullYear() !== year) continue;
       if ((trip.siteId || "bkgalabovo") !== cleanSiteId) continue;
 
-      const protocols = trip.matchProtocols || [];
+      if (trip.eventId) {
+        linkedEventIds.add(trip.eventId);
+      }
+      const linkedEvent = trip.eventId
+        ? eventsById.get(trip.eventId)
+        : undefined;
+      const mergedProtocolsMap = new Map<
+        string,
+        { name: string; url: string }
+      >();
+      for (const p of trip.matchProtocols || []) {
+        if (p?.url) mergedProtocolsMap.set(p.url, { name: p.name, url: p.url });
+      }
+      for (const s of linkedEvent?.standingsAttachments || []) {
+        if (s?.url && !mergedProtocolsMap.has(s.url)) {
+          mergedProtocolsMap.set(s.url, { name: s.name, url: s.url });
+        }
+      }
+      const protocols = Array.from(mergedProtocolsMap.values());
       const hasProtocols = protocols.length > 0;
       const protocolNames = protocols.map((p) => p.name);
 
@@ -966,60 +1117,16 @@ export async function getAnnualReportAction(
       }
 
       // Ниво на състезанието
-      const titleLower = (trip.title || "").toLowerCase();
-      let tType: "zonal" | "state" | "national" | "international" = "national";
-      if (
-        titleLower.includes("международ") ||
-        titleLower.includes("international") ||
-        titleLower.includes("kasabyan")
-      ) {
-        tType = "international";
-      } else if (
-        titleLower.includes("държавн") ||
-        titleLower.includes("длп") ||
-        titleLower.includes("доп") ||
-        titleLower.includes("длш")
-      ) {
-        tType = "state";
-      } else if (titleLower.includes("зоналн") || titleLower.includes("зона")) {
-        tType = "zonal";
-      }
-
-      let tripMedalsCount = 0;
+      const tType = classifyTournamentType(trip.title || "");
 
       // Ако има приложени протоколи, зареждаме и парсваме RTF файловете
-      for (const proto of protocols) {
-        const protoNameLower = (proto.name || "").toLowerCase();
-        if (protoNameLower.endsWith(".rtf")) {
-          const buffer = await loadUploadedFileBuffer(proto.url, cleanSiteId);
-          if (buffer) {
-            let rawRtf = "";
-            try {
-              rawRtf = new TextDecoder("windows-1251").decode(buffer);
-            } catch {
-              rawRtf = new TextDecoder("utf-8").decode(buffer);
-            }
-            const plainText = parseRtfToPlainText(rawRtf);
-            const extracted = extractMedalsFromProtocolText(
-              plainText,
-              {
-                id: trip.id,
-                title: trip.title,
-                startDate: trip.startDate,
-                tournamentType: tType,
-              },
-              proto.name
-            );
-
-            extracted.forEach((m) => {
-              if (!detectedMedals.some((dm) => dm.id === m.id)) {
-                detectedMedals.push(m);
-                tripMedalsCount++;
-              }
-            });
-          }
-        }
-      }
+      let tripMedalsCount = await extractRtfProtocolMedals(protocols, {
+        id: trip.id,
+        eventId: trip.eventId,
+        title: trip.title,
+        startDate: trip.startDate,
+        tournamentType: tType,
+      });
 
       // Ако класирането е качено в PDF сканове (образен формат) или е описано в reportText,
       // съпоставяме състезателите от командировката с reportText
@@ -1061,6 +1168,7 @@ export async function getAnnualReportAction(
                 detectedMedals.push({
                   id: medalId,
                   tripId: trip.id,
+                  ...(trip.eventId ? { eventId: trip.eventId } : {}),
                   tournamentName: trip.title,
                   tournamentType: tType,
                   date: (trip.startDate || "").split("T")[0],
@@ -1071,6 +1179,9 @@ export async function getAnnualReportAction(
                   placementText: String(place),
                   sourceAttachmentName:
                     protocols[0]?.name || "Доклад за командировка",
+                  ...(protocols[0]?.url
+                    ? { sourceAttachmentUrl: protocols[0].url }
+                    : {}),
                   notes: "Отчетено от доклада за командировка",
                 });
                 tripMedalsCount++;
@@ -1082,6 +1193,8 @@ export async function getAnnualReportAction(
 
       tripsStatusList.push({
         tripId: trip.id,
+        ...(trip.eventId ? { eventId: trip.eventId } : {}),
+        isStandaloneEvent: false,
         title: trip.title,
         destination: trip.destination || "—",
         startDate: trip.startDate || "—",
@@ -1089,12 +1202,77 @@ export async function getAnnualReportAction(
         hasRankingUploaded: hasProtocols,
         rankingFilesCount: protocols.length,
         rankingFileNames: protocolNames,
+        rankingFiles: protocols,
         reportText: trip.reportText,
         participantsCount: participantsNames.length,
         participantsNames,
         medalsCount: tripMedalsCount,
         tournamentType: tType,
       });
+    }
+
+    // 6B. Всички активни състезания от графика (без създадена командировка),
+    // за да бъдат описани всички състезания от графика в отчета
+    for (const d of eventsSnap.docs) {
+      if (linkedEventIds.has(d.id)) continue;
+      const ev = d.data() as ScheduleEvent;
+      if (ev.type !== "competition") continue;
+      if (ev.isCancelled || ev.clubNotParticipating) continue;
+      const dObj = parseFirestoreDate(ev.startDate);
+      if (!dObj || dObj.getFullYear() !== year) continue;
+
+      const attended = (ev.attendees || []).filter((a) => a.attended);
+      const standings = ev.standingsAttachments || [];
+
+      const participantsNames = attended.map((a) => {
+        const m = membersMap.get(a.memberId);
+        return m ? `${m.firstName} ${m.lastName}`.trim() : a.name;
+      });
+      const tType = classifyTournamentType(ev.title || "");
+      const protocols = standings.map((s) => ({ name: s.name, url: s.url }));
+
+      const eventMedalsCount = await extractRtfProtocolMedals(protocols, {
+        id: `event_${d.id}`,
+        eventId: d.id,
+        title: ev.title,
+        startDate: ev.startDate,
+        tournamentType: tType,
+      });
+
+      tripsStatusList.push({
+        tripId: `event_${d.id}`,
+        eventId: d.id,
+        isStandaloneEvent: true,
+        title: ev.title,
+        destination: ev.location || "гр. Гълъбово",
+        startDate: ev.startDate || "—",
+        endDate: ev.endDate || "—",
+        hasRankingUploaded: protocols.length > 0,
+        rankingFilesCount: protocols.length,
+        rankingFileNames: protocols.map((p) => p.name),
+        rankingFiles: protocols,
+        ...(ev.description ? { reportText: ev.description } : {}),
+        participantsCount: participantsNames.length,
+        participantsNames,
+        medalsCount: eventMedalsCount,
+        tournamentType: tType,
+      });
+    }
+
+    tripsStatusList.sort((a, b) =>
+      String(a.startDate || "").localeCompare(String(b.startDate || ""))
+    );
+
+    // Запазваме ръчно добавените от треньора медали (id започващо с custom_)
+    if (savedData?.medalsAnalysis?.medalsList) {
+      for (const customMedal of savedData.medalsAnalysis.medalsList) {
+        if (
+          customMedal.id?.startsWith("custom_") &&
+          !detectedMedals.some((m) => m.id === customMedal.id)
+        ) {
+          detectedMedals.push(customMedal);
+        }
+      }
     }
 
     // Изчисляване на обобщените статистики за медалистите
@@ -1164,8 +1342,21 @@ export async function getAnnualReportAction(
         description: `На база качените и валидирани официални съдийски протоколи от състезанията, състезателите на „Бадминтон клуб Гълъбово” завоюваха общо ${totalMedals} призови класирания и медали през ${year} година.`,
       },
 
+      schemaVersion: ANNUAL_REPORT_SCHEMA_VERSION,
       updatedAt: new Date().toISOString(),
     };
+
+    // Автоматично кеширане в annual_reports за пестене на Firestore квота при следващо отваряне
+    try {
+      const cleanPayload = JSON.parse(JSON.stringify(reportData));
+      await adminDb
+        .collection("annual_reports")
+        .doc(docKey)
+        .set(cleanPayload, { merge: true });
+      reportData.id = docKey;
+    } catch (cacheErr) {
+      console.warn("Failed to auto-cache annual report:", cacheErr);
+    }
 
     return { success: true, data: reportData };
   } catch (error) {
@@ -1195,6 +1386,7 @@ export async function saveAnnualReportAction(
     const cleanPayload = JSON.parse(
       JSON.stringify({
         ...report,
+        schemaVersion: ANNUAL_REPORT_SCHEMA_VERSION,
         updatedAt: new Date().toISOString(),
       })
     );

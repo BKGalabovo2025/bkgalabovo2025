@@ -532,6 +532,65 @@ export async function updateBusinessTripAction(
     }
 
     await adminDb.collection("business_trips").doc(id).update(updatePayload);
+
+    // Синхронизиране на качените протоколи/класирания към свързаното събитие в графика
+    if (
+      explicitKeys.has("matchProtocols") &&
+      Array.isArray(safeValidatedData.matchProtocols)
+    ) {
+      try {
+        let linkedEventId =
+          typeof safeValidatedData.eventId === "string"
+            ? safeValidatedData.eventId
+            : "";
+        if (!linkedEventId) {
+          const tripSnap = await adminDb
+            .collection("business_trips")
+            .doc(id)
+            .get();
+          const tripEventId = tripSnap.data()?.eventId;
+          if (typeof tripEventId === "string") {
+            linkedEventId = tripEventId;
+          }
+        }
+        if (linkedEventId) {
+          const eventRef = adminDb.collection("events").doc(linkedEventId);
+          const eventSnap = await eventRef.get();
+          if (eventSnap.exists) {
+            const mappedStandings = (
+              safeValidatedData.matchProtocols as Array<{
+                id: string;
+                name: string;
+                url: string;
+                size?: number;
+                contentType?: string;
+                createdAt?: string;
+              }>
+            ).map((p) => ({
+              id: p.id,
+              name: p.name,
+              url: p.url,
+              ...(typeof p.size === "number" ? { size: p.size } : {}),
+              ...(p.contentType ? { contentType: p.contentType } : {}),
+              createdAt: p.createdAt || new Date().toISOString(),
+            }));
+            await eventRef.update({
+              standingsAttachments: mappedStandings,
+              updatedAt: new Date().toISOString(),
+            });
+            try {
+              revalidatePath("/schedule");
+              revalidatePath("/reports");
+            } catch {
+              // Ignore outside Next.js request context
+            }
+          }
+        }
+      } catch (syncErr) {
+        console.warn("Failed to sync matchProtocols to linked event:", syncErr);
+      }
+    }
+
     await logAuditEvent({
       action: "update_business_trip",
       targetCollection: "business_trips",

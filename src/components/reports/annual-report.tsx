@@ -8,6 +8,8 @@ import {
   CheckCircle2,
   Copy,
   Dumbbell,
+  ExternalLink,
+  Eye,
   FileDown,
   FileText,
   Flame,
@@ -25,6 +27,8 @@ import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { DocumentViewerDialog } from "@/components/schedule/DocumentViewerDialog";
+import { detectStandingDocType } from "@/components/schedule/EventStandingsDialog";
 import { Badge } from "@/components/ui/badge";
 import { BentoCard } from "@/components/ui/bento-card";
 import { Button } from "@/components/ui/button";
@@ -71,6 +75,10 @@ export default function AnnualReport({
   const [copied, setCopied] = useState<boolean>(false);
 
   const [report, setReport] = useState<AnnualReportData | null>(null);
+  const [previewProtocol, setPreviewProtocol] = useState<{
+    name: string;
+    url: string;
+  } | null>(null);
   const printableRef = useRef<HTMLDivElement>(null);
 
   // Форма за добавяне на медал
@@ -1057,13 +1065,17 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
               report.competitions.tripsList.map((t) => (
                 <div
                   key={t.tripId}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 text-xs"
+                  className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 p-2.5 text-xs"
                 >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
                       {t.tripId ? (
                         <Link
-                          href={`/accounting/trips/${t.tripId}`}
+                          href={
+                            t.isStandaloneEvent || t.tripId.startsWith("event_")
+                              ? "/schedule?tab=past"
+                              : `/accounting/trips/${t.tripId}`
+                          }
                           className="font-semibold text-zinc-900 hover:underline dark:text-zinc-100 truncate"
                         >
                           {t.title}
@@ -1085,11 +1097,44 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
                               ? "Международно"
                               : "Национално"}
                       </Badge>
+                      <Badge
+                        variant="outline"
+                        className="text-[9px] uppercase border-none bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300"
+                      >
+                        {t.isStandaloneEvent || t.tripId.startsWith("event_")
+                          ? "От график"
+                          : "Командировка"}
+                      </Badge>
                     </div>
-                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
+                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                      {t.startDate && t.startDate !== "—"
+                        ? `${t.startDate.split("T")[0]} · `
+                        : ""}
                       Място: {t.destination} · Участници ({t.participantsCount}
                       ): {t.participantsNames.join(", ") || "Няма отбелязани"}
                     </p>
+                    {t.reportText && t.reportText.trim().length > 0 && (
+                      <p className="text-[11px] text-zinc-600 dark:text-zinc-300 line-clamp-2">
+                        Отчет: {t.reportText}
+                      </p>
+                    )}
+                    {t.rankingFiles && t.rankingFiles.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                        {t.rankingFiles.map((rf, rfIdx) => (
+                          <button
+                            key={`${t.tripId}_rf_${rfIdx}`}
+                            type="button"
+                            onClick={() =>
+                              setPreviewProtocol({ name: rf.name, url: rf.url })
+                            }
+                            className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50/70 px-2 py-0.5 text-[10px] font-medium text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300"
+                          >
+                            <Eye className="size-3" />
+                            <span className="max-w-52 truncate">{rf.name}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
@@ -1165,12 +1210,42 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
                           {m.ageGroup}
                         </Badge>
                       </div>
-                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
-                        Състезание: {m.tournamentName}{" "}
-                        {m.notes ? `· ${m.notes}` : ""}{" "}
-                        {m.sourceAttachmentName
-                          ? `· Файл: ${m.sourceAttachmentName}`
-                          : ""}
+                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                        <span>
+                          Състезание:{" "}
+                          {m.tripId ? (
+                            <Link
+                              href={
+                                m.tripId.startsWith("event_")
+                                  ? "/schedule?tab=past"
+                                  : `/accounting/trips/${m.tripId}`
+                              }
+                              className="font-medium text-zinc-700 underline underline-offset-2 hover:text-indigo-600 dark:text-zinc-300"
+                            >
+                              {m.tournamentName}
+                            </Link>
+                          ) : (
+                            m.tournamentName
+                          )}
+                        </span>
+                        {m.notes ? <span>· {m.notes}</span> : null}
+                        {m.sourceAttachmentName && m.sourceAttachmentUrl ? (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setPreviewProtocol({
+                                name: m.sourceAttachmentName!,
+                                url: m.sourceAttachmentUrl!,
+                              })
+                            }
+                            className="inline-flex items-center gap-1 font-medium text-indigo-600 underline underline-offset-2 hover:text-indigo-800 dark:text-indigo-400"
+                          >
+                            <span>· Класиране: {m.sourceAttachmentName}</span>
+                            <ExternalLink className="size-2.5" />
+                          </button>
+                        ) : m.sourceAttachmentName ? (
+                          <span>· Файл: {m.sourceAttachmentName}</span>
+                        ) : null}
                       </p>
                     </div>
                   </div>
@@ -1337,9 +1412,47 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
             </div>
             <p className="mt-2 text-justify">
               През {selectedYear} г. отборът на клуба реализира общо{" "}
-              {report.competitions.tripsCount} официални състезателни
-              командировки съгласно Държавния спортен календар на БФ Бадминтон.
+              {report.competitions.tripsCount} официални състезателни участия и
+              командировки съгласно спортния календар.
             </p>
+            {report.competitions.tripsList &&
+              report.competitions.tripsList.length > 0 && (
+                <ul className="list-disc pl-5 space-y-1 mt-1.5 text-[11px]">
+                  {report.competitions.tripsList.map((t) => (
+                    <li key={t.tripId}>
+                      <strong>{t.title}</strong>
+                      {t.startDate && t.startDate !== "—"
+                        ? ` (${t.startDate.split("T")[0]})`
+                        : ""}
+                      {t.destination ? ` – ${t.destination}` : ""}
+                      {t.participantsCount > 0
+                        ? `; Участници (${t.participantsCount}): ${t.participantsNames.join(", ")}`
+                        : ""}
+                      {t.reportText ? `; Отчет: ${t.reportText}` : ""}
+                      {t.rankingFiles && t.rankingFiles.length > 0 && (
+                        <>
+                          {" "}
+                          [
+                          {t.rankingFiles.map((rf, rfIdx) => (
+                            <React.Fragment key={rfIdx}>
+                              {rfIdx > 0 ? ", " : ""}
+                              <a
+                                href={rf.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-indigo-700 underline"
+                              >
+                                {rf.name}
+                              </a>
+                            </React.Fragment>
+                          ))}
+                          ]
+                        </>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
           </div>
 
           {/* 3. Състезания */}
@@ -1460,7 +1573,24 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
                             : "смесени двойки"}
                         )
                       </span>
-                      <span className="text-zinc-500">{m.tournamentName}</span>
+                      <span className="text-zinc-500">
+                        {m.tournamentName}
+                        {m.sourceAttachmentUrl && (
+                          <>
+                            {" "}
+                            (
+                            <a
+                              href={m.sourceAttachmentUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-indigo-700 underline"
+                            >
+                              класиране
+                            </a>
+                            )
+                          </>
+                        )}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -1480,6 +1610,16 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
           </div>
         </div>
       </div>
+
+      {previewProtocol && (
+        <DocumentViewerDialog
+          isOpen={!!previewProtocol}
+          onClose={() => setPreviewProtocol(null)}
+          documentUrl={previewProtocol.url}
+          documentName={previewProtocol.name}
+          documentType={detectStandingDocType(previewProtocol.name)}
+        />
+      )}
     </div>
   );
 }

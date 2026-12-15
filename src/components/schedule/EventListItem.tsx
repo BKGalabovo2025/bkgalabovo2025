@@ -28,6 +28,7 @@ import {
   getDocumentIcon,
   getDocumentTypeBadge,
 } from "@/components/schedule/DocumentViewerDialog";
+import { detectStandingDocType } from "@/components/schedule/EventStandingsDialog";
 import { WorkoutDayPreviewModal } from "@/components/schedule/WorkoutDayPreviewModal";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -43,7 +44,13 @@ import {
 } from "@/lib/actions/trainings";
 import { formatEventDateRange } from "@/lib/date-utils";
 import { cn, formatFullName, getInitials } from "@/lib/utils";
-import { Attendee, Member, ScheduleEvent, ScheduleEventType } from "@/types";
+import {
+  Attendee,
+  EventStandingAttachment,
+  Member,
+  ScheduleEvent,
+  ScheduleEventType,
+} from "@/types";
 
 interface EventListItemProps {
   event: ScheduleEvent;
@@ -55,6 +62,7 @@ interface EventListItemProps {
   onToggleCancel: (eventId: string, currentStatus: boolean) => void;
   onToggleNotParticipating?: (eventId: string, currentStatus: boolean) => void;
   onManageTrips?: (event: ScheduleEvent) => void;
+  onManageStandings?: (event: ScheduleEvent) => void;
   membersMap?: Record<string, Member>;
 }
 
@@ -117,6 +125,7 @@ export const EventListItem = React.memo<EventListItemProps>(
     onToggleCancel,
     onToggleNotParticipating,
     onManageTrips,
+    onManageStandings,
     membersMap,
   }) => {
     const { translation, color } = eventTypeDetails[event.type] || {
@@ -168,6 +177,14 @@ export const EventListItem = React.memo<EventListItemProps>(
 
     const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
     const [isDocViewerOpen, setIsDocViewerOpen] = useState(false);
+    const [previewStanding, setPreviewStanding] =
+      useState<EventStandingAttachment | null>(null);
+    const needsStandingsReminder =
+      event.type === "competition" &&
+      !event.isCancelled &&
+      !event.clubNotParticipating &&
+      new Date(event.endDate).getTime() < Date.now() &&
+      (event.standingsAttachments?.length || 0) === 0;
     const isLongDescription = useMemo(() => {
       if (!event.description) return false;
       return event.description.length > 120 || event.description.includes("\n");
@@ -461,6 +478,85 @@ export const EventListItem = React.memo<EventListItemProps>(
                 </div>
               )}
 
+              {event.standingsAttachments &&
+                event.standingsAttachments.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                    {event.standingsAttachments.map((standing) => {
+                      const docType = detectStandingDocType(
+                        standing.name,
+                        standing.contentType
+                      );
+                      return (
+                        <div
+                          key={standing.id}
+                          className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-amber-200/90 bg-amber-50/70 px-3 py-1.5 text-xs text-amber-950 shadow-2xs dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-100"
+                        >
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setPreviewStanding(standing);
+                            }}
+                            className="inline-flex items-center gap-1.5 text-left font-semibold hover:text-amber-700 dark:hover:text-amber-300"
+                          >
+                            <Trophy className="size-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+                            <span className="max-w-48 truncate sm:max-w-72">
+                              {standing.name}
+                            </span>
+                            <span className="rounded-md bg-amber-200/60 px-1.5 py-0.5 text-[10px] font-medium text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">
+                              {getDocumentTypeBadge(docType)}
+                            </span>
+                          </button>
+
+                          <div className="flex items-center gap-1 border-l border-amber-200 pl-2 dark:border-amber-800">
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setPreviewStanding(standing);
+                              }}
+                              className="inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-medium text-amber-700 hover:bg-amber-100/80 dark:text-amber-300 dark:hover:bg-amber-900/50"
+                            >
+                              <Eye className="size-3" />
+                              <span>Преглед</span>
+                            </button>
+                            <a
+                              href={standing.url}
+                              download={standing.name}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-medium text-amber-700/80 hover:bg-amber-100/80 hover:text-amber-900 dark:text-amber-300/80 dark:hover:bg-amber-900/50"
+                              title="Изтегли файла"
+                            >
+                              <Download className="size-3" />
+                              <span className="sr-only">Свали</span>
+                            </a>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
+              {needsStandingsReminder && onManageStandings && (
+                <div className="pt-0.5">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onManageStandings(event);
+                    }}
+                    className="inline-flex items-center gap-2 rounded-xl border border-amber-300/90 bg-amber-50/90 px-3 py-1.5 text-xs font-semibold text-amber-800 shadow-2xs transition-colors hover:bg-amber-100 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-300 dark:hover:bg-amber-900/50"
+                  >
+                    <Trophy className="size-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+                    <span>
+                      Състезанието приключи — добавете класиране / протокол
+                    </span>
+                  </button>
+                </div>
+              )}
+
               {event.description && (
                 <div className="rounded-2xl border border-zinc-100 bg-zinc-50/60 p-3.5 text-xs font-light text-zinc-600 dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:text-zinc-300">
                   <div className="flex items-start gap-2.5">
@@ -666,6 +762,46 @@ export const EventListItem = React.memo<EventListItemProps>(
                   </Tooltip>
                 )}
 
+              {event.type === "competition" &&
+                !event.isCancelled &&
+                !event.clubNotParticipating &&
+                onManageStandings && (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="group/btn relative size-12 rounded-2xl transition-all hover:bg-amber-50 dark:hover:bg-amber-900/20"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onManageStandings(event);
+                        }}
+                        aria-label={`Класиране и протоколи за ${event.title}`}
+                      >
+                        <Trophy
+                          className={cn(
+                            "size-5 transition-colors",
+                            (event.standingsAttachments?.length || 0) > 0
+                              ? "text-amber-500 group-hover/btn:text-amber-600"
+                              : "text-zinc-400 group-hover/btn:text-amber-600"
+                          )}
+                          strokeWidth={1.5}
+                        />
+                        {(event.standingsAttachments?.length || 0) > 0 && (
+                          <span className="absolute top-2 right-2 flex size-4 items-center justify-center rounded-full bg-amber-500 text-[9px] font-bold text-white">
+                            {event.standingsAttachments!.length}
+                          </span>
+                        )}
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent className="rounded-xl border-amber-100 bg-white px-4 py-2 dark:border-amber-900/30 dark:bg-zinc-950">
+                      <p className="text-[10px] font-bold tracking-widest text-amber-600 uppercase">
+                        Класиране / Протоколи
+                      </p>
+                    </TooltipContent>
+                  </Tooltip>
+                )}
+
               {onToggleNotParticipating && event.type !== "training" && (
                 <Tooltip>
                   <TooltipTrigger asChild>
@@ -866,6 +1002,19 @@ export const EventListItem = React.memo<EventListItemProps>(
             documentUrl={event.attachmentUrl}
             documentName={event.attachmentName || "Наредба за състезанието"}
             documentType={event.attachmentType}
+          />
+        )}
+
+        {previewStanding && (
+          <DocumentViewerDialog
+            isOpen={!!previewStanding}
+            onClose={() => setPreviewStanding(null)}
+            documentUrl={previewStanding.url}
+            documentName={previewStanding.name}
+            documentType={detectStandingDocType(
+              previewStanding.name,
+              previewStanding.contentType
+            )}
           />
         )}
       </div>

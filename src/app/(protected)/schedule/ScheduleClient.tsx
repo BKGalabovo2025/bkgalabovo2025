@@ -15,6 +15,7 @@ import {
   PlusCircle,
   Repeat,
   ShieldAlert,
+  Trophy,
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -62,6 +63,13 @@ const BusinessTripManagerDialog = dynamic(
   () =>
     import("@/components/business-trips/BusinessTripManagerDialog").then(
       (m) => m.BusinessTripManagerDialog
+    ),
+  { ssr: false }
+);
+const EventStandingsDialog = dynamic(
+  () =>
+    import("@/components/schedule/EventStandingsDialog").then(
+      (m) => m.EventStandingsDialog
     ),
   { ssr: false }
 );
@@ -202,6 +210,23 @@ export default function ScheduleClient({
   const [isDeleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [isMonthlyDialogOpen, setMonthlyDialogOpen] = useState(false);
   const [isTripsDialogOpen, setTripsDialogOpen] = useState(false);
+  const [isStandingsDialogOpen, setStandingsDialogOpen] = useState(false);
+  const [mountTimestamp] = useState(() => Date.now());
+
+  const competitionsNeedingStandings = useMemo(() => {
+    return events
+      .filter(
+        (ev) =>
+          ev.type === "competition" &&
+          !ev.isCancelled &&
+          !ev.clubNotParticipating &&
+          new Date(ev.endDate).getTime() < mountTimestamp &&
+          (ev.standingsAttachments?.length || 0) === 0
+      )
+      .sort(
+        (a, b) => new Date(b.endDate).getTime() - new Date(a.endDate).getTime()
+      );
+  }, [events, mountTimestamp]);
 
   const [selectedEvent, setSelectedEvent] = useState<ScheduleEvent | null>(
     null
@@ -560,6 +585,10 @@ export default function ScheduleClient({
               setSelectedEvent(e);
               setTripsDialogOpen(true);
             }}
+            onManageStandings={(e) => {
+              setSelectedEvent(e);
+              setStandingsDialogOpen(true);
+            }}
             onToggleCancel={handleToggleCancel}
             onToggleNotParticipating={handleToggleNotParticipating}
             triggerPrint={triggerPrint}
@@ -588,6 +617,10 @@ export default function ScheduleClient({
             onManageTrips={(e) => {
               setSelectedEvent(e);
               setTripsDialogOpen(true);
+            }}
+            onManageStandings={(e) => {
+              setSelectedEvent(e);
+              setStandingsDialogOpen(true);
             }}
             onToggleCancel={handleToggleCancel}
             onToggleNotParticipating={handleToggleNotParticipating}
@@ -618,6 +651,10 @@ export default function ScheduleClient({
             onManageTrips={(e) => {
               setSelectedEvent(e);
               setTripsDialogOpen(true);
+            }}
+            onManageStandings={(e) => {
+              setSelectedEvent(e);
+              setStandingsDialogOpen(true);
             }}
             onToggleCancel={handleToggleCancel}
             onToggleNotParticipating={handleToggleNotParticipating}
@@ -748,83 +785,123 @@ export default function ScheduleClient({
 
       {/* Conditional Content Rendering */}
       {activeMainTab === "events" && !isRecoveryZone ? (
-        <Tabs
-          value={activeTab}
-          onValueChange={handleTabChange}
-          defaultValue="current"
-          className="w-full"
-        >
-          <div className="mb-3 flex flex-col items-start justify-between gap-3 md:flex-row md:items-center">
-            <TabsList className="w-full rounded-xl border border-zinc-100 bg-zinc-100 p-1 md:w-fit dark:border-zinc-800 dark:bg-zinc-900">
-              <TabsTrigger
-                value="current"
-                className="rounded-lg px-4 py-1.5 text-[10px] sm:text-xs font-medium tracking-wider uppercase transition-all data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-2xs dark:data-[state=active]:bg-zinc-800"
-              >
-                Текущи
-              </TabsTrigger>
-              <TabsTrigger
-                value="upcoming"
-                className="rounded-lg px-4 py-1.5 text-[10px] sm:text-xs font-medium tracking-wider uppercase transition-all data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-2xs dark:data-[state=active]:bg-zinc-800"
-              >
-                <span className="flex items-center gap-1.5">
-                  Предстоящи
-                  {isUpcomingLoading && (
-                    <span className="size-1.5 animate-pulse rounded-full bg-primary" />
-                  )}
+        <div className="space-y-4">
+          {competitionsNeedingStandings.length > 0 && (
+            <div className="flex flex-col gap-2.5 rounded-2xl border border-amber-200/90 bg-amber-50/80 px-4 py-3 text-xs text-amber-950 dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-100">
+              <div className="flex flex-wrap items-center gap-2 font-semibold">
+                <Trophy className="size-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                <span>
+                  Напомняне: {competitionsNeedingStandings.length}{" "}
+                  {competitionsNeedingStandings.length === 1
+                    ? "приключило състезание няма качено класиране"
+                    : "приключили състезания нямат качено класиране"}
                 </span>
-              </TabsTrigger>
-              <TabsTrigger
-                value="past"
-                className="rounded-lg px-4 py-1.5 text-[10px] sm:text-xs font-medium tracking-wider uppercase transition-all data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-2xs dark:data-[state=active]:bg-zinc-800"
-              >
-                <span className="flex items-center gap-1.5">
-                  Минали
-                  {isPastLoading && (
-                    <span className="size-1.5 animate-pulse rounded-full bg-primary" />
-                  )}
-                </span>
-              </TabsTrigger>
-            </TabsList>
-
-            <div className="flex w-full items-center gap-2 md:w-64">
-              <div className="flex size-9 items-center justify-center rounded-xl border border-zinc-100 bg-zinc-100 shrink-0 dark:border-zinc-800 dark:bg-zinc-900">
-                <Filter className="size-3.5 text-zinc-400" strokeWidth={1.5} />
               </div>
-              <Select
-                onValueChange={(value: string) =>
-                  setFilterType(value as ScheduleEventType | "all")
-                }
-                defaultValue="all"
-              >
-                <SelectTrigger
-                  aria-label="Филтрирай по тип събитие"
-                  className="h-9 rounded-xl border-zinc-100 bg-zinc-50/50 text-xs font-light shadow-none focus:ring-primary dark:border-zinc-800 dark:bg-zinc-900/50"
-                >
-                  <SelectValue placeholder="Филтрирай по тип" />
-                </SelectTrigger>
-                <SelectContent className="rounded-xl border-zinc-100 bg-white shadow-none dark:border-zinc-800 dark:bg-zinc-950">
-                  <SelectItem
-                    value="all"
-                    className="rounded-lg text-xs font-light"
+              <div className="flex flex-wrap items-center gap-2">
+                {competitionsNeedingStandings.slice(0, 3).map((comp) => (
+                  <button
+                    key={comp.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedEvent(comp);
+                      setStandingsDialogOpen(true);
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-white px-2.5 py-1 text-[11px] font-medium text-amber-900 shadow-2xs transition-colors hover:bg-amber-100 dark:border-amber-800 dark:bg-zinc-900 dark:text-amber-200 dark:hover:bg-amber-900/50"
                   >
-                    Всички типове
-                  </SelectItem>
-                  {Object.entries(eventTypeTranslations).map(([key, value]) => (
+                    <span>+ {comp.title}</span>
+                  </button>
+                ))}
+                {competitionsNeedingStandings.length > 3 && (
+                  <span className="text-[11px] text-amber-700 dark:text-amber-300">
+                    и още {competitionsNeedingStandings.length - 3}
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
+          <Tabs
+            value={activeTab}
+            onValueChange={handleTabChange}
+            defaultValue="current"
+            className="w-full"
+          >
+            <div className="mb-3 flex flex-col items-start justify-between gap-3 md:flex-row md:items-center">
+              <TabsList className="w-full rounded-xl border border-zinc-100 bg-zinc-100 p-1 md:w-fit dark:border-zinc-800 dark:bg-zinc-900">
+                <TabsTrigger
+                  value="current"
+                  className="rounded-lg px-4 py-1.5 text-[10px] sm:text-xs font-medium tracking-wider uppercase transition-all data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-2xs dark:data-[state=active]:bg-zinc-800"
+                >
+                  Текущи
+                </TabsTrigger>
+                <TabsTrigger
+                  value="upcoming"
+                  className="rounded-lg px-4 py-1.5 text-[10px] sm:text-xs font-medium tracking-wider uppercase transition-all data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-2xs dark:data-[state=active]:bg-zinc-800"
+                >
+                  <span className="flex items-center gap-1.5">
+                    Предстоящи
+                    {isUpcomingLoading && (
+                      <span className="size-1.5 animate-pulse rounded-full bg-primary" />
+                    )}
+                  </span>
+                </TabsTrigger>
+                <TabsTrigger
+                  value="past"
+                  className="rounded-lg px-4 py-1.5 text-[10px] sm:text-xs font-medium tracking-wider uppercase transition-all data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-2xs dark:data-[state=active]:bg-zinc-800"
+                >
+                  <span className="flex items-center gap-1.5">
+                    Минали
+                    {isPastLoading && (
+                      <span className="size-1.5 animate-pulse rounded-full bg-primary" />
+                    )}
+                  </span>
+                </TabsTrigger>
+              </TabsList>
+
+              <div className="flex w-full items-center gap-2 md:w-64">
+                <div className="flex size-9 items-center justify-center rounded-xl border border-zinc-100 bg-zinc-100 shrink-0 dark:border-zinc-800 dark:bg-zinc-900">
+                  <Filter
+                    className="size-3.5 text-zinc-400"
+                    strokeWidth={1.5}
+                  />
+                </div>
+                <Select
+                  onValueChange={(value: string) =>
+                    setFilterType(value as ScheduleEventType | "all")
+                  }
+                  defaultValue="all"
+                >
+                  <SelectTrigger
+                    aria-label="Филтрирай по тип събитие"
+                    className="h-9 rounded-xl border-zinc-100 bg-zinc-50/50 text-xs font-light shadow-none focus:ring-primary dark:border-zinc-800 dark:bg-zinc-900/50"
+                  >
+                    <SelectValue placeholder="Филтрирай по тип" />
+                  </SelectTrigger>
+                  <SelectContent className="rounded-xl border-zinc-100 bg-white shadow-none dark:border-zinc-800 dark:bg-zinc-950">
                     <SelectItem
-                      key={key}
-                      value={key}
+                      value="all"
                       className="rounded-lg text-xs font-light"
                     >
-                      {value}
+                      Всички типове
                     </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                    {Object.entries(eventTypeTranslations).map(
+                      ([key, value]) => (
+                        <SelectItem
+                          key={key}
+                          value={key}
+                          className="rounded-lg text-xs font-light"
+                        >
+                          {value}
+                        </SelectItem>
+                      )
+                    )}
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
-          </div>
 
-          <div className="space-y-4">{renderEventsTabContent()}</div>
-        </Tabs>
+            <div className="space-y-4">{renderEventsTabContent()}</div>
+          </Tabs>
+        </div>
       ) : (
         /* Courts Reservations Grid Layout */
         <Tabs
@@ -974,6 +1051,12 @@ export default function ScheduleClient({
           event={selectedEvent}
         />
       )}
+      <EventStandingsDialog
+        isOpen={isStandingsDialogOpen}
+        onClose={() => setStandingsDialogOpen(false)}
+        event={selectedEvent}
+        onUpdateEvent={handleUpdateEvent}
+      />
 
       <AlertDialog open={isDeleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <AlertDialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-md flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950">
@@ -1022,6 +1105,7 @@ interface EventsListProps {
   openDeleteDialog: (id: string) => void;
   openAttendeesDialog: (event: ScheduleEvent) => void;
   onManageTrips: (event: ScheduleEvent) => void;
+  onManageStandings: (event: ScheduleEvent) => void;
   onToggleCancel: (eventId: string, currentStatus: boolean) => void;
   onToggleNotParticipating: (eventId: string, currentStatus: boolean) => void;
   triggerPrint: (event: ScheduleEvent) => void;
@@ -1041,6 +1125,7 @@ function EventsList({
   openDeleteDialog,
   openAttendeesDialog,
   onManageTrips,
+  onManageStandings,
   onToggleCancel,
   onToggleNotParticipating,
   triggerPrint,
@@ -1093,6 +1178,7 @@ function EventsList({
                   onDelete={openDeleteDialog}
                   onManageAttendees={openAttendeesDialog}
                   onManageTrips={onManageTrips}
+                  onManageStandings={onManageStandings}
                   onToggleCancel={onToggleCancel}
                   onToggleNotParticipating={onToggleNotParticipating}
                   onPrint={triggerPrint}

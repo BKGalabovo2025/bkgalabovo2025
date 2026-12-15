@@ -8,6 +8,7 @@ export interface MonthTrainingStat {
 export interface CompetitionMedal {
   id: string;
   tripId?: string;
+  eventId?: string;
   tournamentName: string;
   tournamentType: "zonal" | "state" | "national" | "international";
   date: string;
@@ -19,11 +20,14 @@ export interface CompetitionMedal {
   place: 1 | 2 | 3 | 4; // 1: Злато, 2: Сребро, 3: Бронз, 4: 3-4 място
   placementText?: string; // "1", "2", "3/4", "3"
   sourceAttachmentName?: string;
+  sourceAttachmentUrl?: string;
   notes?: string;
 }
 
 export interface TripRankingStatus {
   tripId: string;
+  eventId?: string;
+  isStandaloneEvent?: boolean;
   title: string;
   destination: string;
   startDate: string;
@@ -31,6 +35,7 @@ export interface TripRankingStatus {
   hasRankingUploaded: boolean;
   rankingFilesCount: number;
   rankingFileNames: string[];
+  rankingFiles?: { name: string; url: string }[];
   reportText?: string;
   participantsCount: number;
   participantsNames: string[];
@@ -120,4 +125,5 @@ export interface AnnualReportData {
 
   createdAt?: string;
   updatedAt?: string;
+  schemaVersion?: number;
 }

@@ -94,6 +94,9 @@ export const docToScheduleEvent = (
       typeof data.attachmentType === "string"
         ? (data.attachmentType as "pdf" | "word" | "excel" | "other")
         : null,
+    standingsAttachments: Array.isArray(data.standingsAttachments)
+      ? data.standingsAttachments
+      : [],
   };
 };
 

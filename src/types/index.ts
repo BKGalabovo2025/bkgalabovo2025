@@ -215,6 +215,15 @@ export type Attendee = {
   isCampLeader?: boolean;
 };
 
+export type EventStandingAttachment = {
+  id: string;
+  name: string;
+  url: string;
+  size?: number;
+  contentType?: string;
+  createdAt?: string;
+};
+
 /**
  * Represents an event in the club's schedule.
  */
@@ -239,6 +248,8 @@ export type ScheduleEvent = {
   attachmentUrl?: string | null;
   attachmentName?: string | null;
   attachmentType?: "pdf" | "word" | "excel" | "image" | "other" | null;
+  /** Uploaded standings / match protocols directly on the event (also works without a business trip) */
+  standingsAttachments?: EventStandingAttachment[];
 
   // Camp-specific fields
   totalCampPrice?: number;

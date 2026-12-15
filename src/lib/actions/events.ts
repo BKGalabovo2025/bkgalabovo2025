@@ -19,6 +19,18 @@ const EventPayloadSchema = z
     endTime: z.union([z.string(), z.date()]).optional(),
     description: z.string().max(5000).optional(),
     location: z.string().max(250).optional(),
+    standingsAttachments: z
+      .array(
+        z.object({
+          id: z.string().min(1).max(128),
+          name: z.string().min(1).max(300),
+          url: z.string().min(1).max(2000),
+          size: z.number().optional(),
+          contentType: z.string().max(150).optional(),
+          createdAt: z.string().max(100).optional(),
+        })
+      )
+      .optional(),
   })
   .passthrough();
 
@@ -510,11 +522,111 @@ export async function updateEventAction(
       ...parsed.data,
       updatedAt: new Date().toISOString(),
     });
+    if (Array.isArray(parsed.data.standingsAttachments)) {
+      await syncStandingsToLinkedTrips(
+        db,
+        idParsed.data,
+        parsed.data.standingsAttachments
+      );
+    }
     invalidateClubScheduleCaches();
     return { success: true, message: "Събитието е обновено успешно." };
   } catch (err) {
     console.error("updateEventAction Error:", err);
     return { success: false, message: "Грешка при обновяване на събитие." };
+  }
+}
+
+async function syncStandingsToLinkedTrips(
+  db: ReturnType<typeof getAdminDb>,
+  eventId: string,
+  standingsAttachments: Array<{
+    id: string;
+    name: string;
+    url: string;
+    size?: number;
+    contentType?: string;
+    createdAt?: string;
+  }>
+) {
+  try {
+    const tripsSnap = await db
+      .collection("business_trips")
+      .where("eventId", "==", eventId)
+      .get();
+    if (tripsSnap.empty) return;
+
+    const now = new Date().toISOString();
+    await Promise.all(
+      tripsSnap.docs.map(async (tripDoc) => {
+        const existingProtocols = Array.isArray(tripDoc.data().matchProtocols)
+          ? (tripDoc.data().matchProtocols as Array<{
+              id?: string;
+              url?: string;
+              downloadedAt?: string;
+            }>)
+          : [];
+        const downloadedByUrl = new Map(
+          existingProtocols
+            .filter((p) => p?.url && p.downloadedAt)
+            .map((p) => [p.url!, p.downloadedAt!])
+        );
+        const mappedProtocols = standingsAttachments.map((s) => ({
+          id: s.id,
+          name: s.name,
+          url: s.url,
+          ...(typeof s.size === "number" ? { size: s.size } : {}),
+          ...(s.contentType ? { contentType: s.contentType } : {}),
+          createdAt: s.createdAt || now,
+          ...(downloadedByUrl.has(s.url)
+            ? { downloadedAt: downloadedByUrl.get(s.url) }
+            : {}),
+        }));
+        await tripDoc.ref.update({
+          matchProtocols: mappedProtocols,
+          updatedAt: now,
+        });
+      })
+    );
+    try {
+      revalidatePath("/accounting", "layout");
+    } catch {
+      // Ignore outside Next.js request context
+    }
+  } catch (syncErr) {
+    console.warn("Failed to sync standings to linked business trips:", syncErr);
+  }
+}
+
+export async function syncEventStandingsToTripsAction(
+  idToken: string,
+  eventId: string,
+  standingsAttachments: Array<{
+    id: string;
+    name: string;
+    url: string;
+    size?: number;
+    contentType?: string;
+    createdAt?: string;
+  }>
+) {
+  try {
+    const idParsed = z.string().min(1).max(128).safeParse(eventId);
+    if (!idParsed.success) return { success: false };
+    const db = getAdminDb();
+    const eventSnap = await db.collection("events").doc(idParsed.data).get();
+    if (!eventSnap.exists) return { success: false };
+    const eventSiteId =
+      typeof eventSnap.data()?.siteId === "string" && eventSnap.data()?.siteId
+        ? (eventSnap.data()!.siteId as string)
+        : "bkgalabovo";
+    await ensureAdminWithSite(idToken, eventSiteId);
+    await syncStandingsToLinkedTrips(db, idParsed.data, standingsAttachments);
+    invalidateClubScheduleCaches();
+    return { success: true };
+  } catch (err) {
+    console.warn("syncEventStandingsToTripsAction Error:", err);
+    return { success: false };
   }
 }
 
