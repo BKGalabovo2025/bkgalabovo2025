@@ -73,6 +73,7 @@ export interface SubsidyTripOption {
   perDiemTotal: number;
   accomTotal: number;
   fuelTotal: number;
+  fuelDistanceKm?: number;
   entryTotal: number;
   otherTotal: number;
   totalEUR: number;

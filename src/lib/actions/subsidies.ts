@@ -149,6 +149,9 @@ export async function getSubsidyWorkspaceAction(
             perDiemTotal: round2(calc.perDiemTotal),
             accomTotal: round2(calc.accomTotal),
             fuelTotal: round2(calc.fuelTotal),
+            ...(calc.totalFleetDistanceKm > 0
+              ? { fuelDistanceKm: round2(calc.totalFleetDistanceKm) }
+              : {}),
             entryTotal: round2(calc.entryTotal),
             otherTotal: round2(calc.otherTotal),
             totalEUR: round2(calc.rowTotal),

@@ -1412,6 +1412,59 @@ export default function SubsidiesReport({
           </div>
         </div>
 
+        {/* Подсказка за изравняване при превишение (гориво / километри) */}
+        {isOverBudget &&
+          totals.selectedTripsList.some((t) => t.fuelTotal > 0) && (
+            <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-950 dark:border-amber-900/50 dark:bg-amber-950/20 dark:text-amber-100">
+              <p className="font-semibold text-amber-900 dark:text-amber-200">
+                💡 Подсказка за изравняване на превишението (
+                {Math.abs(totals.finalBalance).toFixed(2)} €) при командировки с
+                гориво:
+              </p>
+              <ul className="mt-1.5 space-y-1 text-[11px]">
+                {totals.selectedTripsList
+                  .filter((t) => t.fuelTotal > 0)
+                  .map((t) => {
+                    const excess = Math.abs(totals.finalBalance);
+                    const hasKm =
+                      typeof t.fuelDistanceKm === "number" &&
+                      t.fuelDistanceKm > 0 &&
+                      t.fuelTotal > 0;
+                    const kmEquivalent = hasKm
+                      ? Math.round(
+                          excess / (t.fuelTotal / (t.fuelDistanceKm as number))
+                        )
+                      : null;
+                    return (
+                      <li
+                        key={t.id}
+                        className="flex flex-wrap items-center justify-between gap-2"
+                      >
+                        <span>
+                          • <strong>№ {t.orderNumber}</strong> ({t.title}) —
+                          гориво <strong>{t.fuelTotal.toFixed(2)} €</strong>
+                          {kmEquivalent !== null && (
+                            <>
+                              {" "}
+                              ({t.fuelDistanceKm} км): разликата от{" "}
+                              <strong>{excess.toFixed(2)} €</strong> отговаря на
+                              около <strong>~{kmEquivalent} км</strong>
+                            </>
+                          )}
+                        </span>
+                        <a
+                          href={`/accounting/trips/${t.id}`}
+                          className="font-semibold text-indigo-700 underline hover:text-indigo-900 dark:text-indigo-300"
+                        >
+                          Отвори командировка →
+                        </a>
+                      </li>
+                    );
+                  })}
+              </ul>
+            </div>
+          )}
+
         {/* Списък на всички командировки за годината */}
         <div className="mt-4 divide-y divide-zinc-100 rounded-xl border border-zinc-200/80 max-h-112 overflow-y-auto dark:divide-zinc-800 dark:border-zinc-800">
           {trips.length > 0 ? (
