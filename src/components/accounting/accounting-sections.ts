@@ -1,6 +1,7 @@
-import { Briefcase, Landmark, Layers } from "lucide-react";
+import { Briefcase, Landmark, Layers, Receipt } from "lucide-react";
 
-export type AccountingSectionId = "all" | "non-commercial" | "commercial";
+export type AccountingSectionId =
+  "all" | "non-commercial" | "commercial" | "invoices";
 
 export interface AccountingSectionConfig {
   id: AccountingSectionId;
@@ -32,6 +33,14 @@ export const ACCOUNTING_SECTIONS: readonly AccountingSectionConfig[] = [
     pathSuffix: "commercial",
     tooltip: "Командировки по стопанска дейност",
     icon: Briefcase,
+  },
+  {
+    id: "invoices",
+    label: "Фактури (Склад)",
+    pathSuffix: "invoices",
+    tooltip:
+      "Годишен склад за фактури (ръчно качени и автоматично извлечени от командировки)",
+    icon: Receipt,
   },
 ] as const;
 

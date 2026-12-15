@@ -17,6 +17,10 @@ export interface SubsidyExpenseItem {
   amountEUR: number;
   documentNumber?: string;
   documentDate?: string;
+  invoiceId?: string;
+  attachmentUrl?: string;
+  attachmentName?: string;
+  subsidyPoint?: string;
 }
 
 export interface SubsidyReport {
@@ -33,9 +37,25 @@ export interface SubsidyReport {
   updatedAt: string;
 }
 
+export interface SubsidyTripExpenseRef {
+  id: string;
+  expenseType: string;
+  documentNumber?: string;
+  documentDate?: string;
+  supplierName?: string;
+  amountEUR: number;
+  attachmentUrl?: string;
+  attachmentName?: string;
+}
+
 export interface SubsidyTripOption {
   id: string;
   orderNumber: string;
+  decisionNumber?: string;
+  protocolNumber?: string;
+  statementNumber?: string;
+  fuelNumber?: string;
+  reportNumber?: string;
   title: string;
   destination: string;
   startDate: string;
@@ -46,4 +66,5 @@ export interface SubsidyTripOption {
   entryTotal: number;
   otherTotal: number;
   totalEUR: number;
+  expenses?: SubsidyTripExpenseRef[];
 }

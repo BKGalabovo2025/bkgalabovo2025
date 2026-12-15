@@ -173,7 +173,8 @@ export default function AccountingClient({
     }
     return startOfMonth(new Date());
   }, [monthParam]);
-  const activityFilter: "all" | "commercial" | "non-commercial" = section;
+  const activityFilter: "all" | "commercial" | "non-commercial" =
+    section === "commercial" || section === "non-commercial" ? section : "all";
   const statusFilter: "all" | "draft" | "approved" | "completed" =
     statusParam === "draft" ||
     statusParam === "approved" ||

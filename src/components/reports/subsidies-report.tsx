@@ -4,16 +4,21 @@ import {
   AlertTriangle,
   Calculator,
   CheckCircle2,
+  Eye,
   FileDown,
   FileText,
   Landmark,
   Loader2,
   Plus,
+  Printer,
+  Receipt,
   RotateCcw,
   Save,
+  Search,
   Sparkles,
   Trash2,
 } from "lucide-react";
+import Link from "next/link";
 import React, {
   useCallback,
   useEffect,
@@ -24,9 +29,18 @@ import React, {
 import { toast } from "sonner";
 import { v4 as uuidv4 } from "uuid";
 
+import { DocumentViewerDialog } from "@/components/schedule/DocumentViewerDialog";
+import { detectStandingDocType } from "@/components/schedule/EventStandingsDialog";
 import { Badge } from "@/components/ui/badge";
 import { BentoCard } from "@/components/ui/bento-card";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -36,6 +50,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { getInvoicesWarehouseAction } from "@/lib/actions/invoices";
 import {
   deleteSubsidyReportAction,
   getSubsidyWorkspaceAction,
@@ -48,12 +63,18 @@ import {
 } from "@/lib/subsidy-solver";
 import { cn } from "@/lib/utils";
 import {
+  INVOICE_CATEGORY_LABELS,
+  type WarehouseInvoice,
+} from "@/types/invoice.types";
+import {
   SUBSIDY_CATEGORY_LABELS,
   type SubsidyExpenseItem,
   type SubsidyExternalCategory,
   type SubsidyReport,
   type SubsidyTripOption,
 } from "@/types/subsidy.types";
+
+import { SubsidyPrintPackageDialog } from "./SubsidyPrintPackageDialog";
 
 const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
 
@@ -107,6 +128,22 @@ export default function SubsidiesReport({
   const [newDocNumber, setNewDocNumber] = useState("");
   const [newDocDate, setNewDocDate] = useState("");
 
+  // Склад за фактури
+  const [warehouseInvoices, setWarehouseInvoices] = useState<
+    WarehouseInvoice[]
+  >([]);
+  const [isInvoicePickerOpen, setIsInvoicePickerOpen] = useState(false);
+  const [invoiceSearch, setInvoiceSearch] = useState("");
+  const [showOnlyFreeInvoices, setShowOnlyFreeInvoices] = useState(true);
+  const [pickerPointMap, setPickerPointMap] = useState<
+    Record<string, SubsidyExternalCategory>
+  >({});
+  const [previewDoc, setPreviewDoc] = useState<{
+    name: string;
+    url: string;
+  } | null>(null);
+  const [isPrintPackageOpen, setIsPrintPackageOpen] = useState(false);
+
   const printableRef = useRef<HTMLDivElement>(null);
 
   const loadWorkspace = useCallback(
@@ -114,7 +151,13 @@ export default function SubsidiesReport({
       setIsLoading(true);
       setSuggestions([]);
       try {
-        const res = await getSubsidyWorkspaceAction(year, siteId);
+        const [res, invRes] = await Promise.all([
+          getSubsidyWorkspaceAction(year, siteId),
+          getInvoicesWarehouseAction(year, siteId),
+        ]);
+        if (invRes.success && invRes.invoices) {
+          setWarehouseInvoices(invRes.invoices);
+        }
         if (res.success) {
           const loadedReports = res.reports || [];
           const loadedTrips = res.trips || [];
@@ -225,7 +268,60 @@ export default function SubsidiesReport({
     setSuggestions([]);
   };
 
+  const mapInvoiceCatToSubsidyCat = (
+    cat: WarehouseInvoice["category"]
+  ): SubsidyExternalCategory => {
+    if (cat === "rent") return "rent";
+    if (cat === "salary") return "salary";
+    if (cat === "utility") return "utility";
+    if (cat === "shuttlecocks" || cat === "mto") return "mto";
+    return "other";
+  };
+
+  const handlePickInvoice = (inv: WarehouseInvoice) => {
+    const alreadyInReport = (activeReport.externalExpenses || []).some(
+      (e) => e.invoiceId === inv.id
+    );
+    if (alreadyInReport) {
+      toast.info("Тази фактура вече е добавена в текущия отчет.");
+      return;
+    }
+
+    const chosenCat =
+      pickerPointMap[inv.id] || mapInvoiceCatToSubsidyCat(inv.category);
+    const pointLabel = `т. ${SUBSIDY_CATEGORY_LABELS[chosenCat]}`;
+
+    const item: SubsidyExpenseItem = {
+      id: uuidv4(),
+      category: chosenCat,
+      description: inv.supplierName
+        ? `${inv.description} (${inv.supplierName})`
+        : inv.description,
+      amountEUR: round2(inv.amountEUR),
+      ...(inv.documentNumber ? { documentNumber: inv.documentNumber } : {}),
+      ...(inv.documentDate ? { documentDate: inv.documentDate } : {}),
+      invoiceId: inv.id,
+      ...(inv.attachmentUrl ? { attachmentUrl: inv.attachmentUrl } : {}),
+      ...(inv.attachmentName ? { attachmentName: inv.attachmentName } : {}),
+      subsidyPoint: pointLabel,
+    };
+
+    setActiveReport((prev) => ({
+      ...prev,
+      externalExpenses: [...(prev.externalExpenses || []), item],
+    }));
+    setSuggestions([]);
+    toast.success(`Фактурата е добавена по ${pointLabel}!`);
+  };
+
   const handleToggleTrip = (tripId: string) => {
+    const usedInOther = usedInOtherReportsMap.get(tripId);
+    if (usedInOther) {
+      toast.warning(
+        `Тази командировка вече е отчетена в "${usedInOther}". Не може да се дублира.`
+      );
+      return;
+    }
     setActiveReport((prev) => {
       const exists = (prev.selectedTripIds || []).includes(tripId);
       const nextIds = exists
@@ -491,6 +587,21 @@ export default function SubsidiesReport({
               Word
             </Button>
 
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => setIsPrintPackageOpen(true)}
+              className={cn(
+                "h-9 gap-1.5 text-xs font-semibold",
+                isExactZero && totals.subsidy > 0
+                  ? "bg-emerald-600 text-white hover:bg-emerald-700"
+                  : "bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900"
+              )}
+            >
+              <Printer className="size-3.5" />
+              Пълен пакет
+            </Button>
+
             {!activeReport.id.startsWith("new_") && (
               <Button
                 type="button"
@@ -505,6 +616,50 @@ export default function SubsidiesReport({
             )}
           </div>
         </div>
+
+        {/* Бързо превключване между субсидии (ММС, Община и др.) */}
+        {reports.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-zinc-100 pt-3 dark:border-zinc-800">
+            <span className="text-[11px] font-medium text-zinc-500 mr-1">
+              Субсидии за {selectedYear} г.:
+            </span>
+            {reports.map((rep) => {
+              const isCurrent = rep.id === activeReport.id;
+              return (
+                <button
+                  key={rep.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveReport(rep);
+                    setSuggestions([]);
+                  }}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-xl border px-3 py-1 text-xs font-semibold transition-all",
+                    isCurrent
+                      ? "border-indigo-600 bg-indigo-600 text-white shadow-xs"
+                      : "border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300"
+                  )}
+                >
+                  <span>{rep.title}</span>
+                  <span className="opacity-80">
+                    ({Number(rep.totalAmountEUR || 0).toFixed(0)} €)
+                  </span>
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={() => {
+                setActiveReport(createEmptyReport(selectedYear, siteId));
+                setSuggestions([]);
+              }}
+              className="inline-flex items-center gap-1 rounded-xl border border-dashed border-zinc-300 px-3 py-1 text-xs font-medium text-zinc-600 hover:border-indigo-400 hover:text-indigo-600 dark:border-zinc-700 dark:text-zinc-400"
+            >
+              <Plus className="size-3" />
+              Добави субсидия
+            </button>
+          </div>
+        )}
 
         {/* Основни параметри на субсидията */}
         <div className="mt-4 grid grid-cols-1 gap-3 border-t border-zinc-100 pt-4 sm:grid-cols-3 dark:border-zinc-800">
@@ -629,15 +784,63 @@ export default function SubsidiesReport({
         </BentoCard>
       </div>
 
+      {/* Банер при занулена субсидия */}
+      {isExactZero && totals.subsidy > 0 && (
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-2xl border border-emerald-300 bg-emerald-50/90 px-5 py-4 text-xs text-emerald-950 shadow-xs dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-100">
+          <div className="flex items-start gap-3">
+            <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+            <div>
+              <p className="text-sm font-bold">
+                Субсидията е напълно занулена (0.00 €)!
+              </p>
+              <p className="mt-0.5 text-xs text-emerald-800 dark:text-emerald-300">
+                Всички средства са покрити с фактури и командировки. Можете да
+                принтирате пълния пакет документи (МТО, заплати, наеми, нощувки,
+                гориво и пътни листове).
+              </p>
+            </div>
+          </div>
+          <Button
+            type="button"
+            onClick={() => setIsPrintPackageOpen(true)}
+            className="h-10 shrink-0 gap-2 bg-emerald-600 px-4 text-xs font-bold text-white hover:bg-emerald-700"
+          >
+            <Printer className="size-4" />
+            Принтирай пълен пакет
+          </Button>
+        </div>
+      )}
+
       {/* 3. Външни разходи (извън клубната система) */}
       <BentoCard className="p-5 rounded-2xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-        <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-          1. Разходи извън системата (Наем, МТО, Заплати и др.)
-        </h3>
-        <p className="mt-0.5 text-xs text-zinc-500">
-          Тези разходи се приспадат директно от субсидията, за да се изчисли
-          точният остатък за отчитане чрез командировки.
-        </p>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              1. Разходи и фактури по субсидията (Наем, МТО, Заплати и др.)
+            </h3>
+            <p className="mt-0.5 text-xs text-zinc-500">
+              Въведете директно или изберете фактури от годишния склад — те се
+              приспадат от субсидията до точния остатък за командировки.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setIsInvoicePickerOpen(true)}
+              className="h-9 gap-1.5 border-indigo-200 bg-indigo-50/70 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-300"
+            >
+              <Receipt className="size-3.5" />
+              Избери от Склада с фактури ({warehouseInvoices.length})
+            </Button>
+            <Link href="/accounting/invoices">
+              <Button variant="ghost" size="sm" className="h-9 text-xs">
+                Отвори склада →
+              </Button>
+            </Link>
+          </div>
+        </div>
 
         <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-12">
           <div className="sm:col-span-3">
@@ -719,10 +922,27 @@ export default function SubsidiesReport({
                   )}
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <span className="font-bold text-zinc-900 dark:text-zinc-100">
+                <div className="flex items-center gap-2">
+                  <span className="font-bold text-zinc-900 dark:text-zinc-100 mr-1">
                     {Number(item.amountEUR).toFixed(2)} €
                   </span>
+                  {item.attachmentUrl && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      onClick={() =>
+                        setPreviewDoc({
+                          name: item.attachmentName || item.description,
+                          url: item.attachmentUrl!,
+                        })
+                      }
+                      className="size-7 text-indigo-600 hover:bg-indigo-50"
+                      title="Преглед на фактурата"
+                    >
+                      <Eye className="size-3.5" />
+                    </Button>
+                  )}
                   <Button
                     type="button"
                     variant="ghost"
@@ -855,18 +1075,21 @@ export default function SubsidiesReport({
                 <label
                   key={trip.id}
                   className={cn(
-                    "flex cursor-pointer flex-col sm:flex-row sm:items-center justify-between gap-2 px-3.5 py-2.5 text-xs transition-colors",
-                    isSelected
-                      ? "bg-indigo-50/70 dark:bg-indigo-950/30"
-                      : "hover:bg-zinc-50 dark:hover:bg-zinc-800/40"
+                    "flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3.5 py-2.5 text-xs transition-colors",
+                    usedInOther
+                      ? "cursor-not-allowed opacity-60 bg-zinc-50/70 dark:bg-zinc-900/50"
+                      : isSelected
+                        ? "cursor-pointer bg-indigo-50/70 dark:bg-indigo-950/30"
+                        : "cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-800/40"
                   )}
                 >
                   <div className="flex items-start gap-3 min-w-0">
                     <input
                       type="checkbox"
                       checked={isSelected}
+                      disabled={Boolean(usedInOther)}
                       onChange={() => handleToggleTrip(trip.id)}
-                      className="mt-0.5 size-4 rounded border-zinc-300 text-indigo-600"
+                      className="mt-0.5 size-4 rounded border-zinc-300 text-indigo-600 disabled:opacity-50"
                     />
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
@@ -1097,6 +1320,190 @@ export default function SubsidiesReport({
           </div>
         </div>
       </div>
+
+      {/* Диалог за избор на фактура от годишния склад */}
+      <Dialog
+        open={isInvoicePickerOpen}
+        onOpenChange={(open) => !open && setIsInvoicePickerOpen(false)}
+      >
+        <DialogContent className="flex max-h-[88vh] w-[calc(100%-1.25rem)] sm:max-w-3xl flex-col gap-0 overflow-hidden rounded-2xl p-0">
+          <DialogHeader className="border-b border-zinc-100 bg-zinc-50/80 px-5 py-4 dark:border-zinc-800 dark:bg-zinc-900/60">
+            <DialogTitle className="flex items-center gap-2 text-base font-bold">
+              <Receipt className="size-4 text-indigo-600" />
+              Склад за фактури ({selectedYear} г.)
+            </DialogTitle>
+            <DialogDescription className="text-xs">
+              Изберете фактура (ръчно качена или от командировка) и посочете по
+              коя точка от субсидията да се отчете.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center p-4 border-b border-zinc-100 dark:border-zinc-800">
+            <div className="relative flex-1">
+              <Search className="absolute top-2.5 left-3 size-4 text-zinc-400" />
+              <Input
+                value={invoiceSearch}
+                onChange={(e) => setInvoiceSearch(e.target.value)}
+                placeholder="Търси по описание, доставчик, № фактура или командировка..."
+                className="h-9 pl-9 text-xs"
+              />
+            </div>
+            <label className="flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-300 cursor-pointer shrink-0">
+              <input
+                type="checkbox"
+                checked={showOnlyFreeInvoices}
+                onChange={(e) => setShowOnlyFreeInvoices(e.target.checked)}
+                className="rounded border-zinc-300"
+              />
+              <span>Само свободни (неотчетени)</span>
+            </label>
+          </div>
+
+          <div className="flex-1 overflow-y-auto p-4 space-y-2">
+            {warehouseInvoices
+              .filter((inv) => {
+                const usedElsewhere = inv.allocations.some(
+                  (a) => a.subsidyId !== activeReport.id
+                );
+                if (showOnlyFreeInvoices && usedElsewhere) return false;
+                const q = invoiceSearch.trim().toLowerCase();
+                if (!q) return true;
+                return (
+                  inv.description.toLowerCase().includes(q) ||
+                  (inv.supplierName || "").toLowerCase().includes(q) ||
+                  (inv.documentNumber || "").toLowerCase().includes(q) ||
+                  (inv.tripTitle || "").toLowerCase().includes(q)
+                );
+              })
+              .map((inv) => {
+                const isAddedHere = (activeReport.externalExpenses || []).some(
+                  (e) => e.invoiceId === inv.id
+                );
+                const otherAllocation = inv.allocations.find(
+                  (a) => a.subsidyId !== activeReport.id
+                );
+                const selectedCat =
+                  pickerPointMap[inv.id] ||
+                  mapInvoiceCatToSubsidyCat(inv.category);
+
+                return (
+                  <div
+                    key={inv.id}
+                    className="flex flex-col gap-2 rounded-xl border border-zinc-200/80 p-3 text-xs sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800"
+                  >
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <Badge variant="outline" className="text-[10px]">
+                          {inv.source === "trip"
+                            ? `Ком. № ${inv.tripOrderNumber || "—"}`
+                            : "Ръчна"}
+                        </Badge>
+                        <Badge variant="outline" className="text-[10px]">
+                          {INVOICE_CATEGORY_LABELS[inv.category]}
+                        </Badge>
+                        <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                          {inv.description}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-zinc-500">
+                        Док. № {inv.documentNumber || "—"} ·{" "}
+                        {inv.documentDate
+                          ? inv.documentDate.split("T")[0]
+                          : "—"}{" "}
+                        · <strong>{inv.amountEUR.toFixed(2)} €</strong>
+                      </p>
+                      {inv.allocations.length > 0 && (
+                        <div className="flex flex-wrap gap-1">
+                          {inv.allocations.map((al, i) => (
+                            <Badge
+                              key={i}
+                              className="bg-amber-100 text-amber-800 border-amber-300 text-[9px]"
+                            >
+                              Отчетена в: {al.subsidyTitle} ({al.subsidyPoint})
+                            </Badge>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      {inv.attachmentUrl && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          onClick={() =>
+                            setPreviewDoc({
+                              name: inv.attachmentName || inv.description,
+                              url: inv.attachmentUrl!,
+                            })
+                          }
+                          className="size-8 text-indigo-600"
+                          title="Преглед"
+                        >
+                          <Eye className="size-3.5" />
+                        </Button>
+                      )}
+                      <Select
+                        value={selectedCat}
+                        onValueChange={(v) =>
+                          setPickerPointMap((prev) => ({
+                            ...prev,
+                            [inv.id]: v as SubsidyExternalCategory,
+                          }))
+                        }
+                      >
+                        <SelectTrigger className="h-8 w-36 text-[11px]">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {Object.entries(SUBSIDY_CATEGORY_LABELS).map(
+                            ([k, label]) => (
+                              <SelectItem key={k} value={k}>
+                                т. {label}
+                              </SelectItem>
+                            )
+                          )}
+                        </SelectContent>
+                      </Select>
+                      <Button
+                        type="button"
+                        size="sm"
+                        disabled={isAddedHere || Boolean(otherAllocation)}
+                        onClick={() => handlePickInvoice(inv)}
+                        className="h-8 text-[11px]"
+                      >
+                        {isAddedHere
+                          ? "Добавена"
+                          : otherAllocation
+                            ? "Отчетена в друга"
+                            : "+ Отчети"}
+                      </Button>
+                    </div>
+                  </div>
+                );
+              })}
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {previewDoc && (
+        <DocumentViewerDialog
+          isOpen={!!previewDoc}
+          onClose={() => setPreviewDoc(null)}
+          documentUrl={previewDoc.url}
+          documentName={previewDoc.name}
+          documentType={detectStandingDocType(previewDoc.name)}
+        />
+      )}
+
+      <SubsidyPrintPackageDialog
+        isOpen={isPrintPackageOpen}
+        onClose={() => setIsPrintPackageOpen(false)}
+        report={activeReport}
+        selectedTrips={totals.selectedTripsList}
+        totals={totals}
+      />
     </div>
   );
 }

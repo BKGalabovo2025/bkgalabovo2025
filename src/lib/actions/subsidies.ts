@@ -7,7 +7,14 @@ import {
   round2,
 } from "@/app/(protected)/accounting/accounting-trip-helpers";
 import { ensureAdmin } from "@/lib/auth-utils";
-import { getTripOrderNumber } from "@/lib/business-trip-numbers";
+import {
+  getTripDecisionNumber,
+  getTripFuelNumber,
+  getTripOrderNumber,
+  getTripProtocolNumber,
+  getTripReportNumber,
+  getTripStatementNumber,
+} from "@/lib/business-trip-numbers";
 import { getAdminDb } from "@/lib/firebase-admin";
 import type { BusinessTrip, TripExpense } from "@/types/business-trip.types";
 import type { SubsidyReport, SubsidyTripOption } from "@/types/subsidy.types";
@@ -73,6 +80,11 @@ export async function getSubsidyWorkspaceAction(
       trips.push({
         id: d.id,
         orderNumber: getTripOrderNumber(trip) || "—",
+        decisionNumber: getTripDecisionNumber(trip),
+        protocolNumber: getTripProtocolNumber(trip),
+        statementNumber: getTripStatementNumber(trip),
+        fuelNumber: getTripFuelNumber(trip),
+        reportNumber: getTripReportNumber(trip),
         title: trip.title || "Командировка",
         destination: trip.destination || "—",
         startDate: trip.startDate || "",
@@ -83,6 +95,16 @@ export async function getSubsidyWorkspaceAction(
         entryTotal: round2(calc.entryTotal),
         otherTotal: round2(calc.otherTotal),
         totalEUR: round2(calc.rowTotal),
+        expenses: tripExps.map((e) => ({
+          id: e.id || "",
+          expenseType: e.expenseType,
+          ...(e.documentNumber ? { documentNumber: e.documentNumber } : {}),
+          ...(e.documentDate ? { documentDate: e.documentDate } : {}),
+          ...(e.supplierName ? { supplierName: e.supplierName } : {}),
+          amountEUR: round2(Number(e.amountEUR) || 0),
+          ...(e.attachmentUrl ? { attachmentUrl: e.attachmentUrl } : {}),
+          ...(e.attachmentName ? { attachmentName: e.attachmentName } : {}),
+        })),
       });
     });
 
@@ -110,19 +132,67 @@ export async function saveSubsidyReportAction(
     await ensureAdmin();
     const adminDb = getAdminDb();
     const now = new Date().toISOString();
+    const cleanSiteId = report.siteId || "bkgalabovo";
+    const cleanYear = Number(report.year) || 2026;
+    const incomingExpenses = Array.isArray(report.externalExpenses)
+      ? report.externalExpenses
+      : [];
+    const incomingTripIds = Array.isArray(report.selectedTripIds)
+      ? report.selectedTripIds
+      : [];
+
+    // Сървърна защита от дублиране на фактури и командировки между различни субсидии (ММС, Община и др.)
+    const incomingInvoiceIds = new Set(
+      incomingExpenses
+        .map((e) => e.invoiceId)
+        .filter((id): id is string => Boolean(id))
+    );
+    const incomingTripIdSet = new Set(incomingTripIds);
+
+    if (incomingInvoiceIds.size > 0 || incomingTripIdSet.size > 0) {
+      const existingSnap = await adminDb
+        .collection("subsidy_reports")
+        .where("siteId", "==", cleanSiteId)
+        .limit(100)
+        .get();
+
+      for (const docSnap of existingSnap.docs) {
+        if (docSnap.id === report.id) continue;
+        const other = docSnap.data() as Partial<SubsidyReport>;
+        if (Number(other.year) !== cleanYear) continue;
+
+        for (const otherExp of other.externalExpenses || []) {
+          if (
+            otherExp.invoiceId &&
+            incomingInvoiceIds.has(otherExp.invoiceId)
+          ) {
+            return {
+              success: false,
+              error: `Фактурата "${otherExp.description}" вече е отчетена в субсидия "${other.title || docSnap.id}" (${otherExp.subsidyPoint || "—"}). Не се допуска дублиране.`,
+            };
+          }
+        }
+
+        for (const otherTid of other.selectedTripIds || []) {
+          if (incomingTripIdSet.has(otherTid)) {
+            return {
+              success: false,
+              error: `Една от избраните командировки вече е отчетена в субсидия "${other.title || docSnap.id}". Не се допуска дублиране.`,
+            };
+          }
+        }
+      }
+    }
+
     const cleanPayload = JSON.parse(
       JSON.stringify({
-        siteId: report.siteId || "bkgalabovo",
-        year: Number(report.year) || 2026,
+        siteId: cleanSiteId,
+        year: cleanYear,
         title: report.title || "Отчет по субсидия",
         grantor: report.grantor || "Община Гълъбово",
         totalAmountEUR: Number(report.totalAmountEUR) || 0,
-        externalExpenses: Array.isArray(report.externalExpenses)
-          ? report.externalExpenses
-          : [],
-        selectedTripIds: Array.isArray(report.selectedTripIds)
-          ? report.selectedTripIds
-          : [],
+        externalExpenses: incomingExpenses,
+        selectedTripIds: incomingTripIds,
         notes: report.notes || "",
         createdAt: report.createdAt || now,
         updatedAt: now,
