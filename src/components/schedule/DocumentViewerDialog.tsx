@@ -964,6 +964,20 @@ export const DocumentViewerDialog: React.FC<DocumentViewerDialogProps> = ({
 }) => {
   if (!documentUrl) return null;
 
+  // Нормализираме /api/upload URL адреси към текущия origin (напр. при преглед на localhost)
+  const resolvedDocumentUrl = (() => {
+    const idx = documentUrl.indexOf("/api/upload");
+    if (
+      idx !== -1 &&
+      (documentUrl.startsWith("https://bkgalabovo2025.vercel.app/api/upload") ||
+        documentUrl.startsWith("http://localhost:") ||
+        documentUrl.startsWith("http://127.0.0.1:"))
+    ) {
+      return documentUrl.slice(idx);
+    }
+    return documentUrl;
+  })();
+
   const {
     isGoogleDrive,
     googleDrivePreviewUrl,
@@ -977,7 +991,7 @@ export const DocumentViewerDialog: React.FC<DocumentViewerDialogProps> = ({
     effectiveType,
     officeViewerUrl,
     googleViewerUrl,
-  } = parseDocumentViewerData(documentUrl, documentName, documentType);
+  } = parseDocumentViewerData(resolvedDocumentUrl, documentName, documentType);
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -1072,7 +1086,7 @@ export const DocumentViewerDialog: React.FC<DocumentViewerDialogProps> = ({
             isImage={isImage}
             isGoogleDrive={isGoogleDrive}
             googleDrivePreviewUrl={googleDrivePreviewUrl}
-            documentUrl={documentUrl}
+            documentUrl={resolvedDocumentUrl}
             documentName={documentName}
             documentType={effectiveType}
             officeViewerUrl={officeViewerUrl}

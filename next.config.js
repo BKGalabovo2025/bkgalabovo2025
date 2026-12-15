@@ -174,6 +174,16 @@ const nextConfig = {
         ],
       },
       {
+        // Позволяваме вграждане на PDF/документи от /api/upload в собствения iframe преглед
+        source: "/api/upload",
+        headers: [
+          {
+            key: "X-Frame-Options",
+            value: "SAMEORIGIN",
+          },
+        ],
+      },
+      {
         // Агресивно кеширане на всички статични медийни файлове и шрифтове в браузъра и CDN
         source:
           "/:all*(svg|jpg|jpeg|png|webp|avif|ico|woff|woff2|ttf|mp3|wav|ogg)",

@@ -32,6 +32,7 @@ describe("accounting sections", () => {
       "all",
       "non-commercial",
       "commercial",
+      "invoices",
     ]);
 
     for (const section of ACCOUNTING_SECTIONS) {
