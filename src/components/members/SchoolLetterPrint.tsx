@@ -176,7 +176,7 @@ export const SchoolLetterPrint = ({
       .then((res) => {
         if (!active || !res.success || !Array.isArray(res.events)) return;
         const rawEvents = (res.events as ScheduleEvent[]).filter(
-          (ev) => !ev.isCancelled
+          (ev) => !ev.isCancelled && !ev.clubNotParticipating
         );
 
         const isMemberParticipant = (ev: ScheduleEvent) =>

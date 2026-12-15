@@ -90,6 +90,7 @@ export default async function SchedulePage() {
         (isTournament ? "competition" : "training")) as string,
       isTournament,
       isCancelled: !!data.isCancelled,
+      clubNotParticipating: !!data.clubNotParticipating,
       description: data.description || "",
       location: data.location || 'Спортна зала „Енергетик"',
       tournamentUrl: data.tournamentUrl || null,

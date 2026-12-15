@@ -48,6 +48,7 @@ interface PublicEventSlot {
   type?: string;
   isTournament?: boolean;
   isCancelled?: boolean;
+  clubNotParticipating?: boolean;
   description?: string;
   location?: string;
   tournamentUrl?: string | null;
@@ -264,6 +265,12 @@ export function PublicEventCard({
                   Отменена
                 </span>
               )}
+
+              {!event.isCancelled && event.clubNotParticipating && (
+                <span className="rounded-md border border-amber-400 bg-amber-100 px-2.5 py-1 text-[10px] font-bold tracking-widest text-amber-950 uppercase dark:border-amber-500/30 dark:bg-amber-500/20 dark:text-amber-300">
+                  Клубът не участва
+                </span>
+              )}
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-4">
               <span
@@ -382,7 +389,7 @@ export function PublicEventCard({
             </button>
           )}
 
-          {!event.isCancelled && (
+          {!event.isCancelled && !event.clubNotParticipating && (
             <button
               type="button"
               onClick={() => {

@@ -338,7 +338,20 @@ export default function ScheduleClient({
     eventId: string,
     currentStatus: boolean
   ) => {
-    await updateEvent(eventId, { isCancelled: !currentStatus });
+    await updateEvent(eventId, {
+      isCancelled: !currentStatus,
+      ...(!currentStatus ? { clubNotParticipating: false } : {}),
+    });
+  };
+
+  const handleToggleNotParticipating = async (
+    eventId: string,
+    currentStatus: boolean
+  ) => {
+    await updateEvent(eventId, {
+      clubNotParticipating: !currentStatus,
+      ...(!currentStatus ? { isCancelled: false } : {}),
+    });
   };
 
   const handleUpdateAttendees = async (
@@ -548,6 +561,7 @@ export default function ScheduleClient({
               setTripsDialogOpen(true);
             }}
             onToggleCancel={handleToggleCancel}
+            onToggleNotParticipating={handleToggleNotParticipating}
             triggerPrint={triggerPrint}
             currentPage={currentPage}
             setCurrentPage={setCurrentPage}
@@ -576,6 +590,7 @@ export default function ScheduleClient({
               setTripsDialogOpen(true);
             }}
             onToggleCancel={handleToggleCancel}
+            onToggleNotParticipating={handleToggleNotParticipating}
             triggerPrint={triggerPrint}
             currentPage={currentPage}
             setCurrentPage={setCurrentPage}
@@ -605,6 +620,7 @@ export default function ScheduleClient({
               setTripsDialogOpen(true);
             }}
             onToggleCancel={handleToggleCancel}
+            onToggleNotParticipating={handleToggleNotParticipating}
             triggerPrint={triggerPrint}
             currentPage={currentPage}
             setCurrentPage={setCurrentPage}
@@ -1007,6 +1023,7 @@ interface EventsListProps {
   openAttendeesDialog: (event: ScheduleEvent) => void;
   onManageTrips: (event: ScheduleEvent) => void;
   onToggleCancel: (eventId: string, currentStatus: boolean) => void;
+  onToggleNotParticipating: (eventId: string, currentStatus: boolean) => void;
   triggerPrint: (event: ScheduleEvent) => void;
   currentPage: number;
   setCurrentPage: React.Dispatch<React.SetStateAction<number>>;
@@ -1025,6 +1042,7 @@ function EventsList({
   openAttendeesDialog,
   onManageTrips,
   onToggleCancel,
+  onToggleNotParticipating,
   triggerPrint,
   currentPage,
   setCurrentPage,
@@ -1076,6 +1094,7 @@ function EventsList({
                   onManageAttendees={openAttendeesDialog}
                   onManageTrips={onManageTrips}
                   onToggleCancel={onToggleCancel}
+                  onToggleNotParticipating={onToggleNotParticipating}
                   onPrint={triggerPrint}
                 />
               ))}

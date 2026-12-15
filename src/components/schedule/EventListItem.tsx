@@ -16,7 +16,9 @@ import {
   Tag,
   Trash2,
   Trophy,
+  UserCheck,
   Users,
+  UserX,
 } from "lucide-react";
 import Link from "next/link";
 import React, { useEffect, useMemo, useState } from "react";
@@ -51,6 +53,7 @@ interface EventListItemProps {
   onManageAttendees: (event: ScheduleEvent) => void;
   onPrint: (event: ScheduleEvent) => void;
   onToggleCancel: (eventId: string, currentStatus: boolean) => void;
+  onToggleNotParticipating?: (eventId: string, currentStatus: boolean) => void;
   onManageTrips?: (event: ScheduleEvent) => void;
   membersMap?: Record<string, Member>;
 }
@@ -112,6 +115,7 @@ export const EventListItem = React.memo<EventListItemProps>(
     onManageAttendees,
     onPrint,
     onToggleCancel,
+    onToggleNotParticipating,
     onManageTrips,
     membersMap,
   }) => {
@@ -245,6 +249,9 @@ export const EventListItem = React.memo<EventListItemProps>(
     if (event.isCancelled) {
       cardClasses =
         "bg-rose-50/30 dark:bg-rose-950/20 border-rose-100 dark:border-rose-900/30 opacity-80";
+    } else if (event.clubNotParticipating) {
+      cardClasses =
+        "bg-amber-50/30 dark:bg-amber-950/15 border-amber-200/80 dark:border-amber-900/30 opacity-90";
     } else if (formattedDates.isCurrent) {
       cardClasses =
         "bg-white dark:bg-zinc-950 border-zinc-950 dark:border-white ring-1 ring-zinc-950 dark:ring-white";
@@ -260,7 +267,9 @@ export const EventListItem = React.memo<EventListItemProps>(
               className={`h-14 w-1.5 rounded-full ${
                 event.isCancelled
                   ? "bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.6)]"
-                  : color
+                  : event.clubNotParticipating
+                    ? "bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.5)]"
+                    : color
               } hidden opacity-40 transition-opacity group-hover:opacity-100 sm:block`}
             ></div>
             <div className="grow space-y-3">
@@ -345,6 +354,18 @@ export const EventListItem = React.memo<EventListItemProps>(
                     />
                     <span className="text-[10px] font-bold tracking-widest text-rose-600 uppercase dark:text-rose-400">
                       Отменена
+                    </span>
+                  </div>
+                )}
+                {!event.isCancelled && event.clubNotParticipating && (
+                  <div className="flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 dark:border-amber-800/40 dark:bg-amber-900/20">
+                    <UserX
+                      size={12}
+                      strokeWidth={2}
+                      className="text-amber-700 dark:text-amber-400"
+                    />
+                    <span className="text-[10px] font-bold tracking-widest text-amber-700 uppercase dark:text-amber-400">
+                      Клубът не участва
                     </span>
                   </div>
                 )}
@@ -644,6 +665,48 @@ export const EventListItem = React.memo<EventListItemProps>(
                     </TooltipContent>
                   </Tooltip>
                 )}
+
+              {onToggleNotParticipating && event.type !== "training" && (
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="group/btn size-12 rounded-2xl transition-all hover:bg-amber-50 dark:hover:bg-amber-900/20"
+                      onClick={() =>
+                        onToggleNotParticipating(
+                          event.id,
+                          !!event.clubNotParticipating
+                        )
+                      }
+                      aria-label={
+                        event.clubNotParticipating
+                          ? `Отбележи участие за ${event.title}`
+                          : `Клубът не участва в ${event.title}`
+                      }
+                    >
+                      {event.clubNotParticipating ? (
+                        <UserCheck
+                          className="size-5 text-amber-500 transition-colors group-hover/btn:text-amber-700"
+                          strokeWidth={1.5}
+                        />
+                      ) : (
+                        <UserX
+                          className="size-5 text-amber-500 transition-colors group-hover/btn:text-amber-700"
+                          strokeWidth={1.5}
+                        />
+                      )}
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent className="rounded-xl border-amber-100 bg-white px-4 py-2 text-amber-700 dark:border-amber-900/30 dark:bg-zinc-950 dark:text-amber-400">
+                    <p className="text-[10px] font-bold tracking-widest uppercase">
+                      {event.clubNotParticipating
+                        ? "Клубът участва"
+                        : "Не участваме"}
+                    </p>
+                  </TooltipContent>
+                </Tooltip>
+              )}
 
               <Tooltip>
                 <TooltipTrigger asChild>

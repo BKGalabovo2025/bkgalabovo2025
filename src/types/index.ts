@@ -232,6 +232,8 @@ export type ScheduleEvent = {
   tournamentId?: string | null;
   maxAttendees?: number;
   isCancelled?: boolean;
+  /** True when the event itself takes place, but the club does not participate */
+  clubNotParticipating?: boolean;
 
   // Attachment fields (e.g. tournament regulations, schedules, documents)
   attachmentUrl?: string | null;

@@ -82,6 +82,7 @@ export const docToScheduleEvent = (
       ? data.attendeeMemberIds
       : [],
     isCancelled: !!data.isCancelled,
+    clubNotParticipating: !!data.clubNotParticipating,
     totalCampPrice: data.totalCampPrice,
     campInsurancePrice: data.campInsurancePrice,
     campSessions: Array.isArray(data.campSessions) ? data.campSessions : [],
