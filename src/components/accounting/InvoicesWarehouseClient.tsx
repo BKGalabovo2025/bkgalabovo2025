@@ -487,12 +487,17 @@ export default function InvoicesWarehouseClient({
           className="grid grid-cols-1 gap-3 sm:grid-cols-12"
         >
           <div className="sm:col-span-3 space-y-1">
-            <Label className="text-[11px] text-zinc-500">Вид документ</Label>
+            <Label
+              htmlFor="inv-document-kind"
+              className="text-[11px] text-zinc-500"
+            >
+              Вид документ
+            </Label>
             <Select
               value={documentKind}
               onValueChange={(v) => setDocumentKind(v as DocumentKind)}
             >
-              <SelectTrigger className="h-9 text-xs">
+              <SelectTrigger id="inv-document-kind" className="h-9 text-xs">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -506,12 +511,14 @@ export default function InvoicesWarehouseClient({
           </div>
 
           <div className="sm:col-span-3 space-y-1">
-            <Label className="text-[11px] text-zinc-500">Категория</Label>
+            <Label htmlFor="inv-category" className="text-[11px] text-zinc-500">
+              Категория
+            </Label>
             <Select
               value={category}
               onValueChange={(v) => setCategory(v as InvoiceCategory)}
             >
-              <SelectTrigger className="h-9 text-xs">
+              <SelectTrigger id="inv-category" className="h-9 text-xs">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -525,10 +532,15 @@ export default function InvoicesWarehouseClient({
           </div>
 
           <div className="sm:col-span-4 space-y-1">
-            <Label className="text-[11px] text-zinc-500">
+            <Label
+              htmlFor="inv-description"
+              className="text-[11px] text-zinc-500"
+            >
               Описание (напр. Пера Yonex AS-30)
             </Label>
             <Input
+              id="inv-description"
+              name="description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Описание на разхода..."
@@ -537,8 +549,12 @@ export default function InvoicesWarehouseClient({
           </div>
 
           <div className="sm:col-span-2 space-y-1">
-            <Label className="text-[11px] text-zinc-500">Доставчик</Label>
+            <Label htmlFor="inv-supplier" className="text-[11px] text-zinc-500">
+              Доставчик
+            </Label>
             <Input
+              id="inv-supplier"
+              name="supplierName"
               value={supplierName}
               onChange={(e) => setSupplierName(e.target.value)}
               placeholder="Фирма / Доставчик"
@@ -547,10 +563,15 @@ export default function InvoicesWarehouseClient({
           </div>
 
           <div className="sm:col-span-2 space-y-1">
-            <Label className="text-[11px] font-semibold text-indigo-700 dark:text-indigo-400">
+            <Label
+              htmlFor="inv-amount-eur"
+              className="text-[11px] font-semibold text-indigo-700 dark:text-indigo-400"
+            >
               Сума (EUR)
             </Label>
             <Input
+              id="inv-amount-eur"
+              name="amountEUR"
               type="number"
               step="0.01"
               min="0"
@@ -563,8 +584,15 @@ export default function InvoicesWarehouseClient({
           </div>
 
           <div className="sm:col-span-3 space-y-1">
-            <Label className="text-[11px] text-zinc-500">№ Фактура / Бон</Label>
+            <Label
+              htmlFor="inv-document-number"
+              className="text-[11px] text-zinc-500"
+            >
+              № Фактура / Бон
+            </Label>
             <Input
+              id="inv-document-number"
+              name="documentNumber"
               value={documentNumber}
               onChange={(e) => setDocumentNumber(e.target.value)}
               placeholder="напр. 0000123456"
@@ -573,8 +601,15 @@ export default function InvoicesWarehouseClient({
           </div>
 
           <div className="sm:col-span-3 space-y-1">
-            <Label className="text-[11px] text-zinc-500">Дата</Label>
+            <Label
+              htmlFor="inv-document-date"
+              className="text-[11px] text-zinc-500"
+            >
+              Дата
+            </Label>
             <Input
+              id="inv-document-date"
+              name="documentDate"
               type="date"
               value={documentDate}
               onChange={(e) => setDocumentDate(e.target.value)}
@@ -583,10 +618,15 @@ export default function InvoicesWarehouseClient({
           </div>
 
           <div className="sm:col-span-4 space-y-1">
-            <Label className="text-[11px] text-zinc-500">
+            <Label
+              htmlFor="inv-file-upload"
+              className="text-[11px] text-zinc-500"
+            >
               Файл на фактура (PDF / Снимка)
             </Label>
             <input
+              id="inv-file-upload"
+              name="invoiceFile"
               ref={fileInputRef}
               type="file"
               accept=".pdf,.png,.jpg,.jpeg,.webp"
@@ -638,6 +678,9 @@ export default function InvoicesWarehouseClient({
           <div className="relative flex-1 max-w-sm">
             <Search className="absolute top-2.5 left-3 size-4 text-zinc-400" />
             <Input
+              id="inv-search-query"
+              name="invoiceSearch"
+              aria-label="Търси фактури"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Търси по описание, доставчик, № фактура..."

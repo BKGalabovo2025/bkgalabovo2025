@@ -418,8 +418,12 @@ export default function SubsidiesReport({
       setActiveReport(reports[0] || createEmptyReport(selectedYear, siteId));
       return;
     }
-    const res = await deleteSubsidyReportAction(activeReport.id);
+    const deletedId = activeReport.id;
+    const res = await deleteSubsidyReportAction(deletedId);
     if (res.success) {
+      const remaining = reports.filter((r) => r.id !== deletedId);
+      setReports(remaining);
+      setActiveReport(remaining[0] || createEmptyReport(selectedYear, siteId));
       toast.success("Отчетът за субсидията е изтрит.");
       await loadWorkspace(selectedYear);
     } else {
@@ -687,10 +691,15 @@ export default function SubsidiesReport({
         {/* Основни параметри на субсидията */}
         <div className="mt-4 grid grid-cols-1 gap-3 border-t border-zinc-100 pt-4 sm:grid-cols-3 dark:border-zinc-800">
           <div className="space-y-1">
-            <Label className="text-[11px] text-zinc-500">
+            <Label
+              htmlFor="subsidy-title"
+              className="text-[11px] text-zinc-500"
+            >
               Наименование на отчета
             </Label>
             <Input
+              id="subsidy-title"
+              name="subsidyTitle"
               value={activeReport.title}
               onChange={(e) =>
                 setActiveReport((p) => ({ ...p, title: e.target.value }))
@@ -700,10 +709,15 @@ export default function SubsidiesReport({
             />
           </div>
           <div className="space-y-1">
-            <Label className="text-[11px] text-zinc-500">
+            <Label
+              htmlFor="subsidy-grantor"
+              className="text-[11px] text-zinc-500"
+            >
               Финансиращ орган (Община / Министерство)
             </Label>
             <Input
+              id="subsidy-grantor"
+              name="subsidyGrantor"
               value={activeReport.grantor}
               onChange={(e) =>
                 setActiveReport((p) => ({ ...p, grantor: e.target.value }))
@@ -713,10 +727,15 @@ export default function SubsidiesReport({
             />
           </div>
           <div className="space-y-1">
-            <Label className="text-[11px] font-semibold text-indigo-700 dark:text-indigo-400">
+            <Label
+              htmlFor="subsidy-total-eur"
+              className="text-[11px] font-semibold text-indigo-700 dark:text-indigo-400"
+            >
               Получена субсидия (EUR)
             </Label>
             <Input
+              id="subsidy-total-eur"
+              name="subsidyTotalAmountEUR"
               type="number"
               step="0.01"
               min="0"
@@ -900,6 +919,9 @@ export default function SubsidiesReport({
           </div>
           <div className="sm:col-span-3">
             <Input
+              id="subsidy-new-expense-description"
+              name="newExpenseDescription"
+              aria-label="Описание на разход"
               value={newDescription}
               onChange={(e) => setNewDescription(e.target.value)}
               placeholder="Описание (напр. Наем зала / Пера)"
@@ -908,6 +930,9 @@ export default function SubsidiesReport({
           </div>
           <div className="sm:col-span-2">
             <Input
+              id="subsidy-new-expense-amount"
+              name="newExpenseAmount"
+              aria-label="Сума в евро"
               type="number"
               step="0.01"
               min="0"
@@ -919,6 +944,9 @@ export default function SubsidiesReport({
           </div>
           <div className="sm:col-span-1">
             <Input
+              id="subsidy-new-expense-doc"
+              name="newExpenseDocNumber"
+              aria-label="Номер на документ"
               value={newDocNumber}
               onChange={(e) => setNewDocNumber(e.target.value)}
               placeholder="№ док."
@@ -987,10 +1015,15 @@ export default function SubsidiesReport({
                 {capSettings.enabled && isEditingCaps && (
                   <div className="grid grid-cols-2 gap-2 rounded-xl border border-indigo-200/80 bg-indigo-50/40 p-3 sm:grid-cols-4 dark:border-indigo-900/50 dark:bg-indigo-950/20">
                     <div className="space-y-1">
-                      <Label className="text-[10px] text-zinc-500">
+                      <Label
+                        htmlFor="cap-recovery-percent"
+                        className="text-[10px] text-zinc-500"
+                      >
                         т. 4.1.6 Възстановяване (%)
                       </Label>
                       <Input
+                        id="cap-recovery-percent"
+                        name="recoveryMaxPercent"
                         type="number"
                         min="0"
                         max="100"
@@ -1005,10 +1038,15 @@ export default function SubsidiesReport({
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-[10px] text-zinc-500">
+                      <Label
+                        htmlFor="cap-mto-percent"
+                        className="text-[10px] text-zinc-500"
+                      >
                         т. 4.4 МТО (%)
                       </Label>
                       <Input
+                        id="cap-mto-percent"
+                        name="mtoMaxPercent"
                         type="number"
                         min="0"
                         max="100"
@@ -1023,10 +1061,15 @@ export default function SubsidiesReport({
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-[10px] text-zinc-500">
+                      <Label
+                        htmlFor="cap-salary-percent"
+                        className="text-[10px] text-zinc-500"
+                      >
                         т. 4.6 Възнаграждения (%)
                       </Label>
                       <Input
+                        id="cap-salary-percent"
+                        name="salaryMaxPercent"
                         type="number"
                         min="0"
                         max="100"
@@ -1041,10 +1084,15 @@ export default function SubsidiesReport({
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-[10px] text-zinc-500">
+                      <Label
+                        htmlFor="cap-org-percent"
+                        className="text-[10px] text-zinc-500"
+                      >
                         т. 4.7 Организационни (%)
                       </Label>
                       <Input
+                        id="cap-org-percent"
+                        name="orgMaxPercent"
                         type="number"
                         min="0"
                         max="100"
@@ -1317,6 +1365,52 @@ export default function SubsidiesReport({
             ))}
           </div>
         )}
+
+        {/* Жива лента за текущо изчисление при ръчен избор */}
+        <div
+          className={cn(
+            "mt-4 sticky top-2 z-10 flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-xs shadow-sm backdrop-blur-sm transition-colors",
+            isExactZero
+              ? "border-emerald-300 bg-emerald-50/95 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/90 dark:text-emerald-100"
+              : isOverBudget
+                ? "border-rose-300 bg-rose-50/95 text-rose-900 dark:border-rose-800 dark:bg-rose-950/90 dark:text-rose-100"
+                : "border-indigo-200 bg-indigo-50/95 text-indigo-950 dark:border-indigo-800 dark:bg-indigo-950/90 dark:text-indigo-100"
+          )}
+        >
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>
+              Избрани: <strong>{totals.selectedTripsList.length} ком.</strong>
+            </span>
+            <span>
+              Сума избрани:{" "}
+              <strong className="tabular-nums">
+                {totals.tripsSum.toFixed(2)} €
+              </strong>
+            </span>
+            <span className="text-zinc-500 dark:text-zinc-400">
+              Цел:{" "}
+              <strong className="tabular-nums text-zinc-900 dark:text-zinc-100">
+                {totals.remainingForTrips.toFixed(2)} €
+              </strong>
+            </span>
+          </div>
+          <div className="flex items-center gap-2 font-bold tabular-nums">
+            {isExactZero ? (
+              <span className="text-emerald-700 dark:text-emerald-300">
+                ✓ Точно 0.00 €
+              </span>
+            ) : isOverBudget ? (
+              <span className="text-rose-700 dark:text-rose-300">
+                Над целта с {Math.abs(totals.finalBalance).toFixed(2)} € (
+                {totals.finalBalance.toFixed(2)} €)
+              </span>
+            ) : (
+              <span>
+                Остават още {totals.finalBalance.toFixed(2)} € до 0.00 €
+              </span>
+            )}
+          </div>
+        </div>
 
         {/* Списък на всички командировки за годината */}
         <div className="mt-4 divide-y divide-zinc-100 rounded-xl border border-zinc-200/80 max-h-112 overflow-y-auto dark:divide-zinc-800 dark:border-zinc-800">

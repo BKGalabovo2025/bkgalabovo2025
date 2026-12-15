@@ -318,7 +318,22 @@ export async function deleteSubsidyReportAction(
     if (!id || id.startsWith("new_")) {
       return { success: true };
     }
-    await adminDb.collection("subsidy_reports").doc(id).delete();
+    const docRef = adminDb.collection("subsidy_reports").doc(id);
+    const existingSnap = await docRef.get().catch(() => null);
+    const existingData = existingSnap?.exists
+      ? (existingSnap.data() as { siteId?: string; year?: number })
+      : null;
+
+    await docRef.delete();
+
+    if (existingData?.siteId && existingData?.year) {
+      await adminDb
+        .collection("subsidy_workspace_cache")
+        .doc(`${existingData.siteId}_${existingData.year}`)
+        .delete()
+        .catch(() => undefined);
+    }
+
     serverCache.invalidatePattern("subsidy:");
     serverCache.invalidatePattern("invoices:");
     return { success: true };
