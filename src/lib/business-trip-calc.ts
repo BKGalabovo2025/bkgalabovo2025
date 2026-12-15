@@ -194,9 +194,15 @@ export function calculateTripStatementTotals(
   const eDate = new Date(trip.endDate);
   const plannedDays = Math.max(1, differenceInCalendarDays(eDate, sDate) + 1);
 
-  const basePerDiemEUR =
-    trip.financials?.perDiemOverrideEUR ?? trip.financials?.perDiemRateEUR ?? 0;
-  const rawAccomRateEUR = trip.financials?.accommodationRateEUR ?? 0;
+  const isTransportOnly = trip.expensesCoverage === "transport_only";
+  const basePerDiemEUR = isTransportOnly
+    ? 0
+    : (trip.financials?.perDiemOverrideEUR ??
+      trip.financials?.perDiemRateEUR ??
+      0);
+  const rawAccomRateEUR = isTransportOnly
+    ? 0
+    : (trip.financials?.accommodationRateEUR ?? 0);
 
   const isDailyCommute = trip.vehicle?.commuteMode === "daily_commute";
   const coverageExcludesAccom =
@@ -251,9 +257,11 @@ export function calculateTripStatementTotals(
     if (ov?.excluded) continue;
 
     activePeopleCount++;
+    const effectiveOv =
+      isTransportOnly && ov ? { ...ov, perDiemRateEUR: undefined } : ov;
     const pCalc = calculateSinglePersonStatement({
       id,
-      ov,
+      ov: effectiveOv,
       defDays,
       defNights,
       coverageExcludesAccom,
@@ -1030,13 +1038,17 @@ export function calculateTripEarlyReturnCorrection(
       const actualIsNoStay =
         pActualNights === 0 || pOv?.stayedOvernight === false;
       const plannedRate = resolvePersonRate(
-        pOv?.perDiemRateEUR,
+        trip.expensesCoverage === "transport_only"
+          ? undefined
+          : pOv?.perDiemRateEUR,
         plannedIsNoStay,
         noStayRate,
         fullRate
       );
       const actualRate = resolvePersonRate(
-        pOv?.perDiemRateEUR,
+        trip.expensesCoverage === "transport_only"
+          ? undefined
+          : pOv?.perDiemRateEUR,
         actualIsNoStay,
         noStayRate,
         fullRate

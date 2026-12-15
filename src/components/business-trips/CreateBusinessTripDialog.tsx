@@ -260,6 +260,10 @@ export function CreateBusinessTripDialog({
       baseRate = 22; // С нощувка (Наредба 2026)
     }
     form.setValue("financials.perDiemRateEUR", baseRate);
+    if (coverage === "transport_only") {
+      form.setValue("financials.perDiemOverrideEUR", undefined);
+      form.setValue("financials.accommodationRateEUR", 0);
+    }
   }, [coverage, form, initialData]);
 
   // Предупреждение: Датата на заповедта трябва да е преди започването на събитието
@@ -335,9 +339,27 @@ export function CreateBusinessTripDialog({
         }
       }
 
+      const isTransportOnlyCoverage =
+        values.expensesCoverage === "transport_only";
+      const rawOverrides =
+        values.participantOverrides || initialData?.participantOverrides;
+      const cleanedParticipantOverrides =
+        isTransportOnlyCoverage && rawOverrides
+          ? Object.fromEntries(
+              Object.entries(rawOverrides).map(([k, v]) => {
+                const rest = { ...(v || {}) } as Record<string, unknown>;
+                delete rest.perDiemRateEUR;
+                return [k, rest];
+              })
+            )
+          : rawOverrides;
+
       const rawReportText = values.reportText?.trim() || undefined;
       const baseTripPayload = {
         ...values,
+        ...(cleanedParticipantOverrides
+          ? { participantOverrides: cleanedParticipantOverrides }
+          : {}),
         participantsIds: effectiveParticipantsIds,
         signatures: {
           ...initialData?.signatures,
@@ -368,6 +390,13 @@ export function CreateBusinessTripDialog({
         attachMatchProtocols: Boolean(values.attachMatchProtocols),
         financials: {
           ...values.financials,
+          ...(isTransportOnlyCoverage
+            ? {
+                perDiemRateEUR: 0,
+                perDiemOverrideEUR: undefined,
+                accommodationRateEUR: 0,
+              }
+            : {}),
           hasEntryFee: Boolean(values.hasEntryFee),
           entryFeeEUR: computedEntryFee,
         },
