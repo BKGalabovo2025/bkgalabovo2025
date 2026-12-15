@@ -67,10 +67,9 @@ async function syncLinkedBusinessTripsParticipants(
       { isCoach: boolean; signature?: string }
     >();
     if (attendedIds.length > 0) {
-      const memberRefs = attendedIds.map((id) =>
-        db.collection("members").doc(id)
+      const memberSnaps = await Promise.all(
+        attendedIds.map((id) => db.collection("members").doc(id).get())
       );
-      const memberSnaps = await db.getAll(...memberRefs);
       for (const snap of memberSnaps) {
         if (snap.exists) {
           const m = snap.data() || {};
