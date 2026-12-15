@@ -1,7 +1,19 @@
-import { Award, BarChart3, Package, Users, Wallet } from "lucide-react";
+import {
+  Award,
+  BarChart3,
+  Landmark,
+  Package,
+  Users,
+  Wallet,
+} from "lucide-react";
 
 export type ReportSectionId =
-  "financial" | "liabilities" | "attendance" | "restock" | "annual";
+  | "financial"
+  | "liabilities"
+  | "attendance"
+  | "restock"
+  | "annual"
+  | "subsidies";
 
 export interface ReportSectionConfig {
   id: ReportSectionId;
@@ -51,6 +63,14 @@ export const REPORT_SECTIONS: readonly ReportSectionConfig[] = [
     tooltip:
       "Официален годишен отчет за дейността на треньора и клуба с медали, лагери и турнири",
     icon: Award,
+  },
+  {
+    id: "subsidies",
+    label: "Субсидии",
+    pathSuffix: "subsidies",
+    tooltip:
+      "Конструктор за отчет на общински и министерски субсидии и комбиниране на командировки до 0 €",
+    icon: Landmark,
   },
 ] as const;
 
