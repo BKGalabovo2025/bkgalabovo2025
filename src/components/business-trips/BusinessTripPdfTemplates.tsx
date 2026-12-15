@@ -2657,7 +2657,9 @@ export function BusinessTripPdfTemplates({
                     )}
                     <br />
                     <span style={{ fontSize: "8pt", color: "#000" }}>
-                      {routeLabel}
+                      {v.index === 1 || v.includeCoachOriginLeg
+                        ? routeLabel
+                        : `гр. Гълъбово — ${trip.destination?.trim() || "___________"} — гр. Гълъбово`}
                       {v.index === 1 &&
                         isDailyCommute &&
                         actualTrips > 0 &&

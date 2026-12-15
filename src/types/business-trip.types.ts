@@ -96,6 +96,8 @@ export const AdditionalVehicleSchema = z.object({
   fuelType: z.string().optional(),
   /** Избрана фактура за гориво за този автомобил (ID от trip_expenses) */
   fuelExpenseId: z.string().optional(),
+  /** Дали и този автомобил тръгва от гр. Хасково през СЗ „Енергетик“ гр. Гълъбово (+96 км / курс) */
+  includeCoachOriginLeg: z.boolean().optional(),
 });
 
 /**

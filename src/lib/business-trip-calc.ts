@@ -307,6 +307,7 @@ export interface VehicleFuelBreakdownItem {
   calcFuelLiters: number;
   calcFuelEUR: number;
   calcFuelBGN: number;
+  includeCoachOriginLeg?: boolean;
 }
 
 /**
@@ -433,11 +434,24 @@ export function calculateTripTransportTotals(
 
   let extraDistanceKm = 0;
   let extraFuelLiters = 0;
+  const primaryExplicitOrigin = trip.vehicle?.includeCoachOriginLeg === true;
+  const coachOriginSubtractKm = primaryExplicitOrigin
+    ? isDailyCommute
+      ? 96 * Math.max(1, actualTripsCount)
+      : 96
+    : 0;
   for (const av of extraVehicles) {
+    const baseFallbackDist =
+      primaryExplicitOrigin && !av.includeCoachOriginLeg
+        ? Math.max(
+            0,
+            Math.round((effectiveDistanceKm - coachOriginSubtractKm) * 10) / 10
+          )
+        : effectiveDistanceKm;
     const avDist =
       av.distanceKm != null && av.distanceKm > 0
         ? av.distanceKm
-        : effectiveDistanceKm;
+        : baseFallbackDist;
     const avNorm = av.fuelNorm ?? 0;
     extraDistanceKm += avDist;
     if (isFuelOnly && avDist > 0 && avNorm > 0) {
@@ -550,10 +564,15 @@ export function calculateTripVehiclesBreakdown(
       fuelNorm: primaryNorm,
       distanceKm: primaryDist,
       fuelExpenseId: primaryExpenseId,
+      includeCoachOriginLeg: usesCoachOriginRoute(trip),
       ...computeCost(primaryLiters, primaryPriceEUR),
     },
   ];
 
+  const primaryExplicitOriginForBreakdown =
+    trip.vehicle?.includeCoachOriginLeg === true;
+  const breakdownTripsCount =
+    transportCalc.actualTripsCount > 0 ? transportCalc.actualTripsCount : 1;
   const extras = trip.additionalVehicles ?? [];
   extras.forEach((av, idx) => {
     const hasData =
@@ -564,8 +583,15 @@ export function calculateTripVehiclesBreakdown(
       Boolean(av.driverName?.trim());
     if (!hasData) return;
 
+    const fallbackDist =
+      primaryExplicitOriginForBreakdown && !av.includeCoachOriginLeg
+        ? Math.max(
+            0,
+            Math.round((primaryDist - 96 * breakdownTripsCount) * 10) / 10
+          )
+        : primaryDist;
     const avDist =
-      av.distanceKm != null && av.distanceKm > 0 ? av.distanceKm : primaryDist;
+      av.distanceKm != null && av.distanceKm > 0 ? av.distanceKm : fallbackDist;
     const avNorm = av.fuelNorm ?? 0;
     const avLiters =
       isFuelOnly && avDist > 0 && avNorm > 0 ? (avDist / 100) * avNorm : 0;
@@ -582,6 +608,7 @@ export function calculateTripVehiclesBreakdown(
       fuelNorm: avNorm,
       distanceKm: avDist,
       fuelExpenseId: av.fuelExpenseId,
+      includeCoachOriginLeg: Boolean(av.includeCoachOriginLeg),
       ...computeCost(avLiters, avPriceEUR),
     });
   });
@@ -605,10 +632,22 @@ export function getDriverDistanceKmForTrip(
   }
   for (const av of trip.additionalVehicles ?? []) {
     if (av.driverId === memberId) {
+      const hasExplicitOrigin = trip.vehicle?.includeCoachOriginLeg === true;
+      const tripsCount =
+        transportCalc.actualTripsCount > 0 ? transportCalc.actualTripsCount : 1;
+      const fallbackDist =
+        hasExplicitOrigin && !av.includeCoachOriginLeg
+          ? Math.max(
+              0,
+              Math.round(
+                (transportCalc.effectiveDistanceKm - 96 * tripsCount) * 10
+              ) / 10
+            )
+          : transportCalc.effectiveDistanceKm;
       totalKm +=
         av.distanceKm != null && av.distanceKm > 0
           ? av.distanceKm
-          : transportCalc.effectiveDistanceKm;
+          : fallbackDist;
     }
   }
   return Math.round(totalKm * 10) / 10;

@@ -119,6 +119,10 @@ export function CreateBusinessTripDialog({
     };
   }, [open, initialData?.id]);
 
+  const [coachOriginKmApplied, setCoachOriginKmApplied] = useState(
+    Boolean(initialData?.vehicle?.includeCoachOriginLeg)
+  );
+
   // Намираме всички деца/състезатели, които участват (изключваме треньорите)
   const participantIds = event.attendees
     .map((e) => e.memberId)
@@ -1192,9 +1196,17 @@ export function CreateBusinessTripDialog({
                                     onClick={() => {
                                       const curSingle =
                                         Number(field.value) || 0;
-                                      const nextSingle =
-                                        curSingle + COACH_ORIGIN_ROUND_TRIP_KM;
+                                      const delta = coachOriginKmApplied
+                                        ? -COACH_ORIGIN_ROUND_TRIP_KM
+                                        : COACH_ORIGIN_ROUND_TRIP_KM;
+                                      const nextSingle = Math.max(
+                                        0,
+                                        curSingle + delta
+                                      );
                                       field.onChange(nextSingle);
+                                      setCoachOriginKmApplied(
+                                        !coachOriginKmApplied
+                                      );
                                       const plannedDays = Math.max(
                                         1,
                                         differenceInCalendarDays(
@@ -1223,10 +1235,15 @@ export function CreateBusinessTripDialog({
                                         ) / 10
                                       );
                                     }}
-                                    className="inline-flex items-center gap-1 rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300"
+                                    className={
+                                      coachOriginKmApplied
+                                        ? "inline-flex items-center gap-1 rounded border border-emerald-300 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
+                                        : "inline-flex items-center gap-1 rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300"
+                                    }
                                   >
-                                    + Добави {COACH_ORIGIN_ROUND_TRIP_KM} км
-                                    (Хасково ↔ Гълъбово)
+                                    {coachOriginKmApplied
+                                      ? `✓ Добавени +${COACH_ORIGIN_ROUND_TRIP_KM} км (Извади)`
+                                      : `+ Добави ${COACH_ORIGIN_ROUND_TRIP_KM} км (Хасково ↔ Гълъбово)`}
                                   </button>
                                 )}
                             </FormDescription>
@@ -1311,9 +1328,14 @@ export function CreateBusinessTripDialog({
                                   type="button"
                                   onClick={() => {
                                     const cur = Number(field.value) || 0;
-                                    const next =
-                                      cur + COACH_ORIGIN_ROUND_TRIP_KM;
+                                    const delta = coachOriginKmApplied
+                                      ? -COACH_ORIGIN_ROUND_TRIP_KM
+                                      : COACH_ORIGIN_ROUND_TRIP_KM;
+                                    const next = Math.max(0, cur + delta);
                                     field.onChange(next);
+                                    setCoachOriginKmApplied(
+                                      !coachOriginKmApplied
+                                    );
                                     form.setValue(
                                       "vehicle.singleRoundTripKm",
                                       next
@@ -1327,10 +1349,15 @@ export function CreateBusinessTripDialog({
                                       1
                                     );
                                   }}
-                                  className="inline-flex items-center gap-1 rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300"
+                                  className={
+                                    coachOriginKmApplied
+                                      ? "inline-flex items-center gap-1 rounded border border-emerald-300 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
+                                      : "inline-flex items-center gap-1 rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300"
+                                  }
                                 >
-                                  + Добави {COACH_ORIGIN_ROUND_TRIP_KM} км
-                                  (Хасково ↔ Гълъбово)
+                                  {coachOriginKmApplied
+                                    ? `✓ Добавени +${COACH_ORIGIN_ROUND_TRIP_KM} км (Извади)`
+                                    : `+ Добави ${COACH_ORIGIN_ROUND_TRIP_KM} км (Хасково ↔ Гълъбово)`}
                                 </button>
                               )}
                           </FormDescription>
@@ -1921,6 +1948,30 @@ export function CreateBusinessTripDialog({
                                         }
                                       />
                                     </FormControl>
+                                  </FormItem>
+                                )}
+                              />
+
+                              <FormField
+                                control={form.control as any}
+                                name={`additionalVehicles.${avIndex}.includeCoachOriginLeg`}
+                                render={({ field: origField }: any) => (
+                                  <FormItem className="sm:col-span-2 flex flex-row items-center gap-2 space-y-0 rounded-lg border border-border/60 bg-muted/30 px-3 py-2">
+                                    <FormControl>
+                                      <input
+                                        type="checkbox"
+                                        checked={Boolean(origField.value)}
+                                        onChange={(e) =>
+                                          origField.onChange(e.target.checked)
+                                        }
+                                        className="size-4 rounded border-zinc-300 text-indigo-600"
+                                      />
+                                    </FormControl>
+                                    <FormLabel className="text-xs font-normal text-muted-foreground cursor-pointer">
+                                      Тръгва от гр. Хасково през СЗ „Енергетик“
+                                      гр. Гълъбово (+96 км / курс) — само ако
+                                      важи и за този автомобил
+                                    </FormLabel>
                                   </FormItem>
                                 )}
                               />
