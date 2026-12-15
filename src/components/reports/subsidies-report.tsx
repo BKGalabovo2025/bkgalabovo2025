@@ -1477,6 +1477,71 @@ export default function SubsidiesReport({
             </div>
           )}
         </div>
+
+        {/* Бутони за директно запазване и печат след избор на командировките */}
+        <div className="mt-4 flex flex-col gap-3 border-t border-zinc-100 pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800">
+          <div className="text-xs text-zinc-600 dark:text-zinc-300">
+            <span>
+              Избрани: <strong>{totals.selectedTripsList.length} ком.</strong> (
+              <strong className="tabular-nums">
+                {totals.tripsSum.toFixed(2)} €
+              </strong>
+              )
+            </span>
+            {isOverBudget && (
+              <span className="ml-2 text-rose-600 dark:text-rose-400">
+                · Разликата от {Math.abs(totals.finalBalance).toFixed(2)} €
+                остава като съфинансиране от клуба
+              </span>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              type="button"
+              onClick={handleSave}
+              disabled={isSaving}
+              className="h-9 gap-1.5 bg-indigo-600 text-xs text-white hover:bg-indigo-700"
+            >
+              {isSaving ? (
+                <Loader2 className="size-3.5 animate-spin" />
+              ) : (
+                <Save className="size-3.5" />
+              )}
+              Запази отчета
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleExportPdf}
+              disabled={isGeneratingPdf}
+              className="h-9 gap-1.5 text-xs"
+            >
+              {isGeneratingPdf ? (
+                <Loader2 className="size-3.5 animate-spin" />
+              ) : (
+                <FileDown className="size-3.5 text-rose-600" />
+              )}
+              PDF
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleExportWord}
+              className="h-9 gap-1.5 text-xs"
+            >
+              <FileText className="size-3.5 text-blue-600" />
+              Word
+            </Button>
+            <Button
+              type="button"
+              onClick={() => setIsPrintPackageOpen(true)}
+              className="h-9 gap-1.5 bg-emerald-600 text-xs font-semibold text-white hover:bg-emerald-700"
+            >
+              <Printer className="size-3.5" />
+              Пълен пакет
+            </Button>
+          </div>
+        </div>
       </BentoCard>
 
       {/* Скрит официален документ за печат / PDF / Word */}
