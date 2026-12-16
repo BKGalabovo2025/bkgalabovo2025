@@ -3,6 +3,7 @@ import {
   BarChart3,
   Landmark,
   Package,
+  Trophy,
   Users,
   Wallet,
 } from "lucide-react";
@@ -13,6 +14,7 @@ export type ReportSectionId =
   | "attendance"
   | "restock"
   | "annual"
+  | "standings"
   | "subsidies";
 
 export interface ReportSectionConfig {
@@ -63,6 +65,14 @@ export const REPORT_SECTIONS: readonly ReportSectionConfig[] = [
     tooltip:
       "Официален годишен отчет за дейността на треньора и клуба с медали, лагери и турнири",
     icon: Award,
+  },
+  {
+    id: "standings",
+    label: "Класирания",
+    pathSuffix: "standings",
+    tooltip:
+      "Пълен отчет на всички класирания на клубните състезатели (всички места, възрасти и дисциплини) от всички качени документи",
+    icon: Trophy,
   },
   {
     id: "subsidies",

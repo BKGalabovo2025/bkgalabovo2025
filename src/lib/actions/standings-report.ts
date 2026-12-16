@@ -1,0 +1,434 @@
+"use server";
+import "server-only";
+
+import fs from "fs/promises";
+import path from "path";
+
+import { isClubMemberProfile } from "@/components/members/list/member-list-sections";
+import { ensureAdminWithSite } from "@/lib/auth-utils";
+import { getAdminDb } from "@/lib/firebase-admin";
+import { serverCache } from "@/lib/server-cache";
+import {
+  type ClubMemberRef,
+  parseRtfStandingsForClub,
+} from "@/lib/standings-parser";
+import type { BusinessTrip } from "@/types/business-trip.types";
+import type { ScheduleEvent } from "@/types/index";
+import type { Member } from "@/types/member.types";
+import type {
+  StandingsReportData,
+  StandingsRow,
+  StandingsSourceFile,
+} from "@/types/standings-report.types";
+
+function extractFileIdFromUrl(url: string): string {
+  try {
+    const u = new URL(url, "http://localhost");
+    const fid = u.searchParams.get("fileId");
+    if (fid) return fid;
+  } catch {
+    // ignore
+  }
+  const m = url.match(/fileId=([^&]+)/);
+  return m ? decodeURIComponent(m[1]) : url;
+}
+
+function classifyFileKind(name: string): StandingsSourceFile["fileKind"] {
+  const lower = (name || "").toLowerCase();
+  if (lower.endsWith(".rtf")) return "rtf";
+  if (lower.endsWith(".pdf")) return "pdf";
+  if (/\.(png|jpe?g|webp|gif)$/i.test(lower)) return "image";
+  if (/\.(docx?|odt)$/i.test(lower)) return "word";
+  if (/\.(xlsx?|csv)$/i.test(lower)) return "excel";
+  return "other";
+}
+
+function parseIsoYear(raw?: string): number | null {
+  if (!raw) return null;
+  const d = new Date(raw);
+  if (Number.isNaN(d.getTime())) return null;
+  return d.getFullYear();
+}
+
+async function loadRtfBuffer(
+  siteId: string,
+  fileId: string
+): Promise<Buffer | null> {
+  const adminDb = getAdminDb();
+  try {
+    const snap = await adminDb
+      .collection("sites")
+      .doc(siteId)
+      .collection("uploaded_files")
+      .doc(fileId)
+      .get();
+    if (snap.exists) {
+      const data = snap.data() || {};
+      if (typeof data.data === "string" && data.data.length > 0) {
+        return Buffer.from(data.data, "base64");
+      }
+      const chunks = await snap.ref
+        .collection("chunks")
+        .orderBy("index", "asc")
+        .get();
+      const parts: Buffer[] = [];
+      chunks.forEach((c) => {
+        const b64 = c.data()?.data;
+        if (typeof b64 === "string" && b64.length > 0) {
+          parts.push(Buffer.from(b64, "base64"));
+        }
+      });
+      if (parts.length > 0) return Buffer.concat(parts);
+    }
+  } catch {
+    // ignore and try local backup in dev
+  }
+
+  if (process.env.NODE_ENV !== "production") {
+    try {
+      const dir = path.join(
+        process.cwd(),
+        "local-cloud-backup",
+        "files",
+        siteId
+      );
+      const entries = await fs.readdir(dir);
+      const match = entries.find((e) => e.startsWith(`${fileId}_`));
+      if (match) {
+        return await fs.readFile(path.join(dir, match));
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  return null;
+}
+
+export async function getStandingsReportAction(
+  year: number = 2026,
+  siteId: string = "bkgalabovo",
+  forceRefresh: boolean = false
+): Promise<{
+  success: boolean;
+  data?: StandingsReportData;
+  clubMembers?: Array<{ id: string; fullName: string }>;
+  error?: string;
+}> {
+  try {
+    const cleanSiteId = siteId || "bkgalabovo";
+    await ensureAdminWithSite(cleanSiteId);
+    const adminDb = getAdminDb();
+    const cacheKey = `standings_report:${cleanSiteId}:${year}`;
+
+    if (forceRefresh) {
+      serverCache.invalidate(cacheKey);
+    }
+
+    const result = await serverCache.get<{
+      data: StandingsReportData;
+      clubMembers: Array<{ id: string; fullName: string }>;
+    }>(
+      cacheKey,
+      async () => {
+        const docKey = `${cleanSiteId}_${year}`;
+        const [membersSnap, tripsSnap, eventsSnap, storeDoc] =
+          await Promise.all([
+            adminDb.collection("members").limit(1500).get(),
+            adminDb
+              .collection("business_trips")
+              .where("siteId", "==", cleanSiteId)
+              .limit(1000)
+              .get(),
+            adminDb
+              .collection("events")
+              .where("siteId", "==", cleanSiteId)
+              .limit(1000)
+              .get(),
+            adminDb.collection("standings_report_docs").doc(docKey).get(),
+          ]);
+
+        const clubMembers: ClubMemberRef[] = [];
+        membersSnap.docs.forEach((d) => {
+          const m = { id: d.id, ...(d.data() as Omit<Member, "id">) };
+          if (isClubMemberProfile(m)) {
+            clubMembers.push({
+              id: d.id,
+              firstName: m.firstName || "",
+              lastName: m.lastName || "",
+              gender: m.gender,
+            });
+          }
+        });
+
+        const stored = (storeDoc.exists ? storeDoc.data() : {}) as {
+          extractedByFileId?: Record<string, StandingsRow[]>;
+          manualRows?: StandingsRow[];
+          deletedRowIds?: string[];
+        };
+        const extractedByFileId: Record<string, StandingsRow[]> = {
+          ...(stored.extractedByFileId || {}),
+        };
+        const manualRows: StandingsRow[] = Array.isArray(stored.manualRows)
+          ? stored.manualRows
+          : [];
+        const deletedSet = new Set<string>(stored.deletedRowIds || []);
+
+        const sourcesMap = new Map<string, StandingsSourceFile>();
+
+        // 1. Collect from business_trips.matchProtocols
+        const eventsById = new Map<string, ScheduleEvent>();
+        eventsSnap.docs.forEach((d) => {
+          eventsById.set(d.id, {
+            id: d.id,
+            ...(d.data() as Omit<ScheduleEvent, "id">),
+          });
+        });
+
+        for (const d of tripsSnap.docs) {
+          const trip = {
+            id: d.id,
+            ...(d.data() as Omit<BusinessTrip, "id">),
+          };
+          if (parseIsoYear(trip.startDate) !== year) continue;
+          const linkedEvent = trip.eventId
+            ? eventsById.get(trip.eventId)
+            : undefined;
+          const attachments = [
+            ...(trip.matchProtocols || []),
+            ...(linkedEvent?.standingsAttachments || []),
+          ];
+
+          for (const att of attachments) {
+            if (!att?.url) continue;
+            const fileId = extractFileIdFromUrl(att.url);
+            if (!sourcesMap.has(fileId)) {
+              sourcesMap.set(fileId, {
+                fileId,
+                name: att.name || "Документ с класиране",
+                url: att.url,
+                tournamentTitle: trip.title || "Състезание",
+                tournamentDate: (trip.startDate || "").slice(0, 10),
+                tripId: d.id,
+                ...(trip.eventId ? { eventId: trip.eventId } : {}),
+                isExtracted: Boolean(extractedByFileId[fileId]),
+                extractedCount: (extractedByFileId[fileId] || []).length,
+                fileKind: classifyFileKind(att.name || ""),
+              });
+            }
+          }
+        }
+
+        // 2. Collect standalone events.standingsAttachments
+        for (const ev of eventsById.values()) {
+          if (ev.type !== "competition") continue;
+          if (parseIsoYear(ev.startDate) !== year) continue;
+          for (const att of ev.standingsAttachments || []) {
+            if (!att?.url) continue;
+            const fileId = extractFileIdFromUrl(att.url);
+            if (!sourcesMap.has(fileId)) {
+              sourcesMap.set(fileId, {
+                fileId,
+                name: att.name || "Документ с класиране",
+                url: att.url,
+                tournamentTitle: ev.title || "Състезание",
+                tournamentDate: (ev.startDate || "").slice(0, 10),
+                eventId: ev.id,
+                isExtracted: Boolean(extractedByFileId[fileId]),
+                extractedCount: (extractedByFileId[fileId] || []).length,
+                fileKind: classifyFileKind(att.name || ""),
+              });
+            }
+          }
+        }
+
+        // 3. Auto-extract any unextracted RTF files cleanly without AI cost
+        let didAutoExtractRtf = false;
+        for (const src of sourcesMap.values()) {
+          if (src.fileKind === "rtf" && !extractedByFileId[src.fileId]) {
+            const buf = await loadRtfBuffer(cleanSiteId, src.fileId);
+            if (buf) {
+              const parsed = parseRtfStandingsForClub(
+                buf.toString("latin1"),
+                clubMembers,
+                src.tournamentTitle
+              );
+              const rows: StandingsRow[] = parsed.map((p, idx) => ({
+                id: `rtf_${src.fileId}_${idx}`,
+                memberId: p.memberId,
+                athleteName: p.athleteName,
+                ageGroup: p.ageGroup,
+                discipline: p.discipline,
+                disciplineLabel: p.disciplineLabel,
+                place: p.place,
+                ...(p.partnerName ? { partnerName: p.partnerName } : {}),
+                tournamentTitle: src.tournamentTitle,
+                tournamentDate: src.tournamentDate,
+                sourceFileId: src.fileId,
+                sourceFileName: src.name,
+                sourceFileUrl: src.url,
+                ...(src.tripId ? { tripId: src.tripId } : {}),
+                ...(src.eventId ? { eventId: src.eventId } : {}),
+                extractionMethod: "rtf",
+              }));
+              extractedByFileId[src.fileId] = rows;
+              src.isExtracted = true;
+              src.extractedCount = rows.length;
+              didAutoExtractRtf = true;
+            }
+          }
+        }
+
+        if (didAutoExtractRtf) {
+          await adminDb
+            .collection("standings_report_docs")
+            .doc(docKey)
+            .set(
+              {
+                siteId: cleanSiteId,
+                year,
+                extractedByFileId,
+                updatedAt: new Date().toISOString(),
+              },
+              { merge: true }
+            )
+            .catch(() => undefined);
+        }
+
+        const allRows: StandingsRow[] = [
+          ...Object.values(extractedByFileId).flat(),
+          ...manualRows,
+        ]
+          .filter((r) => !deletedSet.has(r.id))
+          .sort((a, b) =>
+            String(b.tournamentDate || "").localeCompare(
+              String(a.tournamentDate || "")
+            )
+          );
+
+        const sources = Array.from(sourcesMap.values()).sort((a, b) =>
+          String(b.tournamentDate || "").localeCompare(
+            String(a.tournamentDate || "")
+          )
+        );
+
+        return {
+          data: {
+            year,
+            siteId: cleanSiteId,
+            updatedAt: new Date().toISOString(),
+            rows: allRows,
+            sources,
+          },
+          clubMembers: clubMembers
+            .map((m) => ({
+              id: m.id,
+              fullName: `${m.firstName} ${m.lastName}`.trim(),
+            }))
+            .sort((a, b) => a.fullName.localeCompare(b.fullName, "bg")),
+        };
+      },
+      20_000
+    );
+
+    return {
+      success: true,
+      data: result.data,
+      clubMembers: result.clubMembers,
+    };
+  } catch (error) {
+    console.error("Error in getStandingsReportAction:", error);
+    return {
+      success: false,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Грешка при зареждане на класиранията",
+    };
+  }
+}
+
+export async function addManualStandingRowAction(
+  year: number,
+  siteId: string,
+  row: Omit<StandingsRow, "id" | "extractionMethod">
+): Promise<{ success: boolean; row?: StandingsRow; error?: string }> {
+  try {
+    const cleanSiteId = siteId || "bkgalabovo";
+    await ensureAdminWithSite(cleanSiteId);
+    const adminDb = getAdminDb();
+    const docKey = `${cleanSiteId}_${year}`;
+    const ref = adminDb.collection("standings_report_docs").doc(docKey);
+    const snap = await ref.get();
+    const existing = snap.exists
+      ? ((snap.data()?.manualRows || []) as StandingsRow[])
+      : [];
+
+    const newRow: StandingsRow = {
+      ...row,
+      id: `manual_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      extractionMethod: "manual",
+    };
+
+    await ref.set(
+      {
+        siteId: cleanSiteId,
+        year,
+        manualRows: [newRow, ...existing],
+        updatedAt: new Date().toISOString(),
+      },
+      { merge: true }
+    );
+    serverCache.invalidate(`standings_report:${cleanSiteId}:${year}`);
+    return { success: true, row: newRow };
+  } catch (error) {
+    return {
+      success: false,
+      error:
+        error instanceof Error ? error.message : "Грешка при запис на реда",
+    };
+  }
+}
+
+export async function deleteStandingRowAction(
+  year: number,
+  siteId: string,
+  rowId: string
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const cleanSiteId = siteId || "bkgalabovo";
+    await ensureAdminWithSite(cleanSiteId);
+    const adminDb = getAdminDb();
+    const docKey = `${cleanSiteId}_${year}`;
+    const ref = adminDb.collection("standings_report_docs").doc(docKey);
+    const snap = await ref.get();
+    const data = (snap.exists ? snap.data() : {}) as {
+      manualRows?: StandingsRow[];
+      deletedRowIds?: string[];
+    };
+
+    const manualRows = (data.manualRows || []).filter((r) => r.id !== rowId);
+    const deletedRowIds = rowId.startsWith("manual_")
+      ? data.deletedRowIds || []
+      : Array.from(new Set([...(data.deletedRowIds || []), rowId]));
+
+    await ref.set(
+      {
+        siteId: cleanSiteId,
+        year,
+        manualRows,
+        deletedRowIds,
+        updatedAt: new Date().toISOString(),
+      },
+      { merge: true }
+    );
+    serverCache.invalidate(`standings_report:${cleanSiteId}:${year}`);
+    return { success: true };
+  } catch (error) {
+    return {
+      success: false,
+      error:
+        error instanceof Error ? error.message : "Грешка при изтриване на реда",
+    };
+  }
+}
