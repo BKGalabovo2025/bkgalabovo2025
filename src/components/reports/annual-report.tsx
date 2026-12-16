@@ -1005,10 +1005,12 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
           <div className="flex items-center justify-between rounded-xl border border-zinc-200/70 bg-zinc-50/70 p-3 dark:border-zinc-800 dark:bg-zinc-950/40">
             <div>
               <span className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider">
-                Държавни първенства
+                Държавни (ДЛШ, ДОП, Зони)
               </span>
               <div className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
-                {report.medalsAnalysis.stateCount} медал
+                {report.medalsAnalysis.stateCount +
+                  report.medalsAnalysis.zonalCount}{" "}
+                медала
               </div>
             </div>
             <span className="text-xl">🥈</span>

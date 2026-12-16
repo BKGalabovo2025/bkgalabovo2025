@@ -14,6 +14,9 @@ import type {
 } from "@/types/annual-report.types";
 import type { BusinessTrip } from "@/types/business-trip.types";
 import type { Member, ScheduleEvent } from "@/types/index";
+import type { StandingsRow } from "@/types/standings-report.types";
+
+type MedalPlaceOrNull = CompetitionMedal["place"] | null;
 
 const BULGARIAN_MONTHS = [
   "Януари",
@@ -427,7 +430,7 @@ function extractMedalsFromProtocolText(
         }
       }
 
-      let numericPlace: 1 | 2 | 3 | 4 | null = null;
+      let numericPlace: MedalPlaceOrNull = null;
       if (placeStr === "1") numericPlace = 1;
       else if (placeStr === "2") numericPlace = 2;
       else if (placeStr === "3") numericPlace = 3;
@@ -528,7 +531,7 @@ function extractMedalsFromProtocolText(
  * Извлича 100% реален годишен отчет за избраната година
  * директно от базата данни и качените протоколи.
  */
-const ANNUAL_REPORT_SCHEMA_VERSION = 2;
+const ANNUAL_REPORT_SCHEMA_VERSION = 3;
 
 export async function getAnnualReportAction(
   year: number = 2026,
@@ -998,23 +1001,42 @@ export async function getAnnualReportAction(
 
     const classifyTournamentType = (title: string): TournamentLevel => {
       const titleLower = (title || "").toLowerCase();
+      const withoutAgeOrGroup = titleLower
+        .replace(/\bu\s*-?\s*\d{1,2}\b/gi, " ")
+        .replace(/\b[ab]\b/gi, " ");
+      const isLatinOnlyTitle =
+        !/[а-яё]/i.test(withoutAgeOrGroup) &&
+        /[a-z]{3,}/i.test(withoutAgeOrGroup);
+
       if (
+        isLatinOnlyTitle ||
         titleLower.includes("международ") ||
         titleLower.includes("international") ||
-        titleLower.includes("kasabyan")
+        titleLower.includes("kasabyan") ||
+        titleLower.includes("open") ||
+        titleLower.includes("european") ||
+        titleLower.includes("balkan") ||
+        titleLower.includes("grand prix")
       ) {
         return "international";
+      }
+      if (
+        titleLower.includes("национална верига") ||
+        titleLower.includes("млади таланти") ||
+        titleLower.includes("национален турнир") ||
+        /(^|[\s:„"'-])нв([\s:„"'-]|$)/i.test(titleLower)
+      ) {
+        return "national";
       }
       if (
         titleLower.includes("държавн") ||
         titleLower.includes("длп") ||
         titleLower.includes("доп") ||
-        titleLower.includes("длш")
+        titleLower.includes("длш") ||
+        titleLower.includes("зоналн") ||
+        titleLower.includes("зона")
       ) {
         return "state";
-      }
-      if (titleLower.includes("зоналн") || titleLower.includes("зона")) {
-        return "zonal";
       }
       return "national";
     };
@@ -1273,6 +1295,75 @@ export async function getAnnualReportAction(
           detectedMedals.push(customMedal);
         }
       }
+    }
+
+    // Включваме и призовите места (1, 2, 3, 3/4) от модула „Класирания“ (PDF/снимки/Excel/RTF)
+    try {
+      const standingsDocSnap = await adminDb
+        .collection("standings_report_docs")
+        .doc(`${cleanSiteId}_${year}`)
+        .get();
+      if (standingsDocSnap.exists) {
+        const sData = standingsDocSnap.data() as {
+          extractedByFileId?: Record<string, StandingsRow[]>;
+          manualRows?: StandingsRow[];
+        };
+        const allStandingsRows = [
+          ...Object.values(sData.extractedByFileId || {}).flat(),
+          ...(sData.manualRows || []),
+        ];
+        for (const sr of allStandingsRows) {
+          const p = (sr.place || "").trim();
+          let placeNum: MedalPlaceOrNull = null;
+          if (p === "1") placeNum = 1;
+          else if (p === "2") placeNum = 2;
+          else if (p === "3" || p === "3/4") placeNum = 3;
+          if (!placeNum) continue;
+
+          const exists = detectedMedals.some(
+            (m) =>
+              m.athleteName.toLowerCase() === sr.athleteName.toLowerCase() &&
+              m.tournamentName.toLowerCase() ===
+                sr.tournamentTitle.toLowerCase() &&
+              m.place === placeNum
+          );
+          if (!exists) {
+            const cat: "singles" | "doubles" | "mixed" =
+              sr.discipline === "mixed_doubles"
+                ? "mixed"
+                : sr.discipline === "doubles_men" ||
+                    sr.discipline === "doubles_women"
+                  ? "doubles"
+                  : "singles";
+            detectedMedals.push({
+              id: `standings_${sr.id}`,
+              athleteName: sr.athleteName,
+              ...(sr.memberId ? { athleteId: sr.memberId } : {}),
+              ...(sr.partnerName ? { partnerName: sr.partnerName } : {}),
+              tournamentName: sr.tournamentTitle,
+              date: sr.tournamentDate || "",
+              tournamentType: classifyTournamentType(sr.tournamentTitle),
+              category: cat,
+              ...(sr.ageGroup ? { ageGroup: sr.ageGroup } : {}),
+              place: placeNum,
+              placementText: p,
+              ...(sr.sourceFileName
+                ? { sourceAttachmentName: sr.sourceFileName }
+                : {}),
+              ...(sr.sourceFileUrl
+                ? { sourceAttachmentUrl: sr.sourceFileUrl }
+                : {}),
+              ...(sr.tripId ? { tripId: sr.tripId } : {}),
+              ...(sr.eventId ? { eventId: sr.eventId } : {}),
+            });
+          }
+        }
+      }
+    } catch (e) {
+      console.warn(
+        "Failed to merge standings_report_docs into annual medals:",
+        e
+      );
     }
 
     // Изчисляване на обобщените статистики за медалистите
