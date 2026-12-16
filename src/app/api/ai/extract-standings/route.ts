@@ -153,7 +153,7 @@ export async function POST(req: NextRequest) {
       eventId,
     } = parsed.data;
 
-    await ensureAdminWithSite(siteId);
+    await ensureAdminWithSite(undefined, siteId);
 
     const allMembers = await getAllMembersServer(siteId);
     const clubMembers = allMembers

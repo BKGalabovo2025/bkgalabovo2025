@@ -117,7 +117,7 @@ export async function getStandingsReportAction(
 }> {
   try {
     const cleanSiteId = siteId || "bkgalabovo";
-    await ensureAdminWithSite(cleanSiteId);
+    await ensureAdminWithSite(undefined, cleanSiteId);
     const adminDb = getAdminDb();
     const cacheKey = `standings_report:${cleanSiteId}:${year}`;
 
@@ -355,7 +355,7 @@ export async function addManualStandingRowAction(
 ): Promise<{ success: boolean; row?: StandingsRow; error?: string }> {
   try {
     const cleanSiteId = siteId || "bkgalabovo";
-    await ensureAdminWithSite(cleanSiteId);
+    await ensureAdminWithSite(undefined, cleanSiteId);
     const adminDb = getAdminDb();
     const docKey = `${cleanSiteId}_${year}`;
     const ref = adminDb.collection("standings_report_docs").doc(docKey);
@@ -397,7 +397,7 @@ export async function deleteStandingRowAction(
 ): Promise<{ success: boolean; error?: string }> {
   try {
     const cleanSiteId = siteId || "bkgalabovo";
-    await ensureAdminWithSite(cleanSiteId);
+    await ensureAdminWithSite(undefined, cleanSiteId);
     const adminDb = getAdminDb();
     const docKey = `${cleanSiteId}_${year}`;
     const ref = adminDb.collection("standings_report_docs").doc(docKey);
