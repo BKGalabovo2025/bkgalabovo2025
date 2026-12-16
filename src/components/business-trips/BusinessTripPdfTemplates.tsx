@@ -520,8 +520,8 @@ export function BusinessTripPdfTemplates({
     if (trip.transportType === "free") {
       return (
         <span style={{ marginLeft: "15pt", display: "inline-block" }}>
-          Транспортът е организиран и осигурен безплатно. Не се начисляват пътни
-          пари на командированите лица.
+          Транспортът е без разход за клуба. Не се начисляват пътни пари на
+          командированите лица.
         </span>
       );
     }
@@ -594,9 +594,8 @@ export function BusinessTripPdfTemplates({
     if (trip.transportType === "free") {
       return (
         <p style={{ marginBottom: "4pt" }}>
-          {snPlanned("transport")}. Транспорт: Транспортът е организиран и
-          осигурен безплатно. Не се начисляват пътни пари на командированите
-          лица.
+          {snPlanned("transport")}. Транспорт: Транспортът е без разход за
+          клуба. Не се начисляват пътни пари на командированите лица.
         </p>
       );
     }

@@ -374,6 +374,35 @@ export function generateDefaultProtocolText(
     ? periodStr
     : `${periodStr}.`;
 
+  const cov = trip.expensesCoverage;
+  const isFreeTransport =
+    trip.transportType === "free" ||
+    cov === "food_only" ||
+    cov === "food_and_sleep";
+  const coversTransport = !isFreeTransport;
+  const coversPerDiem = cov !== "transport_only";
+  const coversSleep =
+    cov === "food_and_sleep" ||
+    cov === "transport_food_sleep" ||
+    (!cov && (trip.financials?.accommodationRateEUR ?? 0) > 0);
+  const coversEntryFee = Boolean(trip.financials?.hasEntryFee);
+
+  const coveredParts: string[] = [];
+  if (coversTransport) coveredParts.push("пътни разходи");
+  if (coversPerDiem) coveredParts.push("дневни пари");
+  if (coversSleep) coveredParts.push("квартирни пари");
+  if (coversEntryFee) coveredParts.push("такса за участие");
+  if (coveredParts.length === 0) coveredParts.push("състезателно участие");
+
+  const excludedParts: string[] = [];
+  if (!coversTransport) excludedParts.push("транспортът е без разход за клуба");
+  if (!coversPerDiem) excludedParts.push("дневни пари не се изплащат");
+  if (!coversSleep) excludedParts.push("нощувки не се поемат от клуба");
+
+  const coveredText = coveredParts.join(", ");
+  const excludedSuffix =
+    excludedParts.length > 0 ? ` (${excludedParts.join("; ")})` : "";
+
   return cleanProtocolText(
     `Днес, ${decisionDateFmt} г., в ${meetingLocation}, в ${meetingTime} се проведе заседание на Управителния съвет на ${formatOrgName(site.name)}.
 
@@ -386,7 +415,7 @@ ${boardMembers}
 Точка 1: Обсъждане и вземане на решение за официално участие на представителния клубен отбор в състезание съгласно официалната Наредба (регламент) на ${calendarOrg}: ${trip.title} (${destCity}, период ${periodStr}), утвърждаване на клубна делегация и финансово обезпечаване на разходите.
 
 ПО ТОЧКА 1 ОТ ДНЕВНИЯ РЕД:
-Думата бе дадена на Председателя на УС ${chair}. ${chairPronoun} запозна присъстващите с предстоящото участие на клуба в състезанието съгласно официалната Наредба (регламент) на ${calendarOrg} — ${trip.title}, провеждащо се в ${destCity} в периода ${periodSentenceEnd} ${chairPronoun} представи информацията за турнира и предложи клубна делегация в общ брой от ${countStr} (Ръководител/Треньор: ${coachName} и състезатели: ${playersList}). Направена бе финансова план-сметка за пътни, дневни и нощувки съгласно Наредбата за командировките в страната (НКС).
+Думата бе дадена на Председателя на УС ${chair}. ${chairPronoun} запозна присъстващите с предстоящото участие на клуба в състезанието съгласно официалната Наредба (регламент) на ${calendarOrg} — ${trip.title}, провеждащо се в ${destCity} в периода ${periodSentenceEnd} ${chairPronoun} представи информацията за турнира и предложи клубна делегация в общ брой от ${countStr} (Ръководител/Треньор: ${coachName} и състезатели: ${playersList}). Направена бе финансова план-сметка за ${coveredText} съгласно Наредбата за командировките в страната (НКС).
 
 След проведени обсъждания и разисквания, заседанието пристъпи към гласуване.
 Резултат от гласуването: „ЗА“ — единодушно (100%), „ПРОТИВ“ — няма, „ВЪЗДЪРЖАЛИ СЕ“ — няма.
@@ -394,7 +423,7 @@ ${boardMembers}
 ВЪЗ ОСНОВА НА РЕЗУЛТАТИТЕ ОТ ГЛАСУВАНЕТО, УПРАВИТЕЛНИЯТ СЪВЕТ ПРИЕ СЛЕДНОТО РЕШЕНИЕ № ${decisionNum}:
 1. Одобрява участието на ${formatOrgName(site.shortName)} в ${trip.title} (${destCity}) в периода ${periodSentenceEnd}
 2. Утвърждава поименния състав на делегацията с ръководител ${coachName}${coachAthleteRoleNote}.
-3. Одобрява финансовото обезпечаване (пътни, дневни и квартирни пари) съгласно НКС${fuelLegalClause} и бюджета на клуба.${routeDescription ? ` ${routeDescription}` : ""}
+3. Одобрява финансовото обезпечаване (${coveredText}) съгласно НКС${fuelLegalClause} и бюджета на клуба${excludedSuffix}.${routeDescription ? ` ${routeDescription}` : ""}
 4. Възлага на Председателя на УС да издаде Заповед за командировка № ${orderNum} и окомплектова счетоводното досие на състезанието.${notesText}
 
 Поради изчерпване на дневния ред заседанието на Управителния съвет бе закрито. Настоящият протокол № ${protocolNum} се съставя в удостоверение на взетите решения.`,
