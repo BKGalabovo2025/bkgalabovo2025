@@ -398,12 +398,12 @@ export function buildStaySectionText(
   if (trip.transportType === "free") {
     if (isDailyCommute) {
       if (singleKm > 0) {
-        transportLine = `• Транспорт (ежедневно пътуване без нощувка): Организиран и осигурен безплатно (${tripsVerbLower} отиване и връщане по маршрут гр. Гълъбово – ${destStr} – гр. Гълъбово, 1 курс = ${singleKm} км, общо ${totalEffectiveKm} км, без транспортен разход за клуба).`;
+        transportLine = `• Транспорт (ежедневно пътуване без нощувка): Без разход за клуба (${tripsVerbLower} отиване и връщане по маршрут гр. Гълъбово – ${destStr} – гр. Гълъбово, 1 курс = ${singleKm} км, общо ${totalEffectiveKm} км).`;
       } else {
-        transportLine = `• Транспорт (ежедневно пътуване без нощувка): Организиран и осигурен безплатно от организатора/домакина за ${actualTrips} ${tripWord} (без транспортен разход за клуба).`;
+        transportLine = `• Транспорт (ежедневно пътуване без нощувка): Без разход за клуба за ${actualTrips} ${tripWord}.`;
       }
     } else {
-      transportLine = `• Транспорт: Организиран и осигурен безплатно от организатора/домакина (без транспортен разход за клуба).`;
+      transportLine = `• Транспорт: Без разход за клуба.`;
     }
   } else if (
     trip.transportType === "fuel_only" ||
