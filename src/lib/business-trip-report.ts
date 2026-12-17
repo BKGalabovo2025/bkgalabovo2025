@@ -17,10 +17,7 @@ import { formatOrgName } from "@/lib/business-trip-protocol";
 import { BusinessTrip, TripExpense } from "@/types/business-trip.types";
 import { ScheduleEvent } from "@/types/index";
 import { Member } from "@/types/member.types";
-import {
-  STANDINGS_DISCIPLINE_SHORT_LABELS,
-  type StandingsRow,
-} from "@/types/standings-report.types";
+import type { StandingsRow } from "@/types/standings-report.types";
 
 interface PersonStat {
   id: string;
@@ -521,29 +518,31 @@ export function buildReportApplicationsText(
   return lines.join("\n");
 }
 
+function pickReportVariantIndex(trip?: BusinessTrip): number {
+  const seed = String(trip?.orderNumber || trip?.id || trip?.title || "1");
+  let hash = 0;
+  for (let i = 0; i < seed.length; i++) {
+    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  }
+  return hash % 5;
+}
+
 export function buildResultsSectionText(
   organizer: string,
-  standingsRows?: StandingsRow[]
+  _standingsRows?: StandingsRow[],
+  trip?: BusinessTrip
 ): string {
-  if (!standingsRows || standingsRows.length === 0) {
-    return `Състезателите на клуба взеха участие в утвърдените турнирни дисциплини съгласно официалната Наредба (регламент) на ${organizer}. Отборът демонстрира отлична състезателна подготовка, висок спортен дух, отборен синхрон и стриктна дисциплина на и извън корта. Всички срещи се проведоха при спазване на състезателния правилник и указанията на треньора. Поставените цели за турнира и спортно-техническото представяне са изпълнени успешно, а постигнатите резултати са отразени в официалното класиране.`;
-  }
+  const idx = pickReportVariantIndex(trip);
 
-  const lines = standingsRows.map((r) => {
-    const partner = r.partnerName?.trim()
-      ? ` (партньор: ${r.partnerName.trim()})`
-      : "";
-    const age = r.ageGroup?.trim() ? `${r.ageGroup.trim()}, ` : "";
-    const disc =
-      STANDINGS_DISCIPLINE_SHORT_LABELS[r.discipline] || r.discipline;
-    const placeStr = String(r.place || "").trim() || "участие";
-    const compStr = r.competitionCount?.trim()
-      ? ` (конкуренция: ${r.competitionCount.trim()})`
-      : "";
-    return `• ${r.athleteName}${partner} — ${age}${disc}: ${placeStr} място${compStr};`;
-  });
+  const variants = [
+    `Състезателите на клуба взеха участие в утвърдените турнирни дисциплини съгласно официалната Наредба (регламент) на ${organizer}. Отборът демонстрира отлична състезателна подготовка, висок спортен дух, отборен синхрон и стриктна дисциплина на и извън корта. Всички срещи се проведоха при спазване на състезателния правилник и указанията на треньора. Поставените цели за турнира и спортно-техническото представяне са изпълнени успешно, а постигнатите резултати са отразени в официалното класиране.`,
+    `Представителният състав на клуба се включи в утвърдените турнирни дисциплини по официалната Наредба (регламент) на ${organizer}. Състезателите показаха много добра спортна форма, висок боен дух, отборна сплотеност и образцова дисциплина по време на цялото състезание. Всички мачове бяха изиграни при стриктно спазване на състезателния правилник и насоките на треньора, а постигнатите резултати са отразени в официалното класиране.`,
+    `В рамките на турнира състезателите на клуба участваха в предвидените дисциплини съгласно официалната Наредба (регламент) на ${organizer}. Отборът прояви висока степен на подготвеност, спортен хъс, взаимна подкрепа и безупречна дисциплина на и извън корта. Срещите преминаха съобразно правилата на играта и указанията на треньорското ръководство, като поставените задачи бяха изпълнени успешно и отразени в официалното класиране.`,
+    `Клубните състезатели взеха пълноценно участие в турнирните дисциплини съгласно официалната Наредба (регламент) на ${organizer}. Делегацията демонстрира стабилна технико-тактическа подготовка, спортсменство, отличен отборен дух и стриктна дисциплина през целия турнир. Всички двубои се проведоха при спазване на регламента и треньорските указания, а постигнатото представяне е отразено в официалното класиране.`,
+    `По време на надпреварата състезателите на клуба участваха в съответните възрастови категории и дисциплини по официалната Наредба (регламент) на ${organizer}. Отборът показа отлична състезателна готовност, висок спортен морал, добър синхрон и примерна дисциплина на и извън корта. Мачовете преминаха при пълно спазване на правилника и указанията на треньора, като заложените спортно-технически цели са изпълнени успешно и вписани в официалното класиране.`,
+  ];
 
-  return `Състезателите на клуба взеха участие в утвърдените турнирни дисциплини съгласно официалната Наредба (регламент) на ${organizer} и постигнаха следните официални класирания:\n${lines.join("\n")}\nВсички срещи се проведоха при спазване на състезателния правилник и указанията на треньора, а пълните резултати са отразени в приложеното официално класиране.`;
+  return variants[idx] || variants[0];
 }
 
 /**
@@ -618,7 +617,11 @@ export function generateDefaultReportText(
     : "";
 
   const staySection = buildStaySectionText(trip, membersDict);
-  const resultsSection = buildResultsSectionText(organizer, standingsRows);
+  const resultsSection = buildResultsSectionText(
+    organizer,
+    standingsRows,
+    trip
+  );
   const appSection = buildReportApplicationsText(
     trip,
     expenses,
@@ -708,7 +711,11 @@ export function updateReportTextResultsSection(
     (event as { organizer?: string } | undefined)?.organizer ||
     trip.organizer ||
     "Българска федерация бадминтон (БФБ)";
-  const resultsSection = buildResultsSectionText(organizer, standingsRows);
+  const resultsSection = buildResultsSectionText(
+    organizer,
+    standingsRows,
+    trip
+  );
 
   const marker2 = "2. СПОРТНО-ТЕХНИЧЕСКИ РЕЗУЛТАТИ";
   const marker3 = "3. ТРАНСПОРТ";

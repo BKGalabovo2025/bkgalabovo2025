@@ -2,7 +2,7 @@
 
 import { CalendarClock, Download, Eye, Loader2, Pencil } from "lucide-react";
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { toast } from "sonner";
 
 import { BusinessTripPdfTemplates } from "@/components/business-trips/BusinessTripPdfTemplates";
@@ -10,7 +10,6 @@ import { useTripDetails } from "@/components/business-trips/details/TripDetailsC
 import { TripReportDialog } from "@/components/business-trips/TripReportDialog";
 import { BentoCard } from "@/components/ui/bento-card";
 import { Button } from "@/components/ui/button";
-import { getTripStandingsRowsAction } from "@/lib/actions/standings-report";
 import {
   calculateTripEarlyReturnCorrection,
   calculateTripExpensesSummary,
@@ -20,7 +19,6 @@ import {
   getTripReportNumber,
 } from "@/lib/business-trip-numbers";
 import { formatDateShort } from "@/lib/date-utils";
-import type { StandingsRow } from "@/types/standings-report.types";
 
 export function TripReportView() {
   const {
@@ -38,24 +36,7 @@ export function TripReportView() {
   const [generatingWord, setGeneratingWord] = useState<
     "report" | "correction" | null
   >(null);
-  const [standingsRows, setStandingsRows] = useState<StandingsRow[]>([]);
   const isBusy = isGenerating || Boolean(generatingWord);
-
-  useEffect(() => {
-    if (!trip?.id) return;
-    const year = Number(String(trip.startDate || "").slice(0, 4)) || 2026;
-    getTripStandingsRowsAction({
-      siteId: trip.siteId || "bkgalabovo",
-      year,
-      tripId: trip.id,
-      eventId: trip.eventId,
-      tournamentTitle: trip.title,
-    }).then((res) => {
-      if (res.success && Array.isArray(res.rows)) {
-        setStandingsRows(res.rows);
-      }
-    });
-  }, [trip?.id, trip?.siteId, trip?.startDate, trip?.eventId, trip?.title]);
 
   const summary = calculateTripExpensesSummary(trip, expenses);
   const earlyCorrection = calculateTripEarlyReturnCorrection(trip);
@@ -417,7 +398,6 @@ export function TripReportView() {
         event={event || undefined}
         membersDict={membersDict}
         expenses={expenses}
-        standingsRows={standingsRows}
       />
 
       {!isLocked && activeDialog === "report" && (

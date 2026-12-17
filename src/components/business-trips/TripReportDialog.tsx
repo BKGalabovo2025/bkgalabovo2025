@@ -39,11 +39,9 @@ import {
   addMissingAthletesFromProtocolAction,
   getTournamentResultsSummaryAction,
 } from "@/lib/actions/business-trips";
-import { getTripStandingsRowsAction } from "@/lib/actions/standings-report";
 import {
   buildStaySectionText,
   generateDefaultReportText,
-  updateReportTextResultsSection,
   updateReportTextStaySection,
 } from "@/lib/business-trip-report";
 import type { ProtocolVerificationReport } from "@/lib/protocol-athlete-matcher";
@@ -55,7 +53,6 @@ import {
 } from "@/types/business-trip.types";
 import { ScheduleEvent } from "@/types/index";
 import { Member } from "@/types/member.types";
-import type { StandingsRow } from "@/types/standings-report.types";
 
 export {
   buildStaySectionText,
@@ -95,7 +92,6 @@ export function TripReportDialog({
   const [isSyncingMissing, setIsSyncingMissing] = useState(false);
   const [verificationReport, setVerificationReport] =
     useState<ProtocolVerificationReport | null>(null);
-  const [standingsRows, setStandingsRows] = useState<StandingsRow[]>([]);
   const [viewerDoc, setViewerDoc] = useState<{
     url: string;
     name?: string;
@@ -130,36 +126,6 @@ export function TripReportDialog({
           event
         )
       );
-    }
-
-    if (trip.id) {
-      const year = Number(String(trip.startDate || "").slice(0, 4)) || 2026;
-      getTripStandingsRowsAction({
-        siteId: trip.siteId || "bkgalabovo",
-        year,
-        tripId: trip.id,
-        eventId: trip.eventId,
-        tournamentTitle: trip.title,
-      }).then((res) => {
-        if (res.success && Array.isArray(res.rows)) {
-          setStandingsRows(res.rows);
-          if (
-            res.rows.length > 0 &&
-            (!trip.reportText || trip.reportText.trim() === "")
-          ) {
-            setReportText(
-              generateDefaultReportText(
-                trip,
-                membersDict,
-                hasProtocols,
-                expenses,
-                event,
-                res.rows
-              )
-            );
-          }
-        }
-      });
     }
   }, [open, trip, membersDict, expenses, event]);
 
@@ -457,28 +423,10 @@ export function TripReportDialog({
         membersDict,
         attachMatchProtocols,
         expenses,
-        event,
-        standingsRows
-      )
-    );
-    toast.success("Възстановен е официалният стандартизиран текст на доклада.");
-  };
-
-  const handleInsertStandings = () => {
-    if (!trip || standingsRows.length === 0) return;
-    setReportText((prev) =>
-      updateReportTextResultsSection(
-        prev,
-        { ...trip, matchProtocols: protocols, attachMatchProtocols },
-        membersDict,
-        standingsRows,
-        expenses,
         event
       )
     );
-    toast.success(
-      `Вмъкнати са ${standingsRows.length} реални класирания в т. 2.`
-    );
+    toast.success("Възстановен е официалният стандартизиран текст на доклада.");
   };
 
   const handleSave = async () => {
@@ -899,18 +847,6 @@ export function TripReportDialog({
                       <Trophy className="mr-1 size-3.5" />
                     )}
                     Импортирай от Турнири
-                  </Button>
-                )}
-                {standingsRows.length > 0 && (
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={handleInsertStandings}
-                    className="h-7 text-xs text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300"
-                  >
-                    <Trophy className="mr-1 size-3.5" />
-                    Вмъкни класирания ({standingsRows.length})
                   </Button>
                 )}
                 <Button
