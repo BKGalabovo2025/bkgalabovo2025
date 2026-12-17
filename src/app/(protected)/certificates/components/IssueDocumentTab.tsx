@@ -1040,7 +1040,7 @@ export function IssueDocumentTab({
                         className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all ${
                           recipientMode === "member"
                             ? "bg-white text-blue-600 shadow-xs dark:bg-zinc-900 dark:text-white"
-                            : "text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
+                            : "text-zinc-500 hover:text-foreground"
                         }`}
                       >
                         👤 Картотека
@@ -1054,7 +1054,7 @@ export function IssueDocumentTab({
                         className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all ${
                           recipientMode === "manual"
                             ? "bg-white text-blue-600 shadow-xs dark:bg-zinc-900 dark:text-white"
-                            : "text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
+                            : "text-zinc-500 hover:text-foreground"
                         }`}
                       >
                         ✏️ Външен участник

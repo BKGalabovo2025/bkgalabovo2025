@@ -18,8 +18,11 @@ export type SettingsSectionId =
   | "audit"
   | "backup";
 
+export type SettingsSectionGroup = "club" | "system";
+
 export interface SettingsSectionConfig {
   id: SettingsSectionId;
+  group: SettingsSectionGroup;
   label: string;
   pathSuffix: string;
   tooltip: string;
@@ -29,6 +32,7 @@ export interface SettingsSectionConfig {
 export const SETTINGS_SECTIONS: readonly SettingsSectionConfig[] = [
   {
     id: "general",
+    group: "club",
     label: "Общи",
     pathSuffix: "general",
     tooltip: "Основни настройки на сайта, клубни контакти и адреси",
@@ -36,6 +40,7 @@ export const SETTINGS_SECTIONS: readonly SettingsSectionConfig[] = [
   },
   {
     id: "branding",
+    group: "club",
     label: "Брандиране",
     pathSuffix: "branding",
     tooltip: "Логота, цветова палитра, банери и визуална идентичност",
@@ -43,6 +48,7 @@ export const SETTINGS_SECTIONS: readonly SettingsSectionConfig[] = [
   },
   {
     id: "security",
+    group: "system",
     label: "Сигурност",
     pathSuffix: "security",
     tooltip: "Двуфакторна автентикация, пароли и защитни политики",
@@ -50,6 +56,7 @@ export const SETTINGS_SECTIONS: readonly SettingsSectionConfig[] = [
   },
   {
     id: "profile",
+    group: "club",
     label: "Личен Профил",
     pathSuffix: "profile",
     tooltip: "Потребителски профил на администратора и лични данни",
@@ -57,6 +64,7 @@ export const SETTINGS_SECTIONS: readonly SettingsSectionConfig[] = [
   },
   {
     id: "recovery",
+    group: "club",
     label: "Зона Възстановяване",
     pathSuffix: "recovery",
     tooltip: "Параметри и график за Recovery Zone by ZM",
@@ -64,6 +72,7 @@ export const SETTINGS_SECTIONS: readonly SettingsSectionConfig[] = [
   },
   {
     id: "team",
+    group: "club",
     label: "Екип",
     pathSuffix: "team",
     tooltip: "Треньорски щаб, роли, снимки и биография",
@@ -71,6 +80,7 @@ export const SETTINGS_SECTIONS: readonly SettingsSectionConfig[] = [
   },
   {
     id: "audit",
+    group: "system",
     label: "Системни логове",
     pathSuffix: "audit",
     tooltip: "Одитни логове за сигурност и извършени действия",
@@ -78,6 +88,7 @@ export const SETTINGS_SECTIONS: readonly SettingsSectionConfig[] = [
   },
   {
     id: "backup",
+    group: "system",
     label: "Резервен архив",
     pathSuffix: "backup",
     tooltip: "Архивиране на базата данни и възстановяване",

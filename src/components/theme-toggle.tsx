@@ -57,7 +57,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       {isDark ? (
         <Sun className="size-4.5 text-amber-400 transition-transform hover:rotate-45" />
       ) : (
-        <Moon className="size-4.5 text-zinc-700 dark:text-zinc-200 transition-transform hover:-rotate-12" />
+        <Moon className="size-4.5 text-foreground/85 transition-transform hover:-rotate-12" />
       )}
     </Button>
   );

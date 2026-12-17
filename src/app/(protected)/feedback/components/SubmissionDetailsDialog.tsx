@@ -255,7 +255,7 @@ export function SubmissionDetailsDialog({
                         key={key}
                         className="rounded-xl border border-zinc-100 bg-zinc-50 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-900/60"
                       >
-                        <div className="font-semibold text-zinc-700 dark:text-zinc-200">
+                        <div className="font-semibold text-foreground/85">
                           {key}
                         </div>
                         <div className="mt-1 font-bold text-indigo-700 dark:text-indigo-400">
@@ -270,7 +270,7 @@ export function SubmissionDetailsDialog({
             <div className="space-y-1.5 border-t border-zinc-100 pt-4 dark:border-zinc-800">
               <Label
                 htmlFor="highlightQuote"
-                className="flex items-center gap-1.5 text-xs font-bold text-zinc-700 dark:text-zinc-200"
+                className="flex items-center gap-1.5 text-xs font-bold text-foreground/85"
               >
                 <Sparkles className="size-3.5 text-amber-500" />
                 Акцентен цитат за публичния сайт (по избор)
@@ -289,7 +289,7 @@ export function SubmissionDetailsDialog({
             <div className="space-y-1.5">
               <Label
                 htmlFor="adminNotes"
-                className="text-xs font-bold text-zinc-700 dark:text-zinc-200"
+                className="text-xs font-bold text-foreground/85"
               >
                 Вътрешни бележки на администратора (невидими за родителите)
               </Label>

@@ -861,7 +861,7 @@ export function TemplateWizardDialog({
                     className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition-all ${
                       wizardMode === "ai_prompt_engine"
                         ? "bg-white text-purple-700 shadow-xs dark:bg-zinc-900 dark:text-purple-300"
-                        : "text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
+                        : "text-zinc-500 hover:text-foreground"
                     }`}
                   >
                     <Wand2 className="size-3.5" />
@@ -876,7 +876,7 @@ export function TemplateWizardDialog({
                     className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition-all ${
                       wizardMode === "manual_design"
                         ? "bg-white text-blue-700 shadow-xs dark:bg-zinc-900 dark:text-blue-300"
-                        : "text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
+                        : "text-zinc-500 hover:text-foreground"
                     }`}
                   >
                     <Palette className="size-3.5" />
@@ -1497,7 +1497,7 @@ export function TemplateWizardDialog({
                         size="sm"
                         onClick={handleGenerateSingleAiBackground}
                         disabled={isGeneratingBatch || isGeneratingAi}
-                        className="h-7 text-[11px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200"
+                        className="h-7 text-[11px] text-zinc-500 hover:text-foreground"
                       >
                         {isGeneratingAi ? (
                           <Loader2 className="mr-1 size-3 animate-spin" />
@@ -2122,7 +2122,7 @@ export function TemplateWizardDialog({
                               className={`flex size-4 items-center justify-center rounded border ${
                                 isChecked
                                   ? "border-blue-600 bg-blue-600 text-white"
-                                  : "border-zinc-300 dark:border-zinc-700"
+                                  : "border-border"
                               }`}
                             >
                               {isChecked && <Check className="size-3" />}

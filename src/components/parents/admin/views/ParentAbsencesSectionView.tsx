@@ -439,7 +439,7 @@ export function ParentAbsencesSectionView() {
 
                     <div className="mt-1 text-xs text-muted-foreground">
                       Период:{" "}
-                      <strong className="text-zinc-700 dark:text-zinc-200">
+                      <strong className="text-foreground/85">
                         {dateDisplay}
                       </strong>{" "}
                       • Подадено от: {abs.parentName} (

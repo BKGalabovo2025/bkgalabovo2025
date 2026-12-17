@@ -500,7 +500,7 @@ export default function FeedbackSurveyClient({
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="respondentName"
-                    className="text-xs font-bold text-zinc-700 dark:text-zinc-200"
+                    className="text-xs font-bold text-foreground/85"
                   >
                     {role === "parent"
                       ? "Вашето име (Родител) *"
@@ -524,7 +524,7 @@ export default function FeedbackSurveyClient({
                   <div className="space-y-1.5">
                     <Label
                       htmlFor="childName"
-                      className="text-xs font-bold text-zinc-700 dark:text-zinc-200"
+                      className="text-xs font-bold text-foreground/85"
                     >
                       Име на детето (Състезател) *
                     </Label>
@@ -597,7 +597,7 @@ export default function FeedbackSurveyClient({
               <div
                 className={`space-y-4 rounded-2xl border bg-linear-to-br p-6 text-center shadow-xs ${brand.cardGradient}`}
               >
-                <span className="text-xs font-bold text-zinc-700 dark:text-zinc-200">
+                <span className="text-xs font-bold text-foreground/85">
                   Как оценявате цялостното си впечатление и преживяване? *
                 </span>
 

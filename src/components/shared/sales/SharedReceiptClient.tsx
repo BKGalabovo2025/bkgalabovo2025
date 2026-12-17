@@ -93,7 +93,7 @@ const DonationReceipt = ({ label, sale, member }: ReceiptCopyProps) => {
     sale?.siteId === "recoveryzone";
 
   return (
-    <div className="receipt-card relative flex h-full flex-col justify-between rounded-2xl border border-zinc-300 dark:border-zinc-700/80 bg-zinc-50/50 dark:bg-zinc-950/40 p-4 sm:p-5 font-sans tracking-wide text-zinc-950 dark:text-zinc-100 box-border overflow-hidden print:bg-white print:text-black print:border-zinc-600 print:rounded-xl">
+    <div className="receipt-card relative flex h-full flex-col justify-between rounded-2xl border border-border/80 bg-zinc-50/50 dark:bg-zinc-950/40 p-4 sm:p-5 font-sans tracking-wide text-zinc-950 dark:text-zinc-100 box-border overflow-hidden print:bg-white print:text-black print:border-zinc-600 print:rounded-xl">
       <div className="flex h-full flex-col justify-between">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-2 text-[10px] sm:text-xs">
@@ -231,7 +231,7 @@ const StandardReceipt = ({
   }
 
   return (
-    <div className="receipt-card relative flex h-full flex-col justify-between rounded-2xl border border-zinc-300 dark:border-zinc-700/80 bg-zinc-50/50 dark:bg-zinc-950/40 p-4 sm:p-5 font-sans tracking-wide text-zinc-950 dark:text-zinc-100 box-border overflow-hidden print:bg-white print:text-black print:border-zinc-600 print:rounded-xl">
+    <div className="receipt-card relative flex h-full flex-col justify-between rounded-2xl border border-border/80 bg-zinc-50/50 dark:bg-zinc-950/40 p-4 sm:p-5 font-sans tracking-wide text-zinc-950 dark:text-zinc-100 box-border overflow-hidden print:bg-white print:text-black print:border-zinc-600 print:rounded-xl">
       <div className="flex h-full flex-col justify-between">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-2 text-[10px] sm:text-xs">
@@ -303,7 +303,7 @@ const StandardReceipt = ({
           !clientDisplayName.includes(
             sale?.client2Name || relatedMember?.firstName || "---"
           ) && (
-            <div className="mb-1 rounded-lg border border-dashed border-zinc-300 dark:border-zinc-700 bg-white/50 dark:bg-zinc-900/50 px-2.5 py-1 text-[9px] sm:text-[10px]">
+            <div className="mb-1 rounded-lg border border-dashed border-border bg-white/50 dark:bg-zinc-900/50 px-2.5 py-1 text-[9px] sm:text-[10px]">
               <span className="mr-1 font-normal tracking-widest text-zinc-500 uppercase">
                 Втори клиент:
               </span>
@@ -320,7 +320,7 @@ const StandardReceipt = ({
 
         {/* Note Block */}
         {sale?.note && (
-          <div className="mb-1 rounded-lg border border-dashed border-zinc-300 dark:border-zinc-700 bg-white/50 dark:bg-zinc-900/50 px-2.5 py-1 text-[9px] sm:text-[10px]">
+          <div className="mb-1 rounded-lg border border-dashed border-border bg-white/50 dark:bg-zinc-900/50 px-2.5 py-1 text-[9px] sm:text-[10px]">
             <span className="mr-1 font-normal tracking-widest text-zinc-500 uppercase">
               Бележка:
             </span>
@@ -759,7 +759,7 @@ export function SharedReceiptClient({
 
             {/* Midline cutting marker between the two 1/2 A4 halves */}
             <div className="cut-line-container w-full h-[11mm] relative flex items-center justify-center my-0">
-              <div className="absolute inset-x-0 border-t border-dashed border-zinc-300 dark:border-zinc-700 print:border-zinc-400" />
+              <div className="absolute inset-x-0 border-t border-dashed border-border print:border-zinc-400" />
               <div className="relative flex items-center gap-1.5 bg-card print:bg-white px-3 text-muted-foreground print:text-zinc-600 text-[9px] sm:text-[10px] font-medium tracking-widest uppercase">
                 <Scissors className="size-3.5" />
                 <span>Линия за изрязване (1/2 А4)</span>

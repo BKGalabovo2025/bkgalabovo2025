@@ -497,7 +497,7 @@ export function SmartSessionBuilderDialog({
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
               <div className="space-y-3 rounded-2xl border border-zinc-200/80 bg-zinc-50/60 p-4 lg:col-span-5 dark:border-zinc-800 dark:bg-zinc-900/50">
                 <div className="flex items-center justify-between">
-                  <Label className="flex items-center gap-1.5 text-xs font-bold uppercase text-zinc-700 dark:text-zinc-200">
+                  <Label className="flex items-center gap-1.5 text-xs font-bold uppercase text-foreground/85">
                     <Calendar className="size-3.5 text-indigo-500" />
                     1. Тренировка от Графика & Присъстващи (
                     {selectedMemberIds.length})
@@ -590,7 +590,7 @@ export function SmartSessionBuilderDialog({
 
               {/* Стъпка 2: Параметри, Инвентар и 4 Режима на деня */}
               <div className="space-y-4 rounded-2xl border border-zinc-200/80 bg-zinc-50/60 p-4 lg:col-span-7 dark:border-zinc-800 dark:bg-zinc-900/50">
-                <Label className="text-xs font-bold uppercase text-zinc-700 dark:text-zinc-200">
+                <Label className="text-xs font-bold uppercase text-foreground/85">
                   2. Време, Кортове, Инвентар и Режим на деня
                 </Label>
 

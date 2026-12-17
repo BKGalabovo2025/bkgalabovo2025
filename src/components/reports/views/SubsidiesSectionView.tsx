@@ -3,6 +3,7 @@
 import React from "react";
 
 import { SubsidiesAndInvoicesWorkspace } from "@/components/reports/SubsidiesAndInvoicesWorkspace";
+import { ReportingFlowStrip } from "@/components/shared/ReportingFlowStrip";
 import { BentoCard } from "@/components/ui/bento-card";
 
 import { useReportsContext } from "../ReportsContext";
@@ -11,11 +12,14 @@ export function SubsidiesSectionView() {
   const { activeBranch } = useReportsContext();
 
   return (
-    <BentoCard className="overflow-hidden border border-zinc-200/80 bg-white p-3.5 sm:p-5 shadow-xs rounded-2xl dark:border-zinc-800 dark:bg-zinc-950">
-      <SubsidiesAndInvoicesWorkspace
-        siteId={activeBranch || "bkgalabovo"}
-        defaultTab="subsidies"
-      />
-    </BentoCard>
+    <div className="space-y-3">
+      <ReportingFlowStrip current="subsidies" />
+      <BentoCard className="overflow-hidden border border-border/80 bg-background p-3.5 sm:p-5 shadow-xs rounded-2xl">
+        <SubsidiesAndInvoicesWorkspace
+          siteId={activeBranch || "bkgalabovo"}
+          defaultTab="subsidies"
+        />
+      </BentoCard>
+    </div>
   );
 }

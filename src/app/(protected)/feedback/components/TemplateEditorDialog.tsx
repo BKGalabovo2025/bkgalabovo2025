@@ -179,7 +179,7 @@ export function TemplateEditorDialog({
             {/* Meta info */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5 sm:col-span-2">
-                <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-200">
+                <Label className="text-xs font-bold text-foreground/85">
                   Име на шаблона *
                 </Label>
                 <Input
@@ -191,7 +191,7 @@ export function TemplateEditorDialog({
               </div>
 
               <div className="space-y-1.5 sm:col-span-2">
-                <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-200">
+                <Label className="text-xs font-bold text-foreground/85">
                   Описание на шаблона
                 </Label>
                 <Input
@@ -203,7 +203,7 @@ export function TemplateEditorDialog({
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-200">
+                <Label className="text-xs font-bold text-foreground/85">
                   Тип събитие по подразбиране
                 </Label>
                 <Select

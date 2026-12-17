@@ -191,7 +191,7 @@ export function RecoveryClientPackages() {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="size-8 text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+                          className="size-8 text-zinc-400 hover:text-foreground"
                           disabled={isProcessing === pkg.id}
                         >
                           {isProcessing === pkg.id ? (
@@ -290,7 +290,7 @@ export function RecoveryClientPackages() {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="size-8 text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+                      className="size-8 text-zinc-400 hover:text-foreground"
                       disabled={isProcessing === pkg.id}
                     >
                       {isProcessing === pkg.id ? (

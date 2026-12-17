@@ -15,7 +15,7 @@ export function VisualCheckbox({
   return (
     <div
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-sm border border-zinc-300 dark:border-zinc-700",
+        "flex shrink-0 items-center justify-center rounded-sm border border-border",
         checked
           ? "border-zinc-950 bg-zinc-950 dark:border-zinc-100 dark:bg-zinc-100"
           : "bg-card",

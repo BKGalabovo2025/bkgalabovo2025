@@ -18,3 +18,9 @@
    - Тествайте възстановяването върху отделен staging проект, преди да докосвате продукционната база.
    - Използвайте `npx tsx scripts/restore-backup.ts --confirm` с посочен `FIREBASE_SERVICE_ACCOUNT_JSON`.
 3. **Health Check:** Проверете `GET /api/health` (очакван отговор `200 { status: "ok", firestore: "connected" }`).
+
+## 3. AI (Gemini API) & Файлово съхранение
+
+- **Конфигурация:** `GEMINI_API_KEY` трябва да е зададен във Vercel (Production и Preview) и в локалния `.env.local`.
+- **Fallback верига:** Всички Gemini AI маршрути използват споделения клиент `src/lib/gemini-mms.ts` (`callGeminiWithFallback`), който автоматично превключва между `gemini-3.5-flash-lite` → `gemini-2.5-flash` → `gemini-3.5-flash` при `404`/`429`/`503` и прилага rate limiting на входа.
+- **Chunked файлове:** Документи над лимита на единичен Firestore документ се сглобяват от сървърния helper `src/lib/server/stored-file-reader.ts` (`readStoredFileBuffer`).

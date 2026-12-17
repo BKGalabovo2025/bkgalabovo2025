@@ -367,7 +367,7 @@ export const SchoolLetterPrint = ({
           <div className="flex flex-wrap items-center gap-2">
             <label
               htmlFor="school-letter-event-select"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-700 dark:text-zinc-200"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground/85"
             >
               <Calendar className="size-3.5 text-blue-600 dark:text-blue-400" />
               Събитие от графика:

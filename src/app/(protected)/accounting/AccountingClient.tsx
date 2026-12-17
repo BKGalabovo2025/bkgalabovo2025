@@ -45,6 +45,7 @@ const BusinessTripPdfTemplates = dynamic(
   { ssr: false }
 );
 import { PageHeader } from "@/components/layout/page-header";
+import { ReportingFlowStrip } from "@/components/shared/ReportingFlowStrip";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -1264,6 +1265,7 @@ export default function AccountingClient({
 
   return (
     <div className="relative space-y-3 pb-6 duration-500 animate-in fade-in">
+      <ReportingFlowStrip current="accounting" />
       {/* ── Compact Page Header ── */}
       <PageHeader
         title="Счетоводни отчети"
@@ -1542,7 +1544,7 @@ export default function AccountingClient({
             variant="ghost"
             size="sm"
             onClick={goToCurrentMonth}
-            className="h-7.5 shrink-0 px-2 text-[11px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
+            className="h-7.5 shrink-0 px-2 text-[11px] text-zinc-500 hover:text-foreground"
           >
             Текущ
           </Button>
