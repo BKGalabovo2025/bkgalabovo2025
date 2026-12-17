@@ -265,9 +265,25 @@ export async function saveSubsidyReportAction(
 
         for (const otherTid of other.selectedTripIds || []) {
           if (incomingTripIdSet.has(otherTid)) {
+            let tripLabel = otherTid;
+            try {
+              const tripSnap = await adminDb
+                .collection("business_trips")
+                .doc(otherTid)
+                .get();
+              if (tripSnap.exists) {
+                const td = tripSnap.data() || {};
+                const no = td.orderNumber ? `№ ${td.orderNumber} ` : "";
+                const name = td.tournamentName || td.title || "";
+                tripLabel =
+                  `${no}${name ? `(${name})` : ""}`.trim() || otherTid;
+              }
+            } catch {
+              // ignore lookup error, fallback to ID
+            }
             return {
               success: false,
-              error: `Една от избраните командировки вече е отчетена в субсидия "${other.title || docSnap.id}". Не се допуска дублиране.`,
+              error: `Командировка ${tripLabel} вече е отчетена в субсидия "${other.title || docSnap.id}". Не се допуска дублиране.`,
             };
           }
         }
