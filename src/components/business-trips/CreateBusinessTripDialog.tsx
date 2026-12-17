@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -1129,15 +1129,15 @@ export function CreateBusinessTripDialog({
                               преспиване на място)
                             </SelectItem>
                             <SelectItem value="daily_commute">
-                              🚗 Ежедневно пътуване (всеки ден отиване и връщане
-                              без нощувка)
+                              🚗 Еднодневно пътуване (всеки ден отиване и
+                              връщане без нощувка)
                             </SelectItem>
                           </SelectContent>
                         </Select>
                         <FormDescription className="text-[11px] leading-relaxed text-amber-900 dark:text-amber-200">
                           {field.value === "daily_commute" ? (
                             <>
-                              ✓ <strong>Ежедневно пътуване:</strong> Отборът се
+                              ✓ <strong>Еднодневно пътуване:</strong> Отборът се
                               връща в Гълъбово след всеки състезателен ден
                               (напр. турнири в Първомай, Хасково, Казанлък).
                               Въведете разстоянието за{" "}

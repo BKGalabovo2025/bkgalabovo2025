@@ -17,6 +17,10 @@ import { formatOrgName } from "@/lib/business-trip-protocol";
 import { BusinessTrip, TripExpense } from "@/types/business-trip.types";
 import { ScheduleEvent } from "@/types/index";
 import { Member } from "@/types/member.types";
+import {
+  STANDINGS_DISCIPLINE_SHORT_LABELS,
+  type StandingsRow,
+} from "@/types/standings-report.types";
 
 interface PersonStat {
   id: string;
@@ -517,6 +521,31 @@ export function buildReportApplicationsText(
   return lines.join("\n");
 }
 
+export function buildResultsSectionText(
+  organizer: string,
+  standingsRows?: StandingsRow[]
+): string {
+  if (!standingsRows || standingsRows.length === 0) {
+    return `Състезателите на клуба взеха участие в утвърдените турнирни дисциплини съгласно официалната Наредба (регламент) на ${organizer}. Отборът демонстрира отлична състезателна подготовка, висок спортен дух, отборен синхрон и стриктна дисциплина на и извън корта. Всички срещи се проведоха при спазване на състезателния правилник и указанията на треньора. Поставените цели за турнира и спортно-техническото представяне са изпълнени успешно, а постигнатите резултати са отразени в официалното класиране.`;
+  }
+
+  const lines = standingsRows.map((r) => {
+    const partner = r.partnerName?.trim()
+      ? ` (партньор: ${r.partnerName.trim()})`
+      : "";
+    const age = r.ageGroup?.trim() ? `${r.ageGroup.trim()}, ` : "";
+    const disc =
+      STANDINGS_DISCIPLINE_SHORT_LABELS[r.discipline] || r.discipline;
+    const placeStr = String(r.place || "").trim() || "участие";
+    const compStr = r.competitionCount?.trim()
+      ? ` (конкуренция: ${r.competitionCount.trim()})`
+      : "";
+    return `• ${r.athleteName}${partner} — ${age}${disc}: ${placeStr} място${compStr};`;
+  });
+
+  return `Състезателите на клуба взеха участие в утвърдените турнирни дисциплини съгласно официалната Наредба (регламент) на ${organizer} и постигнаха следните официални класирания:\n${lines.join("\n")}\nВсички срещи се проведоха при спазване на състезателния правилник и указанията на треньора, а пълните резултати са отразени в приложеното официално класиране.`;
+}
+
 /**
  * Генерира целия текст на Доклада за командировка по подразбиране по единен стандарт.
  */
@@ -525,7 +554,8 @@ export function generateDefaultReportText(
   membersDict: Record<string, Member>,
   attachMatchProtocols: boolean = false,
   expenses: TripExpense[] = [],
-  event?: ScheduleEvent | null
+  event?: ScheduleEvent | null,
+  standingsRows?: StandingsRow[]
 ): string {
   const site = getSiteConfig();
   const coach = membersDict[trip.coachId];
@@ -588,6 +618,7 @@ export function generateDefaultReportText(
     : "";
 
   const staySection = buildStaySectionText(trip, membersDict);
+  const resultsSection = buildResultsSectionText(organizer, standingsRows);
   const appSection = buildReportApplicationsText(
     trip,
     expenses,
@@ -598,7 +629,7 @@ export function generateDefaultReportText(
 В периода от ${startStr} г. до ${endStr} г. представителният отбор на ${formatOrgName(site.name)} взе официално участие в състезанието ${trip.title}, проведено в ${destCity}. Турнирът се организира от ${organizer} с клуб домакин ${hostClub}. Участието се осъществи въз основа на Заповед за командировка № ${orderNum} от ${orderDate} г. и Решение на УС № ${decisionNum} от ${decisionDate} г.${protocolNum ? `${protocolNum}.` : ""} Отборът бе ръководен от ${coachName} (${coachRole}) ${delegationSummary}.
 
 2. СПОРТНО-ТЕХНИЧЕСКИ РЕЗУЛТАТИ И ПРЕДСТАВЯНЕ:
-Състезателите на клуба взеха участие в утвърдените турнирни дисциплини съгласно официалната Наредба (регламент) на ${organizer}. Отборът демонстрира отлична състезателна подготовка, висок спортен дух, отборен синхрон и стриктна дисциплина на и извън корта. Всички срещи се проведоха при спазване на състезателния правилник и указанията на треньора. Поставените цели за турнира и спортно-техническото представяне са изпълнени успешно, а постигнатите резултати са отразени в официалното класиране.
+${resultsSection}
 
 3. ТРАНСПОРТ, ПРЕСТОЙ И МАТЕРИАЛНО-ФИНАНСОВО ОБЕЗПЕЧАВАНЕ:
 ${staySection}
@@ -648,4 +679,51 @@ export function updateReportTextStaySection(
   }
 
   return `${existingText}\n\n3. ТРАНСПОРТ, ПРЕСТОЙ И МАТЕРИАЛНО-ФИНАНСОВО ОБЕЗПЕЧАВАНЕ:\n${stayText}`;
+}
+
+/**
+ * Актуализира раздел 2 (СПОРТНО-ТЕХНИЧЕСКИ РЕЗУЛТАТИ И ПРЕДСТАВЯНЕ)
+ * с реалните класирания на състезателите.
+ */
+export function updateReportTextResultsSection(
+  existingText: string | undefined,
+  trip: BusinessTrip,
+  membersDict: Record<string, Member>,
+  standingsRows: StandingsRow[],
+  expenses: TripExpense[] = [],
+  event?: ScheduleEvent | null
+): string {
+  if (!existingText || existingText.trim() === "") {
+    return generateDefaultReportText(
+      trip,
+      membersDict,
+      Boolean(trip.attachMatchProtocols),
+      expenses,
+      event,
+      standingsRows
+    );
+  }
+
+  const organizer =
+    (event as { organizer?: string } | undefined)?.organizer ||
+    trip.organizer ||
+    "Българска федерация бадминтон (БФБ)";
+  const resultsSection = buildResultsSectionText(organizer, standingsRows);
+
+  const marker2 = "2. СПОРТНО-ТЕХНИЧЕСКИ РЕЗУЛТАТИ";
+  const marker3 = "3. ТРАНСПОРТ";
+  const marker3Old = "3. ПРЕСТОЙ";
+
+  const idx2 = existingText.toUpperCase().indexOf(marker2.toUpperCase());
+  if (idx2 !== -1) {
+    let idx3 = existingText.toUpperCase().indexOf(marker3.toUpperCase(), idx2);
+    if (idx3 === -1) {
+      idx3 = existingText.toUpperCase().indexOf(marker3Old.toUpperCase(), idx2);
+    }
+    const before = existingText.slice(0, idx2);
+    const after = idx3 !== -1 ? "\n\n" + existingText.slice(idx3) : "";
+    return `${before}2. СПОРТНО-ТЕХНИЧЕСКИ РЕЗУЛТАТИ И ПРЕДСТАВЯНЕ:\n${resultsSection}${after}`;
+  }
+
+  return `${existingText}\n\n2. СПОРТНО-ТЕХНИЧЕСКИ РЕЗУЛТАТИ И ПРЕДСТАВЯНЕ:\n${resultsSection}`;
 }

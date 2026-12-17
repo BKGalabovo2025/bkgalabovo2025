@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   AlertTriangle,
@@ -558,7 +558,7 @@ export function TripOverviewView() {
               >
                 <span aria-hidden="true">{isDailyCommute ? "🔄 " : "🏨 "}</span>
                 {isDailyCommute
-                  ? "Ежедневно пътуване (без нощувка)"
+                  ? "Еднодневно пътуване (без нощувка)"
                   : "Еднократно пътуване с престой"}
               </Badge>
             </div>

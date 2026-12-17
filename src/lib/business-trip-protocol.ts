@@ -402,7 +402,7 @@ export function generateDefaultProtocolText(
   if (!coversSleep) {
     excludedParts.push(
       isDailyCommute
-        ? "ежедневно пътуване без нощувка"
+        ? "еднодневно пътуване без нощувка"
         : "нощувки не се поемат от клуба"
     );
   }

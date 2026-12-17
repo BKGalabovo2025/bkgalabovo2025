@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Download, Eye, Loader2, Pencil } from "lucide-react";
 import React, { useState } from "react";
@@ -183,7 +183,7 @@ export function TripOrderView() {
             >
               <span aria-hidden="true">{isDailyCommute ? "🔄 " : "🏨 "}</span>
               {isDailyCommute
-                ? "Ежедневно пътуване (без нощувка)"
+                ? "Еднодневно пътуване (без нощувка)"
                 : "Еднократно пътуване (с престой)"}
             </Badge>
           </div>

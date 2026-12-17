@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { format } from "date-fns";
 import {
@@ -983,7 +983,7 @@ export function BusinessTripManagerDialog({
                               <div>
                                 <span className="font-semibold">
                                   {trip.vehicle?.commuteMode === "daily_commute"
-                                    ? "Ежедневно пътуване (без нощувка): "
+                                    ? "Еднодневно пътуване (без нощувка): "
                                     : "Отпадане на състезатели по-рано? "}
                                 </span>
                                 <span className="text-[11px] text-blue-800 dark:text-blue-300">

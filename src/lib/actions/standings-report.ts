@@ -496,3 +496,77 @@ export async function updateStandingRowCompetitionAction(
     };
   }
 }
+
+function normalizeTripTitleForMatch(raw?: string): string {
+  return String(raw || "")
+    .replace(/^командировка:\s*/i, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+export async function getTripStandingsRowsAction(params: {
+  siteId?: string;
+  year: number;
+  tripId: string;
+  eventId?: string;
+  tournamentTitle?: string;
+}): Promise<{ success: boolean; rows: StandingsRow[]; error?: string }> {
+  try {
+    const cleanSiteId = params.siteId || "bkgalabovo";
+    await ensureAdminWithSite(undefined, cleanSiteId);
+    const adminDb = getAdminDb();
+    const docKey = `${cleanSiteId}_${params.year}`;
+    const snap = await adminDb
+      .collection("standings_report_docs")
+      .doc(docKey)
+      .get();
+
+    if (!snap.exists) {
+      return { success: true, rows: [] };
+    }
+
+    const data = snap.data() as {
+      manualRows?: StandingsRow[];
+      extractedByFileId?: Record<string, StandingsRow[]>;
+    };
+
+    const allRows: StandingsRow[] = [
+      ...Object.values(data.extractedByFileId || {}).flat(),
+      ...(data.manualRows || []),
+    ];
+
+    const targetTitleNorm = normalizeTripTitleForMatch(params.tournamentTitle);
+    const matched = allRows.filter((r) => {
+      if (params.tripId && r.tripId === params.tripId) return true;
+      if (params.eventId && r.eventId === params.eventId) return true;
+      if (
+        targetTitleNorm &&
+        normalizeTripTitleForMatch(r.tournamentTitle) === targetTitleNorm
+      ) {
+        return true;
+      }
+      return false;
+    });
+
+    const seen = new Set<string>();
+    const unique: StandingsRow[] = [];
+    for (const r of matched) {
+      const key = `${(r.athleteName || "").trim().toLowerCase()}|${(r.partnerName || "").trim().toLowerCase()}|${(r.ageGroup || "").trim().toLowerCase()}|${r.discipline}|${String(r.place).trim()}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      unique.push(r);
+    }
+
+    return { success: true, rows: unique };
+  } catch (error) {
+    return {
+      success: false,
+      rows: [],
+      error:
+        error instanceof Error
+          ? error.message
+          : "Грешка при зареждане на класиранията",
+    };
+  }
+}

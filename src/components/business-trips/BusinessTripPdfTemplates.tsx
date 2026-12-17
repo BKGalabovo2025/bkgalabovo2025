@@ -43,6 +43,7 @@ import { generateDefaultReportText } from "@/lib/business-trip-report";
 import { BusinessTrip, TripExpense } from "@/types/business-trip.types";
 import { ScheduleEvent } from "@/types/index";
 import { Member } from "@/types/member.types";
+import type { StandingsRow } from "@/types/standings-report.types";
 
 import {
   eurToBgn,
@@ -62,6 +63,7 @@ interface BusinessTripPdfTemplatesProps {
   expenses: TripExpense[];
   showBgn?: boolean;
   idSuffix?: string;
+  standingsRows?: StandingsRow[];
 }
 
 export function BusinessTripPdfTemplates({
@@ -70,6 +72,7 @@ export function BusinessTripPdfTemplates({
   membersDict,
   expenses = [],
   idSuffix = "",
+  standingsRows,
 }: BusinessTripPdfTemplatesProps) {
   if (!tripProp) return null;
   const trip = resolveTripNumbers(tripProp);
@@ -3323,7 +3326,8 @@ export function BusinessTripPdfTemplates({
           membersDict,
           Boolean(trip.attachMatchProtocols),
           expenses,
-          event
+          event,
+          standingsRows
         );
 
         const displayReportText =
