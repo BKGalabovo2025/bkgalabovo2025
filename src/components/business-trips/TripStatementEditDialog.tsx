@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { differenceInCalendarDays } from "date-fns";
 import {
@@ -148,7 +148,8 @@ export function TripStatementEditDialog({
     : 0;
   const rawAccomRate = trip?.financials.accommodationRateEUR ?? 0;
   const rawBasePerDiem =
-    trip?.expensesCoverage === "transport_only"
+    trip?.expensesCoverage === "transport_only" ||
+    trip?.expensesCoverage === "sleep_only"
       ? 0
       : (trip?.financials.perDiemOverrideEUR ??
         trip?.financials.perDiemRateEUR ??
@@ -418,7 +419,8 @@ export function TripStatementEditDialog({
 
   // Rates
   const basePerDiemEUR =
-    trip?.expensesCoverage === "transport_only"
+    trip?.expensesCoverage === "transport_only" ||
+    trip?.expensesCoverage === "sleep_only"
       ? 0
       : (trip?.financials.perDiemOverrideEUR ??
         trip?.financials.perDiemRateEUR ??

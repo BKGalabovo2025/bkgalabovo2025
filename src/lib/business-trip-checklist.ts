@@ -423,7 +423,9 @@ export function checkTripCompleteness(
       coverage === "transport_food_sleep",
     needsAccom:
       !isDailyCommute &&
-      (coverage === "food_and_sleep" || coverage === "transport_food_sleep"),
+      (coverage === "sleep_only" ||
+        coverage === "food_and_sleep" ||
+        coverage === "transport_food_sleep"),
     needsPerDiem:
       coverage === "food_only" ||
       coverage === "food_and_sleep" ||

@@ -260,8 +260,10 @@ export function CreateBusinessTripDialog({
       baseRate = 22; // С нощувка (Наредба 2026)
     }
     form.setValue("financials.perDiemRateEUR", baseRate);
-    if (coverage === "transport_only") {
+    if (coverage === "transport_only" || coverage === "sleep_only") {
       form.setValue("financials.perDiemOverrideEUR", undefined);
+    }
+    if (coverage === "transport_only") {
       form.setValue("financials.accommodationRateEUR", 0);
     }
   }, [coverage, form, initialData]);
@@ -340,7 +342,8 @@ export function CreateBusinessTripDialog({
       }
 
       const isTransportOnlyCoverage =
-        values.expensesCoverage === "transport_only";
+        values.expensesCoverage === "transport_only" ||
+        values.expensesCoverage === "sleep_only";
       const rawOverrides =
         values.participantOverrides || initialData?.participantOverrides;
       const cleanedParticipantOverrides =
@@ -2128,6 +2131,9 @@ export function CreateBusinessTripDialog({
                           <SelectItem value="food_only">
                             Само дневни пари
                           </SelectItem>
+                          <SelectItem value="sleep_only">
+                            Само нощувки
+                          </SelectItem>
                           <SelectItem value="food_and_sleep">
                             Дневни пари + Нощувки
                           </SelectItem>
@@ -2175,6 +2181,15 @@ export function CreateBusinessTripDialog({
                               </>
                             )}{" "}
                             Нощувки не се поемат.
+                          </>
+                        )}
+                        {field.value === "sleep_only" && (
+                          <>
+                            🛏️ <strong>Само нощувки:</strong> Клубът поема
+                            единствено квартирните разходи срещу фактура.
+                            Транспортът <strong>е без разход за клуба</strong> и
+                            дневни пари <strong>НЕ се начисляват</strong> (0.00
+                            €).
                           </>
                         )}
                         {field.value === "food_and_sleep" && (

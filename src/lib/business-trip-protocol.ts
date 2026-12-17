@@ -379,12 +379,14 @@ export function generateDefaultProtocolText(
   const isFreeTransport =
     trip.transportType === "free" ||
     cov === "food_only" ||
+    cov === "sleep_only" ||
     cov === "food_and_sleep";
   const coversTransport = !isFreeTransport;
-  const coversPerDiem = cov !== "transport_only";
+  const coversPerDiem = cov !== "transport_only" && cov !== "sleep_only";
   const coversSleep =
     !isDailyCommute &&
-    (cov === "food_and_sleep" ||
+    (cov === "sleep_only" ||
+      cov === "food_and_sleep" ||
       cov === "transport_food_sleep" ||
       (!cov && (trip.financials?.accommodationRateEUR ?? 0) > 0));
   const coversEntryFee = Boolean(trip.financials?.hasEntryFee);

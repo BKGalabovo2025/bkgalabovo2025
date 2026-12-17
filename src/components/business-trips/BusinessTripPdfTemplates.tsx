@@ -162,10 +162,12 @@ export function BusinessTripPdfTemplates({
   const isEndValid = !isNaN(endD.getTime());
   const coverage = trip.expensesCoverage;
   const coverageHasAccom =
-    coverage === "food_and_sleep" || coverage === "transport_food_sleep";
+    coverage === "sleep_only" ||
+    coverage === "food_and_sleep" ||
+    coverage === "transport_food_sleep";
   // Същите правила като calculateTripStatementTotals (business-trip-calc.ts)
   const basePerDiemEUR =
-    coverage === "transport_only"
+    coverage === "transport_only" || coverage === "sleep_only"
       ? 0
       : (trip.financials.perDiemOverrideEUR ??
         trip.financials.perDiemRateEUR ??

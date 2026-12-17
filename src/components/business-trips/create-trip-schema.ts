@@ -17,6 +17,7 @@ export const FormSchema = BusinessTripSchema.extend({
   expensesCoverage: z.enum([
     "transport_only",
     "food_only",
+    "sleep_only",
     "food_and_sleep",
     "transport_and_food",
     "transport_food_sleep",

@@ -232,6 +232,7 @@ export function TripOrderView() {
                 {trip.expensesCoverage === "transport_only" &&
                   "Само транспорт (гориво)"}
                 {trip.expensesCoverage === "food_only" && "Само дневни пари"}
+                {trip.expensesCoverage === "sleep_only" && "Само нощувки"}
                 {trip.expensesCoverage === "food_and_sleep" &&
                   "Дневни + Нощувки"}
                 {trip.expensesCoverage === "transport_and_food" &&

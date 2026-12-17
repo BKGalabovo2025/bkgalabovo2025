@@ -50,6 +50,7 @@ export function isTripCoverageWithoutAccom(
     return true;
   }
   if (
+    coverage !== "sleep_only" &&
     coverage !== "food_and_sleep" &&
     coverage !== "transport_food_sleep" &&
     accomRateEUR === 0 &&
@@ -195,7 +196,8 @@ export function calculateTripStatementTotals(
   const plannedDays = Math.max(1, differenceInCalendarDays(eDate, sDate) + 1);
 
   const isTransportOnly = trip.expensesCoverage === "transport_only";
-  const basePerDiemEUR = isTransportOnly
+  const isNoPerDiem = isTransportOnly || trip.expensesCoverage === "sleep_only";
+  const basePerDiemEUR = isNoPerDiem
     ? 0
     : (trip.financials?.perDiemOverrideEUR ??
       trip.financials?.perDiemRateEUR ??
@@ -985,12 +987,14 @@ export function calculateTripEarlyReturnCorrection(
     (key) => !(overrides[key]?.excluded ?? false)
   );
 
-  const basePerDiemEUR =
-    trip.expensesCoverage === "transport_only"
-      ? 0
-      : (trip.financials?.perDiemOverrideEUR ??
-        trip.financials?.perDiemRateEUR ??
-        0);
+  const isNoPerDiem =
+    trip.expensesCoverage === "transport_only" ||
+    trip.expensesCoverage === "sleep_only";
+  const basePerDiemEUR = isNoPerDiem
+    ? 0
+    : (trip.financials?.perDiemOverrideEUR ??
+      trip.financials?.perDiemRateEUR ??
+      0);
   const { fullRate, noStayRate } = getEffectiveTripRates(basePerDiemEUR);
   const coverageExcludesAccom = isTripCoverageWithoutAccom(
     trip.expensesCoverage,
@@ -1020,7 +1024,7 @@ export function calculateTripEarlyReturnCorrection(
   let plannedPerDiemTotalEUR = 0;
   let actualPerDiemTotalEUR = 0;
 
-  if (trip.expensesCoverage !== "transport_only" && basePerDiemEUR > 0) {
+  if (!isNoPerDiem && basePerDiemEUR > 0) {
     for (const key of personKeys) {
       const pOv = overrides[key];
       const pActualDays =
@@ -1038,17 +1042,13 @@ export function calculateTripEarlyReturnCorrection(
       const actualIsNoStay =
         pActualNights === 0 || pOv?.stayedOvernight === false;
       const plannedRate = resolvePersonRate(
-        trip.expensesCoverage === "transport_only"
-          ? undefined
-          : pOv?.perDiemRateEUR,
+        isNoPerDiem ? undefined : pOv?.perDiemRateEUR,
         plannedIsNoStay,
         noStayRate,
         fullRate
       );
       const actualRate = resolvePersonRate(
-        trip.expensesCoverage === "transport_only"
-          ? undefined
-          : pOv?.perDiemRateEUR,
+        isNoPerDiem ? undefined : pOv?.perDiemRateEUR,
         actualIsNoStay,
         noStayRate,
         fullRate

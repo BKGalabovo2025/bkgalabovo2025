@@ -478,7 +478,9 @@ export function buildStaySectionText(
     trip.financials?.perDiemRateEUR ??
     11;
   const hasPerDiemFinance =
-    trip.expensesCoverage !== "transport_only" && perDiemRate > 0;
+    trip.expensesCoverage !== "transport_only" &&
+    trip.expensesCoverage !== "sleep_only" &&
+    perDiemRate > 0;
   const financeLine = hasPerDiemFinance
     ? `• Финансово обезпечаване: На командированите лица са начислени и изплатени полагащите се командировъчни пари (дневни в размер на ${perDiemRate.toFixed(2)} € на ден на лице съгласно Наредбата за командировките в страната), подробно отразени във Финансовата ведомост.`
     : `• Финансово обезпечаване: Не са начислявани дневни пари (съгласно определените условия в Заповедта за командировка).`;
