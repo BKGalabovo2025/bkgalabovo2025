@@ -4,7 +4,7 @@ import "server-only";
 import * as admin from "firebase-admin";
 import { revalidatePath } from "next/cache";
 
-import { ensureAdminWithSite } from "@/lib/auth-utils";
+import { ensureAdminFromSession, ensureAdminWithSite } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { serverCache } from "@/lib/server-cache";
 import {
@@ -199,6 +199,7 @@ export async function updateCampaignStatusServerAction(
   newStatus: "active" | "closed"
 ): Promise<{ success: boolean; error?: string }> {
   try {
+    await ensureAdminFromSession();
     const adminDb = getAdminDb();
     const campaignRef = adminDb
       .collection(CAMPAIGNS_COLLECTION)
@@ -235,6 +236,7 @@ export async function updateSubmissionStatusServerAction(
   highlightQuote?: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
+    await ensureAdminFromSession();
     const adminDb = getAdminDb();
     const submissionRef = adminDb
       .collection(SUBMISSIONS_COLLECTION)
@@ -275,6 +277,7 @@ export async function deleteSubmissionServerAction(
   submissionId: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
+    await ensureAdminFromSession();
     const adminDb = getAdminDb();
     const submissionRef = adminDb
       .collection(SUBMISSIONS_COLLECTION)
@@ -303,6 +306,7 @@ export async function deleteCampaignServerAction(
   campaignId: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
+    await ensureAdminFromSession();
     const adminDb = getAdminDb();
     const campaignRef = adminDb
       .collection(CAMPAIGNS_COLLECTION)
