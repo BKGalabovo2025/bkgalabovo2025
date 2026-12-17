@@ -140,6 +140,10 @@ export const MemberForm = ({
       hasSignedDeclaration: false,
       hasMedicalCertificate: false,
       isLicensed: false,
+      isNationalTeamAthlete: false,
+      nationalTeamYear: "",
+      enteredSportsSchool: false,
+      sportsSchoolYear: "",
       isClubMember:
         (safeInitialData.isClubMember as boolean | undefined) ??
         safeInitialData.memberType === "regular",

@@ -7,6 +7,10 @@ import { z } from "zod";
 import { isClubMemberProfile } from "@/components/members/list/member-list-sections";
 import { ensureAdminWithSite } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
+import {
+  callGeminiWithFallback,
+  resolveGeminiApiKey as resolveSharedGeminiKey,
+} from "@/lib/gemini-mms";
 import { serverCache } from "@/lib/server-cache";
 import {
   inferAgeGroupFromText,
@@ -31,19 +35,7 @@ const RequestSchema = z.object({
 });
 
 function resolveGeminiApiKey(): string | undefined {
-  try {
-    const envPath = path.join(process.cwd(), ".env.local");
-    if (fs.existsSync(envPath)) {
-      const content = fs.readFileSync(envPath, "utf8");
-      const m = content.match(/^GEMINI_API_KEY=(.+)$/m);
-      if (m?.[1]) {
-        return m[1].trim().replace(/^["']|["']$/g, "");
-      }
-    }
-  } catch {
-    // ignore
-  }
-  return process.env.GEMINI_API_KEY;
+  return resolveSharedGeminiKey();
 }
 
 async function loadFileBuffer(
@@ -190,6 +182,7 @@ export async function POST(req: NextRequest) {
         discipline: p.discipline,
         disciplineLabel: p.disciplineLabel,
         place: p.place,
+        ...(p.competitionCount ? { competitionCount: p.competitionCount } : {}),
         ...(p.partnerName ? { partnerName: p.partnerName } : {}),
         tournamentTitle,
         tournamentDate,
@@ -231,9 +224,17 @@ export async function POST(req: NextRequest) {
 
       const promptText = `Ти си спортен администратор на „Бадминтон клуб Гълъбово“ (БК Гълъбово).
 Анализирай прикачения файл с класиране/протоколи от състезанието „${tournamentTitle}“.
-Извлечи АБСОЛЮТНО ВСИЧКИ класирания и участия на състезатели от БК Гълъбово — БЕЗ ЗНАЧЕНИЕ от заетото място (вкл. 1, 2, 3/4, 5/8, 9/16, 17/32, 33 и т.н.).
+КРИТИЧНО ПРАВИЛО ЗА КЛУБНА ПРИНАДЛЕЖНОСТ:
+Извлечи ЕДИНСТВЕНО състезателите (или отборите), за които в протокола пише, че са от нашия клуб:
+„БАДМИНТОН КЛУБ ГЪЛЪБОВО“, „БК ГЪЛЪБОВО“, „ГЪЛЪБОВО“, „BADMINTON CLUB GALABOVO“, „BADMINTON KLUB GALABOVO“, „BK GALABOVO“ (или „BUL Galabovo“).
+НИКОГА не включвай състезатели от други клубове (Хасково, Стара Загора, Първомай, София, Варна, Свиленград, Пазарджик и др.), дори и да имат сходни имена.
+Извлечи АБСОЛЮТНО ВСИЧКИ заети места на нашите състезатели — БЕЗ ЗНАЧЕНИЕ от мястото (вкл. 1, 2, 3/4, 5/8, 9/16, 17/32, 33 и т.н.).
+За ОТБОРНИ ПЪРВЕНСТВА (ДОП): ако в протокола е посочено класирането на отбора „БК Гълъбово“ / „Бадминтон клуб Гълъбово“ / „Гълъбово“, ЗАДЪЛЖИТЕЛНО го извлечи с "athleteName": "БК Гълъбово" (и отделно извлечи имената на състезателите, ако са изписани в състава на отбора в документа).
+ЗАДЪЛЖИТЕЛНО за всяка дисциплина преброй РЕАЛНИЯ брой редове с участници / двойки / отбори в таблицата на тази дисциплина (колона „competitionCount“).
+ВАЖНО: НЕ взимай автоматично горната граница на последния диапазон (например НЕ пиши "24" само защото пише "17/24", ако реалните редове в таблицата са 22 → запиши "22"; и при двойки НЕ пиши "12" от "9/12" и НЕ пиши 22, ако реалните двойки са 11 → запиши "11", като броиш реалните двойки по 1, не поотделно играчите; при отборно първенство — реалния брой участващи отбори).
+Съкращения на дисциплини: МЕ = Мъже единично (singles), ЖЕ = Жени единично (singles), МД = Мъже двойки (doubles_men), ЖД = Жени двойки (doubles_women), СмД / СМДВ = Смесени двойки (mixed_doubles).
 
-Списък с клубните състезатели на БК Гълъбово (търси основно тях, включително изписани на латиница или със сменена фамилия):
+Списък с клубните състезатели на БК Гълъбово:
 ${clubRosterList}
 
 Върни САМО валиден JSON масив (без markdown) от обекти със следната структура:
@@ -244,6 +245,7 @@ ${clubRosterList}
     "discipline": "един от: singles | doubles_men | doubles_women | mixed_doubles",
     "disciplineLabel": "оригиналното име на дисциплината, напр. Момчета единично U15",
     "place": "точното заето място като текст, напр. 1, 2, 3/4, 5/8, 9/16, 33",
+    "competitionCount": "общ брой участници/двойки/отбори в тази дисциплина (конкуренция), напр. 16",
     "partnerName": "име на партньора при двойки (по избор)"
   }
 ]`;
@@ -267,45 +269,40 @@ ${clubRosterList}
         });
       }
 
-      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const aiRes = await fetch(geminiUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts }],
-          generationConfig: {
-            temperature: 0.1,
-            responseMimeType: "application/json",
-          },
-        }),
+      const aiOutcome = await callGeminiWithFallback({
+        apiKey,
+        parts,
+        temperature: 0.1,
+        responseMimeType: "application/json",
       });
 
-      if (!aiRes.ok) {
-        const errText = await aiRes.text();
+      if (!aiOutcome.ok) {
         return NextResponse.json(
-          { error: `AI грешка (${aiRes.status}): ${errText.slice(0, 200)}` },
+          {
+            error: `AI грешка (${aiOutcome.status}): ${aiOutcome.errorText.slice(0, 200)}`,
+          },
           { status: 502 }
         );
       }
 
-      const aiJson = (await aiRes.json()) as {
-        candidates?: Array<{
-          content?: { parts?: Array<{ text?: string }> };
-        }>;
-      };
-      const rawText = aiJson.candidates?.[0]?.content?.parts?.[0]?.text || "[]";
+      const rawText = aiOutcome.text || "[]";
       const parsedItems = JSON.parse(rawText) as Array<{
         athleteName?: string;
         ageGroup?: string;
         discipline?: string;
         disciplineLabel?: string;
         place?: string | number;
+        competitionCount?: string | number;
         partnerName?: string;
       }>;
 
       const memberByLower = new Map<string, { id: string; gender?: string }>();
       for (const m of clubMembers) {
-        memberByLower.set(`${m.firstName} ${m.lastName}`.trim().toLowerCase(), {
+        const norm = `${m.firstName} ${m.lastName}`
+          .replace(/\s+/g, " ")
+          .trim()
+          .toLowerCase();
+        memberByLower.set(norm, {
           id: m.id,
           gender: m.gender ?? undefined,
         });
@@ -313,8 +310,19 @@ ${clubRosterList}
 
       extractedRows = (Array.isArray(parsedItems) ? parsedItems : [])
         .filter((item) => item?.athleteName && item?.place != null)
+        .filter((item) => {
+          const cleanNorm = String(item.athleteName)
+            .replace(/\s+/g, " ")
+            .trim()
+            .toLowerCase();
+          const isClubTeam =
+            cleanNorm.includes("гълъбово") || cleanNorm.includes("galabovo");
+          return isClubTeam || memberByLower.has(cleanNorm);
+        })
         .map((item, idx) => {
-          const cleanName = String(item.athleteName).trim();
+          const cleanName = String(item.athleteName)
+            .replace(/\s+/g, " ")
+            .trim();
           const matchedMember = memberByLower.get(cleanName.toLowerCase());
           const discipline = normalizeStandingsDiscipline(
             `${item.discipline || ""} ${item.disciplineLabel || ""}`,
@@ -337,6 +345,10 @@ ${clubRosterList}
               ? { disciplineLabel: String(item.disciplineLabel) }
               : {}),
             place: String(item.place).trim(),
+            ...(item.competitionCount !== undefined &&
+            String(item.competitionCount).trim()
+              ? { competitionCount: String(item.competitionCount).trim() }
+              : {}),
             ...(item.partnerName
               ? { partnerName: String(item.partnerName).trim() }
               : {}),
@@ -359,18 +371,34 @@ ${clubRosterList}
     const existingMap =
       (snap.exists ? snap.data()?.extractedByFileId : {}) || {};
 
-    await docRef.set(
-      {
-        siteId,
-        year,
-        extractedByFileId: {
-          ...existingMap,
-          [fileId]: extractedRows,
-        },
-        updatedAt: new Date().toISOString(),
+    const nextPayload = {
+      siteId,
+      year,
+      extractedByFileId: {
+        ...existingMap,
+        [fileId]: extractedRows,
       },
-      { merge: true }
-    );
+      updatedAt: new Date().toISOString(),
+    };
+
+    try {
+      await docRef.set(nextPayload, { merge: true });
+    } catch {
+      // Primary quota exhausted; backup write below
+    }
+
+    try {
+      const { getBackupDb } = await import("@/lib/firebase-admin-backup");
+      const bdb = getBackupDb();
+      if (bdb) {
+        await bdb
+          .collection("standings_report_docs")
+          .doc(docKey)
+          .set(nextPayload, { merge: true });
+      }
+    } catch {
+      // ignore backup warning
+    }
 
     serverCache.invalidate(`standings_report:${siteId}:${year}`);
 

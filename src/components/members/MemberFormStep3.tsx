@@ -164,79 +164,180 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
             const hasSignedDeclaration = form.watch("hasSignedDeclaration");
             const hasMedicalCertificate = form.watch("hasMedicalCertificate");
             const isLicensed = form.watch("isLicensed");
+            const isNationalTeamAthlete = form.watch("isNationalTeamAthlete");
+            const enteredSportsSchool = form.watch("enteredSportsSchool");
             return (
-              <div className="mt-2 grid grid-cols-1 gap-5 border-t border-zinc-100 dark:border-zinc-800 pt-6 sm:col-span-2 sm:grid-cols-3 sm:gap-6">
-                <div
-                  className="flex cursor-pointer flex-row items-start space-y-0 space-x-3 rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/30 dark:bg-zinc-900/30 p-4 sm:p-5"
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={handleKeyboardClick}
-                  onClick={() =>
-                    form.setValue(
-                      "hasSignedDeclaration",
-                      !hasSignedDeclaration,
-                      { shouldValidate: true }
-                    )
-                  }
-                >
-                  <VisualCheckbox
-                    checked={hasSignedDeclaration}
-                    className="size-5"
-                  />
-                  <div className="space-y-1 leading-none">
-                    <p className="text-sm font-medium text-zinc-950 dark:text-zinc-100">
-                      Декларация
-                    </p>
-                    <p className="text-[10px] font-light tracking-wider text-zinc-400 uppercase">
-                      Подписана декларация
-                    </p>
+              <div className="mt-2 space-y-5 border-t border-zinc-100 dark:border-zinc-800 pt-6 sm:col-span-2">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-6">
+                  <div
+                    className="flex cursor-pointer flex-row items-start space-y-0 space-x-3 rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/30 dark:bg-zinc-900/30 p-4 sm:p-5"
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={handleKeyboardClick}
+                    onClick={() =>
+                      form.setValue(
+                        "hasSignedDeclaration",
+                        !hasSignedDeclaration,
+                        { shouldValidate: true }
+                      )
+                    }
+                  >
+                    <VisualCheckbox
+                      checked={hasSignedDeclaration}
+                      className="size-5"
+                    />
+                    <div className="space-y-1 leading-none">
+                      <p className="text-sm font-medium text-zinc-950 dark:text-zinc-100">
+                        Декларация
+                      </p>
+                      <p className="text-[10px] font-light tracking-wider text-zinc-400 uppercase">
+                        Подписана декларация
+                      </p>
+                    </div>
+                  </div>
+                  <div
+                    className="flex cursor-pointer flex-row items-start space-y-0 space-x-3 rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/30 dark:bg-zinc-900/30 p-4 sm:p-5"
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={handleKeyboardClick}
+                    onClick={() =>
+                      form.setValue(
+                        "hasMedicalCertificate",
+                        !hasMedicalCertificate,
+                        { shouldValidate: true }
+                      )
+                    }
+                  >
+                    <VisualCheckbox
+                      checked={hasMedicalCertificate}
+                      className="size-5"
+                    />
+                    <div className="space-y-1 leading-none">
+                      <p className="text-sm font-medium text-zinc-950 dark:text-zinc-100">
+                        Медицинско
+                      </p>
+                      <p className="text-[10px] font-light tracking-wider text-zinc-400 uppercase">
+                        Предадено за годината
+                      </p>
+                    </div>
+                  </div>
+                  <div
+                    className="flex cursor-pointer flex-row items-start space-y-0 space-x-3 rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/30 dark:bg-zinc-900/30 p-4 sm:p-5"
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={handleKeyboardClick}
+                    onClick={() =>
+                      form.setValue("isLicensed", !isLicensed, {
+                        shouldValidate: true,
+                      })
+                    }
+                  >
+                    <VisualCheckbox checked={isLicensed} className="size-5" />
+                    <div className="space-y-1 leading-none">
+                      <p className="text-sm font-medium text-zinc-950 dark:text-zinc-100">
+                        Картотека
+                      </p>
+                      <p className="text-[10px] font-light tracking-wider text-zinc-400 uppercase">
+                        Картотекиран в БФБ
+                      </p>
+                    </div>
                   </div>
                 </div>
-                <div
-                  className="flex cursor-pointer flex-row items-start space-y-0 space-x-3 rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/30 dark:bg-zinc-900/30 p-4 sm:p-5"
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={handleKeyboardClick}
-                  onClick={() =>
-                    form.setValue(
-                      "hasMedicalCertificate",
-                      !hasMedicalCertificate,
-                      { shouldValidate: true }
-                    )
-                  }
-                >
-                  <VisualCheckbox
-                    checked={hasMedicalCertificate}
-                    className="size-5"
-                  />
-                  <div className="space-y-1 leading-none">
-                    <p className="text-sm font-medium text-zinc-950 dark:text-zinc-100">
-                      Медицинско
-                    </p>
-                    <p className="text-[10px] font-light tracking-wider text-zinc-400 uppercase">
-                      Предадено за годината
-                    </p>
+
+                {/* ММС Показатели */}
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
+                  <div className="space-y-3 rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/30 dark:bg-zinc-900/30 p-4 sm:p-5">
+                    <div
+                      className="flex cursor-pointer flex-row items-start space-y-0 space-x-3"
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={handleKeyboardClick}
+                      onClick={() =>
+                        form.setValue(
+                          "isNationalTeamAthlete",
+                          !isNationalTeamAthlete,
+                          { shouldValidate: true }
+                        )
+                      }
+                    >
+                      <VisualCheckbox
+                        checked={isNationalTeamAthlete}
+                        className="size-5"
+                      />
+                      <div className="space-y-1 leading-none">
+                        <p className="text-sm font-medium text-zinc-950 dark:text-zinc-100">
+                          Национален състезател (ММС)
+                        </p>
+                        <p className="text-[10px] font-light tracking-wider text-zinc-400 uppercase">
+                          Участие в национален отбор (МСК)
+                        </p>
+                      </div>
+                    </div>
+                    {isNationalTeamAthlete && (
+                      <FormField
+                        name="nationalTeamYear"
+                        control={form.control}
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormControl>
+                              <Input
+                                {...field}
+                                value={field.value || ""}
+                                placeholder="Година / период (напр. 2026)"
+                                className="h-10 rounded-xl border-zinc-200 bg-white text-sm dark:border-zinc-700 dark:bg-zinc-900"
+                              />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    )}
                   </div>
-                </div>
-                <div
-                  className="flex cursor-pointer flex-row items-start space-y-0 space-x-3 rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/30 dark:bg-zinc-900/30 p-4 sm:p-5"
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={handleKeyboardClick}
-                  onClick={() =>
-                    form.setValue("isLicensed", !isLicensed, {
-                      shouldValidate: true,
-                    })
-                  }
-                >
-                  <VisualCheckbox checked={isLicensed} className="size-5" />
-                  <div className="space-y-1 leading-none">
-                    <p className="text-sm font-medium text-zinc-950 dark:text-zinc-100">
-                      Картотека
-                    </p>
-                    <p className="text-[10px] font-light tracking-wider text-zinc-400 uppercase">
-                      Картотекиран в БФБ
-                    </p>
+
+                  <div className="space-y-3 rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/30 dark:bg-zinc-900/30 p-4 sm:p-5">
+                    <div
+                      className="flex cursor-pointer flex-row items-start space-y-0 space-x-3"
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={handleKeyboardClick}
+                      onClick={() =>
+                        form.setValue(
+                          "enteredSportsSchool",
+                          !enteredSportsSchool,
+                          { shouldValidate: true }
+                        )
+                      }
+                    >
+                      <VisualCheckbox
+                        checked={enteredSportsSchool}
+                        className="size-5"
+                      />
+                      <div className="space-y-1 leading-none">
+                        <p className="text-sm font-medium text-zinc-950 dark:text-zinc-100">
+                          Постъпил в спортно училище (ММС)
+                        </p>
+                        <p className="text-[10px] font-light tracking-wider text-zinc-400 uppercase">
+                          Бонус по Методиката на ММС
+                        </p>
+                      </div>
+                    </div>
+                    {enteredSportsSchool && (
+                      <FormField
+                        name="sportsSchoolYear"
+                        control={form.control}
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormControl>
+                              <Input
+                                {...field}
+                                value={field.value || ""}
+                                placeholder="Учебна година (напр. 2025/2026)"
+                                className="h-10 rounded-xl border-zinc-200 bg-white text-sm dark:border-zinc-700 dark:bg-zinc-900"
+                              />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    )}
                   </div>
                 </div>
               </div>

@@ -187,6 +187,10 @@ export const MemberSchema = z.object({
   signatureUpdatedAt: z.string().nullable().optional(),
 
   // --- Miscellaneous ---
+  isNationalTeamAthlete: z.boolean().optional(),
+  nationalTeamYear: z.string().nullable().optional(),
+  enteredSportsSchool: z.boolean().optional(),
+  sportsSchoolYear: z.string().nullable().optional(),
   suspended: z.boolean().optional(),
   analysisCache: z.unknown().nullable().optional(),
   isGuest: z.boolean().optional(),

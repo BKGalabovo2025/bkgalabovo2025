@@ -239,6 +239,26 @@ export const MemberPersonalTab = ({
           value={member.educationInstitution}
         />
         <InfoRow icon={Users} label="Екипировка" value={member.apparelSize} />
+        {member.isNationalTeamAthlete && (
+          <InfoRow
+            icon={Trophy}
+            label="Национален състезател"
+            value={
+              member.nationalTeamYear ? `Да (${member.nationalTeamYear})` : "Да"
+            }
+          />
+        )}
+        {member.enteredSportsSchool && (
+          <InfoRow
+            icon={Building}
+            label="Спортно училище"
+            value={
+              member.sportsSchoolYear
+                ? `Постъпил (${member.sportsSchoolYear})`
+                : "Постъпил"
+            }
+          />
+        )}
         <InfoRow icon={Home} label="Адрес" value={member.address} />
         {member.egn && (
           <InfoRow

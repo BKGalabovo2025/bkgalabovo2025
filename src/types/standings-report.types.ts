@@ -27,6 +27,7 @@ export interface StandingsRow {
   discipline: StandingsDiscipline;
   disciplineLabel?: string;
   place: string;
+  competitionCount?: string;
   partnerName?: string;
   tournamentTitle: string;
   tournamentDate: string;

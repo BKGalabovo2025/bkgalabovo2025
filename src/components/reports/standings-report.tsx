@@ -32,6 +32,7 @@ import {
   addManualStandingRowAction,
   deleteStandingRowAction,
   getStandingsReportAction,
+  updateStandingRowCompetitionAction,
 } from "@/lib/actions/standings-report";
 import { cn } from "@/lib/utils";
 import {
@@ -161,6 +162,27 @@ export default function StandingsReport({
     );
   };
 
+  const handleRescanMissingCompetition = async () => {
+    const filesMissingComp = sources.filter((s) => {
+      const fileRows = rows.filter((r) => r.sourceFileId === s.fileId);
+      return fileRows.length === 0 || fileRows.some((r) => !r.competitionCount);
+    });
+    if (filesMissingComp.length === 0) {
+      toast.info("Всички документи вече имат попълнена Конкуренция.");
+      return;
+    }
+    setIsBatchScanning(true);
+    let okCount = 0;
+    for (const src of filesMissingComp) {
+      const ok = await handleExtractFile(src);
+      if (ok) okCount++;
+    }
+    setIsBatchScanning(false);
+    toast.success(
+      `Пресканирани ${okCount} от ${filesMissingComp.length} документа за Конкуренция.`
+    );
+  };
+
   const handleAddManual = async (e: React.FormEvent) => {
     e.preventDefault();
     const resolvedName =
@@ -269,6 +291,7 @@ export default function StandingsReport({
       { header: "Дисциплина", key: "discipline", width: 38 },
       { header: "Партньор (при двойки)", key: "partnerName", width: 24 },
       { header: "Място", key: "place", width: 12 },
+      { header: "Конкуренция", key: "competitionCount", width: 14 },
       { header: "Състезание", key: "tournamentTitle", width: 42 },
       { header: "Дата", key: "tournamentDate", width: 14 },
       { header: "Източник", key: "sourceFileName", width: 30 },
@@ -281,6 +304,7 @@ export default function StandingsReport({
         discipline: STANDINGS_DISCIPLINE_LABELS[r.discipline] || r.discipline,
         partnerName: r.partnerName || "",
         place: r.place,
+        competitionCount: r.competitionCount || "",
         tournamentTitle: r.tournamentTitle,
         tournamentDate: r.tournamentDate,
         sourceFileName: r.sourceFileName || "Ръчно въведен",
@@ -356,6 +380,18 @@ export default function StandingsReport({
             )}
             Сканирай неразчетените (
             {sources.filter((s) => !s.isExtracted).length})
+          </Button>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={handleRescanMissingCompetition}
+            disabled={isBatchScanning || isLoading}
+            className="h-9 gap-1.5 text-xs"
+          >
+            <RotateCcw className="size-3.5 text-indigo-600" />
+            Извлечи Конкуренция
           </Button>
 
           <Button
@@ -727,6 +763,7 @@ export default function StandingsReport({
               <th className="px-3.5 py-2.5">Възрастова група</th>
               <th className="px-3.5 py-2.5">Дисциплина</th>
               <th className="px-3.5 py-2.5 text-center">Място</th>
+              <th className="px-3.5 py-2.5 text-center">Конкуренция</th>
               <th className="px-3.5 py-2.5">Състезание / Документ</th>
               <th className="px-3 py-2.5 text-right print:hidden">Действия</th>
             </tr>
@@ -734,14 +771,14 @@ export default function StandingsReport({
           <tbody className="divide-y divide-zinc-100 bg-white dark:divide-zinc-800 dark:bg-zinc-950">
             {isLoading ? (
               <tr>
-                <td colSpan={6} className="py-10 text-center text-zinc-500">
+                <td colSpan={7} className="py-10 text-center text-zinc-500">
                   <Loader2 className="mx-auto mb-2 size-5 animate-spin text-indigo-600" />
                   Зареждане на класиранията...
                 </td>
               </tr>
             ) : filteredRows.length === 0 ? (
               <tr>
-                <td colSpan={6} className="py-10 text-center text-zinc-500">
+                <td colSpan={7} className="py-10 text-center text-zinc-500">
                   Няма намерени класирания по зададените филтри.{" "}
                   {sources.some((s) => !s.isExtracted) && (
                     <span className="block mt-1 text-indigo-600">
@@ -800,6 +837,39 @@ export default function StandingsReport({
                       >
                         {row.place}
                       </Badge>
+                    </td>
+                    <td className="px-3.5 py-2.5 text-center text-xs text-zinc-600 dark:text-zinc-400">
+                      <Input
+                        key={`${row.id}_${row.competitionCount || ""}`}
+                        defaultValue={row.competitionCount || ""}
+                        placeholder="—"
+                        aria-label="Конкуренция"
+                        className="mx-auto h-7 w-14 text-center font-mono text-xs"
+                        onBlur={async (e) => {
+                          const nextVal = e.target.value.trim();
+                          if (nextVal === (row.competitionCount || "").trim()) {
+                            return;
+                          }
+                          const res = await updateStandingRowCompetitionAction(
+                            selectedYear,
+                            siteId,
+                            row.id,
+                            nextVal
+                          );
+                          if (res.success) {
+                            setRows((prev) =>
+                              prev.map((r) =>
+                                r.id === row.id
+                                  ? { ...r, competitionCount: nextVal }
+                                  : r
+                              )
+                            );
+                            toast.success("Конкуренцията е запазена.");
+                          } else {
+                            toast.error(res.error || "Грешка при запис.");
+                          }
+                        }}
+                      />
                     </td>
                     <td className="px-3.5 py-2.5">
                       <div className="font-medium text-zinc-800 dark:text-zinc-200">

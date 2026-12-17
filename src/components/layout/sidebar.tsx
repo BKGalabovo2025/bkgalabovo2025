@@ -11,6 +11,7 @@ import {
   FileText,
   HeartHandshake,
   Home,
+  Landmark,
   ListTree,
   LogOut,
   MessageSquareHeart,
@@ -477,6 +478,26 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
+
+            {!isRecoveryZone && (
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  asChild
+                  isActive={pathname.startsWith("/mms")}
+                  className="h-11 rounded-xl border-none px-3 transition-all hover:bg-primary/5 hover:text-primary dark:hover:bg-primary/10"
+                >
+                  <Link
+                    prefetch={false}
+                    href="/mms"
+                    className="flex w-full items-center gap-3"
+                    onClick={() => isMobile && setOpen(false)}
+                  >
+                    <Landmark size={18} strokeWidth={1.5} />
+                    <span className="text-[14px]">ММС</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )}
 
             <SidebarMenuItem>
               <SidebarMenuButton
