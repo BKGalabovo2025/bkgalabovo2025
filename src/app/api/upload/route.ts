@@ -299,8 +299,17 @@ export async function GET(request: NextRequest) {
               };
               const contentType = mimeMap[ext] || "application/octet-stream";
               const resolvedName =
-                fileName || match.slice(fileId.length + 1) || "document";
-              const encodedName = encodeURIComponent(resolvedName);
+                fileName || match.slice(fileId.length + 1) || `document${ext}`;
+              const hasExt = /\.[a-z0-9]{2,6}$/i.test(resolvedName);
+              const finalName = hasExt ? resolvedName : `${resolvedName}${ext}`;
+              const asciiFallback =
+                finalName
+                  .replace(/[^\x20-\x7E]|["\\;]/g, "_")
+                  .replace(/^_+|_+$/g, "") || `document${ext}`;
+              const safeAscii = /\.[a-z0-9]{2,6}$/i.test(asciiFallback)
+                ? asciiFallback
+                : `document${ext}`;
+              const encodedName = encodeURIComponent(finalName);
               const disposition = SAFE_INLINE_MIMES.has(contentType)
                 ? "inline"
                 : "attachment";
@@ -308,7 +317,7 @@ export async function GET(request: NextRequest) {
                 status: 200,
                 headers: {
                   "Content-Type": contentType,
-                  "Content-Disposition": `${disposition}; filename*=UTF-8''${encodedName}`,
+                  "Content-Disposition": `${disposition}; filename="${safeAscii}"; filename*=UTF-8''${encodedName}`,
                   "Cache-Control": "private, max-age=60",
                 },
               });
@@ -435,7 +444,40 @@ export async function GET(request: NextRequest) {
     } else {
       buffer = Buffer.from(fileDoc?.data || "", "base64");
     }
-    const safeFileName = encodeURIComponent(fileDoc?.name || "document");
+    const mimeExtMap: Record<string, string> = {
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":
+        ".xlsx",
+      "application/vnd.ms-excel": ".xls",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
+        ".docx",
+      "application/msword": ".doc",
+      "application/pdf": ".pdf",
+      "image/jpeg": ".jpg",
+      "image/png": ".png",
+      "image/webp": ".webp",
+      "image/gif": ".gif",
+      "text/plain": ".txt",
+      "application/rtf": ".rtf",
+      "text/rtf": ".rtf",
+    };
+    const fallbackExt = mimeExtMap[resolvedMime] || "";
+    const rawName = String(fileDoc?.name || fileName || "").trim();
+    const baseName =
+      rawName && rawName !== "document" ? rawName : `document${fallbackExt}`;
+    const finalFileName =
+      /\.[a-z0-9]{2,6}$/i.test(baseName) || !fallbackExt
+        ? baseName
+        : `${baseName}${fallbackExt}`;
+    const extMatch = finalFileName.match(/\.[a-z0-9]{2,6}$/i);
+    const actualExt = extMatch ? extMatch[0] : fallbackExt;
+    const rawAscii = finalFileName
+      .replace(/[^\x20-\x7E]|["\\;]/g, "_")
+      .replace(/^_+|_+$/g, "");
+    const asciiFallback =
+      rawAscii && /\.[a-z0-9]{2,6}$/i.test(rawAscii)
+        ? rawAscii
+        : `document${actualExt}`;
+    const encodedUtf8Name = encodeURIComponent(finalFileName);
     const disposition = SAFE_INLINE_MIMES.has(resolvedMime)
       ? "inline"
       : "attachment";
@@ -443,7 +485,7 @@ export async function GET(request: NextRequest) {
     return new NextResponse(new Uint8Array(buffer), {
       headers: {
         "Content-Type": fileDoc?.contentType || "application/octet-stream",
-        "Content-Disposition": `${disposition}; filename="${safeFileName}"; filename*=UTF-8''${safeFileName}`,
+        "Content-Disposition": `${disposition}; filename="${asciiFallback}"; filename*=UTF-8''${encodedUtf8Name}`,
         "X-Content-Type-Options": "nosniff",
         "Cache-Control": isPublicMedia
           ? "public, max-age=31536000, immutable"
