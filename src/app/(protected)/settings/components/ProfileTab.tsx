@@ -40,7 +40,7 @@ export function ProfileTab() {
         <div className="w-full space-y-4 border-t border-zinc-100 pt-5 dark:border-zinc-800">
           <div className="flex flex-col items-center gap-1 text-[11px] font-medium tracking-widest uppercase">
             <span className="text-zinc-400">Последен вход</span>
-            <span className="text-[13px] font-bold tracking-normal text-zinc-900 dark:text-white">
+            <span className="text-[13px] font-bold tracking-normal text-foreground">
               {user?.metadata?.lastSignInTime
                 ? new Date(user.metadata.lastSignInTime).toLocaleString(
                     "bg-BG",

@@ -4,6 +4,11 @@ import { z } from "zod";
 export const maxDuration = 60;
 
 import { getAdminDb } from "@/lib/firebase-admin";
+import {
+  callGeminiWithFallback,
+  resolveGeminiApiKey,
+  stripMarkdownJsonFences,
+} from "@/lib/gemini-mms";
 
 const QuizQuestionPayloadSchema = z.object({
   id: z.string().max(128),
@@ -124,7 +129,7 @@ async function requestGeminiFeedback(
   autoScore: number,
   maxAutoScore: number
 ) {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = resolveGeminiApiKey();
 
   // Find all WRONG single choice questions
   const wrongQuestions = questions.filter((q) => {
@@ -223,41 +228,22 @@ ${promptDetails || "Няма грешни затворени въпроси."}
 }`;
 
   try {
-    const res = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey,
-        },
-        signal: AbortSignal.timeout(15000),
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            responseMimeType: "application/json",
-            maxOutputTokens: 1024,
-          },
-        }),
-      }
-    );
+    const res = await callGeminiWithFallback({
+      apiKey,
+      parts: [{ text: prompt }],
+      responseMimeType: "application/json",
+      maxOutputTokens: 1024,
+      timeoutMs: 15000,
+    });
 
-    if (!res.ok) {
-      return {
-        aiExplanations: fallbackExplanations,
-        proposedCoachFeedback: fallbackCoachFeedback,
-      };
-    }
-    const data = await res.json();
-    const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!text) {
+    if (!res.ok || !res.text) {
       return {
         aiExplanations: fallbackExplanations,
         proposedCoachFeedback: fallbackCoachFeedback,
       };
     }
 
-    const parsed = JSON.parse(text);
+    const parsed = JSON.parse(stripMarkdownJsonFences(res.text));
     const validatedOutput = QuizFeedbackOutputSchema.safeParse(parsed);
     if (!validatedOutput.success) {
       return {

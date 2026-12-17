@@ -441,7 +441,7 @@ export function ShadowRpeTrendChart({
       {activePoint && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-200/80 bg-zinc-50/80 px-3 py-2 text-xs dark:border-zinc-800 dark:bg-zinc-900/60">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-zinc-900 dark:text-white">
+            <span className="font-bold text-foreground">
               {format(activePoint.point.date, "dd MMMM yyyy г.", {
                 locale: bg,
               })}

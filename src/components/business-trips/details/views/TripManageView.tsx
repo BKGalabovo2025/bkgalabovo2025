@@ -25,7 +25,7 @@ export function TripManageView() {
         <div className="pb-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-bold sm:text-lg flex items-center gap-2 text-zinc-900 dark:text-white">
+              <h2 className="text-base font-bold sm:text-lg flex items-center gap-2 text-foreground">
                 <SlidersHorizontal className="size-5 text-indigo-600 dark:text-indigo-400" />
                 <span>
                   Управление на командировка № {trip.orderNumber || "—"}
@@ -73,7 +73,7 @@ export function TripManageView() {
                 <Printer className="size-4.5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-zinc-900 dark:text-white">
+                <p className="text-xs font-bold text-foreground">
                   Заповед за командировка
                 </p>
                 <p className="text-[11px] text-muted-foreground">
@@ -90,7 +90,7 @@ export function TripManageView() {
                 <FileCheck2 className="size-4.5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-zinc-900 dark:text-white">
+                <p className="text-xs font-bold text-foreground">
                   Решение на УС
                 </p>
                 <p className="text-[11px] text-muted-foreground">
@@ -107,7 +107,7 @@ export function TripManageView() {
                 <PenTool className="size-4.5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-zinc-900 dark:text-white">
+                <p className="text-xs font-bold text-foreground">
                   Подписи на състезатели
                 </p>
                 <p className="text-[11px] text-muted-foreground">
@@ -124,7 +124,7 @@ export function TripManageView() {
                 <Receipt className="size-4.5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-zinc-900 dark:text-white">
+                <p className="text-xs font-bold text-foreground">
                   Разходи & Фактури
                 </p>
                 <p className="text-[11px] text-muted-foreground">
@@ -141,7 +141,7 @@ export function TripManageView() {
                 <FileText className="size-4.5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-zinc-900 dark:text-white">
+                <p className="text-xs font-bold text-foreground">
                   Доклад за командировка
                 </p>
                 <p className="text-[11px] text-muted-foreground">

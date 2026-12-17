@@ -128,9 +128,7 @@ const ReservationDialogContent = ({
                     <span
                       className={cn(
                         "hidden text-[9px] font-black tracking-widest uppercase sm:block",
-                        isActive
-                          ? "text-zinc-900 dark:text-white"
-                          : "text-zinc-400"
+                        isActive ? "text-foreground" : "text-zinc-400"
                       )}
                     >
                       {step.label}

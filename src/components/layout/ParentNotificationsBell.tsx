@@ -152,7 +152,7 @@ export function ParentNotificationsBell() {
         <DropdownMenuLabel className="flex items-center justify-between px-3 py-2">
           <div className="flex items-center gap-2">
             <Bell className="size-4 text-muted-foreground" />
-            <span className="text-xs font-semibold text-zinc-900 dark:text-white">
+            <span className="text-xs font-semibold text-foreground">
               Родителски портал
             </span>
           </div>

@@ -354,7 +354,7 @@ export function TournamentResultsSectionView() {
                         <div className="w-8 shrink-0 text-center text-2xl font-light">
                           {getMedalEmoji(idx, s.wins)}
                         </div>
-                        <span className="text-sm font-medium text-zinc-900 dark:text-white">
+                        <span className="text-sm font-medium text-foreground">
                           {renderEntryParticipantLinks(s.entryId, s.name)}
                         </span>
                         <Button

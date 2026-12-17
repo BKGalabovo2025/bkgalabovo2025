@@ -154,13 +154,13 @@ const DonationReceipt = ({ label, sale, member }: ReceiptCopyProps) => {
             </thead>
             <tbody>
               <tr className="border-b border-zinc-200 dark:border-zinc-700/60 print:border-zinc-400 font-normal">
-                <td className="border-r border-zinc-200 dark:border-zinc-700/60 print:border-zinc-400 px-3 py-1.5 sm:py-2 text-left font-normal text-zinc-900 dark:text-white print:text-black">
+                <td className="border-r border-zinc-200 dark:border-zinc-700/60 print:border-zinc-400 px-3 py-1.5 sm:py-2 text-left font-normal text-foreground print:text-black">
                   Целево дарение в полза на СНЦ „Бадминтон клуб Гълъбово“{" "}
                   {isRecovery
                     ? "от възстановителни процедури от Recovery zone by ZM"
                     : "за ползване на бадминтон корт"}
                 </td>
-                <td className="border-r border-zinc-200 dark:border-zinc-700/60 print:border-zinc-400 px-2 py-1.5 sm:py-2 text-center font-normal text-zinc-900 dark:text-white print:text-black">
+                <td className="border-r border-zinc-200 dark:border-zinc-700/60 print:border-zinc-400 px-2 py-1.5 sm:py-2 text-center font-normal text-foreground print:text-black">
                   {isRecovery
                     ? sale?.items?.[0]?.name?.replace("Възстановяване: ", "") ||
                       "Услуга"
@@ -171,14 +171,14 @@ const DonationReceipt = ({ label, sale, member }: ReceiptCopyProps) => {
                   <br />
                   {timeRange} ({hours} ч.)
                 </td>
-                <td className="px-3 py-1.5 sm:py-2 text-right font-medium text-zinc-900 dark:text-white print:text-black">
+                <td className="px-3 py-1.5 sm:py-2 text-right font-medium text-foreground print:text-black">
                   {formatPriceDual(totalAmount)}
                 </td>
               </tr>
               <tr className="bg-zinc-100/60 dark:bg-zinc-800/60 print:bg-zinc-50/60 font-medium">
                 <td
                   colSpan={3}
-                  className="border-r border-zinc-200 dark:border-zinc-700 print:border-zinc-400 px-3 py-1.5 sm:py-2 text-right text-[10px] sm:text-xs print:text-xs uppercase text-zinc-900 dark:text-white print:text-black font-medium"
+                  className="border-r border-zinc-200 dark:border-zinc-700 print:border-zinc-400 px-3 py-1.5 sm:py-2 text-right text-[10px] sm:text-xs print:text-xs uppercase text-foreground print:text-black font-medium"
                 >
                   Обща стойност:
                 </td>
@@ -259,7 +259,7 @@ const StandardReceipt = ({
         </div>
 
         {/* Info Block (Получател, Статус, Начин на плащане) */}
-        <div className="my-2.5 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 rounded-xl border border-border bg-white dark:bg-zinc-900/80 p-3 text-[10px] sm:text-xs print:grid-cols-3 print:bg-zinc-50/50 print:border-zinc-400 print:p-2.5">
+        <div className="my-2.5 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 rounded-xl border border-border bg-card/80 p-3 text-[10px] sm:text-xs print:grid-cols-3 print:bg-zinc-50/50 print:border-zinc-400 print:p-2.5">
           <div>
             <span className="block text-[9px] sm:text-[10px] font-normal tracking-wider text-zinc-500 uppercase">
               Получател на услугата
@@ -354,7 +354,7 @@ const StandardReceipt = ({
                     key={index}
                     className="border-b border-zinc-200 dark:border-zinc-700/60 print:border-zinc-400 font-normal"
                   >
-                    <td className="border-r border-zinc-200 dark:border-zinc-700/60 print:border-zinc-400 px-3 py-1.5 sm:py-2 text-left font-normal text-zinc-900 dark:text-white print:text-black">
+                    <td className="border-r border-zinc-200 dark:border-zinc-700/60 print:border-zinc-400 px-3 py-1.5 sm:py-2 text-left font-normal text-foreground print:text-black">
                       {item.name || "(Липсва име)"}
                       {sale?.targetMonthLabels &&
                         sale.targetMonthLabels.length > 0 && (
@@ -381,7 +381,7 @@ const StandardReceipt = ({
                     <td className="border-r border-zinc-200 dark:border-zinc-700/60 print:border-zinc-400 px-3 py-1.5 sm:py-2 text-right text-foreground print:text-black">
                       {formatPriceDual(item.price)}
                     </td>
-                    <td className="px-3 py-1.5 sm:py-2 text-right font-medium text-zinc-900 dark:text-white print:text-black">
+                    <td className="px-3 py-1.5 sm:py-2 text-right font-medium text-foreground print:text-black">
                       {formatPriceDual(item.quantity * item.price)}
                     </td>
                   </tr>
@@ -399,7 +399,7 @@ const StandardReceipt = ({
               <tr className="bg-zinc-100/60 dark:bg-zinc-800/60 print:bg-zinc-50/60 font-medium">
                 <td
                   colSpan={3}
-                  className="border-r border-zinc-200 dark:border-zinc-700 print:border-zinc-400 px-3 py-1.5 sm:py-2 text-right text-[10px] sm:text-xs print:text-xs uppercase text-zinc-900 dark:text-white print:text-black"
+                  className="border-r border-zinc-200 dark:border-zinc-700 print:border-zinc-400 px-3 py-1.5 sm:py-2 text-right text-[10px] sm:text-xs print:text-xs uppercase text-foreground print:text-black"
                 >
                   Обща стойност:
                 </td>
@@ -740,7 +740,7 @@ export function SharedReceiptClient({
         <div className="receipt-print-wrapper w-full mx-auto print:max-w-none print:w-full print:m-0 print:p-0">
           <div
             ref={receiptRef}
-            className="printable-area pdf-page mx-auto w-full flex flex-col justify-between gap-5 sm:gap-6 bg-white dark:bg-zinc-900 rounded-3xl border border-border/80 p-4 sm:p-6 md:p-8 shadow-sm print:shadow-none print:border-none print:p-0 print:m-0 print:rounded-none print:bg-white print:text-black"
+            className="printable-area pdf-page mx-auto w-full flex flex-col justify-between gap-5 sm:gap-6 bg-card rounded-3xl border border-border/80 p-4 sm:p-6 md:p-8 shadow-sm print:shadow-none print:border-none print:p-0 print:m-0 print:rounded-none print:bg-white print:text-black"
             // eslint-disable-next-line react/forbid-dom-props
             style={{ fontFamily: "'Inter', sans-serif" }}
           >
@@ -760,7 +760,7 @@ export function SharedReceiptClient({
             {/* Midline cutting marker between the two 1/2 A4 halves */}
             <div className="cut-line-container w-full h-[11mm] relative flex items-center justify-center my-0">
               <div className="absolute inset-x-0 border-t border-dashed border-zinc-300 dark:border-zinc-700 print:border-zinc-400" />
-              <div className="relative flex items-center gap-1.5 bg-white dark:bg-zinc-900 print:bg-white px-3 text-muted-foreground print:text-zinc-600 text-[9px] sm:text-[10px] font-medium tracking-widest uppercase">
+              <div className="relative flex items-center gap-1.5 bg-card print:bg-white px-3 text-muted-foreground print:text-zinc-600 text-[9px] sm:text-[10px] font-medium tracking-widest uppercase">
                 <Scissors className="size-3.5" />
                 <span>Линия за изрязване (1/2 А4)</span>
               </div>

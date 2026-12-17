@@ -6,11 +6,16 @@ import { isClubMemberProfile } from "@/components/members/list/member-list-secti
 import { ensureAdminWithSite } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
 import {
+  callGeminiWithFallback,
+  stripMarkdownJsonFences,
+} from "@/lib/gemini-mms";
+import {
   buildProtocolVerificationReport,
   extractKnownMembersFromText,
   type ProtocolExtractedAthlete,
 } from "@/lib/protocol-athlete-matcher";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { readStoredFileBuffer } from "@/lib/server/stored-file-reader";
 import { getAllMembersServer } from "@/services/member-service.server";
 import type { BusinessTrip } from "@/types/business-trip.types";
 
@@ -26,74 +31,6 @@ interface LoadedProtocolFile {
   name: string;
 }
 
-async function loadUploadedFileFromFirestore(
-  siteId: string,
-  fileId: string,
-  fallbackName: string,
-  fallbackType?: string
-): Promise<LoadedProtocolFile | null> {
-  const readFromDb = async (db: FirebaseFirestore.Firestore) => {
-    const fileRef = db
-      .collection("sites")
-      .doc(siteId)
-      .collection("uploaded_files")
-      .doc(fileId);
-    const docSnap = await fileRef.get();
-    if (!docSnap.exists) return null;
-
-    const data = docSnap.data() || {};
-    if (typeof data.data === "string" && data.data.length > 0) {
-      return {
-        buffer: Buffer.from(data.data, "base64"),
-        mimeType: String(
-          data.contentType || fallbackType || "application/octet-stream"
-        ),
-        name: String(data.name || fallbackName),
-      };
-    }
-
-    const chunksSnap = await fileRef
-      .collection("chunks")
-      .orderBy("index", "asc")
-      .get();
-    const parts: Buffer[] = [];
-    chunksSnap.forEach((c) => {
-      const b64 = c.data()?.data;
-      if (typeof b64 === "string" && b64.length > 0) {
-        parts.push(Buffer.from(b64, "base64"));
-      }
-    });
-    if (parts.length === 0) return null;
-
-    return {
-      buffer: Buffer.concat(parts),
-      mimeType: String(
-        data.contentType || fallbackType || "application/octet-stream"
-      ),
-      name: String(data.name || fallbackName),
-    };
-  };
-
-  try {
-    const adminDb = getAdminDb();
-    const primaryFile = await readFromDb(adminDb);
-    if (primaryFile) return primaryFile;
-  } catch {
-    // Fallback to backup DB
-  }
-
-  try {
-    const { getBackupDb } = await import("@/lib/firebase-admin-backup");
-    const backupDb = getBackupDb();
-    if (backupDb) {
-      return await readFromDb(backupDb);
-    }
-  } catch {
-    // ignore
-  }
-  return null;
-}
-
 async function loadProtocolBytes(
   url: string,
   defaultSiteId: string,
@@ -104,8 +41,14 @@ async function loadProtocolBytes(
     const parsed = new URL(url, "http://localhost");
     const fileId = parsed.searchParams.get("fileId");
     const siteId = parsed.searchParams.get("siteId") || defaultSiteId;
-    if (!fileId) return null;
-    return loadUploadedFileFromFirestore(siteId, fileId, fileName, contentType);
+    if (!fileId || siteId !== defaultSiteId) return null;
+    return readStoredFileBuffer({
+      siteId,
+      fileId,
+      fallbackName: fileName,
+      fallbackType: contentType,
+      includeLocalBackup: false,
+    });
   }
 
   if (url.startsWith("https://") || url.startsWith("http://")) {
@@ -227,38 +170,18 @@ async function extractAthletesWithGemini(params: {
     });
   }
 
-  const models = [
-    "gemini-flash-latest",
-    "gemini-3.5-flash",
-    "gemini-2.5-flash-lite",
-  ];
-  for (const model of models) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 30000);
+  const aiRes = await callGeminiWithFallback({
+    apiKey,
+    parts,
+    temperature: 0.1,
+    responseMimeType: "application/json",
+    timeoutMs: 30000,
+    retryOnAllErrors: true,
+  });
+
+  if (aiRes.ok && aiRes.text) {
     try {
-      const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          signal: controller.signal,
-          body: JSON.stringify({
-            contents: [{ parts }],
-            generationConfig: {
-              temperature: 0.1,
-              responseMimeType: "application/json",
-            },
-          }),
-        }
-      );
-      clearTimeout(timer);
-      if (!response.ok) continue;
-
-      const data = await response.json();
-      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!rawText || typeof rawText !== "string") continue;
-
-      const parsed = JSON.parse(rawText) as {
+      const parsed = JSON.parse(stripMarkdownJsonFences(aiRes.text)) as {
         athletes?: Array<{ name?: string; club?: string; placement?: string }>;
       };
       if (Array.isArray(parsed.athletes)) {
@@ -274,7 +197,7 @@ async function extractAthletesWithGemini(params: {
           }));
       }
     } catch {
-      clearTimeout(timer);
+      // ignore invalid JSON
     }
   }
 

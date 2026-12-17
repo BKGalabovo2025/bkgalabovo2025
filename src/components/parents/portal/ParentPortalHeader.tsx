@@ -49,7 +49,7 @@ export function ParentPortalHeader() {
                   СНЦ „Бадминтон клуб Гълъбово“
                 </span>
               </div>
-              <h1 className="text-lg font-black tracking-tight text-zinc-900 dark:text-white sm:text-xl truncate">
+              <h1 className="text-lg font-black tracking-tight text-foreground sm:text-xl truncate">
                 Здравейте, {parent?.name || "Родител"}!
               </h1>
             </div>

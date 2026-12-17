@@ -427,7 +427,7 @@ export function AllSignedDocumentsRegister() {
               className="size-12 text-zinc-300 mb-3"
               strokeWidth={1}
             />
-            <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
+            <h3 className="text-sm font-bold text-foreground">
               Няма намерени документи
             </h3>
             <p className="text-xs text-zinc-500 mt-1 max-w-sm dark:text-zinc-400">

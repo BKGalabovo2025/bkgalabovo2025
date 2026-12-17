@@ -149,7 +149,7 @@ export function SessionDetailsDialog({
             </div>
           </div>
 
-          <DialogTitle className="mt-2 text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-white">
+          <DialogTitle className="mt-2 text-lg sm:text-xl font-bold tracking-tight text-foreground">
             {session.title}
           </DialogTitle>
 

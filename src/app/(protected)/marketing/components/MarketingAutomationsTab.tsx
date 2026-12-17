@@ -96,7 +96,7 @@ export function MarketingAutomationsTab({ rules, onToggleRule }: Props) {
 
               {/* Title & Description */}
               <div className="space-y-0.5">
-                <h3 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white">
+                <h3 className="text-xs sm:text-sm font-bold text-foreground">
                   {rule.title}
                 </h3>
                 <p className="text-[11px] leading-relaxed text-zinc-600 line-clamp-2 dark:text-zinc-400">

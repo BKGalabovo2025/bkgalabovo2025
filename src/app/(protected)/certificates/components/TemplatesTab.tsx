@@ -171,7 +171,7 @@ export function TemplatesTab({
               <span className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
                 Общо шаблони
               </span>
-              <div className="text-lg sm:text-xl font-black text-zinc-900 dark:text-white">
+              <div className="text-lg sm:text-xl font-black text-foreground">
                 {stats.total}
               </div>
             </div>
@@ -331,7 +331,7 @@ export function TemplatesTab({
             <Palette className="size-8" />
           </div>
           <div className="max-w-md space-y-1">
-            <h3 className="text-base font-bold text-zinc-900 dark:text-white">
+            <h3 className="text-base font-bold text-foreground">
               Няма намерени шаблони
             </h3>
             <p className="text-xs text-zinc-500">
@@ -411,7 +411,7 @@ export function TemplatesTab({
 
                   {/* Template Title */}
                   <h3
-                    className="wrap-break-word text-xs sm:text-sm font-black text-zinc-900 dark:text-white"
+                    className="wrap-break-word text-xs sm:text-sm font-black text-foreground"
                     title={template.title}
                   >
                     {template.title}
@@ -598,7 +598,7 @@ export function TemplatesTab({
                       : "Пейзаж (Хоризонтален)"}
                   </Badge>
                 </div>
-                <DialogTitle className="mt-1 text-base sm:text-lg font-black tracking-tight text-zinc-900 dark:text-white">
+                <DialogTitle className="mt-1 text-base sm:text-lg font-black tracking-tight text-foreground">
                   {previewTemplate?.title}
                 </DialogTitle>
                 <DialogDescription className="text-xs text-zinc-500">

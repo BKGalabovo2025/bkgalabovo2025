@@ -97,11 +97,11 @@ export function SharedEventHistory({
   }
 
   return (
-    <div className="flex h-full flex-col bg-white dark:bg-zinc-950">
+    <div className="flex h-full flex-col bg-background">
       {/* Header */}
       <div className="flex flex-col items-start justify-between gap-4 border-b border-zinc-100 p-6 md:flex-row md:items-center md:p-8 dark:border-zinc-900">
         <div>
-          <h2 className="flex items-center gap-2 text-xl font-light text-zinc-900 dark:text-zinc-50">
+          <h2 className="flex items-center gap-2 text-xl font-light text-foreground">
             <History className="size-5 text-emerald-500" />
             История на промените
           </h2>

@@ -608,7 +608,7 @@ export default function SalesClient({
                               {sale.memberName}
                             </Link>
                           ) : (
-                            <span className="text-xs font-semibold text-zinc-900 dark:text-white">
+                            <span className="text-xs font-semibold text-foreground">
                               {sale.memberName}
                             </span>
                           )}
@@ -827,7 +827,7 @@ export default function SalesClient({
             >
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="mb-0.5 text-xl sm:text-2xl font-light tracking-tight text-zinc-900 dark:text-white">
+                  <p className="mb-0.5 text-xl sm:text-2xl font-light tracking-tight text-foreground">
                     {sales.length}
                   </p>
                   <p className="text-[10px] tracking-[0.15em] text-zinc-400 uppercase font-semibold">
@@ -992,7 +992,7 @@ export default function SalesClient({
         <AlertDialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-md flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950">
           {/* Fixed Sticky Header */}
           <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
-            <AlertDialogTitle className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white">
+            <AlertDialogTitle className="text-base sm:text-lg font-bold text-foreground">
               Сигурни ли сте?
             </AlertDialogTitle>
           </div>

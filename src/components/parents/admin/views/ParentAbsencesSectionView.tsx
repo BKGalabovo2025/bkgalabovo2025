@@ -187,7 +187,7 @@ export function ParentAbsencesSectionView() {
     return (
       <div className="rounded-2xl border border-dashed border-zinc-300 p-12 text-center dark:border-zinc-800">
         <CalendarDays size={40} className="mx-auto text-muted-foreground" />
-        <h3 className="mt-3 text-base font-bold text-zinc-900 dark:text-white">
+        <h3 className="mt-3 text-base font-bold text-foreground">
           Няма подадени уведомления за отсъствие
         </h3>
         <p className="mt-1 text-xs text-muted-foreground">
@@ -409,7 +409,7 @@ export function ParentAbsencesSectionView() {
                           {abs.memberName}
                         </Link>
                       ) : (
-                        <span className="text-sm font-bold text-zinc-900 dark:text-white">
+                        <span className="text-sm font-bold text-foreground">
                           {abs.memberName}
                         </span>
                       )}

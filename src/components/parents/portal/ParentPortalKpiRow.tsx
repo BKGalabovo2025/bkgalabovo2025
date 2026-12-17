@@ -137,7 +137,7 @@ export function ParentPortalKpiRow() {
                 {nextTraining ? (
                   <>
                     <div className="flex items-center gap-1.5">
-                      <p className="text-sm font-bold text-zinc-900 dark:text-white leading-tight truncate">
+                      <p className="text-sm font-bold text-foreground leading-tight truncate">
                         {nextTraining.title}
                       </p>
                       {nextTraining.isToday && (
@@ -189,7 +189,7 @@ export function ParentPortalKpiRow() {
 
               <div className="mt-2.5">
                 <div className="flex items-baseline gap-2">
-                  <span className="text-2xl font-black text-zinc-900 dark:text-white tracking-tight">
+                  <span className="text-2xl font-black text-foreground tracking-tight">
                     {attendanceStats.attended}
                   </span>
                   <span className="text-xs text-zinc-500 font-semibold">

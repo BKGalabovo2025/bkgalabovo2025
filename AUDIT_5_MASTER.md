@@ -313,3 +313,95 @@ _(Всички критични дефекти от ОДИТ 1–4 са потв
 ### 8.4. Финална оценка (`b143dc6a`)
 
 - **Production Readiness:** **ГОТОВ ЗА PRODUCTION** (с 0 критични и 0 високи нерешени дефекта; всички предишни задачи за сигурност и RBAC са отстранени, тествани и качени в `origin/main` и Vercel; `typecheck`, `lint`, `madge`, `knip`, **782/782 Vitest теста** и **Lighthouse 100/100** преминават успешно). Остават единствено `A5-006` (среден тестов пропуск), `A5-007` (нисък UI детайл) и дългосрочната дизайн миграция `A4-DESIGN-002`.
+
+---
+
+## 9. Периодичен цикъл на одит — `6db9eb36` (2026-12-17T19:45+02:00)
+
+- **Обхват:** Повторна статична и тестова проверка на `origin/main` (`6db9eb36`) + **Раздел 7.9: Карта на възможностите за архитектурна реорганизация и консолидация (`A5-ARCH-*`)** съгласно актуализирания MASTER PROMPT.
+- **Промени по кода:** **Няма** (одитен цикъл без промяна на код, база данни или конфигурации).
+
+### 9.1. Резултати от проверките (`6db9eb36`)
+
+- `npm run typecheck` (`tsc --noEmit`): **PASS** (`0` грешки).
+- `npm run lint` (`eslint . --cache`): **PASS** (`0` грешки).
+- `npm run check:circular` (`madge --circular --extensions ts,tsx src`): **PASS** (`1218` файла, `0` циклични зависимости).
+- `npm run knip`: **PASS** (без невалидни експорти/зависимости).
+- `npm test` (`vitest run`): **PASS** (**115/115** тестови файла, **785/785** теста преминават успешно за `198.01s`).
+- `A4-DESIGN-002` инвентаризация в `src/`: `zinc-*` в **428** файла, `slate-*` в **56** файла, `gray-*` в **5** файла (остават само несиметрични стилове за поетапна модулна миграция).
+
+### 9.2. Карта на възможностите за архитектурна реорганизация и консолидация (Раздел 7.9)
+
+#### `A5-ARCH-001` — Консолидация на директните Gemini AI `fetch` извиквания и fallback логика към общ helper (`src/lib/gemini-mms.ts`)
+
+- **Засегнати модули и места:**
+  - Общ helper: `src/lib/gemini-mms.ts:25-79` (`callGeminiWithFallback`, `resolveGeminiApiKey`) — вече се използва от `src/app/api/ai/extract-standings/route.ts`, `src/app/api/ai/mms/analyze-document/route.ts` и `src/app/api/ai/mms/generate-section/route.ts`.
+  - Дублирани директни `fetch` извиквания към `https://generativelanguage.googleapis.com/v1beta/models/...`:
+    - `src/app/api/ai/generate-workout/route.ts:61-79` (`tryModelGenerate`)
+    - `src/app/api/ai/parse-invoice/route.ts:120-149` (собствен цикъл по `models` и `candidateKeys` с 35s timeout)
+    - `src/app/api/ai/verify-trip-protocols/route.ts:230-255` (собствен цикъл по `models`, включително остарелия `"gemini-2.5-flash-lite"` на ред `233`)
+    - `src/app/api/quiz/ai-eval/route.ts:57` и `src/app/api/quiz/ai-feedback/route.ts:227` (твърдо кодиран модел `gemini-2.0-flash`)
+- **Доказателства и увереност:** `CONFIRMED ISSUE` / `HIGH VALUE CONSOLIDATION` — директно потвърдено в 5 API маршрута; `verify-trip-protocols/route.ts:233` все още съдържа `"gemini-2.5-flash-lite"`, който връща `404` за нови проекти, докато `callGeminiWithFallback` вече ползва актуалните `gemini-3.5-flash-lite` → `gemini-2.5-flash` → `gemini-3.5-flash`.
+- **Обща vs. модулно-специфична логика:**
+  - _Обща:_ избор на актуални Gemini модели, retry/fallback при `404`/`429`/`503`, timeout защита (`AbortSignal`), парсиране на `candidates[0].content.parts[0].text`.
+  - _Модулно-специфична:_ промпт, `temperature`, `maxOutputTokens`, `responseMimeType`, бизнес парсиране и домейн fallback (напр. детерминистичният fallback в `generate-workout`).
+- **Целеви модел и граници:** Извличане на неутрален общ helper `src/lib/ai/gemini-client.ts` (или разширяване на `src/lib/gemini-mms.ts` с опционални `timeoutMs`, `maxOutputTokens`, `models`) и делегиране на транспорта от 5-те маршрута без промяна на входно-изходните им договори.
+- **Матрица на запазване на функционалността:**
+  - `generate-workout`: запазва `temperature: 0.4`, `maxOutputTokens: 4096`, 20s timeout и детерминистичния fallback при AI отказ.
+  - `parse-invoice`: запазва многоключовия fallback (`candidateKeys`), 35s timeout и JSON схемата за фактури.
+  - `verify-trip-protocols`: запазва мулти-файл `parts`, 30s timeout и JSON схемата `{ athletes: [...] }`, като премахва остарелия `"gemini-2.5-flash-lite"`.
+  - `quiz/ai-eval` & `quiz/ai-feedback`: запазват оценъчните промптове и fallback отговорите при грешка.
+- **Алтернативи:** (А) Пълна централизация на AI клиента с per-route опции _(препоръчана)_; (Б) Само премахване на `"gemini-2.5-flash-lite"` в `verify-trip-protocols` (по-бърза, но оставя дублирането на 5 места).
+- **Рискове, усилие, тестове и rollback:** Нисък риск; усилие ~1–2 часа; тестове: Vitest с mock на `fetch` за fallback при `404`/`429`/`503` + `npm run typecheck`; rollback: 1 commit revert.
+
+#### `A5-ARCH-002` — Консолидация на 32-та маршрутни `error.tsx` файла към общ `<ModuleErrorBoundary />`
+
+- **Засегнати модули и места:**
+  - 32 файла `src/app/(protected)/**/error.tsx` (напр. `src/app/(protected)/accounting/error.tsx:1-53` с `logSystemError` и `src/app/(protected)/dashboard/error.tsx:1-53` с `console.error` и `zinc-*` класове).
+- **Доказателства и увереност:** `CODE REUSE OPPORTUNITY` — потвърдено чрез `Get-ChildItem` (32 `error.tsx` файла) и директно сравнение на `accounting/error.tsx` и `dashboard/error.tsx`, където само заглавието, описанието, fallback линкът и телеметрията (`logSystemError` vs `console.error`) се различават.
+- **Обща vs. модулно-специфична логика:**
+  - _Обща:_ error alert layout, бутон „Опитай отново“ (`reset()`), бутон за връщане, семантични цветови токени (`A4-DESIGN-002`) и автоматично логване чрез `logSystemError`.
+  - _Модулно-специфична:_ `title`, `description`, `backHref`, `backLabel`, `moduleLabel`.
+- **Целеви модел и граници:** Един споделен клиентски компонент `src/components/shared/ModuleErrorBoundary.tsx`, при който всеки `error.tsx` остава тънък Next.js App Router wrapper (~10 реда), подаващ само заглавие и линк за съответния модул (Next.js App Router изисква физически `error.tsx` файлове на ниво сегмент).
+- **Алтернативи:** (А) Споделен `<ModuleErrorBoundary />` + тънки `error.tsx` _(препоръчана)_; (Б) Намаляване на броя `error.tsx` само до ключови сегменти (рискува загуба на локализирани грешки по подмодули).
+- **Рискове, усилие, тестове и rollback:** Нисък риск; усилие ~1–2 часа; тестове: Vitest render тест за `ModuleErrorBoundary` (`reset()` и `backHref`) + `npm run typecheck`; rollback: 1 commit revert.
+
+#### `A5-ARCH-003` — Консолидация на четенето на разделени (chunked) файлове от Firestore (`chunks` подколекция)
+
+- **Засегнати модули и места:**
+  - `src/app/api/upload/route.ts:434-445` (сглобяване на `chunks` при `GET /api/upload`)
+  - `src/app/api/ai/extract-standings/route.ts:60-65` (`chunks` заявка с `.orderBy("index", "asc")`)
+  - `src/app/api/ai/verify-trip-protocols/route.ts:55-62` (`chunks` заявка)
+  - `src/lib/actions/standings-report.ts:70-78` (`chunks` заявка)
+- **Доказателства и увереност:** `ARCHITECTURAL IMPROVEMENT` — 4 сървърни модула дублират логиката за четене и конкатениране на `Buffer` от подколекцията `chunks` на документ във `files`.
+- **Обща vs. модулно-специфична логика:**
+  - _Обща:_ извличане на метаданни на файла (`mimeType`, `fileName`, `chunksCount`, inline `data` / `storageUrl`), подредено сглобяване на `chunks` и валидация за `siteId` / tenant принадлежност.
+  - _Модулно-специфична:_ HTTP headers в `GET /api/upload` (`Content-Disposition`), AI анализът в `extract-standings` / `verify-trip-protocols` и сървърното парсиране в `standings-report.ts`.
+- **Целеви модел и граници:** Споделен сървърен helper `src/lib/server/stored-file-reader.ts` (`readStoredFileBuffer(siteId, fileId)`), който централизира и tenant проверката при четене на файл по `fileId`.
+- **Рискове, усилие, тестове и rollback:** Нисък–среден риск (докосва файловия вход за AI и download); усилие ~1 час; тестове: Vitest unit тест за inline + multi-chunk сглобяване + `siteId` mismatch guard; rollback: 1 commit revert.
+
+#### `A5-ARCH-004` — Граница на домейн услугите и мулти-тенант разделянето (`NOT RECOMMENDED` за сливане)
+
+- **Засегнати модули и места:** `src/services/` (29 файла — напр. `club-service.ts`, `tournament-service.ts`, `ranking-service.ts`, `sales-service.ts`, `inventory-service.ts`, `price-service.ts`, `weather-service.ts`) и `src/lib/actions/` (`mms.ts`, `subsidies.ts`, `invoices.ts`).
+- **Доказателства и увереност:** `NOT RECOMMENDED` (за сливане на модулите) — в приложението съжителстват различни домейн контексти и звена (`bkgalabovo`, `recoveryzone`, тренировъчна зала, магазин/инвентар, ММС/счетоводство) с различни бизнес правила, каталози и RBAC граници.
+- **Препоръка:** Запазване на ясните граници между домейн услугите и звената (без „god-service“ обединяване); консолидация само на инфраструктурни примитиви (`A5-ARCH-001`..`A5-ARCH-003`).
+
+### 9.3. Актуален Backlog (цикъл `6db9eb36`)
+
+| Етап       | Приоритет | Брой  | Задачи                                                                   |
+| :--------- | :-------- | :---: | :----------------------------------------------------------------------- |
+| **ЕТАП 1** | Критично  | **0** | _(няма)_                                                                 |
+| **ЕТАП 2** | Високо    | **0** | _(няма)_                                                                 |
+| **ЕТАП 3** | Средно    | **0** | _(всички архитектурни задачи `A5-ARCH-001`, `A5-ARCH-003` са изпълнени)_ |
+| **ЕТАП 4** | Ниско     | **1** | `A4-DESIGN-002` _(414/55/5 ф., несиметрични стилове)_                    |
+| **ОБЩО**   |           | **1** | _(`A5-ARCH-004` е класифициран като `NOT RECOMMENDED` за код)_           |
+
+- [x] **`A5-ARCH-001`** `[HIGH VALUE CONSOLIDATION]` **Консолидиране на директните Gemini API `fetch` цикли в `generate-workout`, `parse-invoice`, `verify-trip-protocols`, `quiz/ai-eval` и `quiz/ai-feedback` към общ сървърен клиент (и премахване на остарелия `"gemini-2.5-flash-lite"` в `verify-trip-protocols`)** — _Тестове:_ `src/lib/__tests__/arch-consolidation.test.tsx`, `typecheck`, `lint`.
+- [x] **`A5-ARCH-003`** `[ARCHITECTURAL IMPROVEMENT]` **Извличане на общ сървърен helper `readStoredFileBuffer` за четене на разделени (`chunks`) файлове от Firestore в `upload`, `extract-standings`, `verify-trip-protocols` и `standings-report`** — _Тестове:_ `src/lib/__tests__/arch-consolidation.test.tsx`, `typecheck`, `lint`.
+- [x] **`A5-ARCH-002`** `[CODE REUSE OPPORTUNITY]` **Извличане на общ `<ModuleErrorBoundary />` компонент за 32-та `src/app/(protected)/**/error.tsx` файла (с едновременно премахване на `zinc-*` в `error.tsx`)** — _Тестове:_ `src/lib/__tests__/arch-consolidation.test.tsx`, `typecheck`, `lint`.
+- [ ] **`A4-DESIGN-002`** `[DESIGN SYSTEM]` `[UI CONSISTENCY]` **Поетапна миграция на останалите `zinc-*` (428 файла), `slate-*` (56 файла) и `gray-*` (5 файла) към семантичните токени в `globals.css`** — _Изпълнено (2026-12-17, 3-та партида):_ мигрирани допълнителни **151 файла** със симетрични двойки; остават `zinc-*` в **414** файла, `slate-*` в **55** файла и `gray-*` в **5** файла (несиметрични стилове).
+- [x] **`A5-ARCH-004`** `[NOT RECOMMENDED]` **Документирана граница между домейн услугите в `src/services/` и мулти-тенант контекстите — без обединяване в общ „god-service“**
+
+### 9.4. Финална оценка (`6db9eb36` + архитектурни консолидации)
+
+- **Production Readiness:** **ГОТОВ ЗА PRODUCTION** — 0 критични, 0 високи и 0 средни нерешени задачи; `typecheck`, `lint`, `check:circular` (`1221` файла, `0` цикъла), `knip` и `arch-consolidation.test.tsx` (`6/6`) преминават чисто. Остава единствено поетапната дизайн миграция `A4-DESIGN-002`.

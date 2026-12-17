@@ -93,7 +93,7 @@ export function ParentPortalViewCoordinator({
           </div>
 
           <div className="space-y-1.5">
-            <h2 className="text-lg font-black tracking-tight text-zinc-900 dark:text-white">
+            <h2 className="text-lg font-black tracking-tight text-foreground">
               Очаква се свързване на профила ви с картона на детето
             </h2>
             <p className="text-xs text-zinc-500 max-w-md mx-auto leading-relaxed">

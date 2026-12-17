@@ -154,7 +154,7 @@ export function SharedSaleDetails({
           <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:text-amber-400">
             <AlertCircle className="size-7" />
           </div>
-          <h2 className="text-xl font-bold text-zinc-900 dark:text-white">
+          <h2 className="text-xl font-bold text-foreground">
             Продажбата не бе намерена
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
@@ -220,7 +220,7 @@ export function SharedSaleDetails({
             </AlertDialogTrigger>
             <AlertDialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-md flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
               <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
-                <AlertDialogTitle className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white">
+                <AlertDialogTitle className="text-base sm:text-lg font-bold text-foreground">
                   Сигурни ли сте?
                 </AlertDialogTitle>
                 <AlertDialogDescription className="mt-0.5 text-xs text-zinc-500">
@@ -262,7 +262,7 @@ export function SharedSaleDetails({
                 <div className="rounded-lg bg-zinc-100 p-2 text-zinc-950 dark:bg-zinc-800 dark:text-white">
                   <ShoppingCart className="size-4" strokeWidth={1.5} />
                 </div>
-                <h3 className="text-base font-medium text-zinc-900 dark:text-white">
+                <h3 className="text-base font-medium text-foreground">
                   Списък с артикули
                 </h3>
               </div>
@@ -281,14 +281,14 @@ export function SharedSaleDetails({
                     className="flex items-center justify-between p-3.5 sm:p-4 transition-colors hover:bg-slate-50/50 dark:hover:bg-zinc-900/50"
                   >
                     <div className="space-y-0.5">
-                      <p className="font-medium text-sm text-zinc-900 dark:text-white">
+                      <p className="font-medium text-sm text-foreground">
                         {item.name}
                       </p>
                       <p className="text-xs font-light text-zinc-400">
                         {item.quantity} бр. x {formatPrice(item.price)}
                       </p>
                     </div>
-                    <p className="text-base font-medium text-zinc-900 dark:text-white">
+                    <p className="text-base font-medium text-foreground">
                       {formatPrice(item.quantity * item.price)}
                     </p>
                   </li>
@@ -320,9 +320,7 @@ export function SharedSaleDetails({
           <BentoCard className="p-3.5 sm:p-4.5">
             <div className="mb-3 flex items-center gap-2">
               <User className="size-4 text-zinc-400" strokeWidth={1.5} />
-              <h3 className="text-base font-medium text-zinc-900 dark:text-white">
-                Клиент
-              </h3>
+              <h3 className="text-base font-medium text-foreground">Клиент</h3>
             </div>
             {sale.memberId && member ? (
               <div className="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/50 p-3 dark:border-zinc-800 dark:bg-zinc-900/50">
@@ -338,7 +336,7 @@ export function SharedSaleDetails({
                   </AvatarFallback>
                 </Avatar>
                 <div className="min-w-0">
-                  <p className="truncate font-medium text-sm text-zinc-900 dark:text-white">
+                  <p className="truncate font-medium text-sm text-foreground">
                     {member.firstName} {member.lastName}
                   </p>
                   <Button
@@ -364,9 +362,7 @@ export function SharedSaleDetails({
           <BentoCard className="p-3.5 sm:p-4.5">
             <div className="mb-3 flex items-center gap-2">
               <CreditCard className="size-4 text-zinc-400" strokeWidth={1.5} />
-              <h3 className="text-base font-medium text-zinc-900 dark:text-white">
-                Плащане
-              </h3>
+              <h3 className="text-base font-medium text-foreground">Плащане</h3>
             </div>
             <div className="space-y-3">
               <div className="flex items-center justify-between">
@@ -401,9 +397,7 @@ export function SharedSaleDetails({
           <BentoCard className="p-3.5 sm:p-4.5">
             <div className="mb-3 flex items-center gap-2">
               <Hash className="size-4 text-zinc-400" strokeWidth={1.5} />
-              <h3 className="text-base font-medium text-zinc-900 dark:text-white">
-                Инфо
-              </h3>
+              <h3 className="text-base font-medium text-foreground">Инфо</h3>
             </div>
             <div className="space-y-3">
               <div className="flex items-center gap-3">

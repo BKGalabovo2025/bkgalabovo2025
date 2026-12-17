@@ -367,7 +367,7 @@ export function MarketingComposerTab({
                         className="size-3.5 rounded text-blue-600 focus:ring-blue-500"
                       />
                       <div className="truncate">
-                        <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-900 dark:text-white">
+                        <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
                           <span>{r.name}</span>
                           {r.childName && (
                             <span className="text-[10px] font-normal text-zinc-500">

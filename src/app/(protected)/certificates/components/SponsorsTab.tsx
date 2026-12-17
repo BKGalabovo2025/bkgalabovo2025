@@ -223,7 +223,7 @@ export function SponsorsTab({
             <p className="text-[10px] font-bold tracking-wider uppercase text-zinc-400">
               Общо партньори
             </p>
-            <p className="mt-0.5 text-lg font-bold text-zinc-900 dark:text-white">
+            <p className="mt-0.5 text-lg font-bold text-foreground">
               {kpiStats.total}
             </p>
           </div>
@@ -330,7 +330,7 @@ export function SponsorsTab({
             <Handshake className="size-8" />
           </div>
           <div className="max-w-md space-y-1">
-            <h3 className="text-base font-bold text-zinc-900 dark:text-white">
+            <h3 className="text-base font-bold text-foreground">
               {searchQuery
                 ? "Няма намерени партньори по това търсене"
                 : "Няма регистрирани партньори или спонсори"}
@@ -419,7 +419,7 @@ export function SponsorsTab({
                 {/* Info */}
                 <div className="space-y-1">
                   <h4
-                    className="wrap-break-word text-xs sm:text-sm leading-snug font-bold text-zinc-900 dark:text-white"
+                    className="wrap-break-word text-xs sm:text-sm leading-snug font-bold text-foreground"
                     title={sponsor.name}
                   >
                     {sponsor.name}

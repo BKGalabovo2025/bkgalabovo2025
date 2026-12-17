@@ -49,7 +49,7 @@ export function AuditLogTab() {
                   className="flex flex-col gap-2 rounded-xl border border-zinc-100 bg-zinc-50/50 p-3 sm:p-3.5 md:flex-row md:items-center md:justify-between dark:border-zinc-800 dark:bg-zinc-900/50"
                 >
                   <div className="flex flex-col gap-0.5">
-                    <span className="text-sm font-medium text-zinc-900 dark:text-white">
+                    <span className="text-sm font-medium text-foreground">
                       {log.action}
                     </span>
                     <span className="text-xs text-zinc-500">{log.details}</span>

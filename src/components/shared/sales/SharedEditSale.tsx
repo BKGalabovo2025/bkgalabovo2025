@@ -144,7 +144,7 @@ export function SharedEditSale({
           <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:text-amber-400">
             <AlertCircle className="size-7" />
           </div>
-          <h2 className="text-xl font-bold text-zinc-900 dark:text-white">
+          <h2 className="text-xl font-bold text-foreground">
             Продажбата не бе намерена
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">

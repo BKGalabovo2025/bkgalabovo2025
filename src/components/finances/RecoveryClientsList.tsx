@@ -182,7 +182,7 @@ export function RecoveryClientsList({
         <div className="flex flex-col gap-3 border-b border-zinc-100 p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-4 dark:border-zinc-900">
           <div className="flex items-center gap-2.5">
             <Activity className="size-4 text-indigo-500" strokeWidth={1.5} />
-            <h2 className="text-sm font-semibold text-zinc-900 dark:text-white">
+            <h2 className="text-sm font-semibold text-foreground">
               Регистрирани Клиенти
             </h2>
           </div>
@@ -278,7 +278,7 @@ export function RecoveryClientsList({
                         {(client.lastName || "")[0]}
                       </div>
                       <div>
-                        <p className="text-sm font-medium text-zinc-900 dark:text-white">
+                        <p className="text-sm font-medium text-foreground">
                           {client.firstName} {client.lastName}
                         </p>
                         <p className="mt-0.5 text-[10px] font-light text-muted-foreground">
@@ -328,18 +328,18 @@ export function RecoveryClientsList({
               <div className="flex flex-col items-center justify-between gap-2.5 border-t border-zinc-100/80 bg-zinc-50/40 p-3 sm:flex-row sm:p-4 dark:border-zinc-900 dark:bg-zinc-900/40">
                 <p className="text-[10px] font-medium tracking-wider text-zinc-500 uppercase sm:text-[11px] dark:text-zinc-400">
                   Показани{" "}
-                  <span className="font-semibold text-zinc-900 dark:text-white tabular-nums">
+                  <span className="font-semibold text-foreground tabular-nums">
                     {(currentPage - 1) * ITEMS_PER_PAGE + 1}
                   </span>{" "}
                   -{" "}
-                  <span className="font-semibold text-zinc-900 dark:text-white tabular-nums">
+                  <span className="font-semibold text-foreground tabular-nums">
                     {Math.min(
                       currentPage * ITEMS_PER_PAGE,
                       filteredClients.length
                     )}
                   </span>{" "}
                   от{" "}
-                  <span className="font-semibold text-zinc-900 dark:text-white tabular-nums">
+                  <span className="font-semibold text-foreground tabular-nums">
                     {filteredClients.length}
                   </span>{" "}
                   клиенти

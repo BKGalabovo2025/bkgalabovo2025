@@ -304,7 +304,7 @@ export function TournamentParticipantsSectionView() {
                           {getPlayerName(entry.memberId, entry.externalName)}
                         </Link>
                       ) : (
-                        <span className="text-sm font-medium text-zinc-900 dark:text-white">
+                        <span className="text-sm font-medium text-foreground">
                           {getPlayerName(entry.memberId, entry.externalName)}
                         </span>
                       )}
@@ -325,7 +325,7 @@ export function TournamentParticipantsSectionView() {
                             )}
                           </Link>
                         ) : (
-                          <span className="text-sm font-medium text-zinc-900 dark:text-white">
+                          <span className="text-sm font-medium text-foreground">
                             {getPlayerName(
                               entry.partnerMemberId,
                               entry.partnerExternalName

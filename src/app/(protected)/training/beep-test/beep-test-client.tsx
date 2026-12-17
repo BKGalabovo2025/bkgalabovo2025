@@ -784,7 +784,7 @@ export default function BeepTestClient({
               <CardContent className="flex h-full min-h-35 flex-col justify-between p-4">
                 <div className="mb-4 flex items-start justify-between">
                   <div>
-                    <div className="text-lg leading-tight font-bold text-zinc-900 dark:text-white">
+                    <div className="text-lg leading-tight font-bold text-foreground">
                       {p.firstName} {p.lastName}
                     </div>
                     <div className="mt-1 text-xs font-medium text-muted-foreground">
@@ -819,7 +819,7 @@ export default function BeepTestClient({
                     <div className="mb-1 text-xs font-bold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
                       Финален резултат
                     </div>
-                    <div className="text-lg font-black text-zinc-900 dark:text-white">
+                    <div className="text-lg font-black text-foreground">
                       Ниво {p.finalLevel} : {p.finalShuttle}
                     </div>
                     <div className="mt-1 text-xs font-bold text-indigo-600 dark:text-indigo-400">

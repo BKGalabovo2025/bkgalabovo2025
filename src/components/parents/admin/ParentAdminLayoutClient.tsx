@@ -160,7 +160,7 @@ export function ParentAdminLayoutClient({
             </span>
             <Users size={16} className="text-amber-500" />
           </div>
-          <div className="mt-2 text-2xl font-black text-zinc-900 dark:text-white">
+          <div className="mt-2 text-2xl font-black text-foreground">
             {stats.pendingRequestsCount}
           </div>
         </Link>
@@ -179,7 +179,7 @@ export function ParentAdminLayoutClient({
             </span>
             <UserCheck size={16} className="text-blue-500" />
           </div>
-          <div className="mt-2 text-2xl font-black text-zinc-900 dark:text-white">
+          <div className="mt-2 text-2xl font-black text-foreground">
             {parents.filter((p) => p.status === "active").length}
           </div>
         </Link>
@@ -228,7 +228,7 @@ export function ParentAdminLayoutClient({
             </span>
             <CalendarDays size={16} className="text-orange-500" />
           </div>
-          <div className="mt-2 text-2xl font-black text-zinc-900 dark:text-white">
+          <div className="mt-2 text-2xl font-black text-foreground">
             {stats.pendingAbsencesCount}
           </div>
         </Link>
@@ -247,7 +247,7 @@ export function ParentAdminLayoutClient({
             </span>
             <Pencil size={16} className="text-indigo-500" />
           </div>
-          <div className="mt-2 text-2xl font-black text-zinc-900 dark:text-white">
+          <div className="mt-2 text-2xl font-black text-foreground">
             {stats.pendingCorrectionsCount}
           </div>
         </Link>

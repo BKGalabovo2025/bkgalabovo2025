@@ -5,6 +5,11 @@ export const maxDuration = 60;
 
 import { logSystemError } from "@/lib/actions/error-logging";
 import { ensureAdmin, ensureAdminWithSite } from "@/lib/auth-utils";
+import {
+  callGeminiWithFallback,
+  resolveGeminiApiKey,
+  stripMarkdownJsonFences,
+} from "@/lib/gemini-mms";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import {
   AthleteGeminiContext,
@@ -53,106 +58,56 @@ async function verifyAdminTokenFromRequest(
   return undefined;
 }
 
-async function tryModelGenerate(
-  model: string,
+async function requestGeminiProgram(
   apiKey: string,
-  prompt: string
+  context: AthleteGeminiContext
 ): Promise<WorkoutProgram | null> {
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey,
-      },
-      signal: AbortSignal.timeout(20000),
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: "application/json",
-          temperature: 0.4,
-          maxOutputTokens: 4096,
-        },
-      }),
-    }
-  );
+  const prompt = buildGeminiPrompt(context);
+  const res = await callGeminiWithFallback({
+    apiKey,
+    parts: [{ text: prompt }],
+    temperature: 0.4,
+    maxOutputTokens: 4096,
+    responseMimeType: "application/json",
+    timeoutMs: 20000,
+    retryOnAllErrors: true,
+  });
 
-  if (!res.ok) {
-    const errText = await res.text().catch(() => "");
-    if (res.status === 401 || res.status === 403) {
+  if (!res.ok || !res.text) {
+    if (!res.ok && (res.status === 401 || res.status === 403)) {
       console.warn(
         "[Gemini AI] Model authentication failed. Switching to dynamic engine.",
-        model,
         res.status
       );
-    } else {
+    } else if (!res.ok) {
       console.warn(
         "[Gemini API] Model returned HTTP error:",
-        model,
         res.status,
-        errText
+        res.errorText.slice(0, 200)
       );
     }
     return null;
   }
 
-  const geminiData = await res.json();
-  const rawText = geminiData.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!rawText) return null;
-
   try {
-    let cleanJson = rawText.trim();
-    if (cleanJson.startsWith("```json")) {
-      cleanJson = cleanJson.slice(7);
-    } else if (cleanJson.startsWith("```")) {
-      cleanJson = cleanJson.slice(3);
-    }
-    if (cleanJson.endsWith("```")) {
-      cleanJson = cleanJson.slice(0, -3);
-    }
-    cleanJson = cleanJson.trim();
-
-    const parsed = JSON.parse(cleanJson);
+    const parsed = JSON.parse(stripMarkdownJsonFences(res.text));
     const validatedOutput = WorkoutProgramOutputSchema.safeParse(parsed);
     if (validatedOutput.success) {
       return validatedOutput.data as unknown as WorkoutProgram;
     }
     console.warn(
       "[Gemini API] Model output failed schema validation:",
-      model,
+      res.model,
       validatedOutput.error.flatten()
     );
   } catch (parseErr) {
     console.warn(
       "[Gemini API] Failed to parse JSON from model:",
-      model,
+      res.model,
       parseErr
     );
   }
   return null;
-}
-
-async function requestGeminiProgram(
-  apiKey: string,
-  context: AthleteGeminiContext
-): Promise<WorkoutProgram | null> {
-  const prompt = buildGeminiPrompt(context);
-  const models = ["gemini-2.0-flash", "gemini-2.5-flash"];
-
-  for (const model of models) {
-    try {
-      const program = await tryModelGenerate(model, apiKey, prompt);
-      if (program) return program;
-    } catch (err) {
-      console.warn("[Gemini API] Exception during model call:", model, err);
-    }
-  }
-  return null;
-}
-
-function resolveGeminiApiKey(): string | undefined {
-  return process.env.GEMINI_API_KEY?.trim();
 }
 
 export async function POST(req: NextRequest) {

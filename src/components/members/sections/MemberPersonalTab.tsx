@@ -140,7 +140,7 @@ export const MemberPersonalTab = ({
   };
 
   return (
-    <div className="rounded-3xl border border-border/60 bg-white dark:bg-zinc-950 p-4 sm:rounded-4xl sm:p-8 lg:rounded-5xl lg:p-10">
+    <div className="rounded-3xl border border-border/60 bg-background p-4 sm:rounded-4xl sm:p-8 lg:rounded-5xl lg:p-10">
       <div className="grid grid-cols-1 gap-x-16 gap-y-2 md:grid-cols-2">
         <InfoRow
           icon={Contact}

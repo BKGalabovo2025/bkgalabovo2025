@@ -33,7 +33,7 @@ export default async function CertificateDetailPage({
           <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-red-50 text-red-500 dark:bg-red-950/60">
             🔍
           </div>
-          <h2 className="text-xl font-black text-zinc-900 dark:text-white">
+          <h2 className="text-xl font-black text-foreground">
             Документът не е намерен
           </h2>
           <p className="text-xs leading-relaxed text-muted-foreground">

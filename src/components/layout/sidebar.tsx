@@ -85,7 +85,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
       <Sidebar
         {...props}
         collapsible="icon"
-        className="border-r-0 bg-white dark:bg-zinc-950"
+        className="border-r-0 bg-background"
       >
         <SidebarHeader className="h-auto p-6" />
         <SidebarContent className="p-4" />
@@ -94,11 +94,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
   }
 
   return (
-    <Sidebar
-      {...props}
-      collapsible="icon"
-      className="border-r-0 bg-white dark:bg-zinc-950"
-    >
+    <Sidebar {...props} collapsible="icon" className="border-r-0 bg-background">
       <SidebarHeader className="flex h-auto flex-col gap-4 border-none p-6">
         <div className="flex w-full items-center justify-between">
           <div className="flex items-center gap-3 overflow-hidden">
@@ -120,7 +116,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
             </div>
             {open && (
               <div className="flex flex-col duration-300 animate-in fade-in">
-                <span className="text-sm leading-tight font-medium tracking-wide whitespace-nowrap text-zinc-900 dark:text-white">
+                <span className="text-sm leading-tight font-medium tracking-wide whitespace-nowrap text-foreground">
                   {brandTitle}
                 </span>
                 <span className="text-xs font-light tracking-[0.2em] whitespace-nowrap text-primary uppercase">

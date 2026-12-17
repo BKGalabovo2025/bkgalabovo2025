@@ -510,7 +510,7 @@ export function PublicCertificateClient({
               <ShieldCheck className="size-4" />
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold text-zinc-900 dark:text-white">
+              <span className="text-xs font-bold text-foreground">
                 Официален клубен документ
               </span>
               <Badge
@@ -766,7 +766,7 @@ export function PublicCertificateClient({
                   {formattedIssuedAt && (
                     <p className="text-xs text-muted-foreground">
                       Издаден на:{" "}
-                      <span className="font-semibold text-zinc-900 dark:text-white">
+                      <span className="font-semibold text-foreground">
                         {formattedIssuedAt}
                       </span>
                     </p>
@@ -861,7 +861,7 @@ export function PublicCertificateClient({
         {/* ================================================================= */}
         <Card className="no-print print:hidden space-y-4 rounded-3xl border-zinc-200/80 bg-white p-6 text-center shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
           <div className="space-y-1">
-            <h2 className="text-sm font-bold text-zinc-900 dark:text-white">
+            <h2 className="text-sm font-bold text-foreground">
               Споделете този ваучер
             </h2>
             <p className="text-xs text-muted-foreground">
@@ -936,7 +936,7 @@ export function PublicCertificateClient({
         <Dialog open={isZoomOpen} onOpenChange={setIsZoomOpen}>
           <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-4xl lg:max-w-5xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
             <div className="shrink-0 flex items-center justify-between border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
-              <DialogTitle className="text-sm sm:text-base font-bold text-zinc-900 dark:text-white">
+              <DialogTitle className="text-sm sm:text-base font-bold text-foreground">
                 {uploadedDoc.fileName || "Ваучер за подарък"}
               </DialogTitle>
               <a
@@ -949,7 +949,7 @@ export function PublicCertificateClient({
               </a>
             </div>
 
-            <div className="custom-scrollbar flex-1 overflow-y-auto overscroll-contain p-2 sm:p-4 min-h-0 bg-white dark:bg-zinc-900">
+            <div className="custom-scrollbar flex-1 overflow-y-auto overscroll-contain p-2 sm:p-4 min-h-0 bg-card">
               {uploadedDoc.fileType === "pdf" ? (
                 <PdfToImageCanvas
                   fileUrl={uploadedDoc.fileUrl}

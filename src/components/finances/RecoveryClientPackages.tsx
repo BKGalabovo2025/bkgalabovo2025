@@ -78,10 +78,10 @@ export function RecoveryClientPackages() {
   };
 
   return (
-    <div className="flex h-full flex-col bg-white dark:bg-zinc-950">
+    <div className="flex h-full flex-col bg-background">
       <div className="flex items-center justify-between border-b border-zinc-100 p-6 md:p-8 dark:border-zinc-900">
         <div>
-          <h2 className="flex items-center gap-2 text-xl font-light text-zinc-900 dark:text-zinc-50">
+          <h2 className="flex items-center gap-2 text-xl font-light text-foreground">
             <PackageSearch className="size-5 text-indigo-500" />
             Закупени Пакети
           </h2>

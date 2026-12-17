@@ -529,7 +529,7 @@ export function CourtHeatmapPreview({
               )}
             >
               <span className="truncate pr-1">{z.label}</span>
-              <span className="shrink-0 font-mono font-black text-zinc-900 dark:text-white">
+              <span className="shrink-0 font-mono font-black text-foreground">
                 {count}{" "}
                 <span className="text-[10px] text-zinc-500">({pct}%)</span>
               </span>

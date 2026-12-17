@@ -830,7 +830,7 @@ export function TripStatementEditDialog({
                       className={`h-8 font-semibold ${
                         !isDailyCommute
                           ? "bg-zinc-100 text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400"
-                          : "bg-white dark:bg-zinc-950"
+                          : "bg-background"
                       }`}
                     />
                     <p className="text-[10px] text-muted-foreground">

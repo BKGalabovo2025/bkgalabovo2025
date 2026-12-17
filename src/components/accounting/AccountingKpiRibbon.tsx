@@ -54,7 +54,7 @@ export function AccountingKpiRibbon({ kpis }: { kpis: AccountingKpiData }) {
           </div>
         </div>
         <div className="mt-1">
-          <p className="text-base font-bold tracking-tight text-zinc-900 dark:text-white">
+          <p className="text-base font-bold tracking-tight text-foreground">
             €{kpis.totalFuelAndTransport.toFixed(2)}
           </p>
           <p className="text-[10px] text-muted-foreground">
@@ -76,7 +76,7 @@ export function AccountingKpiRibbon({ kpis }: { kpis: AccountingKpiData }) {
           </div>
         </div>
         <div className="mt-1">
-          <p className="text-base font-bold tracking-tight text-zinc-900 dark:text-white">
+          <p className="text-base font-bold tracking-tight text-foreground">
             €{kpis.totalAccommodation.toFixed(2)}
           </p>
           <p className="text-[10px] text-muted-foreground">
@@ -95,7 +95,7 @@ export function AccountingKpiRibbon({ kpis }: { kpis: AccountingKpiData }) {
           </div>
         </div>
         <div className="mt-1">
-          <p className="text-base font-bold tracking-tight text-zinc-900 dark:text-white">
+          <p className="text-base font-bold tracking-tight text-foreground">
             €{kpis.totalPerDiem.toFixed(2)}
           </p>
           <p className="text-[10px] text-muted-foreground">
@@ -114,7 +114,7 @@ export function AccountingKpiRibbon({ kpis }: { kpis: AccountingKpiData }) {
           </div>
         </div>
         <div className="mt-1">
-          <p className="text-base font-bold tracking-tight text-zinc-900 dark:text-white">
+          <p className="text-base font-bold tracking-tight text-foreground">
             €{kpis.totalEntryFees.toFixed(2)}
           </p>
           <p className="text-[10px] text-muted-foreground">

@@ -285,7 +285,7 @@ export default function AssessmentsClient({
                 <p className="text-[11px] font-bold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
                   Общо BWF тестове
                 </p>
-                <p className="mt-1 text-2xl font-black text-zinc-900 dark:text-white">
+                <p className="mt-1 text-2xl font-black text-foreground">
                   {BADMINTON_TESTS.length}
                 </p>
               </CardContent>

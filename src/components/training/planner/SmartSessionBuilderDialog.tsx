@@ -948,9 +948,7 @@ export function SmartSessionBuilderDialog({
                         key={ex.id}
                         className="rounded-xl border border-emerald-200/70 bg-white p-2.5 text-xs dark:border-emerald-900/50 dark:bg-zinc-900/80"
                       >
-                        <p className="font-bold text-zinc-900 dark:text-white">
-                          {ex.name}
-                        </p>
+                        <p className="font-bold text-foreground">{ex.name}</p>
                         <p className="mt-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                           {ex.dosageText || `${ex.durationMinutes} мин.`}
                         </p>

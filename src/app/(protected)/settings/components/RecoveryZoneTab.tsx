@@ -297,7 +297,7 @@ export function RecoveryZoneTab() {
                     <Layers className="size-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-medium text-zinc-900 dark:text-white">
+                    <h4 className="text-sm font-medium text-foreground">
                       Приставка #{index + 1}: {att.name || "Нова приставка"}
                     </h4>
                     {att.subtitle && (

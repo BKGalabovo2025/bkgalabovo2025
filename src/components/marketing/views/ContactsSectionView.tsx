@@ -180,7 +180,7 @@ export function ContactsSectionView() {
       {filteredContacts.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-zinc-200 bg-zinc-50/50 py-12 text-center dark:border-zinc-800 dark:bg-zinc-900/40">
           <Inbox className="mx-auto mb-2 size-8 text-zinc-300 dark:text-zinc-700" />
-          <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
+          <h3 className="text-sm font-bold text-foreground">
             Няма намерени контакти
           </h3>
           <p className="mx-auto mt-0.5 max-w-sm text-xs text-zinc-500">

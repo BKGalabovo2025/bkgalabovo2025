@@ -90,7 +90,7 @@ export function SharedSalesHistory({
   return (
     <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-100 bg-white shadow-none dark:border-zinc-900 dark:bg-zinc-950">
       <div className="border-b border-zinc-100 p-6 md:p-8 dark:border-zinc-900">
-        <h2 className="flex items-center gap-2 text-xl font-light text-zinc-900 dark:text-zinc-50">
+        <h2 className="flex items-center gap-2 text-xl font-light text-foreground">
           {icon}
           {title}
         </h2>
@@ -355,7 +355,7 @@ export function SharedSalesHistory({
                   <span key={idx} className="text-sm text-muted-foreground">
                     {item.name || "Услуга"}{" "}
                     {item.quantity > 1 ? (
-                      <strong className="font-semibold text-zinc-900 dark:text-white">
+                      <strong className="font-semibold text-foreground">
                         x{item.quantity}
                       </strong>
                     ) : null}

@@ -1122,7 +1122,7 @@ export function CreateBusinessTripDialog({
                           }}
                         >
                           <FormControl>
-                            <SelectTrigger className="bg-white dark:bg-zinc-900">
+                            <SelectTrigger className="bg-card">
                               <SelectValue placeholder="Изберете режим" />
                             </SelectTrigger>
                           </FormControl>
@@ -1758,7 +1758,7 @@ export function CreateBusinessTripDialog({
                     <div className="col-span-2 mt-2 space-y-3 border-t border-zinc-200/80 pt-3 dark:border-zinc-800">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <p className="text-xs font-bold text-zinc-900 dark:text-white">
+                          <p className="text-xs font-bold text-foreground">
                             Допълнителни автомобили (2-ри / 3-ти МПС)
                           </p>
                           <p className="text-[11px] text-muted-foreground">

@@ -380,7 +380,7 @@ export function SaleFormManager({
                     <ShoppingCart className="size-4" />
                   </span>
                   <div>
-                    <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
+                    <h3 className="text-sm font-bold text-foreground">
                       Артикули в продажбата
                     </h3>
                     <p className="text-[11px] text-muted-foreground">
@@ -418,7 +418,7 @@ export function SaleFormManager({
                       >
                         {/* Item Info */}
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-bold text-zinc-900 dark:text-white truncate">
+                          <p className="text-sm font-bold text-foreground truncate">
                             {item.name}
                           </p>
                           <p className="text-[11px] text-muted-foreground">
@@ -469,7 +469,7 @@ export function SaleFormManager({
                             >
                               <Minus className="size-3" />
                             </button>
-                            <span className="w-8 text-center text-xs font-bold text-zinc-900 dark:text-white select-none">
+                            <span className="w-8 text-center text-xs font-bold text-foreground select-none">
                               {item.quantity}
                             </span>
                             <button
@@ -517,7 +517,7 @@ export function SaleFormManager({
                     <PlusCircle className="size-4" />
                   </span>
                   <div>
-                    <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
+                    <h3 className="text-sm font-bold text-foreground">
                       Добави позиция към продажбата
                     </h3>
                     <p className="text-[11px] text-muted-foreground">
@@ -639,7 +639,7 @@ export function SaleFormManager({
                     <Users className="size-4" />
                   </span>
                   <div>
-                    <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
+                    <h3 className="text-sm font-bold text-foreground">
                       Клиент / Получател
                     </h3>
                     <p className="text-[11px] text-muted-foreground">
@@ -727,7 +727,7 @@ export function SaleFormManager({
             <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-xs space-y-4 dark:border-zinc-800 dark:bg-zinc-950">
               <div className="flex items-center gap-2 border-b border-zinc-100 pb-3 dark:border-zinc-800">
                 <CreditCard className="size-4 text-primary" />
-                <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
+                <h3 className="text-sm font-bold text-foreground">
                   Плащане & Статус
                 </h3>
               </div>
@@ -834,9 +834,7 @@ export function SaleFormManager({
             <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-xs space-y-4 dark:border-zinc-800 dark:bg-zinc-950">
               <div className="flex items-center gap-2 border-b border-zinc-100 pb-3 dark:border-zinc-800">
                 <Receipt className="size-4 text-emerald-600 dark:text-emerald-400" />
-                <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
-                  Обобщение
-                </h3>
+                <h3 className="text-sm font-bold text-foreground">Обобщение</h3>
               </div>
 
               <div className="space-y-2 text-xs">
@@ -854,7 +852,7 @@ export function SaleFormManager({
                 </div>
 
                 <div className="pt-2 border-t border-border/60 flex justify-between items-baseline">
-                  <span className="text-sm font-bold text-zinc-900 dark:text-white">
+                  <span className="text-sm font-bold text-foreground">
                     Крайна сума:
                   </span>
                   <div className="text-right">

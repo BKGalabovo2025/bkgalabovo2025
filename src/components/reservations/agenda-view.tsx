@@ -159,7 +159,7 @@ export function AgendaView({
         <div className="mb-6 flex size-16 items-center justify-center rounded-3xl border border-zinc-100 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900">
           <Clock className="size-6 text-zinc-300" strokeWidth={1.5} />
         </div>
-        <h3 className="mb-2 font-semibold text-zinc-900 dark:text-white">
+        <h3 className="mb-2 font-semibold text-foreground">
           Няма планирани събития
         </h3>
         <p className="mx-auto max-w-xs text-sm text-zinc-400">

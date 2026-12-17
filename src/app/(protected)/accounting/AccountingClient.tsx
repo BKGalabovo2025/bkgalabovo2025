@@ -1676,7 +1676,7 @@ export default function AccountingClient({
       {/* ── Compact Table ── */}
       <div className="overflow-hidden rounded-xl border border-zinc-200/80 bg-white shadow-2xs dark:border-zinc-800 dark:bg-zinc-900/80">
         <div className="flex items-center justify-between border-b border-zinc-100 px-3.5 py-2 dark:border-zinc-800">
-          <h3 className="text-xs font-semibold text-zinc-900 dark:text-white">
+          <h3 className="text-xs font-semibold text-foreground">
             Детайлен опис на командировките
           </h3>
           <Badge variant="outline" className="text-[10px] font-normal">
@@ -1899,7 +1899,7 @@ export default function AccountingClient({
                         />
                       </TableCell>
                       <TableCell className="whitespace-nowrap px-2.5 py-1.5 text-right">
-                        <span className="font-bold text-zinc-900 dark:text-white">
+                        <span className="font-bold text-foreground">
                           €{total.toFixed(2)}
                         </span>
                         <span className="block text-[10px] text-zinc-400">

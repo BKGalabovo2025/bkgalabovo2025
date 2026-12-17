@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import { ensureAdmin, ensureAdminWithSite } from "@/lib/auth-utils";
-import { resolveGeminiApiKey } from "@/lib/gemini-mms";
+import {
+  callGeminiWithFallback,
+  resolveGeminiApiKey,
+  stripMarkdownJsonFences,
+} from "@/lib/gemini-mms";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import type { DocumentKind, InvoiceCategory } from "@/types/invoice.types";
 
@@ -104,107 +108,71 @@ export async function POST(request: NextRequest) {
 
 Върни само JSON без обяснения.`;
 
-    const models = [
-      "gemini-3.5-flash-lite",
-      "gemini-flash-latest",
-      "gemini-2.5-flash",
-    ];
     let parsedResult: ParsedInvoiceFields | null = null;
     let lastErrorDetail = "";
 
-    outer: for (const apiKey of candidateKeys) {
-      for (const model of models) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 35000);
-        try {
-          const response = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
-            {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "x-goog-api-key": apiKey,
-              },
-              signal: controller.signal,
-              body: JSON.stringify({
-                contents: [
-                  {
-                    parts: [
-                      { text: prompt },
-                      {
-                        inline_data: {
-                          mime_type: mimeType,
-                          data: buffer.toString("base64"),
-                        },
-                      },
-                    ],
-                  },
-                ],
-                generationConfig: {
-                  temperature: 0.1,
-                  responseMimeType: "application/json",
-                },
-              }),
-            }
-          );
-          clearTimeout(timer);
-          if (!response.ok) {
-            const errBody = await response.text().catch(() => "");
-            lastErrorDetail = `${model} HTTP ${response.status} (keyLen=${apiKey.length}, prefix=${apiKey.slice(0, 4)}): ${errBody.slice(0, 200)}`;
-            console.warn("[parse-invoice]", lastErrorDetail);
-            continue;
-          }
+    for (const apiKey of candidateKeys) {
+      const aiRes = await callGeminiWithFallback({
+        apiKey,
+        parts: [
+          { text: prompt },
+          {
+            inline_data: {
+              mime_type: mimeType,
+              data: buffer.toString("base64"),
+            },
+          },
+        ],
+        temperature: 0.1,
+        responseMimeType: "application/json",
+        timeoutMs: 35000,
+        retryOnAllErrors: true,
+      });
 
-          const json = await response.json();
-          const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!rawText || typeof rawText !== "string") {
-            lastErrorDetail = `${model} empty text`;
-            continue;
-          }
+      if (!aiRes.ok) {
+        lastErrorDetail = `HTTP ${aiRes.status} (keyLen=${apiKey.length}, prefix=${apiKey.slice(0, 4)}): ${aiRes.errorText.slice(0, 200)}`;
+        console.warn("[parse-invoice]", lastErrorDetail);
+        continue;
+      }
 
-          const cleanedJson = rawText
-            .replace(/^```json\s*/i, "")
-            .replace(/^```\s*/i, "")
-            .replace(/```\s*$/i, "")
-            .trim();
-          const rawParsed = JSON.parse(cleanedJson) as Record<string, unknown>;
-          const rawCat = String(
-            rawParsed.category || "other"
-          ) as InvoiceCategory;
-          const rawAmount = Number(rawParsed.amountEUR);
+      try {
+        const cleanedJson = stripMarkdownJsonFences(aiRes.text);
+        const rawParsed = JSON.parse(cleanedJson) as Record<string, unknown>;
+        const rawCat = String(rawParsed.category || "other") as InvoiceCategory;
+        const rawAmount = Number(rawParsed.amountEUR);
 
-          parsedResult = {
-            documentKind:
-              rawParsed.documentKind === "payment_order"
-                ? "payment_order"
-                : "invoice",
-            category: VALID_CATEGORIES.has(rawCat) ? rawCat : "other",
-            description:
-              typeof rawParsed.description === "string"
-                ? rawParsed.description.trim()
-                : "",
-            supplierName:
-              typeof rawParsed.supplierName === "string"
-                ? rawParsed.supplierName.trim()
-                : "",
-            documentNumber:
-              typeof rawParsed.documentNumber === "string"
-                ? rawParsed.documentNumber.trim()
-                : "",
-            documentDate:
-              typeof rawParsed.documentDate === "string" &&
-              /^\d{4}-\d{2}-\d{2}$/.test(rawParsed.documentDate.trim())
-                ? rawParsed.documentDate.trim()
-                : "",
-            amountEUR:
-              Number.isFinite(rawAmount) && rawAmount > 0
-                ? Math.round(rawAmount * 100) / 100
-                : 0,
-          };
-          break outer;
-        } catch {
-          clearTimeout(timer);
-        }
+        parsedResult = {
+          documentKind:
+            rawParsed.documentKind === "payment_order"
+              ? "payment_order"
+              : "invoice",
+          category: VALID_CATEGORIES.has(rawCat) ? rawCat : "other",
+          description:
+            typeof rawParsed.description === "string"
+              ? rawParsed.description.trim()
+              : "",
+          supplierName:
+            typeof rawParsed.supplierName === "string"
+              ? rawParsed.supplierName.trim()
+              : "",
+          documentNumber:
+            typeof rawParsed.documentNumber === "string"
+              ? rawParsed.documentNumber.trim()
+              : "",
+          documentDate:
+            typeof rawParsed.documentDate === "string" &&
+            /^\d{4}-\d{2}-\d{2}$/.test(rawParsed.documentDate.trim())
+              ? rawParsed.documentDate.trim()
+              : "",
+          amountEUR:
+            Number.isFinite(rawAmount) && rawAmount > 0
+              ? Math.round(rawAmount * 100) / 100
+              : 0,
+        };
+        break;
+      } catch (err) {
+        lastErrorDetail = `${aiRes.model} parse error: ${err instanceof Error ? err.message : String(err)}`;
+        console.warn("[parse-invoice]", lastErrorDetail);
       }
     }
 

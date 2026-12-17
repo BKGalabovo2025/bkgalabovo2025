@@ -334,7 +334,7 @@ export function MissingDocumentsChecklistDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col rounded-3xl p-5 sm:p-6 bg-white dark:bg-zinc-950 dark:border-zinc-800 shadow-2xl">
+      <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col rounded-3xl p-5 sm:p-6 bg-background dark:border-zinc-800 shadow-2xl">
         <DialogHeader className="space-y-1">
           <div className="flex items-center gap-2.5">
             <span className="flex size-9 items-center justify-center rounded-2xl bg-amber-500 text-white">

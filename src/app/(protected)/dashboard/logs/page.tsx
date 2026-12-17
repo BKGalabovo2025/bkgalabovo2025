@@ -47,7 +47,7 @@ export default async function SystemLogsPage() {
             <div className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
               <Bug className="size-7" />
             </div>
-            <h3 className="mb-1 text-base font-bold text-zinc-900 dark:text-white">
+            <h3 className="mb-1 text-base font-bold text-foreground">
               Няма регистрирани системни грешки
             </h3>
             <p className="text-xs text-muted-foreground">

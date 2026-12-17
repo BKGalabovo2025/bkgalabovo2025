@@ -51,7 +51,7 @@ export function PricesClientPage({ initialPrices }: PricesClientPageProps) {
         renderMobileCard={(price: Price) => (
           <div className="p-5 transition-colors active:bg-zinc-50 dark:active:bg-zinc-900">
             <div className="mb-3 flex items-center justify-between">
-              <span className="text-sm font-medium text-zinc-900 dark:text-white">
+              <span className="text-sm font-medium text-foreground">
                 {price.name}
               </span>
               <div className="flex items-center gap-2">
@@ -109,7 +109,7 @@ export function PricesClientPage({ initialPrices }: PricesClientPageProps) {
               </div>
             </div>
             <div className="flex items-center justify-between border-t border-zinc-50 pt-3 dark:border-zinc-900">
-              <span className="text-sm font-semibold text-zinc-900 dark:text-white">
+              <span className="text-sm font-semibold text-foreground">
                 {price.value.toFixed(2)} €
               </span>
               <span className="text-[10px] font-medium text-zinc-400">

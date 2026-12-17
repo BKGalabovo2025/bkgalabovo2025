@@ -707,9 +707,7 @@ export function CampItineraryClient({
       <div className="rounded-xl border bg-white p-6 shadow-sm dark:bg-zinc-950">
         <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-xl font-bold text-zinc-900 dark:text-white">
-              Дневен график
-            </h2>
+            <h2 className="text-xl font-bold text-foreground">Дневен график</h2>
             <p className="text-sm text-zinc-500">
               Управлявайте програмата на лагера по дни.
             </p>
@@ -823,7 +821,7 @@ export function CampItineraryClient({
         {/* Timeline View */}
         <div className="relative rounded-xl border border-zinc-100 bg-zinc-50 p-4 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900/30">
           <div className="mb-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-            <h3 className="text-lg font-bold text-zinc-900 dark:text-white">
+            <h3 className="text-lg font-bold text-foreground">
               Програма за {selectedDayLabel}
             </h3>
             <div className="flex flex-wrap items-center gap-2">
@@ -1065,7 +1063,7 @@ export function CampItineraryClient({
                                 "font-bold",
                                 session.isCancelled
                                   ? "text-zinc-500 line-through dark:text-zinc-400"
-                                  : "text-zinc-900 dark:text-white"
+                                  : "text-foreground"
                               )}
                             >
                               {session.title}
@@ -1340,7 +1338,7 @@ export function CampItineraryClient({
                                 "font-bold",
                                 ps.isCancelled
                                   ? "text-zinc-500 line-through dark:text-zinc-400"
-                                  : "text-zinc-900 dark:text-white"
+                                  : "text-foreground"
                               )}
                             >
                               {ps.title}
@@ -1553,7 +1551,7 @@ export function CampItineraryClient({
           <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-md md:max-w-lg flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
             {/* Fixed Sticky Header */}
             <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
-              <DialogTitle className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white">
+              <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
                 {formId ? "Редактиране на сесия" : "Нова сесия"}
               </DialogTitle>
               <DialogDescription className="mt-0.5 text-xs text-zinc-500">

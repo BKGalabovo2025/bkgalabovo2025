@@ -46,7 +46,7 @@ export function PortalFinancesTabView() {
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-sm font-black uppercase tracking-wider text-zinc-900 dark:text-white truncate">
+                <h3 className="text-sm font-black uppercase tracking-wider text-foreground truncate">
                   Членски внос и такси за {selectedChild?.firstName}
                 </h3>
                 {feeStatus?.currentMonthStatus === "paid" ? (
@@ -136,7 +136,7 @@ export function PortalFinancesTabView() {
       <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-border/60">
           <div>
-            <h3 className="text-sm font-black tracking-wider text-zinc-900 dark:text-white uppercase flex items-center gap-2">
+            <h3 className="text-sm font-black tracking-wider text-foreground uppercase flex items-center gap-2">
               <ShoppingBag size={16} className="text-blue-600" />
               <span>
                 Дневник на покупките, абонаментите и електронни бележки
@@ -238,7 +238,7 @@ export function PortalFinancesTabView() {
                     </Badge>
                   </div>
 
-                  <h4 className="text-sm font-bold text-zinc-900 dark:text-white leading-tight">
+                  <h4 className="text-sm font-bold text-foreground leading-tight">
                     {tx.description}
                   </h4>
 
@@ -286,7 +286,7 @@ export function PortalFinancesTabView() {
                 </div>
 
                 <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 shrink-0 border-t sm:border-t-0 pt-2 sm:pt-0 border-border/60">
-                  <div className="text-base font-black text-zinc-900 dark:text-white">
+                  <div className="text-base font-black text-foreground">
                     {formatPrice(tx.amount)}
                   </div>
 

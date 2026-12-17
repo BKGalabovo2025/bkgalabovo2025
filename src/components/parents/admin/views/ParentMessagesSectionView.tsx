@@ -196,7 +196,7 @@ export function ParentMessagesSectionView() {
               <span className="flex size-7 items-center justify-center rounded-xl bg-blue-600 text-white shadow-xs">
                 <MessageSquareText size={15} />
               </span>
-              <h3 className="text-base font-black text-zinc-900 dark:text-white uppercase tracking-tight">
+              <h3 className="text-base font-black text-foreground uppercase tracking-tight">
                 Индивидуална комуникация с родители
               </h3>
               <Badge className="bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-none text-[10px] font-bold">
@@ -276,7 +276,7 @@ export function ParentMessagesSectionView() {
       <div className="flex flex-col gap-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <h4 className="text-sm font-black text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
+            <h4 className="text-sm font-black text-foreground uppercase tracking-wider flex items-center gap-1.5">
               <History size={15} className="text-muted-foreground" />
               <span>Дневник на проведени разговори и изпратени съобщения</span>
             </h4>
@@ -444,7 +444,7 @@ export function ParentMessagesSectionView() {
 
                     <div>
                       <div className="flex items-center gap-2">
-                        <h5 className="font-bold text-zinc-900 dark:text-white text-sm">
+                        <h5 className="font-bold text-foreground text-sm">
                           {comm.parentName}
                         </h5>
                         <Badge
@@ -518,7 +518,7 @@ export function ParentMessagesSectionView() {
                 {/* Content / outcome */}
                 <div className="mt-3 rounded-xl border border-zinc-100 bg-zinc-50/80 p-3 text-xs text-zinc-700 dark:border-zinc-800/80 dark:bg-zinc-950/40 dark:text-zinc-300">
                   {comm.subject && (
-                    <div className="font-bold text-zinc-900 dark:text-white mb-1">
+                    <div className="font-bold text-foreground mb-1">
                       Тема: {comm.subject}
                     </div>
                   )}

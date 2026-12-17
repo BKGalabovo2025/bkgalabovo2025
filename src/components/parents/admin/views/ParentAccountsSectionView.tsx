@@ -259,7 +259,7 @@ export function ParentAccountsSectionView() {
       {sortedParents.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-zinc-300 p-12 text-center dark:border-zinc-800">
           <Users size={40} className="mx-auto text-muted-foreground" />
-          <h3 className="mt-3 text-base font-bold text-zinc-900 dark:text-white">
+          <h3 className="mt-3 text-base font-bold text-foreground">
             Няма намерени родители
           </h3>
           <p className="mt-1 text-xs text-muted-foreground">
@@ -356,7 +356,7 @@ export function ParentAccountsSectionView() {
                     <div className="mt-3 flex flex-wrap items-start justify-between gap-2">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <h4 className="text-base font-black text-zinc-900 dark:text-white">
+                          <h4 className="text-base font-black text-foreground">
                             {parent.name}
                           </h4>
                           <button
@@ -471,7 +471,7 @@ export function ParentAccountsSectionView() {
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <Link
                                   href={`/members/${mId}`}
-                                  className="font-bold text-zinc-900 dark:text-white hover:underline flex items-center gap-1 min-w-0 truncate"
+                                  className="font-bold text-foreground hover:underline flex items-center gap-1 min-w-0 truncate"
                                   target="_blank"
                                 >
                                   <span className="truncate">{childName}</span>

@@ -250,7 +250,7 @@ export function SponsorWizardDialog({
           {currentStep === 1 && (
             <div className="space-y-3 sm:space-y-4 duration-200 animate-in fade-in">
               <div>
-                <h3 className="text-sm font-black text-zinc-900 dark:text-white">
+                <h3 className="text-sm font-black text-foreground">
                   1. Изберете Роля & Категория
                 </h3>
                 <p className="mt-0.5 text-xs text-zinc-500">
@@ -348,7 +348,7 @@ export function SponsorWizardDialog({
           {currentStep === 2 && (
             <div className="space-y-3.5 sm:space-y-4 duration-200 animate-in fade-in">
               <div>
-                <h3 className="text-sm font-black text-zinc-900 dark:text-white">
+                <h3 className="text-sm font-black text-foreground">
                   2. Данни за Организацията
                 </h3>
                 <p className="mt-0.5 text-xs text-zinc-500">
@@ -405,7 +405,7 @@ export function SponsorWizardDialog({
           {currentStep === 3 && (
             <div className="space-y-3.5 sm:space-y-4 duration-200 animate-in fade-in">
               <div>
-                <h3 className="text-sm font-black text-zinc-900 dark:text-white">
+                <h3 className="text-sm font-black text-foreground">
                   3. Качване на Лого & Тест Превю
                 </h3>
                 <p className="mt-0.5 text-xs text-zinc-500">
@@ -496,7 +496,7 @@ export function SponsorWizardDialog({
           {currentStep === 4 && (
             <div className="space-y-3.5 sm:space-y-4 duration-200 animate-in fade-in">
               <div>
-                <h3 className="text-sm font-black text-zinc-900 dark:text-white">
+                <h3 className="text-sm font-black text-foreground">
                   4. Поредност & Активация
                 </h3>
                 <p className="mt-0.5 text-xs text-zinc-500">
@@ -557,7 +557,7 @@ export function SponsorWizardDialog({
 
                 <div className="flex flex-col justify-end space-y-1.5">
                   <div className="flex min-h-10 sm:min-h-11 items-center justify-between rounded-xl border border-zinc-200 bg-white px-3 py-2 dark:border-zinc-800 dark:bg-zinc-900">
-                    <span className="text-xs font-bold text-zinc-900 dark:text-white">
+                    <span className="text-xs font-bold text-foreground">
                       Активен в студиото
                     </span>
                     <button

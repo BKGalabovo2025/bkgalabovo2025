@@ -184,7 +184,7 @@ export function TournamentForm({
               render={({ field }) => (
                 <FormItem className="rounded-2xl border border-amber-500/20 bg-amber-50/40 p-3.5 sm:p-4 sm:col-span-2 dark:border-amber-500/20 dark:bg-amber-950/15">
                   <div className="mb-2">
-                    <FormLabel className="flex items-center gap-2 text-sm font-medium text-zinc-900 dark:text-white">
+                    <FormLabel className="flex items-center gap-2 text-sm font-medium text-foreground">
                       <span className="rounded-md bg-amber-500/10 p-1 text-amber-600 dark:text-amber-400">
                         <Calendar className="size-3.5" />
                       </span>
@@ -421,7 +421,7 @@ export function TournamentForm({
                 <div>
                   <label
                     htmlFor="hasFee"
-                    className="flex cursor-pointer items-center gap-2 text-sm font-medium text-zinc-900 dark:text-white"
+                    className="flex cursor-pointer items-center gap-2 text-sm font-medium text-foreground"
                   >
                     <span className="rounded-md bg-primary/5 p-1 text-primary">
                       💰
@@ -498,7 +498,7 @@ export function TournamentForm({
               }) => (
                 <FormItem className="rounded-2xl border border-primary/10 bg-primary/2 p-3.5 sm:p-4 sm:col-span-2">
                   <div className="mb-2.5">
-                    <FormLabel className="flex items-center gap-2 text-sm font-medium text-zinc-900 dark:text-white">
+                    <FormLabel className="flex items-center gap-2 text-sm font-medium text-foreground">
                       <span className="rounded-md bg-primary/5 p-1 text-primary">
                         🏸
                       </span>{" "}
@@ -548,7 +548,7 @@ export function TournamentForm({
                   <div className="space-y-0.5">
                     <label
                       htmlFor="tournament-countsForRanking"
-                      className="flex cursor-pointer items-center gap-2 text-sm font-medium text-zinc-900 dark:text-white"
+                      className="flex cursor-pointer items-center gap-2 text-sm font-medium text-foreground"
                     >
                       <Star
                         className="size-4 text-amber-400"
@@ -618,7 +618,7 @@ export function TournamentForm({
               }) => (
                 <FormItem className="rounded-2xl border border-zinc-100 bg-white p-3.5 sm:p-4 sm:col-span-2 dark:border-zinc-900 dark:bg-zinc-950">
                   <div className="mb-3">
-                    <div className="text-sm font-medium text-zinc-900 dark:text-white">
+                    <div className="text-sm font-medium text-foreground">
                       Категории
                     </div>
                     <p className="mt-0.5 text-[11px] font-medium tracking-wider text-zinc-400 uppercase">

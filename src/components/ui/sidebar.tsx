@@ -319,17 +319,9 @@ export const SidebarTrigger = React.forwardRef<
       {...props}
     >
       {open ? (
-        <X
-          size={20}
-          strokeWidth={2}
-          className="text-zinc-900 dark:text-white"
-        />
+        <X size={20} strokeWidth={2} className="text-foreground" />
       ) : (
-        <Menu
-          size={20}
-          strokeWidth={2}
-          className="text-zinc-900 dark:text-white"
-        />
+        <Menu size={20} strokeWidth={2} className="text-foreground" />
       )}
     </button>
   );

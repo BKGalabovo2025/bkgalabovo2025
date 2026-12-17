@@ -815,7 +815,7 @@ export function UploadVoucherTab({
                     <Upload className="size-3.5" />
                   </div>
                   <div>
-                    <h3 className="text-xs sm:text-[13px] font-bold text-zinc-900 dark:text-white">
+                    <h3 className="text-xs sm:text-[13px] font-bold text-foreground">
                       1. Качете готов ваучер / документ
                     </h3>
                     <p className="text-[10px] text-zinc-500">
@@ -858,7 +858,7 @@ export function UploadVoucherTab({
                           )}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <span className="block wrap-break-word text-xs font-bold text-zinc-900 dark:text-white">
+                          <span className="block wrap-break-word text-xs font-bold text-foreground">
                             {uploadedFile?.name ||
                               (isRestoredFromCache
                                 ? "Запазен в кеша документ"
@@ -969,7 +969,7 @@ export function UploadVoucherTab({
                     <User className="size-3.5" />
                   </div>
                   <div>
-                    <h3 className="text-xs sm:text-[13px] font-bold text-zinc-900 dark:text-white">
+                    <h3 className="text-xs sm:text-[13px] font-bold text-foreground">
                       2. Образователна институция / Училище / Детска градина
                     </h3>
                     <p className="text-[10px] text-zinc-500">
@@ -1013,7 +1013,7 @@ export function UploadVoucherTab({
                     <Ticket className="size-3.5" />
                   </div>
                   <div>
-                    <h3 className="text-xs sm:text-[13px] font-bold text-zinc-900 dark:text-white">
+                    <h3 className="text-xs sm:text-[13px] font-bold text-foreground">
                       3. За какво е този ваучер / документ
                     </h3>
                     <p className="text-[10px] text-zinc-500">
@@ -1183,7 +1183,7 @@ export function UploadVoucherTab({
                     <Handshake className="size-3.5" />
                   </div>
                   <div>
-                    <h3 className="text-xs sm:text-[13px] font-bold text-zinc-900 dark:text-white">
+                    <h3 className="text-xs sm:text-[13px] font-bold text-foreground">
                       4. Логота и брандиране
                     </h3>
                     <p className="text-[10px] text-zinc-500">
@@ -1211,7 +1211,7 @@ export function UploadVoucherTab({
                         />
                       </div>
                       <div className="space-y-0.5">
-                        <h4 className="text-xs font-bold tracking-tight text-zinc-900 dark:text-white">
+                        <h4 className="text-xs font-bold tracking-tight text-foreground">
                           {isRecoveryZone
                             ? "RECOVERY ZONE BY ZM"
                             : "БАДМИНТОН КЛУБ ГЪЛЪБОВО"}
@@ -1353,7 +1353,7 @@ export function UploadVoucherTab({
                     <span className="text-[9px] font-bold tracking-wider text-emerald-700 uppercase dark:text-emerald-300">
                       Зареден шаблон за събитието
                     </span>
-                    <h4 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white wrap-break-word">
+                    <h4 className="text-xs sm:text-sm font-bold text-foreground wrap-break-word">
                       {recipientInstitution || "Образователна институция"}
                     </h4>
                     <p className="text-[11px] text-muted-foreground wrap-break-word">
@@ -1711,7 +1711,7 @@ export function UploadVoucherTab({
                     />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-zinc-900 dark:text-white">
+                    <h4 className="text-xs font-bold text-foreground">
                       {isRecoveryZone
                         ? "Recovery Zone by ZM"
                         : "БАДМИНТОН КЛУБ ГЪЛЪБОВО"}
@@ -1733,7 +1733,7 @@ export function UploadVoucherTab({
                         ? "Официална Грамота"
                         : "Клубен Сертификат"}
                   </span>
-                  <h3 className="text-sm sm:text-base font-black text-zinc-900 dark:text-white wrap-break-word">
+                  <h3 className="text-sm sm:text-base font-black text-foreground wrap-break-word">
                     {activeStep === "template"
                       ? "Име на детето (Шаблон)"
                       : targetMode === "single"
@@ -1855,7 +1855,7 @@ export function UploadVoucherTab({
               <div className="mx-auto flex size-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 shadow-sm shadow-emerald-500/20 dark:bg-emerald-950 dark:text-emerald-400">
                 <CheckCircle2 className="size-5" />
               </div>
-              <DialogTitle className="mt-2 text-base sm:text-lg font-black text-zinc-900 dark:text-white">
+              <DialogTitle className="mt-2 text-base sm:text-lg font-black text-foreground">
                 Документът е издаден успешно!
               </DialogTitle>
               <DialogDescription className="mt-0.5 text-xs text-zinc-500">
@@ -2001,7 +2001,7 @@ export function UploadVoucherTab({
                 <CheckCircle2 className="size-4.5" />
               </div>
               <div>
-                <DialogTitle className="text-base sm:text-lg font-black text-zinc-900 dark:text-white">
+                <DialogTitle className="text-base sm:text-lg font-black text-foreground">
                   🎉 Успешно издадени {batchResults.length} ваучера!
                 </DialogTitle>
                 <DialogDescription className="mt-0.5 text-xs text-zinc-500">
@@ -2024,7 +2024,7 @@ export function UploadVoucherTab({
                     <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[10px] font-black text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
                       {idx + 1}
                     </span>
-                    <h4 className="wrap-break-word text-xs sm:text-sm font-black text-zinc-900 dark:text-white">
+                    <h4 className="wrap-break-word text-xs sm:text-sm font-black text-foreground">
                       {c.recipient.name}
                     </h4>
                   </div>
@@ -2109,7 +2109,7 @@ export function UploadVoucherTab({
             <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <DialogTitle className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white">
+                  <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
                     {uploadedFile?.name || "Преглед на документа"}
                   </DialogTitle>
                   <DialogDescription className="mt-0.5 text-xs text-zinc-500">

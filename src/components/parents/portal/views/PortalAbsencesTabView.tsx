@@ -35,7 +35,7 @@ export function PortalAbsencesTabView() {
       <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-border/60">
           <div>
-            <h3 className="text-sm font-black tracking-wider text-zinc-900 dark:text-white uppercase flex items-center gap-2">
+            <h3 className="text-sm font-black tracking-wider text-foreground uppercase flex items-center gap-2">
               <CalendarX2 size={16} className="text-amber-600" />
               <span>Подадени уведомления за отсъствие</span>
             </h3>
@@ -76,7 +76,7 @@ export function PortalAbsencesTabView() {
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-bold text-zinc-900 dark:text-white">
+                      <span className="text-xs font-bold text-foreground">
                         🗓️ Отсъствие {dateRange}
                       </span>
                       <Badge

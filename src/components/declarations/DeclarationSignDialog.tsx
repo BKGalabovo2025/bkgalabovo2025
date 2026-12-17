@@ -284,7 +284,7 @@ export function DeclarationSignDialog({
                 className="border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900"
               />
               <div className="prose dark:prose-invert max-w-none space-y-4 text-sm text-muted-foreground">
-                <h4 className="mb-2 font-bold text-zinc-900 dark:text-white">
+                <h4 className="mb-2 font-bold text-foreground">
                   Декларация и здравен статус / Declaration and Health Status:
                 </h4>
                 <p>
@@ -307,7 +307,7 @@ export function DeclarationSignDialog({
                   or pronounced varicose veins and open wounds.
                 </p>
 
-                <h4 className="mt-4 mb-2 font-bold text-zinc-900 dark:text-white">
+                <h4 className="mt-4 mb-2 font-bold text-foreground">
                   Съгласие с правилата / Agreement to the rules:
                 </h4>
                 <p>

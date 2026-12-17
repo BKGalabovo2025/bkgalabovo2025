@@ -80,7 +80,7 @@ export function TripOrderView() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
+          <h2 className="text-lg font-bold text-foreground">
             Заповед за командировка № {num}
           </h2>
           <p className="text-xs text-muted-foreground">
@@ -169,7 +169,7 @@ export function TripOrderView() {
               <span className="font-semibold text-muted-foreground uppercase tracking-wider text-[10px]">
                 Клубен издател:
               </span>
-              <p className="font-bold text-zinc-900 dark:text-white">
+              <p className="font-bold text-foreground">
                 Сдружение „Бадминтон клуб Гълъбово“
               </p>
             </div>
@@ -191,32 +191,30 @@ export function TripOrderView() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <span className="text-muted-foreground">Командировано лице:</span>
-              <p className="font-bold text-zinc-900 dark:text-white">
+              <p className="font-bold text-foreground">
                 {trip.coachName || "—"}
               </p>
             </div>
             <div>
               <span className="text-muted-foreground">Длъжност:</span>
-              <p className="font-bold text-zinc-900 dark:text-white">
+              <p className="font-bold text-foreground">
                 {trip.coachRole || "Треньор / Ръководител"}
               </p>
             </div>
             <div>
               <span className="text-muted-foreground">Дестинация:</span>
-              <p className="font-bold text-zinc-900 dark:text-white">
-                {trip.destination}
-              </p>
+              <p className="font-bold text-foreground">{trip.destination}</p>
             </div>
             <div>
               <span className="text-muted-foreground">Период:</span>
-              <p className="font-bold text-zinc-900 dark:text-white">
+              <p className="font-bold text-foreground">
                 {formatDateShort(trip.startDate)} –{" "}
                 {formatDateShort(trip.endDate)}
               </p>
             </div>
             <div>
               <span className="text-muted-foreground">Транспорт:</span>
-              <p className="font-semibold text-zinc-900 dark:text-white">
+              <p className="font-semibold text-foreground">
                 {trip.transportType === "fuel_only"
                   ? `Личен автомобил (${trip.vehicle?.brand || "—"}, ${trip.vehicle?.regNumber || "—"})`
                   : trip.transportType === "club_paid"
@@ -228,7 +226,7 @@ export function TripOrderView() {
             </div>
             <div>
               <span className="text-muted-foreground">Покрити разходи:</span>
-              <p className="font-semibold text-zinc-900 dark:text-white">
+              <p className="font-semibold text-foreground">
                 {trip.expensesCoverage === "transport_only" &&
                   "Само транспорт (гориво)"}
                 {trip.expensesCoverage === "food_only" && "Само дневни пари"}
@@ -246,9 +244,7 @@ export function TripOrderView() {
 
           <div className="rounded-xl border border-zinc-100 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
             <span className="text-muted-foreground">Основание / Събитие:</span>
-            <p className="font-semibold text-zinc-900 dark:text-white">
-              {trip.title}
-            </p>
+            <p className="font-semibold text-foreground">{trip.title}</p>
             {trip.orderDownloadedAt && (
               <p className="mt-2 text-[10px] text-emerald-600 dark:text-emerald-400">
                 ✓ Последно изтеглена:{" "}

@@ -88,7 +88,7 @@ export function CallLogDialog({
         <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
           <div className="flex items-center gap-2 text-emerald-500">
             <PhoneCall className="size-5 shrink-0" />
-            <DialogTitle className="text-base font-bold text-zinc-900 dark:text-white">
+            <DialogTitle className="text-base font-bold text-foreground">
               Записване на проведен разговор
             </DialogTitle>
           </div>

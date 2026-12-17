@@ -242,7 +242,7 @@ const FamilyDetailsPage = () => {
             <div className="space-y-4 text-sm font-medium">
               <div className="flex items-center justify-between">
                 <span className="text-zinc-500">ID на семейството</span>
-                <span className="font-mono text-[10px] text-zinc-900 dark:text-white">
+                <span className="font-mono text-[10px] text-foreground">
                   {family.id}
                 </span>
               </div>
@@ -288,7 +288,7 @@ const FamilyDetailsPage = () => {
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex flex-col">
-                    <span className="font-bold text-sm sm:text-base text-zinc-900 dark:text-white">
+                    <span className="font-bold text-sm sm:text-base text-foreground">
                       {member.firstName} {member.lastName}
                     </span>
                     <span className="text-[10px] font-medium tracking-widest text-zinc-400 uppercase">

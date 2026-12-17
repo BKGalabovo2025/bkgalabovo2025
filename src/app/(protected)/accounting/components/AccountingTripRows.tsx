@@ -281,9 +281,7 @@ export function TripMobileCard({
         </div>
 
         <div className="text-right">
-          <span className="font-bold text-zinc-900 dark:text-white">
-            €{total.toFixed(2)}
-          </span>
+          <span className="font-bold text-foreground">€{total.toFixed(2)}</span>
           <span className="ml-1 text-[10px] text-zinc-400">
             ({convertEurToBgn(total).toFixed(2)} лв.)
           </span>

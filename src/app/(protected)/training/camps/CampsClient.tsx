@@ -235,7 +235,7 @@ export default function CampsClient({ section = "all" }: CampsClientProps) {
             <p className="text-[11px] font-bold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
               Общо лагери
             </p>
-            <p className="mt-1 text-2xl font-black text-zinc-900 dark:text-white">
+            <p className="mt-1 text-2xl font-black text-foreground">
               {kpiStats.total}
             </p>
           </CardContent>

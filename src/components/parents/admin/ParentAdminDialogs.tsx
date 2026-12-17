@@ -234,7 +234,7 @@ export function ParentAdminDialogs() {
             >
               <DialogContent className="max-w-md rounded-3xl">
                 <DialogHeader>
-                  <DialogTitle className="text-lg font-black uppercase text-zinc-900 dark:text-white">
+                  <DialogTitle className="text-lg font-black uppercase text-foreground">
                     Свързване на дете към родител
                   </DialogTitle>
                   <DialogDescription className="text-xs text-muted-foreground">
@@ -318,7 +318,7 @@ export function ParentAdminDialogs() {
         >
           <DialogContent className="max-w-lg rounded-3xl">
             <DialogHeader>
-              <DialogTitle className="text-lg font-black uppercase text-zinc-900 dark:text-white">
+              <DialogTitle className="text-lg font-black uppercase text-foreground">
                 Одобрение на родителски достъп
               </DialogTitle>
               <DialogDescription className="text-xs text-muted-foreground">
@@ -522,7 +522,7 @@ export function ParentAdminDialogs() {
       >
         <DialogContent className="max-w-md rounded-3xl">
           <DialogHeader>
-            <DialogTitle className="text-lg font-black uppercase text-zinc-900 dark:text-white">
+            <DialogTitle className="text-lg font-black uppercase text-foreground">
               Ръчно създаване на родител
             </DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">
@@ -674,7 +674,7 @@ export function ParentAdminDialogs() {
         >
           <DialogContent className="max-w-lg rounded-3xl">
             <DialogHeader>
-              <DialogTitle className="text-lg font-black uppercase text-zinc-900 dark:text-white">
+              <DialogTitle className="text-lg font-black uppercase text-foreground">
                 Настройки за видимост на данни
               </DialogTitle>
               <DialogDescription className="text-xs text-muted-foreground">
@@ -760,7 +760,7 @@ export function ParentAdminDialogs() {
         >
           <DialogContent className="max-w-md rounded-3xl">
             <DialogHeader>
-              <DialogTitle className="text-base font-bold uppercase text-zinc-900 dark:text-white">
+              <DialogTitle className="text-base font-bold uppercase text-foreground">
                 Преглед на отсъствие
               </DialogTitle>
               <DialogDescription className="text-xs text-muted-foreground">
@@ -861,7 +861,7 @@ export function ParentAdminDialogs() {
               <span className="flex size-7 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400">
                 <CheckCircle2 size={16} />
               </span>
-              <DialogTitle className="text-base font-bold text-zinc-900 dark:text-white">
+              <DialogTitle className="text-base font-bold text-foreground">
                 {credentialsModal.title}
               </DialogTitle>
             </div>
@@ -1023,7 +1023,7 @@ export function ParentAdminDialogs() {
         >
           <DialogContent className="max-w-md rounded-3xl">
             <DialogHeader>
-              <DialogTitle className="text-base font-bold uppercase text-zinc-900 dark:text-white">
+              <DialogTitle className="text-base font-bold uppercase text-foreground">
                 Потвърждение на корекция
               </DialogTitle>
               <DialogDescription className="text-xs text-muted-foreground">
@@ -1135,7 +1135,7 @@ export function ParentAdminDialogs() {
               className={
                 confirmDialog.variant === "destructive"
                   ? "text-base font-bold uppercase text-red-600 dark:text-red-400"
-                  : "text-base font-bold uppercase text-zinc-900 dark:text-white"
+                  : "text-base font-bold uppercase text-foreground"
               }
             >
               {confirmDialog.title}

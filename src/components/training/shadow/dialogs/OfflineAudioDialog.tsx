@@ -40,7 +40,7 @@ export function OfflineAudioDialog({
               <Wifi size={18} />
             </span>
             <div>
-              <DialogTitle className="text-base font-black text-zinc-900 dark:text-white">
+              <DialogTitle className="text-base font-black text-foreground">
                 Офлайн готовност за спортни зали
               </DialogTitle>
               <DialogDescription className="text-xs text-muted-foreground">
@@ -79,7 +79,7 @@ export function OfflineAudioDialog({
             <span className="font-semibold text-foreground/80">
               Кеширани MP3 команди:
             </span>
-            <span className="font-bold text-zinc-900 dark:text-white">
+            <span className="font-bold text-foreground">
               {offlineStatus.cachedCount} / {offlineStatus.totalCount} файла
             </span>
           </div>

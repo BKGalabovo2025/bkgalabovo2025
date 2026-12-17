@@ -341,7 +341,7 @@ export const UnifiedWizardStep1 = () => {
                           {member.lastName[0]}
                         </div>
                         <div className="flex flex-col">
-                          <span className="font-medium text-zinc-900 dark:text-zinc-50">
+                          <span className="font-medium text-foreground">
                             {member.firstName} {member.lastName}
                           </span>
                           <span className="mt-0.5 text-[10px] font-light text-zinc-400">

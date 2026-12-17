@@ -1,7 +1,5 @@
 import ExcelJS from "exceljs";
-import fs from "fs";
 import { NextRequest, NextResponse } from "next/server";
-import path from "path";
 import { z } from "zod";
 
 import { isClubMemberProfile } from "@/components/members/list/member-list-sections";
@@ -12,6 +10,7 @@ import {
   resolveGeminiApiKey as resolveSharedGeminiKey,
 } from "@/lib/gemini-mms";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { readStoredFileBuffer } from "@/lib/server/stored-file-reader";
 import { serverCache } from "@/lib/server-cache";
 import {
   inferAgeGroupFromText,
@@ -44,83 +43,12 @@ async function loadFileBuffer(
   fileId: string,
   fallbackName: string
 ): Promise<{ buffer: Buffer; mimeType: string } | null> {
-  const readFromDb = async (db: FirebaseFirestore.Firestore) => {
-    const ref = db
-      .collection("sites")
-      .doc(siteId)
-      .collection("uploaded_files")
-      .doc(fileId);
-    const snap = await ref.get();
-    if (!snap.exists) return null;
-    const data = snap.data() || {};
-    const mimeType = String(data.contentType || "application/octet-stream");
-    if (typeof data.data === "string" && data.data.length > 0) {
-      return { buffer: Buffer.from(data.data, "base64"), mimeType };
-    }
-    const chunks = await ref.collection("chunks").orderBy("index", "asc").get();
-    const parts: Buffer[] = [];
-    chunks.forEach((c) => {
-      const b64 = c.data()?.data;
-      if (typeof b64 === "string" && b64.length > 0) {
-        parts.push(Buffer.from(b64, "base64"));
-      }
-    });
-    if (parts.length === 0) return null;
-    return { buffer: Buffer.concat(parts), mimeType };
-  };
-
-  try {
-    const res = await readFromDb(getAdminDb());
-    if (res) return res;
-  } catch {
-    // try backup
-  }
-
-  try {
-    const { getBackupDb } = await import("@/lib/firebase-admin-backup");
-    const bdb = getBackupDb();
-    if (bdb) {
-      const res = await readFromDb(bdb);
-      if (res) return res;
-    }
-  } catch {
-    // ignore
-  }
-
-  if (process.env.NODE_ENV !== "production") {
-    try {
-      const dir = path.join(
-        process.cwd(),
-        "local-cloud-backup",
-        "files",
-        siteId
-      );
-      const entries = fs.readdirSync(dir);
-      const match = entries.find((e) => e.startsWith(`${fileId}_`));
-      if (match) {
-        const ext = path.extname(match).toLowerCase();
-        const mime =
-          ext === ".pdf"
-            ? "application/pdf"
-            : ext === ".png"
-              ? "image/png"
-              : ext === ".jpg" || ext === ".jpeg"
-                ? "image/jpeg"
-                : ext === ".webp"
-                  ? "image/webp"
-                  : "application/octet-stream";
-        return {
-          buffer: fs.readFileSync(path.join(dir, match)),
-          mimeType: mime,
-        };
-      }
-    } catch {
-      // ignore
-    }
-  }
-
-  void fallbackName;
-  return null;
+  const res = await readStoredFileBuffer({
+    siteId,
+    fileId,
+    fallbackName,
+  });
+  return res ? { buffer: res.buffer, mimeType: res.mimeType } : null;
 }
 
 export async function POST(req: NextRequest) {

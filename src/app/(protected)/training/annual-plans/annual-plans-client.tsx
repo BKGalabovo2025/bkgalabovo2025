@@ -313,7 +313,7 @@ export default function AnnualPlansClient() {
                 <>
                   {/* Fixed Sticky Header */}
                   <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
-                    <DialogTitle className="flex items-center gap-2 text-base sm:text-lg font-bold text-zinc-900 dark:text-white">
+                    <DialogTitle className="flex items-center gap-2 text-base sm:text-lg font-bold text-foreground">
                       Ден {sessionPreview.session.dayOfWeek}
                       <span className="text-xs sm:text-sm font-normal text-muted-foreground">
                         | Седмица {sessionPreview.week.weekNumber}

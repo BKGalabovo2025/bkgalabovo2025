@@ -80,7 +80,7 @@ export function ShareCertificateDialog({
               <Share2 className="size-5" />
             </div>
             <div className="min-w-0">
-              <DialogTitle className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white line-clamp-1">
+              <DialogTitle className="text-base sm:text-lg font-bold text-foreground line-clamp-1">
                 Дигитално споделяне
               </DialogTitle>
               <DialogDescription className="text-xs text-zinc-500 truncate">
@@ -96,7 +96,7 @@ export function ShareCertificateDialog({
             <p className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">
               {shareData.title}
             </p>
-            <p className="text-sm font-black text-zinc-900 dark:text-white">
+            <p className="text-sm font-black text-foreground">
               {certificate.recipient.name}
             </p>
             {certificate.recipient.institution && (

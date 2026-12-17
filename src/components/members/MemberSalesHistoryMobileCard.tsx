@@ -164,7 +164,7 @@ export function MemberSalesHistoryMobileCard({
       </div>
       <div className="flex items-center justify-between border-t border-zinc-100/50 dark:border-zinc-800/60 pt-3">
         <div className="flex flex-wrap items-center gap-1.5">
-          <div className="flex size-5 items-center justify-center rounded-full border border-border/60 bg-white dark:bg-zinc-900">
+          <div className="flex size-5 items-center justify-center rounded-full border border-border/60 bg-card">
             <Receipt className="size-2.5 text-zinc-400" />
           </div>
           <span className="text-[8px] font-medium tracking-widest text-zinc-400 uppercase">

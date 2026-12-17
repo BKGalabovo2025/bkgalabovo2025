@@ -104,7 +104,7 @@ export function ParentRequestsSectionView() {
           size={40}
           className="mx-auto text-emerald-500 opacity-60"
         />
-        <h3 className="mt-3 text-base font-bold text-zinc-900 dark:text-white">
+        <h3 className="mt-3 text-base font-bold text-foreground">
           Няма чакащи заявки
         </h3>
         <p className="mt-1 text-xs text-muted-foreground">
@@ -267,7 +267,7 @@ export function ParentRequestsSectionView() {
                     {/* Parent details */}
                     <div className="mt-3">
                       <div className="flex items-baseline gap-2">
-                        <h4 className="text-base font-black text-zinc-900 dark:text-white">
+                        <h4 className="text-base font-black text-foreground">
                           {req.parentName}
                         </h4>
                         <span className="text-xs font-semibold text-blue-600 dark:text-blue-400">
@@ -303,7 +303,7 @@ export function ParentRequestsSectionView() {
                         Заявено дете:
                       </div>
                       <div className="mt-1 flex items-center justify-between">
-                        <span className="text-sm font-bold text-zinc-900 dark:text-white">
+                        <span className="text-sm font-bold text-foreground">
                           {req.childFullName}
                         </span>
                         <span className="text-xs text-muted-foreground">

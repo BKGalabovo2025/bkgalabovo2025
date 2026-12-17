@@ -299,7 +299,7 @@ export const MemberSalesHistory = ({
               </button>
 
               {isExpanded && (
-                <div className="space-y-4 bg-white dark:bg-zinc-950 p-3 duration-200 animate-in slide-in-from-top-1 sm:p-6">
+                <div className="space-y-4 bg-background p-3 duration-200 animate-in slide-in-from-top-1 sm:p-6">
                   {/* Desktop Table View */}
                   <div className="hidden overflow-hidden rounded-2xl border border-border/60 md:block">
                     <Table>
@@ -406,7 +406,7 @@ export const MemberSalesHistory = ({
   };
 
   return (
-    <div className="rounded-3xl border border-border/60 bg-white dark:bg-zinc-950 p-4 sm:rounded-4xl sm:p-8 lg:rounded-5xl lg:p-10">
+    <div className="rounded-3xl border border-border/60 bg-background p-4 sm:rounded-4xl sm:p-8 lg:rounded-5xl lg:p-10">
       <div className="mb-8 flex flex-col items-start justify-between gap-6 sm:mb-12 md:flex-row md:items-center">
         <div>
           <h2 className="mb-2 text-2xl font-light tracking-tighter text-zinc-950 dark:text-zinc-100 sm:text-3xl">

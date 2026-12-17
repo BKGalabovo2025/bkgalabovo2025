@@ -551,7 +551,7 @@ export default function ScheduleClient({
       return (
         <div className="flex flex-col items-center py-40 text-center text-rose-500">
           <AlertTriangle className="mb-6 size-12 opacity-20" strokeWidth={1} />
-          <p className="text-2xl font-light text-zinc-900 dark:text-white">
+          <p className="text-2xl font-light text-foreground">
             Грешка при зареждане
           </p>
           <p className="mt-2 text-sm font-light text-zinc-400">
@@ -934,7 +934,7 @@ export default function ScheduleClient({
                     <CalendarIcon className="size-4" strokeWidth={2} />
                   </div>
                   <div>
-                    <h2 className="flex items-center gap-2 text-sm font-bold text-zinc-900 dark:text-white">
+                    <h2 className="flex items-center gap-2 text-sm font-bold text-foreground">
                       {currentDate.toLocaleDateString("bg-BG", {
                         day: "2-digit",
                         month: "long",
@@ -983,7 +983,7 @@ export default function ScheduleClient({
 
           <TabsContent value="schedule" className="mt-0 outline-none">
             <BentoCard className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-none dark:border-zinc-800 dark:bg-zinc-950">
-              <div className="bg-white dark:bg-zinc-950">
+              <div className="bg-background">
                 <AgendaView
                   key={`${currentDate.toISOString()}-${refreshKey}-${activeMainTab}`}
                   refreshKey={refreshKey}
@@ -1062,7 +1062,7 @@ export default function ScheduleClient({
         <AlertDialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-md flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950">
           {/* Fixed Sticky Header */}
           <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
-            <AlertDialogTitle className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white">
+            <AlertDialogTitle className="text-base sm:text-lg font-bold text-foreground">
               Наистина ли искате да изтриете това събитие?
             </AlertDialogTitle>
           </div>
@@ -1143,7 +1143,7 @@ function EventsList({
             strokeWidth={1.5}
           />
         </div>
-        <h3 className="text-base sm:text-lg font-medium text-zinc-900 dark:text-white">
+        <h3 className="text-base sm:text-lg font-medium text-foreground">
           {filterType === "all"
             ? `Няма ${tabTranslations[activeTab]} събития`
             : `Няма ${tabTranslations[activeTab]} събития от тип "${eventTypeTranslations[filterType as ScheduleEventType]}"`}

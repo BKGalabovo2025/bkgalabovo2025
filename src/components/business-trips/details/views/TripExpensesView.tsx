@@ -114,7 +114,7 @@ export function TripExpensesView() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
+          <h2 className="text-lg font-bold text-foreground">
             Финансови разходи и фактури ({expenses.length})
           </h2>
           <p className="text-xs text-muted-foreground">
@@ -178,7 +178,7 @@ export function TripExpensesView() {
                     id={`expense-${exp.id}`}
                     className="transition-colors hover:bg-zinc-50/60 dark:hover:bg-zinc-900/40"
                   >
-                    <TableCell className="font-semibold text-zinc-900 dark:text-white">
+                    <TableCell className="font-semibold text-foreground">
                       <Link
                         href={`/accounting/trips/${trip.id}/expenses?id=${exp.id}`}
                         title="Директен линк към този разход"
@@ -198,7 +198,7 @@ export function TripExpensesView() {
                         ? formatDateShort(exp.documentDate)
                         : "—"}
                     </TableCell>
-                    <TableCell className="text-right font-bold text-zinc-900 dark:text-white">
+                    <TableCell className="text-right font-bold text-foreground">
                       <div>
                         {exp.expenseType === "fuel"
                           ? `Цена/л: €${(exp.amountEUR || 0).toFixed(2)}`

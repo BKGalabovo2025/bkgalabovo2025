@@ -162,9 +162,9 @@ export function ParentPortalDialogs() {
     <>
       {/* ── DIALOG 1: Absence Notification ───────────────────────────── */}
       <Dialog open={absenceDialogOpen} onOpenChange={setAbsenceDialogOpen}>
-        <DialogContent className="max-w-md rounded-3xl p-5 sm:p-6 bg-white dark:bg-zinc-900 shadow-xl">
+        <DialogContent className="max-w-md rounded-3xl p-5 sm:p-6 bg-card shadow-xl">
           <DialogHeader className="space-y-1">
-            <DialogTitle className="text-base font-bold text-zinc-900 dark:text-white uppercase">
+            <DialogTitle className="text-base font-bold text-foreground uppercase">
               Уведомление за отсъствие от тренировка
             </DialogTitle>
             <DialogDescription className="text-xs text-zinc-500">
@@ -353,9 +353,9 @@ export function ParentPortalDialogs() {
         open={correctionDialogOpen}
         onOpenChange={setCorrectionDialogOpen}
       >
-        <DialogContent className="max-w-md rounded-3xl p-5 sm:p-6 bg-white dark:bg-zinc-900 shadow-xl">
+        <DialogContent className="max-w-md rounded-3xl p-5 sm:p-6 bg-card shadow-xl">
           <DialogHeader className="space-y-1">
-            <DialogTitle className="text-base font-bold text-zinc-900 dark:text-white uppercase">
+            <DialogTitle className="text-base font-bold text-foreground uppercase">
               Заяви корекция на данни
             </DialogTitle>
             <DialogDescription className="text-xs text-zinc-500">
@@ -443,13 +443,13 @@ export function ParentPortalDialogs() {
 
       {/* ── DIALOG 3: Change Password ─────────────────────────────────── */}
       <Dialog open={changePwdOpen} onOpenChange={setChangePwdOpen}>
-        <DialogContent className="max-w-md rounded-3xl p-5 sm:p-6 bg-white dark:bg-zinc-900 shadow-xl">
+        <DialogContent className="max-w-md rounded-3xl p-5 sm:p-6 bg-card shadow-xl">
           <DialogHeader className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="flex size-8 items-center justify-center rounded-xl bg-blue-100 text-blue-600 dark:bg-blue-950 dark:text-blue-400">
                 <KeyRound size={16} />
               </span>
-              <DialogTitle className="text-base font-bold text-zinc-900 dark:text-white uppercase">
+              <DialogTitle className="text-base font-bold text-foreground uppercase">
                 Смяна на паролата
               </DialogTitle>
             </div>
@@ -561,7 +561,7 @@ export function ParentPortalDialogs() {
           open={Boolean(selectedSentDoc)}
           onOpenChange={(open) => !open && setSelectedSentDoc(null)}
         >
-          <DialogContent className="max-w-4xl rounded-3xl p-5 sm:p-6 max-h-[92vh] flex flex-col bg-white dark:bg-zinc-900 shadow-2xl">
+          <DialogContent className="max-w-4xl rounded-3xl p-5 sm:p-6 max-h-[92vh] flex flex-col bg-card shadow-2xl">
             <DialogHeader className="pb-2 border-b border-border/60">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge className="bg-indigo-600 text-white text-[10px] font-bold">
@@ -577,7 +577,7 @@ export function ParentPortalDialogs() {
                   </Badge>
                 )}
               </div>
-              <DialogTitle className="text-base font-black uppercase text-zinc-900 dark:text-white pt-1">
+              <DialogTitle className="text-base font-black uppercase text-foreground pt-1">
                 {selectedSentDoc.documentTitle}
               </DialogTitle>
               <DialogDescription className="text-xs text-zinc-500">
@@ -765,13 +765,13 @@ export function ParentPortalDialogs() {
         open={parentMedicalModalOpen}
         onOpenChange={setParentMedicalModalOpen}
       >
-        <DialogContent className="max-w-md rounded-3xl p-5 sm:p-6 bg-white dark:bg-zinc-900 shadow-xl">
+        <DialogContent className="max-w-md rounded-3xl p-5 sm:p-6 bg-card shadow-xl">
           <DialogHeader className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="flex size-8 items-center justify-center rounded-xl bg-rose-100 text-rose-600 dark:bg-rose-950 dark:text-rose-400">
                 <HeartPulse size={16} />
               </span>
-              <DialogTitle className="text-base font-bold text-zinc-900 dark:text-white uppercase">
+              <DialogTitle className="text-base font-bold text-foreground uppercase">
                 Качване на медицинско свидетелство
               </DialogTitle>
             </div>
@@ -868,14 +868,14 @@ export function ParentPortalDialogs() {
 
       {/* ── DIALOG 9: First-Time Welcome Tour Modal ──────────────────── */}
       <Dialog open={showWelcomeTour} onOpenChange={setShowWelcomeTour}>
-        <DialogContent className="max-w-md rounded-4xl p-6 sm:p-8 bg-white dark:bg-zinc-900 shadow-xl">
+        <DialogContent className="max-w-md rounded-4xl p-6 sm:p-8 bg-card shadow-xl">
           <div className="text-center space-y-4">
             <div className="mx-auto flex size-14 items-center justify-center rounded-3xl bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-400">
               <Sparkles className="size-7" />
             </div>
 
             <div className="space-y-1.5">
-              <DialogTitle className="text-lg font-bold text-zinc-900 dark:text-white">
+              <DialogTitle className="text-lg font-bold text-foreground">
                 Добре дошли в Родителския портал!
               </DialogTitle>
               <DialogDescription className="text-xs text-muted-foreground leading-relaxed">
@@ -888,7 +888,7 @@ export function ParentPortalDialogs() {
               <div className="flex items-start gap-3 rounded-2xl border border-zinc-100 bg-zinc-50/70 p-3 dark:border-zinc-800 dark:bg-zinc-950/60">
                 <CalendarIcon className="size-4 shrink-0 mt-0.5 text-blue-600 dark:text-blue-400" />
                 <div>
-                  <p className="font-semibold text-zinc-900 dark:text-white">
+                  <p className="font-semibold text-foreground">
                     Присъствия в реално време
                   </p>
                   <p className="text-muted-foreground text-[11px]">
@@ -900,7 +900,7 @@ export function ParentPortalDialogs() {
               <div className="flex items-start gap-3 rounded-2xl border border-zinc-100 bg-zinc-50/70 p-3 dark:border-zinc-800 dark:bg-zinc-950/60">
                 <CalendarX2 className="size-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
                 <div>
-                  <p className="font-semibold text-zinc-900 dark:text-white">
+                  <p className="font-semibold text-foreground">
                     Уведомяване при отсъствие от тренировка
                   </p>
                   <p className="text-muted-foreground text-[11px]">
@@ -913,7 +913,7 @@ export function ParentPortalDialogs() {
               <div className="flex items-start gap-3 rounded-2xl border border-zinc-100 bg-zinc-50/70 p-3 dark:border-zinc-800 dark:bg-zinc-950/60">
                 <Edit3 className="size-4 shrink-0 mt-0.5 text-purple-600 dark:text-purple-400" />
                 <div>
-                  <p className="font-semibold text-zinc-900 dark:text-white">
+                  <p className="font-semibold text-foreground">
                     Моливче ✏️ за корекция на данни
                   </p>
                   <p className="text-muted-foreground text-[11px]">

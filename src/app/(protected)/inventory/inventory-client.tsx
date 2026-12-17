@@ -78,9 +78,7 @@ function InventoryMobileCard({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1">
-          <h3 className="font-semibold text-zinc-900 dark:text-white">
-            {item.name}
-          </h3>
+          <h3 className="font-semibold text-foreground">{item.name}</h3>
           <p className="text-xs text-muted-foreground">{allocationText}</p>
         </div>
         <div className="inline-flex shrink-0 items-center justify-center rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300">
@@ -343,7 +341,7 @@ export default function InventoryClient({
             <p className="text-[10px] font-bold tracking-wider uppercase text-zinc-400">
               Общо артикули
             </p>
-            <p className="mt-0.5 text-lg font-bold text-zinc-900 dark:text-white">
+            <p className="mt-0.5 text-lg font-bold text-foreground">
               {kpiStats.totalItems}
             </p>
           </div>
@@ -528,7 +526,7 @@ export default function InventoryClient({
         <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] overflow-y-auto w-[calc(100%-1.25rem)] sm:w-full sm:max-w-md md:max-w-lg flex-col gap-0 rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
           {/* Fixed Sticky Header */}
           <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
-            <DialogTitle className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white">
+            <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
               {editingItem ? "Редакция на уред" : "Добави нов уред"}
             </DialogTitle>
           </div>

@@ -775,7 +775,7 @@ export default function SubsidiesReport({
           <p className="text-[11px] font-medium text-zinc-500">
             Получена субсидия
           </p>
-          <p className="mt-1 text-xl font-bold text-zinc-900 dark:text-white">
+          <p className="mt-1 text-xl font-bold text-foreground">
             {totals.subsidy.toFixed(2)} €
           </p>
         </BentoCard>
@@ -827,7 +827,7 @@ export default function SubsidiesReport({
                 ? "text-emerald-700 dark:text-emerald-300"
                 : isOverBudget
                   ? "text-amber-700 dark:text-amber-300"
-                  : "text-zinc-900 dark:text-white"
+                  : "text-foreground"
             )}
           >
             {totals.finalBalance.toFixed(2)} €
@@ -1532,7 +1532,7 @@ export default function SubsidiesReport({
                   </div>
 
                   <div className="shrink-0 pl-7 sm:pl-0 text-right">
-                    <span className="text-sm font-bold text-zinc-900 dark:text-white">
+                    <span className="text-sm font-bold text-foreground">
                       {trip.totalEUR.toFixed(2)} €
                     </span>
                   </div>

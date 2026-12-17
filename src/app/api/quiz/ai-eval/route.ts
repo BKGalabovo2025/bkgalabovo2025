@@ -6,6 +6,11 @@ export const maxDuration = 60;
 import { logSystemError } from "@/lib/actions/error-logging";
 import { getAuthUser } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
+import {
+  callGeminiWithFallback,
+  resolveGeminiApiKey,
+  stripMarkdownJsonFences,
+} from "@/lib/gemini-mms";
 
 const EvalRequestSchema = z.object({
   resultId: z.string().min(1).max(128),
@@ -24,7 +29,7 @@ async function requestGeminiEvaluation(
   tacticalAnswer: string,
   maxPoints: number
 ): Promise<AiEvalResult | null> {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = resolveGeminiApiKey();
   if (!apiKey) return null;
 
   try {
@@ -53,31 +58,17 @@ ${safeAnswer}
   "feedback": "<кратка, насърчителна и градивна тактическа обратна връзка на български език (до 2 изречения)>"
 }`;
 
-    const res = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey,
-        },
-        signal: AbortSignal.timeout(15000),
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            responseMimeType: "application/json",
-            maxOutputTokens: 512,
-          },
-        }),
-      }
-    );
+    const res = await callGeminiWithFallback({
+      apiKey,
+      parts: [{ text: prompt }],
+      responseMimeType: "application/json",
+      maxOutputTokens: 512,
+      timeoutMs: 15000,
+    });
 
-    if (!res.ok) return null;
-    const data = await res.json();
-    const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!text) return null;
+    if (!res.ok || !res.text) return null;
 
-    const parsed = JSON.parse(text);
+    const parsed = JSON.parse(stripMarkdownJsonFences(res.text));
     return {
       aiScore:
         typeof parsed.score === "number"

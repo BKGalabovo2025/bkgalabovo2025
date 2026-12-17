@@ -137,7 +137,7 @@ export function MarketingHistoryTab({
               <span className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
                 Общо изпратени
               </span>
-              <div className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white">
+              <div className="text-xl sm:text-2xl font-black text-foreground">
                 {stats.totalSent}
               </div>
             </div>
@@ -268,7 +268,7 @@ export function MarketingHistoryTab({
       {filteredHistory.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-zinc-200 bg-zinc-50/70 py-12 text-center dark:border-zinc-800 dark:bg-zinc-900/40">
           <Inbox className="mx-auto mb-2 size-8 text-zinc-300 dark:text-zinc-700" />
-          <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
+          <h3 className="text-sm font-bold text-foreground">
             Няма намерени съобщения в историята
           </h3>
           <p className="mx-auto mt-0.5 max-w-sm text-xs text-zinc-500">
@@ -328,7 +328,7 @@ export function MarketingHistoryTab({
                     </div>
 
                     {/* Recipient info & Template Used */}
-                    <div className="flex flex-wrap items-center gap-2 text-sm font-black text-zinc-900 dark:text-white">
+                    <div className="flex flex-wrap items-center gap-2 text-sm font-black text-foreground">
                       <span>{log.recipientName}</span>
                       {log.recipientPhone && (
                         <span className="text-xs font-semibold text-zinc-400">

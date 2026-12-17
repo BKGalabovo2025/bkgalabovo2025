@@ -130,7 +130,7 @@ export function TripReportView() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
+          <h2 className="text-lg font-bold text-foreground">
             Финансов & спортно-технически доклад
           </h2>
           <p className="text-xs text-muted-foreground">
@@ -275,7 +275,7 @@ export function TripReportView() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <BentoCard className="space-y-4 rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-white">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
             Финансово обобщение
           </h3>
 
@@ -284,7 +284,7 @@ export function TripReportView() {
               <span className="text-muted-foreground">
                 Общо разходи за командировката:
               </span>
-              <span className="font-bold text-zinc-900 dark:text-white">
+              <span className="font-bold text-foreground">
                 <Link
                   href={`/accounting/trips/${trip.id}/expenses`}
                   title="Към детайлните разходи"
@@ -300,7 +300,7 @@ export function TripReportView() {
                 <span className="text-muted-foreground">
                   В т.ч. ведомост дневни пари:
                 </span>
-                <span className="font-bold text-zinc-900 dark:text-white">
+                <span className="font-bold text-foreground">
                   €{summary.calcPerDiemEUR.toFixed(2)} (
                   {summary.calcPerDiemBGN.toFixed(2)} лв.)
                 </span>
@@ -311,7 +311,7 @@ export function TripReportView() {
                 <span className="text-muted-foreground">
                   В т.ч. гориво по норма:
                 </span>
-                <span className="font-bold text-zinc-900 dark:text-white">
+                <span className="font-bold text-foreground">
                   €{summary.effectiveFuelEUR.toFixed(2)} (
                   {summary.effectiveFuelBGN.toFixed(2)} лв.)
                 </span>
@@ -322,7 +322,7 @@ export function TripReportView() {
                 <span className="text-muted-foreground">
                   В т.ч. фактурирани разходи (+ гориво):
                 </span>
-                <span className="font-bold text-zinc-900 dark:text-white">
+                <span className="font-bold text-foreground">
                   €{summary.invoicedPlusFuelEUR.toFixed(2)} (
                   {summary.invoicedPlusFuelBGN.toFixed(2)} лв.)
                 </span>
@@ -330,7 +330,7 @@ export function TripReportView() {
             )}
             <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
               <span className="text-muted-foreground">Брой фактури:</span>
-              <span className="font-medium text-zinc-900 dark:text-white">
+              <span className="font-medium text-foreground">
                 <Link
                   href={`/accounting/trips/${trip.id}/expenses`}
                   title="Към детайлните разходи"
@@ -358,14 +358,14 @@ export function TripReportView() {
         </BentoCard>
 
         <BentoCard className="space-y-4 rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-white">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
             Параметри на пътуването
           </h3>
 
           <div className="space-y-2 text-xs">
             <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
               <span className="text-muted-foreground">Място:</span>
-              <span className="font-semibold text-zinc-900 dark:text-white">
+              <span className="font-semibold text-foreground">
                 {trip.destination}
               </span>
             </div>

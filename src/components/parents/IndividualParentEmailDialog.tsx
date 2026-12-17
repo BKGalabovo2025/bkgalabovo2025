@@ -211,7 +211,7 @@ export function IndividualParentEmailDialog({
             <div className="flex flex-wrap items-center gap-2">
               <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
                 <Mail className="size-5 shrink-0" />
-                <DialogTitle className="text-base font-bold text-zinc-900 dark:text-white">
+                <DialogTitle className="text-base font-bold text-foreground">
                   Лично съобщение до родител
                 </DialogTitle>
               </div>

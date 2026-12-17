@@ -413,7 +413,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
       {/* Top action bar */}
       <div className="flex flex-col gap-3 rounded-2xl border border-zinc-100 bg-zinc-50/50 p-4 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800 dark:bg-zinc-900/50">
         <div>
-          <h3 className="text-sm font-bold uppercase text-zinc-900 dark:text-white">
+          <h3 className="text-sm font-bold uppercase text-foreground">
             Свързани родители за {member.firstName} {member.lastName}
           </h3>
           <p className="mt-0.5 text-xs text-muted-foreground">
@@ -477,7 +477,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
       {linkedParents.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-zinc-200 p-8 text-center dark:border-zinc-800">
           <HeartHandshake size={36} className="mx-auto text-zinc-400" />
-          <h4 className="mt-2 text-sm font-bold text-zinc-900 dark:text-white">
+          <h4 className="mt-2 text-sm font-bold text-foreground">
             Все още няма регистриран родител за този член
           </h4>
           <p className="mt-1 text-xs text-zinc-500 max-w-sm mx-auto">
@@ -509,7 +509,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-zinc-100 pb-4 dark:border-zinc-800/80">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="text-base font-black text-zinc-900 dark:text-white">
+                      <h4 className="text-base font-black text-foreground">
                         {parent.name}
                       </h4>
                       <Badge
@@ -868,7 +868,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
         <Dialog open={addModalOpen} onOpenChange={handleCloseAddModal}>
           <DialogContent className="max-w-md rounded-3xl">
             <DialogHeader>
-              <DialogTitle className="text-lg font-black uppercase text-zinc-900 dark:text-white">
+              <DialogTitle className="text-lg font-black uppercase text-foreground">
                 Добавяне на родител за {member.firstName}
               </DialogTitle>
               <DialogDescription className="text-xs text-zinc-500">
@@ -994,7 +994,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
               <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400">
                 <CheckCircle2 size={24} />
               </div>
-              <DialogTitle className="text-center text-lg font-black uppercase text-zinc-900 dark:text-white pt-2">
+              <DialogTitle className="text-center text-lg font-black uppercase text-foreground pt-2">
                 {credentialsModal.title || "Данни за вход в Родителския портал"}
               </DialogTitle>
               <DialogDescription className="text-center text-xs text-zinc-500">

@@ -647,9 +647,7 @@ export default function ActiveSessionClient({ sessionId }: Props) {
           Назад
         </Button>
         <div className="text-right">
-          <h1 className="text-xl font-bold text-zinc-900 dark:text-white">
-            {session.title}
-          </h1>
+          <h1 className="text-xl font-bold text-foreground">{session.title}</h1>
           <div className="text-sm text-muted-foreground">
             {session.targetGroups?.join(", ") || session.ageGroup} |{" "}
             {session.location === "court"
@@ -818,7 +816,7 @@ export default function ActiveSessionClient({ sessionId }: Props) {
       {/* Members List */}
       <div className="mb-8">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
-          <h2 className="flex items-center gap-2 text-lg font-bold text-zinc-900 dark:text-white">
+          <h2 className="flex items-center gap-2 text-lg font-bold text-foreground">
             Присъствия и Натоварване
           </h2>
           <div className="flex flex-wrap items-center gap-3">
@@ -863,7 +861,7 @@ export default function ActiveSessionClient({ sessionId }: Props) {
                     className="size-6 rounded-md"
                   />
                   <div className="flex-1">
-                    <div className="text-lg font-bold text-zinc-900 dark:text-white">
+                    <div className="text-lg font-bold text-foreground">
                       {member.firstName} {member.lastName}
                     </div>
                   </div>

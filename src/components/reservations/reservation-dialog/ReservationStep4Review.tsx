@@ -51,7 +51,7 @@ export const ReservationStep4Review = () => {
               <p className="text-[9px] font-black tracking-widest text-zinc-400 uppercase">
                 {!isRecoveryZone ? "Избран Корт" : "Избрана Услуга"}
               </p>
-              <p className="truncate text-sm font-bold text-zinc-900 dark:text-white">
+              <p className="truncate text-sm font-bold text-foreground">
                 {!isRecoveryZone
                   ? `Корт № ${courtId}`
                   : services.find((s) => s.id === serviceId)?.name || "Услуга"}

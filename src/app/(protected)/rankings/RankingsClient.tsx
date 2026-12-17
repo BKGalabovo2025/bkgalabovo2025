@@ -302,7 +302,7 @@ export default function RankingsClient({
               >
                 <Users className="size-4 sm:size-5 text-blue-500" />
                 <div>
-                  <p className="text-xl sm:text-2xl font-light tracking-tight text-zinc-900 dark:text-white">
+                  <p className="text-xl sm:text-2xl font-light tracking-tight text-foreground">
                     {rankings.length}
                   </p>
                   <p className="mt-0.5 text-[10px] tracking-[0.2em] text-zinc-400 uppercase">
@@ -325,7 +325,7 @@ export default function RankingsClient({
               >
                 <TrendingUp className="size-4 sm:size-5 text-emerald-500" />
                 <div>
-                  <p className="text-xl sm:text-2xl font-light tracking-tight text-zinc-900 dark:text-white">
+                  <p className="text-xl sm:text-2xl font-light tracking-tight text-foreground">
                     {
                       rankings.filter((r) =>
                         r.categoryBreakdown.some(
@@ -354,7 +354,7 @@ export default function RankingsClient({
               >
                 <Trophy className="size-4 sm:size-5 text-yellow-500" />
                 <div>
-                  <p className="text-xl sm:text-2xl font-light tracking-tight text-zinc-900 dark:text-white">
+                  <p className="text-xl sm:text-2xl font-light tracking-tight text-foreground">
                     {
                       rankings.filter((r) =>
                         r.categoryBreakdown.some((c) => c.category === "Двойки")
@@ -381,7 +381,7 @@ export default function RankingsClient({
               >
                 <Star className="size-4 sm:size-5 text-purple-500" />
                 <div>
-                  <p className="text-xl sm:text-2xl font-light tracking-tight text-zinc-900 dark:text-white">
+                  <p className="text-xl sm:text-2xl font-light tracking-tight text-foreground">
                     {
                       rankings.filter((r) =>
                         r.categoryBreakdown.some(

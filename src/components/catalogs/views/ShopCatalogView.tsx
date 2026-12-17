@@ -145,9 +145,7 @@ export function ShopProductCard({
                   key={idx}
                   className={cn(
                     "size-1 rounded-full transition-all",
-                    idx === activeImageIndex
-                      ? "bg-white dark:bg-zinc-900 w-2"
-                      : "bg-white/50"
+                    idx === activeImageIndex ? "bg-card w-2" : "bg-white/50"
                   )}
                 />
               ))}
@@ -193,7 +191,7 @@ export function ShopProductCard({
               {product.category || "Общи"}
             </span>
           )}
-          <h4 className="text-sm font-bold text-zinc-900 dark:text-white leading-snug">
+          <h4 className="text-sm font-bold text-foreground leading-snug">
             {product.name}
           </h4>
           {product.description && (
@@ -493,7 +491,7 @@ export function ShopCatalogView({
             <p className="text-[10px] font-bold tracking-wider uppercase text-zinc-400">
               Общо позиции
             </p>
-            <p className="mt-0.5 text-lg font-bold text-zinc-900 dark:text-white">
+            <p className="mt-0.5 text-lg font-bold text-foreground">
               {kpiStats.total}
             </p>
           </div>
@@ -521,7 +519,7 @@ export function ShopCatalogView({
             <p className="text-[10px] font-bold tracking-wider uppercase text-zinc-400">
               Мин / Средна цена
             </p>
-            <p className="mt-0.5 text-sm font-bold text-zinc-900 dark:text-white">
+            <p className="mt-0.5 text-sm font-bold text-foreground">
               {formatPrice(kpiStats.minPrice)} /{" "}
               {formatPrice(kpiStats.avgPrice)}
             </p>
@@ -583,7 +581,7 @@ export function ShopCatalogView({
       {filteredProducts.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-zinc-200 p-12 text-center dark:border-zinc-800">
           <Package size={40} className="mx-auto text-zinc-400" />
-          <h4 className="mt-3 text-base font-bold text-zinc-900 dark:text-white">
+          <h4 className="mt-3 text-base font-bold text-foreground">
             Няма намерени артикули
           </h4>
           <p className="mt-1 text-xs text-zinc-500">

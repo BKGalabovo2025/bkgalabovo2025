@@ -78,7 +78,7 @@ export function MembersFamiliesView({
                   <div className="rounded-xl bg-zinc-100 p-2 dark:bg-zinc-800">
                     <FamilyIcon className="size-4.5 text-muted-foreground" />
                   </div>
-                  <h2 className="text-sm font-semibold text-zinc-900 dark:text-white">
+                  <h2 className="text-sm font-semibold text-foreground">
                     {family.name || "Семеен профил"}
                   </h2>
                 </div>

@@ -144,7 +144,7 @@ export default function PrintClientPage({ service }: { service: Service }) {
           <Button
             onClick={() => window.print()}
             variant="outline"
-            className="bg-white dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-100"
+            className="bg-card dark:border-zinc-700 dark:text-zinc-100"
           >
             <Printer className="mr-2 size-4" />
             Принтирай

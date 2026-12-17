@@ -360,7 +360,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
                       value={field.value || ""}
                       rows={4}
                       placeholder="Опишете предишни травми, операции, алергии или други важни състояния..."
-                      className="resize-none rounded-2xl border-border bg-white dark:bg-zinc-900 p-4 text-sm shadow-sm focus:border-primary focus:bg-white dark:focus:bg-zinc-900 focus:ring-primary"
+                      className="resize-none rounded-2xl border-border bg-card p-4 text-sm shadow-sm focus:border-primary focus:bg-white dark:focus:bg-zinc-900 focus:ring-primary"
                     />
                   </FormControl>
                   <FormMessage />

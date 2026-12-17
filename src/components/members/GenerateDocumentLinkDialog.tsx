@@ -161,7 +161,7 @@ export function GenerateDocumentLinkDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md rounded-2xl p-4 sm:p-5 bg-white dark:bg-zinc-950 dark:border-zinc-800">
+      <DialogContent className="max-w-md rounded-2xl p-4 sm:p-5 bg-background dark:border-zinc-800">
         <DialogHeader className="space-y-1">
           <div className="flex items-center gap-2">
             <span className="flex size-7.5 items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">

@@ -65,7 +65,7 @@ export function PortalDocumentsTabView() {
       <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-border/60">
           <div>
-            <h3 className="text-sm font-black tracking-wider text-zinc-900 dark:text-white uppercase flex items-center gap-2">
+            <h3 className="text-sm font-black tracking-wider text-foreground uppercase flex items-center gap-2">
               <FileSignature size={16} className="text-indigo-600" />
               <span>Официални клубни документи за подписване</span>
             </h3>
@@ -107,7 +107,7 @@ export function PortalDocumentsTabView() {
                   >
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-black text-zinc-900 dark:text-white">
+                        <span className="text-sm font-black text-foreground">
                           📄 {doc.documentTitle}
                         </span>
                         <Badge className="bg-amber-500 text-white text-[10px] font-bold">
@@ -208,7 +208,7 @@ export function PortalDocumentsTabView() {
                 >
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-zinc-900 dark:text-white">
+                      <span className="text-xs font-bold text-foreground">
                         📄 {doc.documentTitle}
                       </span>
                       <Badge className="bg-emerald-600 text-white text-[9px] font-bold">
@@ -276,7 +276,7 @@ export function PortalDocumentsTabView() {
                   )}
                 >
                   <div className="space-y-0.5 min-w-0">
-                    <p className="font-bold text-zinc-900 dark:text-white truncate">
+                    <p className="font-bold text-foreground truncate">
                       {item.title}
                     </p>
                     {item.handedAt && (
@@ -313,7 +313,7 @@ export function PortalDocumentsTabView() {
               <HeartPulse size={18} />
             </div>
             <div>
-              <h3 className="text-sm font-black tracking-wider text-zinc-900 dark:text-white uppercase">
+              <h3 className="text-sm font-black tracking-wider text-foreground uppercase">
                 Медицинско свидетелство за тренировъчна дейност
               </h3>
               <p className="text-xs text-zinc-500 mt-0.5">

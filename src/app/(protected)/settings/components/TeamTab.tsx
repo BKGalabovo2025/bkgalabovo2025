@@ -50,7 +50,7 @@ export function TeamTab() {
                     <Users className="size-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-medium text-zinc-900 dark:text-white">
+                    <h4 className="text-sm font-medium text-foreground">
                       Член #{index + 1}
                     </h4>
                     <p className="text-[11px] text-zinc-500">ID: {member.id}</p>
@@ -198,7 +198,7 @@ export function TeamTab() {
                     <Users className="size-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-medium text-zinc-900 dark:text-white">
+                    <h4 className="text-sm font-medium text-foreground">
                       Терапевт #{index + 1}
                     </h4>
                     <p className="text-[11px] text-zinc-500">

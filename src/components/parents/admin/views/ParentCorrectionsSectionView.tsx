@@ -134,7 +134,7 @@ export function ParentCorrectionsSectionView() {
     return (
       <div className="rounded-2xl border border-dashed border-zinc-300 p-12 text-center dark:border-zinc-800">
         <Pencil size={40} className="mx-auto text-muted-foreground" />
-        <h3 className="mt-3 text-base font-bold text-zinc-900 dark:text-white">
+        <h3 className="mt-3 text-base font-bold text-foreground">
           Няма чакащи корекции на данни
         </h3>
         <p className="mt-1 text-xs text-muted-foreground">
@@ -252,7 +252,7 @@ export function ParentCorrectionsSectionView() {
                       <Badge className="bg-indigo-600 text-white font-bold text-[11px]">
                         Корекция: {corr.fieldLabel}
                       </Badge>
-                      <span className="text-sm font-bold text-zinc-900 dark:text-white">
+                      <span className="text-sm font-bold text-foreground">
                         за{" "}
                         <Link
                           href={`/members/${corr.memberId}`}

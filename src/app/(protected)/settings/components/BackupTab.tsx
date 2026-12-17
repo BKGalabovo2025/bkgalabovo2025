@@ -274,7 +274,7 @@ export function BackupTab() {
                 >
                   <TableCell className="py-4">
                     <div className="flex flex-col">
-                      <span className="font-medium text-zinc-900 dark:text-white">
+                      <span className="font-medium text-foreground">
                         {formatBackupTime(item)}
                       </span>
                       <span className="font-mono text-[11px] text-zinc-400">
@@ -405,7 +405,7 @@ export function BackupTab() {
                 График на изпълнение
               </span>
             </div>
-            <p className="mt-1.5 text-base font-medium text-zinc-900 dark:text-white">
+            <p className="mt-1.5 text-base font-medium text-foreground">
               Всеки ден в 00:00 ч.
             </p>
             <p className="text-[11px] text-zinc-400">
@@ -420,7 +420,7 @@ export function BackupTab() {
                 Последен успешен архив
               </span>
             </div>
-            <p className="mt-1.5 text-base font-medium text-zinc-900 dark:text-white">
+            <p className="mt-1.5 text-base font-medium text-foreground">
               {formatBackupTime(latestBackup)}
             </p>
             <p className="text-[11px] text-zinc-400">
@@ -437,7 +437,7 @@ export function BackupTab() {
                 Формат и съхранение
               </span>
             </div>
-            <p className="mt-1.5 text-base font-medium text-zinc-900 dark:text-white">
+            <p className="mt-1.5 text-base font-medium text-foreground">
               Структуриран JSON
             </p>
             <p className="text-[11px] text-zinc-400">
@@ -452,7 +452,7 @@ export function BackupTab() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Calendar className="size-5 text-primary" strokeWidth={1.5} />
-            <h4 className="text-xl font-light text-zinc-900 dark:text-white">
+            <h4 className="text-xl font-light text-foreground">
               История на архивите
             </h4>
           </div>

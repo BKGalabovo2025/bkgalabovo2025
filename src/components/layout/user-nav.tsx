@@ -59,7 +59,7 @@ export function UserNav() {
             <p className="flex items-center gap-2 text-xs font-bold tracking-widest text-zinc-400 uppercase">
               <Shield size={12} className="text-emerald-500" /> Администратор
             </p>
-            <p className="truncate pt-1 text-sm leading-none font-medium text-zinc-900 dark:text-white">
+            <p className="truncate pt-1 text-sm leading-none font-medium text-foreground">
               {user.email}
             </p>
           </div>

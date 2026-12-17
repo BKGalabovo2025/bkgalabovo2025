@@ -51,7 +51,7 @@ export function ParentReceiptDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl p-0 border border-border bg-white dark:bg-zinc-950">
+      <DialogContent className="max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl p-0 border border-border bg-background">
         {/* Print Stylesheet injection */}
         <style
           dangerouslySetInnerHTML={{
@@ -90,7 +90,7 @@ export function ParentReceiptDialog({
               <Receipt size={18} />
             </div>
             <div>
-              <DialogTitle className="text-sm font-black uppercase text-zinc-900 dark:text-white">
+              <DialogTitle className="text-sm font-black uppercase text-foreground">
                 Електронна бележка / Разписка
               </DialogTitle>
               <p className="text-[11px] text-muted-foreground">
@@ -229,7 +229,7 @@ export function ParentReceiptDialog({
                         <td className="border-r border-zinc-200 p-2 text-right text-zinc-700 dark:border-zinc-800 dark:text-zinc-300">
                           {formatPrice(item.price)}
                         </td>
-                        <td className="p-2 text-right font-bold text-zinc-900 dark:text-white">
+                        <td className="p-2 text-right font-bold text-foreground">
                           {formatPrice(item.total)}
                         </td>
                       </tr>
@@ -245,7 +245,7 @@ export function ParentReceiptDialog({
                       <td className="border-r border-zinc-200 p-2 text-right text-zinc-700 dark:border-zinc-800 dark:text-zinc-300">
                         {formatPrice(transaction.amount)}
                       </td>
-                      <td className="p-2 text-right font-bold text-zinc-900 dark:text-white">
+                      <td className="p-2 text-right font-bold text-foreground">
                         {formatPrice(transaction.amount)}
                       </td>
                     </tr>
@@ -257,7 +257,7 @@ export function ParentReceiptDialog({
                     >
                       Обща сума:
                     </td>
-                    <td className="p-2.5 text-right text-sm font-black text-zinc-900 dark:text-white">
+                    <td className="p-2.5 text-right text-sm font-black text-foreground">
                       {formatPrice(transaction.amount)}
                     </td>
                   </tr>

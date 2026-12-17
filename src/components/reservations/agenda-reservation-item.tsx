@@ -119,7 +119,7 @@ function ClientInfo({
           ) : (
             <Activity className="mt-0.5 size-4 shrink-0 text-primary" />
           )}
-          <h4 className="w-full min-w-0 flex-1 leading-snug font-bold wrap-break-word text-zinc-900 dark:text-white">
+          <h4 className="w-full min-w-0 flex-1 leading-snug font-bold wrap-break-word text-foreground">
             {reservation.memberId || reservation.clientId ? (
               <Link
                 href={`/members/${reservation.memberId || reservation.clientId}`}
@@ -339,7 +339,7 @@ function StatusAndActions({
           <span className="mb-1 text-[10px] font-black tracking-[0.2em] text-zinc-400 uppercase">
             Сума
           </span>
-          <span className="text-lg font-black tracking-tight text-zinc-900 dark:text-white">
+          <span className="text-lg font-black tracking-tight text-foreground">
             {formatPrice(reservation.totalPrice ?? reservation.price ?? 0)}
           </span>
         </div>

@@ -82,7 +82,7 @@ export function RedeemVoucherDialog({
               <Ticket className="size-4.5" />
             </div>
             <div className="min-w-0">
-              <DialogTitle className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white line-clamp-1">
+              <DialogTitle className="text-base sm:text-lg font-bold text-foreground line-clamp-1">
                 Отчитане на Ваучер
               </DialogTitle>
               <DialogDescription className="text-xs text-zinc-500 truncate">

@@ -94,7 +94,7 @@ export function TripProtocolView() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
+          <h2 className="text-lg font-bold text-foreground">
             Протокол № {protocolNum} и Решение № {decisionNum} на УС
           </h2>
           <p className="text-xs text-muted-foreground">
@@ -225,7 +225,7 @@ export function TripProtocolView() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <span className="text-muted-foreground">Решение на УС №:</span>
-              <p className="font-bold text-zinc-900 dark:text-white">
+              <p className="font-bold text-foreground">
                 {trip.usDecision || "—"}
               </p>
             </div>
@@ -233,7 +233,7 @@ export function TripProtocolView() {
               <span className="text-muted-foreground">
                 Дата на заседанието:
               </span>
-              <p className="font-bold text-zinc-900 dark:text-white">
+              <p className="font-bold text-foreground">
                 {trip.usDecisionDate || "—"}
               </p>
             </div>
@@ -241,7 +241,7 @@ export function TripProtocolView() {
               <span className="text-muted-foreground">
                 Място на провеждане:
               </span>
-              <p className="font-bold text-zinc-900 dark:text-white">
+              <p className="font-bold text-foreground">
                 {trip.usMeetingLocation || "гр. Гълъбово, зала по бадминтон"}
               </p>
             </div>
@@ -249,7 +249,7 @@ export function TripProtocolView() {
               <span className="text-muted-foreground">
                 Присъстващи членове на УС:
               </span>
-              <p className="font-bold text-zinc-900 dark:text-white">
+              <p className="font-bold text-foreground">
                 {trip.usBoardMembers || "Всички членове на Управителния съвет"}
               </p>
             </div>

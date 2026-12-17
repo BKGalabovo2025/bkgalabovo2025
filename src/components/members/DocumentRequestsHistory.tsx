@@ -172,7 +172,7 @@ export function DocumentRequestsHistory({
           състезател.
         </div>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-border/80 bg-white dark:bg-zinc-900">
+        <div className="overflow-hidden rounded-2xl border border-border/80 bg-card">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-zinc-50 dark:bg-zinc-800/80 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground border-b border-border/60">

@@ -53,7 +53,7 @@ export function TournamentBracket({
         <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:text-amber-400">
           <Trophy className="size-6" strokeWidth={1.5} />
         </div>
-        <h4 className="text-sm font-bold text-zinc-900 dark:text-white">
+        <h4 className="text-sm font-bold text-foreground">
           Няма генерирани мачове за тази категория
         </h4>
         <p className="mt-1.5 max-w-sm text-xs text-muted-foreground">

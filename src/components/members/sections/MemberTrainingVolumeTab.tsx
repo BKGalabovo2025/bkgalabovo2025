@@ -209,7 +209,7 @@ export function MemberTrainingVolumeTab({ memberId }: Props) {
                     ? att.id
                     : `att-${att.sessionId || "sess"}-${att.date || "d"}-${idx}`
                 }
-                className="flex flex-col items-start justify-between gap-4 rounded-xl border border-border bg-white dark:bg-zinc-900 p-4 sm:flex-row sm:items-center"
+                className="flex flex-col items-start justify-between gap-4 rounded-xl border border-border bg-card p-4 sm:flex-row sm:items-center"
               >
                 <div>
                   <div className="mb-1 flex flex-wrap items-center gap-2">

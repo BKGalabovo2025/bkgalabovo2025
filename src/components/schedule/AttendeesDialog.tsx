@@ -388,7 +388,7 @@ export const AttendeesDialog: React.FC<AttendeesDialogProps> = ({
           <div className="shrink-0 border-t border-zinc-100 bg-zinc-50/80 px-4 py-3 sm:px-6 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/60">
             <div className="flex w-full items-center justify-between">
               <div className="text-xs font-medium text-zinc-500">
-                <span className="font-bold text-zinc-900 dark:text-white">
+                <span className="font-bold text-foreground">
                   {attendeeIds.size}
                 </span>{" "}
                 присъстващи

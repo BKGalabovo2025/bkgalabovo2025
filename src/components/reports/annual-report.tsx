@@ -489,7 +489,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
             <Input
               value={coachName}
               onChange={(e) => setCoachName(e.target.value)}
-              className="mt-1 h-8 text-xs font-semibold bg-white dark:bg-zinc-900"
+              className="mt-1 h-8 text-xs font-semibold bg-card"
             />
           </div>
           <div>
@@ -499,7 +499,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
             <Input
               value={coachRole}
               onChange={(e) => setCoachRole(e.target.value)}
-              className="mt-1 h-8 text-xs bg-white dark:bg-zinc-900"
+              className="mt-1 h-8 text-xs bg-card"
             />
           </div>
           <div>
@@ -511,7 +511,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
               onChange={(e) =>
                 setReport({ ...report, organizationName: e.target.value })
               }
-              className="mt-1 h-8 text-xs bg-white dark:bg-zinc-900"
+              className="mt-1 h-8 text-xs bg-card"
             />
           </div>
         </div>
@@ -677,7 +677,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
                     onChange={(e) =>
                       handleUpdateMonthTraining(idx, Number(e.target.value))
                     }
-                    className="h-7 w-16 text-center text-xs font-bold bg-white dark:bg-zinc-900"
+                    className="h-7 w-16 text-center text-xs font-bold bg-card"
                   />
                   <span className="text-[11px] text-zinc-400">тренировки</span>
                 </div>
@@ -816,7 +816,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
                   },
                 })
               }
-              className="mt-1 h-7 text-xs font-medium bg-white dark:bg-zinc-900"
+              className="mt-1 h-7 text-xs font-medium bg-card"
             />
           </div>
           <div className="rounded-xl border border-zinc-200/70 bg-zinc-50/60 p-2.5 dark:border-zinc-800 dark:bg-zinc-950/40">
@@ -832,7 +832,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
                   },
                 })
               }
-              className="mt-1 h-7 text-xs font-medium bg-white dark:bg-zinc-900"
+              className="mt-1 h-7 text-xs font-medium bg-card"
             />
           </div>
           <div className="rounded-xl border border-zinc-200/70 bg-zinc-50/60 p-2.5 dark:border-zinc-800 dark:bg-zinc-950/40">
@@ -851,7 +851,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
                   },
                 })
               }
-              className="mt-1 h-7 text-xs font-medium bg-white dark:bg-zinc-900"
+              className="mt-1 h-7 text-xs font-medium bg-card"
             />
           </div>
         </div>
@@ -1283,13 +1283,13 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
               placeholder="Име на състезател..."
               value={newMedalAthlete}
               onChange={(e) => setNewMedalAthlete(e.target.value)}
-              className="h-8 text-xs bg-white dark:bg-zinc-900 sm:col-span-2"
+              className="h-8 text-xs bg-card sm:col-span-2"
             />
             <Input
               placeholder="Име на състезание..."
               value={newMedalTournament}
               onChange={(e) => setNewMedalTournament(e.target.value)}
-              className="h-8 text-xs bg-white dark:bg-zinc-900"
+              className="h-8 text-xs bg-card"
             />
             <Select
               value={newMedalType}
@@ -1297,7 +1297,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
                 val: "zonal" | "state" | "national" | "international"
               ) => setNewMedalType(val)}
             >
-              <SelectTrigger className="h-8 text-xs bg-white dark:bg-zinc-900">
+              <SelectTrigger className="h-8 text-xs bg-card">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -1323,7 +1323,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
                   setNewMedalPlace(Number(val) as 1 | 2 | 3 | 4)
                 }
               >
-                <SelectTrigger className="h-8 text-xs bg-white dark:bg-zinc-900">
+                <SelectTrigger className="h-8 text-xs bg-card">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

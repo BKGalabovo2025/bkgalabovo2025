@@ -1,12 +1,10 @@
 "use server";
 import "server-only";
 
-import fs from "fs/promises";
-import path from "path";
-
 import { isClubMemberProfile } from "@/components/members/list/member-list-sections";
 import { ensureAdminWithSite } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
+import { readStoredFileBuffer } from "@/lib/server/stored-file-reader";
 import { serverCache } from "@/lib/server-cache";
 import {
   type ClubMemberRef,
@@ -54,55 +52,12 @@ async function loadRtfBuffer(
   siteId: string,
   fileId: string
 ): Promise<Buffer | null> {
-  const adminDb = getAdminDb();
-  try {
-    const snap = await adminDb
-      .collection("sites")
-      .doc(siteId)
-      .collection("uploaded_files")
-      .doc(fileId)
-      .get();
-    if (snap.exists) {
-      const data = snap.data() || {};
-      if (typeof data.data === "string" && data.data.length > 0) {
-        return Buffer.from(data.data, "base64");
-      }
-      const chunks = await snap.ref
-        .collection("chunks")
-        .orderBy("index", "asc")
-        .get();
-      const parts: Buffer[] = [];
-      chunks.forEach((c) => {
-        const b64 = c.data()?.data;
-        if (typeof b64 === "string" && b64.length > 0) {
-          parts.push(Buffer.from(b64, "base64"));
-        }
-      });
-      if (parts.length > 0) return Buffer.concat(parts);
-    }
-  } catch {
-    // ignore and try local backup in dev
-  }
-
-  if (process.env.NODE_ENV !== "production") {
-    try {
-      const dir = path.join(
-        process.cwd(),
-        "local-cloud-backup",
-        "files",
-        siteId
-      );
-      const entries = await fs.readdir(dir);
-      const match = entries.find((e) => e.startsWith(`${fileId}_`));
-      if (match) {
-        return await fs.readFile(path.join(dir, match));
-      }
-    } catch {
-      // ignore
-    }
-  }
-
-  return null;
+  const res = await readStoredFileBuffer({
+    siteId,
+    fileId,
+    fallbackType: "application/rtf",
+  });
+  return res ? res.buffer : null;
 }
 
 export async function getStandingsReportAction(

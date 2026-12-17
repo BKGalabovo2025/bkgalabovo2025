@@ -433,7 +433,7 @@ export default function InvoicesWarehouseClient({
           <p className="text-[11px] font-medium text-zinc-500">
             Общо фактури ({selectedYear} г.)
           </p>
-          <p className="mt-1 text-xl font-bold text-zinc-900 dark:text-white">
+          <p className="mt-1 text-xl font-bold text-foreground">
             {invoices.length} бр.
           </p>
           <p className="text-[10px] text-zinc-400">
@@ -466,7 +466,7 @@ export default function InvoicesWarehouseClient({
           <p className="text-[11px] font-medium text-zinc-500">
             Свободни (неотчетени)
           </p>
-          <p className="mt-1 text-xl font-bold text-zinc-900 dark:text-white">
+          <p className="mt-1 text-xl font-bold text-foreground">
             {invoices.length - summary.allocatedCount} бр.
           </p>
         </BentoCard>
@@ -833,7 +833,7 @@ export default function InvoicesWarehouseClient({
                 </div>
 
                 <div className="flex shrink-0 items-center gap-2">
-                  <span className="text-sm font-bold text-zinc-900 dark:text-white mr-2">
+                  <span className="text-sm font-bold text-foreground mr-2">
                     {inv.amountEUR.toFixed(2)} €
                   </span>
 

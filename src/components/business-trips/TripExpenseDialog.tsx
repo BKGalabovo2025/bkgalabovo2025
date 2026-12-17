@@ -597,7 +597,7 @@ export function TripExpenseDialog({
                                 value={field.value || ""}
                               >
                                 <FormControl>
-                                  <SelectTrigger className="bg-white dark:bg-zinc-900">
+                                  <SelectTrigger className="bg-card">
                                     <SelectValue placeholder="Изберете конкретна нощ или период" />
                                   </SelectTrigger>
                                 </FormControl>
@@ -645,7 +645,7 @@ export function TripExpenseDialog({
                               <Input
                                 placeholder="напр. 11.10.2025 г. или 10-12.10.2025 г."
                                 {...field}
-                                className="bg-white dark:bg-zinc-900"
+                                className="bg-card"
                               />
                             </FormControl>
                           )}

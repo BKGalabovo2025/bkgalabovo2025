@@ -42,7 +42,7 @@ export function PortalDevelopmentTabView() {
       <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-border/60">
           <div>
-            <h3 className="text-sm font-black tracking-wider text-zinc-900 dark:text-white uppercase flex items-center gap-2">
+            <h3 className="text-sm font-black tracking-wider text-foreground uppercase flex items-center gap-2">
               <Trophy size={16} className="text-amber-500" />
               <span>Класиране и спортни резултати</span>
             </h3>
@@ -78,7 +78,7 @@ export function PortalDevelopmentTabView() {
               <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">
                 Спечелени точки
               </p>
-              <p className="text-2xl font-black text-zinc-900 dark:text-white mt-1">
+              <p className="text-2xl font-black text-foreground mt-1">
                 {rankingData.rankingPoints || 0}
               </p>
               <span className="text-[10px] text-zinc-500">
@@ -90,7 +90,7 @@ export function PortalDevelopmentTabView() {
               <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">
                 БФ Бадминтон статус
               </p>
-              <p className="text-sm font-black text-zinc-900 dark:text-white mt-2">
+              <p className="text-sm font-black text-foreground mt-2">
                 {rankingData.isLicensed ? "Картотекиран" : "Няма лиценз"}
               </p>
               <span className="text-[10px] text-zinc-500">
@@ -110,7 +110,7 @@ export function PortalDevelopmentTabView() {
         <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-border/60">
             <div>
-              <h3 className="text-sm font-black tracking-wider text-zinc-900 dark:text-white uppercase flex items-center gap-2">
+              <h3 className="text-sm font-black tracking-wider text-foreground uppercase flex items-center gap-2">
                 <Zap size={16} className="text-amber-500" />
                 <span>Интерактивна подготовка: „Сянка“ и теория</span>
               </h3>
@@ -124,7 +124,7 @@ export function PortalDevelopmentTabView() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div className="rounded-2xl border border-zinc-200/70 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-950/50 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
+                <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
                   <Dumbbell size={14} className="text-blue-600" />
                   Тренажор „Сянка“ (Footwork)
                 </span>
@@ -154,13 +154,13 @@ export function PortalDevelopmentTabView() {
               <div className="text-xs text-muted-foreground space-y-1">
                 <div className="flex items-center justify-between">
                   <span>Общо Footwork време:</span>
-                  <strong className="text-zinc-900 dark:text-white">
+                  <strong className="text-foreground">
                     {shadowAndQuizzes.totalShadowMinutes || 0} мин.
                   </strong>
                 </div>
                 <div className="flex items-center justify-between">
                   <span>Последна сесия:</span>
-                  <strong className="text-zinc-900 dark:text-white">
+                  <strong className="text-foreground">
                     {shadowAndQuizzes.lastShadowDate
                       ? new Date(
                           shadowAndQuizzes.lastShadowDate
@@ -173,7 +173,7 @@ export function PortalDevelopmentTabView() {
                 </div>
                 <div className="flex items-center justify-between">
                   <span>Средна реакция (темпо):</span>
-                  <strong className="text-zinc-900 dark:text-white">
+                  <strong className="text-foreground">
                     {shadowAndQuizzes.averageReactionSec
                       ? `${shadowAndQuizzes.averageReactionSec} сек.`
                       : "Стандартна"}
@@ -217,7 +217,7 @@ export function PortalDevelopmentTabView() {
 
             <div className="rounded-2xl border border-zinc-200/70 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-950/50 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
+                <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
                   <BookOpen size={14} className="text-emerald-600" />
                   Теоретични куизове и правила
                 </span>
@@ -277,7 +277,7 @@ export function PortalDevelopmentTabView() {
                   <Activity size={18} />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-zinc-900 dark:text-white">
+                  <p className="text-xs font-bold text-foreground">
                     Последен Бийп Тест (Аеробна издръжливост)
                   </p>
                   <p className="text-[11px] text-muted-foreground">
@@ -298,7 +298,7 @@ export function PortalDevelopmentTabView() {
                   <p className="text-[10px] font-bold text-zinc-400 uppercase">
                     Ниво : Совалка
                   </p>
-                  <p className="text-sm font-black text-zinc-900 dark:text-white">
+                  <p className="text-sm font-black text-foreground">
                     {shadowAndQuizzes.latestBeepTest.level} :{" "}
                     {shadowAndQuizzes.latestBeepTest.shuttle}
                   </p>
@@ -357,7 +357,7 @@ export function PortalDevelopmentTabView() {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-zinc-900 dark:text-white">
+                      <p className="text-xs font-bold text-foreground">
                         {report.title}
                       </p>
                       {report.date && (

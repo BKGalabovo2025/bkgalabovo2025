@@ -255,7 +255,7 @@ export function MarketingTemplatesTab({
 
               {/* Title & Subject */}
               <div className="space-y-0.5">
-                <h3 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white">
+                <h3 className="text-xs sm:text-sm font-bold text-foreground">
                   {tmpl.title}
                 </h3>
                 {tmpl.subject && (

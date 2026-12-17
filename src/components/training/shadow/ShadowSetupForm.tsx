@@ -1184,7 +1184,7 @@ export function ShadowSetupForm({
             )}
           >
             <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50/80 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900/50">
-              <h2 className="flex items-center gap-2 text-sm font-bold text-zinc-900 dark:text-white">
+              <h2 className="flex items-center gap-2 text-sm font-bold text-foreground">
                 <Users size={16} className="text-blue-600 dark:text-blue-400" />{" "}
                 Избор на Категория & Времеви Параметри
               </h2>
@@ -1634,7 +1634,7 @@ export function ShadowSetupForm({
                   )}
                 >
                   <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50/80 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900/50">
-                    <h2 className="flex items-center gap-2 text-sm font-bold text-zinc-900 dark:text-white">
+                    <h2 className="flex items-center gap-2 text-sm font-bold text-foreground">
                       <RotateCcw
                         size={16}
                         className="text-blue-600 dark:text-blue-400"
@@ -1798,7 +1798,7 @@ export function ShadowSetupForm({
                   )}
                 >
                   <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50/80 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900/50">
-                    <h2 className="flex items-center gap-2 text-sm font-bold text-zinc-900 dark:text-white">
+                    <h2 className="flex items-center gap-2 text-sm font-bold text-foreground">
                       <Zap
                         size={16}
                         className="text-blue-600 dark:text-blue-400"
@@ -2113,7 +2113,7 @@ export function ShadowSetupForm({
                   )}
                 >
                   <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50/80 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900/50">
-                    <h2 className="flex items-center gap-2 text-sm font-bold text-zinc-900 dark:text-white">
+                    <h2 className="flex items-center gap-2 text-sm font-bold text-foreground">
                       <Target
                         size={16}
                         className="text-blue-600 dark:text-blue-400"
@@ -2358,7 +2358,7 @@ export function ShadowSetupForm({
             >
               <div className="flex flex-col gap-2.5 border-b border-zinc-100 bg-zinc-50/80 px-4 py-3 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800 dark:bg-zinc-900/50">
                 <div>
-                  <h2 className="flex items-center gap-2 text-sm font-bold text-zinc-900 dark:text-white">
+                  <h2 className="flex items-center gap-2 text-sm font-bold text-foreground">
                     <Users
                       size={16}
                       className="text-blue-600 dark:text-blue-400"
@@ -2636,7 +2636,7 @@ export function ShadowSetupForm({
                 <div className="flex items-center gap-2">
                   <span className="text-lg">🏸</span>
                   <div>
-                    <h2 className="text-sm font-bold text-zinc-900 dark:text-white">
+                    <h2 className="text-sm font-bold text-foreground">
                       Разпределение по кортове в залата (
                       {settings.courtsAvailable}{" "}
                       {settings.courtsAvailable === 1 ? "корт" : "корта"})

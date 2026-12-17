@@ -283,7 +283,7 @@ export function IssuedCertificatesTab({
               <span className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
                 Общо издадени
               </span>
-              <div className="text-base sm:text-lg font-black text-zinc-900 dark:text-white">
+              <div className="text-base sm:text-lg font-black text-foreground">
                 {stats.total}
               </div>
             </div>
@@ -478,7 +478,7 @@ export function IssuedCertificatesTab({
             <FileCheck2 className="size-6" />
           </div>
           <div className="max-w-md space-y-1">
-            <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
+            <h3 className="text-sm font-bold text-foreground">
               Няма издадени документи
             </h3>
             <p className="text-xs text-zinc-500">
@@ -585,7 +585,7 @@ export function IssuedCertificatesTab({
 
                   {/* Recipient & Institution - 100% full text visible */}
                   <div className="space-y-0.5">
-                    <div className="flex items-start gap-1.5 text-xs sm:text-sm font-bold text-zinc-900 dark:text-white wrap-break-word">
+                    <div className="flex items-start gap-1.5 text-xs sm:text-sm font-bold text-foreground wrap-break-word">
                       <User className="size-3.5 text-zinc-400 shrink-0 mt-0.5" />
                       <span className="wrap-break-word">
                         {cert.recipient.name}
@@ -785,7 +785,7 @@ export function IssuedCertificatesTab({
                             </button>
                             <div className="space-y-0.5">
                               <div className="flex items-center gap-1">
-                                <span className="font-mono text-xs font-bold text-zinc-900 dark:text-white whitespace-nowrap">
+                                <span className="font-mono text-xs font-bold text-foreground whitespace-nowrap">
                                   {cert.serialNumber}
                                 </span>
                                 {cert.uploadedDocument && (
@@ -810,7 +810,7 @@ export function IssuedCertificatesTab({
                         {/* Recipient & School - 100% full text visible */}
                         <td className="px-2.5 py-2">
                           <div className="space-y-0.5">
-                            <div className="flex items-start gap-1 font-bold text-zinc-900 dark:text-white wrap-break-word">
+                            <div className="flex items-start gap-1 font-bold text-foreground wrap-break-word">
                               <User className="size-3 text-zinc-400 shrink-0 mt-0.5" />
                               <span className="wrap-break-word">
                                 {cert.recipient.name}
@@ -1042,7 +1042,7 @@ export function IssuedCertificatesTab({
           {/* Fixed Sticky Header */}
           <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <DialogTitle className="flex items-center gap-2 text-base sm:text-lg font-bold text-zinc-900 dark:text-white">
+              <DialogTitle className="flex items-center gap-2 text-base sm:text-lg font-bold text-foreground">
                 <FileCheck2 className="size-4.5 text-blue-600" />
                 <span className="wrap-break-word">
                   Документ № {previewCert?.serialNumber}
@@ -1125,7 +1125,7 @@ export function IssuedCertificatesTab({
                           />
                         </div>
                         <div>
-                          <h4 className="text-xs font-black text-zinc-900 dark:text-white">
+                          <h4 className="text-xs font-black text-foreground">
                             {previewCert.siteId === "recoveryzone"
                               ? "Recovery Zone by ZM"
                               : "БАДМИНТОН КЛУБ ГЪЛЪБОВО"}
@@ -1166,7 +1166,7 @@ export function IssuedCertificatesTab({
                         <span className="text-[10px] font-bold text-zinc-400 uppercase">
                           Получател:{" "}
                         </span>
-                        <span className="font-bold text-zinc-900 dark:text-white">
+                        <span className="font-bold text-foreground">
                           {previewCert.recipient.name}
                         </span>
                       </div>

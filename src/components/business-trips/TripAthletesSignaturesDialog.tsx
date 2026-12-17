@@ -269,7 +269,7 @@ export function TripAthletesSignaturesDialog({
           <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
             <div className="flex items-center gap-2">
               <Users className="size-5 text-blue-600" />
-              <DialogTitle className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white">
+              <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
                 Подписи на състезатели във ведомостта
               </DialogTitle>
             </div>

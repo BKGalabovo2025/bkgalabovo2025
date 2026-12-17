@@ -784,7 +784,7 @@ export function IssueDocumentTab({
       {approvedTemplates.length === 0 ? (
         <Card className="flex min-h-75 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-zinc-200 bg-white p-6 text-center dark:border-zinc-800 dark:bg-zinc-900">
           <Award className="size-8 text-amber-500" />
-          <h3 className="text-base font-bold text-zinc-900 dark:text-white">
+          <h3 className="text-base font-bold text-foreground">
             Няма одобрени шаблони за издаване
           </h3>
           <p className="max-w-md text-xs text-zinc-500">
@@ -808,7 +808,7 @@ export function IssueDocumentTab({
           <div className="space-y-3.5 lg:col-span-5">
             <Card className="space-y-3.5 rounded-2xl border-zinc-200/80 bg-white p-3.5 sm:p-4 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900">
               <div className="border-b border-zinc-100 pb-2.5 dark:border-zinc-800">
-                <h3 className="flex items-center gap-2 text-sm sm:text-base font-bold text-zinc-900 dark:text-white">
+                <h3 className="flex items-center gap-2 text-sm sm:text-base font-bold text-foreground">
                   <Printer className="size-4 text-blue-600" />
                   <span>Издаване на Персонален Документ</span>
                 </h3>
@@ -1583,7 +1583,7 @@ export function IssueDocumentTab({
             <div className="mx-auto mb-2 flex size-10 sm:size-11 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400">
               <CheckCircle2 className="size-5 sm:size-6" />
             </div>
-            <DialogTitle className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white">
+            <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
               Документът е издаден успешно!
             </DialogTitle>
             <DialogDescription className="mt-0.5 text-xs text-zinc-500">
@@ -1600,7 +1600,7 @@ export function IssueDocumentTab({
                   <span className="font-semibold text-zinc-500">
                     Сериен номер:
                   </span>
-                  <span className="font-mono font-bold text-zinc-900 dark:text-white">
+                  <span className="font-mono font-bold text-foreground">
                     {issuedSuccessDoc.serialNumber}
                   </span>
                 </div>
@@ -1608,7 +1608,7 @@ export function IssueDocumentTab({
                   <span className="font-semibold text-zinc-500">
                     Получател:
                   </span>
-                  <span className="font-bold text-zinc-900 dark:text-white">
+                  <span className="font-bold text-foreground">
                     {issuedSuccessDoc.recipient.name}
                   </span>
                 </div>
@@ -1765,7 +1765,7 @@ export function IssueDocumentTab({
             <div className="mx-auto mb-2 flex size-10 sm:size-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 dark:bg-emerald-950/80 dark:text-emerald-400">
               <Trophy className="size-5 sm:size-6 animate-bounce" />
             </div>
-            <DialogTitle className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-50">
+            <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
               🎉 Грамотите за подиума са генерирани!
             </DialogTitle>
             <DialogDescription className="mt-0.5 text-xs text-muted-foreground">
@@ -1803,7 +1803,7 @@ export function IssueDocumentTab({
                       <span className="inline-block text-[11px] font-black uppercase tracking-wider text-foreground/80">
                         {rankIcon}
                       </span>
-                      <h5 className="wrap-break-word text-sm font-bold text-zinc-900 dark:text-white">
+                      <h5 className="wrap-break-word text-sm font-bold text-foreground">
                         {doc.recipient?.name || "Състезател"}
                       </h5>
                       <p className="text-[10px] text-zinc-500 font-mono">

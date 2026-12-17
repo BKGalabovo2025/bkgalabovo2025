@@ -188,7 +188,7 @@ const AttendanceReport = ({
                 Общо посещения
               </span>
             </div>
-            <p className="text-2xl sm:text-3xl font-light tracking-tight text-zinc-900 dark:text-white">
+            <p className="text-2xl sm:text-3xl font-light tracking-tight text-foreground">
               {totalAttendance}
             </p>
           </BentoCard>
@@ -200,7 +200,7 @@ const AttendanceReport = ({
                 Активни членове
               </span>
             </div>
-            <p className="text-2xl sm:text-3xl font-light tracking-tight text-zinc-900 dark:text-white">
+            <p className="text-2xl sm:text-3xl font-light tracking-tight text-foreground">
               {reportData.length}
             </p>
           </BentoCard>
@@ -216,7 +216,7 @@ const AttendanceReport = ({
                 Най-активен
               </span>
             </div>
-            <p className="truncate text-base sm:text-lg font-light text-zinc-900 dark:text-white">
+            <p className="truncate text-base sm:text-lg font-light text-foreground">
               {topAttendee ? (
                 <Link
                   href={`/members/${topAttendee.member.id}/attendance`}

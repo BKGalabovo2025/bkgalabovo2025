@@ -363,7 +363,7 @@ export function TripOverviewView() {
             </div>
           </div>
           <div className="mt-2">
-            <p className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
+            <p className="text-2xl font-bold tracking-tight text-foreground">
               <Link
                 href={`/accounting/trips/${trip.id}/expenses`}
                 title="Към финансовите разходи"
@@ -400,7 +400,7 @@ export function TripOverviewView() {
             </div>
           </div>
           <div className="mt-2">
-            <p className="truncate text-base font-bold text-zinc-900 dark:text-white">
+            <p className="truncate text-base font-bold text-foreground">
               {coach && trip.coachId ? (
                 <Link
                   href={`/members/${trip.coachId}`}
@@ -437,7 +437,7 @@ export function TripOverviewView() {
           </div>
           <div className="mt-2">
             <div className="flex items-baseline gap-1.5">
-              <p className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
+              <p className="text-2xl font-bold tracking-tight text-foreground">
                 <Link
                   href={`/accounting/trips/${trip.id}/athletes`}
                   title="Към списъка със състезатели"
@@ -468,7 +468,7 @@ export function TripOverviewView() {
             </div>
           </div>
           <div className="mt-2">
-            <p className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
+            <p className="text-2xl font-bold tracking-tight text-foreground">
               <Link
                 href={`/accounting/trips/${trip.id}/order`}
                 title="Преглед на официалната заповед"
@@ -648,7 +648,7 @@ export function TripOverviewView() {
                 <span className="font-semibold text-muted-foreground">
                   Дестинация:
                 </span>
-                <p className="text-sm font-bold text-zinc-900 dark:text-white">
+                <p className="text-sm font-bold text-foreground">
                   {trip.destination}
                 </p>
               </div>
@@ -660,7 +660,7 @@ export function TripOverviewView() {
                 <span className="font-semibold text-muted-foreground">
                   Период:
                 </span>
-                <p className="text-sm font-bold text-zinc-900 dark:text-white">
+                <p className="text-sm font-bold text-foreground">
                   {formatDateShort(trip.startDate)} –{" "}
                   {formatDateShort(trip.endDate)}
                 </p>
@@ -673,7 +673,7 @@ export function TripOverviewView() {
                 <span className="font-semibold text-muted-foreground">
                   Транспорт:
                 </span>
-                <p className="text-sm font-bold text-zinc-900 dark:text-white">
+                <p className="text-sm font-bold text-foreground">
                   {trip.transportType === "fuel_only"
                     ? `Личен автомобил (${trip.vehicle?.brand || "—"}, ${trip.vehicle?.regNumber || "—"})`
                     : trip.transportType === "club_paid"
@@ -700,7 +700,7 @@ export function TripOverviewView() {
                 <span className="font-semibold text-muted-foreground">
                   Дейност:
                 </span>
-                <p className="text-sm font-bold text-zinc-900 dark:text-white">
+                <p className="text-sm font-bold text-foreground">
                   {trip.financials.isCommercialActivity
                     ? "Стопанска дейност"
                     : "Нестопанска дейност"}
@@ -715,9 +715,7 @@ export function TripOverviewView() {
                 Свързано събитие:
               </span>
               <div className="mt-1 flex items-center justify-between">
-                <span className="font-bold text-zinc-900 dark:text-white">
-                  {event.title}
-                </span>
+                <span className="font-bold text-foreground">{event.title}</span>
                 <Button
                   asChild
                   variant="ghost"

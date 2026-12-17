@@ -436,7 +436,7 @@ export function CertificateDocumentPreview({
                       ? "text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]"
                       : isLuxuryDark
                         ? "text-amber-400"
-                        : "text-zinc-900 dark:text-white"
+                        : "text-foreground"
                   }`}
                 >
                   {orgName}
@@ -519,7 +519,7 @@ export function CertificateDocumentPreview({
                   ? "text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]"
                   : isLuxuryDark
                     ? "text-amber-400"
-                    : "text-zinc-900 dark:text-white"
+                    : "text-foreground"
               }`}
             >
               {orgName}

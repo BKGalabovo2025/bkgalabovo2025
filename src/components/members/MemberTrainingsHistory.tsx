@@ -199,7 +199,7 @@ export function MemberTrainingsHistory({ memberId }: Props) {
               <span className="text-[10px] font-black tracking-wider uppercase text-amber-800 dark:text-amber-300">
                 Личен рекорд (PB) • Agility Test
               </span>
-              <p className="text-sm font-black text-zinc-900 dark:text-white">
+              <p className="text-sm font-black text-foreground">
                 {personalBestAgilitySec.toFixed(1)}s{" "}
                 <span className="text-xs font-normal text-muted-foreground">
                   (20 движения)
@@ -361,7 +361,7 @@ export function MemberTrainingsHistory({ memberId }: Props) {
                   <span className="text-[10px] font-bold text-zinc-400 uppercase">
                     Продължителност
                   </span>
-                  <p className="text-xs font-black text-zinc-900 dark:text-white">
+                  <p className="text-xs font-black text-foreground">
                     {Math.floor((selectedSession.durationMs || 0) / 60000)} мин{" "}
                     {Math.floor(
                       ((selectedSession.durationMs || 0) % 60000) / 1000
@@ -373,7 +373,7 @@ export function MemberTrainingsHistory({ memberId }: Props) {
                   <span className="text-[10px] font-bold text-zinc-400 uppercase">
                     Серии / Движения
                   </span>
-                  <p className="text-xs font-black text-zinc-900 dark:text-white">
+                  <p className="text-xs font-black text-foreground">
                     {selectedSession.shadowDetails?.setsCompleted || 1} /{" "}
                     {selectedSession.shadowDetails?.totalSets || 1}
                   </p>

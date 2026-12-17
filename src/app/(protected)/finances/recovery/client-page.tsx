@@ -295,7 +295,7 @@ export default function RecoveryClientPage({
                   <div className="flex flex-col gap-3 p-4 transition-colors active:bg-zinc-50 dark:active:bg-zinc-900">
                     <div className="flex items-start justify-between">
                       <div>
-                        <div className="text-sm font-medium text-zinc-900 dark:text-white">
+                        <div className="text-sm font-medium text-foreground">
                           {service.name}
                         </div>
                         <div className="mt-1 text-[10px] tracking-wider text-zinc-500 uppercase">

@@ -262,7 +262,7 @@ export const EventListItem = React.memo<EventListItemProps>(
       attendeesData.list.length - visibleAttendees.length;
 
     let cardClasses =
-      "bg-white dark:bg-zinc-950 border-zinc-100 dark:border-zinc-900 hover:border-zinc-200 dark:hover:border-zinc-800";
+      "bg-background border-zinc-100 dark:border-zinc-900 hover:border-zinc-200 dark:hover:border-zinc-800";
     if (event.isCancelled) {
       cardClasses =
         "bg-rose-50/30 dark:bg-rose-950/20 border-rose-100 dark:border-rose-900/30 opacity-80";
@@ -271,7 +271,7 @@ export const EventListItem = React.memo<EventListItemProps>(
         "bg-amber-50/30 dark:bg-amber-950/15 border-amber-200/80 dark:border-amber-900/30 opacity-90";
     } else if (formattedDates.isCurrent) {
       cardClasses =
-        "bg-white dark:bg-zinc-950 border-zinc-950 dark:border-white ring-1 ring-zinc-950 dark:ring-white";
+        "bg-background border-zinc-950 dark:border-white ring-1 ring-zinc-950 dark:ring-white";
     }
 
     return (

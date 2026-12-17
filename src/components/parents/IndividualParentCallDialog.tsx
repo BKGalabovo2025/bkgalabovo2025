@@ -137,7 +137,7 @@ export function IndividualParentCallDialog({
           <DialogHeader className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 p-4 sm:p-5 pr-10 sm:pr-12 text-left dark:border-zinc-800 dark:bg-zinc-900/40">
             <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
               <PhoneCall className="size-5 shrink-0" />
-              <DialogTitle className="text-base font-bold text-zinc-900 dark:text-white">
+              <DialogTitle className="text-base font-bold text-foreground">
                 Запис на разговор с родител
               </DialogTitle>
             </div>
@@ -154,7 +154,7 @@ export function IndividualParentCallDialog({
                 <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                   Телефон за връзка:
                 </div>
-                <div className="font-mono text-sm font-bold text-zinc-900 dark:text-white mt-0.5">
+                <div className="font-mono text-sm font-bold text-foreground mt-0.5">
                   {formatPhoneDisplay(parent.phone)}
                 </div>
               </div>

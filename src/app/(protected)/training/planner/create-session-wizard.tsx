@@ -503,7 +503,7 @@ const DedicatedQuizModule = ({
 
       <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex items-center justify-between border-b bg-zinc-50 p-3.5 dark:border-zinc-800 dark:bg-zinc-950">
-          <span className="font-bold text-zinc-900 dark:text-white">
+          <span className="font-bold text-foreground">
             Включени викторини и въпросници ({allItems.length})
           </span>
           <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-bold text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
@@ -536,7 +536,7 @@ const DedicatedQuizModule = ({
                       <Badge className="bg-indigo-600 text-white">
                         {item.durationMinutes} мин
                       </Badge>
-                      <h4 className="text-sm font-bold text-zinc-900 dark:text-white">
+                      <h4 className="text-sm font-bold text-foreground">
                         {item.exercise?.name}
                       </h4>
                     </div>
@@ -1044,7 +1044,7 @@ function SessionStep3Summary({
       <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
         <div className="mb-3 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
           <div>
-            <h3 className="text-lg font-bold text-zinc-900 dark:text-white">
+            <h3 className="text-lg font-bold text-foreground">
               Бележки за треньора
             </h3>
             <p className="text-xs text-zinc-500">
@@ -2157,7 +2157,7 @@ export default function CreateSessionWizard({
       <DialogContent className="flex max-h-[95dvh] sm:max-h-[90vh] h-[95dvh] sm:h-[90vh] w-[calc(100%-1rem)] sm:w-full sm:max-w-6xl xl:max-w-7xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-zinc-50 p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
         {/* Fixed Sticky Header */}
         <div className="z-10 shrink-0 border-b border-zinc-200 bg-white px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-950">
-          <DialogTitle className="text-base sm:text-xl font-bold text-zinc-900 dark:text-white">
+          <DialogTitle className="text-base sm:text-xl font-bold text-foreground">
             {initialSession
               ? "Редактиране на тренировка"
               : "Конструктор на тренировка (Time-Budget Builder)"}
@@ -2422,7 +2422,7 @@ export default function CreateSessionWizard({
       <Dialog open={showStationModal} onOpenChange={setShowStationModal}>
         <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-lg flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
           <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
-            <DialogTitle className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white">
+            <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
               Нова Станционна Ротация
             </DialogTitle>
             <DialogDescription className="mt-0.5 text-xs text-zinc-500">

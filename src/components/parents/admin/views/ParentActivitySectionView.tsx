@@ -139,7 +139,7 @@ export function ParentActivitySectionView() {
               <Eye size={22} className="relative z-10" />
             </div>
             <div>
-              <h3 className="text-base font-black uppercase text-zinc-900 dark:text-white">
+              <h3 className="text-base font-black uppercase text-foreground">
                 Родители на живо &amp; История на прегледите
               </h3>
               <p className="text-xs text-muted-foreground">
@@ -174,7 +174,7 @@ export function ParentActivitySectionView() {
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="size-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                      <h5 className="font-bold text-zinc-900 dark:text-white text-sm">
+                      <h5 className="font-bold text-foreground text-sm">
                         {p.name}
                       </h5>
                     </div>
@@ -201,7 +201,7 @@ export function ParentActivitySectionView() {
       <div className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5 border-b border-zinc-100 pb-4 dark:border-zinc-800">
           <div>
-            <h4 className="text-sm font-bold uppercase text-zinc-900 dark:text-white flex items-center gap-2">
+            <h4 className="text-sm font-bold uppercase text-foreground flex items-center gap-2">
               <span>Статус на профилите &amp; Последен вход</span>
               <Badge variant="outline" className="text-xs">
                 {filteredParents.length} / {parents.length} родители
@@ -299,7 +299,7 @@ export function ParentActivitySectionView() {
               size={36}
               className="mx-auto text-muted-foreground opacity-60"
             />
-            <h5 className="mt-2 text-sm font-bold text-zinc-900 dark:text-white">
+            <h5 className="mt-2 text-sm font-bold text-foreground">
               Няма намерени родители
             </h5>
             <p className="mt-1 text-xs text-muted-foreground max-w-sm mx-auto">
@@ -345,7 +345,7 @@ export function ParentActivitySectionView() {
 
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-black text-zinc-900 dark:text-white text-sm">
+                        <span className="font-black text-foreground text-sm">
                           {p.name}
                         </span>
                         <Badge

@@ -434,7 +434,7 @@ export default function StandingsReport({
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <BentoCard className="p-3.5 rounded-xl border border-border/80">
           <p className="text-[11px] text-zinc-500">Общо класирания</p>
-          <p className="mt-1 text-xl font-bold text-zinc-900 dark:text-white">
+          <p className="mt-1 text-xl font-bold text-foreground">
             {stats.totalRows}
           </p>
         </BentoCard>

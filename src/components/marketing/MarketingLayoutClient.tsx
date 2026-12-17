@@ -90,7 +90,7 @@ export function MarketingLayoutClient({
               <span className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
                 Общо контакти
               </span>
-              <div className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white">
+              <div className="text-xl sm:text-2xl font-black text-foreground">
                 {isLoading ? "—" : kpiData.total}
               </div>
             </div>

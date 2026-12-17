@@ -102,7 +102,7 @@ export function TournamentMatchesSectionView() {
                             </div>
 
                             <div className="mb-3 space-y-2">
-                              <div className="flex items-center justify-between font-light text-zinc-900 dark:text-white">
+                              <div className="flex items-center justify-between font-light text-foreground">
                                 <span className="truncate pr-2 text-sm">
                                   {getEntryNameById(match.player1EntryId)}
                                 </span>
@@ -110,7 +110,7 @@ export function TournamentMatchesSectionView() {
                               <div className="border-l-2 border-primary/30 pl-2 text-xs text-muted-foreground">
                                 срещу
                               </div>
-                              <div className="flex items-center justify-between font-light text-zinc-900 dark:text-white">
+                              <div className="flex items-center justify-between font-light text-foreground">
                                 <span className="truncate pr-2 text-sm">
                                   {getEntryNameById(match.player2EntryId)}
                                 </span>

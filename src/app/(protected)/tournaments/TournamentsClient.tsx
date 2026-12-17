@@ -257,7 +257,7 @@ export default function TournamentsClient({
         >
           <div className="flex items-start justify-between">
             <div>
-              <p className="mb-0.5 text-2xl sm:text-3xl font-light text-zinc-900 dark:text-white">
+              <p className="mb-0.5 text-2xl sm:text-3xl font-light text-foreground">
                 {activeTournaments.length}
               </p>
               <p className="text-[10px] sm:text-[11px] font-medium tracking-widest text-zinc-400 uppercase">
@@ -286,7 +286,7 @@ export default function TournamentsClient({
         >
           <div className="flex items-start justify-between">
             <div>
-              <p className="mb-0.5 text-2xl sm:text-3xl font-light text-zinc-900 dark:text-white">
+              <p className="mb-0.5 text-2xl sm:text-3xl font-light text-foreground">
                 {completedTournaments.length}
               </p>
               <p className="text-[10px] sm:text-[11px] font-medium tracking-widest text-zinc-400 uppercase">
@@ -383,7 +383,7 @@ export default function TournamentsClient({
               strokeWidth={1.5}
             />
           </div>
-          <h3 className="mb-2 text-xl sm:text-2xl font-light text-zinc-900 dark:text-white">
+          <h3 className="mb-2 text-xl sm:text-2xl font-light text-foreground">
             Няма създадени турнири
           </h3>
           <p className="mb-6 max-w-sm leading-relaxed text-xs sm:text-sm font-light text-zinc-400">

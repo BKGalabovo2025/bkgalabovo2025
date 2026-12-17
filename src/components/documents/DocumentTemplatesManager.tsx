@@ -1063,7 +1063,7 @@ export function DocumentTemplatesManager() {
             value={newCheckboxLabel}
             onChange={(e) => setNewCheckboxLabel(e.target.value)}
             placeholder="напр. Месечен абонамент – 1 дете (20 EUR) или Декларирам, че..."
-            className="text-xs h-9 bg-white dark:bg-zinc-950"
+            className="text-xs h-9 bg-background"
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 e.preventDefault();
@@ -1555,7 +1555,7 @@ export function DocumentTemplatesManager() {
             className="size-10 text-zinc-300 dark:text-zinc-600 mb-2.5"
             strokeWidth={1}
           />
-          <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
+          <h3 className="text-sm font-bold text-foreground">
             Няма намерени образци
           </h3>
           <p className="text-xs text-zinc-500 mt-1 max-w-sm dark:text-zinc-400">
@@ -1596,7 +1596,7 @@ export function DocumentTemplatesManager() {
 
       {/* DIALOG: CREATE NEW TEMPLATE */}
       <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
-        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl p-4 sm:p-5.5 bg-white dark:bg-zinc-900">
+        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl p-4 sm:p-5.5 bg-card">
           <DialogHeader>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -1724,7 +1724,7 @@ export function DocumentTemplatesManager() {
 
       {/* DIALOG: EDIT TEMPLATE */}
       <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
-        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl p-4 sm:p-5.5 bg-white dark:bg-zinc-900">
+        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl p-4 sm:p-5.5 bg-card">
           <DialogHeader>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -1852,7 +1852,7 @@ export function DocumentTemplatesManager() {
 
       {/* DIALOG: PREVIEW TEMPLATE */}
       <Dialog open={previewDialogOpen} onOpenChange={setPreviewDialogOpen}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl p-4 sm:p-5.5 bg-white dark:bg-zinc-900">
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl p-4 sm:p-5.5 bg-card">
           <DialogHeader>
             <div className="flex items-center justify-between">
               <div>

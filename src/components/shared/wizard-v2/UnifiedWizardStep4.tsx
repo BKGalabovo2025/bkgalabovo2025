@@ -196,7 +196,7 @@ export const UnifiedWizardStep4 = () => {
                     <td className="border-r border-zinc-200 p-1.5 text-right text-[8px] font-bold text-zinc-400 uppercase dark:border-zinc-800">
                       Обща стойност:
                     </td>
-                    <td className="p-1.5 text-right text-[10px] font-bold text-zinc-900 dark:text-white">
+                    <td className="p-1.5 text-right text-[10px] font-bold text-foreground">
                       {formatPrice(totalAmount)}
                     </td>
                   </tr>
@@ -261,20 +261,16 @@ export const UnifiedWizardStep4 = () => {
       <div className="space-y-4 rounded-3xl border border-zinc-100/50 bg-zinc-50 p-6 dark:border-zinc-900 dark:bg-zinc-900/40">
         <div className="flex items-center justify-between border-b border-zinc-200/50 pb-3 text-xs dark:border-zinc-800/50">
           <span className="text-zinc-500">Клиент</span>
-          <span className="font-bold text-zinc-900 dark:text-white">
-            {clientDisplayName}
-          </span>
+          <span className="font-bold text-foreground">{clientDisplayName}</span>
         </div>
         <div className="flex items-center justify-between border-b border-zinc-200/50 pb-3 text-xs dark:border-zinc-800/50">
           <span className="text-zinc-500">{itemCategoryLabel}</span>
-          <span className="font-bold text-zinc-900 dark:text-white">
-            {item?.name}
-          </span>
+          <span className="font-bold text-foreground">{item?.name}</span>
         </div>
         {(mode === "product" || mode === "general") && (
           <div className="flex items-center justify-between border-b border-zinc-200/50 pb-3 text-xs dark:border-zinc-800/50">
             <span className="text-zinc-500">Количество</span>
-            <span className="font-bold text-zinc-900 dark:text-white">
+            <span className="font-bold text-foreground">
               {parsedQuantity} бр.{" "}
               {parseFloat(price) > 0 && (
                 <span className="font-normal text-zinc-500">
@@ -288,7 +284,7 @@ export const UnifiedWizardStep4 = () => {
           <>
             <div className="flex items-center justify-between border-b border-zinc-200/50 pb-3 text-xs dark:border-zinc-800/50">
               <span className="text-zinc-500">Тип плащане</span>
-              <span className="font-bold text-zinc-900 dark:text-white">
+              <span className="font-bold text-foreground">
                 {paymentMode === "subscription"
                   ? "Месечен абонамент"
                   : `Еднократно (Индивидуални ${itemNamePlural})`}
@@ -329,9 +325,7 @@ export const UnifiedWizardStep4 = () => {
         )}
         <div className="flex items-center justify-between border-b border-zinc-200/50 pb-3 text-xs dark:border-zinc-800/50">
           <span className="text-zinc-500">Начин на плащане</span>
-          <span className="font-bold text-zinc-900 dark:text-white">
-            {paymentMethod}
-          </span>
+          <span className="font-bold text-foreground">{paymentMethod}</span>
         </div>
         <div className="flex items-center justify-between border-b border-zinc-200/50 pb-3 text-xs dark:border-zinc-800/50">
           <span className="text-zinc-500">Статус</span>
@@ -350,7 +344,7 @@ export const UnifiedWizardStep4 = () => {
           </div>
         )}
         <div className="flex items-center justify-between pt-2">
-          <span className="text-sm font-semibold text-zinc-900 dark:text-white">
+          <span className="text-sm font-semibold text-foreground">
             Обща сума
           </span>
           <span className="text-2xl font-bold tracking-tight text-emerald-500">

@@ -36,7 +36,7 @@ export function ClubServicesCatalogView() {
             <p className="text-[10px] font-bold tracking-wider uppercase text-zinc-400">
               Общо позиции
             </p>
-            <p className="mt-0.5 text-lg font-bold text-zinc-900 dark:text-white">
+            <p className="mt-0.5 text-lg font-bold text-foreground">
               {kpiStats.total}
             </p>
           </div>
@@ -64,7 +64,7 @@ export function ClubServicesCatalogView() {
             <p className="text-[10px] font-bold tracking-wider uppercase text-zinc-400">
               Мин / Средна цена
             </p>
-            <p className="mt-0.5 text-sm font-bold text-zinc-900 dark:text-white">
+            <p className="mt-0.5 text-sm font-bold text-foreground">
               {formatPrice(kpiStats.minPrice)} /{" "}
               {formatPrice(kpiStats.avgPrice)}
             </p>
@@ -78,7 +78,7 @@ export function ClubServicesCatalogView() {
       {/* Top Header / Action Bar */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-900 dark:text-white">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
             Клубни услуги &amp; Наеми
           </h3>
           <p className="text-xs text-muted-foreground">

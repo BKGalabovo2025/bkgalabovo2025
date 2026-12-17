@@ -11,6 +11,7 @@ import {
   isUserSuperAdmin,
 } from "@/lib/auth-utils";
 import { getAdminStorage } from "@/lib/firebase-admin";
+import { assembleFileDocBuffer } from "@/lib/server/stored-file-reader";
 
 const FIRESTORE_MAX_FILE_SIZE = 15 * 1024 * 1024; // 15MB max per file using Firestore chunking
 const FIRESTORE_CHUNK_SIZE = 600 * 1024; // 600KB binary per chunk (~800KB base64, safe under 1MB Firestore doc limit)
@@ -430,20 +431,8 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    let buffer: Buffer;
-    if (fileDoc?.chunksCount && Number(fileDoc.chunksCount) > 0) {
-      const chunksSnap = await docSnap.ref
-        .collection("chunks")
-        .orderBy("index", "asc")
-        .get();
-
-      const chunkBuffers = chunksSnap.docs.map((d) =>
-        Buffer.from(d.data().data || "", "base64")
-      );
-      buffer = Buffer.concat(chunkBuffers);
-    } else {
-      buffer = Buffer.from(fileDoc?.data || "", "base64");
-    }
+    const buffer =
+      (await assembleFileDocBuffer(docSnap.ref, fileDoc)) ?? Buffer.alloc(0);
     const mimeExtMap: Record<string, string> = {
       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":
         ".xlsx",

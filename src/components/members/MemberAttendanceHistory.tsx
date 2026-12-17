@@ -210,7 +210,7 @@ export function MemberAttendanceHistory({
 
   if (totalEvents === 0) {
     return (
-      <div className="rounded-5xl border border-border/60 bg-white dark:bg-zinc-950 p-16 text-center">
+      <div className="rounded-5xl border border-border/60 bg-background p-16 text-center">
         <div className="mx-auto mb-6 flex size-16 items-center justify-center rounded-2xl bg-muted/50">
           <CalendarX
             className="size-8 text-zinc-200 dark:text-zinc-700"
@@ -229,7 +229,7 @@ export function MemberAttendanceHistory({
   }
 
   return (
-    <div className="space-y-12 rounded-3xl border border-border/60 bg-white dark:bg-zinc-950 p-4 sm:rounded-4xl sm:p-8 lg:rounded-5xl lg:p-10">
+    <div className="space-y-12 rounded-3xl border border-border/60 bg-background p-4 sm:rounded-4xl sm:p-8 lg:rounded-5xl lg:p-10">
       {/* Header Stats */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div className="flex h-32 flex-col justify-between rounded-3xl bg-zinc-950 dark:bg-zinc-900 p-6 text-white shadow-xl shadow-zinc-950/10 sm:h-40 sm:rounded-5xl sm:p-8">
@@ -249,7 +249,7 @@ export function MemberAttendanceHistory({
           </div>
         </div>
 
-        <div className="flex h-32 flex-col justify-between rounded-3xl border border-border/60 bg-white dark:bg-zinc-900 p-6 sm:h-40 sm:rounded-5xl sm:p-8">
+        <div className="flex h-32 flex-col justify-between rounded-3xl border border-border/60 bg-card p-6 sm:h-40 sm:rounded-5xl sm:p-8">
           <p className="tracking-widest2 text-[9px] font-medium text-zinc-400 uppercase sm:text-[10px]">
             Последна активност
           </p>
@@ -274,7 +274,7 @@ export function MemberAttendanceHistory({
           </div>
         </div>
 
-        <div className="flex h-32 flex-col justify-between rounded-3xl border border-border/60 bg-white dark:bg-zinc-900 p-6 sm:col-span-2 sm:h-40 sm:rounded-5xl sm:p-8 lg:col-span-1">
+        <div className="flex h-32 flex-col justify-between rounded-3xl border border-border/60 bg-card p-6 sm:col-span-2 sm:h-40 sm:rounded-5xl sm:p-8 lg:col-span-1">
           <p className="tracking-widest2 text-[9px] font-medium text-zinc-400 uppercase sm:text-[10px]">
             Месечен статус
           </p>
@@ -437,7 +437,7 @@ function MemberAttendanceEventCard({
   return (
     <div
       onClick={() => router.push(`/schedule?eventId=${event.id}`)}
-      className="group relative cursor-pointer rounded-3xl border border-border/60 bg-white dark:bg-zinc-900 p-6 transition-all duration-500 hover:border-zinc-900 dark:hover:border-zinc-500 hover:shadow-2xl hover:shadow-zinc-950/5"
+      className="group relative cursor-pointer rounded-3xl border border-border/60 bg-card p-6 transition-all duration-500 hover:border-zinc-900 dark:hover:border-zinc-500 hover:shadow-2xl hover:shadow-zinc-950/5"
     >
       <div className="mb-4 flex items-start justify-between">
         <div className="space-y-1">

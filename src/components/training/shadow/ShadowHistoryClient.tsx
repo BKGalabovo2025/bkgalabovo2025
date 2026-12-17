@@ -535,7 +535,7 @@ export function ShadowHistoryClient({
           >
             <CardHeader className="flex flex-row items-center justify-between border-b border-zinc-100 bg-zinc-50/80 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900/50">
               <div>
-                <CardTitle className="flex items-center gap-2 text-sm font-bold text-zinc-900 dark:text-white">
+                <CardTitle className="flex items-center gap-2 text-sm font-bold text-foreground">
                   <Trophy className="size-4 text-amber-500" /> Топ Трудолюбиви
                 </CardTitle>
                 <CardDescription className="text-[11px]">
@@ -820,7 +820,7 @@ export function ShadowHistoryClient({
                       {/* Right: Metrics & Actions */}
                       <div className="flex items-center justify-between gap-4 border-t border-zinc-100 pt-2.5 sm:border-t-0 sm:pt-0 dark:border-zinc-800">
                         <div className="text-right">
-                          <div className="text-sm font-black text-zinc-900 dark:text-white">
+                          <div className="text-sm font-black text-foreground">
                             {durationLabel}
                           </div>
                           <div className="text-[11px] font-semibold text-zinc-500">
@@ -906,7 +906,7 @@ export function ShadowHistoryClient({
                   <span className="text-[10px] font-bold text-zinc-400 uppercase">
                     Режим
                   </span>
-                  <p className="text-xs font-black text-zinc-900 dark:text-white">
+                  <p className="text-xs font-black text-foreground">
                     {getModeBadge(inspectSession.shadowDetails?.mode).label}
                   </p>
                 </div>
@@ -914,7 +914,7 @@ export function ShadowHistoryClient({
                   <span className="text-[10px] font-bold text-zinc-400 uppercase">
                     Времетраене
                   </span>
-                  <p className="text-xs font-black text-zinc-900 dark:text-white">
+                  <p className="text-xs font-black text-foreground">
                     {`${Math.floor((inspectSession.durationMs || 0) / 60000)} мин ${Math.floor(((inspectSession.durationMs || 0) % 60000) / 1000)} сек`}
                   </p>
                 </div>
@@ -922,7 +922,7 @@ export function ShadowHistoryClient({
                   <span className="text-[10px] font-bold text-zinc-400 uppercase">
                     Серии
                   </span>
-                  <p className="text-xs font-black text-zinc-900 dark:text-white">
+                  <p className="text-xs font-black text-foreground">
                     {inspectSession.shadowDetails?.setsCompleted || 0} от{" "}
                     {inspectSession.shadowDetails?.totalSets || 1}
                   </p>
@@ -931,7 +931,7 @@ export function ShadowHistoryClient({
                   <span className="text-[10px] font-bold text-zinc-400 uppercase">
                     Конфигурация
                   </span>
-                  <p className="text-xs font-black text-zinc-900 dark:text-white">
+                  <p className="text-xs font-black text-foreground">
                     {inspectSession.shadowDetails?.cornersMode || "6 ъгъла"}
                   </p>
                 </div>
@@ -955,7 +955,7 @@ export function ShadowHistoryClient({
                         <span className="text-[10px] font-bold text-red-600 uppercase dark:text-red-400">
                           Постигнато време (Тест за бързина)
                         </span>
-                        <p className="text-sm font-black text-zinc-900 dark:text-white">
+                        <p className="text-sm font-black text-foreground">
                           {agilitySec !== null ? `${agilitySec} сек` : "—"}
                         </p>
                       </div>
@@ -1014,7 +1014,7 @@ export function ShadowHistoryClient({
                         className="flex items-center justify-between rounded-xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900"
                       >
                         <div className="min-w-0">
-                          <p className="truncate text-xs font-bold text-zinc-900 dark:text-white">
+                          <p className="truncate text-xs font-bold text-foreground">
                             {memberNameMap[id] ||
                               `Състезател #${id.slice(0, 6)}`}
                           </p>

@@ -77,7 +77,7 @@ export function PortalAttendanceTabView() {
           </Button>
 
           <div className="min-w-36 text-center">
-            <span className="text-sm font-black text-zinc-900 dark:text-white uppercase tracking-tight">
+            <span className="text-sm font-black text-foreground uppercase tracking-tight">
               {MONTH_NAMES[selectedMonth]} {selectedYear}
             </span>
           </div>
@@ -124,7 +124,7 @@ export function PortalAttendanceTabView() {
           <p className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
             Общо за месеца
           </p>
-          <p className="text-xl font-black text-zinc-900 dark:text-white mt-1">
+          <p className="text-xl font-black text-foreground mt-1">
             {attendanceStats.total}
           </p>
           <span className="text-[10px] text-zinc-500 font-medium">
@@ -172,7 +172,7 @@ export function PortalAttendanceTabView() {
       {/* ── Attendance List for Selected Month ───────────────────────────── */}
       <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-3">
         <div className="flex items-center justify-between pb-2 border-b border-border/60">
-          <h3 className="text-xs font-black tracking-wider text-zinc-900 dark:text-white uppercase flex items-center gap-1.5">
+          <h3 className="text-xs font-black tracking-wider text-foreground uppercase flex items-center gap-1.5">
             <CalendarDays size={14} className="text-blue-600" />
             <span>Дневник на тренировките за {MONTH_NAMES[selectedMonth]}</span>
           </h3>
@@ -206,7 +206,7 @@ export function PortalAttendanceTabView() {
                       {d.getDate()}
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-zinc-900 dark:text-white leading-tight">
+                      <p className="text-xs font-bold text-foreground leading-tight">
                         {record.title || "Клубна тренировка"}
                       </p>
                       <div className="flex flex-wrap items-center gap-2 mt-0.5 text-[11px] text-zinc-500">
@@ -259,7 +259,7 @@ export function PortalAttendanceTabView() {
       {announcements.length > 0 && (
         <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-border/60">
-            <h3 className="text-xs font-black tracking-wider text-zinc-900 dark:text-white uppercase flex items-center gap-1.5">
+            <h3 className="text-xs font-black tracking-wider text-foreground uppercase flex items-center gap-1.5">
               <Trophy size={14} className="text-amber-500" />
               <span>Предстоящи състезания, лагери и клубни събития</span>
             </h3>
@@ -284,7 +284,7 @@ export function PortalAttendanceTabView() {
                 <div
                   key={a.id}
                   className={cn(
-                    "rounded-2xl border p-4 transition-all shadow-2xs bg-white dark:bg-zinc-900",
+                    "rounded-2xl border p-4 transition-all shadow-2xs bg-card",
                     isCompetition
                       ? "border-amber-200/90 hover:border-amber-400/80 dark:border-amber-900/40"
                       : isCamp
@@ -311,7 +311,7 @@ export function PortalAttendanceTabView() {
                               ? "🏆 Турнир / ДП"
                               : "🏸 Събитие"}
                         </span>
-                        <h4 className="text-sm font-bold text-zinc-900 dark:text-white leading-tight">
+                        <h4 className="text-sm font-bold text-foreground leading-tight">
                           {a.title.replace(/^[^\w\sа-яА-ЯёЁ]+/, "").trim()}
                         </h4>
                       </div>

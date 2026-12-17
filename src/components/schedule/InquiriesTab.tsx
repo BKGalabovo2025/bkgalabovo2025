@@ -531,7 +531,7 @@ export function InquiriesTab({
           <div className="flex size-14 items-center justify-center rounded-2xl bg-zinc-100 text-zinc-400 dark:bg-zinc-900">
             <Inbox className="size-6" />
           </div>
-          <h3 className="mt-4 text-sm font-semibold text-zinc-900 dark:text-white">
+          <h3 className="mt-4 text-sm font-semibold text-foreground">
             Няма намерени запитвания
           </h3>
           <p className="mt-1 text-xs text-zinc-500">
@@ -576,7 +576,7 @@ export function InquiriesTab({
                             : "Тренировка/Събитие"}
                         </span>
                       </div>
-                      <h4 className="mt-1 text-base font-bold text-zinc-900 dark:text-white">
+                      <h4 className="mt-1 text-base font-bold text-foreground">
                         {inq.procedureName || inq.eventTitle}
                       </h4>
                       {(inq.eventDate || inq.preferredTimeSlot) && (
@@ -634,7 +634,7 @@ export function InquiriesTab({
                       <span className="text-[10px] font-semibold text-zinc-400 uppercase">
                         {inq.siteId === "recoveryzone" ? "Клиент" : "Кандидат"}
                       </span>
-                      <p className="mt-0.5 font-bold text-zinc-900 dark:text-white">
+                      <p className="mt-0.5 font-bold text-foreground">
                         {inq.name}
                       </p>
                       <p className="text-[11px] text-zinc-500">
@@ -876,11 +876,11 @@ export function InquiriesTab({
             </AlertDialogTitle>
             <AlertDialogDescription className="text-xs sm:text-sm leading-relaxed">
               Сигурни ли сте, че искате постоянно да изтриете запитването от{" "}
-              <strong className="text-zinc-900 dark:text-white">
+              <strong className="text-foreground">
                 {deletingInquiry?.name}
               </strong>{" "}
               за{" "}
-              <strong className="text-zinc-900 dark:text-white">
+              <strong className="text-foreground">
                 {deletingInquiry?.eventTitle || deletingInquiry?.procedureName}
               </strong>
               ?

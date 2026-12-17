@@ -70,7 +70,7 @@ export const GenericSalesTab = ({
             </div>
             <div className="flex items-center justify-between">
               <span className="text-zinc-500">Клиент:</span>
-              <span className="font-semibold text-zinc-900 dark:text-white">
+              <span className="font-semibold text-foreground">
                 {memberName}
               </span>
             </div>

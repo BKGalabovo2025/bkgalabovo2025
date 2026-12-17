@@ -355,7 +355,7 @@ export function MemberTripsTabView() {
           <span className="text-xs font-medium text-muted-foreground">
             Общо пътувания
           </span>
-          <p className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
+          <p className="mt-2 text-2xl font-bold tracking-tight text-foreground">
             {trips.length}
           </p>
         </BentoCard>
@@ -424,7 +424,7 @@ export function MemberTripsTabView() {
               <div className="flex size-7 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
                 <PenTool className="size-4" />
               </div>
-              <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
+              <h3 className="text-sm font-bold text-foreground">
                 Електронен подпис за командировки и ведомости
               </h3>
               {effectiveSignature ? (

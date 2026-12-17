@@ -388,7 +388,7 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
             {/* Members Search Results (to add to camp) */}
             {searchTerm && (
               <div className="border-b border-zinc-100 pb-4 dark:border-zinc-900">
-                <h3 className="mb-4 text-sm font-semibold text-zinc-900 dark:text-white">
+                <h3 className="mb-4 text-sm font-semibold text-foreground">
                   Резултати от търсенето
                 </h3>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -424,7 +424,7 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
 
             {/* Attendees Section */}
             <div>
-              <h3 className="mb-4 text-sm font-semibold text-zinc-900 dark:text-white">
+              <h3 className="mb-4 text-sm font-semibold text-foreground">
                 Участници ({attendeesList.length})
               </h3>
               <div className="space-y-3">
@@ -798,7 +798,7 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
         <div className="shrink-0 border-t border-zinc-100 bg-zinc-50/80 px-4 py-3 sm:px-6 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/60">
           <div className="flex w-full items-center justify-between">
             <div className="text-xs font-medium text-zinc-500">
-              <span className="font-bold text-zinc-900 dark:text-white">
+              <span className="font-bold text-foreground">
                 {attendeesList.length}
               </span>{" "}
               участници

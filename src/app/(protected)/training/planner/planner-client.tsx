@@ -557,7 +557,7 @@ function PlannerClientContent({
                           weekday: "long",
                         })}
                       </div>
-                      <div className="text-2xl font-black text-zinc-900 dark:text-white">
+                      <div className="text-2xl font-black text-foreground">
                         {new Date(session.date).toLocaleDateString("bg-BG", {
                           day: "2-digit",
                           month: "2-digit",

@@ -153,7 +153,7 @@ export function TripAthletesView() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
+          <h2 className="text-lg font-bold text-foreground">
             Участващи състезатели и подписи ({signedCount}/{athleteIds.length})
           </h2>
           <p className="text-xs text-muted-foreground">
@@ -232,7 +232,7 @@ export function TripAthletesView() {
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-sm font-bold text-zinc-900 dark:text-white">
+                <p className="text-sm font-bold text-foreground">
                   {trip.coachName || "Ръководител"}
                 </p>
                 <span className="inline-flex items-center rounded-md bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300">
@@ -283,7 +283,7 @@ export function TripAthletesView() {
               >
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h4 className="text-xs font-bold text-zinc-900 dark:text-white">
+                    <h4 className="text-xs font-bold text-foreground">
                       {member ? (
                         <Link
                           href={`/members/${id}`}

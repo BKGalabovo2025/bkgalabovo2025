@@ -448,7 +448,7 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
                   <p className="text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase dark:text-zinc-400">
                     Разходи командировки
                   </p>
-                  <p className="mt-1 text-2xl font-semibold tracking-tight text-zinc-900 dark:text-white">
+                  <p className="mt-1 text-2xl font-semibold tracking-tight text-foreground">
                     {isPending ? "—" : formatPrice(data.tripsExpensesTotal)}
                   </p>
                   <p className="mt-0.5 text-xs text-muted-foreground">
