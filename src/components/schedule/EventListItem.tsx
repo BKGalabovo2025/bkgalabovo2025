@@ -394,7 +394,7 @@ export const EventListItem = React.memo<EventListItemProps>(
                 {event.title}
               </h3>
 
-              <div className="flex flex-wrap items-center gap-6 text-[11px] font-medium tracking-wider text-zinc-600 dark:text-zinc-400">
+              <div className="flex flex-wrap items-center gap-6 text-[11px] font-medium tracking-wider text-muted-foreground">
                 <div className="flex items-center gap-2">
                   <CalendarIcon size={14} strokeWidth={1.5} />
                   <span>{formattedDates.displayStr}</span>
@@ -625,7 +625,7 @@ export const EventListItem = React.memo<EventListItemProps>(
                             <span className="font-semibold text-purple-950 dark:text-purple-100">
                               {formatFullName(member)}:
                             </span>
-                            <span className="text-zinc-600 dark:text-zinc-400">
+                            <span className="text-muted-foreground">
                               {workout.focus || workout.dayName}
                             </span>
                             <span className="rounded bg-purple-100 px-1.5 py-0.5 text-[10px] font-medium text-purple-800 dark:bg-purple-900/40 dark:text-purple-300">

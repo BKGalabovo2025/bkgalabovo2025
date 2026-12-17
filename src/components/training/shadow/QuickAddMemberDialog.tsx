@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Check, Loader2, Sparkles, UserPlus } from "lucide-react";
 import React, { useId, useMemo, useRef, useState } from "react";
@@ -172,7 +172,7 @@ export function QuickAddMemberDialog({
                   className={`flex flex-col gap-1 rounded-2xl border-2 p-3 text-left transition-all ${
                     membershipType === "club"
                       ? "border-blue-600 bg-blue-50/70 text-blue-900 shadow-xs dark:bg-blue-950/40 dark:text-blue-100"
-                      : "border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300"
+                      : "border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 text-foreground/80"
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -192,7 +192,7 @@ export function QuickAddMemberDialog({
                   className={`flex flex-col gap-1 rounded-2xl border-2 p-3 text-left transition-all ${
                     membershipType === "guest"
                       ? "border-amber-600 bg-amber-50/70 text-amber-900 shadow-xs dark:bg-amber-950/40 dark:text-amber-100"
-                      : "border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300"
+                      : "border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 text-foreground/80"
                   }`}
                 >
                   <div className="flex items-center justify-between">

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Check,
@@ -209,7 +209,7 @@ export function TripAthletesView() {
                 : "Корекция на присъствени дни или отпадане на състезатели от ведомостта"
             }
           >
-            <Pencil className="mr-1.5 size-3.5 text-zinc-600 dark:text-zinc-400" />
+            <Pencil className="mr-1.5 size-3.5 text-muted-foreground" />
             Корекция дни / ведомост
           </Button>
 
@@ -332,7 +332,7 @@ export function TripAthletesView() {
                       {!member.isLicensed && (
                         <span
                           title="Няма отбелязана активна картотека"
-                          className="rounded bg-zinc-500/10 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600 dark:text-zinc-400"
+                          className="rounded bg-zinc-500/10 px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground"
                         >
                           Без картотека
                         </span>

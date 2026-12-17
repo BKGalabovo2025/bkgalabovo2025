@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Activity,
@@ -40,7 +40,7 @@ export function PortalDevelopmentTabView() {
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* ── Section 1: Ranking & Sporting Achievements ─────────────────── */}
       <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-zinc-100 dark:border-zinc-800">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-border/60">
           <div>
             <h3 className="text-sm font-black tracking-wider text-zinc-900 dark:text-white uppercase flex items-center gap-2">
               <Trophy size={16} className="text-amber-500" />
@@ -108,7 +108,7 @@ export function PortalDevelopmentTabView() {
       {/* ── Section 2: Shadow Training & Theoretical Quizzes ─────────────── */}
       {shadowAndQuizzes && (
         <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-zinc-100 dark:border-zinc-800">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-border/60">
             <div>
               <h3 className="text-sm font-black tracking-wider text-zinc-900 dark:text-white uppercase flex items-center gap-2">
                 <Zap size={16} className="text-amber-500" />
@@ -143,7 +143,7 @@ export function PortalDevelopmentTabView() {
                     <p className="text-[11px] font-black text-amber-900 dark:text-amber-200 uppercase tracking-wide">
                       {shadowAndQuizzes.perseveranceBadge.title}
                     </p>
-                    <p className="text-[10px] text-zinc-600 dark:text-zinc-400">
+                    <p className="text-[10px] text-muted-foreground">
                       {shadowAndQuizzes.totalShadowMinutes || 0} минути
                       целенасочена работа с крака
                     </p>
@@ -151,7 +151,7 @@ export function PortalDevelopmentTabView() {
                 </div>
               )}
 
-              <div className="text-xs text-zinc-600 dark:text-zinc-400 space-y-1">
+              <div className="text-xs text-muted-foreground space-y-1">
                 <div className="flex items-center justify-between">
                   <span>Общо Footwork време:</span>
                   <strong className="text-zinc-900 dark:text-white">
@@ -185,7 +185,7 @@ export function PortalDevelopmentTabView() {
               {paceHistory.length >= 2 && (
                 <div className="border-t border-zinc-200/80 pt-2.5 dark:border-zinc-800 space-y-1.5">
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="font-bold text-zinc-700 dark:text-zinc-300 flex items-center gap-1">
+                    <span className="font-bold text-foreground/80 flex items-center gap-1">
                       <TrendingUp size={12} className="text-emerald-500" />
                       Адаптация към темпото
                     </span>
@@ -226,7 +226,7 @@ export function PortalDevelopmentTabView() {
                 </Badge>
               </div>
 
-              <div className="space-y-2 text-xs text-zinc-600 dark:text-zinc-400">
+              <div className="space-y-2 text-xs text-muted-foreground">
                 {shadowAndQuizzes.recentQuizzes.length > 0 ? (
                   shadowAndQuizzes.recentQuizzes.slice(0, 6).map((quiz) => (
                     <div

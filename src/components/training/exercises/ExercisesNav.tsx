@@ -44,7 +44,7 @@ export function ExercisesNav({ className }: { className?: string }) {
                 "size-4 shrink-0",
                 isActive
                   ? "text-indigo-600 dark:text-indigo-400"
-                  : "text-zinc-400 dark:text-zinc-500"
+                  : "text-muted-foreground"
               )}
             />
             <span>{section.label}</span>

@@ -76,7 +76,7 @@ export function CoachMethodologyDialog({
             {title}
           </DialogTitle>
           {subtitle && (
-            <DialogDescription className="text-xs text-zinc-600 dark:text-zinc-400">
+            <DialogDescription className="text-xs text-muted-foreground">
               {subtitle}
             </DialogDescription>
           )}
@@ -91,7 +91,7 @@ export function CoachMethodologyDialog({
               <MessageCircle className="size-4" />
               1. Как да го обясня на състезателя
             </h3>
-            <div className="space-y-2.5 text-xs leading-relaxed text-zinc-800 dark:text-zinc-200">
+            <div className="space-y-2.5 text-xs leading-relaxed text-foreground">
               <div className="rounded-xl bg-white/80 p-3 dark:bg-zinc-900/70">
                 <p className="mb-1 font-bold text-blue-700 dark:text-blue-300">
                   За малки състезатели (U9 – U11):
@@ -113,7 +113,7 @@ export function CoachMethodologyDialog({
               <Eye className="size-4" />
               2. Какво да следя (Ключови технически точки)
             </h3>
-            <ul className="space-y-2 text-xs leading-relaxed text-zinc-800 dark:text-zinc-200">
+            <ul className="space-y-2 text-xs leading-relaxed text-foreground">
               {methodology.keyTechnicalPoints.map((pt, i) => (
                 <li key={i} className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
@@ -138,7 +138,7 @@ export function CoachMethodologyDialog({
                   <p className="font-semibold text-rose-700 dark:text-rose-300">
                     Грешка: {item.error}
                   </p>
-                  <p className="mt-1 text-zinc-700 dark:text-zinc-300">
+                  <p className="mt-1 text-foreground/80">
                     <strong className="text-emerald-700 dark:text-emerald-400">
                       Корекция:
                     </strong>{" "}
@@ -160,7 +160,7 @@ export function CoachMethodologyDialog({
                 <p className="mb-1 font-bold text-emerald-700 dark:text-emerald-400">
                   Улесняване (ако се затруднява):
                 </p>
-                <p className="text-zinc-700 dark:text-zinc-300">
+                <p className="text-foreground/80">
                   {methodology.stepAdjustments.easier}
                 </p>
               </div>
@@ -168,7 +168,7 @@ export function CoachMethodologyDialog({
                 <p className="mb-1 font-bold text-amber-700 dark:text-amber-400">
                   Усложняване (ако му е лесно):
                 </p>
-                <p className="text-zinc-700 dark:text-zinc-300">
+                <p className="text-foreground/80">
                   {methodology.stepAdjustments.harder}
                 </p>
               </div>
@@ -181,7 +181,7 @@ export function CoachMethodologyDialog({
               <ShieldCheck className="size-4 text-teal-600 dark:text-teal-400" />
               5. Безопасност и биомеханика
             </h3>
-            <p className="text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
+            <p className="text-xs leading-relaxed text-foreground/80">
               {methodology.safetyBiomechanics}
             </p>
             <div className="flex items-center gap-1.5 pt-2 border-t border-zinc-200/80 text-[11px] font-medium text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">

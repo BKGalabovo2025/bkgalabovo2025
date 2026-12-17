@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Download, Loader2, PenTool, Printer, ShieldCheck } from "lucide-react";
 import React, { useRef, useState } from "react";
@@ -202,7 +202,7 @@ export function ViewSignedDocumentDialog({
               {isExportingPdf ? (
                 <Loader2 className="mr-1.5 size-3.5 animate-spin" />
               ) : (
-                <Download className="mr-1.5 size-3.5 text-zinc-600 dark:text-zinc-400" />
+                <Download className="mr-1.5 size-3.5 text-muted-foreground" />
               )}
               PDF Сваляне
             </Button>

@@ -93,7 +93,7 @@ export function ChairpersonSignatureControl({
             variant="outline"
             size="sm"
             onClick={() => setDialogOpen(true)}
-            className="rounded-xl h-9 px-3 text-xs font-medium text-slate-800 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
+            className="rounded-xl h-9 px-3 text-xs font-medium text-foreground border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
             title="Начертайте подпис на Председателя, който ще се запази за всички официални документи"
           >
             <PenLine className="mr-1.5 size-3.5" />

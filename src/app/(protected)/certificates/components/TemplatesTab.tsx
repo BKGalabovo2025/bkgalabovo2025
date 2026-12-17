@@ -591,7 +591,7 @@ export function TemplatesTab({
                   </Badge>
                   <Badge
                     variant="outline"
-                    className="rounded-lg px-2 py-0.5 text-[10px] font-bold text-zinc-600 dark:text-zinc-400"
+                    className="rounded-lg px-2 py-0.5 text-[10px] font-bold text-muted-foreground"
                   >
                     {previewTemplate?.visualConfig.orientation === "portrait"
                       ? "Портрет (Вертикален)"

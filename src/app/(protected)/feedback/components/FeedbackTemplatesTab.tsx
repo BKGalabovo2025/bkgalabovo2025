@@ -1,4 +1,4 @@
-﻿import { Globe, Pencil, Plus, Power, RotateCcw, Trash2 } from "lucide-react";
+import { Globe, Pencil, Plus, Power, RotateCcw, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -213,7 +213,7 @@ export function FeedbackTemplatesTab({
               ? "Публикуване на анкети в сайта на Recovery Zone"
               : "Публикуване на анкети на клубния сайт"}
           </h4>
-          <p className="mt-0.5 text-zinc-600 dark:text-zinc-400">
+          <p className="mt-0.5 text-muted-foreground">
             Можете да пуснете <strong>всеки един от шаблоните</strong> по-долу
             да е постоянно достъпен на сайта (в секция{" "}
             <a
@@ -297,7 +297,7 @@ export function FeedbackTemplatesTab({
                   </h3>
 
                   {tmpl.description && (
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                       {tmpl.description}
                     </p>
                   )}
@@ -308,7 +308,7 @@ export function FeedbackTemplatesTab({
                       Въпроси в анкетата ({tmpl.questions?.length || 0}):
                     </div>
 
-                    <ul className="space-y-1 text-xs text-zinc-700 dark:text-zinc-300">
+                    <ul className="space-y-1 text-xs text-foreground/80">
                       {tmpl.questions?.slice(0, 4).map((q, qIdx) => (
                         <li
                           key={q.id || qIdx}

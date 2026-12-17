@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   AlertTriangle,
@@ -226,7 +226,7 @@ export function AllSignedDocumentsRegister() {
           <p className="mt-1.5 text-xl font-bold text-zinc-950 dark:text-white">
             {metrics.total}
           </p>
-          <span className="text-[10px] text-zinc-400 dark:text-zinc-500">
+          <span className="text-[10px] text-muted-foreground">
             Всички заявени бланки
           </span>
         </button>
@@ -304,7 +304,7 @@ export function AllSignedDocumentsRegister() {
           <p className="mt-1.5 text-xl font-bold text-zinc-950 dark:text-white">
             {metrics.rate}%
           </p>
-          <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+          <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-muted">
             {/* eslint-disable react/forbid-dom-props */}
             <div
               className="h-full bg-emerald-500 transition-all duration-500"
@@ -481,7 +481,7 @@ export function AllSignedDocumentsRegister() {
                       {/* Document & Version */}
                       <td className="py-2">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-semibold text-zinc-800 dark:text-zinc-200">
+                          <span className="font-semibold text-foreground">
                             {req.documentTitle}
                           </span>
                           <span className="inline-flex rounded-md bg-zinc-100 px-1.5 py-0.5 text-[9px] font-bold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
@@ -514,7 +514,7 @@ export function AllSignedDocumentsRegister() {
                       </td>
 
                       {/* Parent / Signer */}
-                      <td className="py-2 text-zinc-600 dark:text-zinc-400">
+                      <td className="py-2 text-muted-foreground">
                         {req.parentData ? (
                           <div>
                             <div className="font-medium text-zinc-900 text-xs dark:text-zinc-100">

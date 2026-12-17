@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   AlertTriangle,
@@ -140,7 +140,7 @@ function SafetyBox({ safety }: { safety: WorkoutProgram["safetyAudit"] }) {
             : "ПРЕДПАЗНИ МЕРКИ И ОГРАНИЧЕНИЯ ЗА БЕЗОПАСНОСТ"}
         </h4>
       </div>
-      <ul className="space-y-1 text-xs text-zinc-700 dark:text-zinc-300">
+      <ul className="space-y-1 text-xs text-foreground/80">
         {safety.activeRestrictions.map((restriction) => (
           <li key={restriction} className="flex items-start gap-1.5">
             <span className="mt-0.5 text-zinc-400">•</span>
@@ -201,7 +201,7 @@ function WorkoutDayCard({
           <p className="mt-0.5 text-xs text-muted-foreground">{day.focus}</p>
         </div>
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400">
+          <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Clock className="size-3.5" />
             <span>{day.durationMinutes} мин</span>
           </div>
@@ -247,13 +247,13 @@ function WorkoutDayCard({
                 <td className="p-2.5 text-center font-bold text-foreground">
                   {ex.sets}
                 </td>
-                <td className="p-2.5 text-center text-zinc-700 dark:text-zinc-300">
+                <td className="p-2.5 text-center text-foreground/80">
                   {ex.repsOrDuration}
                 </td>
                 <td className="p-2.5 text-center text-zinc-500">
                   {ex.restSec}с
                 </td>
-                <td className="max-w-xs p-2.5 text-[11px] text-zinc-600 dark:text-zinc-400">
+                <td className="max-w-xs p-2.5 text-[11px] text-muted-foreground">
                   {ex.techniqueTip}
                 </td>
               </tr>
@@ -503,7 +503,7 @@ export function AiWorkoutGeneratorModal({
     return (
       <div className="space-y-6">
         <div className="space-y-2">
-          <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+          <Label className="text-xs font-semibold text-foreground/80">
             Основен тренировъчен фокус
           </Label>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -530,7 +530,7 @@ export function AiWorkoutGeneratorModal({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="space-y-1.5">
-            <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+            <Label className="text-xs font-semibold text-foreground/80">
               Начална дата на цикъла
             </Label>
             <Input
@@ -542,7 +542,7 @@ export function AiWorkoutGeneratorModal({
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+            <Label className="text-xs font-semibold text-foreground/80">
               Продължителност
             </Label>
             <Select
@@ -562,7 +562,7 @@ export function AiWorkoutGeneratorModal({
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+            <Label className="text-xs font-semibold text-foreground/80">
               Сесии на седмица
             </Label>
             <Select
@@ -602,14 +602,14 @@ export function AiWorkoutGeneratorModal({
           />
           <Label
             htmlFor="courtAccess"
-            className="cursor-pointer text-xs font-medium text-zinc-800 dark:text-zinc-200"
+            className="cursor-pointer text-xs font-medium text-foreground"
           >
             Включи упражнения с ракета на корт (специфични бадминтон дрилове)
           </Label>
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+          <Label className="text-xs font-semibold text-foreground/80">
             Специфични бележки от треньора (опционално)
           </Label>
           <Textarea
@@ -718,7 +718,7 @@ export function AiWorkoutGeneratorModal({
             <HeartPulse className="size-4 text-rose-500" />
             <span>Възстановяване & Recovery Zone</span>
           </div>
-          <ul className="space-y-1 text-xs text-zinc-600 dark:text-zinc-400">
+          <ul className="space-y-1 text-xs text-muted-foreground">
             {currentProgram.recoveryRecommendations.map((rec) => (
               <li key={rec} className="flex items-start gap-2">
                 <span className="text-blue-500">•</span>

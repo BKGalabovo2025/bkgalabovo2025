@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { format } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -155,7 +155,7 @@ export function SharedSalesHistory({
                         sale.items.map((item, idx) => (
                           <span
                             key={idx}
-                            className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
+                            className="text-sm font-medium text-foreground/80"
                           >
                             {item.name || "Услуга"}{" "}
                             {item.quantity > 1 ? (
@@ -172,7 +172,7 @@ export function SharedSalesHistory({
                   </TableCell>
                   {showPaymentMethod && (
                     <TableCell className="py-4">
-                      <span className="text-sm font-light text-zinc-600 dark:text-zinc-400">
+                      <span className="text-sm font-light text-muted-foreground">
                         {sale.paymentMethod === "Cash"
                           ? "В брой"
                           : sale.paymentMethod || "В брой"}
@@ -264,7 +264,7 @@ export function SharedSalesHistory({
           </Table>
         ) : (
           <div className="flex flex-col items-center justify-center px-4 py-20 text-center">
-            <div className="mb-4 flex size-20 items-center justify-center rounded-full bg-zinc-50 dark:bg-zinc-900">
+            <div className="mb-4 flex size-20 items-center justify-center rounded-full bg-muted/50">
               <Receipt className="size-8 text-zinc-400" />
             </div>
             <h3 className="text-lg font-medium text-foreground">
@@ -352,10 +352,7 @@ export function SharedSalesHistory({
             <div className="flex flex-col gap-1">
               {sale.items && sale.items.length > 0 ? (
                 sale.items.map((item, idx) => (
-                  <span
-                    key={idx}
-                    className="text-sm text-zinc-600 dark:text-zinc-400"
-                  >
+                  <span key={idx} className="text-sm text-muted-foreground">
                     {item.name || "Услуга"}{" "}
                     {item.quantity > 1 ? (
                       <strong className="font-semibold text-zinc-900 dark:text-white">
@@ -365,9 +362,7 @@ export function SharedSalesHistory({
                   </span>
                 ))
               ) : (
-                <span className="text-sm text-zinc-600 dark:text-zinc-400">
-                  --
-                </span>
+                <span className="text-sm text-muted-foreground">--</span>
               )}
             </div>
             <div className="mt-2 flex items-center justify-between border-t border-zinc-100 pt-3 dark:border-zinc-800">

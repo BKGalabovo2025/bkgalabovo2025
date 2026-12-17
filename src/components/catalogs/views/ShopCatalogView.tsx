@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Check,
@@ -168,7 +168,7 @@ export function ShopProductCard({
       ) : (
         <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50/70 px-3.5 py-2 dark:border-zinc-800/80 dark:bg-zinc-900/40">
           <div className="flex items-center gap-1.5">
-            <Package className="size-3.5 text-zinc-400 dark:text-zinc-500" />
+            <Package className="size-3.5 text-muted-foreground" />
             <span className="text-[10px] font-bold tracking-wider uppercase text-muted-foreground">
               {product.category || "Артикул"}
             </span>
@@ -189,7 +189,7 @@ export function ShopProductCard({
       <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-4">
         <div className="space-y-1.5">
           {images.length > 0 && (
-            <span className="text-[10px] font-bold tracking-wider uppercase text-zinc-400 dark:text-zinc-500">
+            <span className="text-[10px] font-bold tracking-wider uppercase text-muted-foreground">
               {product.category || "Общи"}
             </span>
           )}

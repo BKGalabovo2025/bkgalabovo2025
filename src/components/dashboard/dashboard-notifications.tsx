@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { AlertCircle, ArrowRight, Bell, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
@@ -30,7 +30,7 @@ export const DashboardNotifications = ({
                 <Bell className="size-3.5" strokeWidth={1.75} />
               </div>
               <div>
-                <h2 className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
+                <h2 className="text-xs font-bold text-foreground">
                   {isRecovery ? "Плащания за процедури" : "Известия и плащания"}
                 </h2>
                 <p className="text-[11px] text-zinc-400">

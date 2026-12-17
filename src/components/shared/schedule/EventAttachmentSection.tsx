@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Eye, Loader2, Paperclip, Trash2, UploadCloud } from "lucide-react";
 import React, { useRef, useState } from "react";
@@ -170,11 +170,11 @@ export const EventAttachmentSection: React.FC<EventAttachmentSectionProps> = ({
                 </>
               ) : (
                 <>
-                  <div className="flex size-9 items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-800">
+                  <div className="flex size-9 items-center justify-center rounded-xl bg-muted">
                     <UploadCloud className="size-5 text-zinc-500" />
                   </div>
                   <div>
-                    <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                    <span className="text-xs font-medium text-foreground/80">
                       Кликнете за качване на наредба или файл
                     </span>
                     <p className="mt-0.5 text-[10px] text-zinc-400">
@@ -189,7 +189,7 @@ export const EventAttachmentSection: React.FC<EventAttachmentSectionProps> = ({
               <div className="space-y-1">
                 <label
                   htmlFor={`${idPrefix}-manual-link-url`}
-                  className="text-[11px] font-medium text-zinc-600 dark:text-zinc-400"
+                  className="text-[11px] font-medium text-muted-foreground"
                 >
                   Линк към документа
                 </label>
@@ -206,7 +206,7 @@ export const EventAttachmentSection: React.FC<EventAttachmentSectionProps> = ({
                 <div className="flex-1 space-y-1">
                   <label
                     htmlFor={`${idPrefix}-manual-link-name`}
-                    className="text-[11px] font-medium text-zinc-600 dark:text-zinc-400"
+                    className="text-[11px] font-medium text-muted-foreground"
                   >
                     Име на документа
                   </label>

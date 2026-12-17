@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Phone } from "lucide-react";
 import { UseFormReturn } from "react-hook-form";
@@ -131,7 +131,7 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
 
         {/* 1. Родител / Настойник */}
         {!isGuestOnly && (
-          <div className="mt-4 border-t border-zinc-100 dark:border-zinc-800 pt-6 sm:col-span-2">
+          <div className="mt-4 border-t border-border/60 pt-6 sm:col-span-2">
             <h4 className="mb-2 text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase sm:text-[11px]">
               Родител / Настойник (за контакт и родителски портал)
             </h4>
@@ -205,7 +205,7 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
 
         {/* 2. Спешен Контакт */}
         {!isGuestOnly && (
-          <div className="mt-2 border-t border-zinc-100 dark:border-zinc-800 pt-6 sm:col-span-2">
+          <div className="mt-2 border-t border-border/60 pt-6 sm:col-span-2">
             <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h4 className="text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase sm:text-[11px]">

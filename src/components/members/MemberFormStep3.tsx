@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { FileText } from "lucide-react";
 import { UseFormReturn } from "react-hook-form";
@@ -110,7 +110,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
                       <SelectTrigger className="h-11 rounded-xl border-zinc-100 bg-zinc-50/50 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-zinc-900">
                         <SelectValue placeholder="Избери ниво" />
                       </SelectTrigger>
-                      <SelectContent className="rounded-xl border-zinc-100 dark:border-zinc-800">
+                      <SelectContent className="rounded-xl border-border/60">
                         <SelectItem value="beginner">Начално</SelectItem>
                         <SelectItem value="intermediate">Средно</SelectItem>
                         <SelectItem value="advanced">Напреднало</SelectItem>
@@ -148,7 +148,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
                   <SelectTrigger className="h-11 rounded-xl border-zinc-100 bg-zinc-50/50 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-zinc-900">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="rounded-xl border-zinc-100 dark:border-zinc-800">
+                  <SelectContent className="rounded-xl border-border/60">
                     <SelectItem value="active">Активен</SelectItem>
                     <SelectItem value="inactive">Неактивен</SelectItem>
                   </SelectContent>
@@ -167,10 +167,10 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
             const isNationalTeamAthlete = form.watch("isNationalTeamAthlete");
             const enteredSportsSchool = form.watch("enteredSportsSchool");
             return (
-              <div className="mt-2 space-y-5 border-t border-zinc-100 dark:border-zinc-800 pt-6 sm:col-span-2">
+              <div className="mt-2 space-y-5 border-t border-border/60 pt-6 sm:col-span-2">
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-6">
                   <div
-                    className="flex cursor-pointer flex-row items-start space-y-0 space-x-3 rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/30 dark:bg-zinc-900/30 p-4 sm:p-5"
+                    className="flex cursor-pointer flex-row items-start space-y-0 space-x-3 rounded-2xl border border-border/60 bg-zinc-50/30 dark:bg-zinc-900/30 p-4 sm:p-5"
                     role="button"
                     tabIndex={0}
                     onKeyDown={handleKeyboardClick}
@@ -196,7 +196,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
                     </div>
                   </div>
                   <div
-                    className="flex cursor-pointer flex-row items-start space-y-0 space-x-3 rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/30 dark:bg-zinc-900/30 p-4 sm:p-5"
+                    className="flex cursor-pointer flex-row items-start space-y-0 space-x-3 rounded-2xl border border-border/60 bg-zinc-50/30 dark:bg-zinc-900/30 p-4 sm:p-5"
                     role="button"
                     tabIndex={0}
                     onKeyDown={handleKeyboardClick}
@@ -222,7 +222,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
                     </div>
                   </div>
                   <div
-                    className="flex cursor-pointer flex-row items-start space-y-0 space-x-3 rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/30 dark:bg-zinc-900/30 p-4 sm:p-5"
+                    className="flex cursor-pointer flex-row items-start space-y-0 space-x-3 rounded-2xl border border-border/60 bg-zinc-50/30 dark:bg-zinc-900/30 p-4 sm:p-5"
                     role="button"
                     tabIndex={0}
                     onKeyDown={handleKeyboardClick}
@@ -246,7 +246,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
 
                 {/* ММС Показатели */}
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
-                  <div className="space-y-3 rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/30 dark:bg-zinc-900/30 p-4 sm:p-5">
+                  <div className="space-y-3 rounded-2xl border border-border/60 bg-zinc-50/30 dark:bg-zinc-900/30 p-4 sm:p-5">
                     <div
                       className="flex cursor-pointer flex-row items-start space-y-0 space-x-3"
                       role="button"
@@ -293,7 +293,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
                     )}
                   </div>
 
-                  <div className="space-y-3 rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/30 dark:bg-zinc-900/30 p-4 sm:p-5">
+                  <div className="space-y-3 rounded-2xl border border-border/60 bg-zinc-50/30 dark:bg-zinc-900/30 p-4 sm:p-5">
                     <div
                       className="flex cursor-pointer flex-row items-start space-y-0 space-x-3"
                       role="button"
@@ -345,7 +345,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
           })()}
 
         {(isRecoveryMember || isClubMember) && (
-          <div className="mt-2 grid grid-cols-1 gap-5 border-t border-zinc-100 dark:border-zinc-800 pt-6 sm:col-span-2 sm:grid-cols-2 sm:gap-6">
+          <div className="mt-2 grid grid-cols-1 gap-5 border-t border-border/60 pt-6 sm:col-span-2 sm:grid-cols-2 sm:gap-6">
             <FormField
               name="healthConditionNotes"
               control={form.control}
@@ -381,7 +381,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
                       {...field}
                       value={field.value || ""}
                       rows={4}
-                      className="resize-none rounded-2xl border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50 p-4 text-sm font-light focus:bg-white dark:focus:bg-zinc-900 focus:ring-0"
+                      className="resize-none rounded-2xl border-border/60 bg-zinc-50/50 dark:bg-zinc-900/50 p-4 text-sm font-light focus:bg-white dark:focus:bg-zinc-900 focus:ring-0"
                     />
                   </FormControl>
                   <FormDescription className="ml-1 text-[10px] font-light tracking-wider text-zinc-400 uppercase">

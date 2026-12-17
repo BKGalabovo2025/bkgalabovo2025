@@ -1,4 +1,4 @@
-﻿/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 
 "use client";
 
@@ -108,9 +108,7 @@ export function BirthdayReminder() {
             <Gift className="size-3.5" strokeWidth={1.75} />
           </div>
           <div>
-            <h2 className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
-              Рождени дни
-            </h2>
+            <h2 className="text-xs font-bold text-foreground">Рождени дни</h2>
             <p className="text-[10px] text-zinc-400">Клубен календар</p>
           </div>
         </div>
@@ -132,7 +130,7 @@ export function BirthdayReminder() {
                 <Gift className="size-4" strokeWidth={1.75} />
               </div>
               <div>
-                <h2 className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
+                <h2 className="text-xs font-bold text-foreground">
                   Рождени дни
                 </h2>
                 <p className="text-[11px] text-zinc-400">Клубен календар</p>
@@ -156,7 +154,7 @@ export function BirthdayReminder() {
                   {nextClosest ? (
                     <span>
                       Следващ:{" "}
-                      <strong className="font-semibold text-zinc-800 dark:text-zinc-200">
+                      <strong className="font-semibold text-foreground">
                         {nextClosest.member.firstName}{" "}
                         {nextClosest.member.lastName}
                       </strong>{" "}

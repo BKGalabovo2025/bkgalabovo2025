@@ -1453,12 +1453,12 @@ export function CreateBusinessTripDialog({
                     </div>
                     <div className="col-span-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-zinc-200/80 bg-zinc-50/70 p-2.5 dark:border-zinc-800 dark:bg-zinc-900/50">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="flex items-center gap-1 text-[11px] font-semibold text-zinc-600 dark:text-zinc-400">
+                        <span className="flex items-center gap-1 text-[11px] font-semibold text-muted-foreground">
                           <Car className="size-3.5 text-blue-600 dark:text-blue-400" />
                           Запазени МПС:
                         </span>
                         {vehiclePresets.length === 0 ? (
-                          <span className="text-[11px] text-zinc-400 dark:text-zinc-500">
+                          <span className="text-[11px] text-muted-foreground">
                             Няма запазени шаблони
                           </span>
                         ) : (
@@ -1832,7 +1832,7 @@ export function CreateBusinessTripDialog({
                             className="space-y-3 rounded-xl border border-zinc-200 bg-zinc-50/60 p-3 dark:border-zinc-800 dark:bg-zinc-900/50"
                           >
                             <div className="flex items-center justify-between">
-                              <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
+                              <span className="text-xs font-bold text-foreground">
                                 Автомобил {avIndex + 2}
                               </span>
                               <Button

@@ -110,7 +110,7 @@ export const ReservationStep3Details = () => {
                       }}
                       className="flex w-full items-center justify-between px-4 py-3 text-left text-xs transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-900"
                     >
-                      <span className="font-bold text-zinc-800 dark:text-zinc-200">
+                      <span className="font-bold text-foreground">
                         {m.name}
                       </span>
                       <span className="text-[10px] text-zinc-400">
@@ -272,7 +272,7 @@ export const ReservationStep3Details = () => {
                             }}
                             className="flex w-full items-center justify-between px-4 py-3 text-left text-xs transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-900"
                           >
-                            <span className="font-bold text-zinc-800 dark:text-zinc-200">
+                            <span className="font-bold text-foreground">
                               {m.name}
                             </span>
                             <span className="text-[10px] text-zinc-400">

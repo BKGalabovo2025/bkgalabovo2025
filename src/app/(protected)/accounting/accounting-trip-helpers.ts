@@ -226,10 +226,13 @@ export function getTripReadiness(
 ): TripReadiness {
   const hasOrder = Boolean(trip.orderNumber);
   const expensesCount = tripExps.length;
+  const requiresAccomInvoice =
+    trip.expensesCoverage === "sleep_only" ||
+    trip.expensesCoverage === "food_and_sleep";
   const hasExpenses =
     expensesCount > 0 ||
-    trip.transportType === "free" ||
-    trip.expensesCoverage === "food_only";
+    (!requiresAccomInvoice &&
+      (trip.transportType === "free" || trip.expensesCoverage === "food_only"));
 
   const participants = (trip.participantsIds || []).filter(
     (id) => !membersDict?.[id]?.isCoach

@@ -737,7 +737,7 @@ export function CertificateDocumentPreview({
                   className={`text-xs font-bold ${
                     isAiBackground && isLightText
                       ? "text-amber-200"
-                      : "text-zinc-600 dark:text-zinc-400"
+                      : "text-muted-foreground"
                   }`}
                 >
                   {recipientInstitution}
@@ -946,7 +946,7 @@ export function CertificateDocumentPreview({
                       className={`font-mono text-[9px] font-bold sm:text-[10px] ${
                         isAiBackground && isLightText
                           ? "text-amber-300"
-                          : "text-zinc-700 dark:text-zinc-300"
+                          : "text-foreground/80"
                       }`}
                     >
                       {verifyDomain}
@@ -980,7 +980,7 @@ export function CertificateDocumentPreview({
                         className={`font-serif text-xs font-semibold italic ${
                           isAiBackground && isLightText
                             ? "text-white"
-                            : "text-zinc-700 dark:text-zinc-300"
+                            : "text-foreground/80"
                         }`}
                       >
                         {visualConfig.coSignatoryName}
@@ -1009,7 +1009,7 @@ export function CertificateDocumentPreview({
                       className={`font-serif text-xs font-semibold italic sm:text-sm ${
                         isAiBackground && isLightText
                           ? "text-white"
-                          : "text-zinc-700 dark:text-zinc-300"
+                          : "text-foreground/80"
                       }`}
                     >
                       {visualConfig.signatoryName || "Димитър Иванов"}
@@ -1042,7 +1042,7 @@ export function CertificateDocumentPreview({
                   className={`mt-1.5 flex flex-col items-center gap-1 border-t pt-1.5 ${
                     isAiBackground && isLightText
                       ? "border-white/15"
-                      : "border-zinc-100 dark:border-zinc-800/60"
+                      : "border-border/60/60"
                   }`}
                 >
                   <span
@@ -1106,7 +1106,7 @@ export function CertificateDocumentPreview({
                       className={`font-serif text-xs font-semibold italic ${
                         isAiBackground && isLightText
                           ? "text-white"
-                          : "text-zinc-700 dark:text-zinc-300"
+                          : "text-foreground/80"
                       }`}
                     >
                       {visualConfig.coSignatoryName}
@@ -1137,7 +1137,7 @@ export function CertificateDocumentPreview({
                     className={`font-serif text-xs font-semibold italic sm:text-sm ${
                       isAiBackground && isLightText
                         ? "text-white"
-                        : "text-zinc-700 dark:text-zinc-300"
+                        : "text-foreground/80"
                     }`}
                   >
                     {visualConfig.signatoryName || "Димитър Иванов"}

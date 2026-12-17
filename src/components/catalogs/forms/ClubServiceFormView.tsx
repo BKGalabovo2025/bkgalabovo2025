@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { ArrowLeft, Loader2, Wrench } from "lucide-react";
 import Link from "next/link";
@@ -258,7 +258,7 @@ export function ClubServiceFormView({
             </div>
           </div>
 
-          <div className="mt-8 flex items-center justify-end gap-3 pt-4 border-t border-zinc-100 dark:border-zinc-800">
+          <div className="mt-8 flex items-center justify-end gap-3 pt-4 border-t border-border/60">
             <Button
               type="button"
               variant="outline"

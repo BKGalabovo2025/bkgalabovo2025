@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Loader2, Mail, Send, Sparkles } from "lucide-react";
 import React, { useCallback, useEffect, useRef, useState } from "react";
@@ -221,10 +221,8 @@ export function IndividualParentEmailDialog({
             </div>
             <DialogDescription className="text-xs text-muted-foreground mt-1">
               Изпращане на официален клубен имейл до{" "}
-              <strong className="text-zinc-800 dark:text-zinc-200">
-                {parent.name}
-              </strong>{" "}
-              ({parent.email || "липсва имейл"})
+              <strong className="text-foreground">{parent.name}</strong> (
+              {parent.email || "липсва имейл"})
             </DialogDescription>
           </DialogHeader>
 
@@ -240,7 +238,7 @@ export function IndividualParentEmailDialog({
             {/* Child selector if parent has linked children */}
             {childrenList.length > 0 && (
               <div className="space-y-1.5">
-                <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                <Label className="text-xs font-bold text-foreground/80">
                   Относно състезател / дете:
                 </Label>
                 <Select
@@ -264,7 +262,7 @@ export function IndividualParentEmailDialog({
             {/* Template selector */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-300 flex items-center gap-1">
+                <Label className="text-xs font-bold text-foreground/80 flex items-center gap-1">
                   <Sparkles size={12} className="text-amber-500" />
                   <span>Готов шаблон за съобщение:</span>
                 </Label>
@@ -290,7 +288,7 @@ export function IndividualParentEmailDialog({
             <div className="space-y-1.5">
               <Label
                 htmlFor="parent-email-subject"
-                className="text-xs font-bold text-zinc-700 dark:text-zinc-300"
+                className="text-xs font-bold text-foreground/80"
               >
                 Тема на имейла:
               </Label>
@@ -309,7 +307,7 @@ export function IndividualParentEmailDialog({
               <div className="flex items-center justify-between">
                 <Label
                   htmlFor="parent-email-body"
-                  className="text-xs font-bold text-zinc-700 dark:text-zinc-300"
+                  className="text-xs font-bold text-foreground/80"
                 >
                   Съдържание на съобщението:
                 </Label>

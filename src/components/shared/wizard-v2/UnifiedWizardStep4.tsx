@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 /**
  * Shared WizardStep4 (Review and Receipt) component used by both RecoveryWizard and TrainingWizard.
@@ -188,7 +188,7 @@ export const UnifiedWizardStep4 = () => {
                           </span>
                         )}
                     </td>
-                    <td className="p-1.5 text-right font-bold text-zinc-800 dark:text-zinc-200">
+                    <td className="p-1.5 text-right font-bold text-foreground">
                       {formatPrice(totalAmount)}
                     </td>
                   </tr>

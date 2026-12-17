@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import ExcelJS from "exceljs";
 import {
@@ -813,7 +813,7 @@ export default function StandingsReport({
                       </Badge>
                     </td>
                     <td className="px-3.5 py-2.5">
-                      <span className="font-medium text-zinc-800 dark:text-zinc-200">
+                      <span className="font-medium text-foreground">
                         {STANDINGS_DISCIPLINE_LABELS[row.discipline]}
                       </span>
                       {row.disciplineLabel && (
@@ -838,7 +838,7 @@ export default function StandingsReport({
                         {row.place}
                       </Badge>
                     </td>
-                    <td className="px-3.5 py-2.5 text-center text-xs text-zinc-600 dark:text-zinc-400">
+                    <td className="px-3.5 py-2.5 text-center text-xs text-muted-foreground">
                       <Input
                         key={`${row.id}_${row.competitionCount || ""}`}
                         defaultValue={row.competitionCount || ""}
@@ -872,7 +872,7 @@ export default function StandingsReport({
                       />
                     </td>
                     <td className="px-3.5 py-2.5">
-                      <div className="font-medium text-zinc-800 dark:text-zinc-200">
+                      <div className="font-medium text-foreground">
                         {row.tournamentTitle}
                       </div>
                       <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500">

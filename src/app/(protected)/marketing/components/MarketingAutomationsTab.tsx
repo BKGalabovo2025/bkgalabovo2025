@@ -41,7 +41,7 @@ export function MarketingAutomationsTab({ rules, onToggleRule }: Props) {
               Автоматизирани съобщения & Тригери
             </h2>
           </div>
-          <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
+          <p className="text-[11px] text-muted-foreground">
             Системата автоматично изпраща известия, напомняния и клубни анкети
             при настъпване на събития
           </p>

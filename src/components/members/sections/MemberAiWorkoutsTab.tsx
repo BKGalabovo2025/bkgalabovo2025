@@ -1,4 +1,4 @@
-﻿/* eslint-disable react/forbid-dom-props */
+/* eslint-disable react/forbid-dom-props */
 "use client";
 
 import {
@@ -246,7 +246,7 @@ function DayDetailCard({
             ) : (
               <Badge
                 variant="outline"
-                className="border-zinc-300 text-[10px] text-zinc-600 dark:text-zinc-400"
+                className="border-zinc-300 text-[10px] text-muted-foreground"
               >
                 ⏳ Предстояща
               </Badge>
@@ -255,7 +255,7 @@ function DayDetailCard({
           <p className="mt-1 text-xs text-muted-foreground">{day.focus}</p>
         </div>
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400">
+          <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Clock className="size-3.5" />
             <span>{day.durationMinutes} мин</span>
           </div>
@@ -266,7 +266,7 @@ function DayDetailCard({
               variant="outline"
               disabled={saving}
               onClick={() => handleToggleDayCompleted(false)}
-              className="h-7.5 rounded-xl border-zinc-300 text-xs text-zinc-600 hover:bg-zinc-100 dark:hover:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300"
+              className="h-7.5 rounded-xl border-zinc-300 text-xs text-zinc-600 hover:bg-muted dark:border-zinc-700 dark:text-zinc-300"
             >
               <RotateCcw className="mr-1 size-3" /> Върни
             </Button>
@@ -806,7 +806,7 @@ export function MemberAiWorkoutsTab({
                     <ShieldCheck className="size-4 text-emerald-600 dark:text-emerald-400" />
                     <span>Инструкции за безопасност и ограничения:</span>
                   </div>
-                  <ul className="space-y-1 text-zinc-600 dark:text-zinc-400">
+                  <ul className="space-y-1 text-muted-foreground">
                     {viewingProgram.safetyAudit.activeRestrictions.map(
                       (r, i) => (
                         <li key={i}>• {r}</li>
@@ -921,7 +921,7 @@ export function MemberAiWorkoutsTab({
                     <HeartPulse className="size-4 text-rose-500" />
                     <span>Препоръки за възстановяване:</span>
                   </div>
-                  <ul className="space-y-1 text-xs text-zinc-600 dark:text-zinc-400">
+                  <ul className="space-y-1 text-xs text-muted-foreground">
                     {viewingProgram.recoveryRecommendations.map((rec, i) => (
                       <li key={i}>• {rec}</li>
                     ))}

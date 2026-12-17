@@ -1,4 +1,4 @@
-﻿import { Plus, Trash2, Users } from "lucide-react";
+import { Plus, Trash2, Users } from "lucide-react";
 
 import { CoachPhotosManager } from "@/app/(protected)/settings/components/CoachPhotosManager";
 import { BentoCard } from "@/components/ui/bento-card";
@@ -85,7 +85,7 @@ export function TeamTab() {
                 <div>
                   <Label
                     htmlFor={`team-bkg-${index}-name`}
-                    className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400"
+                    className="mb-1.5 block text-xs font-medium text-muted-foreground"
                   >
                     Име и Фамилия
                   </Label>
@@ -107,7 +107,7 @@ export function TeamTab() {
                 <div>
                   <Label
                     htmlFor={`team-bkg-${index}-role`}
-                    className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400"
+                    className="mb-1.5 block text-xs font-medium text-muted-foreground"
                   >
                     Роля/Позиция
                   </Label>
@@ -139,7 +139,7 @@ export function TeamTab() {
                 <div className="md:col-span-2">
                   <Label
                     htmlFor={`team-bkg-${index}-bio`}
-                    className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400"
+                    className="mb-1.5 block text-xs font-medium text-muted-foreground"
                   >
                     Кратко Био
                   </Label>
@@ -235,7 +235,7 @@ export function TeamTab() {
                 <div>
                   <Label
                     htmlFor={`team-rz-${index}-name`}
-                    className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400"
+                    className="mb-1.5 block text-xs font-medium text-muted-foreground"
                   >
                     Име и Фамилия
                   </Label>
@@ -257,7 +257,7 @@ export function TeamTab() {
                 <div>
                   <Label
                     htmlFor={`team-rz-${index}-role`}
-                    className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400"
+                    className="mb-1.5 block text-xs font-medium text-muted-foreground"
                   >
                     Роля/Позиция
                   </Label>
@@ -289,7 +289,7 @@ export function TeamTab() {
                 <div className="md:col-span-2">
                   <Label
                     htmlFor={`team-rz-${index}-bio`}
-                    className="mb-1.5 block text-xs font-medium text-zinc-600 dark:text-zinc-400"
+                    className="mb-1.5 block text-xs font-medium text-muted-foreground"
                   >
                     Кратко Био
                   </Label>

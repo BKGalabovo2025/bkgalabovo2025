@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { format } from "date-fns";
 import {
@@ -269,7 +269,7 @@ export function TripProtocolDialog({
         <div className="space-y-6 pt-2">
           {/* Секция 1: Реквизити на заседанието */}
           <div className="rounded-lg border bg-slate-50/50 p-4 dark:bg-slate-900/40">
-            <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-200">
+            <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-foreground">
               <Calendar className="size-4 text-indigo-600 dark:text-indigo-400" />
               1. Реквизити и място на провеждане
             </h3>
@@ -344,7 +344,7 @@ export function TripProtocolDialog({
 
           {/* Секция 2: Членове и ръководство на заседанието */}
           <div className="rounded-lg border bg-slate-50/50 p-4 dark:bg-slate-900/40">
-            <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-200">
+            <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-foreground">
               <Users className="size-4 text-indigo-600 dark:text-indigo-400" />
               2. Състав: Председател на заседанието, Протоколчик и Членове на УС
             </h3>
@@ -409,7 +409,7 @@ export function TripProtocolDialog({
               <div className="flex items-center gap-2">
                 <Label
                   htmlFor="proto-text"
-                  className="text-sm font-semibold text-slate-800 dark:text-slate-200"
+                  className="text-sm font-semibold text-foreground"
                 >
                   3. Пълен текст на Протокола (дневен ред, разисквания,
                   гласуване, решения)
@@ -455,7 +455,7 @@ export function TripProtocolDialog({
               />
               <Label
                 htmlFor="auto-sync-text"
-                className="cursor-pointer text-xs font-medium text-slate-700 dark:text-slate-300"
+                className="cursor-pointer text-xs font-medium text-foreground/80"
               >
                 Автоматично актуализирай текста при промяна на горните полета
                 (Дата, Час, Място, Членове)

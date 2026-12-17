@@ -162,7 +162,7 @@ export function ParentPortalKpiRow() {
               </div>
             </div>
 
-            <div className="mt-3 pt-2 border-t border-zinc-100 dark:border-zinc-800 text-[10px] font-semibold text-blue-600 group-hover:underline dark:text-blue-400">
+            <div className="mt-3 pt-2 border-t border-border/60 text-[10px] font-semibold text-blue-600 group-hover:underline dark:text-blue-400">
               Виж тренировъчния график →
             </div>
           </div>
@@ -198,7 +198,7 @@ export function ParentPortalKpiRow() {
                 </div>
 
                 {/* Progress bar */}
-                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted">
                   <div
                     className={cn(
                       "h-full rounded-full bg-emerald-500 transition-all duration-500",
@@ -216,7 +216,7 @@ export function ParentPortalKpiRow() {
               </div>
             </div>
 
-            <div className="mt-3 pt-2 border-t border-zinc-100 dark:border-zinc-800 text-[10px] font-semibold text-blue-600 group-hover:underline dark:text-blue-400">
+            <div className="mt-3 pt-2 border-t border-border/60 text-[10px] font-semibold text-blue-600 group-hover:underline dark:text-blue-400">
               Пълен месечен календар →
             </div>
           </div>
@@ -284,7 +284,7 @@ export function ParentPortalKpiRow() {
             </div>
           </div>
 
-          <div className="mt-3 pt-2 border-t border-zinc-100 dark:border-zinc-800 text-[10px] font-semibold text-blue-600 group-hover:underline dark:text-blue-400">
+          <div className="mt-3 pt-2 border-t border-border/60 text-[10px] font-semibold text-blue-600 group-hover:underline dark:text-blue-400">
             Финансова история и бележки →
           </div>
         </div>
@@ -324,7 +324,7 @@ export function ParentPortalKpiRow() {
                 <span className="flex items-center gap-1">
                   <HeartPulse size={12} className="text-rose-500" />
                   Медицинско:{" "}
-                  <strong className="text-zinc-700 dark:text-zinc-300">
+                  <strong className="text-foreground/80">
                     {documentsData?.medicalCertificate?.hasCertificate &&
                     !documentsData?.medicalCertificate?.isExpired
                       ? "Валидно"
@@ -335,7 +335,7 @@ export function ParentPortalKpiRow() {
             </div>
           </div>
 
-          <div className="mt-3 pt-2 border-t border-zinc-100 dark:border-zinc-800 text-[10px] font-semibold text-blue-600 group-hover:underline dark:text-blue-400">
+          <div className="mt-3 pt-2 border-t border-border/60 text-[10px] font-semibold text-blue-600 group-hover:underline dark:text-blue-400">
             Управление на документи →
           </div>
         </div>

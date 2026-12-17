@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   AlertCircle,
@@ -180,7 +180,7 @@ export function FundamentalMapCard({
                       {ev.chapterNumber}. {ev.shortTitle}
                     </span>
                     {ev.scorePercent !== null && (
-                      <span className="text-[11px] font-bold text-zinc-700 dark:text-zinc-300">
+                      <span className="text-[11px] font-bold text-foreground/80">
                         {ev.scorePercent}%
                       </span>
                     )}

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { CheckCircle2, Loader2, Target } from "lucide-react";
 import React, { useState } from "react";
@@ -113,14 +113,14 @@ export function QuickTestModal({
           <DialogTitle className="mt-1 text-base font-bold text-zinc-950 dark:text-white">
             {memberName} — {testDef.name}
           </DialogTitle>
-          <DialogDescription className="text-xs text-zinc-600 dark:text-zinc-400">
+          <DialogDescription className="text-xs text-muted-foreground">
             {testDef.description}
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSave} className="space-y-4">
           <div className="rounded-xl border border-zinc-200/80 bg-zinc-50 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-900/60">
-            <p className="font-semibold text-zinc-800 dark:text-zinc-200">
+            <p className="font-semibold text-foreground">
               Оценяване: {testDef.scoring}
             </p>
             {testDef.maxScore && (

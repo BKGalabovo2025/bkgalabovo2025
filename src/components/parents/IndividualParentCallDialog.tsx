@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Check, Copy, Loader2, Phone, PhoneCall } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
@@ -143,9 +143,7 @@ export function IndividualParentCallDialog({
             </div>
             <DialogDescription className="text-xs text-muted-foreground mt-1">
               Индивидуален лог за разговор с{" "}
-              <strong className="text-zinc-800 dark:text-zinc-200">
-                {parent.name}
-              </strong>
+              <strong className="text-foreground">{parent.name}</strong>
             </DialogDescription>
           </DialogHeader>
 
@@ -191,7 +189,7 @@ export function IndividualParentCallDialog({
             {/* Child selector if parent has linked children */}
             {childrenList.length > 0 && (
               <div className="space-y-1.5">
-                <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                <Label className="text-xs font-bold text-foreground/80">
                   Относно състезател / дете:
                 </Label>
                 <Select
@@ -217,7 +215,7 @@ export function IndividualParentCallDialog({
 
             {/* Outcome selector */}
             <div className="space-y-1.5">
-              <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+              <Label className="text-xs font-bold text-foreground/80">
                 Резултат от обаждането:
               </Label>
               <Select value={outcome} onValueChange={setOutcome}>
@@ -236,7 +234,7 @@ export function IndividualParentCallDialog({
 
             {/* Notes */}
             <div className="space-y-1.5">
-              <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+              <Label className="text-xs font-bold text-foreground/80">
                 Детайлни бележки от разговора:
               </Label>
               <Textarea

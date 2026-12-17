@@ -244,3 +244,72 @@ _(Всички критични дефекти от ОДИТ 1–4 са потв
   1. Качване на готовите локални поправки в `origin/main` и Vercel (`A5-003`);
   2. Изпълнение на `A5-001` (`ensureAdminWithSite` в `annual-report.ts`, `feedback.ts`, `families.ts`).
 - **Остатъчни рискове и препоръки за следващия цикъл:** Изпълнение на `npm audit` в среда с мрежов достъп, проверка на генерирания Service Worker (`public/sw.js`) след `npm run build`, реален тест на физически iOS/Android устройства (особено за подписи и `AudioContext` в Shadow Training) и изолиран DR restore тест.
+
+---
+
+## 8. ПЕРИОДИЧЕН ОДИТЕН ЦИКЪЛ `b143dc6a` (ОДИТ 1–5 | `2026-12-17T19:00+02:00`)
+
+- **Branch / Commit:** `main` (`b143dc6a`, синхронизиран с `origin/main`)
+- **Работно дърво при старта:** Чисто (`git status -s` без промени; без редакции на код, БД или конфигурации по време на одита).
+- **Промени след цикъл `072b62dc`:**
+  - Изпълнени и качени в `origin/main` задачите `A4-RBAC-004`, `A4-SEC-006`, `A4-PWA-002`, `A4-AI-001`, `A4-TST-002`, `A5-001`, `A5-002`, `A5-003`, `A5-004`, `A5-005` и частична миграция по `A4-DESIGN-002`.
+  - Поправка на `GET /api/upload` (`271c8857`) за коректно разширение и ASCII fallback в `Content-Disposition`.
+  - Подобрение в `src/lib/actions/subsidies.ts` (`caf1d659`) за показване на точния номер и име при дублирана командировка.
+  - Унифициране на текста **„еднодневно пътуване“**, разнообразни официални формулировки за т. 2 от доклада (`3bbd8ef7`) и нова опция **`sleep_only` („Само нощувки“)** в командировките (`b143dc6a`).
+
+### 8.1. Реално изпълнени проверки (`b143dc6a`)
+
+- `npm run typecheck` (`tsc --noEmit`) — **0 грешки**.
+- `npm run lint` (`eslint . --cache`) — **0 грешки**.
+- `npm run check:circular` (`madge --circular --extensions ts,tsx src`) — **1,218 файла, 0 циклични зависимости**.
+- `npm run knip` — **0 неизползвани файла/експорти**.
+- `npm test` (`vitest run`) — **115 тестови файла / 782 теста преминаха успешно** (`240.23s`).
+- `lighthouse:gate` (изпълнен при push на `b143dc6a`) — **100/100** на всички 4 маршрута.
+- Статично измерване на дизайн токените: `zinc-*` в **449** файла (0 в `src/components/mms/`), `slate-*` в **58** файла, `gray-*` в **5** файла.
+- **Непроверимо (`NOT VERIFIED`):** `npm audit` (офлайн sandbox 403 Forbidden), физически iOS/Android устройства, production `public/sw.js` и изолиран DR restore тест.
+
+### 8.2. Нови констатации (`b143dc6a`)
+
+#### `A5-006` — Липсващи unit тестове за новата опция `"sleep_only"` („Само нощувки“) и 5-те варианта на т. 2 в доклада
+
+- **Категория:** ОДИТ 1 (`QA & Test Coverage`) / ОДИТ 3 (`4.17`) / ОДИТ 5 (`7.12`)
+- **Статус:** `CONFIRMED ISSUE`
+- **Къде се намира:** `src/__tests__/business-trip-calc.test.ts`; `src/lib/business-trip-calc.ts`; `src/lib/business-trip-protocol.ts`; `src/lib/business-trip-report.ts`.
+- **Доказателство:** `Select-String -Path "src/__tests__/business-trip-calc.test.ts" -Pattern "sleep_only"` върна 0 съвпадения.
+- **Критичност:** Средно
+- **Засегнати модули:** Счетоводство / Командировки (тестов пакет).
+- **Бизнес последствия:** Риск от регресия при бъдещи промени в `calculateTripStatementTotals`, `generateDefaultProtocolText` или `checkTripCompleteness` за `"sleep_only"`.
+- **Препоръчано решение:** Добавяне на unit тестове в `src/__tests__/business-trip-calc.test.ts` за `"sleep_only"` (0 € дневни и пътни, начислени нощувки, текст в протокола и `needsAccom: true`) и за `buildResultsSectionText`.
+- **Необходими тестове:** `npx vitest run src/__tests__/business-trip-calc.test.ts`.
+- **Връзка с предишни одити:** Нов (`b143dc6a`).
+
+#### `A5-007` — `getTripReadiness` отчита командировка със `"sleep_only"` и безплатен транспорт като готова с разходи без хотелска фактура
+
+- **Категория:** ОДИТ 2 (`2.2` Статуси) / ОДИТ 4 (`4.14` UI-to-Backend) / ОДИТ 5 (`7.6`)
+- **Статус:** `POTENTIAL RISK`
+- **Къде се намира:** `src/app/(protected)/accounting/accounting-trip-helpers.ts:229-232`.
+- **Доказателство:** `const hasExpenses = expensesCount > 0 || trip.transportType === "free" || trip.expensesCoverage === "food_only";` — при `sleep_only` + `transportType === "free"` условието `trip.transportType === "free"` връща `true`, макар че при `sleep_only` се очаква хотелска фактура (за разлика от `checkTripCompleteness` в `business-trip-checklist.ts:424-426`, където `needsAccom` е `true`).
+- **Критичност:** Ниско
+- **Засегнати модули:** Счетоводство (индикатор готовност в списъка с командировки).
+- **Бизнес последствия:** Индикаторът в таблицата може да покаже готовност преди прикачването на фактурата за нощувки.
+- **Препоръчано решение:** Уточняване на `hasExpenses` в `accounting-trip-helpers.ts:229-232`: `expensesCount > 0 || ((trip.transportType === "free" || trip.expensesCoverage === "food_only") && trip.expensesCoverage !== "sleep_only" && trip.expensesCoverage !== "food_and_sleep")`.
+- **Необходими тестове:** Unit тест в `accounting-sections.test.ts` + `npm run typecheck`.
+- **Връзка с предишни одити:** Нов (`b143dc6a`).
+
+### 8.3. Актуален Backlog (цикъл `b143dc6a` — 3 отворени задачи)
+
+| Етап       | Приоритет | Брой  | Задачи                                                    |
+| :--------- | :-------- | :---: | :-------------------------------------------------------- |
+| **ЕТАП 1** | Критично  | **0** | _(няма)_                                                  |
+| **ЕТАП 2** | Високо    | **0** | _(всички предходни високи задачи са отстранени и качени)_ |
+| **ЕТАП 3** | Средно    | **1** | `A5-006`                                                  |
+| **ЕТАП 4** | Ниско     | **2** | `A5-007`, `A4-DESIGN-002`                                 |
+| **ОБЩО**   |           | **3** |                                                           |
+
+- [x] **`A5-006`** **Добавяне на unit тестове за `"sleep_only"` и `buildResultsSectionText` в `src/__tests__/business-trip-calc.test.ts`** — _Тестове:_ `npx vitest run src/__tests__/business-trip-calc.test.ts` (49/49 теста преминават).
+- [x] **`A5-007`** **Уточняване на `hasExpenses` в `src/app/(protected)/accounting/accounting-trip-helpers.ts:229-232` при `sleep_only` / `food_and_sleep`** — _Тестове:_ `npm run typecheck`, `business-trip-calc.test.ts`.
+- [ ] **`A4-DESIGN-002`** `[DESIGN SYSTEM]` `[UI CONSISTENCY]` **Поетапна миграция на останалите модули от `zinc-*` (449 файла), `slate-*` (58 файла) и `gray-*` (5 файла) към семантичните токени в `globals.css`** — _Изпълнено (2026-12-17, 2-ра партида):_ мигрирани допълнителни **215 файла** с безопасни симетрични двойки (`text-foreground`, `text-foreground/80`, `text-muted-foreground`, `border-border/60`, `bg-muted`, `hover:bg-muted`); `zinc-*` сведено до **428** файла, `slate-*` до **56**. Оставащите несиметрични стилове подлежат на визуална миграция по отделни модули.
+
+### 8.4. Финална оценка (`b143dc6a`)
+
+- **Production Readiness:** **ГОТОВ ЗА PRODUCTION** (с 0 критични и 0 високи нерешени дефекта; всички предишни задачи за сигурност и RBAC са отстранени, тествани и качени в `origin/main` и Vercel; `typecheck`, `lint`, `madge`, `knip`, **782/782 Vitest теста** и **Lighthouse 100/100** преминават успешно). Остават единствено `A5-006` (среден тестов пропуск), `A5-007` (нисък UI детайл) и дългосрочната дизайн миграция `A4-DESIGN-002`.

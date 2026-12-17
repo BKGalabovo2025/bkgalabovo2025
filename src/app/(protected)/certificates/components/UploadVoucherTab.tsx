@@ -839,7 +839,7 @@ export function UploadVoucherTab({
                     <div className="mb-1.5 flex size-9 items-center justify-center rounded-xl bg-white shadow-xs dark:bg-zinc-800">
                       <FileText className="size-4.5 text-blue-600 dark:text-blue-400" />
                     </div>
-                    <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
+                    <span className="text-xs font-bold text-foreground">
                       Кликнете за избор на файл
                     </span>
                     <span className="mt-0.5 text-[10px] text-zinc-400">
@@ -910,7 +910,7 @@ export function UploadVoucherTab({
                     {/* Live Visualizer Box */}
                     {previewUrl && (
                       <div className="overflow-hidden rounded-xl border border-zinc-200 bg-zinc-950/5 p-2 dark:border-zinc-800 dark:bg-zinc-950">
-                        <div className="flex items-center justify-between pb-1.5 text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                        <div className="flex items-center justify-between pb-1.5 text-xs font-bold text-foreground/80">
                           <span className="flex items-center gap-1">
                             <Eye className="size-3.5 text-blue-600" />
                             Визуализация:
@@ -1051,7 +1051,7 @@ export function UploadVoucherTab({
 
                 {/* Purpose input */}
                 <div className="space-y-1">
-                  <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                  <Label className="text-xs font-bold text-foreground/80">
                     За какво е предназначен (Описание на услугата / Отличието){" "}
                     <span className="text-red-500">*</span>
                   </Label>
@@ -1081,7 +1081,7 @@ export function UploadVoucherTab({
                   <div className="grid grid-cols-1 gap-2.5 pt-1 sm:grid-cols-2">
                     <div className="space-y-1">
                       <div className="flex items-center justify-between">
-                        <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                        <Label className="text-xs font-bold text-foreground/80">
                           Брой тренировки
                         </Label>
                         <span className="font-mono text-xs font-black text-amber-600 dark:text-amber-400">
@@ -1109,7 +1109,7 @@ export function UploadVoucherTab({
 
                     <div className="space-y-1">
                       <div className="flex items-center justify-between">
-                        <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                        <Label className="text-xs font-bold text-foreground/80">
                           Срок на валидност
                         </Label>
                         <span className="text-[10px] font-bold text-zinc-500">
@@ -1246,7 +1246,7 @@ export function UploadVoucherTab({
                 {/* Partners & Sponsors Checklist */}
                 <div className="space-y-1.5 pt-0.5">
                   <div className="flex items-center justify-between">
-                    <Label className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
+                    <Label className="text-xs font-bold text-foreground">
                       🤝 Партньори и Спонсори
                     </Label>
                     <input
@@ -1291,7 +1291,7 @@ export function UploadVoucherTab({
                               unoptimized
                             />
                           </div>
-                          <span className="wrap-break-word text-[10px] sm:text-[11px] font-semibold text-zinc-700 dark:text-zinc-300">
+                          <span className="wrap-break-word text-[10px] sm:text-[11px] font-semibold text-foreground/80">
                             {s.name}
                           </span>
                         </button>
@@ -1356,7 +1356,7 @@ export function UploadVoucherTab({
                     <h4 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white wrap-break-word">
                       {recipientInstitution || "Образователна институция"}
                     </h4>
-                    <p className="text-[11px] text-zinc-600 dark:text-zinc-400 wrap-break-word">
+                    <p className="text-[11px] text-muted-foreground wrap-break-word">
                       {docType === "voucher"
                         ? `${totalSessions} безплатни тренировки • Валидност: ${
                             validityMode === "custom_date" && customExpiryDate
@@ -1397,7 +1397,7 @@ export function UploadVoucherTab({
               <Card className="space-y-3 rounded-xl sm:rounded-2xl border border-emerald-200/80 bg-white p-2.5 sm:p-3.5 shadow-xs dark:border-emerald-900/50 dark:bg-zinc-900">
                 {/* Mode Selector (3 options) */}
                 <div className="space-y-1.5">
-                  <Label className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
+                  <Label className="text-xs font-bold text-foreground">
                     Изберете начин за издаване:
                   </Label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
@@ -1446,7 +1446,7 @@ export function UploadVoucherTab({
                 {targetMode === "single" && (
                   <div className="space-y-2.5 rounded-xl border border-zinc-200/80 bg-zinc-50/40 p-2.5 sm:p-3 dark:border-zinc-800 dark:bg-zinc-950/40">
                     <div className="flex items-center justify-between">
-                      <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                      <Label className="text-xs font-bold text-foreground/80">
                         Получател (Единично дете):
                       </Label>
                       <div className="flex items-center rounded-lg bg-zinc-200/70 p-0.5 dark:bg-zinc-800">
@@ -1509,7 +1509,7 @@ export function UploadVoucherTab({
                       </div>
                     ) : (
                       <div className="space-y-1">
-                        <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                        <Label className="text-xs font-bold text-foreground/80">
                           Име на детето / получателя{" "}
                           <span className="text-red-500">*</span>
                         </Label>
@@ -1529,7 +1529,7 @@ export function UploadVoucherTab({
                   <div className="space-y-2 rounded-xl border border-zinc-200/80 bg-zinc-50/40 p-2.5 sm:p-3 dark:border-zinc-800 dark:bg-zinc-950/40">
                     <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
                       <div>
-                        <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                        <Label className="text-xs font-bold text-foreground/80">
                           Отбележете децата от клуба:
                         </Label>
                         <span className="ml-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
@@ -1613,7 +1613,7 @@ export function UploadVoucherTab({
                 {targetMode === "class_list" && (
                   <div className="space-y-2 rounded-xl border border-zinc-200/80 bg-zinc-50/40 p-2.5 sm:p-3 dark:border-zinc-800 dark:bg-zinc-950/40">
                     <div className="flex items-center justify-between">
-                      <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                      <Label className="text-xs font-bold text-foreground/80">
                         Списък с имена (по едно на ред):
                       </Label>
                       <Badge
@@ -1782,7 +1782,7 @@ export function UploadVoucherTab({
                 {/* Document Thumbnail / Live Preview */}
                 {previewUrl ? (
                   <div className="space-y-1.5 rounded-xl border border-zinc-200 bg-zinc-100/50 p-1.5 dark:border-zinc-800 dark:bg-zinc-950">
-                    <div className="flex items-center justify-between px-1.5 pt-0.5 text-[10px] font-bold text-zinc-600 dark:text-zinc-400">
+                    <div className="flex items-center justify-between px-1.5 pt-0.5 text-[10px] font-bold text-muted-foreground">
                       <span className="flex items-center gap-1">
                         <FileCheck className="size-3 text-emerald-600" />
                         Визуализация на документа:
@@ -1870,7 +1870,7 @@ export function UploadVoucherTab({
                 <span className="font-mono text-xs font-black tracking-wider text-emerald-600 dark:text-emerald-400">
                   № {issuedSuccessCert.serialNumber}
                 </span>
-                <div className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                <div className="text-xs font-semibold text-foreground/80">
                   {issuedSuccessCert.recipient.name}
                 </div>
               </div>

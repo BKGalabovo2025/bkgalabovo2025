@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Bed, Calculator, Car, Pizza, Ticket } from "lucide-react";
 import React from "react";
@@ -57,7 +57,7 @@ export function AccountingKpiRibbon({ kpis }: { kpis: AccountingKpiData }) {
           <p className="text-base font-bold tracking-tight text-zinc-900 dark:text-white">
             €{kpis.totalFuelAndTransport.toFixed(2)}
           </p>
-          <p className="text-[10px] text-zinc-400 dark:text-zinc-500">
+          <p className="text-[10px] text-muted-foreground">
             {convertEurToBgn(kpis.totalFuelAndTransport).toFixed(2)} лв. ·{" "}
             <span className="text-orange-600 dark:text-orange-400">
               {kpis.totalKM} км пробег
@@ -79,7 +79,7 @@ export function AccountingKpiRibbon({ kpis }: { kpis: AccountingKpiData }) {
           <p className="text-base font-bold tracking-tight text-zinc-900 dark:text-white">
             €{kpis.totalAccommodation.toFixed(2)}
           </p>
-          <p className="text-[10px] text-zinc-400 dark:text-zinc-500">
+          <p className="text-[10px] text-muted-foreground">
             {convertEurToBgn(kpis.totalAccommodation).toFixed(2)} лв.
           </p>
         </div>
@@ -98,7 +98,7 @@ export function AccountingKpiRibbon({ kpis }: { kpis: AccountingKpiData }) {
           <p className="text-base font-bold tracking-tight text-zinc-900 dark:text-white">
             €{kpis.totalPerDiem.toFixed(2)}
           </p>
-          <p className="text-[10px] text-zinc-400 dark:text-zinc-500">
+          <p className="text-[10px] text-muted-foreground">
             {convertEurToBgn(kpis.totalPerDiem).toFixed(2)} лв.
           </p>
         </div>
@@ -117,7 +117,7 @@ export function AccountingKpiRibbon({ kpis }: { kpis: AccountingKpiData }) {
           <p className="text-base font-bold tracking-tight text-zinc-900 dark:text-white">
             €{kpis.totalEntryFees.toFixed(2)}
           </p>
-          <p className="text-[10px] text-zinc-400 dark:text-zinc-500">
+          <p className="text-[10px] text-muted-foreground">
             {convertEurToBgn(kpis.totalEntryFees).toFixed(2)} лв.
           </p>
         </div>

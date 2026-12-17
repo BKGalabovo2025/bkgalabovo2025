@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   AlertCircle,
@@ -270,7 +270,7 @@ export function SendDocumentRequestDialog({
                   <Input
                     readOnly
                     value={generatedUrl}
-                    className="h-11 rounded-xl border-border bg-zinc-50 dark:bg-zinc-900 text-xs font-mono select-all"
+                    className="h-11 rounded-xl border-border bg-muted/50 text-xs font-mono select-all"
                   />
                   <Button
                     type="button"
@@ -300,14 +300,14 @@ export function SendDocumentRequestDialog({
                   type="button"
                   variant="outline"
                   onClick={handleEmailShare}
-                  className="h-11 rounded-xl border-border bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-semibold gap-1.5"
+                  className="h-11 rounded-xl border-border bg-muted/50 text-foreground/80 hover:bg-muted text-xs font-semibold gap-1.5"
                 >
                   <Mail className="size-4" />
                   Изпрати имейл
                 </Button>
               </div>
 
-              <div className="pt-2 flex justify-between items-center text-[11px] text-muted-foreground border-t border-zinc-100 dark:border-zinc-800">
+              <div className="pt-2 flex justify-between items-center text-[11px] text-muted-foreground border-t border-border/60">
                 <span>Валидност на линка: 14 дни</span>
                 <a
                   href={generatedUrl}
@@ -336,7 +336,7 @@ export function SendDocumentRequestDialog({
             <div className="mt-2 space-y-4">
               {/* 1. Member Selector */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
+                <label className="text-xs font-bold text-foreground">
                   1. Изберете състезател / член на клуба:
                 </label>
 
@@ -404,7 +404,7 @@ export function SendDocumentRequestDialog({
 
               {/* 2. Document Template Selector */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
+                <label className="text-xs font-bold text-foreground">
                   2. Изберете документ / бланка:
                 </label>
                 <select

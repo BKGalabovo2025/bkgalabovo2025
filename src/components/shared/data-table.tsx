@@ -1,4 +1,4 @@
-﻿import {
+import {
   ColumnDef,
   ColumnFiltersState,
   flexRender,
@@ -215,7 +215,7 @@ export function DataTable<TData, TValue>({
         </div>
       )}
 
-      <div className="flex flex-col gap-3 sm:flex-row items-center justify-between border-t border-zinc-100 dark:border-zinc-800 p-4 sm:px-6">
+      <div className="flex flex-col gap-3 sm:flex-row items-center justify-between border-t border-border/60 p-4 sm:px-6">
         <div className="text-[11px] font-medium tracking-widest text-zinc-400 uppercase">
           Страница {table.getState().pagination.pageIndex + 1} от{" "}
           {table.getPageCount()}

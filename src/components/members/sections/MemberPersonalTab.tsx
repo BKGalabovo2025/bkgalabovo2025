@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   BarChart2,
@@ -96,7 +96,7 @@ const InfoRow = ({
       )}
     >
       <div className="flex items-center gap-4">
-        <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-zinc-50 dark:bg-zinc-900">
+        <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted/50">
           <Icon className="size-3.5 text-zinc-400" strokeWidth={1.5} />
         </div>
         <span className="tracking-widest2 text-[10px] font-medium text-zinc-400 uppercase">
@@ -140,7 +140,7 @@ export const MemberPersonalTab = ({
   };
 
   return (
-    <div className="rounded-3xl border border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 sm:rounded-4xl sm:p-8 lg:rounded-5xl lg:p-10">
+    <div className="rounded-3xl border border-border/60 bg-white dark:bg-zinc-950 p-4 sm:rounded-4xl sm:p-8 lg:rounded-5xl lg:p-10">
       <div className="grid grid-cols-1 gap-x-16 gap-y-2 md:grid-cols-2">
         <InfoRow
           icon={Contact}
@@ -198,7 +198,7 @@ export const MemberPersonalTab = ({
                     "rounded-full border px-2 py-0.5 text-[10px] font-medium",
                     member.isSkillLevelAutoCalculated
                       ? "border-green-200 dark:border-green-900/50 bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-300"
-                      : "border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400"
+                      : "border-zinc-200 dark:border-zinc-700 bg-muted/50 text-muted-foreground"
                   )}
                 >
                   {member.isSkillLevelAutoCalculated
@@ -265,7 +265,7 @@ export const MemberPersonalTab = ({
             icon={Contact}
             label="ЕГН"
             value={
-              <span className="font-mono text-xs font-semibold tracking-wider text-slate-800 dark:text-slate-200">
+              <span className="font-mono text-xs font-semibold tracking-wider text-foreground">
                 {member.egn}
               </span>
             }
@@ -331,7 +331,7 @@ export const MemberPersonalTab = ({
             {familyMembers.map((familyMember) => (
               <div
                 key={familyMember.id}
-                className="group flex cursor-pointer items-center gap-4 rounded-2xl border border-zinc-100 dark:border-zinc-800 p-4 transition-all hover:bg-zinc-50 dark:hover:bg-zinc-900"
+                className="group flex cursor-pointer items-center gap-4 rounded-2xl border border-border/60 p-4 transition-all hover:bg-zinc-50 dark:hover:bg-zinc-900"
                 onClick={() => router.push(`/members/${familyMember.id}`)}
               >
                 <Avatar className="size-12 rounded-xl ring-1 ring-zinc-100 dark:ring-zinc-800">
@@ -339,7 +339,7 @@ export const MemberPersonalTab = ({
                     src={familyMember.avatarUrl ?? undefined}
                     alt={formatFullName(familyMember)}
                   />
-                  <AvatarFallback className="bg-zinc-50 dark:bg-zinc-900 text-zinc-400">
+                  <AvatarFallback className="bg-muted/50 text-zinc-400">
                     {getInitials(formatFullName(familyMember))}
                   </AvatarFallback>
                 </Avatar>

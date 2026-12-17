@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Check,
@@ -203,7 +203,7 @@ export function ParentMessagesSectionView() {
                 🛡️ Без масов спам
               </Badge>
             </div>
-            <p className="mt-1.5 text-xs text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+            <p className="mt-1.5 text-xs text-muted-foreground max-w-2xl leading-relaxed">
               Тук изпращате персонални съобщения по имейл и записвате проведени
               телефонни разговори индивидуално за конкретен родител и дете.
               Съобщенията за такси, графици, лагери и документи достигат само до
@@ -288,7 +288,7 @@ export function ParentMessagesSectionView() {
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative w-full sm:w-64">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-zinc-400 dark:text-zinc-500" />
+            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
             <Input
               id="comm-search-query"
               name="commSearchQuery"
@@ -411,10 +411,10 @@ export function ParentMessagesSectionView() {
             size={36}
             className="mx-auto text-zinc-400 dark:text-zinc-600"
           />
-          <h4 className="mt-3 text-sm font-bold text-zinc-700 dark:text-zinc-300">
+          <h4 className="mt-3 text-sm font-bold text-foreground/80">
             Няма намерени записи в комуникационния дневник
           </h4>
-          <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400 max-w-md mx-auto">
+          <p className="mt-1 text-xs text-muted-foreground max-w-md mx-auto">
             Когато запишете проведен разговор или изпратите лично съобщение до
             родител от бутоните по-горе или от списък „Родители“, записът ще се
             визуализира тук с точна дата и час.
@@ -461,13 +461,13 @@ export function ParentMessagesSectionView() {
                         </Badge>
                       </div>
 
-                      <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5 flex flex-wrap items-center gap-x-2">
+                      <p className="text-xs text-muted-foreground mt-0.5 flex flex-wrap items-center gap-x-2">
                         {comm.parentPhone && (
                           <span>{formatPhoneDisplay(comm.parentPhone)}</span>
                         )}
                         {comm.parentEmail && <span>• {comm.parentEmail}</span>}
                         {comm.memberName && (
-                          <span className="font-semibold text-zinc-700 dark:text-zinc-300">
+                          <span className="font-semibold text-foreground/80">
                             • Състезател:{" "}
                             {comm.memberId ? (
                               <Link
@@ -527,7 +527,7 @@ export function ParentMessagesSectionView() {
                       Резултат: {comm.outcome}
                     </div>
                   )}
-                  <p className="whitespace-pre-line leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  <p className="whitespace-pre-line leading-relaxed text-muted-foreground">
                     {comm.messageText}
                   </p>
                 </div>
@@ -538,7 +538,7 @@ export function ParentMessagesSectionView() {
       )}
 
       {totalPages > 1 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-zinc-600 dark:text-zinc-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-muted-foreground">
           <span>
             Страница {safePage} от {totalPages} (общо {filteredComms.length})
           </span>

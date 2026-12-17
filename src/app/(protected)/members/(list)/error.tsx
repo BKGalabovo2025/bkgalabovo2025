@@ -32,7 +32,7 @@ export default function MembersListError({
       <h2 className="text-lg font-semibold">
         Списъкът с членове не можа да се зареди
       </h2>
-      <p className="text-sm text-zinc-600 dark:text-zinc-400">
+      <p className="text-sm text-muted-foreground">
         Системата е уведомена автоматично. Опитайте отново или се върнете към
         началното табло.
       </p>

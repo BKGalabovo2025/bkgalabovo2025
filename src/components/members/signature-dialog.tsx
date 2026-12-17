@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { CheckCheck, Loader2, PenLine, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -97,7 +97,7 @@ export const SignatureDialog = ({
           <div className="relative overflow-hidden rounded-2xl border-2 border-dashed border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-100">
             {/* Guiding line */}
             <div className="pointer-events-none absolute inset-x-8 bottom-10 h-px bg-zinc-200 dark:bg-zinc-300" />
-            <p className="pointer-events-none absolute bottom-3 left-8 text-[10px] font-medium tracking-widest text-zinc-400 dark:text-zinc-500 uppercase select-none">
+            <p className="pointer-events-none absolute bottom-3 left-8 text-[10px] font-medium tracking-widest text-muted-foreground uppercase select-none">
               Подпис
             </p>
 

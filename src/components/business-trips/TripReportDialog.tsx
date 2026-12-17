@@ -487,7 +487,7 @@ export function TripReportDialog({
               <div className="space-y-0.5">
                 <label
                   htmlFor="attachProtocols"
-                  className="cursor-pointer text-xs font-semibold text-slate-800 dark:text-slate-200"
+                  className="cursor-pointer text-xs font-semibold text-foreground"
                 >
                   Прилагам официално класиране от съответното състезание.
                 </label>
@@ -597,7 +597,7 @@ export function TripReportDialog({
                             )}
                             <div className="min-w-0">
                               <p
-                                className="truncate font-medium text-zinc-800 dark:text-zinc-200"
+                                className="truncate font-medium text-foreground"
                                 title={p.name}
                               >
                                 {p.name}
@@ -764,7 +764,7 @@ export function TripReportDialog({
                     )}
 
                     {verificationReport.unmatchedFromProtocol.length > 0 && (
-                      <div className="text-[11px] text-zinc-600 dark:text-zinc-400">
+                      <div className="text-[11px] text-muted-foreground">
                         <span className="font-semibold">
                           Неразпознати в картотеката (от протокола):{" "}
                         </span>
@@ -800,7 +800,7 @@ export function TripReportDialog({
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
               <label
                 htmlFor="trip-report-text"
-                className="font-medium text-zinc-700 dark:text-zinc-300"
+                className="font-medium text-foreground/80"
               >
                 Съдържание на доклада / спортния отчет:
               </label>

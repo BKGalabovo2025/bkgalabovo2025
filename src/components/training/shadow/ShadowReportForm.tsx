@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Award,
@@ -341,7 +341,7 @@ export function ShadowReportForm({
             {settings && settings.activePlayers.length > 0 && (
               <div className="space-y-3 border-t border-zinc-200 pt-5 dark:border-zinc-800">
                 <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-1.5 text-sm font-bold text-zinc-800 dark:text-zinc-200">
+                  <span className="flex items-center gap-1.5 text-sm font-bold text-foreground">
                     <Users size={16} className="text-blue-500" />
                     Индивидуално RPE по състезател
                   </span>
@@ -411,7 +411,7 @@ export function ShadowReportForm({
                       {(actualElapsedMs / 1000).toFixed(1)}s
                     </span>
                   </div>
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                  <p className="text-xs text-muted-foreground">
                     Запишете постигнатия резултат като официален контролен тест
                     в профила на състезателя (модул „Тестове &amp; Нормативи“).
                   </p>
@@ -429,7 +429,7 @@ export function ShadowReportForm({
                           key={`assess-${player.id}`}
                           className="flex items-center justify-between gap-2 rounded-xl border border-amber-500/20 bg-white/80 p-2.5 backdrop-blur-xs dark:border-amber-500/20 dark:bg-zinc-950/60"
                         >
-                          <span className="min-w-0 flex-1 truncate text-xs font-bold text-zinc-800 dark:text-zinc-200">
+                          <span className="min-w-0 flex-1 truncate text-xs font-bold text-foreground">
                             {pName}
                           </span>
                           {isRecorded ? (

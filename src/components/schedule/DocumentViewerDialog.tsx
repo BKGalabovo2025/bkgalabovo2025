@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Download,
@@ -343,7 +343,7 @@ const RtfViewer: React.FC<{
         <div className="mb-4 rounded-2xl bg-white p-4 shadow-sm dark:bg-zinc-800">
           <FileCode className="size-10 text-blue-500" />
         </div>
-        <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
+        <h3 className="text-base font-semibold text-foreground">
           {name || "RTF Документ"}
         </h3>
         <p className="mt-1 max-w-md text-xs text-muted-foreground">
@@ -387,7 +387,7 @@ const RtfViewer: React.FC<{
       </div>
       <div className="flex-1 overflow-auto p-4 sm:p-6">
         <div className="mx-auto max-w-4xl rounded-xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-          <pre className="whitespace-pre-wrap font-sans text-xs sm:text-sm leading-relaxed text-zinc-800 dark:text-zinc-200">
+          <pre className="whitespace-pre-wrap font-sans text-xs sm:text-sm leading-relaxed text-foreground">
             {content}
           </pre>
         </div>
@@ -398,7 +398,7 @@ const RtfViewer: React.FC<{
 
 const DocxContentRenderer: React.FC<{ blocks: DocxBlock[] }> = ({ blocks }) => {
   return (
-    <div className="space-y-3 font-sans text-xs sm:text-sm leading-relaxed text-zinc-800 dark:text-zinc-200">
+    <div className="space-y-3 font-sans text-xs sm:text-sm leading-relaxed text-foreground">
       {blocks.map((block, bIdx) => {
         if (block.type === "paragraph") {
           const hasText = block.runs.some((r) => r.text.trim().length > 0);
@@ -550,7 +550,7 @@ const DocxViewer: React.FC<{
         <div className="mb-4 rounded-2xl bg-white p-4 shadow-sm dark:bg-zinc-800">
           <FileCode className="size-10 text-blue-500" />
         </div>
-        <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
+        <h3 className="text-base font-semibold text-foreground">
           {name || "Word Документ"}
         </h3>
         <p className="mt-1 max-w-md text-xs text-muted-foreground">
@@ -736,7 +736,7 @@ const DocumentViewerBody: React.FC<ViewerBodyProps> = ({
           <h3 className="text-base font-semibold text-foreground">
             {documentName}
           </h3>
-          <p className="mt-2 max-w-md text-xs text-zinc-600 dark:text-zinc-400">
+          <p className="mt-2 max-w-md text-xs text-muted-foreground">
             Документът е на локален адрес (localhost). Облачните визуализатори
             на Microsoft и Google нямат достъп до локалния ви компютър и не
             могат да го отворят директно през външен iframe.
@@ -815,7 +815,7 @@ const DocumentViewerBody: React.FC<ViewerBodyProps> = ({
       <div className="mb-4 rounded-2xl bg-white p-4 shadow-sm dark:bg-zinc-800">
         {getDocumentIcon(documentType, "size-10")}
       </div>
-      <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
+      <h3 className="text-base font-semibold text-foreground">
         {documentName}
       </h3>
       <p className="mt-1 max-w-md text-xs text-muted-foreground">

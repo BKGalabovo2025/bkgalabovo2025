@@ -499,7 +499,7 @@ export function IssuedCertificatesTab({
         <div className="space-y-3">
           {/* Mobile Select-all Bar */}
           <div className="flex md:hidden items-center justify-between rounded-xl border border-zinc-200/80 bg-white px-3 py-2 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900">
-            <label className="flex items-center gap-2 text-xs font-bold text-zinc-700 dark:text-zinc-300 cursor-pointer">
+            <label className="flex items-center gap-2 text-xs font-bold text-foreground/80 cursor-pointer">
               <input
                 type="checkbox"
                 checked={
@@ -644,7 +644,7 @@ export function IssuedCertificatesTab({
                   )}
 
                   {/* Action Bar */}
-                  <div className="grid grid-cols-4 gap-1 pt-1 border-t border-zinc-100 dark:border-zinc-800">
+                  <div className="grid grid-cols-4 gap-1 pt-1 border-t border-border/60">
                     <Button
                       variant="outline"
                       size="sm"
@@ -841,7 +841,7 @@ export function IssuedCertificatesTab({
                             </Badge>
 
                             {cert.type === "award" && cert.details.rank && (
-                              <div className="text-[10px] font-bold text-zinc-700 dark:text-zinc-300">
+                              <div className="text-[10px] font-bold text-foreground/80">
                                 {getRankLabel(cert.details.rank)}
                               </div>
                             )}
@@ -850,7 +850,7 @@ export function IssuedCertificatesTab({
 
                         {/* Date */}
                         <td className="px-2.5 py-2">
-                          <div className="text-[11px] text-zinc-700 dark:text-zinc-300 whitespace-nowrap">
+                          <div className="text-[11px] text-foreground/80 whitespace-nowrap">
                             {new Date(cert.issuedAt).toLocaleDateString(
                               "bg-BG"
                             )}

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { format } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -206,7 +206,7 @@ export function ShadowRpeTrendChart({
         )}
       >
         <Activity className="mb-2 size-8 text-zinc-400" />
-        <h4 className="text-sm font-bold text-zinc-700 dark:text-zinc-300">
+        <h4 className="text-sm font-bold text-foreground/80">
           Няма достатъчно данни за крива на умората
         </h4>
         <p className="mt-1 max-w-xs text-xs text-zinc-500">

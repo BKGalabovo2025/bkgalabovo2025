@@ -147,7 +147,7 @@ export function MembersGuestsView({ initialMembers }: MembersGuestsViewProps) {
               <UserCog className="size-5" strokeWidth={1.5} />
             </div>
             <div className="space-y-0.5">
-              <p className="text-[10px] font-semibold tracking-wider text-zinc-600 dark:text-zinc-400 uppercase sm:text-[11px]">
+              <p className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase sm:text-[11px]">
                 Външни клиенти
               </p>
               <p className="text-xl font-bold text-amber-600 sm:text-2xl tabular-nums dark:text-amber-400">
@@ -161,10 +161,10 @@ export function MembersGuestsView({ initialMembers }: MembersGuestsViewProps) {
               <UserPlus className="size-5" strokeWidth={1.5} />
             </div>
             <div className="space-y-0.5">
-              <p className="text-[10px] font-semibold tracking-wider text-zinc-600 dark:text-zinc-400 uppercase sm:text-[11px]">
+              <p className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase sm:text-[11px]">
                 Какво представляват Външните клиенти?
               </p>
-              <p className="text-xs leading-relaxed font-light text-zinc-600 dark:text-zinc-400">
+              <p className="text-xs leading-relaxed font-light text-muted-foreground">
                 Това са лица, ползващи залата за свободни игри или събития, без
                 да са картотекирани клубни членове. Имат собствени досиета и
                 история на посещенията.
@@ -247,7 +247,7 @@ export function MembersGuestsView({ initialMembers }: MembersGuestsViewProps) {
               <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-amber-50 dark:bg-amber-950/20">
                 <UserCog className="size-7 text-amber-400" strokeWidth={1.5} />
               </div>
-              <p className="mb-2 text-[11px] font-semibold tracking-wider text-zinc-600 dark:text-zinc-400 uppercase">
+              <p className="mb-2 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
                 Няма регистрирани външни клиенти
               </p>
               <p className="mx-auto max-w-sm text-xs leading-relaxed font-normal text-zinc-500">
@@ -276,7 +276,7 @@ export function MembersGuestsView({ initialMembers }: MembersGuestsViewProps) {
                           <p className="truncate text-sm font-semibold text-zinc-900 transition-colors group-hover:text-amber-600 dark:text-white dark:group-hover:text-amber-400">
                             {guest.firstName} {guest.lastName}
                           </p>
-                          <p className="mt-0.5 truncate text-[10px] font-normal text-zinc-600 dark:text-zinc-400">
+                          <p className="mt-0.5 truncate text-[10px] font-normal text-muted-foreground">
                             {guest.phone ||
                               guest.email ||
                               "Няма въведен контакт"}
@@ -287,7 +287,7 @@ export function MembersGuestsView({ initialMembers }: MembersGuestsViewProps) {
                         Гост
                       </Badge>
                     </div>
-                    <div className="flex items-center justify-between border-t border-zinc-100/80 pt-2.5 text-zinc-600 dark:text-zinc-400 dark:border-zinc-900">
+                    <div className="flex items-center justify-between border-t border-zinc-100/80 pt-2.5 text-muted-foreground dark:border-zinc-900">
                       <div className="flex items-center gap-1.5">
                         <Calendar
                           className="size-3 text-zinc-400"

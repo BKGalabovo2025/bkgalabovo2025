@@ -73,7 +73,7 @@ export const ReservationStep4Review = () => {
             <p className="flex items-center gap-1 text-[9px] font-black tracking-widest text-zinc-400 uppercase">
               <Clock className="size-3" /> График
             </p>
-            <p className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+            <p className="text-xs font-bold text-foreground/80">
               {startTime?.toLocaleDateString("bg-BG")}
               <br />
               {startTime?.toLocaleTimeString("bg-BG", {
@@ -91,7 +91,7 @@ export const ReservationStep4Review = () => {
             <p className="flex items-center gap-1 text-[9px] font-black tracking-widest text-zinc-400 uppercase">
               <User className="size-3" /> Клиент
             </p>
-            <p className="truncate text-xs font-bold text-zinc-700 dark:text-zinc-300">
+            <p className="truncate text-xs font-bold text-foreground/80">
               {clientName}
               <br />
               {clientPhone}

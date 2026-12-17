@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Download } from "lucide-react";
 import Link from "next/link";
@@ -125,7 +125,7 @@ const RestockReport = ({ initialProducts }: RestockReportProps) => {
                   </div>
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-zinc-500">Праг:</span>
-                    <span className="font-medium text-zinc-700 dark:text-zinc-300">
+                    <span className="font-medium text-foreground/80">
                       {product.restockThreshold} бр.
                     </span>
                   </div>

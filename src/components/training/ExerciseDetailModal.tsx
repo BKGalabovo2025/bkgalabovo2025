@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   CheckCircle2,
@@ -179,7 +179,7 @@ export function ExerciseDetailModal({
                 <Info size={14} className="text-zinc-500" />
                 Описание на упражнението:
               </h4>
-              <p className="leading-relaxed text-zinc-700 dark:text-zinc-300">
+              <p className="leading-relaxed text-foreground/80">
                 {exercise.description}
               </p>
             </div>
@@ -196,7 +196,7 @@ export function ExerciseDetailModal({
                 {exercise.coachingPoints.map((point, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-2 text-zinc-800 dark:text-zinc-200"
+                    className="flex items-start gap-2 text-foreground"
                   >
                     <CheckCircle2
                       size={13}
@@ -231,13 +231,13 @@ export function ExerciseDetailModal({
             )}
 
           {/* Meta Details */}
-          <div className="grid grid-cols-2 gap-3 text-zinc-600 dark:text-zinc-400">
+          <div className="grid grid-cols-2 gap-3 text-muted-foreground">
             {exercise.equipment && exercise.equipment.length > 0 && (
               <div className="rounded-xl border border-zinc-100 bg-zinc-50 p-2.5 dark:border-zinc-800 dark:bg-zinc-900">
                 <span className="block text-[10px] font-bold text-zinc-400 uppercase">
                   Оборудване
                 </span>
-                <span className="mt-0.5 block font-medium text-zinc-800 dark:text-zinc-200">
+                <span className="mt-0.5 block font-medium text-foreground">
                   {exercise.equipment.join(", ")}
                 </span>
               </div>
@@ -247,7 +247,7 @@ export function ExerciseDetailModal({
                 <span className="block text-[10px] font-bold text-zinc-400 uppercase">
                   Локация
                 </span>
-                <span className="mt-0.5 flex items-center gap-1 font-medium text-zinc-800 dark:text-zinc-200">
+                <span className="mt-0.5 flex items-center gap-1 font-medium text-foreground">
                   <MapPin size={12} />
                   {getLocationLabel(exercise.location)}
                 </span>

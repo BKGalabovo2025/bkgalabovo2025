@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   AlertTriangle,
@@ -999,7 +999,7 @@ export default function SubsidiesReport({
             return (
               <div className="mt-4 space-y-2.5 border-t border-zinc-100 pt-3 dark:border-zinc-800">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <label className="flex items-center gap-2 text-xs font-medium text-zinc-700 dark:text-zinc-300 cursor-pointer">
+                  <label className="flex items-center gap-2 text-xs font-medium text-foreground/80 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={capSettings.enabled}
@@ -1818,7 +1818,7 @@ export default function SubsidiesReport({
             </DialogDescription>
           </DialogHeader>
 
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center p-4 border-b border-zinc-100 dark:border-zinc-800">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center p-4 border-b border-border/60">
             <div className="relative flex-1">
               <Search className="absolute top-2.5 left-3 size-4 text-zinc-400" />
               <Input

@@ -133,7 +133,7 @@ export default function HistoryClientPage({
   // --- Render Logic ---
   if (isLoading) {
     return (
-      <div className="flex h-40 items-center justify-center text-zinc-700 dark:text-zinc-300">
+      <div className="flex h-40 items-center justify-center text-foreground/80">
         <Loader2 className="mr-2 size-8 animate-spin" />
         <span>Зареждане на историята...</span>
       </div>

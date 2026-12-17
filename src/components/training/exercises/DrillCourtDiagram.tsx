@@ -309,7 +309,7 @@ export function DrillCourtDiagram({
       </svg>
 
       {!compact && (
-        <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10px] text-zinc-600 dark:text-zinc-400">
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10px] text-muted-foreground">
           <span className="inline-flex items-center gap-1">
             <span className="size-2 rounded-full bg-blue-600" /> Играч
           </span>
@@ -325,7 +325,7 @@ export function DrillCourtDiagram({
           </span>
         </div>
       )}
-      <p className="mt-1.5 text-center text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
+      <p className="mt-1.5 text-center text-[11px] font-medium text-foreground/80">
         {data.caption}
       </p>
     </div>

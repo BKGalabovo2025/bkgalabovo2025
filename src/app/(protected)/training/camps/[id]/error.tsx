@@ -32,7 +32,7 @@ export default function CampDetailError({
       <h2 className="text-lg font-semibold text-zinc-950 dark:text-zinc-100">
         Лагерът не може да се зареди
       </h2>
-      <p className="text-sm text-zinc-600 dark:text-zinc-400">
+      <p className="text-sm text-muted-foreground">
         Системата е уведомена автоматично. Опитайте отново или се върнете към
         лагерите.
       </p>

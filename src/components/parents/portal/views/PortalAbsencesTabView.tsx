@@ -33,7 +33,7 @@ export function PortalAbsencesTabView() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
       <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-zinc-100 dark:border-zinc-800">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-border/60">
           <div>
             <h3 className="text-sm font-black tracking-wider text-zinc-900 dark:text-white uppercase flex items-center gap-2">
               <CalendarX2 size={16} className="text-amber-600" />
@@ -117,7 +117,7 @@ export function PortalAbsencesTabView() {
                   </div>
 
                   {abs.note && (
-                    <p className="text-xs text-zinc-600 dark:text-zinc-400 italic">
+                    <p className="text-xs text-muted-foreground italic">
                       &quot;{abs.note}&quot;
                     </p>
                   )}
@@ -136,7 +136,7 @@ export function PortalAbsencesTabView() {
                     </div>
                   )}
 
-                  <div className="text-[10px] text-zinc-400 pt-1 border-t border-zinc-100 dark:border-zinc-800">
+                  <div className="text-[10px] text-zinc-400 pt-1 border-t border-border/60">
                     Подадено на:{" "}
                     {new Date(abs.createdAt).toLocaleString("bg-BG")}
                   </div>

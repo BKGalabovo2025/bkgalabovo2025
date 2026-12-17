@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Check,
@@ -215,7 +215,7 @@ export function ParentActivitySectionView() {
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <div className="relative w-full sm:w-56">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-zinc-400 dark:text-zinc-500" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
               <Input
                 id="parent-activity-search"
                 name="parentActivitySearch"
@@ -297,7 +297,7 @@ export function ParentActivitySectionView() {
           <div className="rounded-2xl border border-dashed border-zinc-200 p-10 text-center dark:border-zinc-800">
             <Clock
               size={36}
-              className="mx-auto text-zinc-400 dark:text-zinc-500 opacity-60"
+              className="mx-auto text-muted-foreground opacity-60"
             />
             <h5 className="mt-2 text-sm font-bold text-zinc-900 dark:text-white">
               Няма намерени родители
@@ -402,7 +402,7 @@ export function ParentActivitySectionView() {
                           </span>
                         </div>
                       ) : p.lastLoginAt ? (
-                        <div className="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400">
+                        <div className="flex items-center gap-1.5 text-muted-foreground">
                           <Clock
                             size={13}
                             className="text-zinc-400 dark:text-zinc-400"
@@ -452,7 +452,7 @@ export function ParentActivitySectionView() {
         )}
 
         {totalPages > 1 && (
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-4 text-xs text-zinc-600 dark:text-zinc-400">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-4 text-xs text-muted-foreground">
             <span>
               Страница {safePage} от {totalPages} (общо {filteredParents.length}
               )

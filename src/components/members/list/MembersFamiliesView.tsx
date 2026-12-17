@@ -55,7 +55,7 @@ export function MembersFamiliesView({
           <p className="text-[10px] font-semibold tracking-wider text-zinc-600 uppercase sm:text-[11px] dark:text-zinc-400">
             Относно Семейните профили
           </p>
-          <p className="text-xs leading-relaxed font-light text-zinc-600 dark:text-zinc-400">
+          <p className="text-xs leading-relaxed font-light text-muted-foreground">
             Семейните профили обединяват родители и деца в обща група за
             по-лесно управление. Позволяват споделяне на семейни отстъпки и
             единна финансова история.
@@ -76,7 +76,7 @@ export function MembersFamiliesView({
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <div className="rounded-xl bg-zinc-100 p-2 dark:bg-zinc-800">
-                    <FamilyIcon className="size-4.5 text-zinc-600 dark:text-zinc-400" />
+                    <FamilyIcon className="size-4.5 text-muted-foreground" />
                   </div>
                   <h2 className="text-sm font-semibold text-zinc-900 dark:text-white">
                     {family.name || "Семеен профил"}
@@ -96,7 +96,7 @@ export function MembersFamiliesView({
                   familyMembers.map((m) => (
                     <div
                       key={m.id}
-                      className="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400"
+                      className="flex items-center gap-2 text-xs text-muted-foreground"
                     >
                       <div className="size-1.5 rounded-full bg-emerald-500" />
                       <span className="truncate">
@@ -105,7 +105,7 @@ export function MembersFamiliesView({
                     </div>
                   ))
                 ) : (
-                  <p className="text-[11px] font-light text-zinc-600 dark:text-zinc-400">
+                  <p className="text-[11px] font-light text-muted-foreground">
                     Няма добавени членове в това семейство.
                   </p>
                 )}

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Briefcase,
@@ -660,7 +660,7 @@ export function MemberTripsTabView() {
         {trips.length === 0 ? (
           <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-12 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
             <Briefcase className="mx-auto mb-2.5 size-8 text-zinc-300 dark:text-zinc-700" />
-            <p className="font-semibold text-zinc-800 dark:text-zinc-200">
+            <p className="font-semibold text-foreground">
               Няма регистрирани командировки
             </p>
             <p className="mt-1 text-muted-foreground">

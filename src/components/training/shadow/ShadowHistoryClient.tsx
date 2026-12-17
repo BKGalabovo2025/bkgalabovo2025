@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { format } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -719,7 +719,7 @@ export function ShadowHistoryClient({
             {filteredSessions.length === 0 ? (
               <Card className="rounded-2xl border-dashed border-zinc-200 bg-white p-10 text-center dark:border-zinc-800 dark:bg-zinc-950">
                 <Info className="mx-auto size-7 text-zinc-400" />
-                <h2 className="mt-2 text-sm font-bold text-zinc-800 dark:text-zinc-200">
+                <h2 className="mt-2 text-sm font-bold text-foreground">
                   Няма намерени тренировки
                 </h2>
                 <p className="mt-1 text-xs text-zinc-500">
@@ -1036,7 +1036,7 @@ export function ShadowHistoryClient({
                   <h4 className="text-xs font-bold text-zinc-500 uppercase">
                     Треньорски бележки
                   </h4>
-                  <p className="mt-1 text-xs text-zinc-700 dark:text-zinc-300">
+                  <p className="mt-1 text-xs text-foreground/80">
                     {inspectSession.notes}
                   </p>
                 </div>

@@ -63,7 +63,7 @@ export function PortalDocumentsTabView() {
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* ── Section 1: Official Sent Documents for Signature & Preview ── */}
       <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-zinc-100 dark:border-zinc-800">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-border/60">
           <div>
             <h3 className="text-sm font-black tracking-wider text-zinc-900 dark:text-white uppercase flex items-center gap-2">
               <FileSignature size={16} className="text-indigo-600" />
@@ -255,8 +255,8 @@ export function PortalDocumentsTabView() {
         </div>
         {/*Official Club Documents Checklist*/}
         {checklist.length > 0 && (
-          <div className="space-y-3 pt-3 border-t border-zinc-100 dark:border-zinc-800">
-            <h4 className="text-xs font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider flex items-center gap-1.5">
+          <div className="space-y-3 pt-3 border-t border-border/60">
+            <h4 className="text-xs font-bold text-foreground/80 uppercase tracking-wider flex items-center gap-1.5">
               <CheckCircle2 size={13} className="text-indigo-600" />
               <span>
                 Чеклист на досието (
@@ -307,7 +307,7 @@ export function PortalDocumentsTabView() {
 
       {/* ── Section 2: Medical Certificate & Health Status ─────────────── */}
       <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-zinc-100 dark:border-zinc-800">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-border/60">
           <div className="flex items-start gap-3">
             <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400 shadow-2xs">
               <HeartPulse size={18} />
@@ -361,7 +361,7 @@ export function PortalDocumentsTabView() {
               )}
             </div>
             {medicalCert?.expiresAt && (
-              <p className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+              <p className="text-xs font-semibold text-foreground/80">
                 Валидно до:{" "}
                 <span>
                   {new Date(medicalCert.expiresAt).toLocaleDateString("bg-BG")}
@@ -396,7 +396,7 @@ export function PortalDocumentsTabView() {
             <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">
               Данни в картотеката
             </span>
-            <div className="text-xs text-zinc-700 dark:text-zinc-300 space-y-1">
+            <div className="text-xs text-foreground/80 space-y-1">
               <p>
                 Състезател: <strong>{selectedChild?.fullName}</strong>
               </p>

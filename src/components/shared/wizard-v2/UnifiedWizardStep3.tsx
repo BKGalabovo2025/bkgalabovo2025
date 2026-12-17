@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   AlertCircle,
@@ -52,7 +52,7 @@ export const UnifiedWizardStep3 = () => {
           <div className="grid gap-1.5">
             <Label
               htmlFor="sale-price"
-              className="text-[11px] font-bold text-zinc-700 dark:text-zinc-300"
+              className="text-[11px] font-bold text-foreground/80"
             >
               {showQuantity ? "Единична цена (EUR) *" : "Сума (EUR) *"}
             </Label>
@@ -70,7 +70,7 @@ export const UnifiedWizardStep3 = () => {
             <div className="grid gap-1.5">
               <Label
                 htmlFor="sale-qty"
-                className="text-[11px] font-bold text-zinc-700 dark:text-zinc-300"
+                className="text-[11px] font-bold text-foreground/80"
               >
                 Количество *
               </Label>
@@ -107,7 +107,7 @@ export const UnifiedWizardStep3 = () => {
         )}
 
         <div className="grid gap-1.5">
-          <Label className="text-[11px] font-bold text-zinc-700 dark:text-zinc-300">
+          <Label className="text-[11px] font-bold text-foreground/80">
             Начин на плащане *
           </Label>
           <div className="flex gap-2.5">
@@ -134,7 +134,7 @@ export const UnifiedWizardStep3 = () => {
         </div>
 
         <div className="grid gap-1.5">
-          <Label className="text-[11px] font-bold text-zinc-700 dark:text-zinc-300">
+          <Label className="text-[11px] font-bold text-foreground/80">
             Статус на плащане *
           </Label>
           <div className="flex gap-2.5">
@@ -170,7 +170,7 @@ export const UnifiedWizardStep3 = () => {
         <div className="grid gap-1.5">
           <Label
             htmlFor="sale-date"
-            className="text-[11px] font-bold text-zinc-700 dark:text-zinc-300"
+            className="text-[11px] font-bold text-foreground/80"
           >
             Дата на продажба
           </Label>
@@ -190,7 +190,7 @@ export const UnifiedWizardStep3 = () => {
         <div className="grid gap-1.5">
           <Label
             htmlFor="sale-note"
-            className="text-[11px] font-bold text-zinc-700 dark:text-zinc-300"
+            className="text-[11px] font-bold text-foreground/80"
           >
             Бележка (по избор)
           </Label>

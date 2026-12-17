@@ -167,7 +167,7 @@ export function TripReportView() {
                 : "Редактирай текста на доклада, резултати и класирания"
             }
           >
-            <Pencil className="mr-1.5 size-3.5 text-zinc-600 dark:text-zinc-400" />
+            <Pencil className="mr-1.5 size-3.5 text-muted-foreground" />
             Редактирай доклад
           </Button>
 
@@ -371,14 +371,14 @@ export function TripReportView() {
             </div>
             <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
               <span className="text-muted-foreground">Период:</span>
-              <span className="text-zinc-700 dark:text-zinc-300">
+              <span className="text-foreground/80">
                 {formatDateShort(trip.startDate)} –{" "}
                 {formatDateShort(trip.endDate)}
               </span>
             </div>
             <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
               <span className="text-muted-foreground">Участници:</span>
-              <span className="text-zinc-700 dark:text-zinc-300">
+              <span className="text-foreground/80">
                 <Link
                   href={`/accounting/trips/${trip.id}/athletes`}
                   title="Към списъка със състезатели"

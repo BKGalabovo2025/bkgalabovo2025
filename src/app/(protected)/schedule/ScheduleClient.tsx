@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { format } from "date-fns";
 import {
@@ -1069,7 +1069,7 @@ export default function ScheduleClient({
 
           {/* Scrollable Body Container */}
           <div className="custom-scrollbar flex-1 overflow-y-auto overscroll-contain p-3.5 sm:p-4.5 min-h-0">
-            <AlertDialogDescription className="text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <AlertDialogDescription className="text-xs sm:text-sm leading-relaxed text-muted-foreground">
               Това действие не може да бъде отменено. Записът ще бъде премахнат
               окончателно от базата данни.
             </AlertDialogDescription>

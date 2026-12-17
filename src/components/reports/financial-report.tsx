@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Calendar as CalendarIcon,
@@ -564,7 +564,7 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
                         </TableCell>
                         <TableCell>
                           <div className="flex flex-col gap-1">
-                            <span className="text-xs font-medium text-zinc-800 dark:text-zinc-200">
+                            <span className="text-xs font-medium text-foreground">
                               {s.items?.[0]?.name || "Продажба"}
                               {s.items && s.items.length > 1
                                 ? ` (+${s.items.length - 1})`

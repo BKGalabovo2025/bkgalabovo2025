@@ -22,7 +22,7 @@ function getMemberButtonClass(
   const base =
     "w-full text-left px-5 py-3.5 flex justify-between items-center transition-colors text-sm font-light";
   if (!isSelected)
-    return `${base} hover:bg-zinc-50 dark:hover:bg-zinc-900/50 text-zinc-800 dark:text-zinc-200`;
+    return `${base} hover:bg-zinc-50 dark:hover:bg-zinc-900/50 text-foreground`;
   if (clientTypeTab === "guest")
     return `${base} bg-amber-500/10 text-amber-950 dark:bg-amber-950/20 dark:text-amber-300`;
   return `${base} bg-emerald-50 text-emerald-950 dark:bg-emerald-950/20 dark:text-emerald-300`;
@@ -34,7 +34,7 @@ function getMemberAvatarClass(
 ): string {
   const base =
     "h-7 w-7 rounded-lg flex items-center justify-center text-[10px] font-semibold shrink-0";
-  if (!isSelected) return `${base} bg-zinc-100 dark:bg-zinc-800 text-zinc-500`;
+  if (!isSelected) return `${base} bg-muted text-zinc-500`;
   if (clientTypeTab === "guest") return `${base} bg-amber-500 text-white`;
   return `${base} bg-emerald-500 text-white`;
 }

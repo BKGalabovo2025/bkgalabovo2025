@@ -791,7 +791,7 @@ export function CampItineraryClient({
                 </div>
 
                 <div className="mt-0.5 flex items-center gap-1 leading-none">
-                  <span className="text-[9px] font-medium text-zinc-600 dark:text-zinc-400">
+                  <span className="text-[9px] font-medium text-muted-foreground">
                     {format(day.date, "dd MMM", { locale: bg })}
                   </span>
                   <span
@@ -871,9 +871,7 @@ export function CampItineraryClient({
             return (
               <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-sky-200/80 bg-linear-to-r from-sky-50/70 via-amber-50/50 to-cyan-50/70 px-3.5 py-2.5 text-xs shadow-2xs dark:border-sky-900/40 dark:from-sky-950/20 dark:via-amber-950/20 dark:to-cyan-950/20">
                 <div className="flex items-center gap-2 font-medium">
-                  <span className="text-zinc-600 dark:text-zinc-400">
-                    Прогноза:
-                  </span>
+                  <span className="text-muted-foreground">Прогноза:</span>
                   <span className="font-bold text-foreground">
                     {dayWeather.iconEmoji} {dayWeather.conditionText}
                   </span>
@@ -886,7 +884,7 @@ export function CampItineraryClient({
                     </Badge>
                   )}
                 </div>
-                <div className="flex flex-wrap items-center gap-3 font-semibold text-zinc-800 dark:text-zinc-200">
+                <div className="flex flex-wrap items-center gap-3 font-semibold text-foreground">
                   <span
                     title={`Въздух: Мин ${dayWeather.minAirTemp ?? dayWeather.airTemp}°C / Макс ${dayWeather.maxAirTemp ?? dayWeather.airTemp}°C`}
                     className="inline-flex items-center gap-1 text-amber-900 dark:text-amber-300"
@@ -909,7 +907,7 @@ export function CampItineraryClient({
                       "inline-flex items-center gap-1",
                       (dayWeather.rainProbability ?? 0) > 40
                         ? "text-blue-700 dark:text-blue-300"
-                        : "text-zinc-700 dark:text-zinc-300"
+                        : "text-foreground/80"
                     )}
                   >
                     <span>💧</span>
@@ -1100,7 +1098,7 @@ export function CampItineraryClient({
                                 <div className="mb-2 text-xs font-semibold text-zinc-500">
                                   Избрани упражнения:
                                 </div>
-                                <ul className="space-y-1.5 text-xs text-zinc-700 dark:text-zinc-300">
+                                <ul className="space-y-1.5 text-xs text-foreground/80">
                                   {session.exercises.map((exId) => {
                                     const ex = availableExercises.find(
                                       (e) => (e.id || e.name) === exId
@@ -1121,7 +1119,7 @@ export function CampItineraryClient({
 
                           {session.groups && session.groups.length > 0 && (
                             <div className="mt-3 flex flex-col gap-1.5 rounded-md border border-zinc-100 bg-zinc-50/50 p-2 dark:border-zinc-800 dark:bg-zinc-900/30">
-                              <div className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                              <div className="text-xs font-bold text-foreground/80">
                                 Групи:
                               </div>
                               {session.groups.map((sg) => {
@@ -1134,7 +1132,7 @@ export function CampItineraryClient({
                                     key={sg.id}
                                     className="text-xs text-zinc-500"
                                   >
-                                    <span className="font-semibold text-zinc-800 dark:text-zinc-200">
+                                    <span className="font-semibold text-foreground">
                                       {sg.name}
                                     </span>{" "}
                                     · {sg.memberIds.length} участници
@@ -1161,7 +1159,7 @@ export function CampItineraryClient({
                             </div>
                           )}
                           {session.description && (
-                            <div className="mt-3 border-l-2 border-amber-500/50 pl-2 text-xs text-zinc-600 dark:text-zinc-400">
+                            <div className="mt-3 border-l-2 border-amber-500/50 pl-2 text-xs text-muted-foreground">
                               <span className="font-semibold text-foreground">
                                 Бележки:{" "}
                               </span>
@@ -1411,7 +1409,7 @@ export function CampItineraryClient({
                               {ps.sessionGroups &&
                                 ps.sessionGroups.length > 0 && (
                                   <div className="mt-2 flex flex-col gap-1.5 rounded-md border border-zinc-100 bg-zinc-50/50 p-2 dark:border-zinc-800 dark:bg-zinc-900/30">
-                                    <div className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                                    <div className="text-xs font-bold text-foreground/80">
                                       Групи:
                                     </div>
                                     {ps.sessionGroups.map((sg) => {
@@ -1424,7 +1422,7 @@ export function CampItineraryClient({
                                           key={sg.id}
                                           className="text-xs text-zinc-500"
                                         >
-                                          <span className="font-semibold text-zinc-800 dark:text-zinc-200">
+                                          <span className="font-semibold text-foreground">
                                             {sg.name}
                                           </span>{" "}
                                           · {sg.memberIds.length} участници
@@ -1769,7 +1767,7 @@ export function CampItineraryClient({
 
                     {formGroups.length > 0 && (
                       <div className="mt-4">
-                        <h4 className="mb-2 text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+                        <h4 className="mb-2 text-sm font-semibold text-foreground">
                           Разпределение на участници
                         </h4>
                         <ScrollArea className="h-48 rounded-md border border-zinc-200 bg-zinc-50 p-2 dark:border-zinc-800 dark:bg-zinc-900/50">

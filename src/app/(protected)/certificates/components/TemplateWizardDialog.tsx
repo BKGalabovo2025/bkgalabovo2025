@@ -1,4 +1,4 @@
-﻿/* eslint-disable react/forbid-dom-props */
+/* eslint-disable react/forbid-dom-props */
 "use client";
 
 import {
@@ -2014,7 +2014,7 @@ export function TemplateWizardDialog({
                       <Label className="text-xs font-bold">
                         Отличие / Бадж на документа:
                       </Label>
-                      <label className="flex items-center gap-1.5 text-[11px] font-bold text-zinc-600 dark:text-zinc-400">
+                      <label className="flex items-center gap-1.5 text-[11px] font-bold text-muted-foreground">
                         <input
                           type="checkbox"
                           checked={hideRank}
@@ -2141,7 +2141,7 @@ export function TemplateWizardDialog({
                         <Label className="flex items-center gap-1.5 text-xs font-black text-zinc-900 uppercase dark:text-white">
                           <span>📜 Гръб на документа (двустранен печат)</span>
                         </Label>
-                        <label className="flex items-center gap-1.5 text-xs font-bold text-zinc-600 dark:text-zinc-400">
+                        <label className="flex items-center gap-1.5 text-xs font-bold text-muted-foreground">
                           <input
                             type="checkbox"
                             checked={includeBackside}

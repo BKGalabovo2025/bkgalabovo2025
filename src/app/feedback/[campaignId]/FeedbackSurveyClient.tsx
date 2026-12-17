@@ -293,7 +293,7 @@ export default function FeedbackSurveyClient({
           <h1 className="text-xl font-bold text-foreground">
             Анкетата не е намерена
           </h1>
-          <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
+          <p className="mt-2 text-xs text-muted-foreground">
             Възможно е линкът да е невалиден или анкетата да е била премахната.
           </p>
           <Button
@@ -320,7 +320,7 @@ export default function FeedbackSurveyClient({
           <h1 className="text-xl font-bold text-foreground">
             Тази анкета вече е приключила
           </h1>
-          <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
+          <p className="mt-2 text-xs text-muted-foreground">
             {isRecovery
               ? "Благодарим на всички клиенти, които споделиха своето мнение!"
               : "Благодарим на всички родители и състезатели, които споделиха своето мнение!"}
@@ -361,7 +361,7 @@ export default function FeedbackSurveyClient({
             Благодарим Ви за обратната връзка!
           </h2>
 
-          <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             {isRecovery ? (
               <>
                 Вашето мнение и обратна връзка са изключително ценни за екипа на{" "}
@@ -468,7 +468,7 @@ export default function FeedbackSurveyClient({
 
               {/* Role selection */}
               <div className="space-y-1.5">
-                <p className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                <p className="text-xs font-bold text-foreground/80">
                   Вие попълвате анкетата като:
                 </p>
                 <div className="grid grid-cols-3 gap-2">
@@ -546,7 +546,7 @@ export default function FeedbackSurveyClient({
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="surveyPhone"
-                    className="text-xs font-semibold text-zinc-600 dark:text-zinc-400"
+                    className="text-xs font-semibold text-muted-foreground"
                   >
                     Телефон за връзка (по избор)
                   </Label>
@@ -565,7 +565,7 @@ export default function FeedbackSurveyClient({
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="surveyEmail"
-                    className="text-xs font-semibold text-zinc-600 dark:text-zinc-400"
+                    className="text-xs font-semibold text-muted-foreground"
                   >
                     Имейл (по избор)
                   </Label>
@@ -626,7 +626,7 @@ export default function FeedbackSurveyClient({
                             }`}
                           />
                         </button>
-                        <span className="text-[10px] font-extrabold text-zinc-600 dark:text-zinc-400">
+                        <span className="text-[10px] font-extrabold text-muted-foreground">
                           {star}★
                         </span>
                       </div>
@@ -705,7 +705,7 @@ export default function FeedbackSurveyClient({
                         </div>
 
                         {q.description && (
-                          <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
+                          <p className="text-[11px] text-muted-foreground">
                             {q.description}
                           </p>
                         )}
@@ -752,7 +752,7 @@ export default function FeedbackSurveyClient({
                               )}
                             </div>
 
-                            <div className="flex items-center gap-2 text-[10px] text-zinc-600 dark:text-zinc-400">
+                            <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
                               <span>1★ = Слабо</span>
                               <span>•</span>
                               <span>3★ = Добро</span>
@@ -885,7 +885,7 @@ export default function FeedbackSurveyClient({
                   </>
                 )}
               </Button>
-              <p className="mt-2 text-center text-[11px] text-zinc-600 dark:text-zinc-400">
+              <p className="mt-2 text-center text-[11px] text-muted-foreground">
                 {isRecovery
                   ? "Благодарим Ви, че се грижите за Вашето възстановяване с нас! ⚡"
                   : "Благодарим Ви, че ни помагате да бъдем все по-добри! 🏸"}

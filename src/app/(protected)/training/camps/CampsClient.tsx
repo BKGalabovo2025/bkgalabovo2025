@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   CalendarDays,
@@ -177,14 +177,14 @@ export default function CampsClient({ section = "all" }: CampsClientProps) {
 
               <CardContent className="flex flex-1 flex-col justify-between pt-4">
                 <div className="space-y-3">
-                  <div className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <CalendarDays size={16} className="text-primary" />
                     <span>
                       {formatEventDateRange(startDateObj, endDateObj)}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <Users size={16} className="text-primary" />
                     <span>
                       {attendeesCount}{" "}

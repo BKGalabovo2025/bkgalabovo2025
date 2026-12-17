@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Download, Eye, FileText, Loader2, Pencil } from "lucide-react";
 import React, { useState } from "react";
@@ -116,7 +116,7 @@ export function TripProtocolView() {
                 : "Редактирай протокола и решението (дата, членове, място, мотиви)"
             }
           >
-            <Pencil className="mr-1.5 size-3.5 text-zinc-600 dark:text-zinc-400" />
+            <Pencil className="mr-1.5 size-3.5 text-muted-foreground" />
             Редактирай Протокол & Решение
           </Button>
 
@@ -259,7 +259,7 @@ export function TripProtocolView() {
             <span className="text-muted-foreground">
               Допълнителни решения и бележки:
             </span>
-            <p className="mt-1 leading-relaxed text-zinc-800 dark:text-zinc-200">
+            <p className="mt-1 leading-relaxed text-foreground">
               {trip.usDecisionNotes || "Няма въведени допълнителни бележки."}
             </p>
           </div>

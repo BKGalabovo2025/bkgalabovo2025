@@ -764,7 +764,7 @@ export function PublicCertificateClient({
                     <span>Заверен в клубния регистър</span>
                   </div>
                   {formattedIssuedAt && (
-                    <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                    <p className="text-xs text-muted-foreground">
                       Издаден на:{" "}
                       <span className="font-semibold text-zinc-900 dark:text-white">
                         {formattedIssuedAt}
@@ -864,7 +864,7 @@ export function PublicCertificateClient({
             <h2 className="text-sm font-bold text-zinc-900 dark:text-white">
               Споделете този ваучер
             </h2>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400">
+            <p className="text-xs text-muted-foreground">
               Ваучерът може да бъде отворен, принтиран или представен директно
               от мобилен телефон.
             </p>
@@ -909,10 +909,10 @@ export function PublicCertificateClient({
 
           {/* Club Info & Location */}
           <div className="space-y-1 border-t border-zinc-100 pt-4 text-[11px] text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
-            <div className="font-semibold text-zinc-700 dark:text-zinc-300">
+            <div className="font-semibold text-foreground/80">
               Бадминтон Клуб Гълъбово & Recovery Zone by ZM
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-3 text-zinc-600 dark:text-zinc-400">
+            <div className="flex flex-wrap items-center justify-center gap-3 text-muted-foreground">
               <span className="flex items-center gap-1">
                 <MapPin className="size-3 text-red-500" />
                 гр. Гълъбово

@@ -47,7 +47,7 @@ export function CookieConsentBanner() {
       className="fixed bottom-4 z-50 mx-auto max-w-2xl rounded-2xl border border-zinc-200 bg-white p-4 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 inset-x-4"
     >
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[11px] leading-snug text-zinc-700 dark:text-zinc-300 sm:text-xs sm:leading-relaxed">
+        <p className="text-[11px] leading-snug text-foreground/80 sm:text-xs sm:leading-relaxed">
           Използваме необходими бисквитки, а с ваше съгласие — аналитика и
           превод.{" "}
           <Link

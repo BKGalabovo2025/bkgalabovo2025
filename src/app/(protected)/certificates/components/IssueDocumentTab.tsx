@@ -1,4 +1,4 @@
-﻿/* eslint-disable @typescript-eslint/no-unused-vars, sonarjs/no-unused-vars, sonarjs/unused-import */
+/* eslint-disable @typescript-eslint/no-unused-vars, sonarjs/no-unused-vars, sonarjs/unused-import */
 "use client";
 
 import confetti from "canvas-confetti";
@@ -820,7 +820,7 @@ export function IssueDocumentTab({
               <form onSubmit={handleIssueSubmit} className="space-y-3">
                 {/* 1. Template Selector */}
                 <div className="space-y-1">
-                  <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                  <Label className="text-xs font-bold text-foreground/80">
                     Избор на одобрен шаблон{" "}
                     <span className="text-red-500">*</span>
                   </Label>
@@ -1029,7 +1029,7 @@ export function IssueDocumentTab({
                 {/* 2. Recipient Mode Selector */}
                 <div className="space-y-2 pt-1">
                   <div className="flex items-center justify-between">
-                    <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                    <Label className="text-xs font-bold text-foreground/80">
                       Получател на документа{" "}
                       <span className="text-red-500">*</span>
                     </Label>
@@ -1155,7 +1155,7 @@ export function IssueDocumentTab({
                   {/* Recipient Details Inputs */}
                   <div className="space-y-2.5 pt-1">
                     <div className="space-y-1">
-                      <Label className="text-[11px] font-bold text-zinc-600 dark:text-zinc-400">
+                      <Label className="text-[11px] font-bold text-muted-foreground">
                         Трите имена на получателя
                       </Label>
                       <Input
@@ -1168,7 +1168,7 @@ export function IssueDocumentTab({
                     </div>
 
                     <div className="space-y-1">
-                      <Label className="text-[11px] font-bold text-zinc-600 dark:text-zinc-400">
+                      <Label className="text-[11px] font-bold text-muted-foreground">
                         Училище / Детска градина / Клуб
                       </Label>
                       <Input
@@ -1800,7 +1800,7 @@ export function IssueDocumentTab({
                     className={`flex items-center justify-between rounded-2xl border p-3 ${rankColor}`}
                   >
                     <div className="min-w-0 pr-3">
-                      <span className="inline-block text-[11px] font-black uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
+                      <span className="inline-block text-[11px] font-black uppercase tracking-wider text-foreground/80">
                         {rankIcon}
                       </span>
                       <h5 className="wrap-break-word text-sm font-bold text-zinc-900 dark:text-white">

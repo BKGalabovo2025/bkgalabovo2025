@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { ArrowRight, CheckCircle2, Clock, Inbox, Phone } from "lucide-react";
 import Link from "next/link";
@@ -247,7 +247,7 @@ export function InquiriesNotificationCard() {
         {/* Status Counter Pills */}
         <div className="mt-4 grid grid-cols-4 gap-2 text-center text-[10px]">
           <div className="rounded-xl border border-zinc-100 bg-zinc-50/70 py-1.5 dark:border-zinc-800 dark:bg-zinc-800/40">
-            <span className="block text-xs font-bold text-zinc-800 dark:text-zinc-200">
+            <span className="block text-xs font-bold text-foreground">
               {stats.total}
             </span>
             <span className="text-[9px] font-semibold text-zinc-400 uppercase">

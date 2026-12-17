@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { ArrowLeft, Check, Link2, Pencil, Sparkles } from "lucide-react";
 import Link from "next/link";
@@ -280,14 +280,14 @@ export function MemberProfileHeader() {
                           {lastPayment && (
                             <>
                               <span className="size-1 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-                              <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                              <span className="text-xs font-semibold text-foreground/80">
                                 {lastPayment.toLocaleDateString("bg-BG")}
                               </span>
                             </>
                           )}
                         </div>
                         {overdueReason && (
-                          <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
+                          <p className="mt-1 text-xs text-muted-foreground">
                             {overdueReason}
                           </p>
                         )}

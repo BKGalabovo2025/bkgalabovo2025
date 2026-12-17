@@ -94,10 +94,8 @@ export function CallLogDialog({
           </div>
           <DialogDescription className="mt-1 text-xs text-zinc-500">
             Запишете резултата от проведения разговор с{" "}
-            <strong className="text-zinc-800 dark:text-zinc-200">
-              {contact.name}
-            </strong>{" "}
-            ({contact.phone || "без телефон"}).
+            <strong className="text-foreground">{contact.name}</strong> (
+            {contact.phone || "без телефон"}).
           </DialogDescription>
         </div>
 
@@ -110,7 +108,7 @@ export function CallLogDialog({
             <div className="space-y-1.5">
               <Label
                 htmlFor="call-outcome-select"
-                className="text-xs font-bold text-zinc-600 dark:text-zinc-400"
+                className="text-xs font-bold text-muted-foreground"
               >
                 Резултат от обаждането
               </Label>
@@ -136,7 +134,7 @@ export function CallLogDialog({
             <div className="space-y-1.5">
               <Label
                 htmlFor="call-status-select"
-                className="text-xs font-bold text-zinc-600 dark:text-zinc-400"
+                className="text-xs font-bold text-muted-foreground"
               >
                 Статус на контакта след разговора
               </Label>
@@ -171,7 +169,7 @@ export function CallLogDialog({
             <div className="space-y-1.5">
               <Label
                 htmlFor="call-notes"
-                className="text-xs font-bold text-zinc-600 dark:text-zinc-400"
+                className="text-xs font-bold text-muted-foreground"
               >
                 Допълнителни бележки / подробности
               </Label>

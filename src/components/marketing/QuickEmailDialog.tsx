@@ -273,7 +273,7 @@ export function QuickEmailDialog({
           <div className="space-y-1.5">
             <Label
               htmlFor="quick-email-sender"
-              className="text-xs font-bold text-zinc-700 dark:text-zinc-300"
+              className="text-xs font-bold text-foreground/80"
             >
               Изпрати от официалната поща на: *
             </Label>
@@ -307,7 +307,7 @@ export function QuickEmailDialog({
               <div className="flex items-center justify-between">
                 <Label
                   htmlFor="quick-email-template"
-                  className="text-xs font-bold text-zinc-600 dark:text-zinc-400"
+                  className="text-xs font-bold text-muted-foreground"
                 >
                   Шаблони за{" "}
                   {senderProfile === "recoveryzone"
@@ -351,7 +351,7 @@ export function QuickEmailDialog({
           <div className="space-y-1.5">
             <Label
               htmlFor="quick-email-subject"
-              className="text-xs font-bold text-zinc-600 dark:text-zinc-400"
+              className="text-xs font-bold text-muted-foreground"
             >
               Тема на имейла *
             </Label>
@@ -371,7 +371,7 @@ export function QuickEmailDialog({
             <div className="flex items-center justify-between">
               <Label
                 htmlFor="quick-email-body"
-                className="text-xs font-bold text-zinc-600 dark:text-zinc-400"
+                className="text-xs font-bold text-muted-foreground"
               >
                 Текст на съобщението *
               </Label>

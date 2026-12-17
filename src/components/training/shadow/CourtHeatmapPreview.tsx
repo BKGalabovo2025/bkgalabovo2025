@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Flame, Sparkles } from "lucide-react";
 import React, { useId, useMemo, useState } from "react";
@@ -457,7 +457,7 @@ export function CourtHeatmapPreview({
       </div>
 
       {/* Heatmap Legend */}
-      <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] font-semibold text-zinc-600 dark:text-zinc-400">
+      <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] font-semibold text-muted-foreground">
         <div className="flex items-center gap-1.5">
           <span className="size-3 rounded-full border border-emerald-500 bg-emerald-500/40" />
           <span>Ниска (1–29%)</span>
@@ -492,7 +492,7 @@ export function CourtHeatmapPreview({
                   %)
                 </Badge>
               </div>
-              <p className="text-xs text-zinc-700 dark:text-zinc-300">
+              <p className="text-xs text-foreground/80">
                 {ZONE_DESCRIPTIONS[selectedZone] ||
                   "Специфично придвижване на корта."}
               </p>

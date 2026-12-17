@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Calendar,
@@ -770,21 +770,21 @@ export function MembersTableComponent({
                       />
                     </div>
                   </TableHead>
-                  <TableHead className="min-w-52 px-3 py-2.5 text-[10px] font-semibold tracking-widest text-zinc-600 dark:text-zinc-400 uppercase">
+                  <TableHead className="min-w-52 px-3 py-2.5 text-[10px] font-semibold tracking-widest text-muted-foreground uppercase">
                     Член / Име
                   </TableHead>
-                  <TableHead className="px-3 py-2.5 text-[10px] font-semibold tracking-widest text-zinc-600 dark:text-zinc-400 uppercase">
+                  <TableHead className="px-3 py-2.5 text-[10px] font-semibold tracking-widest text-muted-foreground uppercase">
                     Контакт (Имейл / Тел.)
                   </TableHead>
-                  <TableHead className="w-36 px-3 py-2.5 text-[10px] font-semibold tracking-widest text-zinc-600 dark:text-zinc-400 uppercase">
+                  <TableHead className="w-36 px-3 py-2.5 text-[10px] font-semibold tracking-widest text-muted-foreground uppercase">
                     {showCategoryBadge
                       ? "Категория & Възраст"
                       : "Възрастова група"}
                   </TableHead>
-                  <TableHead className="hidden w-32 px-3 py-2.5 text-[10px] font-semibold tracking-widest text-zinc-600 dark:text-zinc-400 uppercase lg:table-cell">
+                  <TableHead className="hidden w-32 px-3 py-2.5 text-[10px] font-semibold tracking-widest text-muted-foreground uppercase lg:table-cell">
                     Регистрация
                   </TableHead>
-                  <TableHead className="w-28 px-4 py-2.5 text-right text-[10px] font-semibold tracking-widest text-zinc-600 dark:text-zinc-400 uppercase">
+                  <TableHead className="w-28 px-4 py-2.5 text-right text-[10px] font-semibold tracking-widest text-muted-foreground uppercase">
                     Статус
                   </TableHead>
                   <TableHead className="w-24 px-2 py-2.5 text-right">
@@ -897,7 +897,7 @@ export function MembersTableComponent({
                           </div>
                         </TableCell>
                         <TableCell className="hidden px-3 py-2 lg:table-cell">
-                          <div className="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400">
+                          <div className="flex items-center gap-1.5 text-muted-foreground">
                             <Calendar
                               className="size-3 text-zinc-400"
                               strokeWidth={1.5}
@@ -1053,7 +1053,7 @@ export function MembersTableComponent({
                           aria-label={`Избери ${member.firstName} ${member.lastName}`}
                         />
                       </div>
-                      <Avatar className="size-8.5 shrink-0 rounded-lg border border-zinc-100 dark:border-zinc-800">
+                      <Avatar className="size-8.5 shrink-0 rounded-lg border border-border/60">
                         {getValidAvatarUrl(member.avatarUrl) ? (
                           <Image
                             src={getValidAvatarUrl(member.avatarUrl)!}

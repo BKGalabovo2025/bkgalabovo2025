@@ -133,7 +133,7 @@ export function PdfVoucherCanvas({ fileUrl, fileName }: PdfVoucherCanvasProps) {
     return (
       <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-6 text-center dark:border-zinc-800 dark:bg-zinc-900">
         <FileText className="size-10 text-red-400" />
-        <p className="text-sm font-bold text-zinc-800 dark:text-zinc-200">
+        <p className="text-sm font-bold text-foreground">
           {fileName || "Ваучер за подарък.pdf"}
         </p>
         <a

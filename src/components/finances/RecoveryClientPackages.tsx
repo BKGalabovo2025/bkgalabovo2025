@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { format } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -143,7 +143,7 @@ export function RecoveryClientPackages() {
                   </TableCell>
                   <TableCell className="py-4">
                     <div className="flex flex-col">
-                      <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
+                      <span className="text-sm font-medium text-muted-foreground">
                         {pkg.packageName || "Пакет"}
                       </span>
                       {pkg.purchaseDate && (
@@ -258,7 +258,7 @@ export function RecoveryClientPackages() {
               </div>
               <div className="flex items-center justify-between rounded-xl bg-zinc-50 p-3 dark:bg-zinc-900/50">
                 <div className="flex flex-col">
-                  <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
+                  <span className="text-sm font-medium text-muted-foreground">
                     {pkg.packageName || "Пакет"}
                   </span>
                   {pkg.purchaseDate && (

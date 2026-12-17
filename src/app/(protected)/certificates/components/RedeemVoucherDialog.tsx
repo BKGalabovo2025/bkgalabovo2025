@@ -144,7 +144,7 @@ export function RedeemVoucherDialog({
                       className="flex items-center justify-between rounded-lg bg-zinc-100/60 p-2 dark:bg-zinc-900"
                     >
                       <div className="space-y-0.5">
-                        <span className="font-bold text-zinc-700 dark:text-zinc-300">
+                        <span className="font-bold text-foreground/80">
                           Процедура #{log.sessionNumber}
                         </span>
                         {log.note && (
@@ -164,7 +164,7 @@ export function RedeemVoucherDialog({
 
           {/* Note input */}
           <div className="space-y-1.5 pt-1">
-            <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+            <Label className="text-xs font-bold text-foreground/80">
               Бележка към процедурата (по избор)
             </Label>
             <Textarea

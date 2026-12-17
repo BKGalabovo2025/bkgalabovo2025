@@ -30,7 +30,7 @@ export function PortalFinancesTabView() {
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* ── Section 1: Monthly Status & 6-month Breakdown ─────────────── */}
       <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-zinc-100 dark:border-zinc-800">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-border/60">
           <div className="flex items-start gap-3 min-w-0">
             <div
               className={cn(
@@ -65,7 +65,7 @@ export function PortalFinancesTabView() {
               </div>
               <p className="text-xs text-zinc-500 mt-0.5">
                 Последно отчетено плащане:{" "}
-                <strong className="text-zinc-700 dark:text-zinc-300">
+                <strong className="text-foreground/80">
                   {feeStatus?.lastPaymentDate
                     ? new Date(feeStatus.lastPaymentDate).toLocaleDateString(
                         "bg-BG"
@@ -100,7 +100,7 @@ export function PortalFinancesTabView() {
                     key={m.monthKey}
                     className="rounded-2xl border border-zinc-200/80 bg-zinc-50/60 p-3 text-center dark:border-zinc-800 dark:bg-zinc-950/50 shadow-2xs"
                   >
-                    <p className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
+                    <p className="text-xs font-bold text-foreground">
                       {m.monthLabel}
                     </p>
                     <div className="mt-1 flex justify-center">
@@ -134,7 +134,7 @@ export function PortalFinancesTabView() {
 
       {/* ── Section 2: Complete Financial Dossier & Receipts ──────────── */}
       <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-zinc-100 dark:border-zinc-800">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-border/60">
           <div>
             <h3 className="text-sm font-black tracking-wider text-zinc-900 dark:text-white uppercase flex items-center gap-2">
               <ShoppingBag size={16} className="text-blue-600" />
@@ -260,7 +260,7 @@ export function PortalFinancesTabView() {
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-zinc-500">
                     <span>
                       Дата:{" "}
-                      <strong className="text-zinc-700 dark:text-zinc-300">
+                      <strong className="text-foreground/80">
                         {tx.issueDate ||
                           (tx.date
                             ? new Date(tx.date).toLocaleDateString("bg-BG")
@@ -270,7 +270,7 @@ export function PortalFinancesTabView() {
                     <span>•</span>
                     <span>
                       Метод:{" "}
-                      <strong className="text-zinc-700 dark:text-zinc-300">
+                      <strong className="text-foreground/80">
                         {tx.paymentMethod}
                       </strong>
                     </span>
@@ -285,7 +285,7 @@ export function PortalFinancesTabView() {
                   </div>
                 </div>
 
-                <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 shrink-0 border-t sm:border-t-0 pt-2 sm:pt-0 border-zinc-100 dark:border-zinc-800">
+                <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 shrink-0 border-t sm:border-t-0 pt-2 sm:pt-0 border-border/60">
                   <div className="text-base font-black text-zinc-900 dark:text-white">
                     {formatPrice(tx.amount)}
                   </div>

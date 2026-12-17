@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   ArrowRightLeft,
@@ -1951,7 +1951,7 @@ export function ShadowSetupForm({
                               className={`flex items-center gap-1.5 text-xs font-bold leading-tight ${
                                 settings.calloutMode === c.id
                                   ? "text-blue-600 dark:text-blue-400"
-                                  : "text-zinc-700 dark:text-zinc-300"
+                                  : "text-foreground/80"
                               }`}
                             >
                               <span>{c.icon}</span>
@@ -2579,7 +2579,7 @@ export function ShadowSetupForm({
                                     className={`block truncate text-xs font-bold leading-snug ${
                                       isChecked
                                         ? "text-blue-700 dark:text-blue-300"
-                                        : "text-zinc-800 dark:text-zinc-200"
+                                        : "text-foreground"
                                     }`}
                                   >
                                     {m.displayName ||

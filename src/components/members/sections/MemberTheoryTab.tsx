@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { History, Trash2, Trophy } from "lucide-react";
 import Link from "next/link";
@@ -46,9 +46,7 @@ export const MemberTheoryTab = ({ memberId }: MemberTheoryTabProps) => {
     return (
       <div className="rounded-2xl border border-dashed border-border py-16 text-center">
         <History className="mx-auto mb-4 size-10 text-zinc-300 dark:text-zinc-700" />
-        <h3 className="font-bold text-zinc-700 dark:text-zinc-300">
-          Няма попълнени тестове
-        </h3>
+        <h3 className="font-bold text-foreground/80">Няма попълнени тестове</h3>
         <p className="mt-1 text-sm text-zinc-400">
           Това дете все още не е предало нито един теоретичен тест.
         </p>
@@ -111,7 +109,7 @@ export const MemberTheoryTab = ({ memberId }: MemberTheoryTabProps) => {
               key={r.id}
               className="overflow-hidden rounded-2xl border-border"
             >
-              <div className="flex items-start justify-between gap-2 bg-zinc-50 dark:bg-zinc-900 px-5 py-4">
+              <div className="flex items-start justify-between gap-2 bg-muted/50 px-5 py-4">
                 <div className="flex-1">
                   <div className="mb-1 flex items-center gap-2">
                     <Badge
@@ -155,7 +153,7 @@ export const MemberTheoryTab = ({ memberId }: MemberTheoryTabProps) => {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 border-t border-zinc-100 dark:border-zinc-800 pt-3 text-xs">
+                <div className="grid grid-cols-2 gap-2 border-t border-border/60 pt-3 text-xs">
                   <div>
                     <span className="text-muted-foreground">Автоматични: </span>
                     <span className="font-bold dark:text-zinc-100">
@@ -171,11 +169,11 @@ export const MemberTheoryTab = ({ memberId }: MemberTheoryTabProps) => {
                 </div>
 
                 {isReviewed && r.coachFeedback && (
-                  <div className="mt-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 p-3">
+                  <div className="mt-2 rounded-xl bg-muted/50 p-3">
                     <p className="mb-1 text-[10px] font-bold text-zinc-400 uppercase">
                       Отзив от треньор
                     </p>
-                    <p className="text-xs text-zinc-700 dark:text-zinc-300 italic">
+                    <p className="text-xs text-foreground/80 italic">
                       &quot;{r.coachFeedback}&quot;
                     </p>
                   </div>

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   AlertCircle,
@@ -255,15 +255,13 @@ export function DocumentSignerClient({
             <div className="space-y-6 p-6 sm:p-8">
               <div className="rounded-2xl border border-zinc-100 bg-zinc-50/70 p-4 space-y-3 dark:border-zinc-800 dark:bg-zinc-950/60">
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-zinc-600 dark:text-zinc-400">
-                    Документ:
-                  </span>
+                  <span className="text-muted-foreground">Документ:</span>
                   <span className="font-semibold text-foreground">
                     {data.documentTitle}
                   </span>
                 </div>
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-zinc-600 dark:text-zinc-400">
+                  <span className="text-muted-foreground">
                     Състезател / Член:
                   </span>
                   <span className="font-semibold text-foreground">
@@ -272,9 +270,7 @@ export function DocumentSignerClient({
                 </div>
                 {data.parentData?.parentName && (
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-zinc-600 dark:text-zinc-400">
-                      Подписано от:
-                    </span>
+                    <span className="text-muted-foreground">Подписано от:</span>
                     <span className="font-semibold text-foreground">
                       {data.parentData.parentName}
                     </span>
@@ -282,9 +278,7 @@ export function DocumentSignerClient({
                 )}
                 {signedDateStr && (
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-zinc-600 dark:text-zinc-400">
-                      Дата и час:
-                    </span>
+                    <span className="text-muted-foreground">Дата и час:</span>
                     <span className="font-semibold text-foreground">
                       {signedDateStr} ч.
                     </span>
@@ -324,7 +318,7 @@ export function DocumentSignerClient({
                   onClick={() => window.print()}
                   className="rounded-xl border-zinc-200 text-xs font-semibold hover:bg-zinc-50 shadow-2xs dark:border-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-800"
                 >
-                  <Printer className="mr-1.5 size-3.5 text-zinc-600 dark:text-zinc-400" />
+                  <Printer className="mr-1.5 size-3.5 text-muted-foreground" />
                   Принтирай / Запази като PDF
                 </Button>
               </div>
@@ -415,7 +409,7 @@ export function DocumentSignerClient({
                 {data.memberName}
               </span>
             </div>
-            <div className="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400">
+            <div className="flex items-center gap-1.5 text-muted-foreground">
               <Clock className="size-3.5" />
               <span>Срок на линка: {formattedExpiry} г.</span>
             </div>
@@ -556,7 +550,7 @@ export function DocumentSignerClient({
 
             {/* Participation selection for application */}
             {data.documentType === "membershipApplication" && (
-              <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800">
+              <div className="pt-2 border-t border-border/60">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-semibold text-foreground">
                     Избор на форма на участие / абонамент
@@ -634,7 +628,7 @@ export function DocumentSignerClient({
                   onCheckedChange={(c) => setAgreedToRules(!!c)}
                   className="mt-0.5"
                 />
-                <span className="text-zinc-800 dark:text-zinc-200">
+                <span className="text-foreground">
                   <strong>Запознат/а съм и приемам:</strong> Потвърждавам, че
                   прочетох съдържанието на документа по-долу, приемам изложените
                   условия и потвърждавам верността на въведените данни. *
@@ -647,7 +641,7 @@ export function DocumentSignerClient({
                   onCheckedChange={(c) => setAgreedToGdpr(!!c)}
                   className="mt-0.5"
                 />
-                <span className="text-zinc-800 dark:text-zinc-200">
+                <span className="text-foreground">
                   <strong>Съгласие за лични данни (GDPR):</strong> Давам своето
                   съгласие личните ми данни и тези на детето да бъдат
                   обработвани от клуба за целите на тренировъчната и

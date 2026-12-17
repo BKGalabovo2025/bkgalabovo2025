@@ -444,7 +444,7 @@ export function ServiceForm({
                         )}
                         className="rounded-md"
                       />
-                      <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                      <span className="text-sm font-medium text-foreground/80">
                         {group}
                       </span>
                     </label>

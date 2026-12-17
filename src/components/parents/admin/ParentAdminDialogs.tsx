@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Check, CheckCircle2, Copy } from "lucide-react";
 import React, { useMemo, useState } from "react";
@@ -332,7 +332,7 @@ export function ParentAdminDialogs() {
               <div>
                 <Label
                   htmlFor="admin-approve-child-id"
-                  className="text-xs font-bold uppercase text-zinc-600 dark:text-zinc-400"
+                  className="text-xs font-bold uppercase text-muted-foreground"
                 >
                   Изберете член (дете) от картотеката:
                 </Label>
@@ -379,7 +379,7 @@ export function ParentAdminDialogs() {
 
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Label className="text-xs font-bold uppercase text-zinc-600 dark:text-zinc-400">
+                  <Label className="text-xs font-bold uppercase text-muted-foreground">
                     Права за видимост на данни за това дете:
                   </Label>
                   <div className="flex items-center gap-1.5">
@@ -411,7 +411,7 @@ export function ParentAdminDialogs() {
                   {PERMISSION_FIELDS.map((field) => (
                     <label
                       key={field.key}
-                      className="flex items-center gap-2 cursor-pointer select-none text-zinc-700 dark:text-zinc-300"
+                      className="flex items-center gap-2 cursor-pointer select-none text-foreground/80"
                     >
                       <input
                         type="checkbox"
@@ -475,7 +475,7 @@ export function ParentAdminDialogs() {
             <div className="py-2">
               <Label
                 htmlFor="admin-reject-reason"
-                className="text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+                className="text-xs font-semibold text-foreground/80"
               >
                 Причина за отказа:
               </Label>
@@ -709,7 +709,7 @@ export function ParentAdminDialogs() {
                 {PERMISSION_FIELDS.map((field) => (
                   <label
                     key={field.key}
-                    className="flex items-center gap-2 cursor-pointer select-none text-zinc-700 dark:text-zinc-300"
+                    className="flex items-center gap-2 cursor-pointer select-none text-foreground/80"
                   >
                     <input
                       type="checkbox"
@@ -885,7 +885,7 @@ export function ParentAdminDialogs() {
             )}
 
             <div className="rounded-2xl border border-blue-100 bg-blue-50/50 p-4 dark:border-blue-900/40 dark:bg-blue-950/20 space-y-3">
-              <div className="text-xs space-y-1.5 text-zinc-700 dark:text-zinc-300">
+              <div className="text-xs space-y-1.5 text-foreground/80">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Родител:</span>
                   <span className="font-bold">

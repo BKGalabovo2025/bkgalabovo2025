@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { format } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -175,7 +175,7 @@ export function SharedEventHistory({
                       <div className="rounded-xl bg-zinc-100 p-2 dark:bg-zinc-800">
                         {getEventIcon(event.type)}
                       </div>
-                      <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                      <span className="text-sm font-medium text-foreground/80">
                         {getEventLabel(event.type)}
                       </span>
                     </div>
@@ -216,7 +216,7 @@ export function SharedEventHistory({
                     </>
                   )}
                   <TableCell className="py-4 text-right">
-                    <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                    <span className="text-sm font-medium text-foreground/80">
                       {event.userName}
                     </span>
                   </TableCell>
@@ -262,7 +262,7 @@ export function SharedEventHistory({
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                  <span className="text-xs font-medium text-foreground/80">
                     {event.userName}
                   </span>
                 </div>

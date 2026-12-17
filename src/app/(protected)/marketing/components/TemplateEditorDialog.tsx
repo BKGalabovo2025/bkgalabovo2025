@@ -135,7 +135,7 @@ export function TemplateEditorDialog({
             <div className="space-y-1">
               <Label
                 htmlFor="template-title-input"
-                className="text-xs font-bold text-zinc-700 dark:text-zinc-300"
+                className="text-xs font-bold text-foreground/80"
               >
                 Заглавие на шаблона *
               </Label>
@@ -155,7 +155,7 @@ export function TemplateEditorDialog({
               <div className="space-y-1">
                 <Label
                   htmlFor="template-category-select"
-                  className="text-xs font-bold text-zinc-700 dark:text-zinc-300"
+                  className="text-xs font-bold text-foreground/80"
                 >
                   Категория
                 </Label>
@@ -189,7 +189,7 @@ export function TemplateEditorDialog({
               <div className="space-y-1">
                 <Label
                   htmlFor="template-channel-badge"
-                  className="text-xs font-bold text-zinc-700 dark:text-zinc-300"
+                  className="text-xs font-bold text-foreground/80"
                 >
                   Канал за комуникация
                 </Label>
@@ -206,7 +206,7 @@ export function TemplateEditorDialog({
             <div className="space-y-1">
               <Label
                 htmlFor="template-subject-input"
-                className="text-xs font-bold text-zinc-700 dark:text-zinc-300"
+                className="text-xs font-bold text-foreground/80"
               >
                 Тема на имейла (Subject) *
               </Label>
@@ -246,7 +246,7 @@ export function TemplateEditorDialog({
             <div className="space-y-1">
               <Label
                 htmlFor="template-message-text"
-                className="text-xs font-bold text-zinc-700 dark:text-zinc-300"
+                className="text-xs font-bold text-foreground/80"
               >
                 Текст на съобщението *
               </Label>

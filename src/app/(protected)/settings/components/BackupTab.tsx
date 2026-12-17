@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   AlertCircle,
@@ -231,7 +231,7 @@ export function BackupTab() {
       return (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-200 py-12 text-center dark:border-zinc-800">
           <AlertCircle className="size-8 text-zinc-400" />
-          <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-3 text-sm text-muted-foreground">
             Все още няма създадени архиви.
           </p>
           <p className="mt-1 text-xs text-zinc-400">
@@ -243,10 +243,10 @@ export function BackupTab() {
     }
 
     return (
-      <div className="overflow-x-auto rounded-2xl border border-zinc-100 dark:border-zinc-800">
+      <div className="overflow-x-auto rounded-2xl border border-border/60">
         <Table>
-          <TableHeader className="bg-zinc-50 dark:bg-zinc-900/50">
-            <TableRow className="border-zinc-100 dark:border-zinc-800">
+          <TableHeader className="bg-muted/50/50">
+            <TableRow className="border-border/60">
               <TableHead className="text-[11px] font-medium tracking-wider uppercase">
                 Идентификатор / Дата (София)
               </TableHead>

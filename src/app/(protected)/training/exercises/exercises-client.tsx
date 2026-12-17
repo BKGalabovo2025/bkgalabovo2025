@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   BookOpen,
@@ -441,7 +441,7 @@ export default function ExercisesClient({
                     <h3 className="mb-2 text-lg leading-tight font-bold text-foreground">
                       {ex.name}
                     </h3>
-                    <p className="mb-4 line-clamp-2 text-sm text-zinc-600 dark:text-zinc-400">
+                    <p className="mb-4 line-clamp-2 text-sm text-muted-foreground">
                       {ex.description}
                     </p>
                     {ex.coachingPoints && ex.coachingPoints.length > 0 && (

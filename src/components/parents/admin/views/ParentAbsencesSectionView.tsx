@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   CalendarDays,
@@ -186,10 +186,7 @@ export function ParentAbsencesSectionView() {
   if (absences.length === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-zinc-300 p-12 text-center dark:border-zinc-800">
-        <CalendarDays
-          size={40}
-          className="mx-auto text-zinc-400 dark:text-zinc-500"
-        />
+        <CalendarDays size={40} className="mx-auto text-muted-foreground" />
         <h3 className="mt-3 text-base font-bold text-zinc-900 dark:text-white">
           Няма подадени уведомления за отсъствие
         </h3>
@@ -244,7 +241,7 @@ export function ParentAbsencesSectionView() {
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <div className="relative w-full sm:w-64">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-zinc-400 dark:text-zinc-500" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
             <Input
               id="parent-absences-search"
               name="parentAbsencesSearch"
@@ -342,7 +339,7 @@ export function ParentAbsencesSectionView() {
 
       {(unseenOnPage.length > 0 || selectedIds.length > 0) && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900/60">
-          <label className="flex items-center gap-2 text-xs font-medium text-zinc-700 dark:text-zinc-300 cursor-pointer">
+          <label className="flex items-center gap-2 text-xs font-medium text-foreground/80 cursor-pointer">
             <input
               type="checkbox"
               checked={allUnseenOnPageSelected}
@@ -503,7 +500,7 @@ export function ParentAbsencesSectionView() {
       )}
 
       {totalPages > 1 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-zinc-600 dark:text-zinc-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-muted-foreground">
           <span>
             Страница {safePage} от {totalPages} (общо {filteredAbsences.length})
           </span>

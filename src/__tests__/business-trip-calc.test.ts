@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { SiteConfig } from "../config/sites";
+import { getTripReadiness } from "../app/(protected)/accounting/accounting-trip-helpers";
+import { getSiteConfig, SiteConfig } from "../config/sites";
 import {
   buildTripRouteDescription,
   buildTripRouteLabel,
@@ -18,6 +19,7 @@ import {
   resolvePersonRate,
   usesCoachOriginRoute,
 } from "../lib/business-trip-calc";
+import { checkTripCompleteness } from "../lib/business-trip-checklist";
 import {
   getTripAttendanceNumber,
   getTripBaseNumber,
@@ -38,6 +40,7 @@ import {
 } from "../lib/business-trip-protocol";
 import {
   buildReportApplicationsText,
+  buildResultsSectionText,
   buildStaySectionText,
   generateDefaultReportText,
 } from "../lib/business-trip-report";
@@ -1518,6 +1521,128 @@ describe("Business Trip Per Diem & Accounting Calculations", () => {
 
       const summary = calculateTripExpensesSummary(trip, fuelExpenses);
       expect(summary.effectiveFuelEUR).toBeCloseTo(26, 1);
+    });
+  });
+
+  describe("sleep_only coverage (Само нощувки) & varied report section 2 (A5-006, A5-007)", () => {
+    it("calculates 0 EUR per diem and 0 EUR transport while keeping accommodation nights for sleep_only", () => {
+      const sleepTrip: BusinessTrip = {
+        id: "trip-sleep-only",
+        siteId: "bkgalabovo",
+        status: "draft",
+        title: "ДЛШ София",
+        destination: "гр. София",
+        startDate: "2026-05-01T08:00:00.000Z",
+        endDate: "2026-05-03T18:00:00.000Z",
+        coachId: "coach-1",
+        coachName: "Мира Георгиева",
+        participantsIds: ["ath-1"],
+        transportType: "free",
+        expensesCoverage: "sleep_only",
+        financials: {
+          perDiemRateEUR: 22,
+          accommodationRateEUR: 25,
+          isCommercialActivity: false,
+        },
+      };
+
+      expect(isTripCoverageWithoutAccom("sleep_only", 25, 0)).toBe(false);
+
+      const totals = calculateTripStatementTotals(sleepTrip);
+      expect(totals.plannedNights).toBe(2);
+      expect(totals.calcPerDiemEUR).toBe(0);
+      expect(totals.calcAccomEUR).toBe(100);
+
+      const site: SiteConfig = getSiteConfig("bkgalabovo");
+
+      const protocolText = generateDefaultProtocolText(sleepTrip, site, {});
+      expect(protocolText).toContain("квартирни пари");
+      expect(protocolText).toContain(
+        "транспортът е без разход за клуба; дневни пари не се изплащат"
+      );
+
+      const checks = checkTripCompleteness(sleepTrip, []);
+      expect(checks.some((c) => c.id === "accom_missing_invoice")).toBe(true);
+
+      const readinessNoInvoice = getTripReadiness(sleepTrip, []);
+      expect(readinessNoInvoice.hasExpenses).toBe(false);
+
+      const readinessWithInvoice = getTripReadiness(sleepTrip, [
+        {
+          id: "exp-hotel",
+          tripId: "trip-sleep-only",
+          siteId: "bkgalabovo",
+          expenseType: "accommodation",
+          amountEUR: 100,
+        },
+      ]);
+      expect(readinessWithInvoice.hasExpenses).toBe(true);
+    });
+
+    it("generates varied official section 2 texts across trips without standings lists", () => {
+      const base: BusinessTrip = {
+        id: "t1",
+        orderNumber: 1,
+        siteId: "bkgalabovo",
+        status: "draft",
+        title: "Турнир 1",
+        destination: "гр. Хасково",
+        startDate: "2026-01-09T08:00:00.000Z",
+        endDate: "2026-01-09T18:00:00.000Z",
+        coachId: "c1",
+        participantsIds: [],
+        transportType: "free",
+        financials: {
+          perDiemRateEUR: 11,
+          accommodationRateEUR: 0,
+          isCommercialActivity: false,
+        },
+      };
+      const t1 = buildResultsSectionText("БФ Бадминтон", [], base);
+      const t2 = buildResultsSectionText("БФ Бадминтон", [], {
+        ...base,
+        orderNumber: 2,
+      });
+      const t3 = buildResultsSectionText("БФ Бадминтон", [], {
+        ...base,
+        orderNumber: 3,
+      });
+      expect(t1).toContain("БФ Бадминтон");
+      expect(new Set([t1, t2, t3]).size).toBeGreaterThanOrEqual(2);
+    });
+
+    it("includes accommodation and invoice details in section 3 financeLine when sleep is covered", () => {
+      const trip: BusinessTrip = {
+        id: "trip-accom-report",
+        siteId: "bkgalabovo",
+        status: "draft",
+        title: "ДЛШ София",
+        destination: "гр. София",
+        startDate: "2026-05-01T08:00:00.000Z",
+        endDate: "2026-05-02T18:00:00.000Z",
+        coachId: "c1",
+        participantsIds: [],
+        transportType: "free",
+        expensesCoverage: "food_and_sleep",
+        financials: {
+          perDiemRateEUR: 22,
+          accommodationRateEUR: 30,
+          isCommercialActivity: false,
+        },
+      };
+      const text = buildStaySectionText(trip, {}, [
+        {
+          id: "exp-1",
+          tripId: "trip-accom-report",
+          siteId: "bkgalabovo",
+          expenseType: "accommodation",
+          amountEUR: 330,
+          documentNumber: "0000123456",
+        },
+      ]);
+      expect(text).toContain("квартирни пари за нощувки");
+      expect(text).toContain("330.00 €");
+      expect(text).toContain("0000123456");
     });
   });
 });

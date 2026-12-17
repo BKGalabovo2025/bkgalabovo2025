@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { CheckCircle2, HeartPulse } from "lucide-react";
 import Link from "next/link";
@@ -46,7 +46,7 @@ export function AttendeesSectionView() {
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
-                <TableRow className="border-zinc-100 dark:border-zinc-800">
+                <TableRow className="border-border/60">
                   <TableHead className="whitespace-nowrap">Име</TableHead>
                   <TableHead>Тип</TableHead>
                   <TableHead>Стая</TableHead>
@@ -74,7 +74,7 @@ export function AttendeesSectionView() {
                       className={
                         isAllGood
                           ? "bg-emerald-50/50 hover:bg-emerald-50 dark:bg-emerald-900/10 dark:hover:bg-emerald-900/20"
-                          : "border-zinc-100 dark:border-zinc-800"
+                          : "border-border/60"
                       }
                     >
                       <TableCell className="font-medium text-foreground">
@@ -114,7 +114,7 @@ export function AttendeesSectionView() {
                           </Badge>
                         )}
                       </TableCell>
-                      <TableCell className="text-zinc-700 dark:text-zinc-300">
+                      <TableCell className="text-foreground/80">
                         {att.campRoom || "-"}
                       </TableCell>
                       <TableCell className="text-center">

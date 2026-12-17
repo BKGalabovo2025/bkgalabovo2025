@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Mail, Phone, PhoneCall, RotateCcw, Trash2 } from "lucide-react";
 import React from "react";
@@ -140,7 +140,7 @@ export function ContactCard({
             </span>
             <div className="mt-0.5 truncate">
               {contact.email ? (
-                <span className="font-semibold text-xs text-zinc-800 dark:text-zinc-200">
+                <span className="font-semibold text-xs text-foreground">
                   {contact.email}
                 </span>
               ) : (

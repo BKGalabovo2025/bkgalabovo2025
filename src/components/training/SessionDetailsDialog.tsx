@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Calendar,
@@ -154,7 +154,7 @@ export function SessionDetailsDialog({
           </DialogTitle>
 
           {/* Metadata chips */}
-          <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-zinc-600 dark:text-zinc-400">
+          <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-muted-foreground">
             <div className="flex items-center gap-1.5">
               <Calendar className="size-4 text-indigo-600 dark:text-indigo-400" />
               <span className="capitalize">{formattedDate}</span>
@@ -282,7 +282,7 @@ export function SessionDetailsDialog({
                                         {r.exercise?.name || "Упражнение"}
                                       </div>
                                       {r.exercise?.description && (
-                                        <p className="mt-1 text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+                                        <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
                                           {r.exercise.description}
                                         </p>
                                       )}
@@ -317,7 +317,7 @@ export function SessionDetailsDialog({
                               </div>
 
                               {item.exercise?.description && (
-                                <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                                <p className="text-xs leading-relaxed text-muted-foreground">
                                   {item.exercise.description}
                                 </p>
                               )}
@@ -325,7 +325,7 @@ export function SessionDetailsDialog({
                               {item.exercise?.coachingPoints &&
                                 item.exercise.coachingPoints.length > 0 && (
                                   <div className="mt-2 rounded-lg bg-zinc-50 p-2 text-[11px] text-zinc-600 dark:bg-zinc-950/60 dark:text-zinc-400">
-                                    <span className="font-bold text-zinc-700 dark:text-zinc-300">
+                                    <span className="font-bold text-foreground/80">
                                       Акценти:{" "}
                                     </span>
                                     {item.exercise.coachingPoints.join(" • ")}
@@ -398,7 +398,7 @@ export function SessionDetailsDialog({
                           </span>
                         </div>
                         {ex.description && (
-                          <p className="mt-1 leading-relaxed text-zinc-600 dark:text-zinc-400">
+                          <p className="mt-1 leading-relaxed text-muted-foreground">
                             {ex.description}
                           </p>
                         )}
@@ -428,7 +428,7 @@ export function SessionDetailsDialog({
                       </span>
                     </div>
                     {ex.description && (
-                      <p className="mt-1 leading-relaxed text-zinc-600 dark:text-zinc-400">
+                      <p className="mt-1 leading-relaxed text-muted-foreground">
                         {ex.description}
                       </p>
                     )}
@@ -443,7 +443,7 @@ export function SessionDetailsDialog({
             <div className="rounded-2xl border border-dashed border-zinc-200 bg-zinc-50 p-6 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400">
               Няма въведени структурирани упражнения за тази тренировка.
               {session.coachNotes && (
-                <p className="mt-1 font-medium text-zinc-700 dark:text-zinc-300">
+                <p className="mt-1 font-medium text-foreground/80">
                   Вижте треньорските бележки по-горе за указанията.
                 </p>
               )}

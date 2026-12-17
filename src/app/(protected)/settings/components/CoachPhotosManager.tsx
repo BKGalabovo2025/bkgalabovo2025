@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Check,
@@ -441,7 +441,7 @@ export function CoachPhotosManager({
                     {uploadProgress ? (
                       <div className="flex flex-col items-center justify-center rounded-xl border border-primary/30 bg-white/60 p-6 text-center backdrop-blur-xs dark:bg-zinc-950/60">
                         <Loader2 className="size-8 animate-spin text-primary" />
-                        <p className="mt-3 text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+                        <p className="mt-3 text-sm font-semibold text-foreground">
                           Качване на снимка {uploadProgress.current} от{" "}
                           {uploadProgress.total}...
                         </p>
@@ -478,7 +478,7 @@ export function CoachPhotosManager({
                         <div className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                           <UploadCloud className="size-6" />
                         </div>
-                        <h4 className="mt-2 text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+                        <h4 className="mt-2 text-sm font-semibold text-foreground">
                           Плъзнете няколко снимки тук или кликнете за избор
                         </h4>
                         <p className="mt-1 text-xs text-muted-foreground">
@@ -506,7 +506,7 @@ export function CoachPhotosManager({
                   <div className="space-y-3 pt-3">
                     <Label
                       htmlFor={linksTextareaId}
-                      className="text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                      className="text-xs font-medium text-foreground/80"
                     >
                       Въведете един или няколко линка (по един на ред или
                       разделени със запетая):

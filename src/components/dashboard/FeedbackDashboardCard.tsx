@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { ArrowRight, MessageSquare, Star } from "lucide-react";
 import Link from "next/link";
@@ -66,7 +66,7 @@ export function FeedbackDashboardCard() {
               )}
             </div>
             <div>
-              <h2 className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
+              <h2 className="text-xs font-bold text-foreground">
                 Отзиви и препоръки
               </h2>
               <p className="text-[10px] text-zinc-400">

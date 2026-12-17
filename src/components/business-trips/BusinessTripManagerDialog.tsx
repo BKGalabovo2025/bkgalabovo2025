@@ -915,7 +915,7 @@ export function BusinessTripManagerDialog({
                           </p>
 
                           {/* Номера на съпътстващите документи */}
-                          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-zinc-600 dark:text-zinc-400">
+                          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
                             <span className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
                               Протокол:{" "}
                               <strong className="text-foreground">

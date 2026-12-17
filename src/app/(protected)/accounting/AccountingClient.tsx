@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable react/forbid-dom-props */
 
@@ -1809,7 +1809,7 @@ export default function AccountingClient({
                       id={`trip-${trip.id}`}
                       className="border-b transition-colors hover:bg-zinc-50/70 dark:hover:bg-zinc-800/40"
                     >
-                      <TableCell className="whitespace-nowrap px-2.5 py-1.5 font-medium text-zinc-600 dark:text-zinc-400">
+                      <TableCell className="whitespace-nowrap px-2.5 py-1.5 font-medium text-muted-foreground">
                         {formatDateShort(trip.startDate)}
                       </TableCell>
                       <TableCell className="min-w-56 px-2.5 py-1.5">

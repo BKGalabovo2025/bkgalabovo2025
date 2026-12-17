@@ -102,7 +102,7 @@ export function TripOrderView() {
                 : "Редактирай параметри на нареждането"
             }
           >
-            <Pencil className="mr-1.5 size-3.5 text-zinc-600 dark:text-zinc-400" />
+            <Pencil className="mr-1.5 size-3.5 text-muted-foreground" />
             Редактирай нареждане
           </Button>
 

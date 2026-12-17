@@ -346,7 +346,7 @@ export function MarketingHistoryTab({
                     </div>
 
                     {/* Message snippet */}
-                    <p className="line-clamp-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
                       {log.messageText}
                     </p>
                   </div>
@@ -422,7 +422,7 @@ export function MarketingHistoryTab({
                 </div>
 
                 <div className="space-y-1">
-                  <span className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                  <span className="text-xs font-bold text-foreground/80">
                     Пълен текст:
                   </span>
                   <div className="max-h-60 overflow-y-auto rounded-xl border border-zinc-200 bg-zinc-50/70 p-3 text-xs leading-relaxed whitespace-pre-wrap dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">

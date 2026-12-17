@@ -420,7 +420,7 @@ export function MarketingComposerTab({
                 Официален имейл с брандиран вид директно от клубния сървър
               </p>
             </div>
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground/80">
               <Mail className="size-3.5 text-blue-600" />
               <span>Официален SMTP имейл</span>
             </div>
@@ -430,7 +430,7 @@ export function MarketingComposerTab({
           <div className="space-y-1">
             <Label
               htmlFor="composer-sender-profile"
-              className="text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+              className="text-xs font-semibold text-foreground/80"
             >
               Изпрати кампанията от името на: *
             </Label>
@@ -461,7 +461,7 @@ export function MarketingComposerTab({
           {availableTemplates.length > 0 && (
             <div className="space-y-1">
               <div className="flex items-center justify-between">
-                <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                <Label className="text-xs font-semibold text-foreground/80">
                   Шаблони за{" "}
                   {senderProfile === "recoveryzone"
                     ? "Recovery Zone by ZM"
@@ -493,7 +493,7 @@ export function MarketingComposerTab({
           <div className="space-y-1">
             <Label
               htmlFor="email-subject-input"
-              className="text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+              className="text-xs font-semibold text-foreground/80"
             >
               Относно / Тема на имейла *
             </Label>
@@ -532,7 +532,7 @@ export function MarketingComposerTab({
           <div className="space-y-1">
             <Label
               htmlFor="email-body-input"
-              className="text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+              className="text-xs font-semibold text-foreground/80"
             >
               Текст на съобщението *
             </Label>

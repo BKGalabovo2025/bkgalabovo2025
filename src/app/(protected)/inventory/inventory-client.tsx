@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Box,
@@ -464,7 +464,7 @@ export default function InventoryClient({
                     {item.totalQuantity}
                   </div>
                 </TableCell>
-                <TableCell className="text-sm text-zinc-600 dark:text-zinc-400">
+                <TableCell className="text-sm text-muted-foreground">
                   {getAllocationText(item)}
                 </TableCell>
                 <TableCell className="text-right">

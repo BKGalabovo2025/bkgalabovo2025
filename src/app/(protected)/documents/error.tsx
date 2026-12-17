@@ -25,7 +25,7 @@ export default function DocumentsError({
       <h2 className="mt-4 text-base font-bold text-zinc-900 dark:text-white">
         Възникна проблем при зареждане на документите
       </h2>
-      <p className="mt-1.5 max-w-md text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+      <p className="mt-1.5 max-w-md text-xs text-muted-foreground leading-relaxed">
         {error.message ||
           "Не можахме да заредим тази секция от документооборота. Опитайте отново или се върнете към началото."}
       </p>

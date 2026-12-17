@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Eye,
@@ -452,11 +452,11 @@ export function UniversalMediaUpload({
                 </>
               ) : (
                 <>
-                  <div className="flex size-9 items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-800">
+                  <div className="flex size-9 items-center justify-center rounded-xl bg-muted">
                     <UploadCloud className="size-5 text-zinc-500" />
                   </div>
                   <div>
-                    <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                    <span className="text-xs font-medium text-foreground/80">
                       {isImageContext
                         ? "Кликнете или плъзнете снимка от устройството"
                         : "Кликнете за качване на снимка или файл"}

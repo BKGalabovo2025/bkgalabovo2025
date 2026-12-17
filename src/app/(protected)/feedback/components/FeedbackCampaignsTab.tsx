@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Check,
@@ -283,7 +283,7 @@ export function FeedbackCampaignsTab({
                       </h3>
 
                       {sc.description && (
-                        <p className="mt-1 line-clamp-2 text-xs text-zinc-600 dark:text-zinc-400">
+                        <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
                           {sc.description}
                         </p>
                       )}
@@ -470,7 +470,7 @@ export function FeedbackCampaignsTab({
                     </h3>
 
                     {c.description && (
-                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
                         {c.description}
                       </p>
                     )}

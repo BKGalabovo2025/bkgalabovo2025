@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   AlertCircle,
@@ -135,7 +135,7 @@ export function TripSignerClient({ initialData }: TripSignerClientProps) {
         <div className="p-5 sm:p-7 space-y-6">
           {/* Trip Meta details */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-zinc-50 rounded-2xl p-4 border border-border/80 dark:bg-zinc-950/60">
-            <div className="flex items-center gap-2.5 text-zinc-700 dark:text-zinc-300">
+            <div className="flex items-center gap-2.5 text-foreground/80">
               <User className="size-4 text-blue-600 shrink-0 dark:text-blue-400" />
               <div>
                 <span className="text-[10px] uppercase font-semibold text-zinc-400 block">
@@ -147,26 +147,26 @@ export function TripSignerClient({ initialData }: TripSignerClientProps) {
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 text-zinc-700 dark:text-zinc-300">
+            <div className="flex items-center gap-2.5 text-foreground/80">
               <MapPin className="size-4 text-emerald-600 shrink-0 dark:text-emerald-400" />
               <div>
                 <span className="text-[10px] uppercase font-semibold text-zinc-400 block">
                   {data.isProfileWide ? "Обхват" : "Дестинация"}
                 </span>
-                <span className="font-semibold text-zinc-800 dark:text-zinc-200">
+                <span className="font-semibold text-foreground">
                   {data.destination || "По заповед"}
                 </span>
               </div>
             </div>
 
             {!data.isProfileWide && (
-              <div className="flex items-center gap-2.5 text-zinc-700 dark:text-zinc-300">
+              <div className="flex items-center gap-2.5 text-foreground/80">
                 <Calendar className="size-4 text-amber-600 shrink-0 dark:text-amber-400" />
                 <div>
                   <span className="text-[10px] uppercase font-semibold text-zinc-400 block">
                     Период
                   </span>
-                  <span className="font-semibold text-zinc-800 dark:text-zinc-200">
+                  <span className="font-semibold text-foreground">
                     {formatDate(data.startDate)} – {formatDate(data.endDate)}
                   </span>
                 </div>
@@ -174,13 +174,13 @@ export function TripSignerClient({ initialData }: TripSignerClientProps) {
             )}
 
             {data.coachName && (
-              <div className="flex items-center gap-2.5 text-zinc-700 dark:text-zinc-300">
+              <div className="flex items-center gap-2.5 text-foreground/80">
                 <FileCheck2 className="size-4 text-indigo-600 shrink-0 dark:text-indigo-400" />
                 <div>
                   <span className="text-[10px] uppercase font-semibold text-zinc-400 block">
                     Ръководител / Треньор
                   </span>
-                  <span className="font-semibold text-zinc-800 dark:text-zinc-200">
+                  <span className="font-semibold text-foreground">
                     {data.coachName}
                   </span>
                 </div>

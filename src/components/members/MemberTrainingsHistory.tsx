@@ -1,4 +1,4 @@
-﻿/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { format } from "date-fns";
@@ -437,7 +437,7 @@ export function MemberTrainingsHistory({ memberId }: Props) {
                         <h4 className="text-xs font-bold tracking-wider text-zinc-500 uppercase">
                           Разпределение по зони (Heatmap)
                         </h4>
-                        <span className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                        <span className="text-xs font-bold text-foreground/80">
                           Общо: {totalHits} удара
                         </span>
                       </div>
@@ -453,7 +453,7 @@ export function MemberTrainingsHistory({ memberId }: Props) {
                               key={zoneKey}
                               className="flex items-center justify-between rounded-xl border border-zinc-200/80 bg-white px-3 py-2 text-xs dark:border-zinc-800 dark:bg-zinc-900"
                             >
-                              <span className="font-semibold text-zinc-800 dark:text-zinc-200">
+                              <span className="font-semibold text-foreground">
                                 {label}
                               </span>
                               <span className="font-black text-blue-600 dark:text-blue-400">
@@ -470,7 +470,7 @@ export function MemberTrainingsHistory({ memberId }: Props) {
               {/* Notes */}
               {selectedSession.notes && (
                 <div className="rounded-2xl border border-zinc-100 bg-zinc-50 p-3 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
-                  <span className="font-bold text-zinc-800 dark:text-zinc-200">
+                  <span className="font-bold text-foreground">
                     Бележки от треньора:
                   </span>{" "}
                   {selectedSession.notes}

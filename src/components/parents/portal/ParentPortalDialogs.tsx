@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Calendar as CalendarIcon,
@@ -175,7 +175,7 @@ export function ParentPortalDialogs() {
 
           <form onSubmit={handleSubmitAbsence} className="space-y-4 pt-2">
             <div>
-              <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+              <Label className="text-xs font-semibold text-foreground/80">
                 Период на отсъствието:
               </Label>
               <RadioGroup
@@ -369,7 +369,7 @@ export function ParentPortalDialogs() {
               <span className="text-[10px] text-zinc-400 font-bold uppercase">
                 Текуща стойност в картона:
               </span>
-              <p className="font-bold text-zinc-800 dark:text-zinc-200 mt-0.5">
+              <p className="font-bold text-foreground mt-0.5">
                 {activeCorrectionField?.currentValue ||
                   "Няма въведена стойност"}
               </p>
@@ -562,7 +562,7 @@ export function ParentPortalDialogs() {
           onOpenChange={(open) => !open && setSelectedSentDoc(null)}
         >
           <DialogContent className="max-w-4xl rounded-3xl p-5 sm:p-6 max-h-[92vh] flex flex-col bg-white dark:bg-zinc-900 shadow-2xl">
-            <DialogHeader className="pb-2 border-b border-zinc-100 dark:border-zinc-800">
+            <DialogHeader className="pb-2 border-b border-border/60">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge className="bg-indigo-600 text-white text-[10px] font-bold">
                   Официален клубен документ
@@ -785,7 +785,7 @@ export function ParentPortalDialogs() {
             <div className="space-y-1.5">
               <Label
                 htmlFor="portal-medical-date"
-                className="font-bold text-zinc-800 dark:text-zinc-200"
+                className="font-bold text-foreground"
               >
                 Дата на извършения медицински преглед:
               </Label>
@@ -802,7 +802,7 @@ export function ParentPortalDialogs() {
             <div className="space-y-1.5">
               <Label
                 htmlFor="portal-medical-file"
-                className="font-bold text-zinc-800 dark:text-zinc-200"
+                className="font-bold text-foreground"
               >
                 Снимка или сканиран файл (JPG, PNG, PDF):
               </Label>

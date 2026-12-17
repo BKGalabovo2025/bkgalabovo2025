@@ -93,7 +93,7 @@ export function AgendaBlockedItem({
           <Button
             variant="ghost"
             size="icon"
-            className="size-11 rounded-2xl transition-all hover:bg-zinc-100 dark:hover:bg-zinc-800"
+            className="size-11 rounded-2xl transition-all hover:bg-muted"
             aria-label="Редактирай блокиран слот"
           >
             <Pencil className="size-4 text-zinc-400" />

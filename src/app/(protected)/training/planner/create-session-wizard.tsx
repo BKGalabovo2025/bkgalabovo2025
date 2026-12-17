@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { closestCenter, DndContext } from "@dnd-kit/core";
 import {
@@ -492,7 +492,7 @@ const DedicatedQuizModule = ({
             <h3 className="text-base font-black text-indigo-950 dark:text-white">
               Теоретичен модул & Викторина
             </h3>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400">
+            <p className="text-xs text-muted-foreground">
               В режим Викторина тренировъчните фази
               (Загрявка/Основна/Разпускане) са скрити. Изберете теоретични
               тестове и викторини от каталога вдясно.
@@ -515,7 +515,7 @@ const DedicatedQuizModule = ({
           {allItems.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-10 text-center">
               <span className="text-3xl">📝</span>
-              <p className="mt-2 text-sm font-semibold text-zinc-700 dark:text-zinc-300">
+              <p className="mt-2 text-sm font-semibold text-foreground/80">
                 Няма предварително зададени викторини
               </p>
               <p className="mx-auto mt-1 max-w-md text-xs text-zinc-500">
@@ -541,14 +541,14 @@ const DedicatedQuizModule = ({
                       </h4>
                     </div>
                     {item.exercise?.description && (
-                      <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                      <p className="text-xs text-muted-foreground">
                         {item.exercise.description}
                       </p>
                     )}
                     {item.exercise?.coachingPoints &&
                       item.exercise.coachingPoints.length > 0 && (
                         <div className="mt-2 text-[11px] text-zinc-500">
-                          <span className="font-semibold text-zinc-700 dark:text-zinc-300">
+                          <span className="font-semibold text-foreground/80">
                             Насоки за дискусия:
                           </span>{" "}
                           {item.exercise.coachingPoints.join(" · ")}
@@ -603,7 +603,7 @@ const GroupsManagementSection = ({
   return (
     <div>
       <div className="flex items-center justify-between">
-        <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+        <Label className="text-xs font-bold text-foreground/80">
           Управление на групи
         </Label>
         <button
@@ -712,7 +712,7 @@ const GroupsManagementSection = ({
 
           <div className="mt-6">
             <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <h4 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+              <h4 className="text-sm font-semibold text-foreground">
                 Разпределение на участници ({availableParticipants.length} общо)
               </h4>
               <div className="flex flex-wrap items-center gap-2">
@@ -984,7 +984,7 @@ function SessionStep3ScheduleBlock({
   return (
     <div className="border-l-4 border-indigo-500 py-2 pl-4">
       <div className="mb-2 flex items-center justify-between">
-        <span className="font-semibold text-zinc-800 dark:text-zinc-200">
+        <span className="font-semibold text-foreground">
           {getPhaseName(block.phase)}
         </span>
         <span className="text-sm font-bold text-indigo-600 dark:text-indigo-400">
@@ -996,7 +996,7 @@ function SessionStep3ScheduleBlock({
           {block.items.map((item) => (
             <li
               key={item.id}
-              className="flex justify-between text-sm text-zinc-600 dark:text-zinc-400"
+              className="flex justify-between text-sm text-muted-foreground"
             >
               <span>
                 {item.type === "exercise"

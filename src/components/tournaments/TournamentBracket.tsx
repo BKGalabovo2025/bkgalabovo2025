@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Minus, Trophy } from "lucide-react";
 import { useMemo } from "react";
@@ -93,7 +93,7 @@ export function TournamentBracket({
             {completedCount}/{catMatches.length} мача ({progress}%)
           </span>
         </div>
-        <div className="h-1.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+        <div className="h-1.5 overflow-hidden rounded-full bg-muted">
           <div
             className={cn(
               "h-full rounded-full transition-all duration-700",
@@ -129,7 +129,7 @@ export function TournamentBracket({
                 <span className="text-[10px] font-bold tracking-[0.2em] text-zinc-400 uppercase">
                   Кръг {round}
                 </span>
-                <div className="h-px flex-1 bg-zinc-100 dark:bg-zinc-800" />
+                <div className="h-px flex-1 bg-muted" />
               </div>
 
               {/* Match cards */}
@@ -199,7 +199,7 @@ export function TournamentBracket({
                               срещу
                             </span>
                             {isCompleted && match.score && (
-                              <span className="font-mono text-[11px] font-bold tracking-wider text-zinc-600 dark:text-zinc-400">
+                              <span className="font-mono text-[11px] font-bold tracking-wider text-muted-foreground">
                                 {match.score}
                               </span>
                             )}

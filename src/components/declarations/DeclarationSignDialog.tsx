@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   collection,
@@ -283,7 +283,7 @@ export function DeclarationSignDialog({
                 placeholder="Телефон за връзка"
                 className="border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900"
               />
-              <div className="prose dark:prose-invert max-w-none space-y-4 text-sm text-zinc-600 dark:text-zinc-400">
+              <div className="prose dark:prose-invert max-w-none space-y-4 text-sm text-muted-foreground">
                 <h4 className="mb-2 font-bold text-zinc-900 dark:text-white">
                   Декларация и здравен статус / Declaration and Health Status:
                 </h4>

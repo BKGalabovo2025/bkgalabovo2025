@@ -104,7 +104,7 @@ function SaleMobileCard({
         "cursor-pointer rounded-2xl border bg-white p-4 shadow-2xs transition-colors active:bg-zinc-50 dark:bg-zinc-950 dark:active:bg-zinc-900",
         isHighlighted
           ? "border-blue-500 ring-2 ring-blue-500/40 bg-blue-50/10 dark:border-blue-400 dark:bg-blue-950/20"
-          : "border-zinc-100 dark:border-zinc-800"
+          : "border-border/60"
       )}
     >
       <div className="flex items-start justify-between gap-3">
@@ -248,7 +248,7 @@ function SaleMobileCard({
                     <Pencil className="mr-2 size-3.5 text-zinc-500" />
                     <span>Редактирай</span>
                   </DropdownMenuItem>
-                  <DropdownMenuSeparator className="my-1 bg-zinc-100 dark:bg-zinc-800" />
+                  <DropdownMenuSeparator className="my-1 bg-muted" />
                   <DropdownMenuItem
                     className="cursor-pointer rounded-xl py-2 text-xs font-semibold text-rose-500 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/20"
                     onSelect={() => onDelete(sale.id)}
@@ -580,7 +580,7 @@ export default function SalesClient({
                             className="size-3.5 text-zinc-400 shrink-0"
                             strokeWidth={1.5}
                           />
-                          <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                          <span className="text-xs font-medium text-muted-foreground">
                             {new Date(sale.saleDate).toLocaleString("bg-BG", {
                               day: "2-digit",
                               month: "2-digit",
@@ -741,7 +741,7 @@ export default function SalesClient({
                                 <Pencil className="mr-2 size-3.5 text-zinc-500" />
                                 <span>Редактирай</span>
                               </DropdownMenuItem>
-                              <DropdownMenuSeparator className="my-1 bg-zinc-100 dark:bg-zinc-800" />
+                              <DropdownMenuSeparator className="my-1 bg-muted" />
                               <DropdownMenuItem
                                 className="cursor-pointer rounded-xl py-2 text-xs font-semibold text-rose-500 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/20"
                                 onSelect={() => setSaleToDelete(sale.id)}
@@ -999,7 +999,7 @@ export default function SalesClient({
 
           {/* Scrollable Body Container */}
           <div className="custom-scrollbar flex-1 overflow-y-auto overscroll-contain p-3.5 sm:p-4.5 min-h-0">
-            <AlertDialogDescription className="text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <AlertDialogDescription className="text-xs sm:text-sm leading-relaxed text-muted-foreground">
               Това действие ще изтрие записа на продажбата за постоянно. Ако
               това е продажба на инвентар, наличностите няма да се възстановят
               автоматично.

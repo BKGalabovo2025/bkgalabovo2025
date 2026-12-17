@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Bell,
@@ -186,7 +186,7 @@ export function ParentNotificationsBell() {
           </div>
         </DropdownMenuLabel>
 
-        <DropdownMenuSeparator className="my-1 bg-zinc-100 dark:bg-zinc-800" />
+        <DropdownMenuSeparator className="my-1 bg-muted" />
 
         {hasPending ? (
           <div className="space-y-1 p-1">
@@ -268,7 +268,7 @@ export function ParentNotificationsBell() {
         ) : (
           <div className="flex flex-col items-center justify-center py-4 text-center text-muted-foreground">
             <CheckCircle2 className="size-7 text-emerald-500/80 mb-1.5 stroke-1.5" />
-            <p className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
+            <p className="text-xs font-medium text-foreground/80">
               Няма чакащи известия
             </p>
             <p className="text-[10px] text-muted-foreground mt-0.5">
@@ -279,7 +279,7 @@ export function ParentNotificationsBell() {
 
         {recentSignedOrViewedDocs.length > 0 && (
           <>
-            <DropdownMenuSeparator className="my-1 bg-zinc-100 dark:bg-zinc-800" />
+            <DropdownMenuSeparator className="my-1 bg-muted" />
             <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
               Документи (Прегледани / Подписани)
             </div>
@@ -326,7 +326,7 @@ export function ParentNotificationsBell() {
           </>
         )}
 
-        <DropdownMenuSeparator className="my-1 bg-zinc-100 dark:bg-zinc-800" />
+        <DropdownMenuSeparator className="my-1 bg-muted" />
 
         <DropdownMenuItem asChild>
           <Link

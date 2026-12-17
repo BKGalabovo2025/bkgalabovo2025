@@ -108,7 +108,7 @@ export function ShareCertificateDialog({
 
           {/* Quick Copy Link Box */}
           <div className="space-y-1.5">
-            <span className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+            <span className="text-xs font-bold text-foreground/80">
               Линк за публична верификация & преглед:
             </span>
             <div className="flex items-center gap-2">
@@ -134,7 +134,7 @@ export function ShareCertificateDialog({
 
           {/* Social and Messaging Channels */}
           <div className="space-y-2">
-            <span className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+            <span className="text-xs font-bold text-foreground/80">
               Директно изпращане до родители / състезател:
             </span>
             <div className="grid grid-cols-2 gap-2.5">

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { ChevronDown, SlidersHorizontal } from "lucide-react";
 import Link from "next/link";
@@ -260,7 +260,7 @@ export function TripMobileCard({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200/60 pt-1.5 text-xs dark:border-zinc-800/60">
-        <div className="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400">
+        <div className="flex items-center gap-1.5 text-muted-foreground">
           <span className="max-w-35 truncate">👤 {coachName}</span>
           <span>•</span>
           {trip.financials.isCommercialActivity ? (

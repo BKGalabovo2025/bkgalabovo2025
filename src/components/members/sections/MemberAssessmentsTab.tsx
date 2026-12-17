@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { format } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -13,7 +13,7 @@ const MemberAssessmentsChart = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="h-64 w-full animate-pulse rounded-2xl bg-zinc-100 dark:bg-zinc-800/50" />
+      <div className="h-64 w-full animate-pulse rounded-2xl bg-muted/50" />
     ),
   }
 );
@@ -327,7 +327,7 @@ export const MemberAssessmentsTab = ({
                           {entry.score}
                         </span>
                       </div>
-                      <div className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
+                      <div className="text-sm font-medium text-muted-foreground">
                         VO2 Max:{" "}
                         <span className="font-black text-indigo-600 dark:text-indigo-400">
                           {entry.vo2max} ml/kg/min
@@ -475,7 +475,7 @@ export const MemberAssessmentsTab = ({
                               <span className="mb-1 block text-xs font-bold tracking-wide text-indigo-800 uppercase dark:text-indigo-300">
                                 Треньорски Анализ
                               </span>
-                              <p className="text-sm text-zinc-700 dark:text-zinc-300">
+                              <p className="text-sm text-foreground/80">
                                 {analysis}
                               </p>
                             </div>
@@ -485,7 +485,7 @@ export const MemberAssessmentsTab = ({
                               <span className="mt-2 mb-1 block text-xs font-bold tracking-wide text-emerald-800 uppercase dark:text-emerald-300">
                                 Препоръка
                               </span>
-                              <p className="text-sm text-zinc-700 dark:text-zinc-300">
+                              <p className="text-sm text-foreground/80">
                                 {recommendation}
                               </p>
                             </div>

@@ -1,4 +1,4 @@
-﻿/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { Sparkles, Wrench } from "lucide-react";
@@ -283,7 +283,7 @@ export const EditGeneralServiceDialog = ({
                 <div className="grid gap-1.5">
                   <Label
                     htmlFor="edit-name"
-                    className="text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+                    className="text-xs font-semibold text-foreground/80"
                   >
                     Име на услугата *
                   </Label>
@@ -301,7 +301,7 @@ export const EditGeneralServiceDialog = ({
                   <div className="grid gap-1.5">
                     <Label
                       htmlFor="edit-price"
-                      className="text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+                      className="text-xs font-semibold text-foreground/80"
                     >
                       Цена (EUR) *
                     </Label>
@@ -319,7 +319,7 @@ export const EditGeneralServiceDialog = ({
                   <div className="grid gap-1.5">
                     <Label
                       htmlFor="edit-pricingUnit"
-                      className="text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+                      className="text-xs font-semibold text-foreground/80"
                     >
                       Ценообразуване *
                     </Label>
@@ -347,7 +347,7 @@ export const EditGeneralServiceDialog = ({
                   <div className="grid gap-1.5">
                     <Label
                       htmlFor="edit-performerName"
-                      className="text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+                      className="text-xs font-semibold text-foreground/80"
                     >
                       Изпълнител *
                     </Label>
@@ -364,7 +364,7 @@ export const EditGeneralServiceDialog = ({
                   <div className="grid gap-1.5">
                     <Label
                       htmlFor="edit-performerType"
-                      className="text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+                      className="text-xs font-semibold text-foreground/80"
                     >
                       Тип изпълнител *
                     </Label>
@@ -406,7 +406,7 @@ export const EditGeneralServiceDialog = ({
                 <div className="grid gap-1.5">
                   <Label
                     htmlFor="edit-description"
-                    className="text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+                    className="text-xs font-semibold text-foreground/80"
                   >
                     Описание
                   </Label>

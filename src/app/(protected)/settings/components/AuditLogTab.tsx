@@ -55,7 +55,7 @@ export function AuditLogTab() {
                     <span className="text-xs text-zinc-500">{log.details}</span>
                   </div>
                   <div className="flex flex-col items-end gap-0.5">
-                    <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                    <span className="text-xs font-medium text-foreground/80">
                       {log.userEmail}
                     </span>
                     <span className="text-[11px] text-zinc-400">

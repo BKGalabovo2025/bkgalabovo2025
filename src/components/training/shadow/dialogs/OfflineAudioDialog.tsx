@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Wifi, WifiOff, Zap } from "lucide-react";
 
@@ -53,7 +53,7 @@ export function OfflineAudioDialog({
 
         <div className="space-y-3 pt-2 text-xs">
           <div className="flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900/60">
-            <span className="font-semibold text-zinc-700 dark:text-zinc-300">
+            <span className="font-semibold text-foreground/80">
               Интернет връзка в залата:
             </span>
             <span
@@ -76,7 +76,7 @@ export function OfflineAudioDialog({
           </div>
 
           <div className="flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900/60">
-            <span className="font-semibold text-zinc-700 dark:text-zinc-300">
+            <span className="font-semibold text-foreground/80">
               Кеширани MP3 команди:
             </span>
             <span className="font-bold text-zinc-900 dark:text-white">

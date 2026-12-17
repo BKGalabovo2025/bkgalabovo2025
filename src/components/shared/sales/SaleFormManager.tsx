@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   ArrowLeft,
@@ -399,7 +399,7 @@ export function SaleFormManager({
                   <div className="size-12 rounded-2xl bg-zinc-100 flex items-center justify-center text-zinc-400 mb-3 dark:bg-zinc-900 dark:text-zinc-500">
                     <Package className="size-6" strokeWidth={1.5} />
                   </div>
-                  <p className="text-sm font-bold text-zinc-800 dark:text-zinc-200">
+                  <p className="text-sm font-bold text-foreground">
                     Няма добавени артикули
                   </p>
                   <p className="text-xs text-zinc-500 mt-1 max-w-xs">
@@ -681,7 +681,7 @@ export function SaleFormManager({
               <div className="mt-4">
                 {customerType === "member" ? (
                   <div className="space-y-2">
-                    <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                    <Label className="text-xs font-semibold text-foreground/80">
                       Изберете състезател от картотеката:
                     </Label>
                     <SearchableMemberSelect
@@ -694,7 +694,7 @@ export function SaleFormManager({
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1.5">
-                      <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                      <Label className="text-xs font-semibold text-foreground/80">
                         Име на клиента:
                       </Label>
                       <Input
@@ -705,7 +705,7 @@ export function SaleFormManager({
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                      <Label className="text-xs font-semibold text-foreground/80">
                         Телефон за връзка:
                       </Label>
                       <Input
@@ -734,7 +734,7 @@ export function SaleFormManager({
 
               {/* Status Radio Pills */}
               <div className="space-y-2">
-                <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                <Label className="text-xs font-semibold text-foreground/80">
                   Статус на продажбата:
                 </Label>
                 <div className="grid grid-cols-3 gap-1.5">
@@ -784,7 +784,7 @@ export function SaleFormManager({
 
               {/* Payment Method */}
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                <Label className="text-xs font-semibold text-foreground/80">
                   Начин на плащане:
                 </Label>
                 <select
@@ -802,7 +802,7 @@ export function SaleFormManager({
 
               {/* Sale Date */}
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                <Label className="text-xs font-semibold text-foreground/80">
                   Дата на продажбата:
                 </Label>
                 <div className="relative">
@@ -817,7 +817,7 @@ export function SaleFormManager({
 
               {/* Note / Remarks */}
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                <Label className="text-xs font-semibold text-foreground/80">
                   Бележка / Забележка:
                 </Label>
                 <textarea
@@ -842,18 +842,18 @@ export function SaleFormManager({
               <div className="space-y-2 text-xs">
                 <div className="flex justify-between text-muted-foreground">
                   <span>Общо артикули:</span>
-                  <span className="font-semibold text-zinc-800 dark:text-zinc-200">
+                  <span className="font-semibold text-foreground">
                     {cart.reduce((sum, item) => sum + item.quantity, 0)} бр.
                   </span>
                 </div>
                 <div className="flex justify-between text-muted-foreground">
                   <span>Позиции:</span>
-                  <span className="font-semibold text-zinc-800 dark:text-zinc-200">
+                  <span className="font-semibold text-foreground">
                     {cart.length}
                   </span>
                 </div>
 
-                <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 flex justify-between items-baseline">
+                <div className="pt-2 border-t border-border/60 flex justify-between items-baseline">
                   <span className="text-sm font-bold text-zinc-900 dark:text-white">
                     Крайна сума:
                   </span>

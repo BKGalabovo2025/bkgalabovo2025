@@ -106,7 +106,7 @@ export default function MonthlyScheduleForm({
                 (() => {
                   if (i === step) return "bg-zinc-950 dark:bg-white";
                   if (i < step) return "bg-zinc-950/30 dark:bg-white/30";
-                  return "bg-zinc-100 dark:bg-zinc-800";
+                  return "bg-muted";
                 })()
               )}
             />

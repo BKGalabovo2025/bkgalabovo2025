@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   AlertCircle,
@@ -101,17 +101,17 @@ const DonationReceipt = ({ label, sale, member }: ReceiptCopyProps) => {
             <h2 className="text-sm sm:text-base print:text-base font-medium tracking-tight text-zinc-950 dark:text-white uppercase print:text-black">
               ДОКУМЕНТ ЗА ДАРЕНИЕ
             </h2>
-            <p className="text-[11px] sm:text-xs print:text-xs font-normal text-zinc-600 dark:text-zinc-400 print:text-zinc-700 uppercase">
+            <p className="text-[11px] sm:text-xs print:text-xs font-normal text-muted-foreground print:text-zinc-700 uppercase">
               №{" "}
               {(sale as { receiptNumber?: string })?.receiptNumber ||
                 (sale?.id ? sale.id.substring(0, 8).toUpperCase() : "N/A")}{" "}
               / {issueDate}
             </p>
-            <p className="text-[11px] sm:text-xs print:text-xs font-normal text-zinc-800 dark:text-zinc-200 print:text-black uppercase">
+            <p className="text-[11px] sm:text-xs print:text-xs font-normal text-foreground print:text-black uppercase">
               {label}
             </p>
           </div>
-          <div className="space-y-0.5 text-left sm:text-right text-[10px] sm:text-[11px] print:text-[11px] text-zinc-600 dark:text-zinc-400 print:text-zinc-700 leading-tight">
+          <div className="space-y-0.5 text-left sm:text-right text-[10px] sm:text-[11px] print:text-[11px] text-muted-foreground print:text-zinc-700 leading-tight">
             <p className="font-medium text-zinc-950 dark:text-white print:text-black uppercase">
               {clubInfo.name}
             </p>
@@ -139,7 +139,7 @@ const DonationReceipt = ({ label, sale, member }: ReceiptCopyProps) => {
         <div className="flex-1 my-1 overflow-x-auto">
           <table className="w-full border-collapse border border-zinc-200 dark:border-zinc-700 print:border-zinc-400 text-[10px] sm:text-xs print:text-xs">
             <thead>
-              <tr className="border-b border-zinc-200 dark:border-zinc-700 print:border-zinc-400 bg-zinc-100/60 dark:bg-zinc-800/60 print:bg-zinc-50/60 text-[9px] sm:text-[10px] print:text-[10px] font-medium text-zinc-600 dark:text-zinc-400 print:text-zinc-700 uppercase">
+              <tr className="border-b border-zinc-200 dark:border-zinc-700 print:border-zinc-400 bg-zinc-100/60 dark:bg-zinc-800/60 print:bg-zinc-50/60 text-[9px] sm:text-[10px] print:text-[10px] font-medium text-muted-foreground print:text-zinc-700 uppercase">
                 <th className="border-r border-zinc-200 dark:border-zinc-700 print:border-zinc-400 px-3 py-1.5 sm:py-2 text-left">
                   Описание на дарението
                 </th>
@@ -166,7 +166,7 @@ const DonationReceipt = ({ label, sale, member }: ReceiptCopyProps) => {
                       "Услуга"
                     : courtId}
                 </td>
-                <td className="border-r border-zinc-200 dark:border-zinc-700/60 print:border-zinc-400 px-2 py-1.5 sm:py-2 text-center text-zinc-800 dark:text-zinc-200 print:text-black font-normal">
+                <td className="border-r border-zinc-200 dark:border-zinc-700/60 print:border-zinc-400 px-2 py-1.5 sm:py-2 text-center text-foreground print:text-black font-normal">
                   {formattedDate}
                   <br />
                   {timeRange} ({hours} ч.)
@@ -239,17 +239,17 @@ const StandardReceipt = ({
             <h2 className="text-sm sm:text-base print:text-base font-medium tracking-tight text-zinc-950 dark:text-white uppercase print:text-black">
               РАЗПИСКА ЗА ПЛАЩАНЕ
             </h2>
-            <p className="text-[11px] sm:text-xs print:text-xs font-normal text-zinc-600 dark:text-zinc-400 print:text-zinc-700 uppercase">
+            <p className="text-[11px] sm:text-xs print:text-xs font-normal text-muted-foreground print:text-zinc-700 uppercase">
               №{" "}
               {(sale as { receiptNumber?: string })?.receiptNumber ||
                 (sale?.id ? sale.id.substring(0, 8).toUpperCase() : "N/A")}{" "}
               / {issueDate}
             </p>
-            <p className="text-[11px] sm:text-xs print:text-xs font-normal text-zinc-800 dark:text-zinc-200 print:text-black uppercase">
+            <p className="text-[11px] sm:text-xs print:text-xs font-normal text-foreground print:text-black uppercase">
               {label}
             </p>
           </div>
-          <div className="space-y-0.5 text-left sm:text-right text-[10px] sm:text-[11px] print:text-[11px] text-zinc-600 dark:text-zinc-400 print:text-zinc-700 leading-tight">
+          <div className="space-y-0.5 text-left sm:text-right text-[10px] sm:text-[11px] print:text-[11px] text-muted-foreground print:text-zinc-700 leading-tight">
             <p className="font-medium text-zinc-950 dark:text-white print:text-black uppercase">
               {clubInfo.name}
             </p>
@@ -334,7 +334,7 @@ const StandardReceipt = ({
         <div className="flex-1 my-1 overflow-x-auto">
           <table className="w-full border-collapse border border-zinc-200 dark:border-zinc-700 print:border-zinc-400 text-[10px] sm:text-xs print:text-xs">
             <thead>
-              <tr className="border-b border-zinc-200 dark:border-zinc-700 print:border-zinc-400 bg-zinc-100/60 dark:bg-zinc-800/60 print:bg-zinc-50/60 text-[9px] sm:text-[10px] print:text-[10px] font-medium text-zinc-600 dark:text-zinc-400 print:text-zinc-700 uppercase">
+              <tr className="border-b border-zinc-200 dark:border-zinc-700 print:border-zinc-400 bg-zinc-100/60 dark:bg-zinc-800/60 print:bg-zinc-50/60 text-[9px] sm:text-[10px] print:text-[10px] font-medium text-muted-foreground print:text-zinc-700 uppercase">
                 <th className="border-r border-zinc-200 dark:border-zinc-700 print:border-zinc-400 px-3 py-1.5 sm:py-2 text-left">
                   Описание на услугата / продукта
                 </th>
@@ -375,10 +375,10 @@ const StandardReceipt = ({
                         </span>
                       )}
                     </td>
-                    <td className="border-r border-zinc-200 dark:border-zinc-700/60 print:border-zinc-400 px-2 py-1.5 sm:py-2 text-center text-zinc-800 dark:text-zinc-200 print:text-black font-normal">
+                    <td className="border-r border-zinc-200 dark:border-zinc-700/60 print:border-zinc-400 px-2 py-1.5 sm:py-2 text-center text-foreground print:text-black font-normal">
                       {item.quantity}
                     </td>
-                    <td className="border-r border-zinc-200 dark:border-zinc-700/60 print:border-zinc-400 px-3 py-1.5 sm:py-2 text-right text-zinc-800 dark:text-zinc-200 print:text-black">
+                    <td className="border-r border-zinc-200 dark:border-zinc-700/60 print:border-zinc-400 px-3 py-1.5 sm:py-2 text-right text-foreground print:text-black">
                       {formatPriceDual(item.price)}
                     </td>
                     <td className="px-3 py-1.5 sm:py-2 text-right font-medium text-zinc-900 dark:text-white print:text-black">
@@ -701,7 +701,7 @@ export function SharedReceiptClient({
                   </span>
                 </div>
                 <p className="mt-0.5 text-xs text-muted-foreground flex items-center gap-2 flex-wrap">
-                  <span className="font-semibold text-zinc-700 dark:text-zinc-300">
+                  <span className="font-semibold text-foreground/80">
                     № {sale?.id ? sale.id.substring(0, 8).toUpperCase() : "N/A"}
                   </span>
                   <span>•</span>

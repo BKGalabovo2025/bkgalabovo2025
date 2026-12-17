@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Loader2, Plus, Receipt, Trash2 } from "lucide-react";
 import Link from "next/link";
@@ -187,7 +187,7 @@ export function TripExpensesView() {
                         {getCategoryLabel(exp.expenseType)}
                       </Link>
                     </TableCell>
-                    <TableCell className="max-w-xs truncate text-zinc-600 dark:text-zinc-400">
+                    <TableCell className="max-w-xs truncate text-muted-foreground">
                       {exp.notes || exp.supplierName || "—"}
                     </TableCell>
                     <TableCell className="font-mono text-[11px] text-muted-foreground">
@@ -204,7 +204,7 @@ export function TripExpensesView() {
                           ? `Цена/л: €${(exp.amountEUR || 0).toFixed(2)}`
                           : `€${(exp.amountEUR || 0).toFixed(2)}`}
                       </div>
-                      <div className="text-[10px] font-normal text-zinc-400 dark:text-zinc-500">
+                      <div className="text-[10px] font-normal text-muted-foreground">
                         {exp.expenseType === "fuel"
                           ? `${convertEurToBgn(exp.amountEUR || 0).toFixed(2)} лв./л`
                           : `${convertEurToBgn(exp.amountEUR || 0).toFixed(2)} лв.`}

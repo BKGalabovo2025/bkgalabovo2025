@@ -427,7 +427,7 @@ export default function QuizPlayer({
         <h1 className="text-2xl font-black text-red-600 dark:text-red-400">
           Тестът не е намерен
         </h1>
-        <p className="max-w-sm text-center text-zinc-600 dark:text-zinc-400">
+        <p className="max-w-sm text-center text-muted-foreground">
           Линкът може да е изтекъл. Попитай треньора си за нов линк!
         </p>
       </main>

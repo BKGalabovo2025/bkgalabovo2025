@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Check, ChevronsUpDown, Search, User, X } from "lucide-react";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -126,7 +126,7 @@ export function SearchableMemberSelect({
               )}
             </>
           ) : (
-            <span className="flex items-center gap-1.5 text-zinc-400 dark:text-zinc-500">
+            <span className="flex items-center gap-1.5 text-muted-foreground">
               <Search className="size-3.5 shrink-0" />
               <span className="truncate">{placeholder}</span>
             </span>

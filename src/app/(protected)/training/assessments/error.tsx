@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { AlertTriangle } from "lucide-react";
 import React, { useEffect } from "react";
@@ -24,7 +24,7 @@ export default function AssessmentsError({
       <h2 className="mb-2 text-lg font-bold text-foreground">
         Възникна грешка в модул Оценяване
       </h2>
-      <p className="mb-6 max-w-md text-sm text-zinc-600 dark:text-zinc-400">
+      <p className="mb-6 max-w-md text-sm text-muted-foreground">
         {error.message || "Неуспешно зареждане на тестовете за оценяване."}
       </p>
       <Button onClick={reset} variant="default">

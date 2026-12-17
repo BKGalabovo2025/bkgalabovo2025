@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   ArrowRight,
@@ -524,7 +524,7 @@ export function ParentAccountsSectionView() {
                               </div>
 
                               {/* Send official document to parent portal */}
-                              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 pt-1.5 border-t border-zinc-100 dark:border-zinc-800 min-w-0">
+                              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 pt-1.5 border-t border-border/60 min-w-0">
                                 <select
                                   id={`doc-type-select-${sendKey}`}
                                   name={`docType_${sendKey}`}
@@ -595,10 +595,10 @@ export function ParentAccountsSectionView() {
                                       return (
                                         <div
                                           key={docReq.id}
-                                          className="flex flex-wrap items-center justify-between gap-1.5 rounded-lg bg-zinc-50 px-2 py-1.5 text-[11px] border border-zinc-100 dark:border-zinc-800/60 dark:bg-zinc-950/60"
+                                          className="flex flex-wrap items-center justify-between gap-1.5 rounded-lg bg-zinc-50 px-2 py-1.5 text-[11px] border border-border/60/60 dark:bg-zinc-950/60"
                                         >
                                           <span
-                                            className="font-medium text-zinc-700 dark:text-zinc-300 truncate flex items-center gap-1.5 max-w-50 sm:max-w-70"
+                                            className="font-medium text-foreground/80 truncate flex items-center gap-1.5 max-w-50 sm:max-w-70"
                                             title={docReq.documentTitle}
                                           >
                                             <FileSignature

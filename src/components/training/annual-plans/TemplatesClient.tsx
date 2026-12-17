@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Clock,
@@ -56,7 +56,7 @@ export function TemplatesClient() {
     return (
       <div className="rounded-2xl border border-dashed border-zinc-200 py-16 text-center dark:border-zinc-800">
         <Layers className="mx-auto mb-3 size-10 text-zinc-300 dark:text-zinc-700" />
-        <h3 className="text-base font-bold text-zinc-800 dark:text-zinc-200">
+        <h3 className="text-base font-bold text-foreground">
           Няма намерени тренировъчни шаблони
         </h3>
         <p className="mt-1 text-sm text-zinc-500">
@@ -132,7 +132,7 @@ export function TemplatesClient() {
                 </div>
 
                 {tmpl.description && (
-                  <p className="line-clamp-2 text-xs text-zinc-600 dark:text-zinc-400">
+                  <p className="line-clamp-2 text-xs text-muted-foreground">
                     {tmpl.description}
                   </p>
                 )}

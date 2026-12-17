@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Cake, Check, KeyRound, Link2, LogOut, Users } from "lucide-react";
 import Image from "next/image";
@@ -66,7 +66,7 @@ export function ParentPortalHeader() {
                 "h-9 gap-1.5 rounded-xl border-border text-xs font-semibold shadow-2xs transition-all",
                 copiedLink
                   ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:border-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-300"
-                  : "bg-white text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                  : "bg-white text-zinc-700 hover:bg-muted/50 dark:text-zinc-200 dark:hover:bg-zinc-800"
               )}
               title="Копирай директен линк към профила на детето и текущия таб"
             >
@@ -109,7 +109,7 @@ export function ParentPortalHeader() {
 
         {/* ── Sibling Switcher (When parent has multiple children) ───────────── */}
         {children.length > 1 && (
-          <div className="mt-4 pt-3.5 border-t border-zinc-100 dark:border-zinc-800/80">
+          <div className="mt-4 pt-3.5 border-t border-border/60/80">
             <div className="flex items-center gap-1.5 mb-2 px-1">
               <Users size={12} className="text-zinc-400" />
               <p className="text-[10px] font-bold tracking-wider text-zinc-500 uppercase">

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Calendar,
@@ -209,7 +209,7 @@ export function SubmissionDetailsDialog({
                           key={q.id}
                           className="rounded-xl border border-zinc-100 bg-zinc-50/60 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-900/60"
                         >
-                          <div className="font-semibold text-zinc-800 dark:text-zinc-200">
+                          <div className="font-semibold text-foreground">
                             {q.label}
                           </div>
 

@@ -1,4 +1,4 @@
-﻿/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { Loader2, Sparkles } from "lucide-react";
@@ -132,7 +132,7 @@ export const AddGeneralServiceDialog = ({
               <div className="space-y-1.5">
                 <Label
                   htmlFor="name"
-                  className="text-xs font-semibold text-zinc-800 dark:text-zinc-200"
+                  className="text-xs font-semibold text-foreground"
                 >
                   Име на услугата *
                 </Label>
@@ -151,7 +151,7 @@ export const AddGeneralServiceDialog = ({
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="price"
-                    className="text-xs font-semibold text-zinc-800 dark:text-zinc-200"
+                    className="text-xs font-semibold text-foreground"
                   >
                     Цена (EUR) *
                   </Label>
@@ -170,7 +170,7 @@ export const AddGeneralServiceDialog = ({
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="pricingUnit"
-                    className="text-xs font-semibold text-zinc-800 dark:text-zinc-200"
+                    className="text-xs font-semibold text-foreground"
                   >
                     Ценообразуване *
                   </Label>
@@ -199,7 +199,7 @@ export const AddGeneralServiceDialog = ({
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="performerName"
-                    className="text-xs font-semibold text-zinc-800 dark:text-zinc-200"
+                    className="text-xs font-semibold text-foreground"
                   >
                     Изпълнител *
                   </Label>
@@ -216,7 +216,7 @@ export const AddGeneralServiceDialog = ({
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="performerType"
-                    className="text-xs font-semibold text-zinc-800 dark:text-zinc-200"
+                    className="text-xs font-semibold text-foreground"
                   >
                     Тип изпълнител *
                   </Label>
@@ -243,7 +243,7 @@ export const AddGeneralServiceDialog = ({
               <div className="space-y-1.5">
                 <Label
                   htmlFor="description"
-                  className="text-xs font-semibold text-zinc-800 dark:text-zinc-200"
+                  className="text-xs font-semibold text-foreground"
                 >
                   Описание (Опционално)
                 </Label>

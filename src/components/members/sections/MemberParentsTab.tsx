@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   AlertTriangle,
@@ -621,7 +621,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
                 {/* Permissions Checklist (Вариант Б) */}
                 <div className="pt-4">
                   <div className="flex items-center justify-between mb-2">
-                    <Label className="text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+                    <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                       Видимост на данни за това дете (Всичко немаркирано е
                       скрито):
                     </Label>
@@ -651,7 +651,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
                       return (
                         <label
                           key={key}
-                          className="flex items-center gap-2 cursor-pointer select-none text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white"
+                          className="flex items-center gap-2 cursor-pointer select-none text-foreground/80 hover:text-black dark:hover:text-white"
                         >
                           <input
                             type="checkbox"
@@ -671,10 +671,10 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
                 </div>
 
                 {/* Изпращане на документи за преглед и подпис до родителския профил */}
-                <div className="mt-4 pt-4 border-t border-zinc-100 dark:border-zinc-800/80 space-y-3">
+                <div className="mt-4 pt-4 border-t border-border/60/80 space-y-3">
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
+                      <p className="text-xs font-bold uppercase tracking-wider text-foreground/80 flex items-center gap-1.5">
                         <FileSignature size={14} className="text-blue-600" />
                         <span>
                           Изпрати официален документ в профила на родителя (за
@@ -743,7 +743,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
                               className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-200/80 bg-zinc-50/70 px-3 py-2 text-xs dark:border-zinc-800 dark:bg-zinc-950/50"
                             >
                               <div className="flex items-center gap-2 min-w-0">
-                                <span className="font-bold text-zinc-800 dark:text-zinc-200 truncate">
+                                <span className="font-bold text-foreground truncate">
                                   📄 {docReq.documentTitle}
                                 </span>
                                 <span className="text-[10px] text-zinc-400">
@@ -814,7 +814,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
                 </div>
 
                 {/* Expandable Activity / View History for this child */}
-                <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="mt-4 pt-3 border-t border-border/60/80 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div className="flex items-center gap-2">
                     {isParentOnline(parent) ? (
                       <span className="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
@@ -999,7 +999,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
               </DialogTitle>
               <DialogDescription className="text-center text-xs text-zinc-500">
                 За състезателя{" "}
-                <span className="font-bold text-zinc-800 dark:text-zinc-200">
+                <span className="font-bold text-foreground">
                   {credentialsModal.childName}
                 </span>
               </DialogDescription>
@@ -1042,7 +1042,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
 
               {/* Credentials Card */}
               <div className="rounded-2xl border border-blue-100 bg-blue-50/50 p-4 dark:border-blue-900/40 dark:bg-blue-950/20 space-y-3">
-                <div className="text-xs space-y-1.5 text-zinc-700 dark:text-zinc-300">
+                <div className="text-xs space-y-1.5 text-foreground/80">
                   <div className="flex justify-between">
                     <span className="text-zinc-500">Родител:</span>
                     <span className="font-bold">

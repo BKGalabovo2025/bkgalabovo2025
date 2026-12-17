@@ -721,7 +721,7 @@ export function TripStatementEditDialog({
           {/* Team Duration Inputs */}
           <div className="rounded-xl border border-zinc-200 bg-zinc-50/80 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
             <div className="mb-2.5 flex items-center justify-between">
-              <Label className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">
+              <Label className="text-xs font-semibold text-foreground">
                 Реален престой на отбора (основни дни/нощи):
               </Label>
               <Button
@@ -909,7 +909,7 @@ export function TripStatementEditDialog({
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-2 dark:border-zinc-800">
               <div className="flex items-center gap-2">
                 <Users className="size-4 text-blue-600" />
-                <span className="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
+                <span className="text-xs font-bold uppercase tracking-wider text-foreground/80">
                   Участници и нощувки ({activePeople.length} лица)
                 </span>
               </div>
@@ -1053,7 +1053,7 @@ export function TripStatementEditDialog({
                         {/* Calculated sum badge */}
                         <span className="min-w-[70px] text-right text-xs font-bold text-emerald-600 dark:text-emerald-400">
                           <span>€{personTotal.toFixed(2)}</span>
-                          <span className="block text-[10px] font-normal text-zinc-400 dark:text-zinc-500">
+                          <span className="block text-[10px] font-normal text-muted-foreground">
                             {convertEurToBgn(personTotal).toFixed(2)} лв.
                           </span>
                         </span>
@@ -1069,7 +1069,7 @@ export function TripStatementEditDialog({
                         <div className="flex items-center gap-1.5">
                           <label
                             htmlFor={`person-days-${p.id}`}
-                            className="text-[11px] font-medium text-zinc-600 dark:text-zinc-400"
+                            className="text-[11px] font-medium text-muted-foreground"
                           >
                             Дни:
                           </label>
@@ -1097,7 +1097,7 @@ export function TripStatementEditDialog({
                         <div className="flex items-center gap-1.5">
                           <label
                             htmlFor={`person-nights-${p.id}`}
-                            className="text-[11px] font-medium text-zinc-600 dark:text-zinc-400"
+                            className="text-[11px] font-medium text-muted-foreground"
                           >
                             Нощи:
                           </label>
@@ -1241,14 +1241,14 @@ export function TripStatementEditDialog({
                                 : "(без нощувка)"}
                             </span>{" "}
                             × {days} д. ={" "}
-                            <strong className="text-zinc-800 dark:text-zinc-200">
+                            <strong className="text-foreground">
                               €{personDiem.toFixed(2)}
                             </strong>
                           </span>
                         ) : (
                           <span>
                             €{personRateEUR.toFixed(2)} × {days} д. ={" "}
-                            <strong className="text-zinc-700 dark:text-zinc-300">
+                            <strong className="text-foreground/80">
                               €{personDiem.toFixed(2)}
                             </strong>
                           </span>
@@ -1264,7 +1264,7 @@ export function TripStatementEditDialog({
                             ) : (
                               <>
                                 €{accomEUR.toFixed(2)} × {nights} н. ={" "}
-                                <strong className="text-zinc-700 dark:text-zinc-300">
+                                <strong className="text-foreground/80">
                                   €{personAccom.toFixed(2)}
                                 </strong>
                               </>

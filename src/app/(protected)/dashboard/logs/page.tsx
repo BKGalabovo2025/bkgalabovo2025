@@ -1,4 +1,4 @@
-﻿import { AlertTriangle, Bug, Clock } from "lucide-react";
+import { AlertTriangle, Bug, Clock } from "lucide-react";
 import { Metadata } from "next";
 
 import { getAdminDb } from "@/lib/firebase-admin";
@@ -94,7 +94,7 @@ export default async function SystemLogsPage() {
                         <span className="mb-1 block text-[10px] font-bold tracking-wider text-zinc-500 uppercase">
                           Път (Path)
                         </span>
-                        <code className="font-mono text-[11px] break-all text-zinc-800 dark:text-zinc-200">
+                        <code className="font-mono text-[11px] break-all text-foreground">
                           {log.path || "N/A"}
                         </code>
                       </div>
@@ -102,7 +102,7 @@ export default async function SystemLogsPage() {
                         <span className="mb-1 block text-[10px] font-bold tracking-wider text-zinc-500 uppercase">
                           Контекст
                         </span>
-                        <span className="text-[11px] text-zinc-800 dark:text-zinc-200">
+                        <span className="text-[11px] text-foreground">
                           {log.context || "N/A"}
                         </span>
                       </div>
@@ -113,7 +113,7 @@ export default async function SystemLogsPage() {
                         <span className="mb-1 block text-[10px] font-bold tracking-wider text-zinc-500 uppercase">
                           Stack Trace
                         </span>
-                        <pre className="font-mono text-[10px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+                        <pre className="font-mono text-[10px] leading-relaxed text-muted-foreground">
                           {log.stack}
                         </pre>
                       </div>

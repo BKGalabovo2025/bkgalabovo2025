@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   AlertCircle,
@@ -59,9 +59,9 @@ export function DashboardOverviewView() {
     }
     if (isRecoveryZone) {
       return (
-        <div className="space-y-1 text-zinc-700 dark:text-zinc-300">
+        <div className="space-y-1 text-foreground/80">
           <div className="flex items-center justify-between text-[11px] leading-tight">
-            <span className="font-normal text-zinc-600 dark:text-zinc-400">
+            <span className="font-normal text-muted-foreground">
               Клиенти за възстановяване:
             </span>
             <span className="font-bold text-emerald-700 dark:text-emerald-400">
@@ -69,7 +69,7 @@ export function DashboardOverviewView() {
             </span>
           </div>
           <div className="flex items-center justify-between text-[11px] leading-tight">
-            <span className="font-normal text-zinc-600 dark:text-zinc-400">
+            <span className="font-normal text-muted-foreground">
               Външни / гост клиенти:
             </span>
             <span className="font-bold text-amber-700 dark:text-amber-400">
@@ -77,7 +77,7 @@ export function DashboardOverviewView() {
             </span>
           </div>
           <div className="flex items-center justify-between text-[11px] leading-tight">
-            <span className="font-normal text-zinc-600 dark:text-zinc-400">
+            <span className="font-normal text-muted-foreground">
               Неактивни:
             </span>
             <span className="font-bold text-rose-700 dark:text-rose-400">
@@ -88,9 +88,9 @@ export function DashboardOverviewView() {
       );
     }
     return (
-      <div className="space-y-1 text-zinc-700 dark:text-zinc-300">
+      <div className="space-y-1 text-foreground/80">
         <div className="flex items-center justify-between text-[11px] leading-tight">
-          <span className="font-normal text-zinc-600 dark:text-zinc-400">
+          <span className="font-normal text-muted-foreground">
             Клубни членове:
           </span>
           <span className="font-bold text-blue-700 dark:text-blue-300">
@@ -98,7 +98,7 @@ export function DashboardOverviewView() {
           </span>
         </div>
         <div className="flex items-center justify-between text-[11px] leading-tight">
-          <span className="font-normal text-zinc-600 dark:text-zinc-400">
+          <span className="font-normal text-muted-foreground">
             Външни клиенти:
           </span>
           <span className="font-bold text-amber-700 dark:text-amber-400">
@@ -106,7 +106,7 @@ export function DashboardOverviewView() {
           </span>
         </div>
         <div className="flex items-center justify-between text-[11px] leading-tight">
-          <span className="font-normal text-zinc-600 dark:text-zinc-400">
+          <span className="font-normal text-muted-foreground">
             Възстановяване:
           </span>
           <span className="font-bold text-emerald-700 dark:text-emerald-400">
@@ -114,17 +114,13 @@ export function DashboardOverviewView() {
           </span>
         </div>
         <div className="flex items-center justify-between text-[11px] leading-tight">
-          <span className="font-normal text-zinc-600 dark:text-zinc-400">
-            Неактивни:
-          </span>
+          <span className="font-normal text-muted-foreground">Неактивни:</span>
           <span className="font-bold text-rose-700 dark:text-rose-400">
             {stats.inactiveMembersCount ?? 0}
           </span>
         </div>
         <div className="flex items-center justify-between text-[11px] leading-tight">
-          <span className="font-normal text-zinc-600 dark:text-zinc-400">
-            Семейства:
-          </span>
+          <span className="font-normal text-muted-foreground">Семейства:</span>
           <span className="font-bold text-purple-700 dark:text-purple-400">
             {stats.totalFamilies ?? 0}
           </span>
@@ -145,9 +141,9 @@ export function DashboardOverviewView() {
     }
     if (isRecoveryZone) {
       return (
-        <div className="space-y-1 text-zinc-700 dark:text-zinc-300">
+        <div className="space-y-1 text-foreground/80">
           <div className="flex items-center justify-between text-[11px] leading-tight">
-            <span className="font-normal text-zinc-600 dark:text-zinc-400">
+            <span className="font-normal text-muted-foreground">
               Заявени процедури днес:
             </span>
             <span className="font-bold text-emerald-700 dark:text-emerald-400">
@@ -155,7 +151,7 @@ export function DashboardOverviewView() {
             </span>
           </div>
           <div className="flex items-center justify-between text-[11px] leading-tight">
-            <span className="font-normal text-zinc-600 dark:text-zinc-400">
+            <span className="font-normal text-muted-foreground">
               Сауна, ботуши, масажи:
             </span>
             <span className="font-bold text-blue-600 dark:text-blue-400">
@@ -171,7 +167,7 @@ export function DashboardOverviewView() {
       <div className="space-y-2.5">
         <div className="space-y-1 border-b border-emerald-100 pb-2 text-zinc-700 dark:border-emerald-800/50 dark:text-zinc-300">
           <div className="flex items-center justify-between text-[11px] leading-tight">
-            <span className="font-normal text-zinc-600 dark:text-zinc-400">
+            <span className="font-normal text-muted-foreground">
               Тренировки:
             </span>
             <span className="font-bold text-emerald-700 dark:text-emerald-300">
@@ -179,7 +175,7 @@ export function DashboardOverviewView() {
             </span>
           </div>
           <div className="flex items-center justify-between text-[11px] leading-tight">
-            <span className="font-normal text-zinc-600 dark:text-zinc-400">
+            <span className="font-normal text-muted-foreground">
               Състезания:
             </span>
             <span className="font-bold text-rose-700 dark:text-rose-400">
@@ -187,7 +183,7 @@ export function DashboardOverviewView() {
             </span>
           </div>
           <div className="flex items-center justify-between text-[11px] leading-tight">
-            <span className="font-normal text-zinc-600 dark:text-zinc-400">
+            <span className="font-normal text-muted-foreground">
               Лагери & Други:
             </span>
             <span className="font-bold text-amber-700 dark:text-amber-400">
@@ -196,7 +192,7 @@ export function DashboardOverviewView() {
             </span>
           </div>
           <div className="flex items-center justify-between text-[11px] leading-tight">
-            <span className="font-normal text-zinc-600 dark:text-zinc-400">
+            <span className="font-normal text-muted-foreground">
               Възстановяване:
             </span>
             <span className="font-bold text-blue-600 dark:text-blue-400">
@@ -204,9 +200,7 @@ export function DashboardOverviewView() {
             </span>
           </div>
           <div className="flex items-center justify-between text-[11px] leading-tight">
-            <span className="font-normal text-zinc-600 dark:text-zinc-400">
-              Кортове:
-            </span>
+            <span className="font-normal text-muted-foreground">Кортове:</span>
             <span className="font-bold text-purple-600 dark:text-purple-400">
               {stats.todayCourtCount ?? 0}
             </span>
@@ -268,9 +262,9 @@ export function DashboardOverviewView() {
     }
     if (isRecoveryZone) {
       return (
-        <div className="space-y-1 text-zinc-700 dark:text-zinc-300">
+        <div className="space-y-1 text-foreground/80">
           <div className="flex items-center justify-between text-[11px] leading-tight">
-            <span className="font-normal text-zinc-600 dark:text-zinc-400">
+            <span className="font-normal text-muted-foreground">
               Възстановителни процедури:
             </span>
             <span className="font-bold text-purple-700 dark:text-purple-300">
@@ -281,17 +275,15 @@ export function DashboardOverviewView() {
       );
     }
     return (
-      <div className="space-y-1 text-zinc-700 dark:text-zinc-300">
+      <div className="space-y-1 text-foreground/80">
         <div className="flex items-center justify-between text-[11px] leading-tight">
-          <span className="font-normal text-zinc-600 dark:text-zinc-400">
-            Тренировки:
-          </span>
+          <span className="font-normal text-muted-foreground">Тренировки:</span>
           <span className="font-bold text-purple-700 dark:text-purple-300">
             {formatPrice(stats.revenueTrainings ?? 0)}
           </span>
         </div>
         <div className="flex items-center justify-between text-[11px] leading-tight">
-          <span className="font-normal text-zinc-600 dark:text-zinc-400">
+          <span className="font-normal text-muted-foreground">
             Клубни услуги:
           </span>
           <span className="font-bold text-teal-800 dark:text-teal-400">
@@ -299,7 +291,7 @@ export function DashboardOverviewView() {
           </span>
         </div>
         <div className="flex items-center justify-between text-[11px] leading-tight">
-          <span className="font-normal text-zinc-600 dark:text-zinc-400">
+          <span className="font-normal text-muted-foreground">
             Възстановяване:
           </span>
           <span className="font-bold text-indigo-600 dark:text-indigo-400">
@@ -307,15 +299,13 @@ export function DashboardOverviewView() {
           </span>
         </div>
         <div className="flex items-center justify-between text-[11px] leading-tight">
-          <span className="font-normal text-zinc-600 dark:text-zinc-400">
-            Кортове:
-          </span>
+          <span className="font-normal text-muted-foreground">Кортове:</span>
           <span className="font-bold text-pink-800 dark:text-pink-400">
             {formatPrice(stats.revenueCourts ?? 0)}
           </span>
         </div>
         <div className="flex items-center justify-between text-[11px] leading-tight">
-          <span className="font-normal text-zinc-600 dark:text-zinc-400">
+          <span className="font-normal text-muted-foreground">
             Магазин & Стоки:
           </span>
           <span className="font-bold text-purple-700 dark:text-purple-300">
@@ -345,7 +335,7 @@ export function DashboardOverviewView() {
               className="flex items-center justify-between rounded-md border border-rose-100/50 bg-white/40 px-2 py-0.5 text-[11px] leading-tight dark:border-rose-900/20 dark:bg-black/20"
             >
               <span
-                className="max-w-28 truncate font-medium text-zinc-700 dark:text-zinc-300"
+                className="max-w-28 truncate font-medium text-foreground/80"
                 title={p.name}
               >
                 {p.name}
@@ -379,7 +369,7 @@ export function DashboardOverviewView() {
     <div className="space-y-5 duration-500 animate-in fade-in">
       {/* Quick Actions Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-zinc-200/80 bg-white/80 p-3 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/60">
-        <div className="flex items-center gap-2 text-xs font-bold text-zinc-700 dark:text-zinc-300">
+        <div className="flex items-center gap-2 text-xs font-bold text-foreground/80">
           <Sparkles className="size-4 text-emerald-600 dark:text-emerald-400" />
           <span>Бързи действия:</span>
         </div>

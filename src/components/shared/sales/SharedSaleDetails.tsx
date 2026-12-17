@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   AlertCircle,
@@ -159,7 +159,7 @@ export function SharedSaleDetails({
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
             Продажба с идентификатор{" "}
-            <span className="font-mono font-semibold text-zinc-800 dark:text-zinc-200">
+            <span className="font-mono font-semibold text-foreground">
               #{saleId}
             </span>{" "}
             не съществува в базата данни или е била изтрита.
@@ -228,7 +228,7 @@ export function SharedSaleDetails({
                   възстановени.
                 </AlertDialogDescription>
               </div>
-              <div className="custom-scrollbar flex-1 overflow-y-auto overscroll-contain p-3.5 sm:p-4.5 text-xs text-zinc-600 dark:text-zinc-400 min-h-0">
+              <div className="custom-scrollbar flex-1 overflow-y-auto overscroll-contain p-3.5 sm:p-4.5 text-xs text-muted-foreground min-h-0">
                 <p>
                   Продажбата #{sale.id.substring(0, 8)} ще бъде изтрита от
                   регистъра.

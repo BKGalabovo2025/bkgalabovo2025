@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { format } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -452,32 +452,32 @@ export default function AssessmentsClient({
                                     </Button>
                                   </div>
                                 </div>
-                                <p className="mb-4 text-sm text-zinc-600 dark:text-zinc-400">
+                                <p className="mb-4 text-sm text-muted-foreground">
                                   {test.description}
                                 </p>
 
                                 <div className="space-y-2 rounded-lg border border-zinc-100 bg-zinc-50 p-3 text-sm dark:border-zinc-800 dark:bg-zinc-950/50">
                                   <p>
-                                    <strong className="text-zinc-800 dark:text-zinc-200">
+                                    <strong className="text-foreground">
                                       Оборудване:
                                     </strong>{" "}
-                                    <span className="text-zinc-600 dark:text-zinc-400">
+                                    <span className="text-muted-foreground">
                                       {test.equipment}
                                     </span>
                                   </p>
                                   <p>
-                                    <strong className="text-zinc-800 dark:text-zinc-200">
+                                    <strong className="text-foreground">
                                       Оценяване:
                                     </strong>{" "}
-                                    <span className="text-zinc-600 dark:text-zinc-400">
+                                    <span className="text-muted-foreground">
                                       {test.scoring}
                                     </span>
                                   </p>
                                   <p>
-                                    <strong className="text-zinc-800 dark:text-zinc-200">
+                                    <strong className="text-foreground">
                                       Фокус:
                                     </strong>{" "}
-                                    <span className="text-zinc-600 dark:text-zinc-400">
+                                    <span className="text-muted-foreground">
                                       {test.focus}
                                     </span>
                                   </p>

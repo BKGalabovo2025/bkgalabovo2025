@@ -13,7 +13,7 @@ export default function OfflinePage() {
           <WifiOff className="size-7" />
         </div>
         <h1 className="text-xl font-bold">Няма интернет връзка</h1>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="text-sm text-muted-foreground">
           В момента устройството ви е офлайн. Моля, проверете връзката и
           опитайте отново, за да заредите актуалните данни.
         </p>

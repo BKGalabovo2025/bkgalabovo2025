@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { format } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -272,7 +272,7 @@ export function ReservationHistoryTableRow({
             <Button
               variant="ghost"
               size="icon"
-              className="size-8 rounded-lg transition-all hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              className="size-8 rounded-lg transition-all hover:bg-muted"
               title="Редактирай"
               aria-label="Редактирай"
             >
@@ -431,7 +431,7 @@ export function ReservationHistoryMobileCard({
             <Button
               variant="ghost"
               size="icon"
-              className="size-8 rounded-lg transition-all hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              className="size-8 rounded-lg transition-all hover:bg-muted"
               aria-label="Редактирай"
             >
               <Pencil className="size-4 text-zinc-400" />

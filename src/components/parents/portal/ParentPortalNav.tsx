@@ -112,7 +112,7 @@ export function ParentPortalNav() {
                 className={cn(
                   isActive
                     ? "text-blue-600 dark:text-blue-400"
-                    : "text-zinc-400 dark:text-zinc-500"
+                    : "text-muted-foreground"
                 )}
               />
               <span>{tab.label}</span>

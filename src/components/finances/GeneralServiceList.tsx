@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Check,
@@ -602,7 +602,7 @@ function ClubServiceCard({
               )}
             </div>
           ) : (
-            <p className="text-xs italic text-zinc-400 dark:text-zinc-500">
+            <p className="text-xs italic text-muted-foreground">
               Няма добавено подробно описание.
             </p>
           )}
@@ -615,7 +615,7 @@ function ClubServiceCard({
               <span className="text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl dark:text-white">
                 {formatPrice(service.price)}
               </span>
-              <span className="ml-1 text-[11px] font-medium text-zinc-400 dark:text-zinc-500">
+              <span className="ml-1 text-[11px] font-medium text-muted-foreground">
                 {getPricingUnitSuffix(service.pricingUnit)}
               </span>
             </div>

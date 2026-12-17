@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   AlertTriangle,
@@ -130,7 +130,7 @@ const DocumentRow = ({
             "shrink-0 rounded-xl p-3 sm:rounded-2xl sm:p-4",
             isCompleted
               ? "bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950"
-              : "border border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-300 dark:text-zinc-600"
+              : "border border-border/60 bg-white dark:bg-zinc-900 text-zinc-300 dark:text-zinc-600"
           )}
         >
           <IconComponent className="size-5 sm:size-6" strokeWidth={1.5} />
@@ -179,12 +179,12 @@ const DocumentRow = ({
         {onUploadFile && (
           <Button
             variant="outline"
-            className="h-10 flex-1 rounded-lg border-zinc-200 dark:border-zinc-700 bg-zinc-50/60 dark:bg-zinc-900/60 px-3 text-[9px] font-semibold tracking-wider text-zinc-700 dark:text-zinc-300 uppercase transition-all hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100 sm:h-11 sm:rounded-xl sm:px-4 sm:text-[10px] lg:flex-none"
+            className="h-10 flex-1 rounded-lg border-zinc-200 dark:border-zinc-700 bg-zinc-50/60 dark:bg-zinc-900/60 px-3 text-[9px] font-semibold tracking-wider text-foreground/80 uppercase transition-all hover:bg-muted hover:text-zinc-900 dark:hover:text-zinc-100 sm:h-11 sm:rounded-xl sm:px-4 sm:text-[10px] lg:flex-none"
             onClick={onUploadFile}
             title="Прикачи скан или снимка на документ"
           >
             <Upload
-              className="mr-1.5 size-3.5 sm:size-4 text-zinc-600 dark:text-zinc-400"
+              className="mr-1.5 size-3.5 sm:size-4 text-muted-foreground"
               strokeWidth={2}
             />
             Качи файл
@@ -207,7 +207,7 @@ const DocumentRow = ({
         )}
         <Button
           variant="outline"
-          className="h-10 flex-1 rounded-lg border-zinc-100 dark:border-zinc-800 px-4 text-[9px] font-medium tracking-widest uppercase transition-all hover:bg-zinc-950 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-950 sm:h-11 sm:rounded-xl sm:px-6 sm:text-[10px] lg:flex-none"
+          className="h-10 flex-1 rounded-lg border-border/60 px-4 text-[9px] font-medium tracking-widest uppercase transition-all hover:bg-zinc-950 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-950 sm:h-11 sm:rounded-xl sm:px-6 sm:text-[10px] lg:flex-none"
           onClick={onPrint}
         >
           <Printer className="mr-2 size-3.5 sm:size-4" strokeWidth={1.5} />
@@ -216,7 +216,7 @@ const DocumentRow = ({
         <Button
           variant="outline"
           className={cn(
-            "h-10 flex-1 rounded-lg border-zinc-100 dark:border-zinc-800 px-4 text-[9px] font-medium tracking-widest uppercase transition-all sm:h-11 sm:rounded-xl sm:px-6 sm:text-[10px] lg:flex-none",
+            "h-10 flex-1 rounded-lg border-border/60 px-4 text-[9px] font-medium tracking-widest uppercase transition-all sm:h-11 sm:rounded-xl sm:px-6 sm:text-[10px] lg:flex-none",
             !isCompleted && pendingClass
           )}
           onClick={onToggle}
@@ -1102,9 +1102,9 @@ export const MemberDocumentsTab = ({
     !member.hasMedicalCertificate || !!medicalValidity?.isExpired;
 
   return (
-    <div className="space-y-4 rounded-3xl border border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 sm:space-y-6 sm:rounded-4xl sm:p-8 lg:rounded-5xl lg:p-10">
+    <div className="space-y-4 rounded-3xl border border-border/60 bg-white dark:bg-zinc-950 p-4 sm:space-y-6 sm:rounded-4xl sm:p-8 lg:rounded-5xl lg:p-10">
       {/* Compact Readiness Summary & Quick Links */}
-      <div className="flex flex-col gap-4 rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-2xl border border-border/60 bg-zinc-50/70 dark:bg-zinc-900/50 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold text-foreground">
@@ -1136,14 +1136,14 @@ export const MemberDocumentsTab = ({
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/documents/templates"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-700 dark:text-zinc-200 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-700 dark:text-zinc-200 transition-colors hover:bg-muted"
           >
             <FileText className="size-3.5" />
             Шаблони
           </Link>
           <Link
             href="/documents/signed"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-700 dark:text-zinc-200 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-700 dark:text-zinc-200 transition-colors hover:bg-muted"
           >
             <ScrollText className="size-3.5" />
             Подписани
@@ -1431,7 +1431,7 @@ export const MemberDocumentsTab = ({
       ))}
 
       {declarations.length > 0 && (
-        <div className="mt-12 border-t border-zinc-100 dark:border-zinc-800 pt-8">
+        <div className="mt-12 border-t border-border/60 pt-8">
           <h3 className="mb-6 text-lg font-bold text-foreground">
             Подписани Декларации (Recovery Zone)
           </h3>
@@ -1528,7 +1528,7 @@ export const MemberDocumentsTab = ({
 
           <div className="space-y-4 pt-2">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
+              <label className="text-xs font-bold text-foreground">
                 Дата на медицинския преглед (по печат):
               </label>
               <Input
@@ -1543,7 +1543,7 @@ export const MemberDocumentsTab = ({
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
+              <label className="text-xs font-bold text-foreground">
                 Файл (снимка или PDF):
               </label>
               <Input

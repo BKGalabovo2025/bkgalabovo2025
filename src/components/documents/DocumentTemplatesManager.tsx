@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   AlertCircle,
@@ -136,7 +136,7 @@ function DocumentTemplateCard({
         <div className="flex items-center gap-1.5 min-w-0 max-w-[65%]">
           <Layers className="size-3.5 text-zinc-500 shrink-0" />
           <span
-            className="truncate text-[10px] font-bold tracking-wider uppercase text-zinc-600 dark:text-zinc-400"
+            className="truncate text-[10px] font-bold tracking-wider uppercase text-muted-foreground"
             title={
               DOCUMENT_CATEGORY_LABELS[template.category] || template.category
             }
@@ -178,7 +178,7 @@ function DocumentTemplateCard({
             <div>
               <p
                 className={cn(
-                  "text-xs font-light text-zinc-600 dark:text-zinc-400 leading-relaxed wrap-break-word",
+                  "text-xs font-light text-muted-foreground leading-relaxed wrap-break-word",
                   !isExpanded && hasLongDesc && "line-clamp-2"
                 )}
               >
@@ -206,7 +206,7 @@ function DocumentTemplateCard({
             <div className="flex items-center justify-between rounded-xl bg-zinc-50 p-2 border border-zinc-200/60 text-xs dark:bg-zinc-900/60 dark:border-zinc-800">
               <div className="flex items-center gap-2 truncate">
                 <Paperclip className="size-3.5 text-zinc-500 shrink-0" />
-                <span className="truncate font-medium text-zinc-800 dark:text-zinc-200 text-[11px]">
+                <span className="truncate font-medium text-foreground text-[11px]">
                   {template.fileName}
                 </span>
               </div>
@@ -253,7 +253,7 @@ function DocumentTemplateCard({
             <div className="space-y-1.5 pt-1">
               <div
                 className={cn(
-                  "rounded-xl bg-zinc-50/90 p-2.5 text-[11px] leading-relaxed text-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-300 border border-zinc-200/70 dark:border-zinc-800 wrap-break-word whitespace-pre-line",
+                  "rounded-xl bg-zinc-50/90 p-2.5 text-[11px] leading-relaxed text-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-300 border border-border/70 wrap-break-word whitespace-pre-line",
                   !showFullSnippet
                     ? "line-clamp-3"
                     : "max-h-52 overflow-y-auto overscroll-contain pr-2"
@@ -293,7 +293,7 @@ function DocumentTemplateCard({
         </div>
 
         {/* Footer Actions */}
-        <div className="mt-3.5 pt-3 border-t border-zinc-100 dark:border-zinc-800/80 flex flex-wrap items-center justify-between gap-1.5">
+        <div className="mt-3.5 pt-3 border-t border-border/60/80 flex flex-wrap items-center justify-between gap-1.5">
           <div className="flex items-center gap-1 min-w-0">
             <Button
               variant="ghost"
@@ -833,7 +833,7 @@ export function DocumentTemplatesManager() {
       <div className="space-y-1.5">
         <Label
           htmlFor="template-title"
-          className="text-xs font-bold text-zinc-800 dark:text-zinc-200"
+          className="text-xs font-bold text-foreground"
         >
           Заглавие на документа *
         </Label>
@@ -854,7 +854,7 @@ export function DocumentTemplatesManager() {
         <div className="space-y-1.5">
           <Label
             htmlFor="template-category"
-            className="text-xs font-bold text-zinc-800 dark:text-zinc-200"
+            className="text-xs font-bold text-foreground"
           >
             Категория
           </Label>
@@ -881,7 +881,7 @@ export function DocumentTemplatesManager() {
         <div className="space-y-1.5">
           <Label
             htmlFor="template-header-type"
-            className="text-xs font-bold text-zinc-800 dark:text-zinc-200"
+            className="text-xs font-bold text-foreground"
           >
             Официална клубна шапка с лого
           </Label>
@@ -910,7 +910,7 @@ export function DocumentTemplatesManager() {
         <div className="space-y-1.5">
           <Label
             htmlFor="template-addressee"
-            className="text-xs font-bold text-zinc-800 dark:text-zinc-200"
+            className="text-xs font-bold text-foreground"
           >
             Адресат (ДО...)
           </Label>
@@ -929,7 +929,7 @@ export function DocumentTemplatesManager() {
         <div className="space-y-1.5">
           <Label
             htmlFor="template-salutation"
-            className="text-xs font-bold text-zinc-800 dark:text-zinc-200"
+            className="text-xs font-bold text-foreground"
           >
             Обръщение (по избор)
           </Label>
@@ -950,7 +950,7 @@ export function DocumentTemplatesManager() {
         <div className="space-y-1.5">
           <Label
             htmlFor="template-applicant-layout"
-            className="text-xs font-bold text-zinc-800 dark:text-zinc-200"
+            className="text-xs font-bold text-foreground"
           >
             Идентификационен блок на лицето
           </Label>
@@ -986,7 +986,7 @@ export function DocumentTemplatesManager() {
         <div className="space-y-1.5">
           <Label
             htmlFor="template-page-count"
-            className="text-xs font-bold text-zinc-800 dark:text-zinc-200"
+            className="text-xs font-bold text-foreground"
           >
             Обем на документа (А4)
           </Label>
@@ -1087,7 +1087,7 @@ export function DocumentTemplatesManager() {
         <div className="flex items-center justify-between">
           <Label
             htmlFor="template-content"
-            className="text-xs font-bold text-zinc-800 dark:text-zinc-200"
+            className="text-xs font-bold text-foreground"
           >
             Текст на документа (клаузи и съдържание) *
           </Label>
@@ -1267,7 +1267,7 @@ export function DocumentTemplatesManager() {
         <div className="space-y-1.5">
           <Label
             htmlFor="template-closing-location"
-            className="text-xs font-bold text-zinc-800 dark:text-zinc-200"
+            className="text-xs font-bold text-foreground"
           >
             Място на издаване
           </Label>
@@ -1438,7 +1438,7 @@ export function DocumentTemplatesManager() {
           <p className="mt-1 text-xl font-bold text-zinc-950 dark:text-white">
             {templateMetrics.total}
           </p>
-          <span className="text-[10px] text-zinc-400 dark:text-zinc-500">
+          <span className="text-[10px] text-muted-foreground">
             Всички активни образци
           </span>
         </button>
@@ -1459,7 +1459,7 @@ export function DocumentTemplatesManager() {
           <p className="mt-1 text-xl font-bold text-zinc-950 dark:text-white">
             {templateMetrics.declarations}
           </p>
-          <span className="text-[10px] text-zinc-400 dark:text-zinc-500">
+          <span className="text-[10px] text-muted-foreground">
             За съгласие и пътуване
           </span>
         </button>
@@ -1480,7 +1480,7 @@ export function DocumentTemplatesManager() {
           <p className="mt-1 text-xl font-bold text-zinc-950 dark:text-white">
             {templateMetrics.applications}
           </p>
-          <span className="text-[10px] text-zinc-400 dark:text-zinc-500">
+          <span className="text-[10px] text-muted-foreground">
             Молби за членство и картотека
           </span>
         </button>
@@ -1501,7 +1501,7 @@ export function DocumentTemplatesManager() {
           <p className="mt-1 text-xl font-bold text-zinc-950 dark:text-white">
             {templateMetrics.rules}
           </p>
-          <span className="text-[10px] text-zinc-400 dark:text-zinc-500">
+          <span className="text-[10px] text-muted-foreground">
             Инструктаж и училищни бележки
           </span>
         </button>
@@ -1543,7 +1543,7 @@ export function DocumentTemplatesManager() {
 
       {/* Templates Grid */}
       {isLoading ? (
-        <div className="flex flex-col items-center justify-center p-12 bg-white rounded-2xl border border-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="flex flex-col items-center justify-center p-12 bg-white rounded-2xl border border-border/60 dark:bg-zinc-900">
           <Loader2 className="size-7 animate-spin text-zinc-400 mb-2.5" />
           <p className="text-xs text-zinc-500 font-medium dark:text-zinc-400">
             Зареждане на образците на документи...

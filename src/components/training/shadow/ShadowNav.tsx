@@ -47,7 +47,7 @@ export function ShadowNav() {
                         "size-3.5 shrink-0",
                         isActive
                           ? "text-blue-600 dark:text-blue-400"
-                          : "text-zinc-400 dark:text-zinc-500"
+                          : "text-muted-foreground"
                       )}
                     />
                     <span>{item.label}</span>

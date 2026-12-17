@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { MoreHorizontal, Receipt } from "lucide-react";
 
@@ -44,7 +44,7 @@ function getMobileBadgeClass(variant: string) {
     return "bg-emerald-500 text-white shadow-lg shadow-emerald-500/10";
   if (variant === "secondary")
     return "bg-amber-500 text-white shadow-lg shadow-amber-500/10";
-  return "bg-zinc-100 dark:bg-zinc-800 text-zinc-400 border-zinc-100 dark:border-zinc-800";
+  return "bg-muted text-zinc-400 border-border/60";
 }
 
 export function MemberSalesHistoryMobileCard({
@@ -73,7 +73,7 @@ export function MemberSalesHistoryMobileCard({
       tabIndex={0}
       onKeyDown={handleKeyboardClick}
       onClick={() => handleRowClick(sale.id, sale.isPaid, sale.type)}
-      className="active:scale-0.98 rounded-xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/40 dark:bg-zinc-900/40 p-4 transition-all"
+      className="active:scale-0.98 rounded-xl border border-border/60 bg-zinc-50/40 dark:bg-zinc-900/40 p-4 transition-all"
     >
       <div className="mb-3 flex items-start justify-between">
         <div className="space-y-1">
@@ -128,7 +128,7 @@ export function MemberSalesHistoryMobileCard({
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"
-              className="rounded-xl border-zinc-100 dark:border-zinc-800 shadow-none"
+              className="rounded-xl border-border/60 shadow-none"
             >
               <DropdownMenuItem
                 onSelect={() => handleRowClick(sale.id, sale.isPaid, sale.type)}
@@ -151,7 +151,7 @@ export function MemberSalesHistoryMobileCard({
                   Маркирай като платено
                 </DropdownMenuItem>
               )}
-              <DropdownMenuSeparator className="bg-zinc-100 dark:bg-zinc-800" />
+              <DropdownMenuSeparator className="bg-muted" />
               <DropdownMenuItem
                 onSelect={() => handleDeleteSale(sale.id)}
                 className="py-1.5 text-[10px] font-medium tracking-widest text-red-500 uppercase hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-600"
@@ -164,7 +164,7 @@ export function MemberSalesHistoryMobileCard({
       </div>
       <div className="flex items-center justify-between border-t border-zinc-100/50 dark:border-zinc-800/60 pt-3">
         <div className="flex flex-wrap items-center gap-1.5">
-          <div className="flex size-5 items-center justify-center rounded-full border border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+          <div className="flex size-5 items-center justify-center rounded-full border border-border/60 bg-white dark:bg-zinc-900">
             <Receipt className="size-2.5 text-zinc-400" />
           </div>
           <span className="text-[8px] font-medium tracking-widest text-zinc-400 uppercase">

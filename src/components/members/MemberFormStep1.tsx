@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Activity, User, Users } from "lucide-react";
 import { UseFormReturn } from "react-hook-form";
@@ -302,7 +302,7 @@ export function MemberFormStep1({
                       <SelectTrigger className="h-11 rounded-xl border-zinc-100 bg-zinc-50/50 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-zinc-900">
                         <SelectValue placeholder="Изберете пол" />
                       </SelectTrigger>
-                      <SelectContent className="rounded-xl border-zinc-100 dark:border-zinc-800">
+                      <SelectContent className="rounded-xl border-border/60">
                         <SelectItem value="male">Мъж</SelectItem>
                         <SelectItem value="female">Жена</SelectItem>
                       </SelectContent>
@@ -411,7 +411,7 @@ export function MemberFormStep1({
                   }
                 >
                   <div className="space-y-1">
-                    <p className="text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
+                    <p className="text-[11px] font-medium text-foreground/80">
                       Показвай в публичния отбор
                     </p>
                     <p className="text-[10px] leading-relaxed font-normal text-zinc-400">

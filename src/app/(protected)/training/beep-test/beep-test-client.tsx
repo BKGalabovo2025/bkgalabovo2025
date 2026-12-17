@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { format } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -725,7 +725,7 @@ export default function BeepTestClient({
                 {beepState.shuttle}
               </div>
             </div>
-            <div className="border-x border-zinc-100 dark:border-zinc-800">
+            <div className="border-x border-border/60">
               <div className="mb-1 text-xs font-bold tracking-widest text-zinc-400 uppercase">
                 Скорост (km/h)
               </div>

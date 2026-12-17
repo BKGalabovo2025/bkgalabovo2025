@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Ban,
@@ -142,7 +142,7 @@ export function DocumentRequestsHistory({
   };
 
   return (
-    <div className="space-y-4 pt-6 border-t border-zinc-100 dark:border-zinc-800">
+    <div className="space-y-4 pt-6 border-t border-border/60">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <History className="size-4 text-muted-foreground" />
@@ -163,7 +163,7 @@ export function DocumentRequestsHistory({
       </div>
 
       {loading && requests.length === 0 ? (
-        <div className="rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50 p-6 text-center text-xs text-zinc-400">
+        <div className="rounded-2xl border border-border/60 bg-zinc-50/50 dark:bg-zinc-900/50 p-6 text-center text-xs text-zinc-400">
           Зареждане на история на линковете...
         </div>
       ) : requests.length === 0 ? (
@@ -175,7 +175,7 @@ export function DocumentRequestsHistory({
         <div className="overflow-hidden rounded-2xl border border-border/80 bg-white dark:bg-zinc-900">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-zinc-50 dark:bg-zinc-800/80 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground border-b border-zinc-100 dark:border-zinc-800">
+              <thead className="bg-zinc-50 dark:bg-zinc-800/80 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground border-b border-border/60">
                 <tr>
                   <th className="px-4 py-3">Документ</th>
                   <th className="px-4 py-3">Годишна валидност</th>
@@ -184,7 +184,7 @@ export function DocumentRequestsHistory({
                   <th className="px-4 py-3 text-right">Действия</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border/60/60 text-zinc-700 dark:text-zinc-300">
+              <tbody className="divide-y divide-border/60/60 text-foreground/80">
                 {requests.map((req) => {
                   const validity = getCalendarYearValidity(
                     req.signedAt || req.createdAt
@@ -246,7 +246,7 @@ export function DocumentRequestsHistory({
                           </span>
                         )}
                         {req.status === "expired" && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 dark:bg-zinc-800 px-2.5 py-0.5 text-[10px] font-semibold text-zinc-600 dark:text-zinc-400">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
                             <Clock className="size-3" /> Изтекъл
                           </span>
                         )}

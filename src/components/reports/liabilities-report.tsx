@@ -274,7 +274,7 @@ const LiabilitiesReport = ({
                             />{" "}
                             {member.email || "—"}
                           </span>
-                          <span className="text-xs font-light text-zinc-400 dark:text-zinc-500">
+                          <span className="text-xs font-light text-muted-foreground">
                             {member.phone || "—"}
                           </span>
                         </div>

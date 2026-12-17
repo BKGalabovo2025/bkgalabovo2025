@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { AlertCircle, ArrowLeft, Loader2, PlusCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -149,7 +149,7 @@ export function SharedEditSale({
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
             Продажба с идентификатор{" "}
-            <span className="font-mono font-semibold text-zinc-800 dark:text-zinc-200">
+            <span className="font-mono font-semibold text-foreground">
               #{saleId}
             </span>{" "}
             не съществува в базата данни или е била изтрита.

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   CheckCircle2,
@@ -479,7 +479,7 @@ export function MissingDocumentsChecklistDialog({
             </div>
           ) : (
             <table className="w-full text-left text-xs">
-              <thead className="bg-zinc-50 dark:bg-zinc-800/80 text-[10px] font-bold uppercase tracking-wider text-muted-foreground border-b border-zinc-100 dark:border-zinc-800 sticky top-0">
+              <thead className="bg-zinc-50 dark:bg-zinc-800/80 text-[10px] font-bold uppercase tracking-wider text-muted-foreground border-b border-border/60 sticky top-0">
                 <tr>
                   <th className="py-2.5 pl-3">Състезател</th>
                   <th className="py-2.5">Медицинско свидетелство</th>
@@ -552,7 +552,7 @@ export function MissingDocumentsChecklistDialog({
                           ✓ Приет
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
                           Не е приет
                         </span>
                       )}

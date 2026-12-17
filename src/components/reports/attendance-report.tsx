@@ -296,7 +296,7 @@ const AttendanceReport = ({
                         <p className="text-sm font-light text-zinc-600 dark:text-zinc-300">
                           {item.member.email || "—"}
                         </p>
-                        <p className="mt-1 text-xs font-light text-zinc-400 dark:text-zinc-500">
+                        <p className="mt-1 text-xs font-light text-muted-foreground">
                           {item.member.phone || "—"}
                         </p>
                       </TableCell>
@@ -330,7 +330,7 @@ const AttendanceReport = ({
                       <p className="text-xs font-light text-zinc-600 dark:text-zinc-300">
                         {item.member.email || "—"}
                       </p>
-                      <p className="mt-0.5 text-xs font-light text-zinc-400 dark:text-zinc-500">
+                      <p className="mt-0.5 text-xs font-light text-muted-foreground">
                         {item.member.phone || "—"}
                       </p>
                     </div>
@@ -349,7 +349,7 @@ const AttendanceReport = ({
           </>
         ) : (
           <div className="p-8 sm:p-12 text-center">
-            <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-xl bg-zinc-50 dark:bg-zinc-900">
+            <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-xl bg-muted/50">
               <Activity
                 className="size-6 text-zinc-300 dark:text-zinc-600"
                 strokeWidth={1.5}

@@ -618,7 +618,7 @@ export const EventDialogForm: React.FC<EventDialogFormProps> = ({
                     variant="ghost"
                     onClick={handlePrevStep}
                     disabled={isSubmitting}
-                    className="flex h-9 sm:h-10 items-center gap-1.5 rounded-xl px-4 text-xs font-medium tracking-wide uppercase transition-all hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                    className="flex h-9 sm:h-10 items-center gap-1.5 rounded-xl px-4 text-xs font-medium tracking-wide uppercase transition-all hover:bg-muted"
                   >
                     <ArrowLeft className="size-3.5" /> Назад
                   </Button>

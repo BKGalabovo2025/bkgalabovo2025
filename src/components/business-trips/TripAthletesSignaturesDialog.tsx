@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Check,
@@ -275,7 +275,7 @@ export function TripAthletesSignaturesDialog({
             </div>
             <DialogDescription className="mt-0.5 text-xs text-muted-foreground">
               Командировка:{" "}
-              <span className="font-semibold text-zinc-700 dark:text-zinc-300">
+              <span className="font-semibold text-foreground/80">
                 {trip.title}
               </span>
             </DialogDescription>

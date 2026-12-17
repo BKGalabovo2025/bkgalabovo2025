@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   CalendarDays,
@@ -76,7 +76,7 @@ export function CampLayoutClient({ children }: CampLayoutClientProps) {
                     <p className="text-sm font-medium text-foreground">
                       Локация
                     </p>
-                    <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+                    <p className="text-sm font-semibold text-foreground">
                       {camp.location || "ММЦ Приморско"}
                     </p>
                   </div>
@@ -240,7 +240,7 @@ export function CampLayoutClient({ children }: CampLayoutClientProps) {
                           "text-sm font-black",
                           (overviewWeather.rainProbability ?? 0) > 40
                             ? "text-blue-700 dark:text-blue-300"
-                            : "text-zinc-800 dark:text-zinc-200"
+                            : "text-foreground"
                         )}
                       >
                         {overviewWeather.rainProbability ?? 0}%

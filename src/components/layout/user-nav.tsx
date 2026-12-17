@@ -96,7 +96,7 @@ export function UserNav() {
               <Sun className="mr-3 size-4 text-amber-400" strokeWidth={1.5} />
             ) : (
               <Moon
-                className="mr-3 size-4 text-zinc-600 dark:text-zinc-400"
+                className="mr-3 size-4 text-muted-foreground"
                 strokeWidth={1.5}
               />
             )}

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   AlertCircle,
@@ -179,7 +179,7 @@ export function GenerateDocumentLinkDialog({
 
         <div className="mt-2.5 space-y-3">
           {/* Document & Member pill */}
-          <div className="rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/80 p-3.5 space-y-1.5 text-xs">
+          <div className="rounded-2xl border border-border/60 bg-zinc-50/80 dark:bg-zinc-900/80 p-3.5 space-y-1.5 text-xs">
             <div className="flex justify-between items-center">
               <span className="text-muted-foreground">Документ:</span>
               <span className="font-semibold text-foreground">
@@ -239,7 +239,7 @@ export function GenerateDocumentLinkDialog({
                   <Input
                     readOnly
                     value={generatedUrl}
-                    className="h-11 rounded-xl border-border bg-zinc-50 dark:bg-zinc-900 text-xs font-mono select-all"
+                    className="h-11 rounded-xl border-border bg-muted/50 text-xs font-mono select-all"
                   />
                   <Button
                     type="button"
@@ -274,7 +274,7 @@ export function GenerateDocumentLinkDialog({
                     type="button"
                     variant="outline"
                     onClick={handleEmailShare}
-                    className="h-11 rounded-xl border-border bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-800 text-xs font-semibold gap-2"
+                    className="h-11 rounded-xl border-border bg-muted/50 text-foreground/80 hover:bg-muted hover:text-zinc-800 text-xs font-semibold gap-2"
                   >
                     <Mail className="size-4" />
                     Изпрати имейл

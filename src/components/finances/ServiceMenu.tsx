@@ -617,7 +617,7 @@ function ServiceCard({
           {/* Features & Parameters Grid */}
           <div className="grid grid-cols-2 gap-1.5 border-t border-zinc-100 pt-2.5 dark:border-zinc-800/80">
             {isSubscription ? (
-              <div className="flex items-center gap-1.5 text-[11px] text-zinc-600 dark:text-zinc-400">
+              <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
                 <CreditCard
                   className="size-3 shrink-0 text-zinc-400"
                   strokeWidth={1.5}
@@ -627,7 +627,7 @@ function ServiceCard({
                 </span>
               </div>
             ) : (
-              <div className="flex items-center gap-1.5 text-[11px] text-zinc-600 dark:text-zinc-400">
+              <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
                 <Clock
                   className="size-3 shrink-0 text-zinc-400"
                   strokeWidth={1.5}
@@ -636,7 +636,7 @@ function ServiceCard({
               </div>
             )}
 
-            <div className="flex items-center gap-1.5 text-[11px] text-zinc-600 dark:text-zinc-400">
+            <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
               <Users
                 className="size-3 shrink-0 text-zinc-400"
                 strokeWidth={1.5}
@@ -676,7 +676,7 @@ function ServiceCard({
               <span className="text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl dark:text-white">
                 {formatPrice(service.price)}
               </span>
-              <span className="ml-1 text-[11px] font-medium text-zinc-400 dark:text-zinc-500">
+              <span className="ml-1 text-[11px] font-medium text-muted-foreground">
                 {isSubscription
                   ? `/ ${service.billingPeriod?.toLowerCase().replace("ен", "ца") || "месец"}`
                   : "/ еднократно"}

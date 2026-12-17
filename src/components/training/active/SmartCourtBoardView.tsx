@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   AlertCircle,
@@ -986,7 +986,7 @@ export function SmartCourtBoardView({
             </div>
 
             <div className="flex flex-col gap-3 border-t border-zinc-100 pt-3 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800">
-              <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+              <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-foreground/80">
                 <Checkbox
                   checked={publishParentReport}
                   onCheckedChange={(v) => setPublishParentReport(Boolean(v))}

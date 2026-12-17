@@ -220,7 +220,8 @@ const fmtDate = (d?: string) => {
  */
 export function buildStaySectionText(
   trip: BusinessTrip,
-  membersDict: Record<string, Member>
+  membersDict: Record<string, Member>,
+  expenses: TripExpense[] = []
 ): string {
   const startD = new Date(trip.startDate);
   const endD = new Date(trip.endDate);
@@ -472,7 +473,7 @@ export function buildStaySectionText(
     }
   }
 
-  // Финансово обезпечаване
+  // Финансово обезпечаване (дневни + нощувки / квартирни)
   const perDiemRate =
     trip.financials?.perDiemOverrideEUR ??
     trip.financials?.perDiemRateEUR ??
@@ -481,9 +482,54 @@ export function buildStaySectionText(
     trip.expensesCoverage !== "transport_only" &&
     trip.expensesCoverage !== "sleep_only" &&
     perDiemRate > 0;
-  const financeLine = hasPerDiemFinance
-    ? `• Финансово обезпечаване: На командированите лица са начислени и изплатени полагащите се командировъчни пари (дневни в размер на ${perDiemRate.toFixed(2)} € на ден на лице съгласно Наредбата за командировките в страната), подробно отразени във Финансовата ведомост.`
-    : `• Финансово обезпечаване: Не са начислявани дневни пари (съгласно определените условия в Заповедта за командировка).`;
+
+  const accomExpenses = expenses.filter(
+    (e) => e.expenseType === "accommodation"
+  );
+  const accomRate = trip.financials?.accommodationRateEUR ?? 0;
+  const cov = trip.expensesCoverage;
+  const hasSleepFinance =
+    !isDailyCommute &&
+    (cov === "sleep_only" ||
+      cov === "food_and_sleep" ||
+      cov === "transport_food_sleep" ||
+      accomExpenses.length > 0 ||
+      (!coverageExcludesAccom && accomRate > 0));
+
+  let accomDesc = "";
+  if (hasSleepFinance) {
+    if (accomExpenses.length > 0) {
+      const accomTotal = accomExpenses.reduce(
+        (sum, e) => sum + (Number(e.amountEUR) || 0),
+        0
+      );
+      const docNums = accomExpenses
+        .map((e) => e.documentNumber?.trim())
+        .filter(Boolean)
+        .join(", ");
+      const amountPart =
+        accomTotal > 0 ? ` в размер на ${accomTotal.toFixed(2)} €` : "";
+      const invoicePart = docNums
+        ? ` по фактура № ${docNums}`
+        : " срещу представена фактура";
+      accomDesc = `квартирни пари за нощувки${amountPart}${invoicePart}`;
+    } else if (accomRate > 0) {
+      accomDesc = `квартирни пари за нощувки (${accomRate.toFixed(2)} € на нощувка на лице срещу фактура)`;
+    } else {
+      accomDesc = "квартирни пари за нощувки срещу представена фактура";
+    }
+  }
+
+  let financeLine = "";
+  if (hasPerDiemFinance && hasSleepFinance) {
+    financeLine = `• Финансово обезпечаване: На командированите лица са начислени и изплатени полагащите се командировъчни пари (дневни в размер на ${perDiemRate.toFixed(2)} € на ден на лице и ${accomDesc} съгласно Наредбата за командировките в страната), подробно отразени във Финансовата ведомост.`;
+  } else if (hasPerDiemFinance) {
+    financeLine = `• Финансово обезпечаване: На командированите лица са начислени и изплатени полагащите се командировъчни пари (дневни в размер на ${perDiemRate.toFixed(2)} € на ден на лице съгласно Наредбата за командировките в страната), подробно отразени във Финансовата ведомост.`;
+  } else if (hasSleepFinance) {
+    financeLine = `• Финансово обезпечаване: Поети са ${accomDesc} (без начисляване на дневни пари съгласно определените условия в Заповедта за командировка), подробно отразени във Финансовата ведомост.`;
+  } else {
+    financeLine = `• Финансово обезпечаване: Не са начислявани дневни и квартирни пари (съгласно определените условия в Заповедта за командировка).`;
+  }
 
   return [stayText, transportLine, financeLine].filter(Boolean).join("\n");
 }
@@ -618,7 +664,7 @@ export function generateDefaultReportText(
     ? ` (Протокол № ${trip.usProtocolNumber.trim()})`
     : "";
 
-  const staySection = buildStaySectionText(trip, membersDict);
+  const staySection = buildStaySectionText(trip, membersDict, expenses);
   const resultsSection = buildResultsSectionText(
     organizer,
     standingsRows,
@@ -653,9 +699,10 @@ ${appSection}`;
 export function updateReportTextStaySection(
   existingText: string | undefined,
   trip: BusinessTrip,
-  membersDict: Record<string, Member>
+  membersDict: Record<string, Member>,
+  expenses: TripExpense[] = []
 ): string {
-  const stayText = buildStaySectionText(trip, membersDict);
+  const stayText = buildStaySectionText(trip, membersDict, expenses);
 
   if (!existingText || existingText.trim() === "") {
     return generateDefaultReportText(

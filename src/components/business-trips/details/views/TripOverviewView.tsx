@@ -540,7 +540,7 @@ export function TripOverviewView() {
                   : "Редактирай покритие на разходи, автомобил или ставки"
               }
             >
-              <Pencil className="mr-1.5 size-3.5 text-zinc-600 dark:text-zinc-400" />
+              <Pencil className="mr-1.5 size-3.5 text-muted-foreground" />
               Редактирай параметри
             </Button>
           </div>
@@ -568,7 +568,7 @@ export function TripOverviewView() {
                   : "Еднократно пътуване с престой"}
               </Badge>
             </div>
-            <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            <p className="text-[11px] text-muted-foreground leading-relaxed">
               {isDailyCommute
                 ? `Отборът пътува всеки състезателен ден и се прибира в гр. Гълъбово без преспиване. Курсове: ${transportCalc.plannedTripsCount} план. (${transportCalc.actualTripsCount} реализирани) • ${transportCalc.effectiveDistanceKm} км.`
                 : `Отборът пътува еднократно и преспива на място (${displayedNights} нощувки).`}
@@ -590,7 +590,7 @@ export function TripOverviewView() {
                 {covInfo.badge}
               </Badge>
             </div>
-            <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            <p className="text-[11px] text-muted-foreground leading-relaxed">
               {covInfo.desc}
             </p>
           </div>
@@ -601,7 +601,7 @@ export function TripOverviewView() {
               <Euro className="size-3.5 text-blue-500" />
               Ставки и лимити (на лице):
             </span>
-            <div className="space-y-1 text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
+            <div className="space-y-1 text-[11px] font-medium text-foreground/80">
               <p>
                 <span aria-hidden="true">🍽️ </span>Дневни пари:{" "}
                 <strong>

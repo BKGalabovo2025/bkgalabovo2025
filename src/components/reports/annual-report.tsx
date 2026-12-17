@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   AlertTriangle,
@@ -357,7 +357,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
     return (
       <div className="flex h-96 flex-col items-center justify-center gap-3">
         <Loader2 className="animate-spin text-indigo-600 dark:text-indigo-400 size-8" />
-        <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
+        <p className="text-sm font-medium text-muted-foreground">
           Зареждане на реалния годишен отчет и извличане на класиранията от
           протоколите...
         </p>
@@ -657,7 +657,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
 
         {/* Мрежа с месеците */}
         <div className="mt-4">
-          <Label className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
+          <Label className="text-xs font-medium text-foreground/80">
             Разпределение на тренировките по месеци през {selectedYear} година:
           </Label>
           <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4 md:grid-cols-6">

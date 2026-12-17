@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   BookOpen,
@@ -361,7 +361,7 @@ export function BwfTextbookView({ savedExercises = [] }: BwfTextbookViewProps) {
                   <h2 className="text-xl font-bold text-zinc-950 dark:text-white">
                     {activeChapter.title}
                   </h2>
-                  <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  <p className="text-xs leading-relaxed text-muted-foreground">
                     {activeChapter.subtitle}
                   </p>
                 </div>
@@ -384,15 +384,15 @@ export function BwfTextbookView({ savedExercises = [] }: BwfTextbookViewProps) {
                     <p className="mb-1 font-bold text-blue-800 dark:text-blue-300">
                       Как да го обясня (U9–U11):
                     </p>
-                    <p className="leading-relaxed text-zinc-700 dark:text-zinc-300">
+                    <p className="leading-relaxed text-foreground/80">
                       {activeChapter.methodology.explainKids}
                     </p>
                   </div>
                   <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-3 dark:border-zinc-800 dark:bg-zinc-950/50">
-                    <p className="mb-1 font-bold text-zinc-800 dark:text-zinc-200">
+                    <p className="mb-1 font-bold text-foreground">
                       Безопасност и биомеханика:
                     </p>
-                    <p className="leading-relaxed text-zinc-700 dark:text-zinc-300">
+                    <p className="leading-relaxed text-foreground/80">
                       {activeChapter.methodology.safetyBiomechanics}
                     </p>
                   </div>
@@ -466,7 +466,7 @@ export function BwfTextbookView({ savedExercises = [] }: BwfTextbookViewProps) {
                             <h3 className="text-sm font-bold text-zinc-950 dark:text-white">
                               {ex.name}
                             </h3>
-                            <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                            <p className="text-xs leading-relaxed text-muted-foreground">
                               {ex.description}
                             </p>
 

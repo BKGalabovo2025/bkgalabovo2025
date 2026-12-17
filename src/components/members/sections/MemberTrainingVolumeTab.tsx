@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Activity, Loader2 } from "lucide-react";
 import dynamic from "next/dynamic";
@@ -10,7 +10,7 @@ const MemberTrainingVolumeChart = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="h-[250px] w-full animate-pulse rounded-xl bg-zinc-100 dark:bg-zinc-800/50" />
+      <div className="h-[250px] w-full animate-pulse rounded-xl bg-muted/50" />
     ),
   }
 );
@@ -72,7 +72,7 @@ export function MemberTrainingVolumeTab({ memberId }: Props) {
 
   if (attendances.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-border bg-zinc-50 dark:bg-zinc-900/50 py-20 text-center">
+      <div className="rounded-2xl border border-dashed border-border bg-muted/50/50 py-20 text-center">
         <Activity className="mx-auto mb-4 size-12 text-zinc-300 dark:text-zinc-700" />
         <h3 className="mb-2 text-lg font-bold text-foreground">
           Няма данни за натоварване
@@ -180,7 +180,7 @@ export function MemberTrainingVolumeTab({ memberId }: Props) {
       </div>
 
       <Card className="overflow-hidden border-border shadow-sm">
-        <CardHeader className="border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900">
+        <CardHeader className="border-b border-border/60 bg-muted/50">
           <CardTitle className="flex items-center gap-2 text-sm font-bold">
             <Activity className="size-4 text-indigo-600 dark:text-indigo-400" />
             Мониторинг на Умората (RPE 1-10)

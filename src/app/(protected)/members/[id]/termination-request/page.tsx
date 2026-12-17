@@ -22,14 +22,12 @@ const TerminationRequestPage = () => {
 
   if (loading) {
     return (
-      <div className="p-8 text-sm text-zinc-600 dark:text-zinc-400">
-        Зареждане...
-      </div>
+      <div className="p-8 text-sm text-muted-foreground">Зареждане...</div>
     );
   }
   if (!member) {
     return (
-      <div className="p-8 text-sm text-zinc-600 dark:text-zinc-400">
+      <div className="p-8 text-sm text-muted-foreground">
         Членът не е намерен.
       </div>
     );

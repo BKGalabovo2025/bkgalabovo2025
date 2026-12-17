@@ -481,7 +481,7 @@ export function SmartSessionBuilderDialog({
             <Sparkles className="size-5 text-indigo-600 dark:text-indigo-400" />
             Умен BWF Генератор на Дневна Тренировка
           </DialogTitle>
-          <DialogDescription className="text-xs text-zinc-600 dark:text-zinc-400">
+          <DialogDescription className="text-xs text-muted-foreground">
             100% детерминистичен по официалния BWF Учебник (без AI квоти) •
             Свързан с Графика, Досиетата, Тестовете и Инвентара.
           </DialogDescription>
@@ -535,7 +535,7 @@ export function SmartSessionBuilderDialog({
                 <div className="space-y-1">
                   <Label
                     htmlFor="smart-session-title"
-                    className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400"
+                    className="text-[11px] font-semibold text-muted-foreground"
                   >
                     Заглавие на тренировката (по избор)
                   </Label>
@@ -566,7 +566,7 @@ export function SmartSessionBuilderDialog({
                           "flex cursor-pointer items-center justify-between rounded-xl px-2.5 py-1.5 text-xs transition-colors",
                           checked
                             ? "bg-indigo-50 font-semibold text-indigo-950 dark:bg-indigo-950/50 dark:text-indigo-200"
-                            : "hover:bg-zinc-100 dark:hover:bg-zinc-800/60"
+                            : "hover:bg-muted/60"
                         )}
                       >
                         <span className="flex items-center gap-2">
@@ -681,7 +681,7 @@ export function SmartSessionBuilderDialog({
 
                 {/* Режим на основната част + Инвентар + Shadow & Срещи */}
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="font-semibold text-zinc-600 dark:text-zinc-400">
+                  <span className="font-semibold text-muted-foreground">
                     Структура:
                   </span>
                   <button
@@ -759,7 +759,7 @@ export function SmartSessionBuilderDialog({
                     <Trophy className="size-3.5 text-indigo-500" />
                     Финални срещи ({matchesMinutes} мин)
                   </label>
-                  <label className="flex cursor-pointer items-center gap-2 text-zinc-600 dark:text-zinc-400">
+                  <label className="flex cursor-pointer items-center gap-2 text-muted-foreground">
                     <Checkbox
                       checked={showWeeklyBalance}
                       onCheckedChange={(v) => setShowWeeklyBalance(Boolean(v))}
@@ -873,7 +873,7 @@ export function SmartSessionBuilderDialog({
 
                 {/* Препоръка за нечетен брой / overflow */}
                 <div className="flex flex-col gap-2 rounded-2xl border border-zinc-200/80 bg-zinc-50/70 p-3 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800 dark:bg-zinc-900/50">
-                  <p className="text-xs text-zinc-700 dark:text-zinc-300">
+                  <p className="text-xs text-foreground/80">
                     <strong>Разпределение:</strong>{" "}
                     {plan.overflowRecommendation.reason}
                   </p>
@@ -971,7 +971,7 @@ export function SmartSessionBuilderDialog({
                           <p className="font-bold">
                             Вариант А (U9–U11): {plan.warmupVariantKids.name}
                           </p>
-                          <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
+                          <p className="text-[11px] text-muted-foreground">
                             {plan.warmupVariantKids.dosageText}
                           </p>
                         </div>
@@ -988,7 +988,7 @@ export function SmartSessionBuilderDialog({
                           <p className="font-bold">
                             Вариант Б (U13+): {plan.warmupVariantOlder.name}
                           </p>
-                          <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
+                          <p className="text-[11px] text-muted-foreground">
                             {plan.warmupVariantOlder.dosageText}
                           </p>
                         </div>
@@ -1117,7 +1117,7 @@ export function SmartSessionBuilderDialog({
                               <p className="text-xs font-bold text-zinc-950 dark:text-white">
                                 {court.exercise.name}
                               </p>
-                              <p className="mt-1 text-[11px] text-zinc-600 dark:text-zinc-400">
+                              <p className="mt-1 text-[11px] text-muted-foreground">
                                 {court.exercise.dosageText ||
                                   `${court.exercise.durationMinutes} мин.`}
                               </p>
@@ -1153,7 +1153,7 @@ export function SmartSessionBuilderDialog({
                           ⚡ Shadow Training ({plan.shadowBlock.durationMinutes}{" "}
                           мин.)
                         </p>
-                        <p className="mt-1 text-zinc-700 dark:text-zinc-300">
+                        <p className="mt-1 text-foreground/80">
                           {plan.shadowBlock.reason}
                         </p>
                       </div>
@@ -1175,7 +1175,7 @@ export function SmartSessionBuilderDialog({
                           ).map((pair, idx) => (
                             <p
                               key={idx}
-                              className="text-[11px] text-zinc-700 dark:text-zinc-300"
+                              className="text-[11px] text-foreground/80"
                             >
                               {pair.playerA.name} vs {pair.playerB.name}
                               {pair.handicapSuggestion && (

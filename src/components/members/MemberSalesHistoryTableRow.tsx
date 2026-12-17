@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { MoreHorizontal } from "lucide-react";
 
@@ -40,7 +40,7 @@ interface MemberSalesHistoryTableRowProps {
 function getBadgeClass(variant: string) {
   if (variant === "default") return "bg-emerald-500 text-white";
   if (variant === "secondary") return "bg-amber-500 text-white";
-  return "bg-zinc-100 dark:bg-zinc-800 text-zinc-400 border-zinc-100 dark:border-zinc-800";
+  return "bg-muted text-zinc-400 border-border/60";
 }
 
 export function MemberSalesHistoryTableRow({
@@ -111,7 +111,7 @@ export function MemberSalesHistoryTableRow({
         </div>
       </TableCell>
       <TableCell className="py-4">
-        <span className="text-sm font-light text-zinc-600 dark:text-zinc-400">
+        <span className="text-sm font-light text-muted-foreground">
           {formatPaymentMethod(sale.paymentMethod)}
         </span>
       </TableCell>
@@ -148,7 +148,7 @@ export function MemberSalesHistoryTableRow({
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"
-              className="rounded-xl border-zinc-100 dark:border-zinc-800 shadow-none"
+              className="rounded-xl border-border/60 shadow-none"
               onClick={(e) => e.stopPropagation()}
             >
               <DropdownMenuItem
@@ -172,7 +172,7 @@ export function MemberSalesHistoryTableRow({
                   Маркирай като платено
                 </DropdownMenuItem>
               )}
-              <DropdownMenuSeparator className="bg-zinc-100 dark:bg-zinc-800" />
+              <DropdownMenuSeparator className="bg-muted" />
               <DropdownMenuItem
                 onSelect={() => handleDeleteSale(sale.id)}
                 className="py-1.5 text-[10px] font-medium tracking-widest text-red-500 uppercase hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-600"

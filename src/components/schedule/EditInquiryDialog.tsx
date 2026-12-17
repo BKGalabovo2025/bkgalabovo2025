@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Loader2 } from "lucide-react";
 import React, { useEffect, useState } from "react";
@@ -199,7 +199,7 @@ export function EditInquiryDialog({
               <div className="space-y-1.5">
                 <Label
                   htmlFor="edit-inq-name"
-                  className="text-xs font-bold text-zinc-600 dark:text-zinc-400"
+                  className="text-xs font-bold text-muted-foreground"
                 >
                   Име и фамилия
                 </Label>
@@ -219,7 +219,7 @@ export function EditInquiryDialog({
               <div className="space-y-1.5">
                 <Label
                   htmlFor="edit-inq-phone"
-                  className="text-xs font-bold text-zinc-600 dark:text-zinc-400"
+                  className="text-xs font-bold text-muted-foreground"
                 >
                   Телефон за връзка
                 </Label>
@@ -240,7 +240,7 @@ export function EditInquiryDialog({
             <div className="space-y-1.5">
               <Label
                 htmlFor="edit-inq-event-title"
-                className="text-xs font-bold text-zinc-600 dark:text-zinc-400"
+                className="text-xs font-bold text-muted-foreground"
               >
                 {isRecovery ? "Процедура / Услуга" : "Събитие / Тренировка"}
               </Label>
@@ -266,7 +266,7 @@ export function EditInquiryDialog({
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="edit-inq-zone"
-                    className="text-xs font-bold text-zinc-600 dark:text-zinc-400"
+                    className="text-xs font-bold text-muted-foreground"
                   >
                     Зона / Приставка
                   </Label>
@@ -289,7 +289,7 @@ export function EditInquiryDialog({
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="edit-inq-time-slot"
-                    className="text-xs font-bold text-zinc-600 dark:text-zinc-400"
+                    className="text-xs font-bold text-muted-foreground"
                   >
                     Удобно време / Час
                   </Label>
@@ -312,7 +312,7 @@ export function EditInquiryDialog({
                 <div className="space-y-1.5 sm:col-span-2">
                   <Label
                     htmlFor="edit-inq-goal"
-                    className="text-xs font-bold text-zinc-600 dark:text-zinc-400"
+                    className="text-xs font-bold text-muted-foreground"
                   >
                     Цел на посещението
                   </Label>
@@ -334,7 +334,7 @@ export function EditInquiryDialog({
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="edit-inq-target"
-                    className="text-xs font-bold text-zinc-600 dark:text-zinc-400"
+                    className="text-xs font-bold text-muted-foreground"
                   >
                     За кого
                   </Label>
@@ -365,7 +365,7 @@ export function EditInquiryDialog({
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="edit-inq-level"
-                    className="text-xs font-bold text-zinc-600 dark:text-zinc-400"
+                    className="text-xs font-bold text-muted-foreground"
                   >
                     Ниво на подготовка
                   </Label>
@@ -397,7 +397,7 @@ export function EditInquiryDialog({
                   <div className="space-y-1.5 sm:col-span-2">
                     <Label
                       htmlFor="edit-inq-child-age"
-                      className="text-xs font-bold text-zinc-600 dark:text-zinc-400"
+                      className="text-xs font-bold text-muted-foreground"
                     >
                       Възраст на детето
                     </Label>
@@ -423,7 +423,7 @@ export function EditInquiryDialog({
             <div className="space-y-1.5">
               <Label
                 htmlFor="edit-inq-notes"
-                className="text-xs font-bold text-zinc-600 dark:text-zinc-400"
+                className="text-xs font-bold text-muted-foreground"
               >
                 Бележка / Въпрос от клиента или вътрешен коментар
               </Label>
