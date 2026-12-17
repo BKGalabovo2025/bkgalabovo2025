@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   CalendarCheck,
@@ -119,7 +119,7 @@ export function WorkoutDayPreviewModal({
               <Sparkles className="size-4.5" />
             </span>
             <div>
-              <DialogTitle className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+              <DialogTitle className="text-base font-bold text-foreground">
                 AI Тренировъчен План за {memberName}
               </DialogTitle>
               <DialogDescription className="text-xs text-zinc-500">
@@ -148,7 +148,7 @@ export function WorkoutDayPreviewModal({
 
           <div className="flex flex-col justify-between gap-2 rounded-2xl border border-zinc-200 bg-zinc-50 p-3.5 sm:flex-row sm:items-center dark:border-zinc-800 dark:bg-zinc-900">
             <div>
-              <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              <h4 className="text-sm font-bold text-foreground">
                 {workout.dayName}
                 {workout.calendarDate && (
                   <span className="ml-2 font-normal text-purple-700 dark:text-purple-300">
@@ -156,9 +156,7 @@ export function WorkoutDayPreviewModal({
                   </span>
                 )}
               </h4>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                {workout.focus}
-              </p>
+              <p className="text-xs text-muted-foreground">{workout.focus}</p>
             </div>
             <div className="flex items-center gap-2">
               <span className="flex items-center gap-1 text-zinc-500">
@@ -191,7 +189,7 @@ export function WorkoutDayPreviewModal({
           )}
 
           {workout.exercises && workout.exercises.length > 0 && (
-            <div className="overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800">
+            <div className="overflow-x-auto rounded-2xl border border-border">
               <table className="w-full text-left text-xs">
                 <thead className="bg-zinc-100 text-[10px] text-zinc-600 uppercase dark:bg-zinc-900 dark:text-zinc-400">
                   <tr>
@@ -201,7 +199,7 @@ export function WorkoutDayPreviewModal({
                     <th className="p-2.5 text-center">Почивка</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tbody className="divide-y divide-border">
                   {workout.exercises.map((ex, i) => (
                     <tr
                       key={i}
@@ -223,7 +221,7 @@ export function WorkoutDayPreviewModal({
                       className="group cursor-pointer transition-colors hover:bg-purple-50/70 dark:hover:bg-purple-950/30"
                       title="Кликнете за пълно методическо описание и насоки"
                     >
-                      <td className="p-2.5 font-medium text-zinc-900 dark:text-zinc-100">
+                      <td className="p-2.5 font-medium text-foreground">
                         <div className="flex items-center gap-1.5 transition-colors group-hover:text-purple-700 dark:group-hover:text-purple-300">
                           <span>{ex.name}</span>
                           <Info
@@ -284,7 +282,7 @@ export function WorkoutDayPreviewModal({
           {workout.recoveryRecommendations &&
             workout.recoveryRecommendations.length > 0 && (
               <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-3 text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300">
-                <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
+                <strong className="font-semibold text-foreground">
                   Възстановяване след тренировката:
                 </strong>
                 <div className="mt-1 flex flex-wrap gap-1.5">

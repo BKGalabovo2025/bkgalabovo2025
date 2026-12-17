@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   BarChart2,
@@ -104,7 +104,7 @@ const InfoRow = ({
         </span>
       </div>
       {!isBlock ? (
-        <span className="w-full pl-12 text-sm font-light text-zinc-900 dark:text-zinc-100 sm:w-auto sm:pl-0 sm:text-right">
+        <span className="w-full pl-12 text-sm font-light text-foreground sm:w-auto sm:pl-0 sm:text-right">
           {value}
         </span>
       ) : (
@@ -344,7 +344,7 @@ export const MemberPersonalTab = ({
                   </AvatarFallback>
                 </Avatar>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  <p className="truncate text-sm font-medium text-foreground">
                     {formatFullName(familyMember)}
                   </p>
                   <p className="mt-1 truncate text-[10px] font-light tracking-widest text-zinc-400 uppercase">

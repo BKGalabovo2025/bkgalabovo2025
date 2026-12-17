@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Flame, Sparkles } from "lucide-react";
 import React, { useId, useMemo, useState } from "react";
@@ -245,7 +245,7 @@ export function CourtHeatmapPreview({
             <h4 className="text-xs font-bold tracking-wider text-zinc-900 uppercase dark:text-white">
               Топлинна карта на ударите (Heatmap)
             </h4>
-            <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+            <p className="text-[11px] text-muted-foreground">
               {totalHits > 0
                 ? `${totalHits} удара разпределени по зони • Кликнете ъгъл за детайли`
                 : "Няма отчетени удари за тази сесия"}

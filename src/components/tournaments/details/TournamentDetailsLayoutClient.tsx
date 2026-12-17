@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Calendar, Pencil, Trophy, UserPlus } from "lucide-react";
 import Link from "next/link";
@@ -150,7 +150,7 @@ function TournamentDetailsInner({ children }: { children: React.ReactNode }) {
                   <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
                     Записване за турнира
                   </DialogTitle>
-                  <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+                  <p className="truncate text-xs text-muted-foreground">
                     Изберете състезатели и дисциплина
                   </p>
                 </div>
@@ -178,7 +178,7 @@ function TournamentDetailsInner({ children }: { children: React.ReactNode }) {
                   <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
                     Редактиране на турнир
                   </DialogTitle>
-                  <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+                  <p className="truncate text-xs text-muted-foreground">
                     Променете параметрите на турнира
                   </p>
                 </div>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { format } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -414,7 +414,7 @@ export default function BeepTestClient({
             value="new"
             className="mt-2 duration-300 animate-in fade-in"
           >
-            <Card className="border-zinc-200 dark:border-zinc-800 dark:bg-zinc-900">
+            <Card className="border-border dark:bg-zinc-900">
               <CardContent className="space-y-4 p-4 sm:p-5">
                 <div className="space-y-2">
                   <label className="text-sm font-bold text-zinc-700 dark:text-zinc-200">
@@ -560,7 +560,7 @@ export default function BeepTestClient({
 
             {!isHistoryLoading && Object.keys(groupedHistory).length === 0 && (
               <div className="rounded-2xl border border-zinc-200 bg-white py-12 text-center dark:border-zinc-800 dark:bg-zinc-900">
-                <p className="font-medium text-zinc-500 dark:text-zinc-400">
+                <p className="font-medium text-muted-foreground">
                   Няма проведени тестове до момента.
                 </p>
               </div>
@@ -574,14 +574,14 @@ export default function BeepTestClient({
                   <Card
                     key={dateStr}
                     id={`beep-date-${dateStr}`}
-                    className="overflow-hidden border-zinc-200 dark:border-zinc-800 dark:bg-zinc-900"
+                    className="overflow-hidden border-border dark:bg-zinc-900"
                   >
                     <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50 px-6 py-4 dark:border-zinc-800 dark:bg-zinc-900/50">
                       <div>
-                        <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                        <h3 className="text-lg font-bold text-foreground">
                           {format(dateObj, "dd MMMM yyyy", { locale: bg })}
                         </h3>
-                        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                        <p className="text-sm text-muted-foreground">
                           {results[0]?.period}
                         </p>
                       </div>
@@ -590,7 +590,7 @@ export default function BeepTestClient({
                       </div>
                     </div>
                     <CardContent className="p-0">
-                      <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
+                      <div className="divide-y divide-border/60">
                         {results.map((r) => {
                           const member = members.find(
                             (m) => m.id === r.memberId
@@ -617,7 +617,7 @@ export default function BeepTestClient({
                                   <div className="font-bold text-zinc-900 transition-colors group-hover:text-indigo-600 dark:text-zinc-100 dark:group-hover:text-indigo-400">
                                     {memberName}
                                   </div>
-                                  <div className="mt-0.5 flex items-center gap-2 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                                  <div className="mt-0.5 flex items-center gap-2 text-xs font-medium text-muted-foreground">
                                     <span>
                                       Ниво {r.level}:{r.shuttle}
                                     </span>
@@ -711,7 +711,7 @@ export default function BeepTestClient({
 
       {/* Top Bar: Timer & Audio */}
       <Card
-        className={`mb-8 border-2 transition-colors ${beepState.isPlaying ? "border-emerald-500 shadow-lg shadow-emerald-500/20" : "border-zinc-200 dark:border-zinc-800"} dark:bg-zinc-900`}
+        className={`mb-8 border-2 transition-colors ${beepState.isPlaying ? "border-emerald-500 shadow-lg shadow-emerald-500/20" : "border-border"} dark:bg-zinc-900`}
       >
         <CardContent className="p-6">
           <div className="grid grid-cols-3 gap-4 text-center">
@@ -787,7 +787,7 @@ export default function BeepTestClient({
                     <div className="text-lg leading-tight font-bold text-zinc-900 dark:text-white">
                       {p.firstName} {p.lastName}
                     </div>
-                    <div className="mt-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                    <div className="mt-1 text-xs font-medium text-muted-foreground">
                       <span
                         className={
                           p.gender === "male"

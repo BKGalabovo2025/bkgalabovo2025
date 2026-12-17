@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Bell,
@@ -151,7 +151,7 @@ export function ParentNotificationsBell() {
       >
         <DropdownMenuLabel className="flex items-center justify-between px-3 py-2">
           <div className="flex items-center gap-2">
-            <Bell className="size-4 text-zinc-500 dark:text-zinc-400" />
+            <Bell className="size-4 text-muted-foreground" />
             <span className="text-xs font-semibold text-zinc-900 dark:text-white">
               Родителски портал
             </span>
@@ -164,7 +164,7 @@ export function ParentNotificationsBell() {
             ) : (
               <Badge
                 variant="outline"
-                className="text-[10px] text-zinc-500 dark:text-zinc-400 border-zinc-200 dark:border-zinc-700"
+                className="text-[10px] text-muted-foreground border-zinc-200 dark:border-zinc-700"
               >
                 Всичко е прегледано
               </Badge>
@@ -203,7 +203,7 @@ export function ParentNotificationsBell() {
                     </div>
                     <div>
                       <p className="font-medium">Заявки за достъп</p>
-                      <p className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                      <p className="text-[10px] text-muted-foreground">
                         Чакат одобрение
                       </p>
                     </div>
@@ -228,7 +228,7 @@ export function ParentNotificationsBell() {
                     </div>
                     <div>
                       <p className="font-medium">Отсъствия</p>
-                      <p className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                      <p className="text-[10px] text-muted-foreground">
                         Нови съобщения
                       </p>
                     </div>
@@ -253,7 +253,7 @@ export function ParentNotificationsBell() {
                     </div>
                     <div>
                       <p className="font-medium">Корекции на данни</p>
-                      <p className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                      <p className="text-[10px] text-muted-foreground">
                         Предложени от родител
                       </p>
                     </div>
@@ -266,12 +266,12 @@ export function ParentNotificationsBell() {
             )}
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center py-4 text-center text-zinc-500 dark:text-zinc-400">
+          <div className="flex flex-col items-center justify-center py-4 text-center text-muted-foreground">
             <CheckCircle2 className="size-7 text-emerald-500/80 mb-1.5 stroke-1.5" />
             <p className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
               Няма чакащи известия
             </p>
-            <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5">
+            <p className="text-[10px] text-muted-foreground mt-0.5">
               Всички заявки и отсъствия са обработени
             </p>
           </div>
@@ -280,7 +280,7 @@ export function ParentNotificationsBell() {
         {recentSignedOrViewedDocs.length > 0 && (
           <>
             <DropdownMenuSeparator className="my-1 bg-zinc-100 dark:bg-zinc-800" />
-            <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+            <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
               Документи (Прегледани / Подписани)
             </div>
             <div className="space-y-1 p-1">
@@ -312,7 +312,7 @@ export function ParentNotificationsBell() {
                           <p className="truncate font-semibold text-[11px]">
                             {doc.documentTitle}
                           </p>
-                          <p className="truncate text-[10px] text-zinc-500 dark:text-zinc-400">
+                          <p className="truncate text-[10px] text-muted-foreground">
                             {doc.memberName} •{" "}
                             {isSigned ? "✍️ Подписан" : "👁️ Прегледан"}
                           </p>

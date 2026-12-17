@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Loader2 } from "lucide-react";
 import { useState, useTransition } from "react";
@@ -86,7 +86,7 @@ export function EditPriceDialog({
       <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-md flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
         {/* Fixed Sticky Header */}
         <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
-          <DialogTitle className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100">
+          <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
             Редактиране на цена
           </DialogTitle>
           <DialogDescription className="mt-0.5 text-xs text-zinc-500">
@@ -96,7 +96,7 @@ export function EditPriceDialog({
 
         <div className="custom-scrollbar flex-1 overflow-y-auto overscroll-contain p-3.5 sm:p-4.5 space-y-3 min-h-0">
           <div>
-            <p className="text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-100">
+            <p className="text-sm sm:text-base font-bold text-foreground">
               {price.name}
             </p>
             {price.description && (
@@ -107,7 +107,7 @@ export function EditPriceDialog({
             <Label className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">
               Текуща цена:
             </Label>
-            <span className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+            <span className="text-base font-bold text-foreground">
               {formatPrice(price.value)}
             </span>
           </div>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { format } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -218,7 +218,7 @@ export const MemberAssessmentsTab = ({
           <h3 className="text-lg font-bold text-zinc-700 dark:text-zinc-100">
             Няма данни от тестове
           </h3>
-          <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="mt-2 text-sm text-muted-foreground">
             Започнете да провеждате тестове от меню &quot;Тренировъчен процес
             -&gt; Тестове&quot;.
           </p>
@@ -286,7 +286,7 @@ export const MemberAssessmentsTab = ({
                 <Activity className="size-5 text-indigo-600 dark:text-indigo-400" />
                 Бийп Тест (VO2 Max)
               </h3>
-              <p className="text-sm text-zinc-500 dark:text-zinc-400">
+              <p className="text-sm text-muted-foreground">
                 История и Прогрес на аеробния капацитет
               </p>
             </div>
@@ -318,7 +318,7 @@ export const MemberAssessmentsTab = ({
                   <div className="flex flex-col items-start justify-between gap-2 px-5 py-4 text-sm sm:flex-row sm:items-center">
                     <div>
                       <div className="mb-1 flex items-center gap-3">
-                        <span className="text-lg font-black text-zinc-900 dark:text-zinc-100">
+                        <span className="text-lg font-black text-foreground">
                           Ниво {entry.level}:{entry.shuttle}
                         </span>
                         <span
@@ -337,26 +337,26 @@ export const MemberAssessmentsTab = ({
                       </div>
                       <div className="mt-2 flex flex-wrap gap-2 text-xs">
                         <div className="flex items-center gap-1.5 rounded-md border border-indigo-100/50 bg-white/80 px-2 py-1 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                          <span className="font-medium text-zinc-500 dark:text-zinc-400">
+                          <span className="font-medium text-muted-foreground">
                             Разстояние:
                           </span>
-                          <span className="font-bold text-zinc-900 dark:text-zinc-100">
+                          <span className="font-bold text-foreground">
                             {metrics.distance} м
                           </span>
                         </div>
                         <div className="flex items-center gap-1.5 rounded-md border border-indigo-100/50 bg-white/80 px-2 py-1 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                          <span className="font-medium text-zinc-500 dark:text-zinc-400">
+                          <span className="font-medium text-muted-foreground">
                             Общо време:
                           </span>
-                          <span className="font-bold text-zinc-900 dark:text-zinc-100">
+                          <span className="font-bold text-foreground">
                             {metrics.timeDisplay} мин
                           </span>
                         </div>
                         <div className="flex items-center gap-1.5 rounded-md border border-indigo-100/50 bg-white/80 px-2 py-1 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                          <span className="font-medium text-zinc-500 dark:text-zinc-400">
+                          <span className="font-medium text-muted-foreground">
                             Макс. скорост:
                           </span>
-                          <span className="font-bold text-zinc-900 dark:text-zinc-100">
+                          <span className="font-bold text-foreground">
                             {metrics.maxSpeed.toFixed(1)} км/ч
                           </span>
                         </div>
@@ -404,10 +404,10 @@ export const MemberAssessmentsTab = ({
           >
             <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row">
               <div>
-                <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
+                <h3 className="text-xl font-bold text-foreground">
                   {testName}
                 </h3>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                <p className="text-sm text-muted-foreground">
                   Прогрес във времето
                 </p>
               </div>
@@ -450,7 +450,7 @@ export const MemberAssessmentsTab = ({
                     >
                       <div className="flex items-center justify-between px-4 py-3 text-sm">
                         <div>
-                          <span className="font-bold text-zinc-900 dark:text-zinc-100">
+                          <span className="font-bold text-foreground">
                             {entry.scoreDisplay}
                           </span>
                           {entry.notes && (
@@ -459,7 +459,7 @@ export const MemberAssessmentsTab = ({
                             </span>
                           )}
                         </div>
-                        <div className="text-right text-xs text-zinc-500 dark:text-zinc-400">
+                        <div className="text-right text-xs text-muted-foreground">
                           {format(new Date(entry.date), "dd MMMM yyyy", {
                             locale: bg,
                           })}

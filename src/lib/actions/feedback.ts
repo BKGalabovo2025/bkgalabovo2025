@@ -4,7 +4,7 @@ import "server-only";
 import * as admin from "firebase-admin";
 import { revalidatePath } from "next/cache";
 
-import { ensureAdminFromSession } from "@/lib/auth-utils";
+import { ensureAdminWithSite } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { serverCache } from "@/lib/server-cache";
 import {
@@ -72,10 +72,7 @@ export async function getFeedbackAdminDataAction(siteId: string): Promise<{
   error?: string;
 }> {
   try {
-    const user = await ensureAdminFromSession();
-    if (!user) {
-      return { success: false, error: "Нямате активна сесия." };
-    }
+    await ensureAdminWithSite(undefined, siteId || "bkgalabovo");
 
     const adminDb = getAdminDb();
 
@@ -202,10 +199,19 @@ export async function updateCampaignStatusServerAction(
   newStatus: "active" | "closed"
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    await ensureAdminFromSession();
-
     const adminDb = getAdminDb();
-    await adminDb.collection(CAMPAIGNS_COLLECTION).doc(campaignId).update({
+    const campaignRef = adminDb
+      .collection(CAMPAIGNS_COLLECTION)
+      .doc(campaignId);
+    const campaignSnap = await campaignRef.get();
+    if (!campaignSnap.exists) {
+      return { success: false, error: "Кампанията не е намерена." };
+    }
+    const campaignSiteId =
+      (campaignSnap.data()?.siteId as string | undefined) || "bkgalabovo";
+    await ensureAdminWithSite(undefined, campaignSiteId);
+
+    await campaignRef.update({
       status: newStatus,
       updatedAt: new Date().toISOString(),
     });
@@ -229,9 +235,18 @@ export async function updateSubmissionStatusServerAction(
   highlightQuote?: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    await ensureAdminFromSession();
-
     const adminDb = getAdminDb();
+    const submissionRef = adminDb
+      .collection(SUBMISSIONS_COLLECTION)
+      .doc(submissionId);
+    const submissionSnap = await submissionRef.get();
+    if (!submissionSnap.exists) {
+      return { success: false, error: "Отзивът не е намерен." };
+    }
+    const submissionSiteId =
+      (submissionSnap.data()?.siteId as string | undefined) || "bkgalabovo";
+    await ensureAdminWithSite(undefined, submissionSiteId);
+
     const now = new Date().toISOString();
     const payload: Record<string, unknown> = {
       status,
@@ -243,10 +258,7 @@ export async function updateSubmissionStatusServerAction(
     if (adminNotes !== undefined) payload.adminNotes = adminNotes;
     if (highlightQuote !== undefined) payload.highlightQuote = highlightQuote;
 
-    await adminDb
-      .collection(SUBMISSIONS_COLLECTION)
-      .doc(submissionId)
-      .update(payload);
+    await submissionRef.update(payload);
 
     invalidateFeedbackCaches();
     return { success: true };
@@ -263,10 +275,19 @@ export async function deleteSubmissionServerAction(
   submissionId: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    await ensureAdminFromSession();
-
     const adminDb = getAdminDb();
-    await adminDb.collection(SUBMISSIONS_COLLECTION).doc(submissionId).delete();
+    const submissionRef = adminDb
+      .collection(SUBMISSIONS_COLLECTION)
+      .doc(submissionId);
+    const submissionSnap = await submissionRef.get();
+    if (!submissionSnap.exists) {
+      return { success: false, error: "Отзивът не е намерен." };
+    }
+    const submissionSiteId =
+      (submissionSnap.data()?.siteId as string | undefined) || "bkgalabovo";
+    await ensureAdminWithSite(undefined, submissionSiteId);
+
+    await submissionRef.delete();
     invalidateFeedbackCaches();
     return { success: true };
   } catch (error) {
@@ -282,10 +303,19 @@ export async function deleteCampaignServerAction(
   campaignId: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    await ensureAdminFromSession();
-
     const adminDb = getAdminDb();
-    await adminDb.collection(CAMPAIGNS_COLLECTION).doc(campaignId).delete();
+    const campaignRef = adminDb
+      .collection(CAMPAIGNS_COLLECTION)
+      .doc(campaignId);
+    const campaignSnap = await campaignRef.get();
+    if (!campaignSnap.exists) {
+      return { success: false, error: "Кампанията не е намерена." };
+    }
+    const campaignSiteId =
+      (campaignSnap.data()?.siteId as string | undefined) || "bkgalabovo";
+    await ensureAdminWithSite(undefined, campaignSiteId);
+
+    await campaignRef.delete();
     invalidateFeedbackCaches();
     return { success: true };
   } catch (error) {

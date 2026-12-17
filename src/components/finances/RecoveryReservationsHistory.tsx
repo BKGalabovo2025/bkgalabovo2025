@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { format } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -150,7 +150,7 @@ export function RecoveryReservationsHistory() {
                 >
                   <TableCell className="py-4">
                     <div className="flex flex-col">
-                      <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                      <span className="text-sm font-medium text-foreground">
                         {format(new Date(res.startTime), "dd MMM yyyy", {
                           locale: bg,
                         })}
@@ -163,7 +163,7 @@ export function RecoveryReservationsHistory() {
                   </TableCell>
                   <TableCell className="py-4">
                     <div className="flex flex-col">
-                      <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                      <span className="text-sm font-semibold text-foreground">
                         {res.clientName}
                         {res.client2Name ? ` & ${res.client2Name}` : ""}
                       </span>
@@ -178,7 +178,7 @@ export function RecoveryReservationsHistory() {
                     </span>
                   </TableCell>
                   <TableCell className="py-4">
-                    <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                    <span className="text-sm font-medium text-foreground">
                       {formatPrice(res.totalPrice ?? res.price ?? 0)}
                     </span>
                   </TableCell>
@@ -256,7 +256,7 @@ export function RecoveryReservationsHistory() {
             >
               <div className="flex items-start justify-between">
                 <div className="flex flex-col gap-1">
-                  <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  <span className="text-sm font-semibold text-foreground">
                     {format(new Date(res.startTime), "dd MMM yyyy", {
                       locale: bg,
                     })}
@@ -285,7 +285,7 @@ export function RecoveryReservationsHistory() {
                 )}
               </div>
               <div className="flex flex-col gap-0.5">
-                <span className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                <span className="text-sm font-bold text-foreground">
                   {res.clientName}
                   {res.client2Name ? ` & ${res.client2Name}` : ""}
                 </span>
@@ -296,7 +296,7 @@ export function RecoveryReservationsHistory() {
               <div className="flex items-center justify-between border-t border-zinc-100 pt-3 dark:border-zinc-800">
                 <div className="flex flex-col">
                   <span className="text-xs text-zinc-500">Процедура</span>
-                  <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  <span className="text-sm font-medium text-foreground">
                     {res.sessionName || "Процедура"}
                   </span>
                 </div>

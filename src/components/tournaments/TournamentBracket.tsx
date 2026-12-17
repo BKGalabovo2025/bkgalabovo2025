@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Minus, Trophy } from "lucide-react";
 import { useMemo } from "react";
@@ -56,7 +56,7 @@ export function TournamentBracket({
         <h4 className="text-sm font-bold text-zinc-900 dark:text-white">
           Няма генерирани мачове за тази категория
         </h4>
-        <p className="mt-1.5 max-w-sm text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1.5 max-w-sm text-xs text-muted-foreground">
           Схемата на турнира (по системата Бергер) автоматично ще подреди всички
           срещи по кръгове.
         </p>

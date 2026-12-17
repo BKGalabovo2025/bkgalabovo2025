@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertTriangle,
@@ -521,13 +521,13 @@ export function MmsApplicationTab({
       </div>
 
       {/* 1. Качване на документи + Проекто-календар */}
-      <BentoCard className="rounded-2xl border border-zinc-200/80 p-5 dark:border-zinc-800">
+      <BentoCard className="rounded-2xl border border-border/80 p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+            <h3 className="text-sm font-bold text-foreground">
               1. Годишни документи на ММС и Проекто-календар ({project.year} г.)
             </h3>
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-muted-foreground">
               Качете Програмата, Методиката, Формулярите и Проекто-календара за{" "}
               {project.year} г. — AI извлича правилата и състезанията без твърдо
               кодиране.
@@ -573,7 +573,7 @@ export function MmsApplicationTab({
             {project.uploadedDocs.map((d) => (
               <div
                 key={d.id}
-                className="flex items-start justify-between gap-2 rounded-xl border border-zinc-200/70 bg-zinc-50/60 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-900/40"
+                className="flex items-start justify-between gap-2 rounded-xl border border-border/70 bg-muted/50/60 p-3 text-xs "
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 font-semibold">
@@ -586,7 +586,7 @@ export function MmsApplicationTab({
                     <span className="truncate">{d.name}</span>
                   </div>
                   {d.extractedSummary && (
-                    <p className="mt-1 line-clamp-3 text-[11px] text-zinc-500">
+                    <p className="mt-1 line-clamp-3 text-[11px] text-muted-foreground">
                       {d.extractedSummary}
                     </p>
                   )}
@@ -597,7 +597,7 @@ export function MmsApplicationTab({
                       href={d.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex h-7 items-center gap-1 rounded-md border border-zinc-200 bg-white px-2 text-[11px] font-medium text-indigo-600 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900"
+                      className="inline-flex h-7 items-center gap-1 rounded-md border border-border bg-white px-2 text-[11px] font-medium text-indigo-600 hover:bg-muted/50 "
                     >
                       <ExternalLink className="size-3" />
                       Преглед
@@ -626,13 +626,13 @@ export function MmsApplicationTab({
       </BentoCard>
 
       {/* 2. Планирани състезания и средства (Таблици № 4 и № 5) */}
-      <BentoCard className="rounded-2xl border border-zinc-200/80 p-5 dark:border-zinc-800">
+      <BentoCard className="rounded-2xl border border-border/80 p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+            <h3 className="text-sm font-bold text-foreground">
               2. Планирани състезания и средства (Таблици № 4 ДСК и № 5 МСК)
             </h3>
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-muted-foreground">
               Попълват се от Проекто-календара или ръчно. Бутонът с крушка
               ориентира разхода по минала командировка до същия град.
             </p>
@@ -648,7 +648,7 @@ export function MmsApplicationTab({
         </div>
 
         {project.application.plannedCompetitions.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-zinc-200 p-4 text-center text-xs text-zinc-500 dark:border-zinc-800">
+          <p className="rounded-xl border border-dashed border-border p-4 text-center text-xs text-muted-foreground ">
             Качете Проекто-календар за {project.year} г. или добавете състезания
             ръчно.
           </p>
@@ -683,7 +683,7 @@ export function MmsApplicationTab({
               return (
                 <div
                   key={comp.id}
-                  className="rounded-xl border border-zinc-200/70 bg-zinc-50/40 p-3 dark:border-zinc-800 dark:bg-zinc-900/30"
+                  className="rounded-xl border border-border/70 bg-muted/30 p-3 "
                 >
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -693,7 +693,7 @@ export function MmsApplicationTab({
                       >
                         {comp.category}
                       </Badge>
-                      <span className="text-[11px] text-zinc-500">
+                      <span className="text-[11px] text-muted-foreground">
                         Източник: {comp.sourceLabel || "Ръчно"}
                       </span>
                     </div>
@@ -834,8 +834,8 @@ export function MmsApplicationTab({
       </BentoCard>
 
       {/* 3. Обобщен Финансов план (Таблица № 9) и Тавани по Програмата */}
-      <BentoCard className="rounded-2xl border border-zinc-200/80 p-5 dark:border-zinc-800">
-        <h3 className="mb-3 text-sm font-bold text-zinc-900 dark:text-zinc-100">
+      <BentoCard className="rounded-2xl border border-border/80 p-5">
+        <h3 className="mb-3 text-sm font-bold text-foreground">
           3. Финансов план (Таблица № 9) и контрол на лимитите по Програмата
         </h3>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -907,7 +907,9 @@ export function MmsApplicationTab({
             />
           </div>
           <div className="rounded-xl bg-indigo-50/70 p-3 dark:bg-indigo-950/30">
-            <p className="text-[11px] text-zinc-500">Общо искани от ММС:</p>
+            <p className="text-[11px] text-muted-foreground">
+              Общо искани от ММС:
+            </p>
             <p className="text-base font-bold text-indigo-700 dark:text-indigo-300">
               {totals.grandTotal.toFixed(2)} €{" "}
               <span className="text-xs font-normal">
@@ -977,8 +979,8 @@ export function MmsApplicationTab({
       </BentoCard>
 
       {/* 4. Текстови раздели на Формуляра (Приложение 1) */}
-      <BentoCard className="rounded-2xl border border-zinc-200/80 p-5 dark:border-zinc-800">
-        <h3 className="mb-3 text-sm font-bold text-zinc-900 dark:text-zinc-100">
+      <BentoCard className="rounded-2xl border border-border/80 p-5">
+        <h3 className="mb-3 text-sm font-bold text-foreground">
           4. Текстови раздели за Формуляра (Приложение 1 — с източници и бутон
           Копирай)
         </h3>
@@ -986,14 +988,14 @@ export function MmsApplicationTab({
           {project.application.textSections.map((sec) => (
             <div
               key={sec.key}
-              className="rounded-xl border border-zinc-200/70 p-4 dark:border-zinc-800"
+              className="rounded-xl border border-border/70 p-4"
             >
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h4 className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                  <h4 className="text-xs font-bold text-foreground">
                     {sec.title}
                   </h4>
-                  <p className="text-[11px] text-zinc-500">
+                  <p className="text-[11px] text-muted-foreground">
                     Източник: {sec.sourceLabel}
                   </p>
                 </div>

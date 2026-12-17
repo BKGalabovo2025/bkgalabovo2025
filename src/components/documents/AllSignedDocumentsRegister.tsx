@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertTriangle,
@@ -216,7 +216,7 @@ export function AllSignedDocumentsRegister() {
           )}
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+            <span className="text-xs font-medium text-muted-foreground">
               Общо документи
             </span>
             <span className="flex size-7 items-center justify-center rounded-xl bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
@@ -294,7 +294,7 @@ export function AllSignedDocumentsRegister() {
           )}
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+            <span className="text-xs font-medium text-muted-foreground">
               Верифицирани ({metrics.verified})
             </span>
             <span className="flex size-7 items-center justify-center rounded-xl bg-zinc-950 text-white dark:bg-zinc-800">
@@ -463,7 +463,7 @@ export function AllSignedDocumentsRegister() {
                       className="transition-colors hover:bg-zinc-50/70 dark:hover:bg-zinc-800/50"
                     >
                       {/* Member */}
-                      <td className="py-2 pl-2 font-bold text-zinc-900 dark:text-zinc-100">
+                      <td className="py-2 pl-2 font-bold text-foreground">
                         <Link
                           href={`/members/${req.memberId}/documents`}
                           className="hover:underline flex items-center gap-2"

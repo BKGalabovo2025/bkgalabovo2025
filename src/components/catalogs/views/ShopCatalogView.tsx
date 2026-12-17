@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Check,
@@ -169,7 +169,7 @@ export function ShopProductCard({
         <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50/70 px-3.5 py-2 dark:border-zinc-800/80 dark:bg-zinc-900/40">
           <div className="flex items-center gap-1.5">
             <Package className="size-3.5 text-zinc-400 dark:text-zinc-500" />
-            <span className="text-[10px] font-bold tracking-wider uppercase text-zinc-500 dark:text-zinc-400">
+            <span className="text-[10px] font-bold tracking-wider uppercase text-muted-foreground">
               {product.category || "Артикул"}
             </span>
             {isSelected && (
@@ -200,7 +200,7 @@ export function ShopProductCard({
             <div>
               <p
                 className={cn(
-                  "text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed",
+                  "text-xs text-muted-foreground leading-relaxed",
                   !isExpanded && hasLongDesc && "line-clamp-2"
                 )}
               >

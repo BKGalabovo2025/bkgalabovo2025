@@ -26,7 +26,7 @@ export default function TripError({
         <h2 className="mt-4 text-base font-bold text-zinc-900 dark:text-white">
           Възникна грешка при зареждане на командировката
         </h2>
-        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1 text-xs text-muted-foreground">
           {error.message || "Неуспешно извличане на данните от базата."}
         </p>
 

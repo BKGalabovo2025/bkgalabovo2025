@@ -1,4 +1,4 @@
-import { Plus, Trash2, Users } from "lucide-react";
+﻿import { Plus, Trash2, Users } from "lucide-react";
 
 import { CoachPhotosManager } from "@/app/(protected)/settings/components/CoachPhotosManager";
 import { BentoCard } from "@/components/ui/bento-card";
@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useSettingsStore } from "@/store/use-settings-store";
 
 const inputClass =
-  "h-11 rounded-xl border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50 text-sm font-light shadow-none focus-visible:ring-primary";
+  "h-11 rounded-xl border-border/80 bg-zinc-50/50 dark:bg-zinc-900/50 text-sm font-light shadow-none focus-visible:ring-primary";
 
 export function TeamTab() {
   const { formData, handleTherapistChange, addTherapist, removeTherapist } =
@@ -162,7 +162,7 @@ export function TeamTab() {
             </div>
           ))}
           {(!bkgData.therapists || bkgData.therapists.length === 0) && (
-            <div className="flex h-24 items-center justify-center rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800">
+            <div className="flex h-24 items-center justify-center rounded-xl border border-dashed border-border">
               <p className="text-xs text-zinc-500">Няма добавени членове</p>
             </div>
           )}
@@ -312,7 +312,7 @@ export function TeamTab() {
             </div>
           ))}
           {(!rzData.therapists || rzData.therapists.length === 0) && (
-            <div className="flex h-24 items-center justify-center rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800">
+            <div className="flex h-24 items-center justify-center rounded-xl border border-dashed border-border">
               <p className="text-xs text-zinc-500">Няма добавени терапевти</p>
             </div>
           )}

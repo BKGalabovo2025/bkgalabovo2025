@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   CalendarDays,
@@ -193,7 +193,7 @@ export function ParentAbsencesSectionView() {
         <h3 className="mt-3 text-base font-bold text-zinc-900 dark:text-white">
           Няма подадени уведомления за отсъствие
         </h3>
-        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1 text-xs text-muted-foreground">
           Когато родител заяви предстоящо отсъствие през своя портал, то ще се
           появи тук.
         </p>
@@ -440,7 +440,7 @@ export function ParentAbsencesSectionView() {
                       )}
                     </div>
 
-                    <div className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                    <div className="mt-1 text-xs text-muted-foreground">
                       Период:{" "}
                       <strong className="text-zinc-700 dark:text-zinc-200">
                         {dateDisplay}

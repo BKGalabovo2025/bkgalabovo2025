@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import dynamic from "next/dynamic";
 import React from "react";
@@ -12,7 +12,7 @@ const MemberTrainingsHistory = dynamic(
     ),
   {
     loading: () => (
-      <div className="animate-pulse p-8 text-center text-zinc-500 dark:text-zinc-400">
+      <div className="animate-pulse p-8 text-center text-muted-foreground">
         Зареждане на тренировки...
       </div>
     ),

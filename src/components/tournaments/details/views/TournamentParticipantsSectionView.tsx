@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Calendar,
@@ -174,7 +174,7 @@ export function TournamentParticipantsSectionView() {
                           {getCategoryName(entry.categoryId)}
                         </Badge>
                       </TableCell>
-                      <TableCell className="font-medium text-zinc-900 dark:text-zinc-100">
+                      <TableCell className="font-medium text-foreground">
                         {entry.memberId ? (
                           <Link
                             href={`/members/${entry.memberId}`}
@@ -345,10 +345,10 @@ export function TournamentParticipantsSectionView() {
                     <Trophy className="size-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                    <h4 className="text-sm font-bold text-foreground">
                       Всички участници са записани ({entries.length})
                     </h4>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                    <p className="text-xs text-muted-foreground">
                       Можете да изтеглите жребия и да генерирате схемата на
                       мачовете веднага.
                     </p>

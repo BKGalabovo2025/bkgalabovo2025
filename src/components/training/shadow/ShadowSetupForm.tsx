@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   ArrowRightLeft,
@@ -1032,7 +1032,7 @@ export function ShadowSetupForm({
                 <h2 className="truncate text-base font-black tracking-tight text-zinc-900 sm:text-lg dark:text-white">
                   Интелигентен Настройчик
                 </h2>
-                <p className="truncate text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                <p className="truncate text-[11px] font-medium text-muted-foreground">
                   {settings.ageGroup} •{" "}
                   {settings.mode === "agility_test"
                     ? `${settings.workSec} движения`
@@ -1204,7 +1204,7 @@ export function ShadowSetupForm({
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-1.5">
                     <Sparkles size={15} className="shrink-0 text-amber-500" />
-                    <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                    <span className="text-xs font-bold text-foreground">
                       Треньорски шаблони (Presets)
                     </span>
                     <span className="rounded-md bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-black text-amber-700 dark:text-amber-300">
@@ -1747,7 +1747,7 @@ export function ShadowSetupForm({
                       <div className="flex flex-wrap items-center gap-3">
                         <span>
                           <span className="text-zinc-500">Капацитет:</span>{" "}
-                          <strong className="text-zinc-900 dark:text-zinc-100">
+                          <strong className="text-foreground">
                             до {courtLogistics.totalCapacity} едновременно
                           </strong>
                         </span>
@@ -1887,7 +1887,7 @@ export function ShadowSetupForm({
                               {m.badge}
                             </span>
                           </div>
-                          <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                          <span className="text-[11px] font-medium text-muted-foreground">
                             {m.desc}
                           </span>
                         </button>
@@ -1957,7 +1957,7 @@ export function ShadowSetupForm({
                               <span>{c.icon}</span>
                               {c.label}
                             </span>
-                            <span className="truncate text-[10px] text-zinc-500 dark:text-zinc-400">
+                            <span className="truncate text-[10px] text-muted-foreground">
                               {c.desc}
                             </span>
                           </button>
@@ -2302,10 +2302,10 @@ export function ShadowSetupForm({
                                   {p.icon}
                                 </span>
                                 <div className="min-w-0 flex-1">
-                                  <span className="block truncate text-xs font-bold leading-tight text-zinc-900 dark:text-zinc-100">
+                                  <span className="block truncate text-xs font-bold leading-tight text-foreground">
                                     {p.label}
                                   </span>
-                                  <span className="block truncate text-[10px] leading-tight text-zinc-500 dark:text-zinc-400">
+                                  <span className="block truncate text-[10px] leading-tight text-muted-foreground">
                                     {p.desc}
                                   </span>
                                 </div>
@@ -2365,7 +2365,7 @@ export function ShadowSetupForm({
                     />{" "}
                     Присъстващи състезатели
                   </h2>
-                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  <p className="text-[11px] text-muted-foreground">
                     Маркирайте състезателите в залата за автоматично
                     разпределение по кортове.
                   </p>
@@ -2641,7 +2641,7 @@ export function ShadowSetupForm({
                       {settings.courtsAvailable}{" "}
                       {settings.courtsAvailable === 1 ? "корт" : "корта"})
                     </h2>
-                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                    <p className="text-[11px] text-muted-foreground">
                       {settings.activePlayers.length === 0
                         ? "Маркирайте състезатели по-горе, за да видите разпределението им по кортовете."
                         : "Кликнете на иконата за увеличение на всеки корт за детайлен модален изглед със собствен URL (?court=1..6)."}

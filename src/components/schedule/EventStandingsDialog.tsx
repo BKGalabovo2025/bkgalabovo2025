@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Download, Eye, Loader2, Trash2, Trophy, Upload } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
@@ -169,7 +169,7 @@ export const EventStandingsDialog: React.FC<EventStandingsDialogProps> = ({
                 <Trophy className="size-4.5" strokeWidth={1.75} />
               </div>
               <div className="min-w-0">
-                <DialogTitle className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+                <DialogTitle className="text-base font-bold text-foreground">
                   Класиране и протоколи
                 </DialogTitle>
                 <DialogDescription className="truncate text-xs text-zinc-500">

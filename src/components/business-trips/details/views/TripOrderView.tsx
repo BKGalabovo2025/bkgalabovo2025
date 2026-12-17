@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Download, Eye, Loader2, Pencil } from "lucide-react";
 import React, { useState } from "react";
@@ -83,7 +83,7 @@ export function TripOrderView() {
           <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
             Заповед за командировка № {num}
           </h2>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="text-xs text-muted-foreground">
             Официален документ, издаден от Председателя на Бадминтон клуб
             Гълъбово
           </p>
@@ -166,7 +166,7 @@ export function TripOrderView() {
         <div className="mx-auto max-w-2xl space-y-4 text-xs">
           <div className="border-b border-zinc-100 pb-4 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider text-[10px]">
+              <span className="font-semibold text-muted-foreground uppercase tracking-wider text-[10px]">
                 Клубен издател:
               </span>
               <p className="font-bold text-zinc-900 dark:text-white">
@@ -190,40 +190,32 @@ export function TripOrderView() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <span className="text-zinc-500 dark:text-zinc-400">
-                Командировано лице:
-              </span>
+              <span className="text-muted-foreground">Командировано лице:</span>
               <p className="font-bold text-zinc-900 dark:text-white">
                 {trip.coachName || "—"}
               </p>
             </div>
             <div>
-              <span className="text-zinc-500 dark:text-zinc-400">
-                Длъжност:
-              </span>
+              <span className="text-muted-foreground">Длъжност:</span>
               <p className="font-bold text-zinc-900 dark:text-white">
                 {trip.coachRole || "Треньор / Ръководител"}
               </p>
             </div>
             <div>
-              <span className="text-zinc-500 dark:text-zinc-400">
-                Дестинация:
-              </span>
+              <span className="text-muted-foreground">Дестинация:</span>
               <p className="font-bold text-zinc-900 dark:text-white">
                 {trip.destination}
               </p>
             </div>
             <div>
-              <span className="text-zinc-500 dark:text-zinc-400">Период:</span>
+              <span className="text-muted-foreground">Период:</span>
               <p className="font-bold text-zinc-900 dark:text-white">
                 {formatDateShort(trip.startDate)} –{" "}
                 {formatDateShort(trip.endDate)}
               </p>
             </div>
             <div>
-              <span className="text-zinc-500 dark:text-zinc-400">
-                Транспорт:
-              </span>
+              <span className="text-muted-foreground">Транспорт:</span>
               <p className="font-semibold text-zinc-900 dark:text-white">
                 {trip.transportType === "fuel_only"
                   ? `Личен автомобил (${trip.vehicle?.brand || "—"}, ${trip.vehicle?.regNumber || "—"})`
@@ -235,9 +227,7 @@ export function TripOrderView() {
               </p>
             </div>
             <div>
-              <span className="text-zinc-500 dark:text-zinc-400">
-                Покрити разходи:
-              </span>
+              <span className="text-muted-foreground">Покрити разходи:</span>
               <p className="font-semibold text-zinc-900 dark:text-white">
                 {trip.expensesCoverage === "transport_only" &&
                   "Само транспорт (гориво)"}
@@ -254,9 +244,7 @@ export function TripOrderView() {
           </div>
 
           <div className="rounded-xl border border-zinc-100 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
-            <span className="text-zinc-500 dark:text-zinc-400">
-              Основание / Събитие:
-            </span>
+            <span className="text-muted-foreground">Основание / Събитие:</span>
             <p className="font-semibold text-zinc-900 dark:text-white">
               {trip.title}
             </p>

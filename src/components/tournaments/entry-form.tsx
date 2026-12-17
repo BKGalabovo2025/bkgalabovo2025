@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Save, Search, X } from "lucide-react";
@@ -201,7 +201,7 @@ export function EntryForm({
           {isBulkMode && !isDoubles ? (
             <div className="space-y-2.5 rounded-xl border border-zinc-200/90 bg-zinc-50/50 p-3 dark:border-zinc-800 dark:bg-zinc-900/30">
               <div className="flex items-center justify-between">
-                <FormLabel className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                <FormLabel className="text-xs font-semibold text-foreground">
                   Избери участници ({selectedMemberIds.length})
                 </FormLabel>
                 <div className="flex items-center gap-1.5 text-[11px]">
@@ -280,7 +280,7 @@ export function EntryForm({
                       htmlFor={`member-${m.id}`}
                       className="flex flex-1 cursor-pointer items-center justify-between text-xs"
                     >
-                      <span className="font-medium text-zinc-900 dark:text-zinc-100">
+                      <span className="font-medium text-foreground">
                         {m.firstName} {m.lastName}
                       </span>
                       {m.ageGroup && (

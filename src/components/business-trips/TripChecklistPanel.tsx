@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertTriangle,
@@ -66,7 +66,7 @@ export function TripChecklistPanel({
   }
 
   return (
-    <div className="mt-3 rounded-xl border border-zinc-200 dark:border-zinc-800">
+    <div className="mt-3 rounded-xl border border-border">
       {/* Header / summary bar */}
       <button
         type="button"

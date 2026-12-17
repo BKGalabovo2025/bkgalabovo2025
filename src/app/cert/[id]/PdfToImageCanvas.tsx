@@ -124,7 +124,7 @@ export function PdfToImageCanvas({
     return (
       <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-2xl bg-zinc-50/70 p-8 dark:bg-zinc-900/50">
         <Loader2 className="size-8 animate-spin text-amber-500" />
-        <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+        <span className="text-xs font-semibold text-muted-foreground">
           Зареждане на ваучера в кристално качество...
         </span>
       </div>

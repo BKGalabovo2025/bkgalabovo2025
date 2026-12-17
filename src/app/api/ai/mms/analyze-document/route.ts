@@ -8,6 +8,7 @@ import { z } from "zod";
 import { ensureAdminWithSite } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { callGeminiWithFallback, resolveGeminiApiKey } from "@/lib/gemini-mms";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export const maxDuration = 60;
 
@@ -143,6 +144,18 @@ export async function POST(req: NextRequest) {
 
     const { siteId, year, fileId, fileName, docKind } = parsed.data;
     await ensureAdminWithSite(undefined, siteId);
+
+    const rl = await checkRateLimit(
+      `mms:analyze:${getClientIp(req)}`,
+      15,
+      60_000
+    );
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: "Твърде много заявки за анализ. Опитайте след малко." },
+        { status: 429, headers: { "Retry-After": String(rl.retryAfter) } }
+      );
+    }
 
     const apiKey = resolveGeminiApiKey();
     if (!apiKey) {

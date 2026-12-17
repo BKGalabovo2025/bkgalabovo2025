@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { ArrowLeft, Loader2, Package } from "lucide-react";
 import Link from "next/link";
@@ -131,7 +131,7 @@ export function ProductFormView({
             variant="outline"
             size="sm"
             asChild
-            className="rounded-xl border-zinc-200 dark:border-zinc-800"
+            className="rounded-xl border-border"
           >
             <Link href="/catalogs/shop">
               <ArrowLeft className="mr-1.5 size-4" />

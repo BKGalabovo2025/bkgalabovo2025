@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { format } from "date-fns";
 import {
@@ -384,7 +384,7 @@ export function TripProtocolDialog({
                   <Label htmlFor="proto-members" className="text-xs">
                     Присъстващи членове на УС (кворум и подписи)
                   </Label>
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400">
+                  <span className="text-[10px] text-muted-foreground">
                     Имената се извличат автоматично за подписите под протокола
                   </span>
                 </div>
@@ -394,7 +394,7 @@ export function TripProtocolDialog({
                   value={boardMembers}
                   onChange={(val) => updateFieldsAndSync({ members: val })}
                 />
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] text-muted-foreground">
                   Въведете всеки член на нов ред. Присъстващите членове (без
                   Председателя, който подписва отделно) се извеждат автоматично
                   с поименни редове в колоната „ЧЛЕНОВЕ НА УС“.

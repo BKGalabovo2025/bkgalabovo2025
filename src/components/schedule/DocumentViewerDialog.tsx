@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Download,
@@ -330,7 +330,7 @@ const RtfViewer: React.FC<{
     return (
       <div className="flex size-full flex-col items-center justify-center p-8 text-center">
         <Loader2 className="size-8 animate-spin text-blue-500" />
-        <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="mt-3 text-xs text-muted-foreground">
           Зареждане и декодиране на съдийския протокол...
         </p>
       </div>
@@ -346,7 +346,7 @@ const RtfViewer: React.FC<{
         <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
           {name || "RTF Документ"}
         </h3>
-        <p className="mt-1 max-w-md text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1 max-w-md text-xs text-muted-foreground">
           Документът е в Rich Text Format (RTF). Можете да го свалите директно и
           да го отворите с Microsoft Word или WordPad.
         </p>
@@ -414,7 +414,7 @@ const DocxContentRenderer: React.FC<{ blocks: DocxBlock[] }> = ({ blocks }) => {
           const headingClass = block.isHeading
             ? block.headingLevel === 1
               ? "text-base sm:text-lg font-bold text-zinc-950 dark:text-white pt-2 pb-1"
-              : "text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100 pt-1.5 pb-0.5"
+              : "text-sm sm:text-base font-semibold text-foreground pt-1.5 pb-0.5"
             : "";
 
           return (
@@ -446,7 +446,7 @@ const DocxContentRenderer: React.FC<{ blocks: DocxBlock[] }> = ({ blocks }) => {
           return (
             <div
               key={bIdx}
-              className="my-4 overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800"
+              className="my-4 overflow-x-auto rounded-lg border border-border"
             >
               <table className="w-full border-collapse text-left text-xs sm:text-sm">
                 <tbody>
@@ -456,7 +456,7 @@ const DocxContentRenderer: React.FC<{ blocks: DocxBlock[] }> = ({ blocks }) => {
                       className={
                         rowIdx === 0
                           ? "bg-zinc-50 font-semibold dark:bg-zinc-800"
-                          : "border-t border-zinc-200 dark:border-zinc-800"
+                          : "border-t border-border"
                       }
                     >
                       {row.cells.map((cell, cellIdx) => (
@@ -537,7 +537,7 @@ const DocxViewer: React.FC<{
     return (
       <div className="flex size-full flex-col items-center justify-center p-8 text-center">
         <Loader2 className="size-8 animate-spin text-blue-500" />
-        <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="mt-3 text-xs text-muted-foreground">
           Зареждане и визуализиране на Word документа...
         </p>
       </div>
@@ -553,7 +553,7 @@ const DocxViewer: React.FC<{
         <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
           {name || "Word Документ"}
         </h3>
-        <p className="mt-1 max-w-md text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1 max-w-md text-xs text-muted-foreground">
           {errorMessage ||
             "Документът не можа да се визуализира локално. Можете да го отворите през онлайн четец или да го свалите директно."}
         </p>
@@ -733,7 +733,7 @@ const DocumentViewerBody: React.FC<ViewerBodyProps> = ({
           <div className="mb-4 rounded-2xl bg-white p-4 shadow-sm dark:bg-zinc-800">
             {getDocumentIcon(documentType, "size-10")}
           </div>
-          <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+          <h3 className="text-base font-semibold text-foreground">
             {documentName}
           </h3>
           <p className="mt-2 max-w-md text-xs text-zinc-600 dark:text-zinc-400">
@@ -818,7 +818,7 @@ const DocumentViewerBody: React.FC<ViewerBodyProps> = ({
       <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
         {documentName}
       </h3>
-      <p className="mt-1 max-w-md text-xs text-zinc-500 dark:text-zinc-400">
+      <p className="mt-1 max-w-md text-xs text-muted-foreground">
         Този тип файл няма вграден уеб преглед. Можете да го свалите директно на
         вашето устройство.
       </p>
@@ -1004,13 +1004,13 @@ export const DocumentViewerDialog: React.FC<DocumentViewerDialogProps> = ({
                 {getDocumentIcon(effectiveType, "size-4 sm:size-5")}
               </div>
               <div className="text-left min-w-0">
-                <DialogTitle className="truncate text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-100">
+                <DialogTitle className="truncate text-sm sm:text-base font-bold text-foreground">
                   {documentName ||
                     (isImage
                       ? "Преглед на изображение"
                       : "Преглед на наредба / документ")}
                 </DialogTitle>
-                <p className="truncate text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400">
+                <p className="truncate text-[11px] sm:text-xs text-muted-foreground">
                   {getDocumentTypeBadge(effectiveType)}
                   {subtitle ? ` • ${subtitle}` : ""}
                 </p>

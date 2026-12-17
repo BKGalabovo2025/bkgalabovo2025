@@ -52,4 +52,13 @@ describe("Edge Proxy (src/proxy.ts - Next.js 16)", () => {
     expect(res.status).toBe(200);
     expect(res.headers.get("location")).toBeNull();
   });
+
+  it("should include /mms/:path* in matcher and redirect unauthenticated /mms", async () => {
+    const { config } = await import("@/proxy");
+    expect(config.matcher).toContain("/mms/:path*");
+    const req = new NextRequest("http://localhost:3000/mms");
+    const res = proxy(req);
+    expect(res.status).toBe(307);
+    expect(res.headers.get("location")).toContain("/login");
+  });
 });

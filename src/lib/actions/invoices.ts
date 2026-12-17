@@ -6,7 +6,7 @@ import {
   getTripCalendarYear,
   round2,
 } from "@/app/(protected)/accounting/accounting-trip-helpers";
-import { ensureAdmin } from "@/lib/auth-utils";
+import { ensureAdminWithSite } from "@/lib/auth-utils";
 import { getTripOrderNumber } from "@/lib/business-trip-numbers";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { serverCache } from "@/lib/server-cache";
@@ -41,9 +41,9 @@ export async function getInvoicesWarehouseAction(
   error?: string;
 }> {
   try {
-    await ensureAdmin();
-    const adminDb = getAdminDb();
     const cleanSiteId = siteId || "bkgalabovo";
+    await ensureAdminWithSite(undefined, cleanSiteId);
+    const adminDb = getAdminDb();
     const cacheKey = `invoices:${cleanSiteId}:${year}`;
 
     const invoices = await serverCache.get<WarehouseInvoice[]>(
@@ -405,12 +405,13 @@ export async function createManualInvoiceAction(payload: {
   attachmentName?: string;
 }): Promise<{ success: boolean; id?: string; error?: string }> {
   try {
-    await ensureAdmin();
+    const cleanSiteId = payload.siteId || "bkgalabovo";
+    await ensureAdminWithSite(undefined, cleanSiteId);
     const adminDb = getAdminDb();
     const now = new Date().toISOString();
     const cleanPayload = JSON.parse(
       JSON.stringify({
-        siteId: payload.siteId || "bkgalabovo",
+        siteId: cleanSiteId,
         year: Number(payload.year) || 2026,
         source: "manual",
         documentKind:
@@ -456,16 +457,22 @@ export async function deleteManualInvoiceAction(
   invoiceId: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    await ensureAdmin();
     const adminDb = getAdminDb();
     if (!invoiceId || invoiceId.startsWith("trip_exp_")) {
+      await ensureAdminWithSite(undefined, "bkgalabovo");
       return {
         success: false,
         error:
           "Фактурите от командировки се управляват от съответната командировка.",
       };
     }
-    await adminDb.collection("invoices").doc(invoiceId).delete();
+    const invRef = adminDb.collection("invoices").doc(invoiceId);
+    const invSnap = await invRef.get();
+    const invSiteId =
+      (invSnap.exists ? (invSnap.data()?.siteId as string) : undefined) ||
+      "bkgalabovo";
+    await ensureAdminWithSite(undefined, invSiteId);
+    await invRef.delete();
     serverCache.invalidatePattern("invoices:");
     serverCache.invalidatePattern("subsidy:");
     return { success: true };
@@ -499,9 +506,9 @@ export async function getTripsForInvoiceLinkingAction(
   error?: string;
 }> {
   try {
-    await ensureAdmin();
-    const adminDb = getAdminDb();
     const cleanSiteId = siteId || "bkgalabovo";
+    await ensureAdminWithSite(undefined, cleanSiteId);
+    const adminDb = getAdminDb();
     const cacheKey = `invoices:trips-options:${cleanSiteId}:${year}`;
 
     const trips = await serverCache.get<InvoiceTripLinkOption[]>(
@@ -555,10 +562,10 @@ export async function linkInvoiceToTripAction(
   tripId: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    await ensureAdmin();
     const adminDb = getAdminDb();
 
     if (!invoiceId || invoiceId.startsWith("trip_exp_")) {
+      await ensureAdminWithSite(undefined, "bkgalabovo");
       return {
         success: false,
         error: "Тази фактура вече е обвързана с командировка.",
@@ -571,9 +578,11 @@ export async function linkInvoiceToTripAction(
     ]);
 
     if (!invSnap.exists) {
+      await ensureAdminWithSite(undefined, "bkgalabovo");
       return { success: false, error: "Фактурата не е намерена." };
     }
     if (!tripSnap.exists) {
+      await ensureAdminWithSite(undefined, "bkgalabovo");
       return { success: false, error: "Командировката не е намерена." };
     }
 
@@ -582,6 +591,18 @@ export async function linkInvoiceToTripAction(
       id: tripSnap.id,
       ...(tripSnap.data() as Omit<BusinessTrip, "id">),
     };
+    const targetSiteId = invData.siteId || tripData.siteId || "bkgalabovo";
+    await ensureAdminWithSite(undefined, targetSiteId);
+    if (
+      invData.siteId &&
+      tripData.siteId &&
+      invData.siteId !== tripData.siteId
+    ) {
+      return {
+        success: false,
+        error: "Фактурата и командировката принадлежат на различни звена.",
+      };
+    }
     const now = new Date().toISOString();
 
     const expenseType =

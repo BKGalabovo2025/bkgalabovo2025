@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Eye, Loader2, Paperclip, Trash2, UploadCloud } from "lucide-react";
 import React, { useRef, useState } from "react";
@@ -89,7 +89,7 @@ export const EventAttachmentSection: React.FC<EventAttachmentSectionProps> = ({
               {getDocumentIcon(attachmentType, "size-5")}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-medium text-zinc-900 dark:text-zinc-100">
+              <p className="truncate text-xs font-medium text-foreground">
                 {attachmentName || "Прикачен документ"}
               </p>
               <p className="text-[10px] text-zinc-400">

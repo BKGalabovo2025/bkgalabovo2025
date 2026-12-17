@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Check, Loader2, Search, Sparkles, Zap } from "lucide-react";
 import Link from "next/link";
@@ -202,7 +202,7 @@ export const AttendeesDialog: React.FC<AttendeesDialogProps> = ({
         >
           <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
             <DialogHeader>
-              <DialogTitle className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100">
+              <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
                 Присъстващи
               </DialogTitle>
               <DialogDescription

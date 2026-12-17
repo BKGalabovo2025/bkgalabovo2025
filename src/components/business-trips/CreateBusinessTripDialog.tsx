@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -465,7 +465,7 @@ export function CreateBusinessTripDialog({
                   ? "Редактиране на Решение на УС и Заповед за командировка"
                   : "Създаване на Решение на УС и Заповед за командировка"}
               </DialogTitle>
-              <DialogDescription className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+              <DialogDescription className="truncate text-xs text-muted-foreground">
                 Решение на УС, делегация, финансови параметри и транспорт (в €)
               </DialogDescription>
             </div>
@@ -926,7 +926,7 @@ export function CreateBusinessTripDialog({
                         />
                       </FormControl>
                       <div className="space-y-1 leading-none">
-                        <FormLabel className="text-sm font-semibold cursor-pointer text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
+                        <FormLabel className="text-sm font-semibold cursor-pointer text-foreground flex items-center gap-1.5">
                           <span>
                             Лицето участва и като състезател в турнира
                           </span>
@@ -937,7 +937,7 @@ export function CreateBusinessTripDialog({
                             Ръководител & Състезател
                           </Badge>
                         </FormLabel>
-                        <FormDescription className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                        <FormDescription className="text-xs text-muted-foreground leading-relaxed">
                           Активирайте, ако Мира Георгиева (или назначеният
                           треньор) ще се състезава на турнира. Лицето ще
                           фигурира в състезателния списък и официалните
@@ -1758,7 +1758,7 @@ export function CreateBusinessTripDialog({
                           <p className="text-xs font-bold text-zinc-900 dark:text-white">
                             Допълнителни автомобили (2-ри / 3-ти МПС)
                           </p>
-                          <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                          <p className="text-[11px] text-muted-foreground">
                             При повече участници или обща фактура за гориво
                             добавете втори/трети автомобил и неговия водач.
                           </p>
@@ -2086,7 +2086,7 @@ export function CreateBusinessTripDialog({
                                         </SelectContent>
                                       </Select>
                                     ) : (
-                                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                                      <p className="text-[11px] text-muted-foreground">
                                         Добавете фактури за гориво в раздел
                                         „Разходи“, за да изберете конкретна
                                         фактура за този автомобил (иначе се

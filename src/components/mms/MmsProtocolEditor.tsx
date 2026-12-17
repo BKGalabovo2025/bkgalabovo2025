@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Copy, FileText, Hash, Sparkles } from "lucide-react";
 import React from "react";
@@ -63,10 +63,10 @@ ${protocol.decisionText}`;
   };
 
   return (
-    <BentoCard className="rounded-2xl border border-zinc-200/80 p-5 dark:border-zinc-800">
+    <BentoCard className="rounded-2xl border border-border/80 p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="flex items-center gap-2 text-sm font-bold text-zinc-900 dark:text-zinc-100">
+          <h3 className="flex items-center gap-2 text-sm font-bold text-foreground">
             <FileText className="size-4 text-indigo-600" />
             Протокол и Решение на УС (
             {protocol.purpose === "application"
@@ -74,7 +74,7 @@ ${protocol.decisionText}`;
               : "Отчитане"}{" "}
             {year} г.)
           </h3>
-          <p className="text-xs text-zinc-500">
+          <p className="text-xs text-muted-foreground">
             Заети номера в Командировки ({year} г.):{" "}
             {liveContext.usedProtocolNumbers.length > 0
               ? liveContext.usedProtocolNumbers.slice(-5).join(", ")

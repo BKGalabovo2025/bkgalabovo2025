@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Mail, Phone, PhoneCall, RotateCcw, Trash2 } from "lucide-react";
 import React from "react";
@@ -47,7 +47,7 @@ const statusConfig: Record<
   archived: {
     label: "Архив",
     bg: "bg-zinc-500/10",
-    text: "text-zinc-500 dark:text-zinc-400",
+    text: "text-muted-foreground",
     border: "border-zinc-500/20",
   },
 };

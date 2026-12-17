@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { format } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -134,7 +134,7 @@ export function SharedSalesHistory({
                 >
                   <TableCell className="py-4">
                     <div className="flex flex-col">
-                      <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                      <span className="text-sm font-medium text-foreground">
                         {format(new Date(sale.saleDate), "dd MMM yyyy", {
                           locale: bg,
                         })}
@@ -145,7 +145,7 @@ export function SharedSalesHistory({
                     </div>
                   </TableCell>
                   <TableCell className="py-4">
-                    <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                    <span className="text-sm font-semibold text-foreground">
                       {getClientName(sale)}
                     </span>
                   </TableCell>
@@ -180,7 +180,7 @@ export function SharedSalesHistory({
                     </TableCell>
                   )}
                   <TableCell className="py-4">
-                    <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                    <span className="text-sm font-medium text-foreground">
                       {formatPrice(sale.totalAmount)}
                     </span>
                   </TableCell>
@@ -267,7 +267,7 @@ export function SharedSalesHistory({
             <div className="mb-4 flex size-20 items-center justify-center rounded-full bg-zinc-50 dark:bg-zinc-900">
               <Receipt className="size-8 text-zinc-400" />
             </div>
-            <h3 className="text-lg font-medium text-zinc-900 dark:text-zinc-100">
+            <h3 className="text-lg font-medium text-foreground">
               Няма намерени продажби
             </h3>
             <p className="mt-1 max-w-sm text-sm text-zinc-500">
@@ -286,7 +286,7 @@ export function SharedSalesHistory({
           >
             <div className="flex items-start justify-between">
               <div>
-                <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                <div className="text-sm font-medium text-foreground">
                   {getClientName(sale)}
                 </div>
                 <div className="mt-1 text-xs text-zinc-500">

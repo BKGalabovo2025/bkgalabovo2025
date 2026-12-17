@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Activity, ArrowRight, CheckCircle2, Clock } from "lucide-react";
 import Link from "next/link";
@@ -156,7 +156,7 @@ export function CourtsOccupancyCard() {
                     </div>
 
                     <div>
-                      <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                      <div className="text-xs font-semibold text-foreground">
                         {res.clientName || "Гост"}
                       </div>
                       <div className="flex items-center gap-1.5 text-[11px] text-zinc-500">
@@ -200,7 +200,7 @@ export function CourtsOccupancyCard() {
               <CheckCircle2 className="size-4.5" />
             </div>
             <div>
-              <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+              <p className="text-xs font-semibold text-foreground">
                 {isRecovery
                   ? "Всички процедури и зони са свободни днес"
                   : "Всички кортове са свободни за игра днес"}

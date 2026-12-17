@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-vars, sonarjs/no-unused-vars, sonarjs/unused-import */
+﻿/* eslint-disable @typescript-eslint/no-unused-vars, sonarjs/no-unused-vars, sonarjs/unused-import */
 "use client";
 
 import confetti from "canvas-confetti";
@@ -831,7 +831,7 @@ export function IssueDocumentTab({
                     <SelectTrigger className="h-8.5 rounded-xl border-zinc-200 text-xs dark:border-zinc-800">
                       <SelectValue placeholder="Изберете шаблон" />
                     </SelectTrigger>
-                    <SelectContent className="rounded-2xl border-zinc-200 dark:border-zinc-800">
+                    <SelectContent className="rounded-2xl border-border">
                       {approvedTemplates.map((t) => (
                         <SelectItem key={t.id} value={t.id}>
                           {getCertificateTypeLabel(t.type)}: {t.title}
@@ -1768,7 +1768,7 @@ export function IssueDocumentTab({
             <DialogTitle className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-50">
               🎉 Грамотите за подиума са генерирани!
             </DialogTitle>
-            <DialogDescription className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+            <DialogDescription className="mt-0.5 text-xs text-muted-foreground">
               Успешно издадени {bulkSuccessList.length} официални грамоти за
               призьорите от турнира.
             </DialogDescription>

@@ -10,6 +10,7 @@ import {
   extractKnownMembersFromText,
   type ProtocolExtractedAthlete,
 } from "@/lib/protocol-athlete-matcher";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { getAllMembersServer } from "@/services/member-service.server";
 import type { BusinessTrip } from "@/types/business-trip.types";
 
@@ -307,7 +308,21 @@ export async function POST(req: NextRequest) {
     const bearerToken = authHeader?.startsWith("Bearer ")
       ? authHeader.slice(7).trim()
       : undefined;
-    await ensureAdminWithSite(bearerToken, siteId);
+    const user = await ensureAdminWithSite(bearerToken, siteId);
+    const rateCheck = await checkRateLimit(
+      `ai-protocols:${user.uid}:${getClientIp(req)}`,
+      15,
+      60_000
+    );
+    if (!rateCheck.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Твърде много заявки. Опитайте след минута.",
+        },
+        { status: 429 }
+      );
+    }
 
     const protocols = trip.matchProtocols || [];
     if (protocols.length === 0) {

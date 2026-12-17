@@ -1,4 +1,4 @@
-import { AlertTriangle, Bug, Clock } from "lucide-react";
+﻿import { AlertTriangle, Bug, Clock } from "lucide-react";
 import { Metadata } from "next";
 
 import { getAdminDb } from "@/lib/firebase-admin";
@@ -50,12 +50,12 @@ export default async function SystemLogsPage() {
             <h3 className="mb-1 text-base font-bold text-zinc-900 dark:text-white">
               Няма регистрирани системни грешки
             </h3>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-muted-foreground">
               Всички системни модули, квоти и услуги функционират стабилно.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-zinc-100 dark:divide-zinc-800/60">
+          <div className="divide-y divide-border/60/60">
             {logs.map((log) => (
               <div
                 key={log.id}
@@ -70,7 +70,7 @@ export default async function SystemLogsPage() {
                       <h4 className="truncate font-semibold text-rose-700 dark:text-rose-400 text-xs sm:text-sm">
                         {log.message}
                       </h4>
-                      <div className="flex items-center gap-1.5 text-[11px] whitespace-nowrap text-zinc-500 dark:text-zinc-400">
+                      <div className="flex items-center gap-1.5 text-[11px] whitespace-nowrap text-muted-foreground">
                         <Clock className="size-3" />
                         {(() => {
                           const ts = log.timestamp as unknown;

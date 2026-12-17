@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Check,
@@ -277,7 +277,7 @@ export function ParentMessagesSectionView() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <h4 className="text-sm font-black text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
-              <History size={15} className="text-zinc-500 dark:text-zinc-400" />
+              <History size={15} className="text-muted-foreground" />
               <span>Дневник на проведени разговори и изпратени съобщения</span>
             </h4>
             <Badge variant="outline" className="text-[11px] font-bold">
@@ -486,10 +486,10 @@ export function ParentMessagesSectionView() {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <div className="text-right text-[11px] text-zinc-500 dark:text-zinc-400">
+                    <div className="text-right text-[11px] text-muted-foreground">
                       <div>{formatCommDateSafe(comm.createdAt)}</div>
                       {comm.createdBy && (
-                        <div className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">
+                        <div className="text-[10px] text-muted-foreground font-medium">
                           от: {comm.createdBy}
                         </div>
                       )}

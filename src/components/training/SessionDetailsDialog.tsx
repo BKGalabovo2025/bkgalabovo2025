@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Calendar,
@@ -210,10 +210,10 @@ export function SessionDetailsDialog({
                     key={grp.id}
                     className="flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50/50 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-900/50"
                   >
-                    <span className="font-bold text-zinc-900 dark:text-zinc-100">
+                    <span className="font-bold text-foreground">
                       {grp.name}
                     </span>
-                    <span className="font-medium text-zinc-500 dark:text-zinc-400">
+                    <span className="font-medium text-muted-foreground">
                       {grp.memberIds?.length || 0} състезатели
                     </span>
                   </div>
@@ -264,7 +264,7 @@ export function SessionDetailsDialog({
                                   <Badge className="bg-amber-100 text-[10px] font-bold text-amber-800 hover:bg-amber-100 dark:bg-amber-950/60 dark:text-amber-300">
                                     🔄 Станционна Ротация
                                   </Badge>
-                                  <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                                  <span className="text-xs font-bold text-foreground">
                                     {item.durationMinutes} мин. на станция
                                   </span>
                                 </div>
@@ -295,7 +295,7 @@ export function SessionDetailsDialog({
                             <div className="space-y-1.5">
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <div className="flex items-center gap-2">
-                                  <span className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                                  <span className="text-sm font-bold text-foreground">
                                     {item.exercise?.name || "Упражнение"}
                                   </span>
                                   {item.exercise?.category && (
@@ -380,7 +380,7 @@ export function SessionDetailsDialog({
                       {grp.ageGroup}{" "}
                       {grp.skillLevel ? `(${grp.skillLevel})` : ""}
                     </Badge>
-                    <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                    <span className="text-xs font-medium text-muted-foreground">
                       {grp.exercises.length} упражнения
                     </span>
                   </div>
@@ -391,7 +391,7 @@ export function SessionDetailsDialog({
                         key={ex.id || eIdx}
                         className="rounded-xl border border-zinc-100 bg-zinc-50/50 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-950/50"
                       >
-                        <div className="flex items-center justify-between font-bold text-zinc-900 dark:text-zinc-100">
+                        <div className="flex items-center justify-between font-bold text-foreground">
                           <span>{ex.name}</span>
                           <span className="text-indigo-600 dark:text-indigo-400">
                             {ex.durationMinutes} мин.
@@ -421,7 +421,7 @@ export function SessionDetailsDialog({
               <div className="divide-y divide-zinc-100 rounded-2xl border border-zinc-200 bg-white p-2 dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
                 {session.exercises!.map((ex: Exercise, idx: number) => (
                   <div key={ex.id || idx} className="p-3 text-xs">
-                    <div className="flex items-center justify-between font-bold text-zinc-900 dark:text-zinc-100">
+                    <div className="flex items-center justify-between font-bold text-foreground">
                       <span>{ex.name}</span>
                       <span className="text-indigo-600 dark:text-indigo-400">
                         {ex.durationMinutes} мин.

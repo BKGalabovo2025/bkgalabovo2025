@@ -5,7 +5,7 @@ import { getBusinessTripsAction } from "@/lib/actions/business-trips";
 import { getInvoicesWarehouseAction } from "@/lib/actions/invoices";
 import { getStandingsReportAction } from "@/lib/actions/standings-report";
 import { getSubsidyWorkspaceAction } from "@/lib/actions/subsidies";
-import { ensureAdmin, ensureAdminWithSite } from "@/lib/auth-utils";
+import { ensureAdminWithSite } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { getBackupDb } from "@/lib/firebase-admin-backup";
 import { serializeFirestoreData } from "@/lib/serialize-utils";
@@ -767,8 +767,8 @@ export async function deleteMmsYearProjectAction(
   year: number
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    await ensureAdmin();
     const cleanSiteId = siteId || "bkgalabovo";
+    await ensureAdminWithSite(undefined, cleanSiteId);
     const docId = `${cleanSiteId}_${year}`;
     await getAdminDb().collection("mms_projects").doc(docId).delete();
     try {

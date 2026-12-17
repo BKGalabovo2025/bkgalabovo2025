@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { ArrowLeft, Loader2, Wrench } from "lucide-react";
 import Link from "next/link";
@@ -135,7 +135,7 @@ export function ClubServiceFormView({
             variant="outline"
             size="sm"
             asChild
-            className="rounded-xl border-zinc-200 dark:border-zinc-800"
+            className="rounded-xl border-border"
           >
             <Link href="/catalogs/club-services">
               <ArrowLeft className="mr-1.5 size-4" />

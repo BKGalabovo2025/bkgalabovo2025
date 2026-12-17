@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
@@ -94,7 +94,7 @@ const DialogTitle = React.forwardRef<
   <DialogPrimitive.Title
     ref={ref}
     className={cn(
-      "text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100",
+      "text-lg sm:text-xl font-bold tracking-tight text-foreground",
       className
     )}
     {...props}

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Check,
@@ -273,7 +273,7 @@ export function TripAthletesSignaturesDialog({
                 Подписи на състезатели във ведомостта
               </DialogTitle>
             </div>
-            <DialogDescription className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+            <DialogDescription className="mt-0.5 text-xs text-muted-foreground">
               Командировка:{" "}
               <span className="font-semibold text-zinc-700 dark:text-zinc-300">
                 {trip.title}
@@ -300,7 +300,7 @@ export function TripAthletesSignaturesDialog({
 
               {athletes.length > 0 && (
                 <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-blue-200/50 dark:border-blue-900/30">
-                  <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  <span className="text-[11px] text-muted-foreground">
                     Подписът се нанася директно във ведомостта в син цвят и се
                     съхранява в профила.
                   </span>
@@ -360,7 +360,7 @@ export function TripAthletesSignaturesDialog({
                           {idx + 1}.
                         </span>
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+                          <p className="text-sm font-semibold text-foreground truncate">
                             {athlete.name}
                           </p>
                           <div className="flex items-center gap-2 mt-0.5">
@@ -495,7 +495,7 @@ export function TripAthletesSignaturesDialog({
           onOpenChange={() => setPreviewSig(null)}
         >
           <DialogContent className="max-w-xs rounded-2xl p-5 text-center">
-            <DialogTitle className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+            <DialogTitle className="text-sm font-bold text-foreground">
               Подпис: {previewSig.name}
             </DialogTitle>
             <div className="mt-3 bg-zinc-50 rounded-xl border border-zinc-200 p-4 flex items-center justify-center min-h-25 dark:bg-white dark:border-zinc-800">

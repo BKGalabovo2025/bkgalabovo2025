@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Download } from "lucide-react";
 import Link from "next/link";
@@ -37,7 +37,7 @@ const RestockReport = ({ initialProducts }: RestockReportProps) => {
           <CardTitle className="text-base font-semibold text-zinc-950 dark:text-zinc-100">
             Протокол за презареждане
           </CardTitle>
-          <CardDescription className="text-xs text-zinc-500 dark:text-zinc-400">
+          <CardDescription className="text-xs text-muted-foreground">
             Списък на продуктите, чиято наличност е достигнала или е под прага
             за презареждане.
           </CardDescription>
@@ -45,7 +45,7 @@ const RestockReport = ({ initialProducts }: RestockReportProps) => {
         <Button
           variant="outline"
           size="sm"
-          className="border-zinc-200 dark:border-zinc-800 dark:hover:bg-zinc-800"
+          className="border-border dark:hover:bg-zinc-800"
           onClick={() => {
             const data = productsToRestock.map((p) => ({
               Продукт: p.name,
@@ -62,7 +62,7 @@ const RestockReport = ({ initialProducts }: RestockReportProps) => {
       </CardHeader>
       <CardContent>
         {productsToRestock.length === 0 ? (
-          <p className="py-8 text-center text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="py-8 text-center text-sm text-muted-foreground">
             Няма продукти за презареждане. Всички наличности са над определения
             праг.
           </p>
@@ -109,7 +109,7 @@ const RestockReport = ({ initialProducts }: RestockReportProps) => {
                   key={product.id}
                   className="flex flex-col gap-2 rounded-xl border border-zinc-100 bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-900/50"
                 >
-                  <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  <div className="text-sm font-medium text-foreground">
                     <Link
                       href={`/catalogs/shop/${product.id}/edit`}
                       className="hover:text-indigo-600 hover:underline dark:hover:text-indigo-400"

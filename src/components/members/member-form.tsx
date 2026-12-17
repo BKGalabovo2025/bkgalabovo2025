@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft, ArrowRight, Save, X } from "lucide-react";
@@ -351,7 +351,7 @@ export const MemberForm = ({
                 variant="outline"
                 onClick={handlePrevStep}
                 disabled={isSubmitting}
-                className="flex h-11 items-center gap-2 rounded-xl border-zinc-200 dark:border-zinc-800 px-6 text-[10px] font-medium tracking-[0.2em] text-zinc-500 dark:text-zinc-400 uppercase hover:bg-zinc-50 dark:hover:bg-zinc-900 sm:h-12 sm:text-[11px]"
+                className="flex h-11 items-center gap-2 rounded-xl border-border px-6 text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase hover:bg-zinc-50 dark:hover:bg-zinc-900 sm:h-12 sm:text-[11px]"
               >
                 <ArrowLeft className="size-4" strokeWidth={1.5} /> Назад
               </Button>
@@ -361,7 +361,7 @@ export const MemberForm = ({
                 variant="outline"
                 onClick={onClose}
                 disabled={isSubmitting}
-                className="flex h-11 items-center gap-2 rounded-xl border-zinc-200 dark:border-zinc-800 px-6 text-[10px] font-medium tracking-[0.2em] text-zinc-500 dark:text-zinc-400 uppercase hover:bg-zinc-50 dark:hover:bg-zinc-900 sm:h-12 sm:text-[11px]"
+                className="flex h-11 items-center gap-2 rounded-xl border-border px-6 text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase hover:bg-zinc-50 dark:hover:bg-zinc-900 sm:h-12 sm:text-[11px]"
               >
                 <X className="size-4" strokeWidth={1.5} /> Отказ
               </Button>

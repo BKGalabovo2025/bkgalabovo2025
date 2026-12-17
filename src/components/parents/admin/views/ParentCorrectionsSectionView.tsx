@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   ArrowRight,
@@ -133,14 +133,11 @@ export function ParentCorrectionsSectionView() {
   if (corrections.length === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-zinc-300 p-12 text-center dark:border-zinc-800">
-        <Pencil
-          size={40}
-          className="mx-auto text-zinc-500 dark:text-zinc-400"
-        />
+        <Pencil size={40} className="mx-auto text-muted-foreground" />
         <h3 className="mt-3 text-base font-bold text-zinc-900 dark:text-white">
           Няма чакащи корекции на данни
         </h3>
-        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1 text-xs text-muted-foreground">
           Когато родител посочи сгрешено поле през моливчето ✏️, заявката ще се
           появи тук за 1-клик одобрение.
         </p>
@@ -168,7 +165,7 @@ export function ParentCorrectionsSectionView() {
     <div className="space-y-4">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="relative w-full sm:max-w-xs">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-zinc-500 dark:text-zinc-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
           <Input
             id="parent-corrections-search"
             name="parentCorrectionsSearch"
@@ -264,7 +261,7 @@ export function ParentCorrectionsSectionView() {
                           {corr.memberName}
                         </Link>
                       </span>
-                      <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                      <span className="text-xs text-muted-foreground">
                         (от {corr.parentName})
                       </span>
                     </div>
@@ -273,17 +270,14 @@ export function ParentCorrectionsSectionView() {
                       <div className="rounded-lg bg-zinc-100 px-2.5 py-1 text-zinc-600 line-through dark:bg-zinc-800 dark:text-zinc-400">
                         {corr.currentValue || "(празно)"}
                       </div>
-                      <ArrowRight
-                        size={14}
-                        className="text-zinc-500 dark:text-zinc-400"
-                      />
+                      <ArrowRight size={14} className="text-muted-foreground" />
                       <div className="rounded-lg bg-emerald-50 px-2.5 py-1 font-bold text-emerald-700 border border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800">
                         {corr.proposedValue}
                       </div>
                     </div>
 
                     {corr.note && (
-                      <p className="mt-1.5 text-xs text-zinc-500 dark:text-zinc-400 italic">
+                      <p className="mt-1.5 text-xs text-muted-foreground italic">
                         Бележка: &quot;{corr.note}&quot;
                       </p>
                     )}

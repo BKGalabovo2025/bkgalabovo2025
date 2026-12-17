@@ -874,7 +874,7 @@ export function CampItineraryClient({
                   <span className="text-zinc-600 dark:text-zinc-400">
                     Прогноза:
                   </span>
-                  <span className="font-bold text-zinc-900 dark:text-zinc-100">
+                  <span className="font-bold text-foreground">
                     {dayWeather.iconEmoji} {dayWeather.conditionText}
                   </span>
                   {dayWeather.isLive && (
@@ -993,7 +993,7 @@ export function CampItineraryClient({
                               "font-black",
                               session.isCancelled
                                 ? "text-zinc-400 line-through dark:text-zinc-500"
-                                : "text-zinc-900 dark:text-zinc-100"
+                                : "text-foreground"
                             )}
                           >
                             {session.startTime}
@@ -1147,7 +1147,7 @@ export function CampItineraryClient({
                                           {groupAttendees.map((a) => (
                                             <li
                                               key={a.memberId}
-                                              className="text-[11px] leading-tight text-zinc-500 dark:text-zinc-400"
+                                              className="text-[11px] leading-tight text-muted-foreground"
                                             >
                                               • {a.name}
                                             </li>
@@ -1162,7 +1162,7 @@ export function CampItineraryClient({
                           )}
                           {session.description && (
                             <div className="mt-3 border-l-2 border-amber-500/50 pl-2 text-xs text-zinc-600 dark:text-zinc-400">
-                              <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                              <span className="font-semibold text-foreground">
                                 Бележки:{" "}
                               </span>
                               {session.description}
@@ -1437,7 +1437,7 @@ export function CampItineraryClient({
                                                 {groupAttendees.map((a) => (
                                                   <li
                                                     key={a.memberId}
-                                                    className="text-[11px] leading-tight text-zinc-500 dark:text-zinc-400"
+                                                    className="text-[11px] leading-tight text-muted-foreground"
                                                   >
                                                     • {a.name}
                                                   </li>

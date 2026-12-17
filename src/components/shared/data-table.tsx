@@ -1,4 +1,4 @@
-import {
+﻿import {
   ColumnDef,
   ColumnFiltersState,
   flexRender,
@@ -170,7 +170,7 @@ export function DataTable<TData, TValue>({
                     <div className="mb-2 flex size-12 items-center justify-center rounded-2xl border border-zinc-100 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900">
                       <Search className="size-5 text-zinc-300 dark:text-zinc-600" />
                     </div>
-                    <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                    <p className="text-sm font-medium text-foreground">
                       {emptyStateMessage}
                     </p>
                     <p className="text-xs text-zinc-400">
@@ -204,7 +204,7 @@ export function DataTable<TData, TValue>({
               <div className="mb-2 flex size-12 items-center justify-center rounded-2xl border border-zinc-100 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900">
                 <Search className="size-5 text-zinc-300 dark:text-zinc-600" />
               </div>
-              <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+              <p className="text-sm font-medium text-foreground">
                 {emptyStateMessage}
               </p>
               <p className="text-xs text-zinc-400">

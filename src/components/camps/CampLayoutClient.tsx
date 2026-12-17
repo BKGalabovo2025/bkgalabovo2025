@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   CalendarDays,
@@ -61,10 +61,8 @@ export function CampLayoutClient({ children }: CampLayoutClientProps) {
             <div className="flex items-start gap-3">
               <CalendarDays className="mt-0.5 text-zinc-400" size={18} />
               <div>
-                <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
-                  Период
-                </p>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                <p className="text-sm font-medium text-foreground">Период</p>
+                <p className="text-sm text-muted-foreground">
                   {formatEventDateRange(startDateObj, endDateObj)}
                 </p>
               </div>
@@ -75,7 +73,7 @@ export function CampLayoutClient({ children }: CampLayoutClientProps) {
                 <div className="flex items-start gap-3">
                   <MapPin className="mt-0.5 text-rose-500" size={18} />
                   <div>
-                    <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                    <p className="text-sm font-medium text-foreground">
                       Локация
                     </p>
                     <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
@@ -126,10 +124,8 @@ export function CampLayoutClient({ children }: CampLayoutClientProps) {
             <div className="flex items-start gap-3">
               <Users className="mt-0.5 text-zinc-400" size={18} />
               <div>
-                <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
-                  Участници
-                </p>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                <p className="text-sm font-medium text-foreground">Участници</p>
+                <p className="text-sm text-muted-foreground">
                   {attendeesCount} записани
                 </p>
               </div>
@@ -139,10 +135,8 @@ export function CampLayoutClient({ children }: CampLayoutClientProps) {
               <div className="flex items-start gap-3 border-t border-zinc-100 pt-4 dark:border-zinc-800">
                 <Coins className="mt-0.5 text-amber-500" size={18} />
                 <div>
-                  <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
-                    Финанси
-                  </p>
-                  <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                  <p className="text-sm font-medium text-foreground">Финанси</p>
+                  <p className="text-sm text-muted-foreground">
                     {camp.totalCampPrice &&
                       `Обща цена: ${camp.totalCampPrice} EUR`}
                     {camp.totalCampPrice && camp.campInsurancePrice && <br />}
@@ -176,7 +170,7 @@ export function CampLayoutClient({ children }: CampLayoutClientProps) {
                 <div className="rounded-2xl border border-sky-200/80 bg-linear-to-br from-amber-50/70 via-sky-50/60 to-cyan-50/70 p-4 shadow-xs dark:border-sky-900/40 dark:from-amber-950/20 dark:via-sky-950/20 dark:to-cyan-950/20">
                   <div className="flex items-center justify-between border-b border-sky-100/80 pb-2.5 dark:border-sky-900/40">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                      <span className="text-xs font-bold text-foreground">
                         Климатични условия {isOngoingToday && "(Днес)"}
                       </span>
                       {overviewWeather.isLive ? (
@@ -187,7 +181,7 @@ export function CampLayoutClient({ children }: CampLayoutClientProps) {
                           🟢 На живо
                         </Badge>
                       ) : (
-                        <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                        <span className="text-[10px] text-muted-foreground">
                           (Сезонна прогноза)
                         </span>
                       )}
@@ -220,7 +214,7 @@ export function CampLayoutClient({ children }: CampLayoutClientProps) {
                       <span className="text-sm font-black text-amber-900 dark:text-amber-200">
                         {overviewWeather.airTemp}°C
                       </span>
-                      <span className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400">
+                      <span className="text-[10px] font-medium text-muted-foreground">
                         Въздух
                       </span>
                     </div>
@@ -232,7 +226,7 @@ export function CampLayoutClient({ children }: CampLayoutClientProps) {
                         <span className="text-sm font-black text-cyan-900 dark:text-cyan-200">
                           {overviewWeather.waterTemp}°C
                         </span>
-                        <span className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400">
+                        <span className="text-[10px] font-medium text-muted-foreground">
                           Морска вода
                         </span>
                       </div>
@@ -251,7 +245,7 @@ export function CampLayoutClient({ children }: CampLayoutClientProps) {
                       >
                         {overviewWeather.rainProbability ?? 0}%
                       </span>
-                      <span className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400">
+                      <span className="text-[10px] font-medium text-muted-foreground">
                         Вероятност за дъжд
                       </span>
                     </div>
@@ -264,7 +258,7 @@ export function CampLayoutClient({ children }: CampLayoutClientProps) {
                           {overviewWeather.waveHeight} м
                         </span>
                         <span
-                          className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400"
+                          className="text-[10px] font-medium text-muted-foreground"
                           title={overviewWeather.seaStateLabel}
                         >
                           {overviewWeather.seaStateBalls} бала (

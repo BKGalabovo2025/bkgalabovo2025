@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   CheckCircle2,
@@ -154,10 +154,10 @@ export function FeedbackLayoutClient({ children }: FeedbackLayoutClientProps) {
               </span>
               <LinkIcon className="size-4 text-indigo-600 dark:text-indigo-400" />
             </div>
-            <div className="mt-2 text-xl sm:text-2xl font-black text-zinc-900 dark:text-zinc-100">
+            <div className="mt-2 text-xl sm:text-2xl font-black text-foreground">
               {isLoading ? "—" : campaigns.length}
             </div>
-            <p className="mt-0.5 text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400">
+            <p className="mt-0.5 text-[10px] sm:text-[11px] text-muted-foreground">
               Генерирани линка
             </p>
           </CardContent>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertCircle,
@@ -90,7 +90,7 @@ export function ParentAdminLayoutClient({
             variant="outline"
             size="sm"
             onClick={handleExportCsv}
-            className="rounded-xl border-zinc-200 dark:border-zinc-800"
+            className="rounded-xl border-border"
           >
             <Download size={15} className="mr-1.5" />
             <span>Експорт контакти (CSV)</span>
@@ -154,7 +154,7 @@ export function ParentAdminLayoutClient({
               : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/60"
           }`}
         >
-          <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span className="font-bold uppercase tracking-wider">
               Чакащи заявки
             </span>
@@ -173,7 +173,7 @@ export function ParentAdminLayoutClient({
               : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/60"
           }`}
         >
-          <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span className="font-bold uppercase tracking-wider">
               Активни родители
             </span>
@@ -192,7 +192,7 @@ export function ParentAdminLayoutClient({
               : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/60"
           }`}
         >
-          <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span className="font-bold uppercase tracking-wider">
               На линия сега
             </span>
@@ -222,7 +222,7 @@ export function ParentAdminLayoutClient({
               : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/60"
           }`}
         >
-          <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span className="font-bold uppercase tracking-wider">
               Чакащи отсъствия
             </span>
@@ -241,7 +241,7 @@ export function ParentAdminLayoutClient({
               : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/60"
           }`}
         >
-          <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span className="font-bold uppercase tracking-wider">
               Корекции на данни
             </span>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { ArrowLeft, Calendar, Download, Loader2, Printer } from "lucide-react";
 import React, { useState } from "react";
@@ -102,7 +102,7 @@ export function PrintableDocumentShell({
             <div className="flex flex-wrap items-center gap-2">
               {onDateChange && (
                 <label className="flex h-9 items-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-3 text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
-                  <Calendar className="size-3.5 text-zinc-500 dark:text-zinc-400" />
+                  <Calendar className="size-3.5 text-muted-foreground" />
                   <span className="font-medium text-zinc-600 dark:text-zinc-400">
                     {dateLabel}
                   </span>
@@ -150,7 +150,7 @@ export function PrintableDocumentShell({
       {/* Document container */}
       <div className="mx-auto max-w-4xl p-4 md:p-8 print:max-w-none print:p-0">
         {screenHint && (
-          <div className="mb-4 text-xs text-zinc-500 dark:text-zinc-400 print:hidden">
+          <div className="mb-4 text-xs text-muted-foreground print:hidden">
             {screenHint}
           </div>
         )}

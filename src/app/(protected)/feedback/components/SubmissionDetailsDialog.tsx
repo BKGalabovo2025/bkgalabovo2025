@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Calendar,
@@ -149,13 +149,13 @@ export function SubmissionDetailsDialog({
                   }`}
                 />
               ))}
-              <span className="ml-1 text-xs font-black text-zinc-900 dark:text-zinc-100">
+              <span className="ml-1 text-xs font-black text-foreground">
                 {submission.overallRating}/5
               </span>
             </div>
           </div>
 
-          <DialogTitle className="mt-2 text-base sm:text-lg font-black tracking-tight text-zinc-900 dark:text-zinc-100">
+          <DialogTitle className="mt-2 text-base sm:text-lg font-black tracking-tight text-foreground">
             {submission.respondentName}
             {submission.childName && (
               <span className="text-sm font-semibold text-zinc-500">
@@ -226,7 +226,7 @@ export function SubmissionDetailsDialog({
                                     }`}
                                   />
                                 ))}
-                                <span className="ml-1 text-zinc-900 dark:text-zinc-100">
+                                <span className="ml-1 text-foreground">
                                   {ans ? `${ans}/5` : "Не е оценено"}
                                 </span>
                               </div>
@@ -241,7 +241,7 @@ export function SubmissionDetailsDialog({
                                 </span>
                               )
                             ) : (
-                              <span className="leading-relaxed font-normal text-zinc-900 dark:text-zinc-100">
+                              <span className="leading-relaxed font-normal text-foreground">
                                 {String(ans || "Няма посочен отговор")}
                               </span>
                             )}

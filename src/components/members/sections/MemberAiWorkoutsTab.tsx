@@ -1,4 +1,4 @@
-/* eslint-disable react/forbid-dom-props */
+﻿/* eslint-disable react/forbid-dom-props */
 "use client";
 
 import {
@@ -225,9 +225,7 @@ function DayDetailCard({
       <div className="flex flex-col justify-between gap-2.5 rounded-2xl border border-zinc-200/80 bg-zinc-50 p-4 sm:flex-row sm:items-center dark:border-zinc-800 dark:bg-zinc-900">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-              {day.dayName}
-            </h4>
+            <h4 className="text-sm font-bold text-foreground">{day.dayName}</h4>
             {day.calendarDate && (
               <Badge
                 variant="outline"
@@ -254,9 +252,7 @@ function DayDetailCard({
               </Badge>
             )}
           </div>
-          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-            {day.focus}
-          </p>
+          <p className="mt-1 text-xs text-muted-foreground">{day.focus}</p>
         </div>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400">
@@ -292,7 +288,7 @@ function DayDetailCard({
         {day.warmup.join(" • ")}
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
+      <div className="overflow-x-auto rounded-xl border border-border">
         <table className="w-full text-left text-xs">
           <thead className="bg-zinc-100 text-[10px] tracking-wider text-zinc-600 uppercase dark:bg-zinc-900 dark:text-zinc-400">
             <tr>
@@ -303,7 +299,7 @@ function DayDetailCard({
               <th className="p-2.5 text-center">Почивка</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+          <tbody className="divide-y divide-border">
             {day.exercises.map((ex, i) => {
               const isExDone = completedExs.includes(i);
               return (
@@ -331,7 +327,7 @@ function DayDetailCard({
                       {isExDone && <CheckCircle2 className="size-3" />}
                     </span>
                   </td>
-                  <td className="p-2.5 font-medium text-zinc-900 dark:text-zinc-100">
+                  <td className="p-2.5 font-medium text-foreground">
                     <div className="flex items-center gap-1.5 transition-colors group-hover:text-blue-600 dark:group-hover:text-blue-400">
                       <span
                         className={isExDone ? "text-zinc-400 line-through" : ""}
@@ -366,7 +362,7 @@ function DayDetailCard({
       {/* Daily Progress & Biofeedback Logging Card */}
       <div className="rounded-2xl border border-zinc-200 bg-zinc-50/80 p-3.5 text-xs dark:border-zinc-800 dark:bg-zinc-900/60">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+          <span className="font-semibold text-foreground">
             Оценка на натоварването (RPE 1-10):
           </span>
           <div className="flex flex-wrap gap-1">
@@ -595,10 +591,10 @@ export function MemberAiWorkoutsTab({
     <div className="space-y-4">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+          <h3 className="text-sm font-bold text-foreground">
             Запазени AI Тренировъчни Програми ({programs.length})
           </h3>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="text-xs text-muted-foreground">
             Генерирани с Google Gemini микроцикли, съобразени с физическия
             статус на състезателя
           </p>
@@ -618,7 +614,7 @@ export function MemberAiWorkoutsTab({
           <div className="rounded-2xl bg-blue-50 p-3.5 text-blue-600 dark:bg-blue-950/40 dark:text-blue-400">
             <Sparkles className="size-8" />
           </div>
-          <h4 className="mt-3 text-sm font-bold text-zinc-900 dark:text-zinc-100">
+          <h4 className="mt-3 text-sm font-bold text-foreground">
             Няма запазени AI програми
           </h4>
           <p className="mt-1 max-w-sm text-xs text-zinc-500">
@@ -662,7 +658,7 @@ export function MemberAiWorkoutsTab({
                   </div>
 
                   <div>
-                    <h4 className="line-clamp-1 text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                    <h4 className="line-clamp-1 text-sm font-bold text-foreground">
                       {prog.programTitle || `${daysCount} Тренировъчни сесии`}
                     </h4>
                     <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-zinc-500">
@@ -806,7 +802,7 @@ export function MemberAiWorkoutsTab({
             <div className="custom-scrollbar flex-1 overflow-y-auto overscroll-contain p-3.5 sm:p-4.5 space-y-3.5 min-h-0">
               {viewingProgram.safetyAudit && (
                 <div className="rounded-2xl border border-zinc-200/80 bg-zinc-50 p-4 text-xs dark:border-zinc-800 dark:bg-zinc-900">
-                  <div className="mb-2 flex items-center gap-2 font-bold text-zinc-900 dark:text-zinc-100">
+                  <div className="mb-2 flex items-center gap-2 font-bold text-foreground">
                     <ShieldCheck className="size-4 text-emerald-600 dark:text-emerald-400" />
                     <span>Инструкции за безопасност и ограничения:</span>
                   </div>

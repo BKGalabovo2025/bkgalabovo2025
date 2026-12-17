@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { CheckCircle2, HeartPulse } from "lucide-react";
 import Link from "next/link";
@@ -32,14 +32,14 @@ export function AttendeesSectionView() {
         <CardTitle className="text-lg font-semibold text-zinc-950 dark:text-zinc-100">
           Списък с участници ({attendeesCount})
         </CardTitle>
-        <CardDescription className="text-xs text-zinc-500 dark:text-zinc-400">
+        <CardDescription className="text-xs text-muted-foreground">
           Таблица с всички записани състезатели, стаи, капаро, доплащания и
           застраховки.
         </CardDescription>
       </CardHeader>
       <CardContent className="p-0">
         {attendeesCount === 0 ? (
-          <div className="p-8 text-center text-sm text-zinc-500 dark:text-zinc-400">
+          <div className="p-8 text-center text-sm text-muted-foreground">
             Няма записани участници.
           </div>
         ) : (
@@ -77,7 +77,7 @@ export function AttendeesSectionView() {
                           : "border-zinc-100 dark:border-zinc-800"
                       }
                     >
-                      <TableCell className="font-medium text-zinc-900 dark:text-zinc-100">
+                      <TableCell className="font-medium text-foreground">
                         {att.memberId && !att.isGuest ? (
                           <Link
                             href={`/members/${att.memberId}`}

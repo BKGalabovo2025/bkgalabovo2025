@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { closestCenter, DndContext } from "@dnd-kit/core";
 import {
@@ -196,11 +196,11 @@ const SessionBlockItemCard = ({
         "group relative rounded-lg border bg-white p-3 shadow-sm transition-colors hover:border-indigo-300 dark:bg-zinc-900 dark:hover:border-indigo-700",
         item.type === "station"
           ? "border-amber-200 bg-amber-50 dark:border-amber-900/50 dark:bg-amber-950/30"
-          : "border-zinc-200 dark:border-zinc-800"
+          : "border-border"
       )}
     >
       <div className="mb-2 flex items-start justify-between">
-        <div className="pr-6 text-sm font-medium text-zinc-900 dark:text-zinc-100">
+        <div className="pr-6 text-sm font-medium text-foreground">
           {item.type === "exercise"
             ? item.exercise?.name
             : "🔄 Станционна Ротация (Успоредно изпълнение)"}
@@ -431,7 +431,7 @@ const InventorySelectionSection = ({
                   }}
                 />
                 <div className="flex flex-col">
-                  <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  <span className="text-sm font-medium text-foreground">
                     {item.name}
                   </span>
                   <span className="text-[10px] text-zinc-500">

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Loader2, PlusCircle } from "lucide-react";
 import { useState } from "react";
@@ -69,7 +69,7 @@ export const CreateFamilyDialog = ({
         className="group flex w-full cursor-pointer flex-col items-center justify-center space-y-2.5 rounded-2xl border border-dashed border-zinc-200 bg-zinc-50/50 p-4 sm:p-5 text-zinc-950 shadow-none transition-all hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-50"
       >
         <div className="rounded-full bg-white p-2.5 sm:p-3 shadow-sm transition-transform group-hover:scale-110 dark:bg-zinc-800">
-          <PlusCircle className="size-5 text-zinc-500 dark:text-zinc-400" />
+          <PlusCircle className="size-5 text-muted-foreground" />
         </div>
         <span className="text-xs font-semibold tracking-wider text-zinc-600 uppercase dark:text-zinc-400">
           Ново семейство
@@ -89,7 +89,7 @@ export const CreateFamilyDialog = ({
                   <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
                     Ново семейство
                   </DialogTitle>
-                  <DialogDescription className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+                  <DialogDescription className="truncate text-xs text-muted-foreground">
                     Въведете име (напр. &quot;Семейство Иванови&quot;)
                   </DialogDescription>
                 </div>

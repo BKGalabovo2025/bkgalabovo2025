@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { addWeeks, format } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -207,10 +207,10 @@ export default function AnnualPlansClient() {
     return (
       <div className="mx-auto max-w-2xl rounded-2xl border border-dashed border-zinc-200 bg-zinc-50 px-6 py-16 text-center dark:border-zinc-800 dark:bg-zinc-900/50">
         <Calendar className="mx-auto mb-4 size-12 text-zinc-300 dark:text-zinc-700" />
-        <h3 className="mb-2 text-lg font-bold text-zinc-900 dark:text-zinc-100">
+        <h3 className="mb-2 text-lg font-bold text-foreground">
           Все още няма добавени годишни планове
         </h3>
-        <p className="mx-auto mb-6 max-w-md text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="mx-auto mb-6 max-w-md text-sm text-muted-foreground">
           Годишните цикли и периодизационни планове за този филиал все още не са
           заредени. Можете да планирате дневни тренировки директно в
           Тренировъчния планировчик.

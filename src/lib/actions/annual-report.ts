@@ -1,7 +1,7 @@
 "use server";
 import "server-only";
 
-import { ensureAdmin } from "@/lib/auth-utils";
+import { ensureAdminWithSite } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
 import type {
   AnnualReportData,
@@ -540,9 +540,9 @@ export async function getAnnualReportAction(
   forceRescan: boolean = false
 ): Promise<{ success: boolean; data?: AnnualReportData; error?: string }> {
   try {
-    await ensureAdmin();
-    const adminDb = getAdminDb();
     const cleanSiteId = siteId || "bkgalabovo";
+    await ensureAdminWithSite(undefined, cleanSiteId);
+    const adminDb = getAdminDb();
     const docKey = `${cleanSiteId}_${year}_${coachId || "default"}`;
 
     // 1. Проверяваме дали вече има записан отчет в annual_reports
@@ -1469,9 +1469,9 @@ export async function saveAnnualReportAction(
   report: AnnualReportData
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    await ensureAdmin();
-    const adminDb = getAdminDb();
     const siteId = report.siteId || "bkgalabovo";
+    await ensureAdminWithSite(undefined, siteId);
+    const adminDb = getAdminDb();
     const docKey = `${siteId}_${report.year}_${report.coachId || "default"}`;
 
     const cleanPayload = JSON.parse(

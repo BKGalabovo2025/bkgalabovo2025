@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   ArrowRight,
@@ -195,7 +195,7 @@ export function ParentAccountsSectionView() {
         <div className="relative flex-1 max-w-md">
           <Search
             size={16}
-            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-zinc-500 dark:text-zinc-400"
+            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
           />
           <Input
             id="parent-accounts-search"
@@ -258,14 +258,11 @@ export function ParentAccountsSectionView() {
 
       {sortedParents.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-zinc-300 p-12 text-center dark:border-zinc-800">
-          <Users
-            size={40}
-            className="mx-auto text-zinc-500 dark:text-zinc-400"
-          />
+          <Users size={40} className="mx-auto text-muted-foreground" />
           <h3 className="mt-3 text-base font-bold text-zinc-900 dark:text-white">
             Няма намерени родители
           </h3>
-          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 text-xs text-muted-foreground">
             Променете критериите за търсене или добавете родител ръчно.
           </p>
         </div>
@@ -324,7 +321,7 @@ export function ParentAccountsSectionView() {
                             ? "Активен профил"
                             : "Временно спрян"}
                         </Badge>
-                        <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+                        <span className="text-xs font-semibold text-muted-foreground">
                           • {roleLabel}
                         </span>
 
@@ -335,7 +332,7 @@ export function ParentAccountsSectionView() {
                         )}
                       </div>
 
-                      <div className="text-right text-[11px] text-zinc-500 dark:text-zinc-400">
+                      <div className="text-right text-[11px] text-muted-foreground">
                         {isParentOnline(parent) ? (
                           <span className="font-semibold text-emerald-600 dark:text-emerald-400">
                             Последно: {parent.lastAction || "В портала"}
@@ -384,7 +381,7 @@ export function ParentAccountsSectionView() {
                             ) : (
                               <>
                                 <Link2 size={12} />
-                                <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">
+                                <span className="text-[10px] text-muted-foreground font-medium">
                                   Копирай линк
                                 </span>
                               </>
@@ -401,7 +398,7 @@ export function ParentAccountsSectionView() {
                           </a>
                           <a
                             href={`mailto:${parent.email}`}
-                            className="flex items-center gap-1 font-medium hover:underline text-zinc-500 dark:text-zinc-400"
+                            className="flex items-center gap-1 font-medium hover:underline text-muted-foreground"
                           >
                             <Mail size={13} />
                             {parent.email}
@@ -444,7 +441,7 @@ export function ParentAccountsSectionView() {
 
                     {/* Linked Children & Document Sending */}
                     <div className="mt-4 rounded-xl border border-zinc-100 bg-zinc-50/80 p-3 dark:border-zinc-800/60 dark:bg-zinc-950/40 space-y-3 min-w-0">
-                      <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
                         <span>Свързани деца &amp; Документи:</span>
                         <button
                           type="button"
@@ -480,7 +477,7 @@ export function ParentAccountsSectionView() {
                                   <span className="truncate">{childName}</span>
                                   <ArrowRight
                                     size={11}
-                                    className="text-zinc-500 dark:text-zinc-400 shrink-0"
+                                    className="text-muted-foreground shrink-0"
                                   />
                                 </Link>
 
@@ -580,7 +577,7 @@ export function ParentAccountsSectionView() {
                               {/* Sent documents status for this child */}
                               {childDocs.length > 0 && (
                                 <div className="space-y-1.5 pt-1">
-                                  <div className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider flex items-center justify-between">
+                                  <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider flex items-center justify-between">
                                     <span>
                                       Изпратени документи ({childDocs.length}):
                                     </span>

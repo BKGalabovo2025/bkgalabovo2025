@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertTriangle,
@@ -406,7 +406,7 @@ function getMedicalStatus(
           member.medicalCertificateDate || member.medicalCertificateHandedAt
         )}
         {member.medicalCertificateDate && (
-          <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
+          <div className="text-[11px] text-muted-foreground">
             Дата на преглед:{" "}
             <b>
               {new Date(member.medicalCertificateDate).toLocaleDateString(
@@ -1107,7 +1107,7 @@ export const MemberDocumentsTab = ({
       <div className="flex flex-col gap-4 rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
+            <span className="text-xs font-bold text-foreground">
               Готовност на документите: {coreDocsCompleted} / {coreDocsTotal}
             </span>
             {isMedicalMissingOrExpired && (
@@ -1432,7 +1432,7 @@ export const MemberDocumentsTab = ({
 
       {declarations.length > 0 && (
         <div className="mt-12 border-t border-zinc-100 dark:border-zinc-800 pt-8">
-          <h3 className="mb-6 text-lg font-bold text-zinc-900 dark:text-zinc-100">
+          <h3 className="mb-6 text-lg font-bold text-foreground">
             Подписани Декларации (Recovery Zone)
           </h3>
           <div className="space-y-4">
@@ -1446,10 +1446,10 @@ export const MemberDocumentsTab = ({
                     <CheckCircle className="size-5" strokeWidth={1.5} />
                   </div>
                   <div>
-                    <h4 className="mb-1 text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                    <h4 className="mb-1 text-sm font-bold text-foreground">
                       Декларация за информирано съгласие
                     </h4>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                    <p className="text-xs text-muted-foreground">
                       Подписана на:{" "}
                       {new Date(decl.signedAt).toLocaleDateString("bg-BG")} в{" "}
                       {new Date(decl.signedAt).toLocaleTimeString("bg-BG", {
@@ -1520,7 +1520,7 @@ export const MemberDocumentsTab = ({
                 Прикачи медицинско свидетелство
               </DialogTitle>
             </div>
-            <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400">
+            <DialogDescription className="text-xs text-muted-foreground">
               Качете скан или снимка на издаденото от лекар медицинско
               удостоверение за {member.name}.
             </DialogDescription>

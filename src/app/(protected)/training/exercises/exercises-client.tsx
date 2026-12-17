@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   BookOpen,
@@ -214,7 +214,7 @@ export default function ExercisesClient({
   return (
     <div className="mx-auto max-w-7xl space-y-6 sm:space-y-8">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-        <p className="font-medium text-zinc-500 dark:text-zinc-400">
+        <p className="font-medium text-muted-foreground">
           Показани: {filteredExercises.length}
           {filteredExercises.length !== exercises.length
             ? ` от общо ${exercises.length}`
@@ -343,10 +343,10 @@ export default function ExercisesClient({
       {exercises.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-zinc-200 bg-zinc-50 py-20 text-center dark:border-zinc-800 dark:bg-zinc-900/50">
           <Dumbbell className="mx-auto mb-4 size-12 text-zinc-300 dark:text-zinc-700" />
-          <h3 className="mb-2 text-lg font-bold text-zinc-900 dark:text-zinc-100">
+          <h3 className="mb-2 text-lg font-bold text-foreground">
             Базата е празна
           </h3>
-          <p className="mx-auto mb-6 max-w-md text-zinc-500 dark:text-zinc-400">
+          <p className="mx-auto mb-6 max-w-md text-muted-foreground">
             Можеш да започнеш от нулата или да инжектираш стартовия пакет с
             официални упражнения на Световната федерация по бадминтон.
           </p>
@@ -438,7 +438,7 @@ export default function ExercisesClient({
                         </Button>
                       </div>
                     </div>
-                    <h3 className="mb-2 text-lg leading-tight font-bold text-zinc-900 dark:text-zinc-100">
+                    <h3 className="mb-2 text-lg leading-tight font-bold text-foreground">
                       {ex.name}
                     </h3>
                     <p className="mb-4 line-clamp-2 text-sm text-zinc-600 dark:text-zinc-400">
@@ -450,7 +450,7 @@ export default function ExercisesClient({
                         {ex.coachingPoints[0]}
                       </div>
                     )}
-                    <div className="flex items-center gap-4 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                    <div className="flex items-center gap-4 text-xs font-medium text-muted-foreground">
                       <div className="flex items-center gap-1">
                         <MapPin className="size-3" />
                         {(() => {

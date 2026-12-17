@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   ArrowLeft,
@@ -383,7 +383,7 @@ export function SaleFormManager({
                     <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
                       Артикули в продажбата
                     </h3>
-                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                    <p className="text-[11px] text-muted-foreground">
                       Редактирайте количествата, единичните цени или премахнете
                       позиции
                     </p>
@@ -408,7 +408,7 @@ export function SaleFormManager({
                   </p>
                 </div>
               ) : (
-                <div className="mt-3 divide-y divide-zinc-100 dark:divide-zinc-800/80">
+                <div className="mt-3 divide-y divide-border/60/80">
                   {cart.map((item, idx) => {
                     const lineTotal = item.price * item.quantity;
                     return (
@@ -421,7 +421,7 @@ export function SaleFormManager({
                           <p className="text-sm font-bold text-zinc-900 dark:text-white truncate">
                             {item.name}
                           </p>
-                          <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                          <p className="text-[11px] text-muted-foreground">
                             ID:{" "}
                             <span className="font-mono text-[10px]">
                               {item.productId}
@@ -520,7 +520,7 @@ export function SaleFormManager({
                     <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
                       Добави позиция към продажбата
                     </h3>
-                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                    <p className="text-[11px] text-muted-foreground">
                       Изберете от каталога или въведете свободен артикул
                     </p>
                   </div>
@@ -597,7 +597,7 @@ export function SaleFormManager({
                         placeholder="Име на артикула / таксата..."
                         value={customItemName}
                         onChange={(e) => setCustomItemName(e.target.value)}
-                        className="h-10 rounded-xl text-xs bg-white border-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                        className="h-10 rounded-xl text-xs bg-white border-border dark:bg-zinc-900 dark:text-zinc-100"
                       />
                     </div>
                     <div className="sm:col-span-3">
@@ -609,7 +609,7 @@ export function SaleFormManager({
                           placeholder="Цена"
                           value={customItemPrice}
                           onChange={(e) => setCustomItemPrice(e.target.value)}
-                          className="h-10 rounded-xl text-xs pr-6 bg-white border-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                          className="h-10 rounded-xl text-xs pr-6 bg-white border-border dark:bg-zinc-900 dark:text-zinc-100"
                         />
                         <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-zinc-400 pointer-events-none">
                           €
@@ -642,7 +642,7 @@ export function SaleFormManager({
                     <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
                       Клиент / Получател
                     </h3>
-                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                    <p className="text-[11px] text-muted-foreground">
                       Свържете продажбата с член на клуба или регистрирайте като
                       гост
                     </p>
@@ -701,7 +701,7 @@ export function SaleFormManager({
                         placeholder="Три имена на клиента..."
                         value={clientName}
                         onChange={(e) => setClientName(e.target.value)}
-                        className="h-9.5 rounded-xl text-xs bg-white border-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                        className="h-9.5 rounded-xl text-xs bg-white border-border dark:bg-zinc-900 dark:text-zinc-100"
                       />
                     </div>
                     <div className="space-y-1.5">
@@ -712,7 +712,7 @@ export function SaleFormManager({
                         placeholder="Напр. 0888 123 456"
                         value={clientPhone}
                         onChange={(e) => setClientPhone(e.target.value)}
-                        className="h-9.5 rounded-xl text-xs bg-white border-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                        className="h-9.5 rounded-xl text-xs bg-white border-border dark:bg-zinc-900 dark:text-zinc-100"
                       />
                     </div>
                   </div>
@@ -810,7 +810,7 @@ export function SaleFormManager({
                     type="date"
                     value={saleDate}
                     onChange={(e) => setSaleDate(e.target.value)}
-                    className="h-9.5 rounded-xl text-xs bg-white border-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                    className="h-9.5 rounded-xl text-xs bg-white border-border dark:bg-zinc-900 dark:text-zinc-100"
                   />
                 </div>
               </div>
@@ -840,13 +840,13 @@ export function SaleFormManager({
               </div>
 
               <div className="space-y-2 text-xs">
-                <div className="flex justify-between text-zinc-500 dark:text-zinc-400">
+                <div className="flex justify-between text-muted-foreground">
                   <span>Общо артикули:</span>
                   <span className="font-semibold text-zinc-800 dark:text-zinc-200">
                     {cart.reduce((sum, item) => sum + item.quantity, 0)} бр.
                   </span>
                 </div>
-                <div className="flex justify-between text-zinc-500 dark:text-zinc-400">
+                <div className="flex justify-between text-muted-foreground">
                   <span>Позиции:</span>
                   <span className="font-semibold text-zinc-800 dark:text-zinc-200">
                     {cart.length}

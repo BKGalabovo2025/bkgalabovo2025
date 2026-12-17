@@ -1,4 +1,4 @@
-/* eslint-disable react/forbid-dom-props */
+﻿/* eslint-disable react/forbid-dom-props */
 "use client";
 
 import {
@@ -884,7 +884,7 @@ export function TemplateWizardDialog({
                   </button>
                 </div>
               </div>
-              <DialogDescription className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+              <DialogDescription className="mt-0.5 text-xs text-muted-foreground">
                 Започнете от празен лист с български AI промпт или
                 персонализирайте векторно адаптивно оформление.
               </DialogDescription>
@@ -1605,7 +1605,7 @@ export function TemplateWizardDialog({
                         className={`flex items-center gap-3 rounded-2xl border p-3.5 text-left transition-all ${
                           orientation === "landscape"
                             ? "border-blue-600 bg-blue-50/70 font-bold ring-2 ring-blue-600/30 dark:bg-blue-950/40"
-                            : "border-zinc-200 dark:border-zinc-800"
+                            : "border-border"
                         }`}
                       >
                         <div className="h-6 w-9 shrink-0 rounded-sm border-2 border-current" />
@@ -1626,7 +1626,7 @@ export function TemplateWizardDialog({
                         className={`flex items-center gap-3 rounded-2xl border p-3.5 text-left transition-all ${
                           orientation === "portrait"
                             ? "border-blue-600 bg-blue-50/70 font-bold ring-2 ring-blue-600/30 dark:bg-blue-950/40"
-                            : "border-zinc-200 dark:border-zinc-800"
+                            : "border-border"
                         }`}
                       >
                         <div className="h-9 w-6 shrink-0 rounded-sm border-2 border-current" />
@@ -1673,7 +1673,7 @@ export function TemplateWizardDialog({
                             className={`flex flex-col items-center gap-1 rounded-xl border p-2 text-center text-[10px] font-bold transition-all ${
                               sealStyle === "laurel" && !customSealUrl
                                 ? "border-amber-500 bg-amber-50 text-amber-900 ring-2 ring-amber-500/25 dark:bg-amber-950/40 dark:text-amber-200"
-                                : "border-zinc-200 dark:border-zinc-800"
+                                : "border-border"
                             }`}
                           >
                             <span className="text-base">🏅</span>
@@ -1689,7 +1689,7 @@ export function TemplateWizardDialog({
                             className={`flex flex-col items-center gap-1 rounded-xl border p-2 text-center text-[10px] font-bold transition-all ${
                               sealStyle === "rackets_crest" && !customSealUrl
                                 ? "border-amber-500 bg-amber-50 text-amber-900 ring-2 ring-amber-500/25 dark:bg-amber-950/40 dark:text-amber-200"
-                                : "border-zinc-200 dark:border-zinc-800"
+                                : "border-border"
                             }`}
                           >
                             <span className="text-base">🏸</span>
@@ -1705,7 +1705,7 @@ export function TemplateWizardDialog({
                             className={`flex flex-col items-center gap-1 rounded-xl border p-2 text-center text-[10px] font-bold transition-all ${
                               sealStyle === "monogram" && !customSealUrl
                                 ? "border-amber-500 bg-amber-50 text-amber-900 ring-2 ring-amber-500/25 dark:bg-amber-950/40 dark:text-amber-200"
-                                : "border-zinc-200 dark:border-zinc-800"
+                                : "border-border"
                             }`}
                           >
                             <span className="text-base">👑</span>
@@ -1719,7 +1719,7 @@ export function TemplateWizardDialog({
                               sealStyle === "custom_upload" ||
                               Boolean(customSealUrl)
                                 ? "border-blue-500 bg-blue-50 text-blue-900 ring-2 ring-blue-500/25 dark:bg-blue-950/40 dark:text-blue-200"
-                                : "border-zinc-200 dark:border-zinc-800"
+                                : "border-border"
                             }`}
                           >
                             <span className="text-base">📤</span>

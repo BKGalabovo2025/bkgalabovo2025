@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { AlertTriangle } from "lucide-react";
 import React, { useEffect } from "react";
@@ -21,7 +21,7 @@ export default function AssessmentsError({
       <div className="mb-4 rounded-full bg-red-100 p-3 text-red-600 dark:bg-red-900/50 dark:text-red-400">
         <AlertTriangle className="size-6" />
       </div>
-      <h2 className="mb-2 text-lg font-bold text-zinc-900 dark:text-zinc-100">
+      <h2 className="mb-2 text-lg font-bold text-foreground">
         Възникна грешка в модул Оценяване
       </h2>
       <p className="mb-6 max-w-md text-sm text-zinc-600 dark:text-zinc-400">

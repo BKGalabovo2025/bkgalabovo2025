@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertCircle,
@@ -83,7 +83,7 @@ export function FundamentalMapCard({
                 Карта на BWF фундаментите ({profile.ageGroup})
               </h3>
             </div>
-            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               Тествани: <strong>{testedCount}/9</strong> • Усвоени:{" "}
               <strong>{masteredCount}/9</strong>
             </p>
@@ -175,7 +175,7 @@ export function FundamentalMapCard({
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                    <span className="flex items-center gap-1.5 text-xs font-bold text-foreground">
                       <span className={cn("size-2 rounded-full", style.dot)} />
                       {ev.chapterNumber}. {ev.shortTitle}
                     </span>
@@ -201,7 +201,7 @@ export function FundamentalMapCard({
 
                   {ev.latestAssessment ? (
                     <div className="space-y-0.5">
-                      <p className="truncate text-[11px] text-zinc-500 dark:text-zinc-400">
+                      <p className="truncate text-[11px] text-muted-foreground">
                         Последно: {ev.latestAssessment.testName} (
                         {ev.latestAssessment.scoreDisplay})
                       </p>
@@ -213,7 +213,7 @@ export function FundamentalMapCard({
                     </div>
                   ) : (
                     ev.recommendedTest && (
-                      <p className="truncate text-[11px] text-zinc-500 dark:text-zinc-400">
+                      <p className="truncate text-[11px] text-muted-foreground">
                         Входен тест: {ev.recommendedTest.name}
                       </p>
                     )
@@ -223,7 +223,7 @@ export function FundamentalMapCard({
                 {/* Брояч до контролен тест (само при Усвояване/Затвърждаване) */}
                 {(ev.status === "learn" || ev.status === "consolidate") && (
                   <div className="space-y-1 pt-1">
-                    <div className="flex items-center justify-between text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">
+                    <div className="flex items-center justify-between text-[10px] font-semibold text-muted-foreground">
                       <span>До контролен тест</span>
                       <span
                         className={

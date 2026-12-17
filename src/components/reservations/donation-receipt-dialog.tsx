@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+﻿/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { format } from "date-fns";
@@ -264,7 +264,7 @@ export function DonationReceiptDialog({
               <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
                 Документ за Дарение
               </DialogTitle>
-              <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="truncate text-xs text-muted-foreground">
                 А4 формат (2 екземпляра за печат)
               </p>
             </div>

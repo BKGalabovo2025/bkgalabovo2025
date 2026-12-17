@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Download, FileText, Loader2, Printer } from "lucide-react";
 import React, { useRef, useState } from "react";
@@ -74,7 +74,7 @@ export function ShadowExportProtocolDialog({
                 <FileText className="size-5 text-blue-600 dark:text-blue-400" />
                 Официален Клубен Протокол за Печат &amp; PDF
               </DialogTitle>
-              <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400">
+              <DialogDescription className="text-xs text-muted-foreground">
                 Генерира официална бланка на БК Гълъбово с емблема, резултати и
                 подписи
               </DialogDescription>

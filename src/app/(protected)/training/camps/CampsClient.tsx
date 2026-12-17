@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   CalendarDays,
@@ -108,7 +108,7 @@ export default function CampsClient({ section = "all" }: CampsClientProps) {
       return (
         <div className="flex flex-col items-center justify-center p-12 text-center">
           <Tent className="mb-4 size-12 text-zinc-300 dark:text-zinc-700" />
-          <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+          <h3 className="text-lg font-semibold text-foreground">
             Няма намерени лагери
           </h3>
           <p className="mt-1 text-sm text-zinc-500">
@@ -140,7 +140,7 @@ export default function CampsClient({ section = "all" }: CampsClientProps) {
                   <CardTitle className="text-xl font-bold">
                     <Link
                       href={`/training/camps/${camp.id}`}
-                      className="hover:underline text-zinc-900 dark:text-zinc-100"
+                      className="hover:underline text-foreground"
                     >
                       {camp.title}
                     </Link>

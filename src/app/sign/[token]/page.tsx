@@ -34,7 +34,7 @@ export default async function SignDocumentPage({ params }: SignPageProps) {
           <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 font-bold text-xl dark:bg-rose-950/50 dark:text-rose-400">
             !
           </div>
-          <h1 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+          <h1 className="text-lg font-bold text-foreground">
             Документът не е намерен
           </h1>
           <p className="mt-2 text-xs text-zinc-600 leading-relaxed dark:text-zinc-400">

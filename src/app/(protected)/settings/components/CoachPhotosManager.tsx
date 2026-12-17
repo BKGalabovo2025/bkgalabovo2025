@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Check,
@@ -282,7 +282,7 @@ export function CoachPhotosManager({
           {/* Info & Stats */}
           <div>
             <div className="flex items-center gap-2">
-              <Label className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              <Label className="text-sm font-semibold text-foreground">
                 Снимки и галерия на треньора
               </Label>
               <Badge
@@ -292,7 +292,7 @@ export function CoachPhotosManager({
                 {photos.length} {photos.length === 1 ? "снимка" : "снимки"}
               </Badge>
             </div>
-            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               {publicCount} от {photos.length} видими в публичния сайт • Главна
               снимка е зададена
             </p>
@@ -330,7 +330,7 @@ export function CoachPhotosManager({
           <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
             <div className="flex items-center gap-2">
               <ImageIcon className="size-4.5 text-primary" />
-              <DialogTitle className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100">
+              <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
                 Фотогалерия — {coach.name}
               </DialogTitle>
             </div>
@@ -481,7 +481,7 @@ export function CoachPhotosManager({
                         <h4 className="mt-2 text-sm font-semibold text-zinc-800 dark:text-zinc-200">
                           Плъзнете няколко снимки тук или кликнете за избор
                         </h4>
-                        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                        <p className="mt-1 text-xs text-muted-foreground">
                           Поддържа маркиране на множество файлове едновременно
                           (PNG, JPG, WEBP).
                         </p>
@@ -567,7 +567,7 @@ export function CoachPhotosManager({
                       className={`group relative flex flex-col overflow-hidden rounded-2xl border bg-white p-2.5 shadow-xs transition-all dark:bg-zinc-950 ${
                         isPrimary
                           ? "border-primary ring-2 ring-primary/30"
-                          : "border-zinc-200 dark:border-zinc-800"
+                          : "border-border"
                       }`}
                     >
                       {/* Photo Thumbnail */}

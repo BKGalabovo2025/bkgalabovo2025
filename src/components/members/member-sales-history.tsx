@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Loader2, MoreHorizontal } from "lucide-react";
 import Link from "next/link";
@@ -78,7 +78,7 @@ const formatSaleDateCell = (sale: import("@/types").Sale) => {
 
     return (
       <>
-        <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+        <span className="text-sm font-medium text-foreground">
           {formattedDate}
         </span>
         <div className="mt-0.5 text-[10px] text-zinc-400">
@@ -90,7 +90,7 @@ const formatSaleDateCell = (sale: import("@/types").Sale) => {
 
   return (
     <>
-      <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+      <span className="text-sm font-medium text-foreground">
         {formattedDate}
       </span>
       <div className="mt-0.5 text-[10px] text-zinc-400">

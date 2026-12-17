@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Loader2 } from "lucide-react";
 import React, { useEffect, useState } from "react";
@@ -142,7 +142,7 @@ export function EditInquiryDialog({
             <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
               Редактиране на запитване
             </DialogTitle>
-            <DialogDescription className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+            <DialogDescription className="truncate text-xs text-muted-foreground">
               Статус, контактна информация и бележки
             </DialogDescription>
           </div>

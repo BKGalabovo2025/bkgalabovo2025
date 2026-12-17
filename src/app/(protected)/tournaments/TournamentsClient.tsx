@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -326,7 +326,7 @@ export default function TournamentsClient({
                 <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
                   Нов турнир
                 </DialogTitle>
-                <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+                <p className="truncate text-xs text-muted-foreground">
                   {prefilledMemberIds.length > 0
                     ? `Прехвърлени ${prefilledMemberIds.length} състезатели от тренировката • ${rankingParam === "false" ? "Без ранглиста" : "За ранглиста"}`
                     : "Попълнете параметрите на турнира"}
@@ -359,7 +359,7 @@ export default function TournamentsClient({
                 <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
                   Редактиране на турнир
                 </DialogTitle>
-                <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+                <p className="truncate text-xs text-muted-foreground">
                   Променете параметрите на турнира
                 </p>
               </div>
@@ -516,7 +516,7 @@ function TournamentCard({
         "group flex h-full flex-col overflow-hidden rounded-2xl border bg-white shadow-none transition-all duration-300 hover:border-primary/40 dark:bg-zinc-950",
         isHighlighted
           ? "border-primary ring-2 ring-primary/60 bg-primary/5 dark:border-primary dark:ring-primary/60"
-          : "border-zinc-200/80 dark:border-zinc-800"
+          : "border-border/80"
       )}
     >
       <div className="p-4 sm:p-5 pb-3 sm:pb-3.5">
@@ -563,7 +563,7 @@ function TournamentCard({
             <p className="text-[10px] sm:text-[11px] font-medium tracking-widest text-zinc-400 uppercase">
               Дата
             </p>
-            <div className="flex items-center text-xs sm:text-sm font-light text-zinc-900 dark:text-zinc-100">
+            <div className="flex items-center text-xs sm:text-sm font-light text-foreground">
               <Calendar
                 className="mr-2 size-3.5 text-primary/60"
                 strokeWidth={1.5}
@@ -575,7 +575,7 @@ function TournamentCard({
             <p className="text-[10px] sm:text-[11px] font-medium tracking-widest text-zinc-400 uppercase">
               Категории
             </p>
-            <div className="flex items-center text-xs sm:text-sm font-light text-zinc-900 dark:text-zinc-100">
+            <div className="flex items-center text-xs sm:text-sm font-light text-foreground">
               <Users
                 className="mr-2 size-3.5 text-primary/60"
                 strokeWidth={1.5}

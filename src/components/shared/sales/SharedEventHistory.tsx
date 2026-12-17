@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { format } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -160,7 +160,7 @@ export function SharedEventHistory({
                 >
                   <TableCell className="py-4">
                     <div className="flex flex-col">
-                      <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                      <span className="text-sm font-medium text-foreground">
                         {format(new Date(event.createdAt), "dd MMM yyyy", {
                           locale: bg,
                         })}
@@ -181,7 +181,7 @@ export function SharedEventHistory({
                     </div>
                   </TableCell>
                   <TableCell className="py-4">
-                    <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                    <span className="text-sm font-semibold text-foreground">
                       {event.serviceName}
                     </span>
                   </TableCell>
@@ -251,7 +251,7 @@ export function SharedEventHistory({
                     {getEventIcon(event.type)}
                   </div>
                   <div>
-                    <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                    <div className="text-sm font-medium text-foreground">
                       {getEventLabel(event.type)}
                     </div>
                     <div className="mt-1 text-xs text-zinc-500">

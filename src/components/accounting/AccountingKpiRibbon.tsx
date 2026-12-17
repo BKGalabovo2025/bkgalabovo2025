@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Bed, Calculator, Car, Pizza, Ticket } from "lucide-react";
 import React from "react";
@@ -46,7 +46,7 @@ export function AccountingKpiRibbon({ kpis }: { kpis: AccountingKpiData }) {
 
       <BentoCard className="flex flex-col justify-between rounded-xl border border-orange-200/70 bg-white p-2.5 shadow-none dark:border-zinc-800 dark:bg-zinc-900/80">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+          <span className="text-[11px] font-medium text-muted-foreground">
             Транспорт &amp; Гориво
           </span>
           <div className="rounded-md bg-orange-100 p-1 text-orange-700 dark:bg-orange-900/50 dark:text-orange-300">
@@ -68,7 +68,7 @@ export function AccountingKpiRibbon({ kpis }: { kpis: AccountingKpiData }) {
 
       <BentoCard className="flex flex-col justify-between rounded-xl border border-purple-200/70 bg-white p-2.5 shadow-none dark:border-zinc-800 dark:bg-zinc-900/80">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+          <span className="text-[11px] font-medium text-muted-foreground">
             Нощувки
           </span>
           <div className="rounded-md bg-purple-100 p-1 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300">
@@ -87,7 +87,7 @@ export function AccountingKpiRibbon({ kpis }: { kpis: AccountingKpiData }) {
 
       <BentoCard className="flex flex-col justify-between rounded-xl border border-emerald-200/70 bg-white p-2.5 shadow-none dark:border-zinc-800 dark:bg-zinc-900/80">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+          <span className="text-[11px] font-medium text-muted-foreground">
             Дневни &amp; Храна
           </span>
           <div className="rounded-md bg-emerald-100 p-1 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">
@@ -106,7 +106,7 @@ export function AccountingKpiRibbon({ kpis }: { kpis: AccountingKpiData }) {
 
       <BentoCard className="flex flex-col justify-between rounded-xl border border-pink-200/70 bg-white p-2.5 shadow-none dark:border-zinc-800 dark:bg-zinc-900/80">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+          <span className="text-[11px] font-medium text-muted-foreground">
             Такси турнир
           </span>
           <div className="rounded-md bg-pink-100 p-1 text-pink-700 dark:bg-pink-900/50 dark:text-pink-300">

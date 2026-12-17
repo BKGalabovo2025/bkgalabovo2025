@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   CheckCircle2,
@@ -476,7 +476,7 @@ export default function InvoicesWarehouseClient({
       <BentoCard className="p-5 rounded-2xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex items-center gap-2 mb-3">
           <Receipt className="size-4 text-indigo-600" />
-          <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+          <h2 className="text-sm font-bold text-foreground">
             Качи нов документ в склада ({selectedYear} г. — фактура или платежно
             нареждане)
           </h2>
@@ -764,7 +764,7 @@ export default function InvoicesWarehouseClient({
                         Командировка № {inv.tripOrderNumber || "—"}
                       </Badge>
                     )}
-                    <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    <span className="font-semibold text-foreground">
                       {inv.description}
                     </span>
                     {inv.supplierName &&

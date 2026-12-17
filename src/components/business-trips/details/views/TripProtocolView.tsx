@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Download, Eye, FileText, Loader2, Pencil } from "lucide-react";
 import React, { useState } from "react";
@@ -97,7 +97,7 @@ export function TripProtocolView() {
           <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
             Протокол № {protocolNum} и Решение № {decisionNum} на УС
           </h2>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="text-xs text-muted-foreground">
             Официален протокол за гласуване и одобрение на командировъчните
             разходи
           </p>
@@ -224,15 +224,13 @@ export function TripProtocolView() {
         <div className="mx-auto max-w-2xl space-y-4 text-xs">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <span className="text-zinc-500 dark:text-zinc-400">
-                Решение на УС №:
-              </span>
+              <span className="text-muted-foreground">Решение на УС №:</span>
               <p className="font-bold text-zinc-900 dark:text-white">
                 {trip.usDecision || "—"}
               </p>
             </div>
             <div>
-              <span className="text-zinc-500 dark:text-zinc-400">
+              <span className="text-muted-foreground">
                 Дата на заседанието:
               </span>
               <p className="font-bold text-zinc-900 dark:text-white">
@@ -240,7 +238,7 @@ export function TripProtocolView() {
               </p>
             </div>
             <div>
-              <span className="text-zinc-500 dark:text-zinc-400">
+              <span className="text-muted-foreground">
                 Място на провеждане:
               </span>
               <p className="font-bold text-zinc-900 dark:text-white">
@@ -248,7 +246,7 @@ export function TripProtocolView() {
               </p>
             </div>
             <div>
-              <span className="text-zinc-500 dark:text-zinc-400">
+              <span className="text-muted-foreground">
                 Присъстващи членове на УС:
               </span>
               <p className="font-bold text-zinc-900 dark:text-white">
@@ -258,7 +256,7 @@ export function TripProtocolView() {
           </div>
 
           <div className="rounded-xl border border-zinc-100 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
-            <span className="text-zinc-500 dark:text-zinc-400">
+            <span className="text-muted-foreground">
               Допълнителни решения и бележки:
             </span>
             <p className="mt-1 leading-relaxed text-zinc-800 dark:text-zinc-200">

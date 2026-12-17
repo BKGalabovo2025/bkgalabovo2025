@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertCircle,
@@ -157,7 +157,7 @@ export function SharedSaleDetails({
           <h2 className="text-xl font-bold text-zinc-900 dark:text-white">
             Продажбата не бе намерена
           </h2>
-          <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="mt-2 text-sm text-muted-foreground">
             Продажба с идентификатор{" "}
             <span className="font-mono font-semibold text-zinc-800 dark:text-zinc-200">
               #{saleId}

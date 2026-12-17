@@ -26,7 +26,7 @@ export default function FamilyError({
         <h2 className="mt-4 text-base font-bold text-zinc-900 dark:text-white">
           Възникна проблем при зареждане на семейния профил
         </h2>
-        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1 text-xs text-muted-foreground">
           {error.message || "Неуспешна връзка с базата данни."}
         </p>
 

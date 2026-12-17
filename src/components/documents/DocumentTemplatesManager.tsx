@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertCircle,
@@ -1015,11 +1015,11 @@ export function DocumentTemplatesManager() {
         <div>
           <Label
             htmlFor="template-new-checkbox-label"
-            className="text-xs font-bold text-zinc-900 dark:text-zinc-100"
+            className="text-xs font-bold text-foreground"
           >
             Чекбоксове и форми на участие в документа
           </Label>
-          <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+          <p className="text-[11px] text-muted-foreground">
             Добавете опции за избор (напр. такси) или точки за съгласие, които
             да се показват в бланката.
           </p>
@@ -1036,7 +1036,7 @@ export function DocumentTemplatesManager() {
                   <span className="size-4 rounded-xs border border-zinc-400 bg-zinc-100 flex items-center justify-center text-[10px] font-bold text-zinc-800 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
                     ☑
                   </span>
-                  <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                  <span className="font-semibold text-foreground">
                     {chk.label}
                   </span>
                 </div>
@@ -1091,7 +1091,7 @@ export function DocumentTemplatesManager() {
           >
             Текст на документа (клаузи и съдържание) *
           </Label>
-          <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+          <span className="text-[10px] text-muted-foreground">
             Използвайте маркерите по-долу за автоматично заместване
           </span>
         </div>
@@ -1134,7 +1134,7 @@ export function DocumentTemplatesManager() {
 
       {/* 5. Изисквания за подписи */}
       <div className="rounded-2xl border border-zinc-200 bg-zinc-50/70 p-4 space-y-2 dark:border-zinc-800 dark:bg-zinc-900/60">
-        <Label className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
+        <Label className="text-xs font-bold text-foreground">
           Кой подписва този документ?
         </Label>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
@@ -1289,7 +1289,7 @@ export function DocumentTemplatesManager() {
           <div className="space-y-0.5">
             <Label
               htmlFor="template-is-required-for-member"
-              className="text-xs font-bold text-zinc-900 dark:text-zinc-100 cursor-pointer"
+              className="text-xs font-bold text-foreground cursor-pointer"
             >
               Показвай в досието на състезателя
             </Label>
@@ -1314,11 +1314,11 @@ export function DocumentTemplatesManager() {
       <div className="rounded-2xl border border-dashed border-zinc-300 p-4 bg-zinc-50/50 dark:border-zinc-800 dark:bg-zinc-900/40">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="space-y-0.5">
-            <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
+            <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
               <Paperclip className="size-3.5 text-zinc-500" />
               Прикачен файл (оригинален PDF или Word образец)
             </span>
-            <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+            <p className="text-[11px] text-muted-foreground">
               Незадължително. Родителите и треньорите ще могат да изтеглят
               оригиналния файл.
             </p>
@@ -1343,7 +1343,7 @@ export function DocumentTemplatesManager() {
 
         {formData.fileName && (
           <div className="mt-3 flex items-center justify-between rounded-xl bg-white p-2.5 border border-zinc-200 text-xs dark:bg-zinc-950 dark:border-zinc-800">
-            <span className="font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+            <span className="font-semibold text-foreground truncate">
               {formData.fileName}
             </span>
             <Button
@@ -1432,7 +1432,7 @@ export function DocumentTemplatesManager() {
               : "border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
           )}
         >
-          <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+          <span className="text-xs font-medium text-muted-foreground">
             Общо шаблони
           </span>
           <p className="mt-1 text-xl font-bold text-zinc-950 dark:text-white">
@@ -1453,7 +1453,7 @@ export function DocumentTemplatesManager() {
               : "border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
           )}
         >
-          <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+          <span className="text-xs font-medium text-muted-foreground">
             Декларации
           </span>
           <p className="mt-1 text-xl font-bold text-zinc-950 dark:text-white">
@@ -1474,7 +1474,7 @@ export function DocumentTemplatesManager() {
               : "border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
           )}
         >
-          <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+          <span className="text-xs font-medium text-muted-foreground">
             Заявления / Съгласия
           </span>
           <p className="mt-1 text-xl font-bold text-zinc-950 dark:text-white">
@@ -1495,7 +1495,7 @@ export function DocumentTemplatesManager() {
               : "border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
           )}
         >
-          <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+          <span className="text-xs font-medium text-muted-foreground">
             Правилници &amp; Бележки
           </span>
           <p className="mt-1 text-xl font-bold text-zinc-950 dark:text-white">
@@ -1607,7 +1607,7 @@ export function DocumentTemplatesManager() {
                   <DialogTitle className="text-lg font-bold text-zinc-950 dark:text-white">
                     Нов образец на документ
                   </DialogTitle>
-                  <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400">
+                  <DialogDescription className="text-xs text-muted-foreground">
                     Създайте официален образец с уеднаквен стил, чекбоксове и
                     подписи.
                   </DialogDescription>
@@ -1735,7 +1735,7 @@ export function DocumentTemplatesManager() {
                   <DialogTitle className="text-lg font-bold text-zinc-950 dark:text-white">
                     Редакция на образец ({formData.title})
                   </DialogTitle>
-                  <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400">
+                  <DialogDescription className="text-xs text-muted-foreground">
                     Запазването създава нова версия v
                     {(activeTemplate?.version || 1) + 1}.
                   </DialogDescription>

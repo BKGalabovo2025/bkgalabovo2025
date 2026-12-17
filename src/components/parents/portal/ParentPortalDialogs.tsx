@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Calendar as CalendarIcon,
@@ -190,7 +190,7 @@ export function ParentPortalDialogs() {
                     "flex items-center gap-2 rounded-2xl border p-3 cursor-pointer transition-all",
                     absenceType === "single_day"
                       ? "border-blue-600 bg-blue-50/50 dark:border-blue-500 dark:bg-blue-950/40"
-                      : "border-zinc-200 dark:border-zinc-800"
+                      : "border-border"
                   )}
                   onClick={() => setAbsenceType("single_day")}
                 >
@@ -207,7 +207,7 @@ export function ParentPortalDialogs() {
                     "flex items-center gap-2 rounded-2xl border p-3 cursor-pointer transition-all",
                     absenceType === "period"
                       ? "border-blue-600 bg-blue-50/50 dark:border-blue-500 dark:bg-blue-950/40"
-                      : "border-zinc-200 dark:border-zinc-800"
+                      : "border-border"
                   )}
                   onClick={() => setAbsenceType("period")}
                 >
@@ -684,7 +684,7 @@ export function ParentPortalDialogs() {
                   size="sm"
                   disabled={isExportingPdf}
                   onClick={handleDownloadDocPdf}
-                  className="rounded-xl border-zinc-200 dark:border-zinc-800 text-xs font-semibold shadow-2xs"
+                  className="rounded-xl border-border text-xs font-semibold shadow-2xs"
                 >
                   {isExportingPdf ? (
                     <Loader2 size={13} className="mr-1.5 animate-spin" />
@@ -698,7 +698,7 @@ export function ParentPortalDialogs() {
                   variant="outline"
                   size="sm"
                   onClick={() => window.print()}
-                  className="rounded-xl border-zinc-200 dark:border-zinc-800 text-xs font-semibold shadow-2xs"
+                  className="rounded-xl border-border text-xs font-semibold shadow-2xs"
                 >
                   <Printer size={13} className="mr-1.5" />
                   Печат
@@ -878,7 +878,7 @@ export function ParentPortalDialogs() {
               <DialogTitle className="text-lg font-bold text-zinc-900 dark:text-white">
                 Добре дошли в Родителския портал!
               </DialogTitle>
-              <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+              <DialogDescription className="text-xs text-muted-foreground leading-relaxed">
                 Специално създаден за родителите на СНЦ „Бадминтон клуб
                 Гълъбово“, за да следите тренировъчния процес лесно и прозрачно:
               </DialogDescription>
@@ -891,7 +891,7 @@ export function ParentPortalDialogs() {
                   <p className="font-semibold text-zinc-900 dark:text-white">
                     Присъствия в реално време
                   </p>
-                  <p className="text-zinc-500 dark:text-zinc-400 text-[11px]">
+                  <p className="text-muted-foreground text-[11px]">
                     Виждате всяка посетена или пропусната тренировка по месеци.
                   </p>
                 </div>
@@ -903,7 +903,7 @@ export function ParentPortalDialogs() {
                   <p className="font-semibold text-zinc-900 dark:text-white">
                     Уведомяване при отсъствие от тренировка
                   </p>
-                  <p className="text-zinc-500 dark:text-zinc-400 text-[11px]">
+                  <p className="text-muted-foreground text-[11px]">
                     С 1 клик информирате треньора предварително за ден или
                     период.
                   </p>
@@ -916,7 +916,7 @@ export function ParentPortalDialogs() {
                   <p className="font-semibold text-zinc-900 dark:text-white">
                     Моливче ✏️ за корекция на данни
                   </p>
-                  <p className="text-zinc-500 dark:text-zinc-400 text-[11px]">
+                  <p className="text-muted-foreground text-[11px]">
                     Ако откриете неточност, я коригирате незабавно без излишни
                     обаждания.
                   </p>

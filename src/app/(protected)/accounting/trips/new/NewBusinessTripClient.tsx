@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { format, parseISO } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -244,7 +244,7 @@ export function NewBusinessTripClient() {
                   )}
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                  <div className="text-xs font-bold text-foreground">
                     {item.title}
                   </div>
                   <div className="text-[11px] text-muted-foreground">

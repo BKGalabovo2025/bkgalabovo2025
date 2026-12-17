@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Award,
@@ -563,7 +563,7 @@ export default function RankingsClient({
                               "bg-indigo-50/40 ring-2 ring-indigo-500/40 dark:bg-indigo-950/20"
                           )}
                         >
-                          <TableCell className="text-center text-xl font-light text-zinc-900 dark:text-zinc-100">
+                          <TableCell className="text-center text-xl font-light text-foreground">
                             {getMedalEmoji(entry.position)}
                           </TableCell>
                           <TableCell>
@@ -684,7 +684,7 @@ export default function RankingsClient({
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 shrink-0 text-center text-2xl font-light text-zinc-900 dark:text-zinc-100">
+                          <div className="w-8 shrink-0 text-center text-2xl font-light text-foreground">
                             {getMedalEmoji(entry.position)}
                           </div>
                           <div>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -333,7 +333,7 @@ export function TripExpenseDialog({
               <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
                 {expenseToEdit ? "Редактиране на разход" : "Добавяне на разход"}
               </DialogTitle>
-              <DialogDescription className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+              <DialogDescription className="truncate text-xs text-muted-foreground">
                 {expenseToEdit
                   ? "Променете данните за разхода по-долу."
                   : "Детайли за направен разход по време на командировката"}
@@ -666,7 +666,7 @@ export function TripExpenseDialog({
                     return (
                       <FormItem className="col-span-1 sm:col-span-2">
                         <div className="flex items-center justify-between">
-                          <FormLabel className="flex items-center gap-1.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                          <FormLabel className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
                             <span>Прикачен документ / касова бележка</span>
                             <span className="text-[10px] font-normal text-zinc-500">
                               (опционално)

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertCircle,
@@ -134,7 +134,7 @@ export function TripSignerClient({ initialData }: TripSignerClientProps) {
         {/* Content Box */}
         <div className="p-5 sm:p-7 space-y-6">
           {/* Trip Meta details */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-zinc-50 rounded-2xl p-4 border border-zinc-200/80 dark:border-zinc-800 dark:bg-zinc-950/60">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-zinc-50 rounded-2xl p-4 border border-border/80 dark:bg-zinc-950/60">
             <div className="flex items-center gap-2.5 text-zinc-700 dark:text-zinc-300">
               <User className="size-4 text-blue-600 shrink-0 dark:text-blue-400" />
               <div>
@@ -237,10 +237,10 @@ export function TripSignerClient({ initialData }: TripSignerClientProps) {
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                  <h3 className="text-sm font-bold text-foreground">
                     Положете вашия подпис
                   </h3>
-                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  <p className="text-[11px] text-muted-foreground">
                     Използвайте пръст или писалка върху екрана
                   </p>
                 </div>

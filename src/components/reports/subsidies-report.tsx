@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertTriangle,
@@ -502,10 +502,10 @@ export default function SubsidiesReport({
               <Landmark className="size-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+              <h2 className="text-base font-bold text-foreground">
                 Конструктор за отчет на субсидия
               </h2>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs text-muted-foreground">
                 Въведете получената субсидия и външните разходи (наем, МТО,
                 заплати), а системата ще ви помогне да комбинирате командировки
                 до 0.00 €.
@@ -872,7 +872,7 @@ export default function SubsidiesReport({
       <BentoCard className="p-5 rounded-2xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+            <h3 className="text-sm font-bold text-foreground">
               1. Разходи и фактури по субсидията (Наем, МТО, Заплати и др.)
             </h3>
             <p className="mt-0.5 text-xs text-zinc-500">
@@ -1228,7 +1228,7 @@ export default function SubsidiesReport({
                     {item.subsidyPoint ||
                       SUBSIDY_CATEGORY_LABELS[item.category]}
                   </Badge>
-                  <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                  <span className="font-semibold text-foreground">
                     {item.description}
                   </span>
                   {item.documentNumber && (
@@ -1239,7 +1239,7 @@ export default function SubsidiesReport({
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-zinc-900 dark:text-zinc-100 mr-1">
+                  <span className="font-bold text-foreground mr-1">
                     {Number(item.amountEUR).toFixed(2)} €
                   </span>
                   {item.attachmentUrl && (
@@ -1284,7 +1284,7 @@ export default function SubsidiesReport({
       <BentoCard className="p-5 rounded-2xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+            <h3 className="text-sm font-bold text-foreground">
               2. Комбиниране на командировки (Цел:{" "}
               {totals.remainingForTrips.toFixed(2)} €)
             </h3>
@@ -1402,9 +1402,9 @@ export default function SubsidiesReport({
                 {totals.tripsSum.toFixed(2)} €
               </strong>
             </span>
-            <span className="text-zinc-500 dark:text-zinc-400">
+            <span className="text-muted-foreground">
               Цел:{" "}
-              <strong className="tabular-nums text-zinc-900 dark:text-zinc-100">
+              <strong className="tabular-nums text-foreground">
                 {totals.remainingForTrips.toFixed(2)} €
               </strong>
             </span>
@@ -1511,7 +1511,7 @@ export default function SubsidiesReport({
                         <Badge variant="outline" className="text-[10px]">
                           № {trip.orderNumber}
                         </Badge>
-                        <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                        <span className="font-semibold text-foreground">
                           {trip.title}
                         </span>
                         {usedInOther && (
@@ -1887,7 +1887,7 @@ export default function SubsidiesReport({
                         <Badge variant="outline" className="text-[10px]">
                           {INVOICE_CATEGORY_LABELS[inv.category]}
                         </Badge>
-                        <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                        <span className="font-semibold text-foreground">
                           {inv.description}
                         </span>
                       </div>

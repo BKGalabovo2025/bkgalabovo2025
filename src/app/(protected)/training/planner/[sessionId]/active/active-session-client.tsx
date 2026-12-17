@@ -641,7 +641,7 @@ export default function ActiveSessionClient({ sessionId }: Props) {
         <Button
           variant="ghost"
           onClick={() => router.push("/training/planner")}
-          className="text-zinc-500 dark:text-zinc-400"
+          className="text-muted-foreground"
         >
           <ArrowLeft className="mr-2 size-4" />
           Назад
@@ -650,7 +650,7 @@ export default function ActiveSessionClient({ sessionId }: Props) {
           <h1 className="text-xl font-bold text-zinc-900 dark:text-white">
             {session.title}
           </h1>
-          <div className="text-sm text-zinc-500 dark:text-zinc-400">
+          <div className="text-sm text-muted-foreground">
             {session.targetGroups?.join(", ") || session.ageGroup} |{" "}
             {session.location === "court"
               ? "В зала"

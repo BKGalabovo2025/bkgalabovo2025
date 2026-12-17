@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertTriangle,
@@ -388,7 +388,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
               <h1 className="text-xl font-bold tracking-tight text-zinc-900 sm:text-2xl dark:text-zinc-100">
                 Официален годишен отчет за дейността
               </h1>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs text-muted-foreground">
                 100% реални данни от базата, турнирите, командировките и
                 качените протоколи
               </p>
@@ -400,7 +400,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900">
             <Calendar className="text-zinc-400 size-4" />
-            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+            <span className="text-xs font-medium text-muted-foreground">
               Година:
             </span>
             <Select
@@ -483,7 +483,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
       <BentoCard className="p-4 rounded-xl border border-zinc-200/80 bg-zinc-50/50 dark:border-zinc-800 dark:bg-zinc-900/50">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>
-            <Label className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <Label className="text-[11px] font-medium text-muted-foreground">
               Треньор (Изготвил отчета):
             </Label>
             <Input
@@ -493,7 +493,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
             />
           </div>
           <div>
-            <Label className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <Label className="text-[11px] font-medium text-muted-foreground">
               Длъжност:
             </Label>
             <Input
@@ -503,7 +503,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
             />
           </div>
           <div>
-            <Label className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <Label className="text-[11px] font-medium text-muted-foreground">
               Спортен клуб / Организация:
             </Label>
             <Input
@@ -523,14 +523,14 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         <BentoCard className="p-4 rounded-xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <span className="text-[11px] font-medium text-muted-foreground">
               Проведени тренировки
             </span>
             <div className="flex items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-400 size-7">
               <Dumbbell className="size-3.5" />
             </div>
           </div>
-          <div className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          <div className="mt-2 text-2xl font-bold tracking-tight text-foreground">
             {report.trainings.totalCount}
           </div>
           <p className="mt-0.5 text-[10px] text-zinc-400">
@@ -540,14 +540,14 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
 
         <BentoCard className="p-4 rounded-xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <span className="text-[11px] font-medium text-muted-foreground">
               Командировки & Турнири
             </span>
             <div className="flex items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400 size-7">
               <Flame className="size-3.5" />
             </div>
           </div>
-          <div className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          <div className="mt-2 text-2xl font-bold tracking-tight text-foreground">
             {report.competitions.tripsCount}
           </div>
           <p className="mt-0.5 text-[10px] text-zinc-400">
@@ -558,14 +558,14 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
 
         <BentoCard className="p-4 rounded-xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <span className="text-[11px] font-medium text-muted-foreground">
               Организирани турнири
             </span>
             <div className="flex items-center justify-center rounded-lg bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400 size-7">
               <Medal className="size-3.5" />
             </div>
           </div>
-          <div className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          <div className="mt-2 text-2xl font-bold tracking-tight text-foreground">
             {report.organizedTournaments.list.length}
           </div>
           <p className="mt-0.5 text-[10px] text-zinc-400">
@@ -575,14 +575,14 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
 
         <BentoCard className="p-4 rounded-xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <span className="text-[11px] font-medium text-muted-foreground">
               Спортен лагер
             </span>
             <div className="flex items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-400 size-7">
               <Tent className="size-3.5" />
             </div>
           </div>
-          <div className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          <div className="mt-2 text-2xl font-bold tracking-tight text-foreground">
             {report.sportsCamp.sessionsCount > 0 ? "1" : "0"}
           </div>
           <p className="mt-0.5 text-[10px] text-zinc-400">
@@ -594,7 +594,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
 
         <BentoCard className="col-span-2 sm:col-span-1 p-4 rounded-xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <span className="text-[11px] font-medium text-muted-foreground">
               Спечелени медали
             </span>
             <div className="flex items-center justify-center rounded-lg bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:text-amber-400 size-7">
@@ -620,10 +620,10 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
               <Dumbbell className="size-4" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              <h2 className="text-sm font-bold text-foreground">
                 1. и 2. Организиране и провеждане на тренировки и състезания
               </h2>
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              <p className="text-[11px] text-muted-foreground">
                 График по месеци и обща статистика на тренировъчната дейност
               </p>
             </div>
@@ -697,10 +697,10 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
               <Medal className="size-4" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              <h2 className="text-sm font-bold text-foreground">
                 3. Организиране и провеждане на състезания
               </h2>
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              <p className="text-[11px] text-muted-foreground">
                 Турнири, домакинствани от „БК Гълъбово“ в спортна зала
                 „Енергетик“
               </p>
@@ -755,10 +755,10 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
                     {tour.month}
                   </Badge>
                   <div>
-                    <h4 className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                    <h4 className="text-xs font-semibold text-foreground">
                       {tour.title}
                     </h4>
-                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                    <p className="text-[11px] text-muted-foreground">
                       Място: {tour.location} · Дата: {tour.dateRange} ·
                       Възрастови групи: {tour.ageGroups}
                     </p>
@@ -785,10 +785,10 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
               <Tent className="size-4" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              <h2 className="text-sm font-bold text-foreground">
                 4. Организиране и провеждане на летен спортен лагер
               </h2>
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              <p className="text-[11px] text-muted-foreground">
                 Подготовка на състезателите в ММЦ Приморско
               </p>
             </div>
@@ -886,10 +886,10 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
               <Globe className="size-4" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              <h2 className="text-sm font-bold text-foreground">
                 5. Организиране и провеждане на демонстрации и събития
               </h2>
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              <p className="text-[11px] text-muted-foreground">
                 Популяризиране на бадминтона в училища, детски градини и
                 обществени инициативи
               </p>
@@ -930,10 +930,10 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
                 className="rounded-xl border border-zinc-200/70 bg-zinc-50/50 p-3 dark:border-zinc-800 dark:bg-zinc-950/40"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                  <h4 className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                  <h4 className="text-xs font-semibold text-foreground">
                     {demo.title}
                   </h4>
-                  <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  <span className="text-[11px] text-muted-foreground">
                     Дата: {demo.date} · Място: {demo.partner}
                   </span>
                 </div>
@@ -965,11 +965,11 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
               <Trophy className="size-4" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              <h2 className="text-sm font-bold text-foreground">
                 6. Анализ на резултатите (Спечелени медали и статус на
                 класиранията)
               </h2>
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              <p className="text-[11px] text-muted-foreground">
                 Автоматично сканиране на съдийските протоколи и извличане
                 единствено на състезателите на „БК Гълъбово“
               </p>
@@ -995,7 +995,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
               <span className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider">
                 Зонални първенства
               </span>
-              <div className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
+              <div className="text-xl font-bold text-foreground">
                 {report.medalsAnalysis.zonalCount} медала
               </div>
             </div>
@@ -1007,7 +1007,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
               <span className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider">
                 Държавни (ДЛШ, ДОП, Зони)
               </span>
-              <div className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
+              <div className="text-xl font-bold text-foreground">
                 {report.medalsAnalysis.stateCount +
                   report.medalsAnalysis.zonalCount}{" "}
                 медала
@@ -1021,7 +1021,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
               <span className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider">
                 Национални турнири
               </span>
-              <div className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
+              <div className="text-xl font-bold text-foreground">
                 {report.medalsAnalysis.nationalCount} медала
               </div>
             </div>
@@ -1033,7 +1033,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
               <span className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider">
                 Международни турнири
               </span>
-              <div className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
+              <div className="text-xl font-bold text-foreground">
                 {report.medalsAnalysis.internationalCount} медала
               </div>
             </div>
@@ -1044,7 +1044,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
         {/* 6A. Списък с всички официални състезателни командировки и техния статус на класиране */}
         <div className="mt-5 space-y-2.5">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+            <h4 className="text-xs font-semibold text-foreground">
               Официални състезания за {selectedYear} г. и статус на качените
               класирания ({report.competitions.tripsList?.length || 0}):
             </h4>
@@ -1083,7 +1083,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
                           {t.title}
                         </Link>
                       ) : (
-                        <span className="font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+                        <span className="font-semibold text-foreground truncate">
                           {t.title}
                         </span>
                       )}
@@ -1108,7 +1108,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
                           : "Командировка"}
                       </Badge>
                     </div>
-                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                    <p className="text-[11px] text-muted-foreground">
                       {t.startDate && t.startDate !== "—"
                         ? `${t.startDate.split("T")[0]} · `
                         : ""}
@@ -1171,7 +1171,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
         {/* 6B. Списък с автоматично извлечените медалисти от съдийските протоколи */}
         <div className="mt-5 space-y-2">
           <div className="flex items-center justify-between">
-            <Label className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+            <Label className="text-xs font-semibold text-foreground">
               Автоматично извлечени медалисти за „БК Гълъбово“ (
               {report.medalsAnalysis.medalsList.length}):
             </Label>
@@ -1190,11 +1190,11 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
                     </span>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="font-bold text-zinc-900 dark:text-zinc-100">
+                        <span className="font-bold text-foreground">
                           {m.athleteName}
                         </span>
                         {m.partnerName && (
-                          <span className="text-zinc-500 dark:text-zinc-400">
+                          <span className="text-muted-foreground">
                             / {m.partnerName}
                           </span>
                         )}
@@ -1212,7 +1212,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
                           {m.ageGroup}
                         </Badge>
                       </div>
-                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                      <p className="text-[11px] text-muted-foreground flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                         <span>
                           Състезание:{" "}
                           {m.tripId ? (
@@ -1275,7 +1275,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
 
         {/* 6C. Форма за бързо добавяне / корекция на медал */}
         <div className="mt-4 rounded-xl border border-dashed border-zinc-300 bg-zinc-50/50 p-3.5 dark:border-zinc-800 dark:bg-zinc-950/30">
-          <h4 className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+          <h4 className="text-xs font-semibold text-foreground">
             + Ръчно добавяне / корекция на медалист от първенство:
           </h4>
           <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-5">

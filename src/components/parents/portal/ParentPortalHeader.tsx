@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Cake, Check, KeyRound, Link2, LogOut, Users } from "lucide-react";
 import Image from "next/image";
@@ -63,7 +63,7 @@ export function ParentPortalHeader() {
               size="sm"
               onClick={() => handleCopyPortalLink()}
               className={cn(
-                "h-9 gap-1.5 rounded-xl border-zinc-200 dark:border-zinc-800 text-xs font-semibold shadow-2xs transition-all",
+                "h-9 gap-1.5 rounded-xl border-border text-xs font-semibold shadow-2xs transition-all",
                 copiedLink
                   ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:border-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-300"
                   : "bg-white text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"

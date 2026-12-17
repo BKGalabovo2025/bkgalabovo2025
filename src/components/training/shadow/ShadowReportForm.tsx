@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Award,
@@ -315,7 +315,7 @@ export function ShadowReportForm({
                   >
                     {rpeScore}/10
                   </span>
-                  <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+                  <span className="text-xs font-semibold text-muted-foreground">
                     {rpeLabels[rpeScore]}
                   </span>
                 </div>

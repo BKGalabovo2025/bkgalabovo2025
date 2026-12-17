@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable react/forbid-dom-props */
 
@@ -1704,7 +1704,7 @@ export default function AccountingClient({
                 </Button>
               </div>
             ) : (
-              <div className="py-8 text-center text-xs text-zinc-500 dark:text-zinc-400">
+              <div className="py-8 text-center text-xs text-muted-foreground">
                 Няма намерени записи за този период.
               </div>
             )
@@ -1764,7 +1764,7 @@ export default function AccountingClient({
                 <TableRow>
                   <TableCell
                     colSpan={8}
-                    className="py-10 text-center text-xs text-zinc-500 dark:text-zinc-400"
+                    className="py-10 text-center text-xs text-muted-foreground"
                   >
                     {onlyIncomplete && baseFilteredTrips.length > 0 ? (
                       <div className="flex flex-col items-center justify-center gap-2">
@@ -2669,10 +2669,10 @@ export default function AccountingClient({
                   className="flex items-center justify-between gap-2 rounded-lg border border-zinc-200/80 bg-zinc-50/70 px-3 py-2 text-xs dark:border-zinc-800 dark:bg-zinc-900/50"
                 >
                   <div className="min-w-0 flex-1">
-                    <div className="truncate font-semibold text-zinc-900 dark:text-zinc-100">
+                    <div className="truncate font-semibold text-foreground">
                       {trip.title}
                     </div>
-                    <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                    <div className="text-[11px] text-muted-foreground">
                       📅 {formatDateShort(trip.startDate)} · {year} г.
                     </div>
                   </div>

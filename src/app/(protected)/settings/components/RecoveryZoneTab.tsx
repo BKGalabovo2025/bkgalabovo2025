@@ -1,4 +1,4 @@
-import {
+﻿import {
   Activity,
   CheckCircle2,
   Clock,
@@ -20,7 +20,7 @@ import { useSettingsStore } from "@/store/use-settings-store";
 import { DEFAULT_RECOVERY_ATTACHMENTS } from "@/types/site.types";
 
 const inputClassRz =
-  "h-11 rounded-xl border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50 text-sm font-light shadow-none focus-visible:ring-[#00f2fe]";
+  "h-11 rounded-xl border-border/80 bg-zinc-50/50 dark:bg-zinc-900/50 text-sm font-light shadow-none focus-visible:ring-[#00f2fe]";
 const labelClass =
   "text-[11px] font-medium uppercase tracking-widest text-zinc-400";
 

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertCircle,
@@ -258,7 +258,7 @@ export function DocumentSignerClient({
                   <span className="text-zinc-600 dark:text-zinc-400">
                     Документ:
                   </span>
-                  <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                  <span className="font-semibold text-foreground">
                     {data.documentTitle}
                   </span>
                 </div>
@@ -266,7 +266,7 @@ export function DocumentSignerClient({
                   <span className="text-zinc-600 dark:text-zinc-400">
                     Състезател / Член:
                   </span>
-                  <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                  <span className="font-semibold text-foreground">
                     {data.memberName}
                   </span>
                 </div>
@@ -275,7 +275,7 @@ export function DocumentSignerClient({
                     <span className="text-zinc-600 dark:text-zinc-400">
                       Подписано от:
                     </span>
-                    <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    <span className="font-semibold text-foreground">
                       {data.parentData.parentName}
                     </span>
                   </div>
@@ -285,7 +285,7 @@ export function DocumentSignerClient({
                     <span className="text-zinc-600 dark:text-zinc-400">
                       Дата и час:
                     </span>
-                    <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    <span className="font-semibold text-foreground">
                       {signedDateStr} ч.
                     </span>
                   </div>
@@ -346,7 +346,7 @@ export function DocumentSignerClient({
           <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-amber-100 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400">
             <Clock className="size-7" />
           </div>
-          <h1 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+          <h1 className="text-lg font-bold text-foreground">
             Срокът на линка е изтекъл
           </h1>
           <p className="mt-2 text-xs text-zinc-600 leading-relaxed dark:text-zinc-400">
@@ -370,7 +370,7 @@ export function DocumentSignerClient({
           <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-950/50 dark:text-rose-400">
             <AlertCircle className="size-7" />
           </div>
-          <h1 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+          <h1 className="text-lg font-bold text-foreground">
             Линкът е анулиран
           </h1>
           <p className="mt-2 text-xs text-zinc-600 leading-relaxed dark:text-zinc-400">
@@ -408,7 +408,7 @@ export function DocumentSignerClient({
           </div>
 
           <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-zinc-100 pt-3 text-xs text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
-            <div className="flex items-center gap-1.5 font-medium text-zinc-900 dark:text-zinc-100">
+            <div className="flex items-center gap-1.5 font-medium text-foreground">
               <User className="size-3.5 text-zinc-400" />
               <span>Състезател:</span>
               <span className="underline decoration-zinc-300 underline-offset-2 dark:decoration-zinc-700">
@@ -433,7 +433,7 @@ export function DocumentSignerClient({
           <div className="rounded-3xl border border-zinc-200 bg-white p-5 sm:p-7 shadow-sm space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-foreground">
                   1. Данни за родител / настойник
                 </h2>
                 {(parentName || parentPhone) && (
@@ -454,7 +454,7 @@ export function DocumentSignerClient({
               <div className="space-y-1.5 sm:col-span-2">
                 <Label
                   htmlFor="parentName"
-                  className="text-xs font-semibold text-zinc-900 dark:text-zinc-100"
+                  className="text-xs font-semibold text-foreground"
                 >
                   Трите имена на родителя / настойника *
                 </Label>
@@ -471,7 +471,7 @@ export function DocumentSignerClient({
               <div className="space-y-1.5">
                 <Label
                   htmlFor="parentPhone"
-                  className="text-xs font-semibold text-zinc-900 dark:text-zinc-100"
+                  className="text-xs font-semibold text-foreground"
                 >
                   Телефон за връзка *
                 </Label>
@@ -489,7 +489,7 @@ export function DocumentSignerClient({
               <div className="space-y-1.5">
                 <Label
                   htmlFor="parentEmail"
-                  className="text-xs font-semibold text-zinc-900 dark:text-zinc-100"
+                  className="text-xs font-semibold text-foreground"
                 >
                   Имейл адрес (по избор)
                 </Label>
@@ -506,7 +506,7 @@ export function DocumentSignerClient({
               <div className="space-y-1.5 sm:col-span-2">
                 <Label
                   htmlFor="parentAddress"
-                  className="text-xs font-semibold text-zinc-900 dark:text-zinc-100"
+                  className="text-xs font-semibold text-foreground"
                 >
                   Адрес по местоживеене (по избор)
                 </Label>
@@ -523,7 +523,7 @@ export function DocumentSignerClient({
               <div className="space-y-1.5">
                 <Label
                   htmlFor="secondParentName"
-                  className="text-xs font-semibold text-zinc-900 dark:text-zinc-100"
+                  className="text-xs font-semibold text-foreground"
                 >
                   Втори родител (по избор)
                 </Label>
@@ -539,7 +539,7 @@ export function DocumentSignerClient({
               <div className="space-y-1.5">
                 <Label
                   htmlFor="secondParentPhone"
-                  className="text-xs font-semibold text-zinc-900 dark:text-zinc-100"
+                  className="text-xs font-semibold text-foreground"
                 >
                   Телефон на втори родител
                 </Label>
@@ -558,7 +558,7 @@ export function DocumentSignerClient({
             {data.documentType === "membershipApplication" && (
               <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                  <span className="text-xs font-semibold text-foreground">
                     Избор на форма на участие / абонамент
                   </span>
                   <span className="text-[10.5pt] font-semibold text-emerald-700 dark:text-emerald-400">
@@ -623,7 +623,7 @@ export function DocumentSignerClient({
 
           {/* Section 2: Declarations and Consents */}
           <div className="rounded-3xl border border-zinc-200 bg-white p-5 sm:p-7 shadow-sm space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-foreground">
               2. Задължителни съгласия
             </h2>
 
@@ -661,7 +661,7 @@ export function DocumentSignerClient({
           <div className="rounded-3xl border border-zinc-200 bg-white p-5 sm:p-7 shadow-sm space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-foreground">
                   3. Електронен подпис на родител / настойник 1 *
                 </h2>
                 <p className="text-xs text-zinc-500 mt-0.5 dark:text-zinc-400">
@@ -700,7 +700,7 @@ export function DocumentSignerClient({
           <div className="rounded-3xl border border-zinc-200 bg-white p-5 sm:p-7 shadow-sm space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-foreground">
                   4. Електронен подпис на състезател / член
                 </h2>
                 <p className="text-xs text-zinc-500 mt-0.5 dark:text-zinc-400">
@@ -740,7 +740,7 @@ export function DocumentSignerClient({
             <div className="rounded-3xl border border-zinc-200 bg-white p-5 sm:p-7 shadow-sm space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-foreground">
                     5. Електронен подпис на втори родител ({secondParentName})
                   </h2>
                   <p className="text-xs text-zinc-500 mt-0.5 dark:text-zinc-400">
@@ -780,7 +780,7 @@ export function DocumentSignerClient({
           <div className="rounded-3xl border border-zinc-200 bg-white p-5 sm:p-7 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
             <div className="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
-                <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-foreground">
                   {secondParentName.trim() ? "6." : "5."} Финален преглед на
                   официалния документ
                 </h2>

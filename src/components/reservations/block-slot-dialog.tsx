@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, ShieldAlert } from "lucide-react";
@@ -173,7 +173,7 @@ export const BlockSlotDialog: React.FC<BlockSlotDialogProps> = ({
                   ? "Редактиране на блокиран период"
                   : "Блокиране на часове"}
               </DialogTitle>
-              <DialogDescription className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+              <DialogDescription className="truncate text-xs text-muted-foreground">
                 {isEditMode
                   ? "Променете данните и натиснете 'Запази промените'."
                   : "Изберете период и кортове, които да бъдат блокирани."}

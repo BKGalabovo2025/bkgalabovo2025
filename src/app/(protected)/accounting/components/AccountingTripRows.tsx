@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { ChevronDown, SlidersHorizontal } from "lucide-react";
 import Link from "next/link";
@@ -195,7 +195,7 @@ export function TripMobileCard({
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
-            <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
+            <span className="text-[11px] font-semibold text-muted-foreground">
               📅 {formatDateShort(trip.startDate)}
             </span>
             <Badge
@@ -206,7 +206,7 @@ export function TripMobileCard({
             </Badge>
           </div>
           <h4
-            className="truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100"
+            className="truncate text-sm font-semibold text-foreground"
             title={trip.title}
           >
             <Link
@@ -219,7 +219,7 @@ export function TripMobileCard({
           <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
             {trip.destination && (
               <p
-                className="truncate text-xs text-zinc-500 dark:text-zinc-400"
+                className="truncate text-xs text-muted-foreground"
                 title={trip.destination}
               >
                 📍 {trip.destination}

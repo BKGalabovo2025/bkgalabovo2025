@@ -139,8 +139,8 @@ const InternalRulesPage = () => {
           <div className="flex flex-wrap items-center gap-2">
             {/* Interactive Date Picker */}
             <div className="flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs dark:border-zinc-700 dark:bg-zinc-800">
-              <Calendar className="size-3.5 text-zinc-500 dark:text-zinc-400" />
-              <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+              <Calendar className="size-3.5 text-muted-foreground" />
+              <span className="text-[11px] font-medium text-muted-foreground">
                 Дата:
               </span>
               <input
@@ -168,7 +168,7 @@ const InternalRulesPage = () => {
               {existingSignatureUrl ? "Подписан" : "Подпиши"}
             </Button>
 
-            <span className="hidden text-xs text-zinc-500 dark:text-zinc-400 sm:inline">
+            <span className="hidden text-xs text-muted-foreground sm:inline">
               (2 стр. А4)
             </span>
             <Button

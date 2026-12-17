@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   CheckCircle2,
@@ -137,7 +137,7 @@ export function ExerciseDetailModal({
                     <span className="block text-[10px] text-zinc-500 uppercase">
                       Серии
                     </span>
-                    <strong className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                    <strong className="text-sm font-bold text-foreground">
                       {workoutContext.sets}
                     </strong>
                   </div>
@@ -147,7 +147,7 @@ export function ExerciseDetailModal({
                     <span className="block text-[10px] text-zinc-500 uppercase">
                       Повторения / Време
                     </span>
-                    <strong className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                    <strong className="text-sm font-bold text-foreground">
                       {workoutContext.repsOrDuration}
                     </strong>
                   </div>
@@ -157,7 +157,7 @@ export function ExerciseDetailModal({
                     <span className="block text-[10px] text-zinc-500 uppercase">
                       Почивка
                     </span>
-                    <strong className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                    <strong className="text-sm font-bold text-foreground">
                       {workoutContext.restSec} сек
                     </strong>
                   </div>
@@ -175,7 +175,7 @@ export function ExerciseDetailModal({
           {/* Description */}
           {exercise.description && (
             <div className="rounded-2xl border border-zinc-200 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-900/50">
-              <h4 className="mb-1.5 flex items-center gap-1.5 font-bold text-zinc-900 dark:text-zinc-100">
+              <h4 className="mb-1.5 flex items-center gap-1.5 font-bold text-foreground">
                 <Info size={14} className="text-zinc-500" />
                 Описание на упражнението:
               </h4>
@@ -213,7 +213,7 @@ export function ExerciseDetailModal({
           {exercise.targetKineticChain &&
             exercise.targetKineticChain.length > 0 && (
               <div className="rounded-2xl border border-zinc-200 p-3.5 dark:border-zinc-800">
-                <div className="flex items-center gap-1.5 font-bold text-zinc-900 dark:text-zinc-100">
+                <div className="flex items-center gap-1.5 font-bold text-foreground">
                   <Dumbbell size={14} className="text-indigo-600" />
                   <span>Целева кинетична верига & Мускулни групи:</span>
                 </div>

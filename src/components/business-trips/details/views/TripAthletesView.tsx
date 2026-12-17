@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Check,
@@ -156,7 +156,7 @@ export function TripAthletesView() {
           <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
             Участващи състезатели и подписи ({signedCount}/{athleteIds.length})
           </h2>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="text-xs text-muted-foreground">
             Списък на картотекираните състезатели и статус на електронните им
             подписи за пътуването
           </p>
@@ -239,7 +239,7 @@ export function TripAthletesView() {
                   Ръководител & Състезател
                 </span>
               </div>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs text-muted-foreground">
                 Вписана като състезател в официалната клубна делегация •
                 Единично финансово начисление (без дублиране)
               </p>
@@ -304,7 +304,7 @@ export function TripAthletesView() {
                       #
                     </Link>
                   </div>
-                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  <p className="text-[11px] text-muted-foreground">
                     {member?.ageGroup
                       ? `Възраст: ${member.ageGroup}`
                       : "Състезател"}

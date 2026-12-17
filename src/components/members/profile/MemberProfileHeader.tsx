@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { ArrowLeft, Check, Link2, Pencil, Sparkles } from "lucide-react";
 import Link from "next/link";
@@ -24,7 +24,7 @@ function getFinancialStatusColor(
   hasLastPayment: boolean
 ): string {
   if (isOverdue) return "text-rose-600 dark:text-rose-400";
-  if (!hasLastPayment) return "text-zinc-500 dark:text-zinc-400";
+  if (!hasLastPayment) return "text-muted-foreground";
   return "text-emerald-600 dark:text-emerald-400";
 }
 

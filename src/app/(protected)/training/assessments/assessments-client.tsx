@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { format } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -551,7 +551,7 @@ export default function AssessmentsClient({
 
             {!isHistoryLoading && Object.keys(groupedHistory).length === 0 && (
               <div className="rounded-2xl border border-zinc-200 bg-white py-12 text-center shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                <p className="font-medium text-zinc-500 dark:text-zinc-400">
+                <p className="font-medium text-muted-foreground">
                   Няма проведени тестове до момента.
                 </p>
               </div>
@@ -568,7 +568,7 @@ export default function AssessmentsClient({
                     className="overflow-hidden border-zinc-200 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
                   >
                     <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50 px-6 py-4 dark:border-zinc-800 dark:bg-zinc-900/50">
-                      <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                      <h3 className="text-lg font-bold text-foreground">
                         {format(dateObj, "dd MMMM yyyy", { locale: bg })}
                       </h3>
                       <div className="rounded-full bg-indigo-100 px-3 py-1 text-sm font-bold text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">
@@ -576,7 +576,7 @@ export default function AssessmentsClient({
                       </div>
                     </div>
                     <CardContent className="p-0">
-                      <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
+                      <div className="divide-y divide-border/60">
                         {results.map((r) => {
                           const member = members.find(
                             (m) => m.id === r.memberId
@@ -623,7 +623,7 @@ export default function AssessmentsClient({
                                   <div className="font-bold text-zinc-900 transition-colors group-hover:text-indigo-600 dark:text-zinc-100 dark:group-hover:text-indigo-400">
                                     {memberName}
                                   </div>
-                                  <div className="mt-0.5 flex items-center gap-2 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                                  <div className="mt-0.5 flex items-center gap-2 text-xs font-medium text-muted-foreground">
                                     <span>{r.testName}</span>
                                     {r.notes && (
                                       <>

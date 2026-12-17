@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertCircle,
@@ -96,7 +96,7 @@ export const UnifiedWizardStep3 = () => {
               <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
                 Калкулирана обща сума
               </span>
-              <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              <span className="text-[11px] text-muted-foreground">
                 {parsedQuantity} бр. × {formatPrice(parseFloat(price) || 0)}
               </span>
             </div>

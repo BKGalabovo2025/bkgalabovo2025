@@ -11,6 +11,7 @@ import {
   callGeminiWithFallback,
   resolveGeminiApiKey as resolveSharedGeminiKey,
 } from "@/lib/gemini-mms";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { serverCache } from "@/lib/server-cache";
 import {
   inferAgeGroupFromText,
@@ -145,7 +146,18 @@ export async function POST(req: NextRequest) {
       eventId,
     } = parsed.data;
 
-    await ensureAdminWithSite(undefined, siteId);
+    const user = await ensureAdminWithSite(undefined, siteId);
+    const rateCheck = await checkRateLimit(
+      `ai-standings:${user.uid}:${getClientIp(req)}`,
+      20,
+      60_000
+    );
+    if (!rateCheck.allowed) {
+      return NextResponse.json(
+        { error: "Твърде много заявки. Опитайте след минута." },
+        { status: 429 }
+      );
+    }
 
     const allMembers = await getAllMembersServer(siteId);
     const clubMembers = allMembers

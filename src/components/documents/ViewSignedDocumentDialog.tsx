@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Download, Loader2, PenTool, Printer, ShieldCheck } from "lucide-react";
 import React, { useRef, useState } from "react";
@@ -145,9 +145,9 @@ export function ViewSignedDocumentDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto p-0 sm:rounded-2xl border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-950 font-sans">
+      <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto p-0 sm:rounded-2xl border-border bg-zinc-100 dark:bg-zinc-950 font-sans">
         {/* Modal Top Bar (Non-printable) */}
-        <div className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-2.5 border-b border-zinc-200/80 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 px-4 py-2.5 sm:px-5 sm:py-3 backdrop-blur-md print:hidden">
+        <div className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-2.5 border-b border-border/80 bg-white/95 dark:bg-zinc-900/95 px-4 py-2.5 sm:px-5 sm:py-3 backdrop-blur-md print:hidden">
           <div>
             <div className="flex items-center gap-2">
               <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
@@ -162,9 +162,9 @@ export function ViewSignedDocumentDialog({
             <h2 className="text-base font-bold text-zinc-950 dark:text-zinc-100 sm:text-lg">
               {currentReq.documentTitle}
             </h2>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-muted-foreground">
               Състезател:{" "}
-              <strong className="text-zinc-900 dark:text-zinc-100">
+              <strong className="text-foreground">
                 {currentReq.memberName}
               </strong>
               {signedDateStr && ` • Подписан: ${signedDateStr} ч.`}

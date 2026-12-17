@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Wifi, WifiOff, Zap } from "lucide-react";
 
@@ -43,7 +43,7 @@ export function OfflineAudioDialog({
               <DialogTitle className="text-base font-black text-zinc-900 dark:text-white">
                 Офлайн готовност за спортни зали
               </DialogTitle>
-              <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400">
+              <DialogDescription className="text-xs text-muted-foreground">
                 Гарантирана работа дори при липса на Wi-Fi или слаб мобилен
                 обхват в залата.
               </DialogDescription>
@@ -109,7 +109,7 @@ export function OfflineAudioDialog({
             </div>
           )}
 
-          <p className="text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+          <p className="text-[11px] leading-relaxed text-muted-foreground">
             Когато всички 32 MP3 команди (зони, удари, почивки, сигнали) са
             кеширани, софтуерът може да се стартира и използва в спортна зала
             без нужда от интернет.

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 
@@ -75,7 +75,7 @@ export function SignaturePadDialog({
           <DialogTitle className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white">
             {title}
           </DialogTitle>
-          <DialogDescription className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+          <DialogDescription className="mt-0.5 text-xs text-muted-foreground">
             Моля, подпишете се в полето по-долу, използвайки мишката или
             пръст/писалка на мобилно устройство.
           </DialogDescription>
@@ -101,7 +101,7 @@ export function SignaturePadDialog({
             >
               Изчисти
             </Button>
-            <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
+            <div className="text-[11px] text-muted-foreground">
               След запазване, можете да изчистите подписа от менюто.
             </div>
           </div>

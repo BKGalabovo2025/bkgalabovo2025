@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Check, Copy, Link as LinkIcon, Loader2, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -167,7 +167,7 @@ export function CreateCampaignDialog({
       <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
         {/* Fixed Sticky Header */}
         <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
-          <DialogTitle className="flex items-center gap-2 text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100">
+          <DialogTitle className="flex items-center gap-2 text-base sm:text-lg font-bold text-foreground">
             <Sparkles className="size-4.5 text-indigo-600 shrink-0" />
             <span className="truncate">
               {isRecovery
@@ -191,7 +191,7 @@ export function CreateCampaignDialog({
               </div>
 
               <div>
-                <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                <h3 className="text-lg font-bold text-foreground">
                   Анкетата е готова за споделяне!
                 </h3>
                 <p className="mx-auto mt-1 max-w-sm text-xs text-zinc-500">

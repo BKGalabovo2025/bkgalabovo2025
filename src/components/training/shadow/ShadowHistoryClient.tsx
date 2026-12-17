@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { format } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -423,7 +423,7 @@ export function ShadowHistoryClient({
             <h2 className="text-base font-black tracking-tight text-zinc-900 sm:text-lg dark:text-white">
               История на Тренировките
             </h2>
-            <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs font-medium text-muted-foreground">
               Архив на всички проведени сесии по движения на корта (Shadow
               Footwork)
             </p>
@@ -886,7 +886,7 @@ export function ShadowHistoryClient({
                 <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
                   Детайли за Тренировката
                 </DialogTitle>
-                <DialogDescription className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+                <DialogDescription className="truncate text-xs text-muted-foreground">
                   {inspectSession?.date &&
                     format(
                       new Date(inspectSession.date),

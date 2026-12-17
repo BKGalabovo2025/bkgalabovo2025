@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   FileCheck2,
@@ -31,7 +31,7 @@ export function TripManageView() {
                   Управление на командировка № {trip.orderNumber || "—"}
                 </span>
               </h2>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+              <p className="text-xs text-muted-foreground mt-0.5">
                 Решение на УС: <strong>{trip.usDecision || "—"}</strong> •
                 Протокол: <strong>{trip.usProtocolNumber || "—"}</strong>
               </p>

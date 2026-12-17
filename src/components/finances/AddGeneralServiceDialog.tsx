@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+﻿/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { Loader2, Sparkles } from "lucide-react";
@@ -116,7 +116,7 @@ export const AddGeneralServiceDialog = ({
               <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-zinc-100">
                 Добавяне на клубна услуга
               </DialogTitle>
-              <DialogDescription className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+              <DialogDescription className="truncate text-xs text-muted-foreground">
                 Въведете детайлите за новата услуга, изпълнител и
                 ценообразуване.
               </DialogDescription>

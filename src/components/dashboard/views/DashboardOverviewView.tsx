@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertCircle,
@@ -224,7 +224,7 @@ export function DashboardOverviewView() {
                   <span className="line-clamp-1 font-bold text-emerald-800 dark:text-emerald-200">
                     {event.title}
                   </span>
-                  <span className="font-light text-zinc-500 dark:text-zinc-400">
+                  <span className="font-light text-muted-foreground">
                     {new Date(event.startDate).toLocaleTimeString("bg-BG", {
                       hour: "2-digit",
                       minute: "2-digit",

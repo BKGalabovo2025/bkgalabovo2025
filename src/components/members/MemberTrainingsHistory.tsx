@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+﻿/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { format } from "date-fns";
@@ -139,7 +139,7 @@ export function MemberTrainingsHistory({ memberId }: Props) {
 
   if (loading) {
     return (
-      <div className="animate-pulse p-8 text-center text-zinc-500 dark:text-zinc-400">
+      <div className="animate-pulse p-8 text-center text-muted-foreground">
         Зареждане на тренировки...
       </div>
     );
@@ -201,7 +201,7 @@ export function MemberTrainingsHistory({ memberId }: Props) {
               </span>
               <p className="text-sm font-black text-zinc-900 dark:text-white">
                 {personalBestAgilitySec.toFixed(1)}s{" "}
-                <span className="text-xs font-normal text-zinc-500 dark:text-zinc-400">
+                <span className="text-xs font-normal text-muted-foreground">
                   (20 движения)
                 </span>
               </p>
@@ -233,7 +233,7 @@ export function MemberTrainingsHistory({ memberId }: Props) {
                 <div className="font-bold text-blue-700 dark:text-blue-300">
                   {b.name}
                 </div>
-                <div className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                <div className="mt-1 text-xs text-muted-foreground">
                   {b.desc}
                 </div>
               </div>
@@ -271,7 +271,7 @@ export function MemberTrainingsHistory({ memberId }: Props) {
               >
                 <CardContent className="flex flex-col justify-between gap-4 p-4 sm:flex-row sm:items-center">
                   <div>
-                    <div className="flex items-center gap-2 font-semibold text-zinc-900 dark:text-zinc-100">
+                    <div className="flex items-center gap-2 font-semibold text-foreground">
                       <span>
                         {session.shadowDetails?.mode === "agility_test"
                           ? "Тест за бързина (Agility)"
@@ -286,7 +286,7 @@ export function MemberTrainingsHistory({ memberId }: Props) {
                         </Badge>
                       )}
                     </div>
-                    <div className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                    <div className="mt-1 text-xs text-muted-foreground">
                       {format(new Date(session.date), "dd MMMM yyyy, HH:mm", {
                         locale: bg,
                       })}

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Activity, User, Users } from "lucide-react";
 import { UseFormReturn } from "react-hook-form";
@@ -66,7 +66,7 @@ export function MemberFormStep1({
                 "relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 p-4 transition-all",
                 isClubMember
                   ? "border-zinc-950 bg-zinc-50 dark:border-white dark:bg-zinc-900"
-                  : "border-zinc-100 bg-white hover:border-zinc-200 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700"
+                  : "border-zinc-100 bg-white hover:border-border dark:bg-zinc-950 dark:hover:border-zinc-700"
               )}
             >
               <div className="absolute top-3 right-3">
@@ -108,7 +108,7 @@ export function MemberFormStep1({
                 "relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 p-4 transition-all",
                 isRecoveryMember
                   ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/20"
-                  : "border-zinc-100 bg-white hover:border-zinc-200 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700"
+                  : "border-zinc-100 bg-white hover:border-border dark:bg-zinc-950 dark:hover:border-zinc-700"
               )}
             >
               <div className="absolute top-3 right-3">
@@ -148,7 +148,7 @@ export function MemberFormStep1({
                 "relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 p-4 transition-all",
                 isGuest
                   ? "border-amber-500 bg-amber-50 dark:bg-amber-950/20"
-                  : "border-zinc-100 bg-white hover:border-zinc-200 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700"
+                  : "border-zinc-100 bg-white hover:border-border dark:bg-zinc-950 dark:hover:border-zinc-700"
               )}
             >
               <div className="absolute top-3 right-3">
@@ -187,7 +187,7 @@ export function MemberFormStep1({
                 "relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 p-4 transition-all",
                 isCoach
                   ? "border-amber-500 bg-amber-50 dark:bg-amber-950/20"
-                  : "border-zinc-100 bg-white hover:border-zinc-200 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700"
+                  : "border-zinc-100 bg-white hover:border-border dark:bg-zinc-950 dark:hover:border-zinc-700"
               )}
             >
               <div className="absolute top-3 right-3">

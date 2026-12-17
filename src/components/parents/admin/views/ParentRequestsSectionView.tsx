@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertTriangle,
@@ -107,7 +107,7 @@ export function ParentRequestsSectionView() {
         <h3 className="mt-3 text-base font-bold text-zinc-900 dark:text-white">
           Няма чакащи заявки
         </h3>
-        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1 text-xs text-muted-foreground">
           Всички подадени заявки от родители са прегледани и обработени.
         </p>
       </div>
@@ -124,7 +124,7 @@ export function ParentRequestsSectionView() {
     <div className="space-y-4">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="relative w-full sm:max-w-xs">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-zinc-500 dark:text-zinc-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
           <Input
             id="parent-requests-search"
             name="parentRequestsSearch"
@@ -189,7 +189,7 @@ export function ParentRequestsSectionView() {
             </option>
           </select>
 
-          <span className="text-xs text-zinc-500 dark:text-zinc-400">
+          <span className="text-xs text-muted-foreground">
             Показани: <strong>{filteredRequests.length}</strong> от{" "}
             {pendingRequests.length} заявки
           </span>
@@ -231,7 +231,7 @@ export function ParentRequestsSectionView() {
                         Чака одобрение
                       </Badge>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                        <span className="text-[11px] text-muted-foreground">
                           {req.createdAt
                             ? new Date(req.createdAt).toLocaleDateString(
                                 "bg-BG",
@@ -277,10 +277,7 @@ export function ParentRequestsSectionView() {
 
                       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-600 dark:text-zinc-300">
                         <span className="flex items-center gap-1.5">
-                          <Phone
-                            size={13}
-                            className="text-zinc-500 dark:text-zinc-400"
-                          />
+                          <Phone size={13} className="text-muted-foreground" />
                           <a
                             href={`tel:${req.parentPhone}`}
                             className="font-medium hover:underline"
@@ -289,10 +286,7 @@ export function ParentRequestsSectionView() {
                           </a>
                         </span>
                         <span className="flex items-center gap-1.5">
-                          <Mail
-                            size={13}
-                            className="text-zinc-500 dark:text-zinc-400"
-                          />
+                          <Mail size={13} className="text-muted-foreground" />
                           <a
                             href={`mailto:${req.parentEmail}`}
                             className="font-medium hover:underline"
@@ -305,14 +299,14 @@ export function ParentRequestsSectionView() {
 
                     {/* Child info requested */}
                     <div className="mt-4 rounded-xl border border-zinc-200 bg-zinc-50/80 p-3 dark:border-zinc-800 dark:bg-zinc-950/60">
-                      <div className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+                      <div className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
                         Заявено дете:
                       </div>
                       <div className="mt-1 flex items-center justify-between">
                         <span className="text-sm font-bold text-zinc-900 dark:text-white">
                           {req.childFullName}
                         </span>
-                        <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                        <span className="text-xs text-muted-foreground">
                           Роден(а): {req.childBirthDate}
                         </span>
                       </div>

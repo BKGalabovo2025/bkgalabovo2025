@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   CheckCircle2,
@@ -233,7 +233,7 @@ export function FeedbackSubmissionsTab({
       {filteredSubmissions.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-zinc-200 bg-zinc-50 py-16 text-center dark:border-zinc-800 dark:bg-zinc-900/50">
           <Inbox className="mx-auto mb-3 size-10 text-zinc-300 dark:text-zinc-600" />
-          <h3 className="mb-1 text-base font-bold text-zinc-900 dark:text-zinc-100">
+          <h3 className="mb-1 text-base font-bold text-foreground">
             Няма намерени отзиви
           </h3>
           <p className="mx-auto max-w-sm text-xs text-zinc-500">
@@ -312,7 +312,7 @@ export function FeedbackSubmissionsTab({
                               }`}
                             />
                           ))}
-                          <span className="ml-1 text-xs font-black text-zinc-900 dark:text-zinc-100">
+                          <span className="ml-1 text-xs font-black text-foreground">
                             {sub.overallRating}/5
                           </span>
                         </div>
@@ -320,7 +320,7 @@ export function FeedbackSubmissionsTab({
 
                       {/* Respondent & Excerpt */}
                       <div>
-                        <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                        <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-foreground">
                           <span>{sub.respondentName}</span>
                           <span className="rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
                             {sub.respondentRole === "parent" && sub.childName

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { format } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -130,7 +130,7 @@ export function RecoveryClientPackages() {
                 >
                   <TableCell className="py-4">
                     <div className="flex flex-col">
-                      <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                      <span className="text-sm font-semibold text-foreground">
                         {pkg.clientName}
                         {pkg.client2Name ? ` & ${pkg.client2Name}` : ""}
                       </span>
@@ -158,7 +158,7 @@ export function RecoveryClientPackages() {
                   </TableCell>
                   <TableCell className="py-4 text-center">
                     <div className="flex items-center justify-center gap-1.5">
-                      <span className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                      <span className="text-lg font-semibold text-foreground">
                         {pkg.sessionsRemaining}
                       </span>
                       <span className="mt-1 text-xs font-light text-zinc-400">
@@ -228,7 +228,7 @@ export function RecoveryClientPackages() {
             <div key={pkg.id} className="flex flex-col gap-3 p-4">
               <div className="flex items-start justify-between">
                 <div className="flex flex-col">
-                  <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  <span className="text-sm font-semibold text-foreground">
                     {pkg.clientName}
                     {pkg.client2Name ? ` & ${pkg.client2Name}` : ""}
                   </span>
@@ -275,7 +275,7 @@ export function RecoveryClientPackages() {
                     Оставащи
                   </span>
                   <div className="flex items-center gap-1">
-                    <span className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                    <span className="text-lg font-bold text-foreground">
                       {pkg.sessionsRemaining}
                     </span>
                     <span className="text-xs text-zinc-400">

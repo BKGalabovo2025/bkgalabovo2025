@@ -520,7 +520,7 @@ export function PublicCertificateClient({
                 {cert.serialNumber}
               </Badge>
               <span className="hidden text-xs text-zinc-400 sm:inline">•</span>
-              <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              <span className="text-[11px] text-muted-foreground">
                 Заверен в клубния регистър
               </span>
             </div>
@@ -771,7 +771,7 @@ export function PublicCertificateClient({
                       </span>
                     </p>
                   )}
-                  <p className="text-sm font-black tracking-wide text-zinc-900 dark:text-zinc-100">
+                  <p className="text-sm font-black tracking-wide text-foreground">
                     {clubName}
                   </p>
                 </div>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { CheckCircle2, Loader2, Target } from "lucide-react";
 import React, { useState } from "react";
@@ -124,7 +124,7 @@ export function QuickTestModal({
               Оценяване: {testDef.scoring}
             </p>
             {testDef.maxScore && (
-              <p className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">
+              <p className="mt-0.5 text-[11px] text-muted-foreground">
                 Максимум: {testDef.maxScore} {testDef.scoreUnit || ""}
               </p>
             )}

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertTriangle,
@@ -349,7 +349,7 @@ export function TripOverviewView() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <BentoCard className="flex flex-col justify-between rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+            <span className="text-xs font-medium text-muted-foreground">
               Общо разходи
             </span>
             <div className="rounded-xl bg-blue-50 p-2 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400">
@@ -366,7 +366,7 @@ export function TripOverviewView() {
                 €{expenseSummary.totalEstimatedCostEUR.toFixed(2)}
               </Link>
             </p>
-            <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+            <p className="text-[11px] text-muted-foreground">
               {expenseSummary.totalEstimatedCostBGN.toFixed(2)} лв.
               {expenseSummary.calcPerDiemEUR > 0
                 ? ` • Дневни: €${expenseSummary.calcPerDiemEUR.toFixed(2)}`
@@ -386,7 +386,7 @@ export function TripOverviewView() {
 
         <BentoCard className="flex flex-col justify-between rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+            <span className="text-xs font-medium text-muted-foreground">
               Ръководител
             </span>
             <div className="rounded-xl bg-purple-50 p-2 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400">
@@ -408,7 +408,7 @@ export function TripOverviewView() {
               )}
             </p>
             <div className="flex flex-wrap items-center gap-1.5">
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              <p className="text-[11px] text-muted-foreground">
                 {coach?.phone || "Няма телефон"}
               </p>
               {trip.coachIsAthlete && (
@@ -422,7 +422,7 @@ export function TripOverviewView() {
 
         <BentoCard className="flex flex-col justify-between rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+            <span className="text-xs font-medium text-muted-foreground">
               Състезатели
             </span>
             <div className="rounded-xl bg-emerald-50 p-2 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400">
@@ -446,7 +446,7 @@ export function TripOverviewView() {
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+            <p className="text-[11px] text-muted-foreground">
               {signedAthletesCount} подписани
             </p>
           </div>
@@ -454,7 +454,7 @@ export function TripOverviewView() {
 
         <BentoCard className="flex flex-col justify-between rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+            <span className="text-xs font-medium text-muted-foreground">
               Заповед №
             </span>
             <div className="rounded-xl bg-amber-50 p-2 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400">
@@ -471,7 +471,7 @@ export function TripOverviewView() {
                 № {trip.orderNumber || "—"}
               </Link>
             </p>
-            <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+            <p className="text-[11px] text-muted-foreground">
               Решение УС:{" "}
               {trip.usDecision ? (
                 <Link
@@ -497,7 +497,7 @@ export function TripOverviewView() {
               <Sparkles className="size-4 text-blue-600 dark:text-blue-400" />
               Параметри на пътуването & Покритие на разходи от клуба
             </h3>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-muted-foreground">
               Точният режим на пътуване, видовете поети разходи и финансовите
               ставки за състезанието
             </p>
@@ -543,7 +543,7 @@ export function TripOverviewView() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 text-xs">
           {/* Режим на пътуване */}
           <div className="rounded-xl border border-zinc-100 bg-white/80 p-3.5 space-y-1.5 dark:border-zinc-800 dark:bg-zinc-900/60">
-            <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+            <span className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1.5">
               <Repeat className="size-3.5 text-indigo-500" />
               Режим на пътуване:
             </span>
@@ -571,7 +571,7 @@ export function TripOverviewView() {
 
           {/* Покритие на разходи */}
           <div className="rounded-xl border border-zinc-100 bg-white/80 p-3.5 space-y-1.5 dark:border-zinc-800 dark:bg-zinc-900/60">
-            <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+            <span className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1.5">
               <Shield className="size-3.5 text-emerald-500" />
               Какво поема клубът като разход:
             </span>
@@ -591,7 +591,7 @@ export function TripOverviewView() {
 
           {/* Ставки & Финанси */}
           <div className="rounded-xl border border-zinc-100 bg-white/80 p-3.5 space-y-1.5 dark:border-zinc-800 dark:bg-zinc-900/60">
-            <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+            <span className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1.5">
               <Euro className="size-3.5 text-blue-500" />
               Ставки и лимити (на лице):
             </span>
@@ -637,9 +637,9 @@ export function TripOverviewView() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 text-xs">
             <div className="flex items-start gap-2.5">
-              <MapPin className="mt-0.5 size-4 text-zinc-500 dark:text-zinc-400" />
+              <MapPin className="mt-0.5 size-4 text-muted-foreground" />
               <div>
-                <span className="font-semibold text-zinc-500 dark:text-zinc-400">
+                <span className="font-semibold text-muted-foreground">
                   Дестинация:
                 </span>
                 <p className="text-sm font-bold text-zinc-900 dark:text-white">
@@ -649,9 +649,9 @@ export function TripOverviewView() {
             </div>
 
             <div className="flex items-start gap-2.5">
-              <Calendar className="mt-0.5 size-4 text-zinc-500 dark:text-zinc-400" />
+              <Calendar className="mt-0.5 size-4 text-muted-foreground" />
               <div>
-                <span className="font-semibold text-zinc-500 dark:text-zinc-400">
+                <span className="font-semibold text-muted-foreground">
                   Период:
                 </span>
                 <p className="text-sm font-bold text-zinc-900 dark:text-white">
@@ -662,9 +662,9 @@ export function TripOverviewView() {
             </div>
 
             <div className="flex items-start gap-2.5">
-              <Car className="mt-0.5 size-4 text-zinc-500 dark:text-zinc-400" />
+              <Car className="mt-0.5 size-4 text-muted-foreground" />
               <div>
-                <span className="font-semibold text-zinc-500 dark:text-zinc-400">
+                <span className="font-semibold text-muted-foreground">
                   Транспорт:
                 </span>
                 <p className="text-sm font-bold text-zinc-900 dark:text-white">
@@ -677,21 +677,21 @@ export function TripOverviewView() {
                         : "Обществен транспорт"}
                 </p>
                 {trip.vehicle?.fuelType && (
-                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  <p className="text-[11px] text-muted-foreground">
                     Гориво: {trip.vehicle.fuelType} • Норма:{" "}
                     {trip.vehicle.fuelNorm || "—"} л/100км
                   </p>
                 )}
-                <p className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">
+                <p className="mt-0.5 text-[11px] text-muted-foreground">
                   Маршрут: {buildTripRouteLabel(trip, coach)}
                 </p>
               </div>
             </div>
 
             <div className="flex items-start gap-2.5">
-              <Shield className="mt-0.5 size-4 text-zinc-500 dark:text-zinc-400" />
+              <Shield className="mt-0.5 size-4 text-muted-foreground" />
               <div>
-                <span className="font-semibold text-zinc-500 dark:text-zinc-400">
+                <span className="font-semibold text-muted-foreground">
                   Дейност:
                 </span>
                 <p className="text-sm font-bold text-zinc-900 dark:text-white">
@@ -705,7 +705,7 @@ export function TripOverviewView() {
 
           {event && (
             <div className="rounded-xl border border-zinc-100 bg-zinc-50/70 p-3.5 text-xs dark:border-zinc-800 dark:bg-zinc-900/40">
-              <span className="font-semibold text-zinc-500 dark:text-zinc-400">
+              <span className="font-semibold text-muted-foreground">
                 Свързано събитие:
               </span>
               <div className="mt-1 flex items-center justify-between">

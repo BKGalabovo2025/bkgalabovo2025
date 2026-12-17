@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Check, Loader2, Sparkles, UserPlus } from "lucide-react";
 import React, { useId, useMemo, useRef, useState } from "react";
@@ -146,7 +146,7 @@ export function QuickAddMemberDialog({
               <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-zinc-100">
                 Добавяне на състезател / член
               </DialogTitle>
-              <DialogDescription className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+              <DialogDescription className="truncate text-xs text-muted-foreground">
                 Записът се създава директно в общата база данни и ще присъства в
                 модул „Членове“.
               </DialogDescription>

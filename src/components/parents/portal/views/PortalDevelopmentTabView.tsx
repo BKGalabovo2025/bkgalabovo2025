@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Activity,
@@ -234,7 +234,7 @@ export function PortalDevelopmentTabView() {
                       className="rounded-xl border border-zinc-200/70 bg-white p-2.5 dark:border-zinc-800 dark:bg-zinc-900/70"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <strong className="truncate text-zinc-900 dark:text-zinc-100">
+                        <strong className="truncate text-foreground">
                           {quiz.title}
                         </strong>
                         <span className="shrink-0 font-black text-emerald-600 dark:text-emerald-400">
@@ -261,7 +261,7 @@ export function PortalDevelopmentTabView() {
                     </div>
                   ))
                 ) : (
-                  <p className="text-zinc-500 dark:text-zinc-400">
+                  <p className="text-muted-foreground">
                     Все още няма решени теоретични тестове.
                   </p>
                 )}
@@ -280,7 +280,7 @@ export function PortalDevelopmentTabView() {
                   <p className="text-xs font-bold text-zinc-900 dark:text-white">
                     Последен Бийп Тест (Аеробна издръжливост)
                   </p>
-                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  <p className="text-[11px] text-muted-foreground">
                     {shadowAndQuizzes.latestBeepTest.date
                       ? new Date(
                           shadowAndQuizzes.latestBeepTest.date
@@ -344,7 +344,7 @@ export function PortalDevelopmentTabView() {
                 <ClipboardCheck size={16} className="text-indigo-500" />
                 <span>Дневни отчети от тренировки</span>
               </h3>
-              <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 Публикувани от треньора акценти и обратна връзка след
                 тренировка.
               </p>
@@ -361,7 +361,7 @@ export function PortalDevelopmentTabView() {
                         {report.title}
                       </p>
                       {report.date && (
-                        <p className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                        <p className="text-[10px] text-muted-foreground">
                           {new Date(report.date).toLocaleDateString("bg-BG", {
                             day: "2-digit",
                             month: "long",

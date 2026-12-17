@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { format } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -253,7 +253,7 @@ export function ShadowRpeTrendChart({
             <h4 className="text-xs font-black tracking-wider text-zinc-900 uppercase sm:text-sm dark:text-white">
               Тенденция на умората (RPE Trend)
             </h4>
-            <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <p className="text-[11px] font-medium text-muted-foreground">
               {athleteName
                 ? `Динамика на натоварването за ${athleteName}`
                 : "Средно клубна крива на натоварването (последен цикъл)"}

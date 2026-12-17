@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { ArrowRight, MessageSquare, Star } from "lucide-react";
 import Link from "next/link";
@@ -102,7 +102,7 @@ export function FeedbackDashboardCard() {
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                    <span className="text-xs font-bold text-foreground">
                       {rev.respondentName || "Клиент"}
                     </span>
                     {rev.status === "pending" && (
@@ -159,10 +159,10 @@ export function FeedbackDashboardCard() {
               <MessageSquare className="size-4" />
             </div>
             <div>
-              <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+              <p className="text-xs font-semibold text-foreground">
                 Няма нови отзиви
               </p>
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              <p className="text-[11px] text-muted-foreground">
                 Формите за обратна връзка в сайта очакват първи впечатления
               </p>
             </div>

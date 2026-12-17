@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Check,
@@ -608,7 +608,7 @@ export default function TheoryClient({
                   </div>
                 </CardHeader>
                 <CardContent className="p-4">
-                  <p className="mb-3 line-clamp-2 text-sm text-zinc-500 dark:text-zinc-400">
+                  <p className="mb-3 line-clamp-2 text-sm text-muted-foreground">
                     {quiz.description}
                   </p>
                   <div className="mb-4 flex items-center gap-2 text-xs text-zinc-400">
@@ -643,7 +643,7 @@ export default function TheoryClient({
       {/* ══════════════════════════════════ BUILDER ══════════════════════════ */}
       {activeTab === "builder" && (
         <div className="mx-auto max-w-2xl space-y-6">
-          <Card className="rounded-2xl border-zinc-200 dark:border-zinc-800 dark:bg-zinc-900">
+          <Card className="rounded-2xl border-border dark:bg-zinc-900">
             <CardContent className="space-y-4 p-6">
               <div>
                 <Label className="mb-1 font-bold dark:text-zinc-100">
@@ -674,7 +674,7 @@ export default function TheoryClient({
           {newQuestions.map((q, idx) => (
             <Card
               key={q.id}
-              className="rounded-2xl border-zinc-200 dark:border-zinc-800 dark:bg-zinc-900"
+              className="rounded-2xl border-border dark:bg-zinc-900"
             >
               <CardContent className="space-y-3 p-5">
                 <div className="flex items-center justify-between">
@@ -800,7 +800,7 @@ export default function TheoryClient({
             </div>
           ) : (
             <div className="space-y-3">
-              <p className="text-sm text-zinc-500 dark:text-zinc-400">
+              <p className="text-sm text-muted-foreground">
                 Тези тестове са изпратени, но детето все още не ги е отворило
                 или попълнило.
               </p>
@@ -819,10 +819,10 @@ export default function TheoryClient({
                         <Send className="size-4" />
                       </div>
                       <div>
-                        <p className="font-bold text-zinc-900 dark:text-zinc-100">
+                        <p className="font-bold text-foreground">
                           {r.playerName}
                         </p>
-                        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                        <p className="text-sm text-muted-foreground">
                           {r.quizTitle}
                         </p>
                         <p className="mt-0.5 text-[10px] text-zinc-400">
@@ -893,7 +893,7 @@ export default function TheoryClient({
                 <Card
                   key={r.id}
                   id={`pending-result-${r.id}`}
-                  className={`overflow-hidden rounded-2xl border-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 ${
+                  className={`overflow-hidden rounded-2xl border-border dark:bg-zinc-900 ${
                     isHighlighted ? "ring-2 ring-indigo-500" : ""
                   }`}
                 >
@@ -914,14 +914,14 @@ export default function TheoryClient({
                       <div>
                         <div className="flex items-center gap-2">
                           <Users className="size-4 text-indigo-500" />
-                          <span className="font-bold text-zinc-900 dark:text-zinc-100">
+                          <span className="font-bold text-foreground">
                             {r.playerName}
                           </span>
                           <Badge className="bg-amber-100 text-[10px] text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
                             PENDING
                           </Badge>
                         </div>
-                        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                        <p className="mt-1 text-sm text-muted-foreground">
                           {r.quizTitle} •{" "}
                           {new Date(r.submittedAt).toLocaleString("bg-BG", {
                             day: "2-digit",
@@ -1145,7 +1145,7 @@ export default function TheoryClient({
                 <Card
                   key={r.id}
                   id={`result-${r.id}`}
-                  className={`overflow-hidden rounded-2xl border-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 ${
+                  className={`overflow-hidden rounded-2xl border-border dark:bg-zinc-900 ${
                     isHighlighted ? "ring-2 ring-indigo-500" : ""
                   }`}
                 >
@@ -1167,14 +1167,14 @@ export default function TheoryClient({
                     <div>
                       <div className="flex items-center gap-2">
                         <Users className="size-4 text-emerald-500" />
-                        <span className="font-bold text-zinc-900 dark:text-zinc-100">
+                        <span className="font-bold text-foreground">
                           {r.playerName}
                         </span>
                         <Badge className="bg-emerald-100 text-[10px] text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
                           REVIEWED
                         </Badge>
                       </div>
-                      <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                      <p className="mt-1 text-sm text-muted-foreground">
                         {r.quizTitle} •{" "}
                         {r.reviewedAt
                           ? new Date(r.reviewedAt).toLocaleString("bg-BG", {
@@ -1496,10 +1496,7 @@ export default function TheoryClient({
               rows={2}
             />
             {editQuestions.map((q, idx) => (
-              <Card
-                key={q.id}
-                className="rounded-xl border-zinc-200 dark:border-zinc-800"
-              >
+              <Card key={q.id} className="rounded-xl border-border">
                 <CardContent className="space-y-2 p-4">
                   <Badge
                     className={`text-[10px] ${q.type === "OPEN_TEXT" ? "bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300" : "bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300"}`}
@@ -1697,7 +1694,7 @@ export default function TheoryClient({
                               : `❓ Избор (${item.points} т.)`}
                           </Badge>
                         </div>
-                        <p className="text-sm leading-snug font-semibold text-zinc-900 dark:text-zinc-100">
+                        <p className="text-sm leading-snug font-semibold text-foreground">
                           {item.text}
                         </p>
                         {item.options && (
@@ -1708,7 +1705,7 @@ export default function TheoryClient({
                                 className={`flex items-center gap-1.5 text-xs ${
                                   item.correctAnswer === oi
                                     ? "font-medium text-emerald-700 dark:text-emerald-400"
-                                    : "text-zinc-500 dark:text-zinc-400"
+                                    : "text-muted-foreground"
                                 }`}
                               >
                                 <span className="font-mono text-[10px] text-zinc-400">

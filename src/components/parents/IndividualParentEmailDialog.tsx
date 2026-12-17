@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Loader2, Mail, Send, Sparkles } from "lucide-react";
 import React, { useCallback, useEffect, useRef, useState } from "react";
@@ -202,7 +202,7 @@ export function IndividualParentEmailDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="w-[calc(100%-1rem)] sm:max-w-lg max-h-[92dvh] flex flex-col p-0 overflow-hidden rounded-2xl border-zinc-200 dark:border-zinc-800 dark:bg-zinc-950 shadow-2xl">
+      <DialogContent className="w-[calc(100%-1rem)] sm:max-w-lg max-h-[92dvh] flex flex-col p-0 overflow-hidden rounded-2xl border-border dark:bg-zinc-950 shadow-2xl">
         <form
           onSubmit={handleSubmit}
           className="flex flex-col flex-1 min-h-0 overflow-hidden"
@@ -219,7 +219,7 @@ export function IndividualParentEmailDialog({
                 🎯 1 Получател
               </Badge>
             </div>
-            <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+            <DialogDescription className="text-xs text-muted-foreground mt-1">
               Изпращане на официален клубен имейл до{" "}
               <strong className="text-zinc-800 dark:text-zinc-200">
                 {parent.name}
@@ -313,7 +313,7 @@ export function IndividualParentEmailDialog({
                 >
                   Съдържание на съобщението:
                 </Label>
-                <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                <span className="text-[10px] text-muted-foreground">
                   Можете да редактирате
                 </span>
               </div>

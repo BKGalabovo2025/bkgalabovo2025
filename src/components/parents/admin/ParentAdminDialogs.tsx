@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Check, CheckCircle2, Copy } from "lucide-react";
 import React, { useMemo, useState } from "react";
@@ -237,7 +237,7 @@ export function ParentAdminDialogs() {
                   <DialogTitle className="text-lg font-black uppercase text-zinc-900 dark:text-white">
                     Свързване на дете към родител
                   </DialogTitle>
-                  <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400">
+                  <DialogDescription className="text-xs text-muted-foreground">
                     Изберете състезател от картотеката, за да го свържете към{" "}
                     {linkingParent ? (
                       <strong>{linkingParent.name}</strong>
@@ -321,7 +321,7 @@ export function ParentAdminDialogs() {
               <DialogTitle className="text-lg font-black uppercase text-zinc-900 dark:text-white">
                 Одобрение на родителски достъп
               </DialogTitle>
-              <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400">
+              <DialogDescription className="text-xs text-muted-foreground">
                 Потвърдете свързването на{" "}
                 <strong>{approveDialogReq.parentName}</strong> към досието на
                 детето.
@@ -466,7 +466,7 @@ export function ParentAdminDialogs() {
               <DialogTitle className="text-lg font-black uppercase text-red-600 dark:text-red-400">
                 Отказ на заявка за достъп
               </DialogTitle>
-              <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400">
+              <DialogDescription className="text-xs text-muted-foreground">
                 Посочете причина. Тя ще бъде изпратена по имейл на{" "}
                 <strong>{rejectDialogReq.parentEmail}</strong>.
               </DialogDescription>
@@ -525,7 +525,7 @@ export function ParentAdminDialogs() {
             <DialogTitle className="text-lg font-black uppercase text-zinc-900 dark:text-white">
               Ръчно създаване на родител
             </DialogTitle>
-            <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400">
+            <DialogDescription className="text-xs text-muted-foreground">
               Въведете контактите на родителя. Системата ще му генерира профил и
               ще му изпрати имейл за достъп.
             </DialogDescription>
@@ -677,7 +677,7 @@ export function ParentAdminDialogs() {
               <DialogTitle className="text-lg font-black uppercase text-zinc-900 dark:text-white">
                 Настройки за видимост на данни
               </DialogTitle>
-              <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400">
+              <DialogDescription className="text-xs text-muted-foreground">
                 Изберете кои полета да вижда{" "}
                 <strong>{editPermParent.name}</strong> за избраното дете. Всичко
                 немаркирано остава скрито.
@@ -763,7 +763,7 @@ export function ParentAdminDialogs() {
               <DialogTitle className="text-base font-bold uppercase text-zinc-900 dark:text-white">
                 Преглед на отсъствие
               </DialogTitle>
-              <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400">
+              <DialogDescription className="text-xs text-muted-foreground">
                 Можете да въведете кратък окуражаващ отговор, който родителят ще
                 види в портала си.
               </DialogDescription>
@@ -819,7 +819,7 @@ export function ParentAdminDialogs() {
               <DialogTitle className="text-base font-bold uppercase text-red-600 dark:text-red-400">
                 Изтриване на родителски профил
               </DialogTitle>
-              <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400">
+              <DialogDescription className="text-xs text-muted-foreground">
                 Сигурни ли сте, че искате да премахнете профила на{" "}
                 <strong>{deleteConfirmUser.name}</strong>? Родителят няма да
                 може да влиза в портала.
@@ -865,7 +865,7 @@ export function ParentAdminDialogs() {
                 {credentialsModal.title}
               </DialogTitle>
             </div>
-            <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400 pt-1">
+            <DialogDescription className="text-xs text-muted-foreground pt-1">
               {credentialsModal.emailSent
                 ? `Данните за вход са изпратени автоматично на ${credentialsModal.parentEmail} и bkgalabovo2014@gmail.com.`
                 : `Можете да копирате данните за вход с бутона по-долу и да ги изпратите на родителя.`}
@@ -887,15 +887,13 @@ export function ParentAdminDialogs() {
             <div className="rounded-2xl border border-blue-100 bg-blue-50/50 p-4 dark:border-blue-900/40 dark:bg-blue-950/20 space-y-3">
               <div className="text-xs space-y-1.5 text-zinc-700 dark:text-zinc-300">
                 <div className="flex justify-between">
-                  <span className="text-zinc-500 dark:text-zinc-400">
-                    Родител:
-                  </span>
+                  <span className="text-muted-foreground">Родител:</span>
                   <span className="font-bold">
                     {credentialsModal.parentName}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-zinc-500 dark:text-zinc-400">
+                  <span className="text-muted-foreground">
                     Потребител (вход с):
                   </span>
                   <span className="font-mono font-semibold">
@@ -903,15 +901,13 @@ export function ParentAdminDialogs() {
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-zinc-500 dark:text-zinc-400">
-                    Имейл:
-                  </span>
+                  <span className="text-muted-foreground">Имейл:</span>
                   <span className="font-medium">
                     {credentialsModal.parentEmail}
                   </span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-zinc-500 dark:text-zinc-400 shrink-0">
+                  <span className="text-muted-foreground shrink-0">
                     Линк за вход:
                   </span>
                   <span className="font-medium text-blue-600 dark:text-blue-400 truncate">
@@ -1030,7 +1026,7 @@ export function ParentAdminDialogs() {
               <DialogTitle className="text-base font-bold uppercase text-zinc-900 dark:text-white">
                 Потвърждение на корекция
               </DialogTitle>
-              <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400">
+              <DialogDescription className="text-xs text-muted-foreground">
                 Потвърждавате ли автоматичното обновяване на полето &quot;
                 {approveCorrectionReq.fieldLabel}&quot; за{" "}
                 <strong>{approveCorrectionReq.memberName}</strong> на нова
@@ -1076,7 +1072,7 @@ export function ParentAdminDialogs() {
               <DialogTitle className="text-base font-bold uppercase text-red-600 dark:text-red-400">
                 Отказ на корекция
               </DialogTitle>
-              <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400">
+              <DialogDescription className="text-xs text-muted-foreground">
                 Отказване на предложената корекция на &quot;
                 {rejectCorrectionReq.fieldLabel}&quot; за{" "}
                 <strong>{rejectCorrectionReq.memberName}</strong> от{" "}
@@ -1144,7 +1140,7 @@ export function ParentAdminDialogs() {
             >
               {confirmDialog.title}
             </AlertDialogTitle>
-            <AlertDialogDescription className="text-xs text-zinc-500 dark:text-zinc-400">
+            <AlertDialogDescription className="text-xs text-muted-foreground">
               {confirmDialog.description}
             </AlertDialogDescription>
           </AlertDialogHeader>

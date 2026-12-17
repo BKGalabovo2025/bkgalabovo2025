@@ -1,4 +1,4 @@
-// src/app/(protected)/finances/prices/price-history-dialog.tsx
+﻿// src/app/(protected)/finances/prices/price-history-dialog.tsx
 
 "use client";
 
@@ -77,7 +77,7 @@ export function PriceHistoryDialog({
                 <p className="text-xs text-muted-foreground">
                   {new Date(entry.timestamp).toLocaleString("bg-BG")}
                 </p>
-                <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                <p className="text-xs font-semibold text-foreground">
                   Променено от: {entry.userName}
                 </p>
               </div>
@@ -107,7 +107,7 @@ export function PriceHistoryDialog({
       <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
         {/* Fixed Sticky Header */}
         <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
-          <DialogTitle className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 line-clamp-1">
+          <DialogTitle className="text-base sm:text-lg font-bold text-foreground line-clamp-1">
             История на промените: {price.name}
           </DialogTitle>
           <DialogDescription className="mt-0.5 text-xs text-zinc-500">

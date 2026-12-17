@@ -290,7 +290,7 @@ export default function FeedbackSurveyClient({
       >
         <div className="max-w-md rounded-3xl border border-zinc-200 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
           <MessageSquareHeart className="mx-auto mb-3 size-12 text-zinc-300 dark:text-zinc-600" />
-          <h1 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
+          <h1 className="text-xl font-bold text-foreground">
             Анкетата не е намерена
           </h1>
           <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
@@ -317,7 +317,7 @@ export default function FeedbackSurveyClient({
           <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:text-amber-400">
             <CheckCircle2 className="size-6" />
           </div>
-          <h1 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
+          <h1 className="text-xl font-bold text-foreground">
             Тази анкета вече е приключила
           </h1>
           <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
@@ -846,7 +846,7 @@ export default function FeedbackSurveyClient({
             <div className="space-y-2">
               <Label
                 htmlFor="reviewText"
-                className="flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-zinc-100"
+                className="flex items-center gap-1.5 text-xs font-bold text-foreground"
               >
                 <Heart className="size-4 text-rose-500" />
                 Вашият коментар, впечатления или препоръки:

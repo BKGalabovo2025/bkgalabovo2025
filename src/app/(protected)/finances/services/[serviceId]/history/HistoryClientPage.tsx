@@ -157,7 +157,7 @@ export default function HistoryClientPage({
   }
 
   return (
-    <div className="container mx-auto space-y-6 p-4 text-zinc-900 dark:text-zinc-100">
+    <div className="container mx-auto space-y-6 p-4 text-foreground">
       <PageHeader
         title={`История на промените за "${service?.name || "..."}"`}
         breadcrumbs={[

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertCircle,
@@ -345,7 +345,7 @@ export function BackupTab() {
                   Активен (00:00 ч.)
                 </Badge>
               </div>
-              <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 Защита на клубните данни чрез ежедневен пълен експорт в Vercel
                 Cloud.
               </p>

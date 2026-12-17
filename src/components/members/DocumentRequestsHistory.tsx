@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Ban,
@@ -145,7 +145,7 @@ export function DocumentRequestsHistory({
     <div className="space-y-4 pt-6 border-t border-zinc-100 dark:border-zinc-800">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <History className="size-4 text-zinc-500 dark:text-zinc-400" />
+          <History className="size-4 text-muted-foreground" />
           <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-950 dark:text-zinc-100">
             История на изпратени линкове за онлайн подписване
           </h4>
@@ -167,15 +167,15 @@ export function DocumentRequestsHistory({
           Зареждане на история на линковете...
         </div>
       ) : requests.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-50/40 dark:bg-zinc-900/40 p-6 text-center text-xs text-zinc-400">
+        <div className="rounded-2xl border border-dashed border-border bg-zinc-50/40 dark:bg-zinc-900/40 p-6 text-center text-xs text-zinc-400">
           Все още няма генерирани линкове за онлайн подписване за този
           състезател.
         </div>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+        <div className="overflow-hidden rounded-2xl border border-border/80 bg-white dark:bg-zinc-900">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-zinc-50 dark:bg-zinc-800/80 text-[10px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 border-b border-zinc-100 dark:border-zinc-800">
+              <thead className="bg-zinc-50 dark:bg-zinc-800/80 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground border-b border-zinc-100 dark:border-zinc-800">
                 <tr>
                   <th className="px-4 py-3">Документ</th>
                   <th className="px-4 py-3">Годишна валидност</th>
@@ -184,7 +184,7 @@ export function DocumentRequestsHistory({
                   <th className="px-4 py-3 text-right">Действия</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/60 text-zinc-700 dark:text-zinc-300">
+              <tbody className="divide-y divide-border/60/60 text-zinc-700 dark:text-zinc-300">
                 {requests.map((req) => {
                   const validity = getCalendarYearValidity(
                     req.signedAt || req.createdAt
@@ -204,7 +204,7 @@ export function DocumentRequestsHistory({
                       key={req.id}
                       className="hover:bg-zinc-50/50 dark:hover:bg-zinc-800/40 transition-colors"
                     >
-                      <td className="px-4 py-3 font-medium text-zinc-900 dark:text-zinc-100">
+                      <td className="px-4 py-3 font-medium text-foreground">
                         <div>{req.documentTitle}</div>
                         <div className="text-[10px] text-zinc-400">
                           Изпратен на:{" "}
@@ -259,7 +259,7 @@ export function DocumentRequestsHistory({
                       <td className="px-4 py-3">
                         {req.parentData?.parentName ? (
                           <div>
-                            <p className="font-semibold text-zinc-900 dark:text-zinc-100">
+                            <p className="font-semibold text-foreground">
                               {req.parentData.parentName}
                             </p>
                             {signedDate && (

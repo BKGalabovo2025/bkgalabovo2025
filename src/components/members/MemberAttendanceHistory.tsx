@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { format, getYear } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -339,7 +339,7 @@ export function MemberAttendanceHistory({
       </div>
 
       {filteredEvents.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-zinc-200 dark:border-zinc-800 py-10 text-center text-sm text-zinc-500 dark:text-zinc-400">
+        <div className="rounded-2xl border border-dashed border-border py-10 text-center text-sm text-muted-foreground">
           Няма записи за избрания филтър.
         </div>
       ) : (

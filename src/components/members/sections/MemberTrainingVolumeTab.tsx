@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Activity, Loader2 } from "lucide-react";
 import dynamic from "next/dynamic";
@@ -72,12 +72,12 @@ export function MemberTrainingVolumeTab({ memberId }: Props) {
 
   if (attendances.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 py-20 text-center">
+      <div className="rounded-2xl border border-dashed border-border bg-zinc-50 dark:bg-zinc-900/50 py-20 text-center">
         <Activity className="mx-auto mb-4 size-12 text-zinc-300 dark:text-zinc-700" />
-        <h3 className="mb-2 text-lg font-bold text-zinc-900 dark:text-zinc-100">
+        <h3 className="mb-2 text-lg font-bold text-foreground">
           Няма данни за натоварване
         </h3>
-        <p className="mx-auto max-w-md text-zinc-500 dark:text-zinc-400">
+        <p className="mx-auto max-w-md text-muted-foreground">
           Този състезател все още няма записани присъствия в Универсалния
           Планировчик.
         </p>
@@ -147,22 +147,22 @@ export function MemberTrainingVolumeTab({ memberId }: Props) {
             </div>
           </CardContent>
         </Card>
-        <Card className="border-zinc-200 dark:border-zinc-800">
+        <Card className="border-border">
           <CardContent className="p-4 text-center">
-            <div className="text-2xl font-black text-zinc-900 dark:text-zinc-100">
+            <div className="text-2xl font-black text-foreground">
               {courtCount}
             </div>
-            <div className="text-xs font-medium tracking-wider text-zinc-500 dark:text-zinc-400 uppercase">
+            <div className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
               Зала (Court)
             </div>
           </CardContent>
         </Card>
-        <Card className="border-zinc-200 dark:border-zinc-800">
+        <Card className="border-border">
           <CardContent className="p-4 text-center">
-            <div className="text-2xl font-black text-zinc-900 dark:text-zinc-100">
+            <div className="text-2xl font-black text-foreground">
               {stadiumCount}
             </div>
-            <div className="text-xs font-medium tracking-wider text-zinc-500 dark:text-zinc-400 uppercase">
+            <div className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
               Стадион/Пясък
             </div>
           </CardContent>
@@ -179,7 +179,7 @@ export function MemberTrainingVolumeTab({ memberId }: Props) {
         </Card>
       </div>
 
-      <Card className="overflow-hidden border-zinc-200 dark:border-zinc-800 shadow-sm">
+      <Card className="overflow-hidden border-border shadow-sm">
         <CardHeader className="border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900">
           <CardTitle className="flex items-center gap-2 text-sm font-bold">
             <Activity className="size-4 text-indigo-600 dark:text-indigo-400" />
@@ -192,7 +192,7 @@ export function MemberTrainingVolumeTab({ memberId }: Props) {
       </Card>
 
       <div className="space-y-3">
-        <h3 className="px-1 text-sm font-bold text-zinc-900 dark:text-zinc-100">
+        <h3 className="px-1 text-sm font-bold text-foreground">
           Натоварване & RPE (Планировчик)
         </h3>
         {attendances
@@ -209,11 +209,11 @@ export function MemberTrainingVolumeTab({ memberId }: Props) {
                     ? att.id
                     : `att-${att.sessionId || "sess"}-${att.date || "d"}-${idx}`
                 }
-                className="flex flex-col items-start justify-between gap-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:flex-row sm:items-center"
+                className="flex flex-col items-start justify-between gap-4 rounded-xl border border-border bg-white dark:bg-zinc-900 p-4 sm:flex-row sm:items-center"
               >
                 <div>
                   <div className="mb-1 flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                    <span className="text-sm font-bold text-foreground">
                       {new Date(att.date).toLocaleDateString("bg-BG", {
                         day: "2-digit",
                         month: "short",
@@ -251,7 +251,7 @@ export function MemberTrainingVolumeTab({ memberId }: Props) {
                       </Badge>
                     )}
                   </div>
-                  <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                  <div className="text-xs font-medium text-muted-foreground">
                     {s.title}
                   </div>
                 </div>

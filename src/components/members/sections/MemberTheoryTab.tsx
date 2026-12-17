@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { History, Trash2, Trophy } from "lucide-react";
 import Link from "next/link";
@@ -36,7 +36,7 @@ export const MemberTheoryTab = ({ memberId }: MemberTheoryTabProps) => {
 
   if (isLoading) {
     return (
-      <div className="animate-pulse p-8 text-center text-zinc-500 dark:text-zinc-400">
+      <div className="animate-pulse p-8 text-center text-muted-foreground">
         Зареждане на тестове...
       </div>
     );
@@ -44,7 +44,7 @@ export const MemberTheoryTab = ({ memberId }: MemberTheoryTabProps) => {
 
   if (results.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-zinc-200 dark:border-zinc-800 py-16 text-center">
+      <div className="rounded-2xl border border-dashed border-border py-16 text-center">
         <History className="mx-auto mb-4 size-10 text-zinc-300 dark:text-zinc-700" />
         <h3 className="font-bold text-zinc-700 dark:text-zinc-300">
           Няма попълнени тестове
@@ -109,7 +109,7 @@ export const MemberTheoryTab = ({ memberId }: MemberTheoryTabProps) => {
           return (
             <Card
               key={r.id}
-              className="overflow-hidden rounded-2xl border-zinc-200 dark:border-zinc-800"
+              className="overflow-hidden rounded-2xl border-border"
             >
               <div className="flex items-start justify-between gap-2 bg-zinc-50 dark:bg-zinc-900 px-5 py-4">
                 <div className="flex-1">
@@ -119,11 +119,11 @@ export const MemberTheoryTab = ({ memberId }: MemberTheoryTabProps) => {
                     >
                       {isReviewed ? "ОЦЕНЕН" : "ЗА ПРОВЕРКА"}
                     </Badge>
-                    <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+                    <span className="text-xs font-semibold text-muted-foreground">
                       {new Date(r.submittedAt).toLocaleDateString("bg-BG")}
                     </span>
                   </div>
-                  <h3 className="leading-tight font-bold text-zinc-900 dark:text-zinc-100">
+                  <h3 className="leading-tight font-bold text-foreground">
                     {r.quizTitle}
                   </h3>
                 </div>
@@ -146,9 +146,9 @@ export const MemberTheoryTab = ({ memberId }: MemberTheoryTabProps) => {
                     <p className="text-[10px] font-bold tracking-widest text-zinc-400 uppercase">
                       Резултат
                     </p>
-                    <p className="font-bold text-zinc-900 dark:text-zinc-100">
+                    <p className="font-bold text-foreground">
                       {r.totalScore}{" "}
-                      <span className="text-xs font-normal text-zinc-500 dark:text-zinc-400">
+                      <span className="text-xs font-normal text-muted-foreground">
                         точки
                       </span>
                     </p>
@@ -157,17 +157,13 @@ export const MemberTheoryTab = ({ memberId }: MemberTheoryTabProps) => {
 
                 <div className="grid grid-cols-2 gap-2 border-t border-zinc-100 dark:border-zinc-800 pt-3 text-xs">
                   <div>
-                    <span className="text-zinc-500 dark:text-zinc-400">
-                      Автоматични:{" "}
-                    </span>
+                    <span className="text-muted-foreground">Автоматични: </span>
                     <span className="font-bold dark:text-zinc-100">
                       {r.autoScore}
                     </span>
                   </div>
                   <div>
-                    <span className="text-zinc-500 dark:text-zinc-400">
-                      От треньор:{" "}
-                    </span>
+                    <span className="text-muted-foreground">От треньор: </span>
                     <span className="font-bold dark:text-zinc-100">
                       {r.manualScore ?? 0}
                     </span>

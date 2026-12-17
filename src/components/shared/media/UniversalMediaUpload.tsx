@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Eye,
@@ -351,7 +351,7 @@ export function UniversalMediaUpload({
             </div>
             <div className="min-w-0 flex-1">
               <p
-                className="truncate text-xs font-semibold text-zinc-900 dark:text-zinc-100"
+                className="truncate text-xs font-semibold text-foreground"
                 title={value}
               >
                 {getCleanFileName(value)}

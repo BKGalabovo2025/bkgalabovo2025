@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Loader2, Plus, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -183,7 +183,7 @@ export default function ConductTestDialog({
               <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
                 {test.name}
               </DialogTitle>
-              <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="truncate text-xs text-muted-foreground">
                 Въвеждане на резултати от тест
               </p>
             </div>
@@ -297,7 +297,7 @@ export default function ConductTestDialog({
                 ))}
 
                 {participants.length === 0 && (
-                  <p className="py-4 text-center text-sm text-zinc-500 dark:text-zinc-400">
+                  <p className="py-4 text-center text-sm text-muted-foreground">
                     Няма добавени участници. Натиснете &quot;Добави дете&quot;.
                   </p>
                 )}

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Check,
@@ -142,7 +142,7 @@ export function ParentActivitySectionView() {
               <h3 className="text-base font-black uppercase text-zinc-900 dark:text-white">
                 Родители на живо &amp; История на прегледите
               </h3>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs text-muted-foreground">
                 Виждате в реално време кои родители са в портала и какви данни
                 от досието на детето си са преглеждали.
               </p>
@@ -178,7 +178,7 @@ export function ParentActivitySectionView() {
                         {p.name}
                       </h5>
                     </div>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                    <p className="text-xs text-muted-foreground mt-0.5">
                       {p.phone} • {p.email}
                     </p>
                   </div>
@@ -207,7 +207,7 @@ export function ParentActivitySectionView() {
                 {filteredParents.length} / {parents.length} родители
               </Badge>
             </h4>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+            <p className="text-xs text-muted-foreground mt-0.5">
               Следене на живо кой родител е на линия в момента и кога е бил
               последният му успешен вход в системата.
             </p>
@@ -302,7 +302,7 @@ export function ParentActivitySectionView() {
             <h5 className="mt-2 text-sm font-bold text-zinc-900 dark:text-white">
               Няма намерени родители
             </h5>
-            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400 max-w-sm mx-auto">
+            <p className="mt-1 text-xs text-muted-foreground max-w-sm mx-auto">
               След одобряване на родителски заявки или ръчно добавяне, тук ще
               виждате техния онлайн статус и последно влизане.
             </p>
@@ -365,7 +365,7 @@ export function ParentActivitySectionView() {
                         )}
                       </div>
 
-                      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
+                      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                         <span>{p.phone}</span>
                         <span>•</span>
                         <span>{p.email}</span>
@@ -415,13 +415,13 @@ export function ParentActivitySectionView() {
                           </span>
                         </div>
                       ) : (
-                        <span className="text-zinc-500 dark:text-zinc-400">
+                        <span className="text-muted-foreground">
                           Все още не е влизал
                         </span>
                       )}
 
                       {p.lastAction && !online && (
-                        <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                        <span className="text-[10px] text-muted-foreground">
                           Действие: {p.lastAction}
                         </span>
                       )}

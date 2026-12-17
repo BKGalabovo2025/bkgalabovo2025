@@ -45,6 +45,7 @@ const withPWA = withPWAInit({
       /^\/inquiries/,
       /^\/recovery/,
       /^\/recovery-zone/,
+      /^\/mms/,
       /^\/sign/,
       /^\/sign-trip/,
       /^\/api/,
@@ -53,7 +54,7 @@ const withPWA = withPWAInit({
       {
         // Никога не кешираме API, RSC или защитени/персонални маршрути в CacheStorage
         urlPattern:
-          /^\/(?:api|dashboard|login|members|families|finances|sales|schedule|reservations|subscriptions|inventory|tournaments|rankings|reports|settings|accounting|training|camps|declarations|certificates|documents|parents|partners|catalogs|feedback|marketing|inquiries|recovery|sign|sign-trip)(?:\/|$)/i,
+          /^\/(?:api|dashboard|login|members|families|finances|sales|schedule|reservations|subscriptions|inventory|tournaments|rankings|reports|settings|accounting|training|camps|declarations|certificates|documents|parents|partners|catalogs|feedback|marketing|inquiries|recovery|mms|sign|sign-trip)(?:\/|$)/i,
         handler: "NetworkOnly",
       },
       {

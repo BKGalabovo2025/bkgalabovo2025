@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertCircle,
@@ -198,7 +198,7 @@ const DonationReceipt = ({ label, sale, member }: ReceiptCopyProps) => {
 
         {/* Disclaimer */}
         <div className="mt-1.5 text-center">
-          <p className="text-[8px] sm:text-[9px] print:text-[9px] font-normal tracking-widest text-zinc-500 dark:text-zinc-400 uppercase">
+          <p className="text-[8px] sm:text-[9px] print:text-[9px] font-normal tracking-widest text-muted-foreground uppercase">
             ДИГИТАЛНО ГЕНЕРИРАН ДОКУМЕНТ • ВАЛИДЕН БЕЗ МОКЪР ПОДПИС И ПЕЧАТ
           </p>
         </div>
@@ -259,7 +259,7 @@ const StandardReceipt = ({
         </div>
 
         {/* Info Block (Получател, Статус, Начин на плащане) */}
-        <div className="my-2.5 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 p-3 text-[10px] sm:text-xs print:grid-cols-3 print:bg-zinc-50/50 print:border-zinc-400 print:p-2.5">
+        <div className="my-2.5 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 rounded-xl border border-border bg-white dark:bg-zinc-900/80 p-3 text-[10px] sm:text-xs print:grid-cols-3 print:bg-zinc-50/50 print:border-zinc-400 print:p-2.5">
           <div>
             <span className="block text-[9px] sm:text-[10px] font-normal tracking-wider text-zinc-500 uppercase">
               Получател на услугата
@@ -284,7 +284,7 @@ const StandardReceipt = ({
             <span className="block text-xs sm:text-sm font-medium text-zinc-950 dark:text-white print:text-black uppercase mt-0.5">
               {sale?.isPaid ? "ПЛАТЕНО" : "НЕПЛАТЕНО"}
             </span>
-            <span className="text-[10px] sm:text-xs text-zinc-500 dark:text-zinc-400 print:text-zinc-600">
+            <span className="text-[10px] sm:text-xs text-muted-foreground print:text-zinc-600">
               {paymentDate} г.
             </span>
           </div>
@@ -358,19 +358,19 @@ const StandardReceipt = ({
                       {item.name || "(Липсва име)"}
                       {sale?.targetMonthLabels &&
                         sale.targetMonthLabels.length > 0 && (
-                          <span className="ml-1 text-[9px] font-normal text-zinc-500 dark:text-zinc-400 print:text-zinc-600">
+                          <span className="ml-1 text-[9px] font-normal text-muted-foreground print:text-zinc-600">
                             ({sale.targetMonthLabels.join(", ")})
                           </span>
                         )}
                       {sale?.targetEventDates &&
                         sale.targetEventDates.length > 0 && (
-                          <span className="ml-1 text-[9px] font-normal text-zinc-500 dark:text-zinc-400 print:text-zinc-600">
+                          <span className="ml-1 text-[9px] font-normal text-muted-foreground print:text-zinc-600">
                             (Дата: {sale.targetEventDates.join(", ")})
                           </span>
                         )}
 
                       {service?.name && (
-                        <span className="block text-[8px] font-normal text-zinc-500 dark:text-zinc-400">
+                        <span className="block text-[8px] font-normal text-muted-foreground">
                           {service.name}
                         </span>
                       )}
@@ -419,7 +419,7 @@ const StandardReceipt = ({
 
         {/* Disclaimer */}
         <div className="mt-1.5 text-center">
-          <p className="text-[8px] sm:text-[9px] print:text-[9px] font-normal tracking-widest text-zinc-500 dark:text-zinc-400 uppercase">
+          <p className="text-[8px] sm:text-[9px] print:text-[9px] font-normal tracking-widest text-muted-foreground uppercase">
             ДИГИТАЛНО ГЕНЕРИРАН ДОКУМЕНТ • ВАЛИДЕН БЕЗ МОКЪР ПОДПИС И ПЕЧАТ
           </p>
         </div>
@@ -700,7 +700,7 @@ export function SharedReceiptClient({
                     {sale?.isPaid ? "Платено" : "Неплатено"}
                   </span>
                 </div>
-                <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-2 flex-wrap">
+                <p className="mt-0.5 text-xs text-muted-foreground flex items-center gap-2 flex-wrap">
                   <span className="font-semibold text-zinc-700 dark:text-zinc-300">
                     № {sale?.id ? sale.id.substring(0, 8).toUpperCase() : "N/A"}
                   </span>
@@ -740,7 +740,7 @@ export function SharedReceiptClient({
         <div className="receipt-print-wrapper w-full mx-auto print:max-w-none print:w-full print:m-0 print:p-0">
           <div
             ref={receiptRef}
-            className="printable-area pdf-page mx-auto w-full flex flex-col justify-between gap-5 sm:gap-6 bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200/80 dark:border-zinc-800 p-4 sm:p-6 md:p-8 shadow-sm print:shadow-none print:border-none print:p-0 print:m-0 print:rounded-none print:bg-white print:text-black"
+            className="printable-area pdf-page mx-auto w-full flex flex-col justify-between gap-5 sm:gap-6 bg-white dark:bg-zinc-900 rounded-3xl border border-border/80 p-4 sm:p-6 md:p-8 shadow-sm print:shadow-none print:border-none print:p-0 print:m-0 print:rounded-none print:bg-white print:text-black"
             // eslint-disable-next-line react/forbid-dom-props
             style={{ fontFamily: "'Inter', sans-serif" }}
           >
@@ -760,7 +760,7 @@ export function SharedReceiptClient({
             {/* Midline cutting marker between the two 1/2 A4 halves */}
             <div className="cut-line-container w-full h-[11mm] relative flex items-center justify-center my-0">
               <div className="absolute inset-x-0 border-t border-dashed border-zinc-300 dark:border-zinc-700 print:border-zinc-400" />
-              <div className="relative flex items-center gap-1.5 bg-white dark:bg-zinc-900 print:bg-white px-3 text-zinc-500 dark:text-zinc-400 print:text-zinc-600 text-[9px] sm:text-[10px] font-medium tracking-widest uppercase">
+              <div className="relative flex items-center gap-1.5 bg-white dark:bg-zinc-900 print:bg-white px-3 text-muted-foreground print:text-zinc-600 text-[9px] sm:text-[10px] font-medium tracking-widest uppercase">
                 <Scissors className="size-3.5" />
                 <span>Линия за изрязване (1/2 А4)</span>
               </div>

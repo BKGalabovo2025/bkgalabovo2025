@@ -1,38 +1,9 @@
-import fs from "fs";
 import { NextRequest, NextResponse } from "next/server";
-import path from "path";
 
-import { ensureAdmin } from "@/lib/auth-utils";
+import { ensureAdmin, ensureAdminWithSite } from "@/lib/auth-utils";
+import { resolveGeminiApiKey } from "@/lib/gemini-mms";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import type { DocumentKind, InvoiceCategory } from "@/types/invoice.types";
-
-function getCandidateGeminiApiKeys(): string[] {
-  const keys: string[] = [];
-  try {
-    const envPath = path.join(process.cwd(), ".env.local");
-    if (fs.existsSync(envPath)) {
-      const line = fs
-        .readFileSync(envPath, "utf8")
-        .split("\n")
-        .find((l) => l.trim().startsWith("GEMINI_API_KEY="));
-      if (line) {
-        const k = line
-          .slice(line.indexOf("=") + 1)
-          .trim()
-          .replace(/^['"]|['"]$/g, "");
-        if (k) keys.push(k);
-      }
-    }
-  } catch {
-    // Ignore on serverless / edge if fs is unavailable
-  }
-  const envKey = (process.env.GEMINI_API_KEY || "")
-    .trim()
-    .replace(/^['"]|['"]$/g, "");
-  if (envKey && !keys.includes(envKey)) {
-    keys.push(envKey);
-  }
-  return keys;
-}
 
 export const maxDuration = 60;
 
@@ -60,9 +31,30 @@ export interface ParsedInvoiceFields {
 
 export async function POST(request: NextRequest) {
   try {
-    await ensureAdmin();
+    const formData = await request.formData();
+    const requestedSiteId = formData.get("siteId");
+    const user =
+      typeof requestedSiteId === "string" && requestedSiteId.trim()
+        ? await ensureAdminWithSite(undefined, requestedSiteId.trim())
+        : await ensureAdmin();
 
-    const candidateKeys = getCandidateGeminiApiKeys();
+    const rateCheck = await checkRateLimit(
+      `ai-invoice:${user.uid}:${getClientIp(request)}`,
+      20,
+      60_000
+    );
+    if (!rateCheck.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Твърде много заявки. Опитайте след минута.",
+        },
+        { status: 429 }
+      );
+    }
+
+    const resolvedKey = resolveGeminiApiKey();
+    const candidateKeys = resolvedKey ? [resolvedKey] : [];
     if (candidateKeys.length === 0) {
       return NextResponse.json(
         {
@@ -73,7 +65,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const formData = await request.formData();
     const file = formData.get("file");
     if (!(file instanceof File)) {
       return NextResponse.json(

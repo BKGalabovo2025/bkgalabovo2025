@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Check,
@@ -193,7 +193,7 @@ export function FeedbackCampaignsTab({
                 <ExternalLink className="size-3" />
               </a>
             </div>
-            <h2 className="mt-1 text-lg font-black tracking-tight text-zinc-900 dark:text-zinc-100">
+            <h2 className="mt-1 text-lg font-black tracking-tight text-foreground">
               Постоянни публични анкети на сайта
             </h2>
             <p className="text-xs font-medium text-zinc-500">
@@ -266,7 +266,7 @@ export function FeedbackCampaignsTab({
 
                         <div className="flex items-center gap-2 text-xs font-bold">
                           <span className="flex items-center gap-1 rounded-md bg-zinc-100 px-2 py-0.5 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-                            <MessageSquare className="size-3 text-zinc-500 dark:text-zinc-400" />
+                            <MessageSquare className="size-3 text-muted-foreground" />
                             {sc.responseCount || 0} отзива
                           </span>
                           {sc.averageRating ? (
@@ -278,7 +278,7 @@ export function FeedbackCampaignsTab({
                         </div>
                       </div>
 
-                      <h3 className="text-base font-black tracking-tight text-zinc-900 dark:text-zinc-100">
+                      <h3 className="text-base font-black tracking-tight text-foreground">
                         {sc.title}
                       </h3>
 
@@ -366,7 +366,7 @@ export function FeedbackCampaignsTab({
       {/* 2. Top action header for Event Specific Campaigns */}
       <div className="flex flex-col items-start justify-between gap-4 border-t border-zinc-200 pt-6 sm:flex-row sm:items-center dark:border-zinc-800">
         <div>
-          <h2 className="text-lg font-black tracking-tight text-zinc-900 dark:text-zinc-100">
+          <h2 className="text-lg font-black tracking-tight text-foreground">
             {siteId === "recoveryzone"
               ? "Анкети за конкретни събития, промоции & Линкове за споделяне"
               : "Анкети за конкретни събития & Линкове за споделяне"}
@@ -393,7 +393,7 @@ export function FeedbackCampaignsTab({
       {eventCampaigns.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-zinc-200 bg-zinc-50 py-16 text-center dark:border-zinc-800 dark:bg-zinc-900/50">
           <LinkIcon className="mx-auto mb-3 size-10 text-zinc-300 dark:text-zinc-600" />
-          <h3 className="mb-1 text-base font-bold text-zinc-900 dark:text-zinc-100">
+          <h3 className="mb-1 text-base font-bold text-foreground">
             {siteId === "recoveryzone"
               ? "Няма активни анкети за събития или кампании"
               : "Няма активни анкети за събития"}
@@ -451,7 +451,7 @@ export function FeedbackCampaignsTab({
                       {/* Response Counter & Rating */}
                       <div className="flex items-center gap-2 text-xs font-bold">
                         <span className="flex items-center gap-1 rounded-md bg-zinc-100 px-2 py-0.5 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-                          <MessageSquare className="size-3 text-zinc-500 dark:text-zinc-400" />
+                          <MessageSquare className="size-3 text-muted-foreground" />
                           {c.responseCount || 0} отговора
                         </span>
 
@@ -465,7 +465,7 @@ export function FeedbackCampaignsTab({
                     </div>
 
                     {/* Title & Description */}
-                    <h3 className="text-base font-black tracking-tight text-zinc-900 dark:text-zinc-100">
+                    <h3 className="text-base font-black tracking-tight text-foreground">
                       {c.title}
                     </h3>
 

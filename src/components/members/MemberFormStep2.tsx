@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Phone } from "lucide-react";
 import { UseFormReturn } from "react-hook-form";
@@ -255,7 +255,7 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
                 {parentName && (
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-200/60 bg-blue-50/60 p-3 dark:border-blue-900/40 dark:bg-blue-950/30">
                     <div className="text-xs text-blue-950 dark:text-blue-200">
-                      <span className="text-zinc-500 dark:text-zinc-400">
+                      <span className="text-muted-foreground">
                         Родител от профила:
                       </span>{" "}
                       <strong className="font-bold">{parentName}</strong>{" "}

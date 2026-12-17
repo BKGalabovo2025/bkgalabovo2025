@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   FileCheck2,
@@ -116,11 +116,11 @@ export function MmsWorkspaceClient() {
       {/* Page Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground">
             <Landmark className="size-6 text-indigo-600" />
             ММС — Програма за развитие на спортните клубове
           </h1>
-          <p className="mt-0.5 text-xs text-zinc-500">
+          <p className="mt-0.5 text-xs text-muted-foreground">
             Динамично кандидатстване, отчитане, Паспорт на СНЦ „Бадминтон клуб
             Гълъбово“ и контрол на договорите с ММС.
           </p>
@@ -169,9 +169,9 @@ export function MmsWorkspaceClient() {
       </div>
 
       {isLoading || !project || !passport || !liveContext ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-zinc-200/80 bg-white py-20 dark:border-zinc-800 dark:bg-zinc-950">
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-border/80 bg-white py-20 dark:bg-muted-950">
           <Loader2 className="mb-3 size-7 animate-spin text-indigo-600" />
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-muted-foreground">
             Зареждане на модул ММС ({selectedYear} г.)...
           </p>
         </div>

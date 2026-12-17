@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import {
   Award,
   BarChart,
@@ -235,7 +235,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
                 {/* Live Parent Activity Widget inside expanded sidebar */}
                 {open && parents.length > 0 && (
                   <div className="mx-2 mt-1 mb-2 rounded-xl border border-zinc-200/70 bg-zinc-50/70 p-2.5 text-xs dark:border-zinc-800/80 dark:bg-zinc-900/50">
-                    <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">
+                    <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
                       <span className="flex items-center gap-1">
                         <Users size={11} />
                         <span>Родители на живо</span>
@@ -269,11 +269,11 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
                                     online ? "На линия в момента" : "Офлайн"
                                   }
                                 />
-                                <span className="font-semibold text-zinc-900 dark:text-zinc-100 truncate text-[11px]">
+                                <span className="font-semibold text-foreground truncate text-[11px]">
                                   {p.name}
                                 </span>
                               </div>
-                              <p className="mt-0.5 text-[10px] text-zinc-500 dark:text-zinc-400 truncate pl-3.5">
+                              <p className="mt-0.5 text-[10px] text-muted-foreground truncate pl-3.5">
                                 {online
                                   ? p.lastAction || "Разглежда портала"
                                   : p.lastActiveAt

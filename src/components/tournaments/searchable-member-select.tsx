@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Check, ChevronsUpDown, Search, User, X } from "lucide-react";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -116,7 +116,7 @@ export function SearchableMemberSelect({
                 {selectedMember.firstName[0]}
                 {selectedMember.lastName[0]}
               </div>
-              <span className="truncate font-medium text-zinc-900 dark:text-zinc-100">
+              <span className="truncate font-medium text-foreground">
                 {selectedMember.firstName} {selectedMember.lastName}
               </span>
               {selectedMember.ageGroup && (

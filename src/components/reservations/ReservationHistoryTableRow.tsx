@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { format } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -132,7 +132,7 @@ export function ReservationHistoryTableRow({
     <TableRow className="border-zinc-50 transition-colors hover:bg-zinc-50/50 dark:border-zinc-900 dark:hover:bg-zinc-900/50">
       <TableCell className="py-4">
         <div className="flex flex-col gap-1">
-          <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+          <span className="font-semibold text-foreground">
             {format(startTime, "dd MMM yyyy", { locale: bg })}
           </span>
           <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-400">
@@ -148,7 +148,7 @@ export function ReservationHistoryTableRow({
       </TableCell>
       <TableCell>
         <div className="flex flex-col gap-0.5">
-          <span className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+          <span className="text-sm font-bold text-foreground">
             {getReservationTitle(res)}
           </span>
           <span className="text-[10px] font-medium tracking-tight text-zinc-400 uppercase">
@@ -197,7 +197,7 @@ export function ReservationHistoryTableRow({
             в пакета
           </span>
         ) : (
-          <span className="flex items-center gap-1 text-sm font-bold text-zinc-900 dark:text-zinc-100">
+          <span className="flex items-center gap-1 text-sm font-bold text-foreground">
             {displayPrice}
             <span className="text-[10px] text-zinc-400">
               {res.currency || "EUR"}
@@ -324,7 +324,7 @@ export function ReservationHistoryMobileCard({
     <div className="flex flex-col gap-4 rounded-2xl border border-zinc-100 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
       <div className="flex items-start justify-between gap-2">
         <div className="flex flex-col gap-1">
-          <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+          <span className="text-sm font-semibold text-foreground">
             {format(startTime, "dd MMM yyyy", { locale: bg })}
           </span>
           <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-500">
@@ -342,7 +342,7 @@ export function ReservationHistoryMobileCard({
       </div>
 
       <div className="flex flex-col gap-0.5">
-        <span className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+        <span className="text-sm font-bold text-foreground">
           {getReservationTitle(res)}
         </span>
         <span className="text-xs font-medium text-zinc-500">
@@ -378,7 +378,7 @@ export function ReservationHistoryMobileCard({
             в пакета
           </span>
         ) : (
-          <span className="flex items-center gap-1 text-sm font-bold text-zinc-900 dark:text-zinc-100">
+          <span className="flex items-center gap-1 text-sm font-bold text-foreground">
             {displayPrice}
             <span className="text-[10px] text-zinc-400">
               {res.currency || "EUR"}

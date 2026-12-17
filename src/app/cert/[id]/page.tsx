@@ -36,7 +36,7 @@ export default async function CertificateDetailPage({
           <h2 className="text-xl font-black text-zinc-900 dark:text-white">
             Документът не е намерен
           </h2>
-          <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+          <p className="text-xs leading-relaxed text-muted-foreground">
             Възможно е документът да е премахнат или серийният номер в адреса да
             е невалиден.
           </p>

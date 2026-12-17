@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 /**
  * Shared WizardStep4 (Review and Receipt) component used by both RecoveryWizard and TrainingWizard.
@@ -52,7 +52,7 @@ export const UnifiedWizardStep4 = () => {
           strokeWidth={2}
         />
         <div className="space-y-2 text-center">
-          <p className="text-lg font-light text-zinc-900 dark:text-zinc-100">
+          <p className="text-lg font-light text-foreground">
             Регистриране на продажбата...
           </p>
           <p className="text-xs font-light text-zinc-500">
@@ -103,7 +103,7 @@ export const UnifiedWizardStep4 = () => {
                 <p className="text-[10px] font-bold text-zinc-400 uppercase">
                   КЛИЕНТ
                 </p>
-                <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                <p className="text-sm font-semibold text-foreground">
                   {clientDisplayName}
                 </p>
               </div>
@@ -112,7 +112,7 @@ export const UnifiedWizardStep4 = () => {
                 <p className="text-[10px] font-bold text-zinc-400 uppercase">
                   УСЛУГА
                 </p>
-                <p className="mt-1 text-[11px] font-semibold text-zinc-900 dark:text-zinc-100">
+                <p className="mt-1 text-[11px] font-semibold text-foreground">
                   {item?.name}
                 </p>
                 <p className="font-bold">

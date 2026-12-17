@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Activity } from "lucide-react";
 import React, { useState } from "react";
@@ -100,10 +100,10 @@ export function BeepTestNormsView() {
         <div className="space-y-6 lg:col-span-2">
           <BentoCard className="border-zinc-200/80 bg-white/90 p-5 dark:border-zinc-800/80 dark:bg-zinc-900/90">
             <div>
-              <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+              <h2 className="text-lg font-bold text-foreground">
                 Нормативи за Бадминтон (20m Multi-Stage Fitness Test)
               </h2>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs text-muted-foreground">
                 Официални прагове за нива по възрастови групи и пол съгласно
                 методиката на BWF
               </p>
@@ -114,7 +114,7 @@ export function BeepTestNormsView() {
                   <Activity className="size-4" />
                   <span>Мъже / Момчета (Ниво на отпадане)</span>
                 </div>
-                <div className="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
+                <div className="overflow-x-auto rounded-xl border border-border">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
                       <tr>
@@ -136,13 +136,13 @@ export function BeepTestNormsView() {
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+                    <tbody className="divide-y divide-border">
                       {NORMS_TABLE.map((row) => (
                         <tr
                           key={row.group}
                           className="hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
                         >
-                          <td className="p-2.5 font-bold text-zinc-900 dark:text-zinc-100">
+                          <td className="p-2.5 font-bold text-foreground">
                             {row.group}
                           </td>
                           <td className="p-2.5 font-medium">{row.male.poor}</td>
@@ -168,7 +168,7 @@ export function BeepTestNormsView() {
                   <Activity className="size-4" />
                   <span>Жени / Момичета (Ниво на отпадане)</span>
                 </div>
-                <div className="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
+                <div className="overflow-x-auto rounded-xl border border-border">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
                       <tr>
@@ -190,13 +190,13 @@ export function BeepTestNormsView() {
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+                    <tbody className="divide-y divide-border">
                       {NORMS_TABLE.map((row) => (
                         <tr
                           key={row.group}
                           className="hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
                         >
-                          <td className="p-2.5 font-bold text-zinc-900 dark:text-zinc-100">
+                          <td className="p-2.5 font-bold text-foreground">
                             {row.group}
                           </td>
                           <td className="p-2.5 font-medium">
@@ -228,10 +228,10 @@ export function BeepTestNormsView() {
         <div>
           <BentoCard className="border-zinc-200/80 bg-white/90 p-5 dark:border-zinc-800/80 dark:bg-zinc-900/90">
             <div>
-              <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+              <h2 className="text-lg font-bold text-foreground">
                 Калкулатор за VO2 Max & Оценка
               </h2>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs text-muted-foreground">
                 Симулирай резултат и пресметни аеробния капацитет
               </p>
             </div>
@@ -295,15 +295,15 @@ export function BeepTestNormsView() {
 
               <div className="mt-6 rounded-2xl border border-zinc-200/80 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-800/50">
                 <div className="flex items-center justify-between border-b border-zinc-200 pb-3 dark:border-zinc-700">
-                  <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                  <span className="text-xs text-muted-foreground">
                     Общо избягани совалки:
                   </span>
-                  <span className="text-base font-black text-zinc-900 dark:text-zinc-100">
+                  <span className="text-base font-black text-foreground">
                     {totalShuttles}
                   </span>
                 </div>
                 <div className="flex items-center justify-between border-b border-zinc-200 py-3 dark:border-zinc-700">
-                  <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                  <span className="text-xs text-muted-foreground">
                     VO2 Max (ml/kg/min):
                   </span>
                   <span className="text-lg font-black text-blue-600 dark:text-blue-400">
@@ -311,7 +311,7 @@ export function BeepTestNormsView() {
                   </span>
                 </div>
                 <div className="flex items-center justify-between pt-3">
-                  <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                  <span className="text-xs text-muted-foreground">
                     Оценка за бадминтон:
                   </span>
                   <span className="rounded-lg bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">

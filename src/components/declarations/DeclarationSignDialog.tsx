@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   collection,
@@ -235,7 +235,7 @@ export function DeclarationSignDialog({
             <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
               Декларация за информирано съгласие
             </DialogTitle>
-            <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="truncate text-xs text-muted-foreground">
               Попълнете данните и положете подпис на екрана
             </p>
           </div>

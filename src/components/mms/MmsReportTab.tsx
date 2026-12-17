@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertTriangle,
@@ -392,13 +392,13 @@ export function MmsReportTab({
       </div>
 
       {/* 1. Качване на Договор РСК и Отчетни бланки */}
-      <BentoCard className="rounded-2xl border border-zinc-200/80 p-5 dark:border-zinc-800">
+      <BentoCard className="rounded-2xl border border-border/80 p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+            <h3 className="text-sm font-bold text-foreground">
               1. Договор РСК ({project.year} г.) и формуляри за отчитане
             </h3>
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-muted-foreground">
               Качете подписания Договор с ММС (за да се извлекат точните лимити)
               и годишните бланки (Приложение 3, 4, 5).
             </p>
@@ -447,7 +447,7 @@ export function MmsReportTab({
             {project.uploadedDocs.map((d) => (
               <div
                 key={d.id}
-                className="flex items-start justify-between gap-2 rounded-xl border border-zinc-200/70 bg-zinc-50/60 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-900/40"
+                className="flex items-start justify-between gap-2 rounded-xl border border-border/70 bg-muted/50/60 p-3 text-xs "
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 font-semibold">
@@ -457,7 +457,7 @@ export function MmsReportTab({
                     <span className="truncate">{d.name}</span>
                   </div>
                   {d.extractedSummary && (
-                    <p className="mt-1 line-clamp-2 text-[11px] text-zinc-500">
+                    <p className="mt-1 line-clamp-2 text-[11px] text-muted-foreground">
                       {d.extractedSummary}
                     </p>
                   )}
@@ -468,7 +468,7 @@ export function MmsReportTab({
                       href={d.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex h-7 items-center gap-1 rounded-md border border-zinc-200 bg-white px-2 text-[11px] font-medium text-indigo-600 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900"
+                      className="inline-flex h-7 items-center gap-1 rounded-md border border-border bg-white px-2 text-[11px] font-medium text-indigo-600 hover:bg-muted/50 "
                     >
                       <ExternalLink className="size-3" />
                       Преглед
@@ -482,15 +482,15 @@ export function MmsReportTab({
       </BentoCard>
 
       {/* 2. Опис на документите (Приложение 4, лист 2) */}
-      <BentoCard className="rounded-2xl border border-zinc-200/80 p-5 dark:border-zinc-800">
+      <BentoCard className="rounded-2xl border border-border/80 p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="flex items-center gap-2 text-sm font-bold text-zinc-900 dark:text-zinc-100">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-foreground">
               <ListChecks className="size-4 text-indigo-600" />
               2. Опис на счетоводните документи (Приложение 4 — подредба по
               дейности)
             </h3>
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-muted-foreground">
               По чл. 7 от Договора документите се подреждат по финансирани
               дейности с последователна номерация и приложен платежен документ.
             </p>
@@ -515,14 +515,14 @@ export function MmsReportTab({
         </div>
 
         {project.report.documentRegistry.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-zinc-200 p-4 text-center text-xs text-zinc-500 dark:border-zinc-800">
+          <p className="rounded-xl border border-dashed border-border p-4 text-center text-xs text-muted-foreground ">
             Натиснете „Зареди от Склад и Субсидии“, за да извлечете автоматично
             всички фактури и платежни нареждания.
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-zinc-50 text-[11px] font-semibold uppercase text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300">
+              <thead className="bg-muted/50 text-[11px] font-semibold uppercase text-muted-foreground dark:text-muted-300">
                 <tr>
                   <th className="px-2.5 py-2">№</th>
                   <th className="px-2.5 py-2">Дейност</th>
@@ -533,7 +533,7 @@ export function MmsReportTab({
                   <th className="px-2.5 py-2 text-right">Действия</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
+              <tbody className="divide-y divide-border/60">
                 {project.report.documentRegistry.map((row) => (
                   <tr key={row.id}>
                     <td className="px-2.5 py-2 font-bold">{row.orderNo}</td>
@@ -541,7 +541,7 @@ export function MmsReportTab({
                       <Badge variant="outline" className="text-[10px]">
                         т. {row.activityCode}
                       </Badge>{" "}
-                      <span className="text-[11px] text-zinc-600">
+                      <span className="text-[11px] text-muted-foreground">
                         {row.activityLabel}
                       </span>
                     </td>
@@ -550,13 +550,13 @@ export function MmsReportTab({
                     </td>
                     <td className="px-2.5 py-2">
                       <div className="font-medium">{row.supplier}</div>
-                      <div className="text-[11px] text-zinc-500">
+                      <div className="text-[11px] text-muted-foreground">
                         {row.description}
                       </div>
                     </td>
                     <td className="px-2.5 py-2 text-right font-semibold">
                       {row.amountEur.toFixed(2)} €{" "}
-                      <span className="block text-[10px] font-normal text-zinc-500">
+                      <span className="block text-[10px] font-normal text-muted-foreground">
                         {toBgn(row.amountEur).toFixed(2)} лв.
                       </span>
                     </td>
@@ -602,9 +602,9 @@ export function MmsReportTab({
       </BentoCard>
 
       {/* 3. Таблици по Приложение 3 (точна структура т. 1–7) */}
-      <BentoCard className="rounded-2xl border border-zinc-200/80 p-5 dark:border-zinc-800">
+      <BentoCard className="rounded-2xl border border-border/80 p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h3 className="flex items-center gap-2 text-sm font-bold text-zinc-900 dark:text-zinc-100">
+          <h3 className="flex items-center gap-2 text-sm font-bold text-foreground">
             <Trophy className="size-4 text-amber-500" />
             3. Таблици на Съдържателния отчет (Приложение 3 — т. 1 до т. 7)
           </h3>
@@ -631,7 +631,7 @@ export function MmsReportTab({
           {/* Таблица т. 2 ДСК / Национални */}
           <div>
             <div className="mb-1.5 flex items-center justify-between">
-              <p className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+              <p className="text-xs font-semibold text-foreground/80">
                 т. 2. Участия в състезания от ДСК и Национални турнири (8
                 колони)
               </p>
@@ -666,9 +666,9 @@ export function MmsReportTab({
                 <Copy className="size-3" /> Копирай т. 2
               </Button>
             </div>
-            <div className="max-h-64 overflow-auto rounded-xl border border-zinc-200/70 dark:border-zinc-800">
+            <div className="max-h-64 overflow-auto rounded-xl border border-border/70">
               <table className="w-full text-left text-[11px]">
-                <thead className="sticky top-0 bg-zinc-50 font-semibold uppercase text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300">
+                <thead className="sticky top-0 bg-muted/50 font-semibold uppercase text-muted-foreground dark:text-muted-300">
                   <tr>
                     <th className="px-2 py-1.5">Вид състезание</th>
                     <th className="px-2 py-1.5">Спортист</th>
@@ -680,7 +680,7 @@ export function MmsReportTab({
                     <th className="px-2 py-1.5 text-center">Конкуренция</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
+                <tbody className="divide-y divide-border/60">
                   {liveContext.standings
                     .filter((s) => s.category !== "msk")
                     .map((s) => (
@@ -693,10 +693,10 @@ export function MmsReportTab({
                             ? `${s.athleteName} / ${s.partnerName}`
                             : s.athleteName}
                         </td>
-                        <td className="px-2 py-1.5 text-zinc-500">
+                        <td className="px-2 py-1.5 text-muted-foreground">
                           {s.location || "—"}
                         </td>
-                        <td className="px-2 py-1.5 text-zinc-500">
+                        <td className="px-2 py-1.5 text-muted-foreground">
                           {s.period || s.tournamentDate}
                         </td>
                         <td className="px-2 py-1.5">{s.ageGroup}</td>
@@ -718,7 +718,7 @@ export function MmsReportTab({
           {liveContext.standings.some((s) => s.category === "msk") && (
             <div>
               <div className="mb-1.5 flex items-center justify-between">
-                <p className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                <p className="text-xs font-semibold text-foreground/80">
                   т. 3. Участия в международни състезания — МСК (8 колони)
                 </p>
                 <Button
@@ -750,9 +750,9 @@ export function MmsReportTab({
                   <Copy className="size-3" /> Копирай т. 3
                 </Button>
               </div>
-              <div className="max-h-48 overflow-auto rounded-xl border border-zinc-200/70 dark:border-zinc-800">
+              <div className="max-h-48 overflow-auto rounded-xl border border-border/70">
                 <table className="w-full text-left text-[11px]">
-                  <thead className="sticky top-0 bg-zinc-50 font-semibold uppercase text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300">
+                  <thead className="sticky top-0 bg-muted/50 font-semibold uppercase text-muted-foreground dark:text-muted-300">
                     <tr>
                       <th className="px-2 py-1.5">Вид състезание</th>
                       <th className="px-2 py-1.5">Период</th>
@@ -764,7 +764,7 @@ export function MmsReportTab({
                       <th className="px-2 py-1.5 text-center">Конкуренция</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
+                  <tbody className="divide-y divide-border/60">
                     {liveContext.standings
                       .filter((s) => s.category === "msk")
                       .map((s) => (
@@ -772,10 +772,10 @@ export function MmsReportTab({
                           <td className="px-2 py-1.5 font-medium">
                             {s.tournamentTitle}
                           </td>
-                          <td className="px-2 py-1.5 text-zinc-500">
+                          <td className="px-2 py-1.5 text-muted-foreground">
                             {s.period || s.tournamentDate}
                           </td>
-                          <td className="px-2 py-1.5 text-zinc-500">
+                          <td className="px-2 py-1.5 text-muted-foreground">
                             {s.location || "—"}
                           </td>
                           <td className="px-2 py-1.5">
@@ -802,22 +802,22 @@ export function MmsReportTab({
       </BentoCard>
 
       {/* 4. Текстови раздели на Приложение 3 */}
-      <BentoCard className="rounded-2xl border border-zinc-200/80 p-5 dark:border-zinc-800">
-        <h3 className="mb-3 text-sm font-bold text-zinc-900 dark:text-zinc-100">
+      <BentoCard className="rounded-2xl border border-border/80 p-5">
+        <h3 className="mb-3 text-sm font-bold text-foreground">
           4. Съдържателен отчет (Приложение 3 — само по факти, без измислици)
         </h3>
         <div className="space-y-4">
           {project.report.textSections.map((sec) => (
             <div
               key={sec.key}
-              className="rounded-xl border border-zinc-200/70 p-4 dark:border-zinc-800"
+              className="rounded-xl border border-border/70 p-4"
             >
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h4 className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                  <h4 className="text-xs font-bold text-foreground">
                     {sec.title}
                   </h4>
-                  <p className="text-[11px] text-zinc-500">
+                  <p className="text-[11px] text-muted-foreground">
                     Източник: {sec.sourceLabel}
                   </p>
                 </div>
@@ -869,7 +869,7 @@ export function MmsReportTab({
         </div>
 
         {/* Приложение 5 Декларация */}
-        <div className="mt-4 flex items-center gap-3 rounded-xl border border-zinc-200/70 bg-zinc-50/50 p-3 dark:border-zinc-800 dark:bg-zinc-900/30">
+        <div className="mt-4 flex items-center gap-3 rounded-xl border border-border/70 bg-muted/50/50 p-3 ">
           <Checkbox
             id="mms-decl-5"
             checked={project.report.declarationConfirmed}

@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { ensureAdminWithSite } from "@/lib/auth-utils";
 import { callGeminiWithFallback, resolveGeminiApiKey } from "@/lib/gemini-mms";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export const maxDuration = 60;
 
@@ -28,6 +29,18 @@ export async function POST(req: NextRequest) {
 
     const { siteId, year, mode, sectionTitle, factsPayload } = parsed.data;
     await ensureAdminWithSite(undefined, siteId);
+
+    const rl = await checkRateLimit(
+      `mms:generate:${getClientIp(req)}`,
+      15,
+      60_000
+    );
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: "Твърде много заявки за генериране. Опитайте след малко." },
+        { status: 429, headers: { "Retry-After": String(rl.retryAfter) } }
+      );
+    }
 
     const apiKey = resolveGeminiApiKey();
     if (!apiKey) {

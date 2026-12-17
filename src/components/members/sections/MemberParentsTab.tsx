@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertTriangle,
@@ -416,7 +416,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
           <h3 className="text-sm font-bold uppercase text-zinc-900 dark:text-white">
             Свързани родители за {member.firstName} {member.lastName}
           </h3>
-          <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-0.5 text-xs text-muted-foreground">
             Управлявайте кои родители имат достъп и какви данни от картона могат
             да виждат.
           </p>

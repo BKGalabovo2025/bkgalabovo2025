@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Award,
@@ -426,7 +426,7 @@ export function SponsorsTab({
                   </h4>
                   {sponsor.description ? (
                     <p
-                      className="wrap-break-word text-xs leading-relaxed text-zinc-500 dark:text-zinc-400"
+                      className="wrap-break-word text-xs leading-relaxed text-muted-foreground"
                       title={sponsor.description}
                     >
                       {sponsor.description}

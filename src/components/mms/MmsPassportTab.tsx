@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertTriangle,
@@ -174,10 +174,10 @@ export function MmsPassportTab({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+          <h2 className="text-lg font-bold text-foreground">
             Паспорт на клуба за ММС и предходно финансиране
           </h2>
-          <p className="text-xs text-zinc-500">
+          <p className="text-xs text-muted-foreground">
             Тези данни се помнят постоянно и се използват автоматично при всяко
             кандидатстване и отчитане.
           </p>
@@ -193,8 +193,8 @@ export function MmsPassportTab({
       </div>
 
       {/* 1. Основни регистрационни и банкови данни */}
-      <BentoCard className="rounded-2xl border border-zinc-200/80 p-5 dark:border-zinc-800">
-        <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+      <BentoCard className="rounded-2xl border border-border/80 p-5">
+        <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-foreground">
           <Landmark className="size-4 text-indigo-600" />
           Идентификация, ръководство и банкова сметка
         </div>
@@ -349,9 +349,9 @@ export function MmsPassportTab({
       </BentoCard>
 
       {/* 2. Треньорски кадри и Рег. № по ЗФВС */}
-      <BentoCard className="rounded-2xl border border-zinc-200/80 p-5 dark:border-zinc-800">
+      <BentoCard className="rounded-2xl border border-border/80 p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+          <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
             <UserCheck className="size-4 text-emerald-600" />
             Треньорски кадри (Рег. № ЗФВС чл. 9, ал. 1, т. 4 и договори)
           </div>
@@ -366,7 +366,7 @@ export function MmsPassportTab({
         </div>
 
         {form.coaches.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-zinc-200 p-4 text-center text-xs text-zinc-500 dark:border-zinc-800">
+          <p className="rounded-xl border border-dashed border-border p-4 text-center text-xs text-muted-foreground ">
             Няма въведени треньори. Натиснете „Добави треньор / дл. лице“, за да
             въведете Рег. № по ЗФВС и данните на договора (системата ще ги
             помни).
@@ -376,7 +376,7 @@ export function MmsPassportTab({
             {form.coaches.map((c) => (
               <div
                 key={c.id}
-                className="grid grid-cols-1 gap-3 rounded-xl border border-zinc-200/70 bg-zinc-50/40 p-3 sm:grid-cols-2 lg:grid-cols-5 dark:border-zinc-800 dark:bg-zinc-900/30"
+                className="grid grid-cols-1 gap-3 rounded-xl border border-border/70 bg-muted/30 p-3 sm:grid-cols-2 lg:grid-cols-5 "
               >
                 <div className="space-y-1">
                   <Label className="text-[11px]">Име и фамилия</Label>
@@ -492,9 +492,9 @@ export function MmsPassportTab({
       </BentoCard>
 
       {/* 3. Договори и анекси за спортна база */}
-      <BentoCard className="rounded-2xl border border-zinc-200/80 p-5 dark:border-zinc-800">
+      <BentoCard className="rounded-2xl border border-border/80 p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+          <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
             <Building2 className="size-4 text-amber-600" />
             Договори и анекси за спортна база (следене на срок)
           </div>
@@ -524,7 +524,7 @@ export function MmsPassportTab({
             return (
               <div
                 key={fac.id}
-                className="rounded-xl border border-zinc-200/70 bg-zinc-50/40 p-3 dark:border-zinc-800 dark:bg-zinc-900/30"
+                className="rounded-xl border border-border/70 bg-muted/30 p-3 "
               >
                 <div className="mb-2 flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -624,9 +624,9 @@ export function MmsPassportTab({
       </BentoCard>
 
       {/* 4. Предходно финансиране (Таблица № 9) */}
-      <BentoCard className="rounded-2xl border border-zinc-200/80 p-5 dark:border-zinc-800">
+      <BentoCard className="rounded-2xl border border-border/80 p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+          <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
             <Wallet className="size-4 text-indigo-600" />
             Предходно финансиране (за Таблица № 9 при Кандидатстване)
           </div>
@@ -642,7 +642,7 @@ export function MmsPassportTab({
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-zinc-50 text-[11px] font-semibold uppercase text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300">
+            <thead className="bg-muted/50 text-[11px] font-semibold uppercase text-muted-foreground dark:text-muted-300">
               <tr>
                 <th className="px-3 py-2">Година</th>
                 <th className="px-3 py-2">ММС (EUR)</th>
@@ -653,7 +653,7 @@ export function MmsPassportTab({
                 <th className="px-3 py-2 text-right">Действия</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
+            <tbody className="divide-y divide-border/60">
               {form.previousFunding.map((row) => {
                 const total =
                   Number(row.mmsAmountEur || 0) +
@@ -728,7 +728,7 @@ export function MmsPassportTab({
                     </td>
                     <td className="px-3 py-2 text-right font-semibold">
                       {total.toFixed(2)} €{" "}
-                      <span className="text-[10px] font-normal text-zinc-500">
+                      <span className="text-[10px] font-normal text-muted-foreground">
                         ({toBgn(total).toFixed(2)} лв.)
                       </span>
                     </td>
@@ -751,8 +751,8 @@ export function MmsPassportTab({
       </BentoCard>
 
       {/* 5. Публичност и комуникационни канали */}
-      <BentoCard className="rounded-2xl border border-zinc-200/80 p-5 dark:border-zinc-800">
-        <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+      <BentoCard className="rounded-2xl border border-border/80 p-5">
+        <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-foreground">
           <Globe className="size-4 text-blue-600" />
           Публичност и комуникационни канали на клуба
         </div>

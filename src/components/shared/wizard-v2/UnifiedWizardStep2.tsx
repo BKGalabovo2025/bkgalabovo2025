@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 /**
  * Shared sub-components used by both RecoveryWizardStep2 and TrainingWizardStep2.
@@ -197,7 +197,7 @@ const WizardStep2Subscription = ({
                   "w-full rounded-2xl border px-5 py-4 text-left transition-all duration-200",
                   isSelected
                     ? "border-emerald-300 bg-emerald-50 dark:border-emerald-700 dark:bg-emerald-950/20"
-                    : "border-zinc-100 bg-white hover:border-zinc-200 dark:border-zinc-800 dark:bg-zinc-900/20"
+                    : "border-zinc-100 bg-white hover:border-border dark:bg-zinc-900/20"
                 )}
               >
                 <div className="flex items-center gap-3">
@@ -220,7 +220,7 @@ const WizardStep2Subscription = ({
                         "text-sm font-semibold",
                         isSelected
                           ? "text-emerald-900 dark:text-emerald-200"
-                          : "text-zinc-900 dark:text-zinc-100"
+                          : "text-foreground"
                       )}
                     >
                       {monthData.monthLabel}
@@ -383,7 +383,7 @@ const WizardStep2Individual = ({
                   "flex w-full items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition-all duration-200",
                   isChecked
                     ? "border-blue-200 bg-blue-50 dark:border-blue-800 dark:bg-blue-950/20"
-                    : "border-zinc-100 bg-white hover:border-zinc-200 dark:border-zinc-800 dark:bg-zinc-900/20"
+                    : "border-zinc-100 bg-white hover:border-border dark:bg-zinc-900/20"
                 )}
               >
                 <div
@@ -404,7 +404,7 @@ const WizardStep2Individual = ({
                       "truncate text-sm font-medium",
                       isChecked
                         ? "text-blue-900 dark:text-blue-200"
-                        : "text-zinc-900 dark:text-zinc-100"
+                        : "text-foreground"
                     )}
                   >
                     {event.title}

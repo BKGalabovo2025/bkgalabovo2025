@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { AlertCircle, Plus, Trophy } from "lucide-react";
 import { useState } from "react";
@@ -205,7 +205,7 @@ export function ScoreDialog({
               <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
                 Въвеждане на резултат
               </DialogTitle>
-              <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="truncate text-xs text-muted-foreground">
                 Формат: {fmt.label}
               </p>
             </div>

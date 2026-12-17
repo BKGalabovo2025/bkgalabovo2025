@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertCircle,
@@ -171,7 +171,7 @@ export function GenerateDocumentLinkDialog({
               Линк за онлайн подписване
             </DialogTitle>
           </div>
-          <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400 pt-0.5">
+          <DialogDescription className="text-xs text-muted-foreground pt-0.5">
             Изпратете този линк на родителя за попълване и подпис от телефон или
             компютър.
           </DialogDescription>
@@ -181,18 +181,14 @@ export function GenerateDocumentLinkDialog({
           {/* Document & Member pill */}
           <div className="rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/80 p-3.5 space-y-1.5 text-xs">
             <div className="flex justify-between items-center">
-              <span className="text-zinc-500 dark:text-zinc-400">
-                Документ:
-              </span>
-              <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+              <span className="text-muted-foreground">Документ:</span>
+              <span className="font-semibold text-foreground">
                 {documentTitle}
               </span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-zinc-500 dark:text-zinc-400">
-                Състезател:
-              </span>
-              <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+              <span className="text-muted-foreground">Състезател:</span>
+              <span className="font-semibold text-foreground">
                 {memberName}
               </span>
             </div>
@@ -200,8 +196,8 @@ export function GenerateDocumentLinkDialog({
 
           {loading ? (
             <div className="flex flex-col items-center justify-center py-8 space-y-3">
-              <Loader2 className="size-8 animate-spin text-zinc-900 dark:text-zinc-100" />
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              <Loader2 className="size-8 animate-spin text-foreground" />
+              <p className="text-xs text-muted-foreground">
                 Генериране на сигурен криптографски токен...
               </p>
             </div>
@@ -243,7 +239,7 @@ export function GenerateDocumentLinkDialog({
                   <Input
                     readOnly
                     value={generatedUrl}
-                    className="h-11 rounded-xl border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-xs font-mono select-all"
+                    className="h-11 rounded-xl border-border bg-zinc-50 dark:bg-zinc-900 text-xs font-mono select-all"
                   />
                   <Button
                     type="button"
@@ -278,7 +274,7 @@ export function GenerateDocumentLinkDialog({
                     type="button"
                     variant="outline"
                     onClick={handleEmailShare}
-                    className="h-11 rounded-xl border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-800 text-xs font-semibold gap-2"
+                    className="h-11 rounded-xl border-border bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-800 text-xs font-semibold gap-2"
                   >
                     <Mail className="size-4" />
                     Изпрати имейл
@@ -287,13 +283,13 @@ export function GenerateDocumentLinkDialog({
               </div>
 
               {/* Open in new tab & validity */}
-              <div className="pt-2 flex justify-between items-center text-[11px] text-zinc-500 dark:text-zinc-400">
+              <div className="pt-2 flex justify-between items-center text-[11px] text-muted-foreground">
                 <span>Валидност: 14 дни</span>
                 <a
                   href={generatedUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-zinc-900 dark:text-zinc-100 hover:underline"
+                  className="inline-flex items-center gap-1 font-medium text-foreground hover:underline"
                 >
                   Отвори линка <ExternalLink className="size-3" />
                 </a>

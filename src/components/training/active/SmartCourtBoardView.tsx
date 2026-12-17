@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertCircle,
@@ -492,7 +492,7 @@ export function SmartCourtBoardView({
             <h1 className="text-lg font-bold text-zinc-950 dark:text-white">
               {session.title}
             </h1>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-muted-foreground">
               Табло на кортовете • {presentPlayerIds.length} състезатели •{" "}
               {plan.courtsCount} корта
             </p>
@@ -710,7 +710,7 @@ export function SmartCourtBoardView({
                 "rounded-2xl border bg-white shadow-2xs dark:bg-zinc-900/70",
                 court.isCoachCourt
                   ? "border-amber-400 ring-1 ring-amber-400/30 dark:border-amber-600"
-                  : "border-zinc-200/80 dark:border-zinc-800"
+                  : "border-border/80"
               )}
             >
               <CardContent className="flex h-full flex-col justify-between gap-3 p-4">
@@ -923,7 +923,7 @@ export function SmartCourtBoardView({
               <h2 className="text-base font-bold text-zinc-950 dark:text-white">
                 Бързо приключване (20 секунди)
               </h2>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs text-muted-foreground">
                 По подразбиране всички присъстващи са отбелязани като „Изпълнено
                 нормално“. Цъкнете етикет само за изключенията.
               </p>

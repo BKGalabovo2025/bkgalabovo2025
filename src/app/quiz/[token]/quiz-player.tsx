@@ -54,7 +54,7 @@ function QuizPlayerResult({
           <h1 className="text-2xl font-black text-indigo-800 dark:text-indigo-300">
             {result.quizTitle}
           </h1>
-          <p className="mt-1 text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 text-muted-foreground">
             {isReviewed ? "Твоят краен резултат" : "Резултатът се обработва"}
           </p>
         </div>
@@ -88,7 +88,7 @@ function QuizPlayerResult({
             {isReviewed ? (
               <>
                 <div className="flex justify-between text-sm">
-                  <span className="text-zinc-500 dark:text-zinc-400">
+                  <span className="text-muted-foreground">
                     Автоматични въпроси
                   </span>
                   <span className="font-bold text-zinc-800 dark:text-zinc-100">
@@ -96,7 +96,7 @@ function QuizPlayerResult({
                   </span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-zinc-500 dark:text-zinc-400">
+                  <span className="text-muted-foreground">
                     Тактическа мисия (от треньора)
                   </span>
                   <span className="font-bold text-zinc-800 dark:text-zinc-100">
@@ -463,7 +463,7 @@ export default function QuizPlayer({
             aria-label="Прогрес на викторината"
             className="h-3 w-full overflow-hidden rounded-full bg-indigo-100 accent-indigo-600 dark:bg-zinc-800 [&::-moz-progress-bar]:rounded-full [&::-moz-progress-bar]:bg-indigo-600 [&::-webkit-progress-bar]:rounded-full [&::-webkit-progress-bar]:bg-indigo-100 dark:[&::-webkit-progress-bar]:bg-zinc-800 [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-indigo-600 [&::-webkit-progress-value]:transition-all [&::-webkit-progress-value]:duration-500"
           />
-          <p className="mt-1 text-right text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 text-right text-xs text-muted-foreground">
             Въпрос {currentQ + 1} от {questions.length}
           </p>
         </div>

@@ -1,4 +1,4 @@
-import { Image as ImageIcon, Palette } from "lucide-react";
+﻿import { Image as ImageIcon, Palette } from "lucide-react";
 import Image from "next/image";
 
 import { BentoCard } from "@/components/ui/bento-card";
@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { useSettingsStore } from "@/store/use-settings-store";
 
 const inputClass =
-  "h-11 rounded-xl border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50 text-sm font-light shadow-none focus-visible:ring-primary";
+  "h-11 rounded-xl border-border/80 bg-zinc-50/50 dark:bg-zinc-900/50 text-sm font-light shadow-none focus-visible:ring-primary";
 const labelClass =
   "text-[11px] font-medium uppercase tracking-widest text-zinc-400";
 

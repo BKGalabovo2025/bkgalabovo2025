@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import ExcelJS from "exceljs";
 import {
@@ -327,7 +327,7 @@ export default function StandingsReport({
       {/* Header & Controls */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="flex items-center gap-2 text-lg font-bold text-zinc-900 dark:text-zinc-100">
+          <h2 className="flex items-center gap-2 text-lg font-bold text-foreground">
             <Trophy className="size-5 text-amber-500" />
             Отчет на класиранията на клубните състезатели ({selectedYear} г.)
           </h2>
@@ -432,26 +432,26 @@ export default function StandingsReport({
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <BentoCard className="p-3.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800">
+        <BentoCard className="p-3.5 rounded-xl border border-border/80">
           <p className="text-[11px] text-zinc-500">Общо класирания</p>
           <p className="mt-1 text-xl font-bold text-zinc-900 dark:text-white">
             {stats.totalRows}
           </p>
         </BentoCard>
-        <BentoCard className="p-3.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800">
+        <BentoCard className="p-3.5 rounded-xl border border-border/80">
           <p className="text-[11px] text-zinc-500">Клубни състезатели</p>
           <p className="mt-1 text-xl font-bold text-indigo-600">
             {stats.uniqueAthletes}
           </p>
         </BentoCard>
-        <BentoCard className="p-3.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800">
+        <BentoCard className="p-3.5 rounded-xl border border-border/80">
           <p className="text-[11px] text-zinc-500">Призови места (1–3/4)</p>
           <p className="mt-1 text-xl font-bold text-amber-600">
             {stats.podiumCount}
           </p>
         </BentoCard>
         <BentoCard
-          className="p-3.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-900"
+          className="p-3.5 rounded-xl border border-border/80 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-900"
           onClick={() => setShowSources((v) => !v)}
         >
           <p className="text-[11px] text-zinc-500">
@@ -465,7 +465,7 @@ export default function StandingsReport({
 
       {/* Source files drawer */}
       {showSources && (
-        <BentoCard className="p-4 rounded-xl border border-zinc-200/80 dark:border-zinc-800 space-y-2.5">
+        <BentoCard className="p-4 rounded-xl border border-border/80 space-y-2.5">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-300">
               Качени документи за {selectedYear} г. ({sources.length} бр.)
@@ -755,7 +755,7 @@ export default function StandingsReport({
       </div>
 
       {/* Results Table */}
-      <div className="overflow-x-auto rounded-xl border border-zinc-200/80 dark:border-zinc-800">
+      <div className="overflow-x-auto rounded-xl border border-border/80">
         <table className="w-full text-left text-xs">
           <thead className="bg-zinc-50 text-[11px] font-semibold uppercase text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300">
             <tr>
@@ -799,7 +799,7 @@ export default function StandingsReport({
                     key={row.id}
                     className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40"
                   >
-                    <td className="px-3.5 py-2.5 font-semibold text-zinc-900 dark:text-zinc-100">
+                    <td className="px-3.5 py-2.5 font-semibold text-foreground">
                       {row.athleteName}
                       {row.partnerName && (
                         <span className="block text-[11px] font-normal text-zinc-500">

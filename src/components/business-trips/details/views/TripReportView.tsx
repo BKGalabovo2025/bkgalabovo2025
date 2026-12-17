@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { CalendarClock, Download, Eye, Loader2, Pencil } from "lucide-react";
 import Link from "next/link";
@@ -133,7 +133,7 @@ export function TripReportView() {
           <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
             Финансов & спортно-технически доклад
           </h2>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="text-xs text-muted-foreground">
             Обобщен отчет за постигнати резултати и разходвани средства
           </p>
         </div>
@@ -281,7 +281,7 @@ export function TripReportView() {
 
           <div className="space-y-2 text-xs">
             <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
-              <span className="text-zinc-500 dark:text-zinc-400">
+              <span className="text-muted-foreground">
                 Общо разходи за командировката:
               </span>
               <span className="font-bold text-zinc-900 dark:text-white">
@@ -297,7 +297,7 @@ export function TripReportView() {
             </div>
             {summary.calcPerDiemEUR > 0 && (
               <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
-                <span className="text-zinc-500 dark:text-zinc-400">
+                <span className="text-muted-foreground">
                   В т.ч. ведомост дневни пари:
                 </span>
                 <span className="font-bold text-zinc-900 dark:text-white">
@@ -308,7 +308,7 @@ export function TripReportView() {
             )}
             {!summary.hasFuelReceipts && summary.effectiveFuelEUR > 0 && (
               <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
-                <span className="text-zinc-500 dark:text-zinc-400">
+                <span className="text-muted-foreground">
                   В т.ч. гориво по норма:
                 </span>
                 <span className="font-bold text-zinc-900 dark:text-white">
@@ -319,7 +319,7 @@ export function TripReportView() {
             )}
             {summary.invoicedPlusFuelEUR > 0 && (
               <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
-                <span className="text-zinc-500 dark:text-zinc-400">
+                <span className="text-muted-foreground">
                   В т.ч. фактурирани разходи (+ гориво):
                 </span>
                 <span className="font-bold text-zinc-900 dark:text-white">
@@ -329,9 +329,7 @@ export function TripReportView() {
               </div>
             )}
             <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
-              <span className="text-zinc-500 dark:text-zinc-400">
-                Брой фактури:
-              </span>
+              <span className="text-muted-foreground">Брой фактури:</span>
               <span className="font-medium text-zinc-900 dark:text-white">
                 <Link
                   href={`/accounting/trips/${trip.id}/expenses`}
@@ -343,9 +341,7 @@ export function TripReportView() {
               </span>
             </div>
             <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
-              <span className="text-zinc-500 dark:text-zinc-400">
-                Статус на отчитане:
-              </span>
+              <span className="text-muted-foreground">Статус на отчитане:</span>
               <span
                 className={`font-semibold ${
                   trip.status === "completed"
@@ -368,22 +364,20 @@ export function TripReportView() {
 
           <div className="space-y-2 text-xs">
             <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
-              <span className="text-zinc-500 dark:text-zinc-400">Място:</span>
+              <span className="text-muted-foreground">Място:</span>
               <span className="font-semibold text-zinc-900 dark:text-white">
                 {trip.destination}
               </span>
             </div>
             <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
-              <span className="text-zinc-500 dark:text-zinc-400">Период:</span>
+              <span className="text-muted-foreground">Период:</span>
               <span className="text-zinc-700 dark:text-zinc-300">
                 {formatDateShort(trip.startDate)} –{" "}
                 {formatDateShort(trip.endDate)}
               </span>
             </div>
             <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
-              <span className="text-zinc-500 dark:text-zinc-400">
-                Участници:
-              </span>
+              <span className="text-muted-foreground">Участници:</span>
               <span className="text-zinc-700 dark:text-zinc-300">
                 <Link
                   href={`/accounting/trips/${trip.id}/athletes`}

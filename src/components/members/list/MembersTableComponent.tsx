@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Calendar,
@@ -832,7 +832,7 @@ export function MembersTableComponent({
                             className="flex items-center gap-2.5"
                             title="Кликнете за отваряне на пълното досие на състезателя."
                           >
-                            <Avatar className="size-8 shrink-0 rounded-lg border border-zinc-200/80 dark:border-zinc-800">
+                            <Avatar className="size-8 shrink-0 rounded-lg border border-border/80">
                               {getValidAvatarUrl(member.avatarUrl) ? (
                                 <Image
                                   src={getValidAvatarUrl(member.avatarUrl)!}
@@ -855,7 +855,7 @@ export function MembersTableComponent({
                         </TableCell>
                         <TableCell className="px-3 py-2">
                           <div className="space-y-0.5">
-                            <div className="flex items-center gap-2 text-zinc-500 dark:text-zinc-400">
+                            <div className="flex items-center gap-2 text-muted-foreground">
                               <Mail
                                 className="size-3 shrink-0 text-zinc-400"
                                 strokeWidth={1.5}
@@ -865,7 +865,7 @@ export function MembersTableComponent({
                               </span>
                             </div>
                             {member.phone && (
-                              <div className="flex items-center gap-2 text-zinc-500 dark:text-zinc-400">
+                              <div className="flex items-center gap-2 text-muted-foreground">
                                 <Phone
                                   className="size-3 shrink-0 text-zinc-400"
                                   strokeWidth={1.5}
@@ -1073,7 +1073,7 @@ export function MembersTableComponent({
                         <div className="text-xs font-semibold text-zinc-900 truncate dark:text-white">
                           {member.firstName} {member.lastName}
                         </div>
-                        <div className="mt-0.5 flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
+                        <div className="mt-0.5 flex items-center gap-1.5 text-muted-foreground">
                           <Mail
                             className="size-3 shrink-0 text-zinc-400"
                             strokeWidth={1.5}
@@ -1083,7 +1083,7 @@ export function MembersTableComponent({
                           </span>
                         </div>
                         {member.phone && (
-                          <div className="mt-0.5 flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
+                          <div className="mt-0.5 flex items-center gap-1.5 text-muted-foreground">
                             <Phone
                               className="size-3 shrink-0 text-zinc-400"
                               strokeWidth={1.5}

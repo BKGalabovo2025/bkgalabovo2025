@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Box,
@@ -73,7 +73,7 @@ function InventoryMobileCard({
         "rounded-2xl border bg-white p-4 shadow-xs transition-all dark:bg-zinc-950",
         isHighlighted
           ? "border-indigo-500 ring-2 ring-indigo-500/40 bg-indigo-50/10 dark:border-indigo-400 dark:bg-indigo-950/20"
-          : "border-zinc-200 dark:border-zinc-800"
+          : "border-border"
       )}
     >
       <div className="flex items-start justify-between gap-3">
@@ -81,9 +81,7 @@ function InventoryMobileCard({
           <h3 className="font-semibold text-zinc-900 dark:text-white">
             {item.name}
           </h3>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            {allocationText}
-          </p>
+          <p className="text-xs text-muted-foreground">{allocationText}</p>
         </div>
         <div className="inline-flex shrink-0 items-center justify-center rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300">
           {item.totalQuantity} бр.
@@ -458,7 +456,7 @@ export default function InventoryClient({
                     "bg-indigo-50/40 ring-2 ring-indigo-500/40 dark:bg-indigo-950/20"
                 )}
               >
-                <TableCell className="font-medium text-zinc-900 dark:text-zinc-100">
+                <TableCell className="font-medium text-foreground">
                   {item.name}
                 </TableCell>
                 <TableCell className="text-center">
@@ -513,7 +511,7 @@ export default function InventoryClient({
               <TableRow className="dark:border-zinc-800">
                 <TableCell
                   colSpan={4}
-                  className="h-24 text-center text-zinc-500 dark:text-zinc-400"
+                  className="h-24 text-center text-muted-foreground"
                 >
                   Няма добавено оборудване.
                 </TableCell>

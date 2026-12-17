@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Loader2, Search, UserPlus } from "lucide-react";
 import { useState } from "react";
@@ -87,7 +87,7 @@ export function AddMemberToFamilyDialog({
               <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
                 Добавяне към семейството
               </DialogTitle>
-              <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="truncate text-xs text-muted-foreground">
                 Изберете свободен член за добавяне
               </p>
             </div>
@@ -141,7 +141,7 @@ export function AddMemberToFamilyDialog({
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex flex-col">
-                    <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                    <span className="text-sm font-medium text-foreground">
                       {member.firstName} {member.lastName}
                     </span>
                     <span className="text-[10px] tracking-widest text-zinc-400 uppercase">

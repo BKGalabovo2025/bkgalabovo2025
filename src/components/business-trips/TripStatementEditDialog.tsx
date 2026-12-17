@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { differenceInCalendarDays } from "date-fns";
 import {
@@ -639,7 +639,7 @@ export function TripStatementEditDialog({
               <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
                 Отчитане на реални дни, нощувки и ранно прибиране
               </DialogTitle>
-              <DialogDescription className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+              <DialogDescription className="truncate text-xs text-muted-foreground">
                 Обновява Доклада, Констативния протокол, Пътния лист и
                 окончателната Ведомост
               </DialogDescription>
@@ -787,10 +787,10 @@ export function TripStatementEditDialog({
 
             {/* Корекция на транспорт и курсове */}
             {trip.transportType === "fuel_only" && (
-              <div className="mt-3.5 pt-3 border-t border-zinc-200/80 dark:border-zinc-800">
+              <div className="mt-3.5 pt-3 border-t border-border/80">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-2">
                   <div className="space-y-0.5">
-                    <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
+                    <p className="text-xs font-semibold text-foreground flex items-center gap-1.5">
                       🚗 Отчет за транспорт и курсове (МПС)
                     </p>
                     <p className="text-[10px] text-muted-foreground">
@@ -870,7 +870,7 @@ export function TripStatementEditDialog({
                     <span className="text-[11px] text-muted-foreground block font-medium">
                       Общо км по пътен лист:
                     </span>
-                    <div className="h-8 px-3 rounded-md border border-zinc-200 bg-zinc-100/80 dark:border-zinc-800 dark:bg-zinc-800/80 flex items-center font-bold text-zinc-900 dark:text-zinc-100">
+                    <div className="h-8 px-3 rounded-md border border-zinc-200 bg-zinc-100/80 dark:border-zinc-800 dark:bg-zinc-800/80 flex items-center font-bold text-foreground">
                       {(() => {
                         const isDaily =
                           trip.vehicle?.commuteMode === "daily_commute";
@@ -997,7 +997,7 @@ export function TripStatementEditDialog({
                         className={`cursor-pointer text-xs font-semibold ${
                           p.excluded
                             ? "line-through text-zinc-400"
-                            : "text-zinc-900 dark:text-zinc-100"
+                            : "text-foreground"
                         }`}
                       >
                         {p.name}

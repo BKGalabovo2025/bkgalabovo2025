@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Calendar as CalendarIcon,
@@ -398,7 +398,7 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
                 <CardTitle className="text-[11px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
                   Разпределение на приходите
                 </CardTitle>
-                <CardDescription className="mt-2 text-sm font-light text-zinc-500 dark:text-zinc-400">
+                <CardDescription className="mt-2 text-sm font-light text-muted-foreground">
                   Визуализация на източниците за избрания период
                 </CardDescription>
               </div>
@@ -451,7 +451,7 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
                   <p className="mt-1 text-2xl font-semibold tracking-tight text-zinc-900 dark:text-white">
                     {isPending ? "—" : formatPrice(data.tripsExpensesTotal)}
                   </p>
-                  <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+                  <p className="mt-0.5 text-xs text-muted-foreground">
                     {data.tripsCount}{" "}
                     {data.tripsCount === 1 ? "командировка" : "командировки"} за
                     периода
@@ -544,7 +544,7 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
                                 {s.memberName}
                               </Link>
                             ) : (
-                              <span className="font-medium text-zinc-900 dark:text-zinc-100">
+                              <span className="font-medium text-foreground">
                                 {s.memberName}
                               </span>
                             )}
@@ -593,7 +593,7 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
                             </Badge>
                           </div>
                         </TableCell>
-                        <TableCell className="text-right text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                        <TableCell className="text-right text-sm font-medium text-foreground">
                           {formatPrice(s.totalAmount)}
                         </TableCell>
                         <TableCell
@@ -728,7 +728,7 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
                           {s.memberName}
                         </Link>
                       ) : (
-                        <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                        <span className="text-sm font-medium text-foreground">
                           {s.memberName}
                         </span>
                       )}
@@ -746,7 +746,7 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
                       )}
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                      <span className="text-sm font-semibold text-foreground">
                         {formatPrice(s.totalAmount)}
                       </span>
                       <DropdownMenu>

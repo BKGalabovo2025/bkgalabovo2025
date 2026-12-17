@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
 import { docIdSchema, parseActionInput } from "@/lib/actions/zod-helpers";
-import { ensureAdmin } from "@/lib/auth-utils";
+import { ensureAdmin, ensureAdminWithSite } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { serializeFirestoreData } from "@/lib/serialize-utils";
 import { serverCache } from "@/lib/server-cache";
@@ -22,7 +22,6 @@ export async function addMemberToFamilyAction(
   idToken: string
 ) {
   try {
-    await ensureAdmin(idToken);
     const parsed = parseActionInput(FamilyMemberPairSchema, {
       familyId,
       memberId,
@@ -34,6 +33,10 @@ export async function addMemberToFamilyAction(
 
     const familyRef = adminDb.collection("families").doc(familyId);
     const memberRef = adminDb.collection("members").doc(memberId);
+    const familySnap = await familyRef.get();
+    const familySiteId =
+      (familySnap.data()?.siteId as string | undefined) || "bkgalabovo";
+    await ensureAdminWithSite(idToken, familySiteId);
 
     // Update family document
     await familyRef.update({
@@ -71,7 +74,6 @@ export async function removeMemberFromFamilyAction(
   idToken: string
 ) {
   try {
-    await ensureAdmin(idToken);
     const parsed = parseActionInput(FamilyMemberPairSchema, {
       familyId,
       memberId,
@@ -83,6 +85,10 @@ export async function removeMemberFromFamilyAction(
 
     const familyRef = adminDb.collection("families").doc(familyId);
     const memberRef = adminDb.collection("members").doc(memberId);
+    const preSnap = await familyRef.get();
+    const familySiteId =
+      (preSnap.data()?.siteId as string | undefined) || "bkgalabovo";
+    await ensureAdminWithSite(idToken, familySiteId);
 
     const familyDeleted = await adminDb.runTransaction(async (tx) => {
       const familySnap = await tx.get(familyRef);
@@ -143,7 +149,7 @@ export async function createFamilyAction(
   siteId: string = "bkgalabovo"
 ) {
   try {
-    const user = await ensureAdmin(idToken);
+    const user = await ensureAdminWithSite(idToken, siteId);
     const adminDb = getAdminDb();
 
     const familyRef = await adminDb.collection("families").add({
@@ -179,17 +185,18 @@ export async function updateFamilyNameAction(
   idToken: string
 ) {
   try {
-    const user = await ensureAdmin(idToken);
     const adminDb = getAdminDb();
+    const familyRef = adminDb.collection("families").doc(familyId);
+    const familySnap = await familyRef.get();
+    const familySiteId =
+      (familySnap.data()?.siteId as string | undefined) || "bkgalabovo";
+    const user = await ensureAdminWithSite(idToken, familySiteId);
 
-    await adminDb
-      .collection("families")
-      .doc(familyId)
-      .update({
-        name,
-        updatedAt: FieldValue.serverTimestamp(),
-        updatedBy: { uid: user.uid, email: user.email },
-      });
+    await familyRef.update({
+      name,
+      updatedAt: FieldValue.serverTimestamp(),
+      updatedBy: { uid: user.uid, email: user.email },
+    });
 
     serverCache.invalidatePattern("families:");
     revalidatePath(`/families/${familyId}`);
@@ -208,7 +215,9 @@ export async function updateFamilyNameAction(
 
 export async function getFamiliesFeedAction(siteId?: string) {
   try {
-    const user = await ensureAdmin();
+    const user = siteId
+      ? await ensureAdminWithSite(undefined, siteId)
+      : await ensureAdmin();
     const allowedSites = (user as { allowedSites?: string[] }).allowedSites;
     if (
       siteId &&

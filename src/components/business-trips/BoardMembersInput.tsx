@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Check, Plus, RotateCcw, Users } from "lucide-react";
 import React from "react";
@@ -51,7 +51,7 @@ export function BoardMembersInput({
     <div className="space-y-2">
       {/* Лента за бърз избор на официалните членове на УС */}
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1 mr-1">
+        <span className="text-[11px] font-medium text-muted-foreground flex items-center gap-1 mr-1">
           <Users className="size-3.5 text-indigo-500" />
           Официален състав:
         </span>

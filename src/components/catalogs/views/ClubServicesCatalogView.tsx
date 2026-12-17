@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Activity, Plus, Tag, Wrench } from "lucide-react";
 import Link from "next/link";
@@ -81,7 +81,7 @@ export function ClubServicesCatalogView() {
           <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-900 dark:text-white">
             Клубни услуги &amp; Наеми
           </h3>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="text-xs text-muted-foreground">
             Каталог на допълнителни клубни услуги — шкафчета, наем на ракети,
             наплитане и консумативи.
           </p>

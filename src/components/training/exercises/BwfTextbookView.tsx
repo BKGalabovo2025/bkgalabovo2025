@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   BookOpen,
@@ -269,7 +269,7 @@ export function BwfTextbookView({ savedExercises = [] }: BwfTextbookViewProps) {
       {/* Филтър по възраст + Печат */}
       <div className="flex flex-col gap-3 rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-2xs sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800 dark:bg-zinc-900/60">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+          <span className="mr-1 text-xs font-semibold text-muted-foreground">
             Възрастова група:
           </span>
           {AGE_FILTERS.map((age) => (
@@ -396,7 +396,7 @@ export function BwfTextbookView({ savedExercises = [] }: BwfTextbookViewProps) {
                       {activeChapter.methodology.safetyBiomechanics}
                     </p>
                   </div>
-                  <p className="flex items-center gap-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
+                  <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
                     <GraduationCap className="size-3.5 shrink-0 text-indigo-500" />
                     <span>{activeChapter.methodology.officialSource}</span>
                   </p>
@@ -483,7 +483,7 @@ export function BwfTextbookView({ savedExercises = [] }: BwfTextbookViewProps) {
                           </div>
 
                           <div className="flex items-center justify-between border-t border-zinc-100 pt-2.5 dark:border-zinc-800">
-                            <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                            <span className="text-[11px] text-muted-foreground">
                               {ex.durationMinutes} мин.
                             </span>
                             <Button

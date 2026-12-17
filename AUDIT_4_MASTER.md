@@ -993,3 +993,140 @@ _(По-долу са документирани новооткритите ко�
 
 - **Production Readiness:** **НЕ Е ГОТОВ БЕЗ КОРЕКЦИЯ НА `A4-SEC-004` И `A4-FIN-004`** (или **ГОТОВ С УСЛОВИЯ** след незабавното затваряне на **`A4-SEC-004`** — публичните медицински свидетелства в Storage — и **`A4-FIN-004`** — сторнирани продажби, отчитани като задължения).
 - **Остатъчни рискове и непроверено:** Физически мобилни устройства (iOS Safari / Android Chrome), реален `next build` Service Worker (`public/sw.js`), production Vercel secrets/SMTP/Gemini квоти, реален DR restore в staging среда и масовата миграция на `zinc-*`/`slate-*` по модулите (`448` / `138` файла).
+
+---
+
+## 10. ОДИТЕН ЦИКЪЛ `072b62dc` (ОДИТ 1 + ОДИТ 2 + ОДИТ 3 + ОДИТ 4 | 2026-12-17)
+
+- **Дата и час:** 2026-12-17T10:45+02:00
+- **Branch / Commit:** `main` (`072b62dc`, синхронизиран с `origin/main`)
+- **Работно дърво по време на одита:** Чисто (`nothing to commit, working tree clean`; не са променяни код, база данни, конфигурации или реални данни).
+- **Обхват на промените след цикъл `0191fc4c`:** 35 комита (`09548a2f..072b62dc`), включващи:
+  - Поправките от предходния цикъл (`09548a2f`);
+  - Ъпгрейд до **Next.js `16.5.1`**;
+  - **Resilient Firestore Failover** (`src/lib/firestore-resilient-proxy.ts` с Primary + Backup Firestore);
+  - Нови счетоводни/отчетни модули: **Склад фактури** (`/accounting/invoices`, `src/lib/actions/invoices.ts`, `/api/ai/parse-invoice`), **Субсидии** (`/reports/subsidies`, `src/lib/actions/subsidies.ts`), **Класирания** (`/reports/standings`, `src/lib/actions/standings-report.ts`, `/api/ai/extract-standings`), и **ММС** (`/mms`, `src/lib/actions/mms.ts`, `src/lib/mms-export.ts`, `/api/ai/mms/*`).
+
+### 10.1. Реално изпълнени недеструктивни проверки (`072b62dc`)
+
+- `npm run typecheck` (`tsc --noEmit`) — **0 грешки**.
+- `npm run lint` (`eslint . --cache`) — **0 грешки**.
+- `npm run check:circular` (`madge --circular --extensions ts,tsx src`) — **1,217 файла обработени, 0 циклични зависимости**.
+- `npm test` (`vitest run`) — **114 тестови файла / 777 теста преминаха успешно** (вкл. `feedback-service.test.ts` вече без `stderr` грешка).
+- **Непроверимо в текущия цикъл:** Физически мобилни устройства (iOS/Android), живи production логове във Vercel, реални Gemini/SMTP квоти и реален DR restore тест в изолирана staging среда.
+
+### 10.2. Верификация на предишния план за поправки (от цикъл `0191fc4c`)
+
+- **`A4-SEC-004` — ПОТВЪРДЕНО ОТСТРАНЕН:** `public: true` за медицински свидетелства е премахнат; `members.ts:945` вече прилага `ensureAdminWithSite(input.idToken, memberSiteId)`, покрито от `medical-upload.test.ts` и `storage-security.test.ts`.
+- **`A4-FIN-004` — ПОТВЪРДЕНО ОТСТРАНЕН:** `src/lib/sale-predicates.ts:29` вече изрично изключва сторнирани продажби (`if (!sale || sale.status === "cancelled") return false;`).
+- **`A4-RBAC-003` — ПОТВЪРДЕНО ОТСТРАНЕН:** `rankings.ts:52,83`, `certificate-issuance-server.ts:33,288`, `events.ts:422,476,519,622,644` и `document-requests.ts:97,961,1022` вече прилагат `ensureAdminWithSite`. *(Забележка: в `certificate-issuance-server.ts:485,725` все още се използва `ensureAdminFromSession()` без `siteId` филтър на ниво функция — пренесено като част от `A4-RBAC-004`.)*
+- **`A4-SEC-005` & `A4-TST-001` — ПОТВЪРДЕНО ОТСТРАНЕНИ:** `"/offline"` е добавен в `src/proxy.ts:5`; `feedback-service.test.ts` преминава чисто без `stderr` грешка.
+
+### 10.3. Актуализирана карта на новите модули и връзки (`072b62dc`)
+
+| Модул | Основна бизнес цел | Подава данни към | Получава данни от |
+| :--- | :--- | :--- | :--- |
+| **Склад фактури (`/accounting/invoices`)** | Единен годишен регистър на фактури, бонове и платежни нареждания | Субсидии, ММС (Опис документи Прил. 4), Командировки | Качване + AI разчитане (`/api/ai/parse-invoice`), Командировки |
+| **Субсидии (`/reports/subsidies`)** | Разпределение на разходи (т. 4.1–4.7) и оптимизация на командировки | ММС (Отчитане), Годишен отчет | Склад фактури, Командировки (`business_trips`) |
+| **Класирания (`/reports/standings`)** | Извличане на всички клубни класирания и **Конкуренция** (RTF + AI) | ММС (Приложение 3 т. 2–3), Годишен отчет (медали) | Членове, График (`events`), Командировки (качени протоколи) |
+| **ММС (`/mms`)** | Динамично кандидатстване, отчитане (Прил. 1–5), Паспорт на клуба и Протоколи УС | Експорти (Word `.doc`, Excel `.xlsx`, Печат) | Членове (вкл. нац. състезател / спортно у-ще), Класирания, Субсидии, Склад фактури, График, Командировки, AI (`gemini-mms.ts`) |
+
+### 10.4. Новооткрити констатации (ОДИТ 1–4 | цикъл `072b62dc`)
+
+#### `A4-RBAC-004` — Липсваща tenant проверка (`ensureAdminWithSite`) в новите модули `subsidies.ts`, `invoices.ts`, `mms.ts` (delete) и `parse-invoice`
+
+- **Проблем:** Новите сървърни действия в `src/lib/actions/subsidies.ts` (`34, 222, 325`), `src/lib/actions/invoices.ts` (`44, 408, 459, 502, 558`), `deleteMmsYearProjectAction` в `src/lib/actions/mms.ts` (`624`) и `POST /api/ai/parse-invoice` (`63`) проверяват само `ensureAdmin()`, без да подават `siteId` към `ensureAdminWithSite(undefined, siteId)`.
+- **Категория:** ОДИТ 1 (`Security`) / ОДИТ 3 (`4.1` RBAC, `4.2` Multi-Tenant) / ОДИТ 4 (`4.17`)
+- **Статус:** `CONFIRMED ISSUE` (Потвърден дефект)
+- **Къде се намира:** `src/lib/actions/subsidies.ts:34,222,325`; `src/lib/actions/invoices.ts:44,408,459,502,558`; `src/lib/actions/mms.ts:624`; `src/app/api/ai/parse-invoice/route.ts:63`.
+- **Доказателство:** Изход от `Select-String` — извикват `await ensureAdmin()` вместо `await ensureAdminWithSite(undefined, siteId)`.
+- **Критичност:** Високо
+- **Засегнати модули:** Субсидии, Склад фактури, ММС, AI фактури.
+- **Бизнес последствия:** Администратор с права само за едно звено (`recoveryzone`) може да чете/модифицира/изтрива финансови документи и ММС проекти на другото звено (`bkgalabovo`), ако подаде неговия `siteId`.
+- **Препоръчано решение:** Замяна на `ensureAdmin()` с `ensureAdminWithSite(undefined, cleanSiteId)` във всички изброени функции (по модела на `getMmsYearWorkspaceAction`).
+- **Необходими тестове след поправката:** Unit тестове за cross-tenant отказ, `npm run typecheck`, `npm test`.
+- **Връзка с предишни одити:** Нов (нови модули след `0191fc4c`).
+
+#### `A4-SEC-006` — Липсващ `/mms/:path*` в `matcher` на Edge Proxy (`src/proxy.ts`)
+
+- **Проблем:** В `src/proxy.ts:48-75` масивът `config.matcher` изброява защитените маршрути (`/dashboard/:path*`, `/reports/:path*`, `/accounting/:path*` и др.), но новият защитен маршрут `/mms` не е добавен в него.
+- **Категория:** ОДИТ 1 (`Security`) / ОДИТ 3 (`4.1`, `4.17`)
+- **Статус:** `CONFIRMED ISSUE` (Потвърден дефект)
+- **Къде се намира:** `src/proxy.ts:48-75`.
+- **Доказателство:** Директен прочит на `src/proxy.ts:48-75` — липсва `"/mms/:path*"` (и `"/mms"`).
+- **Критичност:** Средно
+- **Засегнати модули:** ММС, Edge Proxy.
+- **Бизнес последствия:** Нелогнат потребител при директно отваряне на `/mms` не се пренасочва към `/login` от Edge Proxy (данните остават защитени от Server Actions, но страницата рендира клиентски loading shell).
+- **Препоръчано решение:** Добавяне на `"/mms/:path*"` в `config.matcher` на `src/proxy.ts`.
+- **Необходими тестове след поправката:** Добавяне на тест за `/mms` в `src/__tests__/proxy.test.ts`.
+- **Връзка с предишни одити:** Нов (`072b62dc`).
+
+#### `A4-PWA-002` — Липсващ `/mms` в `next.config.js` PWA `navigateFallbackDenylist` и `NetworkOnly`
+
+- **Проблем:** В `next.config.js:19-57` новият маршрут `/mms` липсва от `workboxOptions.navigateFallbackDenylist` и от `runtimeCaching` `NetworkOnly` шаблона.
+- **Категория:** ОДИТ 2 (`7` PWA) / ОДИТ 4 (`4.12`)
+- **Статус:** `CONFIRMED ISSUE` (Потвърден дефект)
+- **Къде се намира:** `next.config.js:19-57`.
+- **Доказателство:** Директен прочит на `next.config.js:19-57`.
+- **Критичност:** Средно
+- **Засегнати модули:** PWA / Service Worker, ММС.
+- **Бизнес последствия:** Риск в production Service Worker да третира навигацията към `/mms` като офлайн fallback вместо `NetworkOnly`.
+- **Препоръчано решение:** Добавяне на `/^\/mms/` в `navigateFallbackDenylist` и `mms` в `NetworkOnly` `urlPattern` в `next.config.js`.
+- **Необходими тестове след поправката:** `npm run build` и проверка на генерирания `public/sw.js`.
+- **Връзка с предишни одити:** Нов (`072b62dc`).
+
+#### `A4-AI-001` — Липса на Rate Limiting в новите ММС AI маршрути
+
+- **Проблем:** `POST /api/ai/mms/analyze-document` и `POST /api/ai/mms/generate-section` нямат `checkRateLimit` по потребител/IP за Gemini API заявките.
+- **Категория:** ОДИТ 2 (`5` AI) / ОДИТ 3 (`4.6`) / ОДИТ 4 (`4.17, 4.19`)
+- **Статус:** `POTENTIAL RISK` (Потенциален риск)
+- **Къде се намира:** `src/app/api/ai/mms/analyze-document/route.ts`; `src/app/api/ai/mms/generate-section/route.ts`.
+- **Доказателство:** Директен прочит на двата файла — липсва извикване на `@/lib/rate-limit`.
+- **Критичност:** Средно
+- **Засегнати модули:** ММС AI.
+- **Бизнес последствия:** Риск от претоварване на Gemini квотата при многократни последователни заявки.
+- **Препоръчано решение:** Добавяне на `checkRateLimit` (подобно на другите API endpoints в проекта).
+- **Необходими тестове след поправката:** Unit тест за 429 отговор при надвишен лимит.
+- **Връзка с предишни одити:** Нов (`072b62dc`).
+
+#### `A4-TST-002` — Липсващи unit/integration тестове за новите сървърни модули (`mms`, `subsidies`, `invoices`, `standings-report`)
+
+- **Проблем:** Докато `standings-parser.ts` и `subsidy-solver.ts` имат unit тестове, сървърните действия `mms.ts`, `subsidies.ts`, `invoices.ts`, `standings-report.ts` и експортите `mms-export.ts` нямат автоматизирани тестове.
+- **Категория:** ОДИТ 1 & ОДИТ 3 (`4.17`)
+- **Статус:** `CONFIRMED ISSUE` (Потвърден пропуск в тестовото покритие)
+- **Къде се намира:** `src/lib/actions/mms.ts`, `subsidies.ts`, `invoices.ts`, `standings-report.ts`, `src/lib/mms-export.ts`.
+- **Доказателство:** Списъкът на тестовите файлове от `vitest run` (`114` файла).
+- **Критичност:** Средно
+- **Засегнати модули:** ММС, Субсидии, Склад фактури, Класирания.
+- **Бизнес последствия:** Риск от регресии при бъдещи редакции на бизнес правилата (тавани, превалутиране, класификация на турнири).
+- **Препоръчано решение:** Добавяне на unit тестове за `classifyTournamentCategory`, `cleanTournamentTitle`, `deep merge` и tenant изолацията.
+- **Необходими тестове след поправката:** `npm test`.
+- **Връзка с предишни одити:** Нов (`072b62dc`).
+
+---
+
+### 10.5. План за поправки (цикъл `072b62dc` — 5 нови задачи)
+
+> **Статус:** Очаква изрично индивидуално одобрение по конкретно ID преди каквато и да е промяна по кода.
+
+| Етап | Приоритет | Брой задачи | Задачи |
+| :--- | :--- | :---: | :--- |
+| **ЕТАП 1** | Критично | **0** | *(всички критични от предходните цикли са отстранени)* |
+| **ЕТАП 2** | Високо | **1** | `A4-RBAC-004` |
+| **ЕТАП 3** | Средно | **4** | `A4-SEC-006`, `A4-PWA-002`, `A4-AI-001`, `A4-TST-002` |
+| **ЕТАП 4** | Ниско | **0** | *(няма нови нископриоритетни дефекти; `A4-DESIGN-002` остава за общата дизайн миграция)* |
+| **ОБЩО** | | **5** | |
+
+#### ЕТАП 2 – ВИСОКИ (1 задача)
+- [x] **`A4-RBAC-004`** `[SECURITY]` **Прилагане на `ensureAdminWithSite` в `subsidies.ts`, `invoices.ts`, `mms.ts:624` и `parse-invoice/route.ts`** — _Тестове:_ Unit тестове за cross-tenant отказ, `typecheck`, `npm test`.
+
+#### ЕТАП 3 – СРЕДНИ (4 задачи)
+- [x] **`A4-SEC-006`** `[SECURITY]` **Добавяне на `"/mms/:path*"` в `src/proxy.ts` `matcher`** — _Тестове:_ `proxy.test.ts`.
+- [x] **`A4-PWA-002`** **Добавяне на `/mms` в `next.config.js` PWA `navigateFallbackDenylist` и `NetworkOnly`** — _Тестове:_ `npm run build` и проверка на `public/sw.js`.
+- [x] **`A4-AI-001`** `[SECURITY]` **Добавяне на `checkRateLimit` в `/api/ai/mms/analyze-document` и `/api/ai/mms/generate-section`** — _Тестове:_ Unit тест за 429 отговор.
+- [x] **`A4-TST-002`** **Добавяне на unit тестове за `mms.ts`, `mms-export.ts`, `subsidies.ts` и `invoices.ts`** — _Тестове:_ `npm test`.
+
+### 10.6. Финална оценка (`072b62dc`)
+
+- **Общо състояние:** Системата е значително стабилизирана — всички критични и високи дефекти от предходния цикъл (`A4-SEC-004`, `A4-FIN-004`, `A4-RBAC-003`) са **потвърдено отстранени**, `typecheck`, `lint`, `check:circular` (1,217 файла) и **777 Vitest теста** преминават с **0 грешки**, а Lighthouse Quality Gate е **100/100** на 4-те представителни маршрута.
+- **Production Readiness:** **ГОТОВ С УСЛОВИЯ** — няма останали критични дефекти; препоръчва се последователно одобрение и изпълнение на **`A4-RBAC-004`** (висока) и четирите средни задачи (`A4-SEC-006`, `A4-PWA-002`, `A4-AI-001`, `A4-TST-002`) в текущия работен цикъл.

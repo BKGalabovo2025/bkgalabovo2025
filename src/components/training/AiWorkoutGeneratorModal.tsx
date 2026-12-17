@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   AlertTriangle,
@@ -183,9 +183,7 @@ function WorkoutDayCard({
       <div className="flex flex-col justify-between gap-2 rounded-xl border border-zinc-200/80 bg-zinc-50 p-3.5 sm:flex-row sm:items-center dark:border-zinc-800 dark:bg-zinc-900">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-              {day.dayName}
-            </h4>
+            <h4 className="text-sm font-bold text-foreground">{day.dayName}</h4>
             {day.calendarDate && (
               <Badge
                 variant="outline"
@@ -200,9 +198,7 @@ function WorkoutDayCard({
               </Badge>
             )}
           </div>
-          <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-            {day.focus}
-          </p>
+          <p className="mt-0.5 text-xs text-muted-foreground">{day.focus}</p>
         </div>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400">
@@ -218,7 +214,7 @@ function WorkoutDayCard({
         {day.warmup.join(" • ")}
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
+      <div className="overflow-x-auto rounded-xl border border-border">
         <table className="w-full text-left text-xs">
           <thead className="bg-zinc-100 text-[10px] tracking-wider text-zinc-600 uppercase dark:bg-zinc-900 dark:text-zinc-400">
             <tr>
@@ -229,7 +225,7 @@ function WorkoutDayCard({
               <th className="p-2.5">Указания</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+          <tbody className="divide-y divide-border">
             {day.exercises.map((ex, idx) => (
               <tr
                 key={ex.name + idx}
@@ -237,7 +233,7 @@ function WorkoutDayCard({
                 className="group cursor-pointer transition-colors hover:bg-blue-50/70 dark:hover:bg-blue-950/30"
                 title="Кликнете за пълно методическо описание от базата данни"
               >
-                <td className="p-2.5 font-semibold text-zinc-900 dark:text-zinc-100">
+                <td className="p-2.5 font-semibold text-foreground">
                   <div className="flex items-center gap-1.5 transition-colors group-hover:text-blue-600 dark:group-hover:text-blue-400">
                     <span>{ex.name}</span>
                     <Info className="size-3 shrink-0 text-blue-500 opacity-60 group-hover:opacity-100" />
@@ -248,7 +244,7 @@ function WorkoutDayCard({
                     </span>
                   )}
                 </td>
-                <td className="p-2.5 text-center font-bold text-zinc-900 dark:text-zinc-100">
+                <td className="p-2.5 text-center font-bold text-foreground">
                   {ex.sets}
                 </td>
                 <td className="p-2.5 text-center text-zinc-700 dark:text-zinc-300">
@@ -313,7 +309,7 @@ function LoadingState({ step }: { step: number }) {
       </div>
 
       <div className="space-y-1">
-        <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+        <h3 className="text-lg font-bold text-foreground">
           AI Треньорът подготвя програмата
         </h3>
         <p className="text-xs text-zinc-500">
@@ -640,7 +636,7 @@ export function AiWorkoutGeneratorModal({
       <div className="space-y-6">
         <div className="flex flex-col justify-between gap-4 rounded-2xl border border-zinc-200/80 bg-zinc-50 p-4 sm:flex-row sm:items-center dark:border-zinc-800 dark:bg-zinc-900">
           <div>
-            <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+            <h3 className="text-base font-bold text-foreground">
               {currentProgram.programTitle}
             </h3>
             <div className="mt-1 flex items-center gap-2 text-xs text-zinc-500">
@@ -754,7 +750,7 @@ export function AiWorkoutGeneratorModal({
               variant="outline"
               size="sm"
               asChild
-              className="rounded-xl border-zinc-200 dark:border-zinc-800"
+              className="rounded-xl border-border"
             >
               <Link href={`/members/${member.id}/ai-workouts`}>
                 <ArrowLeft className="mr-1.5 size-4" />

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { format } from "date-fns";
 import {
@@ -762,7 +762,7 @@ export default function ScheduleClient({
       {!isRecoveryZone && (
         <nav
           aria-label="Навигация в график"
-          className="no-scrollbar mb-4 flex gap-8 overflow-x-auto border-b border-zinc-200 dark:border-zinc-800"
+          className="no-scrollbar mb-4 flex gap-8 overflow-x-auto border-b border-border"
         >
           {SCHEDULE_SECTIONS.map((section) => (
             <Link

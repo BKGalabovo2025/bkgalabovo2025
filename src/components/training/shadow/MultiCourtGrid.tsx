@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   ArrowLeft,
@@ -512,7 +512,7 @@ export function MultiCourtGrid({
                   <DialogTitle className="text-sm font-bold text-zinc-900 sm:text-base dark:text-white">
                     Корт {focusedSlot?.courtNumber} — Детайлен изглед
                   </DialogTitle>
-                  <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400">
+                  <DialogDescription className="text-xs text-muted-foreground">
                     {focusedSlot?.isFullCourt
                       ? "Пълен корт (2 състезатели в двете полета)"
                       : "Половин корт (1 състезател)"}

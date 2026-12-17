@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Archive,
@@ -66,7 +66,7 @@ const statusConfig: Record<
   archived: {
     label: "Архивиран",
     bg: "bg-zinc-500/10",
-    text: "text-zinc-500 dark:text-zinc-400",
+    text: "text-muted-foreground",
     border: "border-zinc-500/20",
   },
 };
@@ -316,7 +316,7 @@ export function InquiriesTab({
                 <span className="size-2 rounded-full bg-rose-500" />
                 <span>НОВО</span>
               </div>
-              <p className="mt-1 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+              <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
                 Току-що изпратено запитване от клиент през сайта. Очаква първи
                 контакт или телефонно обаждане от екипа.
               </p>
@@ -327,7 +327,7 @@ export function InquiriesTab({
                 <span className="size-2 rounded-full bg-amber-500" />
                 <span>СВЪРЗАН</span>
               </div>
-              <p className="mt-1 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+              <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
                 Екипът се е свързал с клиента по телефона/чат. Проведен е
                 разговор и са обсъдени свободните часове и детайли.
               </p>
@@ -338,7 +338,7 @@ export function InquiriesTab({
                 <span className="size-2 rounded-full bg-emerald-500" />
                 <span>ЗАПИСАН</span>
               </div>
-              <p className="mt-1 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+              <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
                 Клиентът е потвърдил и е окончателно записан в графика за час
                 или тренировка. Участието е потвърдено.
               </p>
@@ -349,7 +349,7 @@ export function InquiriesTab({
                 <span className="size-2 rounded-full bg-zinc-400" />
                 <span>АРХИВ</span>
               </div>
-              <p className="mt-1 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+              <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
                 Приключило, отминало или отложено запитване, преместено за
                 отчетност, без да задръства активния списък.
               </p>
@@ -580,7 +580,7 @@ export function InquiriesTab({
                         {inq.procedureName || inq.eventTitle}
                       </h4>
                       {(inq.eventDate || inq.preferredTimeSlot) && (
-                        <p className="mt-0.5 flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+                        <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
                           <Calendar
                             className={`size-3 ${inq.siteId === "recoveryzone" ? "text-emerald-600" : "text-primary"}`}
                           />

@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+﻿/* eslint-disable @typescript-eslint/no-explicit-any */
 
 "use client";
 
@@ -149,10 +149,10 @@ export function BirthdayReminder() {
                 <PartyPopper className="size-4" />
               </div>
               <div>
-                <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                <p className="text-xs font-semibold text-foreground">
                   Няма рожденици в близките 14 дни
                 </p>
-                <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                <p className="text-[11px] text-muted-foreground">
                   {nextClosest ? (
                     <span>
                       Следващ:{" "}
@@ -226,7 +226,7 @@ export function BirthdayReminder() {
                   </AvatarFallback>
                 </Avatar>
                 <div>
-                  <p className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                  <p className="text-xs font-bold text-foreground">
                     {bday.member.firstName} {bday.member.lastName}
                   </p>
                   <p className="text-[10px] text-rose-600 dark:text-rose-400">

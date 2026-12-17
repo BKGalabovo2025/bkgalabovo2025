@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { CheckCircle2, Trophy } from "lucide-react";
 import React from "react";
@@ -194,7 +194,7 @@ export function TournamentMatchesSectionView() {
                             </div>
 
                             <div className="mt-auto flex items-center justify-between border-t border-muted-foreground/20 pt-3">
-                              <div className="font-mono text-lg font-light tracking-widest text-zinc-900 dark:text-zinc-100">
+                              <div className="font-mono text-lg font-light tracking-widest text-foreground">
                                 {match.score}
                               </div>
                               <Button

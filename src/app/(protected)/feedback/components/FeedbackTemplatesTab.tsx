@@ -1,4 +1,4 @@
-import { Globe, Pencil, Plus, Power, RotateCcw, Trash2 } from "lucide-react";
+﻿import { Globe, Pencil, Plus, Power, RotateCcw, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -170,7 +170,7 @@ export function FeedbackTemplatesTab({
       {/* Action Header */}
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h2 className="text-lg font-black tracking-tight text-zinc-900 dark:text-zinc-100">
+          <h2 className="text-lg font-black tracking-tight text-foreground">
             Шаблони на анкетите
           </h2>
           <p className="text-xs font-medium text-zinc-500">
@@ -292,7 +292,7 @@ export function FeedbackTemplatesTab({
                     {renderSiteStatusBadge(standingCampaign, isLiveOnSite)}
                   </div>
 
-                  <h3 className="text-base font-black tracking-tight text-zinc-900 dark:text-zinc-100">
+                  <h3 className="text-base font-black tracking-tight text-foreground">
                     {tmpl.name}
                   </h3>
 

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { format } from "date-fns";
 import {
@@ -884,7 +884,7 @@ export function BusinessTripManagerDialog({
                         <div>
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex flex-wrap items-center gap-2">
-                              <p className="font-semibold text-zinc-900 dark:text-zinc-100">
+                              <p className="font-semibold text-foreground">
                                 {trip.title}
                               </p>
                               {trip.orderNumber ? (
@@ -918,45 +918,45 @@ export function BusinessTripManagerDialog({
                           <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-zinc-600 dark:text-zinc-400">
                             <span className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
                               Протокол:{" "}
-                              <strong className="text-zinc-900 dark:text-zinc-100">
+                              <strong className="text-foreground">
                                 {getTripProtocolNumber(trip)}
                               </strong>
                             </span>
                             <span className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
                               Решение:{" "}
-                              <strong className="text-zinc-900 dark:text-zinc-100">
+                              <strong className="text-foreground">
                                 {getTripDecisionNumber(trip)}
                               </strong>
                             </span>
                             <span className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
                               Заповед:{" "}
-                              <strong className="text-zinc-900 dark:text-zinc-100">
+                              <strong className="text-foreground">
                                 {getTripOrderNumber(trip)}
                               </strong>
                             </span>
                             <span className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
                               Ведомост:{" "}
-                              <strong className="text-zinc-900 dark:text-zinc-100">
+                              <strong className="text-foreground">
                                 {getTripStatementNumber(trip)}
                               </strong>
                             </span>
                             {trip.transportType === "fuel_only" && (
                               <span className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
                                 Пътен лист:{" "}
-                                <strong className="text-zinc-900 dark:text-zinc-100">
+                                <strong className="text-foreground">
                                   {getTripFuelNumber(trip)}
                                 </strong>
                               </span>
                             )}
                             <span className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
                               Списък:{" "}
-                              <strong className="text-zinc-900 dark:text-zinc-100">
+                              <strong className="text-foreground">
                                 {getTripAttendanceNumber(trip)}
                               </strong>
                             </span>
                             <span className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
                               Доклад:{" "}
-                              <strong className="text-zinc-900 dark:text-zinc-100">
+                              <strong className="text-foreground">
                                 {getTripReportNumber(trip)}
                               </strong>
                             </span>

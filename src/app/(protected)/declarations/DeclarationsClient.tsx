@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { format } from "date-fns";
 import { bg } from "date-fns/locale";
@@ -155,7 +155,7 @@ export default function DeclarationsClient({
             )}
           >
             <div>
-              <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs font-medium text-muted-foreground">
                 Общо декларации
               </p>
               <p className="mt-1 text-2xl font-bold text-zinc-950 dark:text-white">
@@ -178,7 +178,7 @@ export default function DeclarationsClient({
             )}
           >
             <div>
-              <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs font-medium text-muted-foreground">
                 За състезатели (пълнолетни)
               </p>
               <p className="mt-1 text-2xl font-bold text-zinc-950 dark:text-white">
@@ -201,7 +201,7 @@ export default function DeclarationsClient({
             )}
           >
             <div>
-              <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs font-medium text-muted-foreground">
                 За родители / настойници
               </p>
               <p className="mt-1 text-2xl font-bold text-zinc-950 dark:text-white">
@@ -239,7 +239,7 @@ export default function DeclarationsClient({
               return (
                 <div className="rounded-2xl border border-zinc-100 bg-white p-12 text-center dark:border-zinc-900 dark:bg-zinc-950">
                   <FileText className="mx-auto mb-4 size-12 text-zinc-300" />
-                  <h3 className="mb-2 text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                  <h3 className="mb-2 text-lg font-bold text-foreground">
                     Няма намерени декларации
                   </h3>
                   <p className="text-zinc-500">
@@ -347,7 +347,7 @@ export default function DeclarationsClient({
             className="flex flex-col items-center justify-center rounded-2xl bg-zinc-100 p-8 text-center dark:bg-zinc-900"
           >
             <FileText className="mb-4 size-12 text-zinc-300" />
-            <h3 className="mb-2 text-lg font-bold text-zinc-900 dark:text-zinc-100">
+            <h3 className="mb-2 text-lg font-bold text-foreground">
               Оригинален PDF шаблон
             </h3>
             <p className="mb-6 text-sm text-zinc-500">

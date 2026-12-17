@@ -80,8 +80,8 @@ const MedicalCertificatePage = () => {
           <div className="flex flex-wrap items-center gap-2">
             {/* Interactive Date Picker */}
             <div className="flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs dark:border-zinc-700 dark:bg-zinc-800">
-              <Calendar className="size-3.5 text-zinc-500 dark:text-zinc-400" />
-              <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+              <Calendar className="size-3.5 text-muted-foreground" />
+              <span className="text-[11px] font-medium text-muted-foreground">
                 Дата:
               </span>
               <input
@@ -107,7 +107,7 @@ const MedicalCertificatePage = () => {
           <div className="space-y-1">
             <label
               htmlFor="clinicName"
-              className="block text-[11px] font-medium text-zinc-500 dark:text-zinc-400"
+              className="block text-[11px] font-medium text-muted-foreground"
             >
               Лечебно заведение / Клиника
             </label>
@@ -123,7 +123,7 @@ const MedicalCertificatePage = () => {
           <div className="space-y-1">
             <label
               htmlFor="doctorName"
-              className="block text-[11px] font-medium text-zinc-500 dark:text-zinc-400"
+              className="block text-[11px] font-medium text-muted-foreground"
             >
               Лекар (име / рег. №)
             </label>
@@ -139,7 +139,7 @@ const MedicalCertificatePage = () => {
           <div className="space-y-1">
             <label
               htmlFor="city"
-              className="block text-[11px] font-medium text-zinc-500 dark:text-zinc-400"
+              className="block text-[11px] font-medium text-muted-foreground"
             >
               Град / село
             </label>

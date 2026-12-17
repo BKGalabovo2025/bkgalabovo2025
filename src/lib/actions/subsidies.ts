@@ -6,7 +6,7 @@ import {
   getTripCalendarYear,
   round2,
 } from "@/app/(protected)/accounting/accounting-trip-helpers";
-import { ensureAdmin } from "@/lib/auth-utils";
+import { ensureAdminWithSite } from "@/lib/auth-utils";
 import {
   getTripDecisionNumber,
   getTripFuelNumber,
@@ -31,9 +31,9 @@ export async function getSubsidyWorkspaceAction(
   error?: string;
 }> {
   try {
-    await ensureAdmin();
-    const adminDb = getAdminDb();
     const cleanSiteId = siteId || "bkgalabovo";
+    await ensureAdminWithSite(undefined, cleanSiteId);
+    const adminDb = getAdminDb();
     const cacheKey = `subsidy:${cleanSiteId}:${year}`;
     if (forceRefresh) {
       serverCache.invalidate(cacheKey);
@@ -219,10 +219,10 @@ export async function saveSubsidyReportAction(
   report: SubsidyReport
 ): Promise<{ success: boolean; id?: string; error?: string }> {
   try {
-    await ensureAdmin();
+    const cleanSiteId = report.siteId || "bkgalabovo";
+    await ensureAdminWithSite(undefined, cleanSiteId);
     const adminDb = getAdminDb();
     const now = new Date().toISOString();
-    const cleanSiteId = report.siteId || "bkgalabovo";
     const cleanYear = Number(report.year) || 2026;
     const incomingExpenses = Array.isArray(report.externalExpenses)
       ? report.externalExpenses
@@ -322,9 +322,9 @@ export async function deleteSubsidyReportAction(
   id: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    await ensureAdmin();
     const adminDb = getAdminDb();
     if (!id || id.startsWith("new_")) {
+      await ensureAdminWithSite(undefined, "bkgalabovo");
       return { success: true };
     }
     const docRef = adminDb.collection("subsidy_reports").doc(id);
@@ -333,6 +333,7 @@ export async function deleteSubsidyReportAction(
       ? (existingSnap.data() as { siteId?: string; year?: number })
       : null;
 
+    await ensureAdminWithSite(undefined, existingData?.siteId || "bkgalabovo");
     await docRef.delete();
 
     if (existingData?.siteId && existingData?.year) {

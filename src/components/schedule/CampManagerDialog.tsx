@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Check,
@@ -312,7 +312,7 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
                 <Tent className="size-5" />
               </div>
               <div>
-                <DialogTitle className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
                   Управление на Лагер
                 </DialogTitle>
                 <DialogDescription

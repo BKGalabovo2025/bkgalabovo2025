@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { AlertCircle, ArrowRight, Bell, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
@@ -50,10 +50,10 @@ export const DashboardNotifications = ({
               <CheckCircle2 className="size-4" />
             </div>
             <div>
-              <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+              <p className="text-xs font-semibold text-foreground">
                 Няма просрочени задължения
               </p>
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              <p className="text-[11px] text-muted-foreground">
                 {isRecovery
                   ? "Всички проведени процедури са коректно отчетени"
                   : "Всички присъствия и клубни абонаменти са коректно отчетени"}
@@ -133,12 +133,12 @@ export const DashboardNotifications = ({
               className="group flex cursor-pointer flex-col gap-1 rounded-xl border border-rose-100/80 bg-white/95 p-2 sm:p-2.5 backdrop-blur-xs transition-all duration-200 hover:border-rose-300 hover:shadow-xs dark:border-zinc-800 dark:bg-zinc-900/95"
             >
               <div className="flex items-start justify-between gap-2">
-                <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                <span className="text-xs font-bold text-foreground">
                   {reminder.memberName}
                 </span>
                 <ArrowRight className="size-3.5 shrink-0 text-rose-400 transition-transform group-hover:translate-x-0.5 group-hover:text-rose-600" />
               </div>
-              <p className="text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+              <p className="text-[11px] leading-relaxed text-muted-foreground">
                 {reminder.description}
               </p>
             </div>

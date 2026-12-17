@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { ArrowRight, CheckCircle2, Clock, Inbox, Phone } from "lucide-react";
 import Link from "next/link";
@@ -193,7 +193,7 @@ export function InquiriesNotificationCard() {
                 )}
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                    <p className="text-xs font-bold text-foreground">
                       {item.name}
                     </p>
                     <p className="text-[11px] font-medium text-amber-800 dark:text-amber-400">
@@ -232,7 +232,7 @@ export function InquiriesNotificationCard() {
               <CheckCircle2 className="size-4.5" />
             </div>
             <div>
-              <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+              <p className="text-xs font-semibold text-foreground">
                 Няма нови чакащи запитвания
               </p>
               <p className="text-[11px] text-zinc-400">
@@ -271,7 +271,7 @@ export function InquiriesNotificationCard() {
             </span>
           </div>
           <div className="rounded-xl border border-zinc-100 bg-zinc-50/70 py-1.5 dark:border-zinc-800 dark:bg-zinc-800/40">
-            <span className="block text-xs font-bold text-zinc-500 dark:text-zinc-400">
+            <span className="block text-xs font-bold text-muted-foreground">
               {stats.archived}
             </span>
             <span className="text-[9px] font-semibold text-zinc-400 uppercase">

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Check,
@@ -282,7 +282,7 @@ export function TournamentResultsSectionView() {
                             "ring-2 ring-indigo-500/50 bg-indigo-50/30 dark:bg-indigo-950/20"
                         )}
                       >
-                        <TableCell className="text-center font-medium text-zinc-900 dark:text-zinc-100">
+                        <TableCell className="text-center font-medium text-foreground">
                           {getMedalEmoji(idx, s.wins)}
                         </TableCell>
                         <TableCell className="font-medium">

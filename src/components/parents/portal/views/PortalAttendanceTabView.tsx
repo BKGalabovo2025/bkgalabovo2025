@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   CalendarDays,
@@ -70,7 +70,7 @@ export function PortalAttendanceTabView() {
             variant="outline"
             size="icon"
             onClick={handlePrevMonth}
-            className="size-9 rounded-xl border-zinc-200 dark:border-zinc-800"
+            className="size-9 rounded-xl border-border"
             aria-label="Предишен месец"
           >
             <ChevronLeft size={16} />
@@ -87,7 +87,7 @@ export function PortalAttendanceTabView() {
             variant="outline"
             size="icon"
             onClick={handleNextMonth}
-            className="size-9 rounded-xl border-zinc-200 dark:border-zinc-800"
+            className="size-9 rounded-xl border-border"
             aria-label="Следващ месец"
           >
             <ChevronRight size={16} />
@@ -199,7 +199,7 @@ export function PortalAttendanceTabView() {
               return (
                 <div
                   key={record.id}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-2xl border border-zinc-100 bg-zinc-50/60 p-3 transition-colors hover:bg-white hover:border-zinc-200 dark:border-zinc-800/80 dark:bg-zinc-950/40 dark:hover:bg-zinc-900 shadow-2xs"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-2xl border border-zinc-100 bg-zinc-50/60 p-3 transition-colors hover:bg-white hover:border-border/80 dark:bg-zinc-950/40 dark:hover:bg-zinc-900 shadow-2xs"
                 >
                   <div className="flex items-center gap-3">
                     <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-white border border-zinc-200 text-zinc-700 font-mono text-xs font-bold shadow-2xs dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300">

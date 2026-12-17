@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { MoreHorizontal, Receipt } from "lucide-react";
 
@@ -84,7 +84,7 @@ export function MemberSalesHistoryMobileCard({
             {itemsList}
           </h3>
           <div className="mt-1 flex flex-col">
-            <span className="text-[10px] font-semibold text-zinc-900 dark:text-zinc-100">
+            <span className="text-[10px] font-semibold text-foreground">
               {sale.clientName ||
                 (familyMember
                   ? `${familyMember.firstName} ${familyMember.lastName}`.trim()

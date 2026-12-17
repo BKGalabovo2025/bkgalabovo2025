@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Calendar,
@@ -467,7 +467,7 @@ function PlannerClientContent({
           <div className="mt-3 flex items-center justify-between border-t border-zinc-100 pt-2 text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
             <span>
               Намерени са{" "}
-              <strong className="text-zinc-900 dark:text-zinc-100">
+              <strong className="text-foreground">
                 {filteredSessions.length}
               </strong>{" "}
               тренировки от общо {baseSessions.length}
@@ -482,10 +482,10 @@ function PlannerClientContent({
           {hasActiveFilters ? (
             <>
               <Filter className="mx-auto mb-4 size-12 text-zinc-300 dark:text-zinc-700" />
-              <h3 className="mb-2 text-lg font-bold text-zinc-900 dark:text-zinc-100">
+              <h3 className="mb-2 text-lg font-bold text-foreground">
                 Няма намерени тренировки за тези филтри
               </h3>
-              <p className="mx-auto mb-6 max-w-md text-sm text-zinc-500 dark:text-zinc-400">
+              <p className="mx-auto mb-6 max-w-md text-sm text-muted-foreground">
                 Опитайте да изчистите датата или думата за търсене, за да видите
                 всички тренировки.
               </p>
@@ -500,10 +500,10 @@ function PlannerClientContent({
           ) : activeTab === "upcoming" ? (
             <>
               <CalendarRange className="mx-auto mb-4 size-12 text-zinc-300 dark:text-zinc-700" />
-              <h3 className="mb-2 text-lg font-bold text-zinc-900 dark:text-zinc-100">
+              <h3 className="mb-2 text-lg font-bold text-foreground">
                 Няма предстоящи тренировки
               </h3>
-              <p className="mx-auto mb-6 max-w-md text-zinc-500 dark:text-zinc-400">
+              <p className="mx-auto mb-6 max-w-md text-muted-foreground">
                 Всички планирани тренировки са проведени или все още не сте
                 създали нови.
               </p>
@@ -517,10 +517,10 @@ function PlannerClientContent({
           ) : (
             <>
               <History className="mx-auto mb-4 size-12 text-zinc-300 dark:text-zinc-700" />
-              <h3 className="mb-2 text-lg font-bold text-zinc-900 dark:text-zinc-100">
+              <h3 className="mb-2 text-lg font-bold text-foreground">
                 Няма архивирани тренировки
               </h3>
-              <p className="mx-auto max-w-md text-zinc-500 dark:text-zinc-400">
+              <p className="mx-auto max-w-md text-muted-foreground">
                 Когато стартирате и финализирате тренировка през бутона „Старт“,
                 тя автоматично ще се появи тук в архива.
               </p>
@@ -636,7 +636,7 @@ function PlannerClientContent({
                         </button>
 
                         {/* Metadata */}
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-muted-foreground">
                           <div className="flex items-center gap-1">
                             <MapPin className="size-3" />
                             {formatLocationLabel(session.location)}

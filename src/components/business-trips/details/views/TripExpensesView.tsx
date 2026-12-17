@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Loader2, Plus, Receipt, Trash2 } from "lucide-react";
 import Link from "next/link";
@@ -117,7 +117,7 @@ export function TripExpensesView() {
           <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
             Финансови разходи и фактури ({expenses.length})
           </h2>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="text-xs text-muted-foreground">
             Общо разходи: €{summary.totalEstimatedCostEUR.toFixed(2)} (
             {summary.totalEstimatedCostBGN.toFixed(2)} лв.)
             {summary.calcPerDiemEUR > 0 &&
@@ -165,7 +165,7 @@ export function TripExpensesView() {
                 <TableRow>
                   <TableCell
                     colSpan={6}
-                    className="py-12 text-center text-xs text-zinc-500 dark:text-zinc-400"
+                    className="py-12 text-center text-xs text-muted-foreground"
                   >
                     <Receipt className="mx-auto mb-2 size-8 text-zinc-300 dark:text-zinc-700" />
                     Няма въведени финансови разходи за тази командировка.
@@ -190,10 +190,10 @@ export function TripExpensesView() {
                     <TableCell className="max-w-xs truncate text-zinc-600 dark:text-zinc-400">
                       {exp.notes || exp.supplierName || "—"}
                     </TableCell>
-                    <TableCell className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                    <TableCell className="font-mono text-[11px] text-muted-foreground">
                       {exp.documentNumber || "—"}
                     </TableCell>
-                    <TableCell className="text-zinc-500 dark:text-zinc-400">
+                    <TableCell className="text-muted-foreground">
                       {exp.documentDate
                         ? formatDateShort(exp.documentDate)
                         : "—"}

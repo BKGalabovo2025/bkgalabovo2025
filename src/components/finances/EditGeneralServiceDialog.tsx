@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+﻿/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { Sparkles, Wrench } from "lucide-react";
@@ -274,7 +274,7 @@ export const EditGeneralServiceDialog = ({
             <div className="space-y-4">
               <div className="flex items-center gap-2 border-b border-zinc-100 pb-2 dark:border-zinc-900">
                 <Sparkles className="size-4 text-primary" strokeWidth={2} />
-                <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
                   Информация за услугата
                 </h3>
               </div>

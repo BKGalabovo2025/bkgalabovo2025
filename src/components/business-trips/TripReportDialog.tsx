@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { format } from "date-fns";
 import {
@@ -466,7 +466,7 @@ export function TripReportDialog({
                 <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
                   Доклад за извършената работа (съгласно НКС)
                 </DialogTitle>
-                <DialogDescription className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+                <DialogDescription className="truncate text-xs text-muted-foreground">
                   Писмен отчет за представяне в 3-дневен срок след завръщането
                 </DialogDescription>
               </div>
@@ -503,10 +503,10 @@ export function TripReportDialog({
               <div className="space-y-2.5 rounded-lg border border-indigo-200/80 bg-white p-3.5 shadow-xs dark:border-indigo-900/50 dark:bg-zinc-900">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <h4 className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                    <h4 className="text-xs font-semibold text-foreground">
                       Прикачено официално класиране ({protocols.length})
                     </h4>
-                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                    <p className="text-[11px] text-muted-foreground">
                       Качете PDF сканове или файлове с официалното класиране от
                       състезанието.
                     </p>
@@ -678,7 +678,7 @@ export function TripReportDialog({
                 {verificationReport && (
                   <div className="mt-2 space-y-2 rounded-lg border border-zinc-200 bg-zinc-50/70 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-900/50">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                      <span className="font-semibold text-foreground">
                         Сверка на участниците от протоколите (
                         {verificationReport.totalExtracted} открити от БК
                         Гълъбово)
@@ -721,7 +721,7 @@ export function TripReportDialog({
                               className="flex flex-wrap items-center justify-between gap-2 rounded bg-white/80 px-2 py-1 dark:bg-zinc-950/60"
                             >
                               <div className="min-w-0">
-                                <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                                <span className="font-semibold text-foreground">
                                   {m.memberName}
                                 </span>{" "}
                                 <span className="text-[11px] text-amber-800 dark:text-amber-300">
@@ -776,7 +776,7 @@ export function TripReportDialog({
 
                     {verificationReport.missingFromProtocolMembers.length >
                       0 && (
-                      <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                      <div className="text-[11px] text-muted-foreground">
                         <span className="font-semibold">
                           В командировката/графика, но не са открити в качените
                           файлове:{" "}

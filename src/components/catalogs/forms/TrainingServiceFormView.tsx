@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
@@ -91,7 +91,7 @@ export function TrainingServiceFormView({
             variant="outline"
             size="sm"
             asChild
-            className="rounded-xl border-zinc-200 dark:border-zinc-800"
+            className="rounded-xl border-border"
           >
             <Link href="/catalogs/trainings">
               <ArrowLeft className="mr-1.5 size-4" />

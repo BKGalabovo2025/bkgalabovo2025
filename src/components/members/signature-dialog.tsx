@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { CheckCheck, Loader2, PenLine, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -85,7 +85,7 @@ export const SignatureDialog = ({
               <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
                 {title}
               </DialogTitle>
-              <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="truncate text-xs text-muted-foreground">
                 {description}
               </p>
             </div>
