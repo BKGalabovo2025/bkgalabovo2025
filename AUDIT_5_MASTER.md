@@ -70,15 +70,15 @@ flowchart LR
   MEM -->|Кампании| MKT["Маркетинг и Обратна връзка (/marketing, /feedback)"]
 ```
 
-| Група модули | Реални маршрути | Ключови Server Actions / API | Подава данни към | Получава данни от |
-| :--- | :--- | :--- | :--- | :--- |
-| **Ядро и Настройки** | `/dashboard/*`, `/settings/*` | `dashboard.ts`, `audit.ts`, `site.ts`, `/api/admin/backup/download` | Всички админ екрани | Продажби, График, Командировки, Одит логове |
-| **Членове и Родители** | `/members/*`, `/families/*`, `/parents/*`, `/club/parents/*`, `/inquiries` | `members.ts`, `families.ts`, `parent-portal.ts`, `/api/inquiries`, `/api/parents/session-report` | График, Продажби, Турнири, Декларации, ММС | Запитвания, Родителски портал, Продажби |
-| **Документи и Грамоти** | `/declarations/*`, `/documents/*`, `/certificates/*`, `/print-declaration`, `/sign/*`, `/sign-trip/*`, `/cert/[id]` | `declarations.ts`, `document-requests.ts`, `document-templates.ts`, `document-numbers.ts`, `certificate-*.ts`, `trip-signatures.ts` | Членове, Командировки, Публична верификация | Членове, Турнири, Подписи |
-| **Тренировки и Спорт** | `/schedule`, `/training/*`, `/tournaments/*`, `/rankings` | `events.ts`, `trainings.ts`, `rankings.ts`, `/api/ai/generate-workout`, `/api/quiz/*` | Годишен отчет, Класирания, ММС, Грамоти | Членове, AI Gemini, Shadow Offline Cache |
-| **Финанси, Каталози, RZ** | `/catalogs/*`, `/sales/*`, `/reservations`, `/inventory`, `/recovery`, `/finances/*` | `sales.ts`, `reservations.ts`, `products-server.ts`, `services.ts`, `general-services-server.ts`, `recovery-services-server.ts` | Dashboard, Отчети, Склад фактури | Каталози, График, Запитвания |
-| **Счетоводство, Отчети, ММС** | `/accounting/*`, `/reports/*`, `/mms` | `business-trips.ts`, `invoices.ts`, `subsidies.ts`, `standings-report.ts`, `annual-report.ts`, `reports.ts`, `mms.ts`, `/api/ai/parse-invoice`, `/api/ai/extract-standings`, `/api/ai/verify-trip-protocols`, `/api/ai/mms/*` | Експорти PDF/Word/Excel/ZIP | График, Членове, Склад фактури, AI Gemini |
-| **Комуникации и Оценки** | `/marketing`, `/feedback/*`, `/feedback/[campaignId]` | `feedback.ts`, `/api/marketing/*`, `/api/send-email` | Публични ревюта (`/club/reviews`, `/recovery-zone/reviews`) | Членове, Кампании |
+| Група модули                  | Реални маршрути                                                                                                     | Ключови Server Actions / API                                                                                                                                                                                                  | Подава данни към                                            | Получава данни от                           |
+| :---------------------------- | :------------------------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------- | :------------------------------------------ |
+| **Ядро и Настройки**          | `/dashboard/*`, `/settings/*`                                                                                       | `dashboard.ts`, `audit.ts`, `site.ts`, `/api/admin/backup/download`                                                                                                                                                           | Всички админ екрани                                         | Продажби, График, Командировки, Одит логове |
+| **Членове и Родители**        | `/members/*`, `/families/*`, `/parents/*`, `/club/parents/*`, `/inquiries`                                          | `members.ts`, `families.ts`, `parent-portal.ts`, `/api/inquiries`, `/api/parents/session-report`                                                                                                                              | График, Продажби, Турнири, Декларации, ММС                  | Запитвания, Родителски портал, Продажби     |
+| **Документи и Грамоти**       | `/declarations/*`, `/documents/*`, `/certificates/*`, `/print-declaration`, `/sign/*`, `/sign-trip/*`, `/cert/[id]` | `declarations.ts`, `document-requests.ts`, `document-templates.ts`, `document-numbers.ts`, `certificate-*.ts`, `trip-signatures.ts`                                                                                           | Членове, Командировки, Публична верификация                 | Членове, Турнири, Подписи                   |
+| **Тренировки и Спорт**        | `/schedule`, `/training/*`, `/tournaments/*`, `/rankings`                                                           | `events.ts`, `trainings.ts`, `rankings.ts`, `/api/ai/generate-workout`, `/api/quiz/*`                                                                                                                                         | Годишен отчет, Класирания, ММС, Грамоти                     | Членове, AI Gemini, Shadow Offline Cache    |
+| **Финанси, Каталози, RZ**     | `/catalogs/*`, `/sales/*`, `/reservations`, `/inventory`, `/recovery`, `/finances/*`                                | `sales.ts`, `reservations.ts`, `products-server.ts`, `services.ts`, `general-services-server.ts`, `recovery-services-server.ts`                                                                                               | Dashboard, Отчети, Склад фактури                            | Каталози, График, Запитвания                |
+| **Счетоводство, Отчети, ММС** | `/accounting/*`, `/reports/*`, `/mms`                                                                               | `business-trips.ts`, `invoices.ts`, `subsidies.ts`, `standings-report.ts`, `annual-report.ts`, `reports.ts`, `mms.ts`, `/api/ai/parse-invoice`, `/api/ai/extract-standings`, `/api/ai/verify-trip-protocols`, `/api/ai/mms/*` | Експорти PDF/Word/Excel/ZIP                                 | График, Членове, Склад фактури, AI Gemini   |
+| **Комуникации и Оценки**      | `/marketing`, `/feedback/*`, `/feedback/[campaignId]`                                                               | `feedback.ts`, `/api/marketing/*`, `/api/send-email`                                                                                                                                                                          | Публични ревюта (`/club/reviews`, `/recovery-zone/reviews`) | Членове, Кампании                           |
 
 ---
 
@@ -99,19 +99,19 @@ flowchart LR
 
 > Скала: `0`–`5`. `N/A` означава `N/A – NOT VERIFIED` (не се осреднява като нула).
 
-| Модул | 1. UI | 2. UX | 3. Функц. | 4. Resp. | 5. A11y | 6. Код | 7. Арх. | 8. Произв. | 9. Сигур. | 10. Тестове | Статус |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Счетоводство & Командировки** | 4 | 4 | 4.5 | N/A | N/A | 4 | 4.5 | 4 | 4.5 | 4.5 | `PARTIALLY VERIFIED` |
-| **ММС (`/mms`)** | 3.5 | 4.5 | 4.5 | N/A | N/A | 4 | 4.5 | 4 | 4 (лок.) | 4 | `PARTIALLY VERIFIED` |
-| **Субсидии & Класирания** | 4 | 4 | 4.5 | N/A | N/A | 4 | 4.5 | 4 | 4 (лок.) | 4 | `PARTIALLY VERIFIED` |
-| **Склад фактури** | 4 | 4 | 4.5 | N/A | N/A | 3.5 | 4 | 4 | 3.5 | 3.5 | `PARTIALLY VERIFIED` |
-| **Членове & Семейства** | 4 | 4.5 | 4.5 | N/A | N/A | 4 | 4 | 4 | 3.5 (`A5-001`) | 4 | `PARTIALLY VERIFIED` |
-| **Родителски портал & Документи** | 4 | 4.5 | 4.5 | N/A | N/A | 4 | 4.5 | 4 | 4.5 | 4.5 | `PARTIALLY VERIFIED` |
-| **Продажби, Каса & Резервации** | 4 | 4.5 | 4.5 | N/A | N/A | 4 | 4.5 | 4 | 4.5 | 4.5 | `PARTIALLY VERIFIED` |
-| **Тренировки, Shadow & Турнири** | 4 | 4.5 | 4.5 | N/A | N/A | 4 | 4.5 | 4 | 4 | 4.5 | `PARTIALLY VERIFIED` |
-| **Отчети & Годишен отчет** | 4 | 4 | 4.5 | N/A | N/A | 4 | 4 | 3.5 | 3.5 (`A5-001`) | 4 | `PARTIALLY VERIFIED` |
-| **Маркетинг & Обратна връзка** | 4 | 4 | 4 | N/A | N/A | 4 | 4 | 4 | 3.5 (`A5-001`) | 4 | `PARTIALLY VERIFIED` |
-| **Legacy `/finances/*` маршрути** | 2 | 2 | 2 | N/A | N/A | 2 | 2 | 2 | 3 | 2 | `POLISHING IN PROGRESS` |
+| Модул                             | 1. UI | 2. UX | 3. Функц. | 4. Resp. | 5. A11y | 6. Код | 7. Арх. | 8. Произв. |   9. Сигур.    | 10. Тестове | Статус                  |
+| :-------------------------------- | :---: | :---: | :-------: | :------: | :-----: | :----: | :-----: | :--------: | :------------: | :---------: | :---------------------- |
+| **Счетоводство & Командировки**   |   4   |   4   |    4.5    |   N/A    |   N/A   |   4    |   4.5   |     4      |      4.5       |     4.5     | `PARTIALLY VERIFIED`    |
+| **ММС (`/mms`)**                  |  3.5  |  4.5  |    4.5    |   N/A    |   N/A   |   4    |   4.5   |     4      |    4 (лок.)    |      4      | `PARTIALLY VERIFIED`    |
+| **Субсидии & Класирания**         |   4   |   4   |    4.5    |   N/A    |   N/A   |   4    |   4.5   |     4      |    4 (лок.)    |      4      | `PARTIALLY VERIFIED`    |
+| **Склад фактури**                 |   4   |   4   |    4.5    |   N/A    |   N/A   |  3.5   |    4    |     4      |      3.5       |     3.5     | `PARTIALLY VERIFIED`    |
+| **Членове & Семейства**           |   4   |  4.5  |    4.5    |   N/A    |   N/A   |   4    |    4    |     4      | 3.5 (`A5-001`) |      4      | `PARTIALLY VERIFIED`    |
+| **Родителски портал & Документи** |   4   |  4.5  |    4.5    |   N/A    |   N/A   |   4    |   4.5   |     4      |      4.5       |     4.5     | `PARTIALLY VERIFIED`    |
+| **Продажби, Каса & Резервации**   |   4   |  4.5  |    4.5    |   N/A    |   N/A   |   4    |   4.5   |     4      |      4.5       |     4.5     | `PARTIALLY VERIFIED`    |
+| **Тренировки, Shadow & Турнири**  |   4   |  4.5  |    4.5    |   N/A    |   N/A   |   4    |   4.5   |     4      |       4        |     4.5     | `PARTIALLY VERIFIED`    |
+| **Отчети & Годишен отчет**        |   4   |   4   |    4.5    |   N/A    |   N/A   |   4    |    4    |    3.5     | 3.5 (`A5-001`) |      4      | `PARTIALLY VERIFIED`    |
+| **Маркетинг & Обратна връзка**    |   4   |   4   |     4     |   N/A    |   N/A   |   4    |    4    |     4      | 3.5 (`A5-001`) |      4      | `PARTIALLY VERIFIED`    |
+| **Legacy `/finances/*` маршрути** |   2   |   2   |     2     |   N/A    |   N/A   |   2    |    2    |     2      |       3        |      2      | `POLISHING IN PROGRESS` |
 
 ---
 
@@ -197,6 +197,7 @@ flowchart LR
 ## 5. ПРЕПОРЪЧИТЕЛЕН ДИЗАЙН СТАНДАРТ (ОДИТ 4 `4.21.K` & ОДИТ 5 `7.3`)
 
 Системата вече разполага с централизирана тема в `src/app/globals.css` (Tailwind v4 `@theme` с `--font-inter`, HSL променливи `--background`, `--foreground`, `--card`, `--primary`, `--secondary`, `--muted`, `--destructive`, `--border`, `--sidebar-*`, `--radius-*`), споделени контейнери (`BentoCard`) и единен Toast механизъм (`sonner` — `toast.*`).
+
 - **Правило за уеднаквяване:** Всички нови и мигрирани компоненти трябва да използват семантичните класове (`bg-card`, `text-foreground`, `text-muted-foreground`, `border-border`) вместо hardcoded `zinc-*` (`459` файла), `slate-*` (`58` файла), `gray-*` (`5` файла) и директни hex цветове (`13` срещания), като се запазват брандовите акценти за двете звена (`bkgalabovo` и `recoveryzone`).
 
 ---
@@ -205,26 +206,30 @@ flowchart LR
 
 > **Правило за изпълнение:** Никакви промени по кода не се извършват без изрично индивидуално одобрение по конкретно ID. След всяка одобрена задача се изпълняват `npm run typecheck`, `npm run lint` и релевантните Vitest тестове.
 
-| Етап | Приоритет | Брой задачи | Задачи |
-| :--- | :--- | :---: | :--- |
-| **ЕТАП 1** | Критично | **0** | *(няма нерешени критични дефекти)* |
-| **ЕТАП 2** | Високо | **2** | `A5-003`, `A5-001` |
-| **ЕТАП 3** | Средно | **2** | `A5-002`, `A4-CODE-001` |
-| **ЕТАП 4** | Ниско | **3** | `A5-004`, `A5-005`, `A4-DESIGN-002` |
-| **ОБЩО** | | **7** | |
+| Етап       | Приоритет | Брой задачи | Задачи                              |
+| :--------- | :-------- | :---------: | :---------------------------------- |
+| **ЕТАП 1** | Критично  |    **0**    | _(няма нерешени критични дефекти)_  |
+| **ЕТАП 2** | Високо    |    **2**    | `A5-003`, `A5-001`                  |
+| **ЕТАП 3** | Средно    |    **2**    | `A5-002`, `A4-CODE-001`             |
+| **ЕТАП 4** | Ниско     |    **3**    | `A5-004`, `A5-005`, `A4-DESIGN-002` |
+| **ОБЩО**   |           |    **7**    |                                     |
 
 ### ЕТАП 1 – КРИТИЧНИ (0 задачи)
-*(Всички критични дефекти от ОДИТ 1–4 са потвърдено отстранени.)*
+
+_(Всички критични дефекти от ОДИТ 1–4 са потвърдено отстранени.)_
 
 ### ЕТАП 2 – ВИСОКИ (2 задачи)
+
 - [x] **`A5-003`** `[PRODUCTION]` `[SECURITY]` **Комит и push на локално завършените поправки (`A4-RBAC-004`, `A4-SEC-006`, `A4-PWA-002`, `A4-AI-001`, `A4-TST-002`) в `origin/main` за деплой във Vercel** — _Зависимости:_ Одобрение за git push. _Тестове:_ Вече тествано локално (`typecheck`, `lint`, 115 Vitest файла / 781 теста); след push — проверка на Vercel deploy.
 - [x] **`A5-001`** `[SECURITY]` **Добавяне на `ensureAdminWithSite` в `annual-report.ts` (`543, 1472`), `feedback.ts` (`75, 205, 232, 266, 285`) и `families.ts` (`25, 74, 146, 182, 211`)** — _Тестове:_ Unit тестове за cross-tenant отказ (`mms-utils-and-rbac.test.ts`), `typecheck`, `lint`.
 
 ### ЕТАП 3 – СРЕДНИ (2 задачи)
+
 - [x] **`A5-002`** `[SECURITY]` **Добавяне на `checkRateLimit` в `/api/ai/extract-standings`, `/api/ai/verify-trip-protocols` и `/api/ai/parse-invoice`** — _Тестове:_ `typecheck`, `lint`.
 - [x] **`A4-CODE-001`** **Пренасочване (`redirect`) или премахване на legacy маршрутите `src/app/(protected)/finances/recovery/page.tsx` и `src/app/(protected)/finances/prices/page.tsx`** — _Проверено:_ и двата файла вече изпълняват `redirect("/catalogs/recovery")` и `redirect("/catalogs")`.
 
 ### ЕТАП 4 – НИСКИ (3 задачи)
+
 - [x] **`A5-004`** **Преизползване на `resolveGeminiApiKey` от `@/lib/gemini-mms` в `src/app/api/ai/parse-invoice/route.ts`** — _Тестове:_ `typecheck`, `lint`.
 - [x] **`A5-005`** `[DESIGN SYSTEM]` `[UI CONSISTENCY]` **Подмяна на `zinc-*` със семантични токени (`border-border/80`, `text-foreground`) в 5-те нови файла в `src/components/mms/`** — _Тестове:_ `Select-String` (0 останали `zinc-`), `prettier`, `typecheck`, `lint`.
 - [ ] **`A4-DESIGN-002`** `[DESIGN SYSTEM]` `[UI CONSISTENCY]` **Поетапна миграция на останалите модули от `zinc-*` (454 файла), `slate-*` (58 файла) и `gray-*` (5 файла) към семантичните токени в `globals.css`** — _Частично изпълнено (2026-12-17):_ мигрирани симетричните двойки (`text-foreground`, `text-muted-foreground`, `border-border`, `divide-border`) в **19+ файла** (`zinc-*` сведено от 459 до **449** файла). Оставащите несиметрични стилове подлежат на поетапна визуална миграция по модули.
