@@ -388,7 +388,7 @@ export function ParentAccountsSectionView() {
                             )}
                           </button>
                         </div>
-                        <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-600 dark:text-zinc-300">
+                        <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
                           <a
                             href={`tel:${parent.phone}`}
                             className="flex items-center gap-1 font-medium hover:underline text-blue-600 dark:text-blue-400"

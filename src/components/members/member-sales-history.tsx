@@ -242,7 +242,7 @@ export const MemberSalesHistory = ({
 
     if (sales.length === 0) {
       return (
-        <div className="rounded-4xl border border-dashed border-border/60 bg-zinc-50/50 dark:bg-zinc-900/50 py-20 text-center">
+        <div className="rounded-4xl border border-dashed border-border/60 bg-muted/30 py-20 text-center">
           <p className="text-[11px] font-medium tracking-[0.2em] text-zinc-300 dark:text-zinc-600 uppercase">
             Няма регистрирани продажби.
           </p>
@@ -304,7 +304,7 @@ export const MemberSalesHistory = ({
                   <div className="hidden overflow-hidden rounded-2xl border border-border/60 md:block">
                     <Table>
                       <TableHeader>
-                        <TableRow className="border-border/60 bg-zinc-50/50 dark:bg-zinc-900/50 hover:bg-zinc-50/50 dark:hover:bg-zinc-900/50">
+                        <TableRow className="border-border/60 bg-muted/30 hover:bg-zinc-50/50 dark:hover:bg-zinc-900/50">
                           <TableHead className="h-10 pl-5 text-[9px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
                             Дата
                           </TableHead>

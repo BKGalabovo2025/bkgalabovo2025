@@ -1511,7 +1511,7 @@ export function TemplateWizardDialog({
                     {/* 3 Selectable Visual Variant Cards */}
                     {batchVariants.length > 0 && (
                       <div className="space-y-2 pt-1">
-                        <span className="text-xs font-bold text-zinc-600 dark:text-zinc-300">
+                        <span className="text-xs font-bold text-muted-foreground">
                           Изберете фон от последната партида:
                         </span>
                         <div className="grid grid-cols-3 gap-2">
@@ -2402,7 +2402,7 @@ export function TemplateWizardDialog({
 
                   {/* Quick Test Actions: Print, PDF, PNG */}
                   <div className="space-y-2">
-                    <span className="text-xs font-bold text-zinc-600 dark:text-zinc-300">
+                    <span className="text-xs font-bold text-muted-foreground">
                       Тестови действия за проверка на качеството:
                     </span>
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -2568,7 +2568,7 @@ export function TemplateWizardDialog({
               {includeBackside ? (
                 <div className="grid w-full grid-cols-1 gap-6 xl:grid-cols-2">
                   <div className="space-y-1.5">
-                    <span className="block text-center text-xs font-bold text-zinc-600 dark:text-zinc-300">
+                    <span className="block text-center text-xs font-bold text-muted-foreground">
                       📄 Лице (Front)
                     </span>
                     <CertificateDocumentPreview

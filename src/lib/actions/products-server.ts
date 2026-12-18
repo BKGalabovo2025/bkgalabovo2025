@@ -5,7 +5,7 @@ import * as admin from "firebase-admin";
 import { revalidatePath, revalidateTag } from "next/cache";
 
 import { logAuditEvent } from "@/lib/audit-logger";
-import { ensureAdminFromSession } from "@/lib/auth-utils";
+import { ensureAdminFromSession, ensureAdminWithSite } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { serverCache } from "@/lib/server-cache";
 import { sanitizeImageUrl } from "@/lib/utils";
@@ -51,7 +51,10 @@ export async function getProductsServerAction(activeBranch?: string): Promise<{
   error?: string;
 }> {
   try {
-    const user = await ensureAdminFromSession();
+    const user =
+      activeBranch && activeBranch !== "all"
+        ? await ensureAdminWithSite(undefined, activeBranch)
+        : await ensureAdminFromSession();
     if (!user) {
       throw new Error("Неоторизиран достъп.");
     }
@@ -109,11 +112,10 @@ export async function createProductAction(data: {
   siteId?: string;
 }) {
   try {
-    const user = await ensureAdminFromSession();
+    const siteId = data.siteId || "bkgalabovo";
+    const user = await ensureAdminWithSite(undefined, siteId);
     const adminDb = getAdminDb();
     const now = new Date().toISOString();
-
-    const siteId = data.siteId || "bkgalabovo";
     const docRef = adminDb.collection("products").doc();
 
     const newProduct = {
@@ -264,10 +266,16 @@ export async function updateProductAction(
   }>
 ) {
   try {
-    const user = await ensureAdminFromSession();
     const adminDb = getAdminDb();
-
     const docRef = adminDb.collection("products").doc(id);
+    const preSnap = await docRef.get();
+    if (!preSnap.exists) throw new Error("Продуктът не е намерен.");
+    const preData = preSnap.data() as Product;
+    const user = await ensureAdminWithSite(
+      undefined,
+      preData.siteId || "bkgalabovo"
+    );
+
     const oldData = await adminDb.runTransaction(async (tx) => {
       const snap = await tx.get(docRef);
       if (!snap.exists) throw new Error("Продуктът не е намерен.");
@@ -312,7 +320,6 @@ export async function updateProductAction(
 
 export async function deleteProductAction(id: string) {
   try {
-    const user = await ensureAdminFromSession();
     const adminDb = getAdminDb();
 
     const docRef = adminDb.collection("products").doc(id);
@@ -320,6 +327,10 @@ export async function deleteProductAction(id: string) {
     if (!snap.exists) throw new Error("Продуктът не е намерен.");
 
     const oldData = snap.data() as Product;
+    const user = await ensureAdminWithSite(
+      undefined,
+      oldData.siteId || "bkgalabovo"
+    );
     await docRef.delete();
 
     await adminDb.collection("inventory_events").add({

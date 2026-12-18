@@ -356,7 +356,7 @@ export function MemberAttendanceHistory({
                 <div className="h-px grow bg-muted" />
                 <Badge
                   variant="outline"
-                  className="rounded-full border-border/60 bg-zinc-50/50 dark:bg-zinc-900/50 px-4 py-1 text-[10px] font-medium tracking-widest text-zinc-400 uppercase"
+                  className="rounded-full border-border/60 bg-muted/30 px-4 py-1 text-[10px] font-medium tracking-widest text-zinc-400 uppercase"
                 >
                   {monthData.total} посещения
                 </Badge>

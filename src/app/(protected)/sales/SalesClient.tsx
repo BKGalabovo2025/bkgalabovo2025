@@ -533,7 +533,7 @@ export default function SalesClient({
         {/* Desktop Table View (>= md) */}
         <div className="hidden md:block overflow-x-auto">
           <Table>
-            <TableHeader className="bg-zinc-50/50 dark:bg-zinc-900/50">
+            <TableHeader className="bg-muted/30">
               <TableRow className="h-14 border-none hover:bg-transparent">
                 <TableHead className="px-6 text-[10px] font-bold tracking-[0.2em] text-zinc-400 uppercase">
                   Дата и Час

@@ -398,7 +398,7 @@ export function PortalDevelopmentTabView() {
                     </div>
                   </div>
                   {report.note && (
-                    <p className="mt-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
+                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                       {report.note}
                     </p>
                   )}

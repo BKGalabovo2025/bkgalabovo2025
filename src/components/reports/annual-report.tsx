@@ -936,7 +936,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
                     Дата: {demo.date} · Място: {demo.partner}
                   </span>
                 </div>
-                <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
                   {demo.description}
                 </p>
                 {demo.participants && (
@@ -1115,7 +1115,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
                       ): {t.participantsNames.join(", ") || "Няма отбелязани"}
                     </p>
                     {t.reportText && t.reportText.trim().length > 0 && (
-                      <p className="text-[11px] text-zinc-600 dark:text-zinc-300 line-clamp-2">
+                      <p className="text-[11px] text-muted-foreground line-clamp-2">
                         Отчет: {t.reportText}
                       </p>
                     )}

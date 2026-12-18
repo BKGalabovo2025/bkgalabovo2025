@@ -396,7 +396,7 @@ const RecoveryCard = ({
             <div className="space-y-1">
               <p
                 className={cn(
-                  "text-xs leading-relaxed text-zinc-600 dark:text-zinc-300",
+                  "text-xs leading-relaxed text-muted-foreground",
                   !isExpanded && hasLongDesc && "line-clamp-3"
                 )}
               >

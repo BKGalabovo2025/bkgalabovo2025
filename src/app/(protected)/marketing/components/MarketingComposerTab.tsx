@@ -377,7 +377,7 @@ export function MarketingComposerTab({
                         </div>
                         <div className="flex items-center gap-2 text-[10px] text-zinc-400">
                           {r.email ? (
-                            <span className="text-zinc-600 dark:text-zinc-300">
+                            <span className="text-muted-foreground">
                               📧 {r.email}
                             </span>
                           ) : (

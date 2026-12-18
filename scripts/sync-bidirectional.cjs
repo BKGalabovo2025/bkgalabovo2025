@@ -289,6 +289,29 @@ async function syncBidirectionalCollection(
     }
   }
 
+  if (collectionName.endsWith("/uploaded_files")) {
+    const chunkIds = new Set([
+      ...toWriteToBackup.map((i) => i.id),
+      ...toWriteToPrimary.map((i) => i.id),
+    ]);
+    if (isFullSync) {
+      for (const [id, data] of primaryDocs.entries()) {
+        if (Number(data?.chunksCount || 0) > 0) chunkIds.add(id);
+      }
+      for (const [id, data] of backupDocs.entries()) {
+        if (Number(data?.chunksCount || 0) > 0) chunkIds.add(id);
+      }
+    }
+    for (const id of chunkIds) {
+      await syncBidirectionalCollection(
+        primaryDb,
+        backupDb,
+        `${collectionName}/${id}/chunks`,
+        isFullSync
+      );
+    }
+  }
+
   if (toWriteToBackup.length === 0 && toWriteToPrimary.length === 0) {
     process.stdout.write(`✅ В пълен синхрон (${primaryDocs.size} док.)`);
   } else {
@@ -350,6 +373,56 @@ async function runBidirectionalSync(options = {}) {
       }
       console.error(`Грешка при ${col}:`, err);
     }
+  }
+
+  // Синхронизиране на подколекциите под sites/{siteId}/* (ММС, класирания, субсидии, фактури, uploaded_files)
+  try {
+    const [pSiteDocs, bSiteDocs] = await Promise.all([
+      primaryDb
+        .collection("sites")
+        .listDocuments()
+        .catch(() => []),
+      backupDb
+        .collection("sites")
+        .listDocuments()
+        .catch(() => []),
+    ]);
+    const siteIds = new Set(["bkgalabovo", "recoveryzone"]);
+    pSiteDocs.forEach((d) => siteIds.add(d.id));
+    bSiteDocs.forEach((d) => siteIds.add(d.id));
+
+    for (const siteId of siteIds) {
+      const [pSubCols, bSubCols] = await Promise.all([
+        primaryDb
+          .collection("sites")
+          .doc(siteId)
+          .listCollections()
+          .catch(() => []),
+        backupDb
+          .collection("sites")
+          .doc(siteId)
+          .listCollections()
+          .catch(() => []),
+      ]);
+      const subNames = new Set();
+      pSubCols.forEach((c) => subNames.add(c.id));
+      bSubCols.forEach((c) => subNames.add(c.id));
+
+      for (const subCol of subNames) {
+        const subPath = `sites/${siteId}/${subCol}`;
+        const res = await syncBidirectionalCollection(
+          primaryDb,
+          backupDb,
+          subPath,
+          isFullSync
+        );
+        totalToBackup += res.pToB;
+        totalToPrimary += res.bToP;
+        if (res.skipped) skippedCount++;
+      }
+    }
+  } catch (err) {
+    console.warn("Предупреждение при подколекциите под sites/*:", err.message);
   }
 
   console.log(

@@ -809,7 +809,7 @@ export default function SubsidiesReport({
           )}
         >
           <div className="flex items-center justify-between">
-            <p className="text-[11px] font-medium text-zinc-600 dark:text-zinc-300">
+            <p className="text-[11px] font-medium text-muted-foreground">
               Салдо до 0.00 € ({totals.selectedTripsList.length} ком.)
             </p>
             {isExactZero ? (
@@ -1295,7 +1295,7 @@ export default function SubsidiesReport({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <label className="flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-300 cursor-pointer mr-2">
+            <label className="flex items-center gap-1.5 text-xs text-muted-foreground cursor-pointer mr-2">
               <input
                 type="checkbox"
                 checked={excludeUsedInOtherSubsidies}
@@ -1370,7 +1370,7 @@ export default function SubsidiesReport({
                       : `Разлика ${sug.differenceEUR.toFixed(2)} €`}
                   </Badge>
                 </div>
-                <span className="mt-1 text-[11px] text-zinc-600 dark:text-zinc-300">
+                <span className="mt-1 text-[11px] text-muted-foreground">
                   Общо командировки: <strong>{sug.sumEUR.toFixed(2)} €</strong>
                 </span>
                 <span className="mt-1 text-[10px] font-medium text-indigo-700 dark:text-indigo-400">
@@ -1492,7 +1492,7 @@ export default function SubsidiesReport({
                   className={cn(
                     "flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3.5 py-2.5 text-xs transition-colors",
                     usedInOther
-                      ? "cursor-not-allowed opacity-60 bg-zinc-50/70 dark:bg-zinc-900/50"
+                      ? "cursor-not-allowed opacity-60 bg-muted/40"
                       : isSelected
                         ? "cursor-pointer bg-indigo-50/70 dark:bg-indigo-950/30"
                         : "cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-800/40"
@@ -1548,7 +1548,7 @@ export default function SubsidiesReport({
 
         {/* Бутони за директно запазване и печат след избор на командировките */}
         <div className="mt-4 flex flex-col gap-3 border-t border-zinc-100 pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800">
-          <div className="text-xs text-zinc-600 dark:text-zinc-300">
+          <div className="text-xs text-muted-foreground">
             <span>
               Избрани: <strong>{totals.selectedTripsList.length} ком.</strong> (
               <strong className="tabular-nums">
@@ -1828,7 +1828,7 @@ export default function SubsidiesReport({
                 className="h-9 pl-9 text-xs"
               />
             </div>
-            <label className="flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-300 cursor-pointer shrink-0">
+            <label className="flex items-center gap-1.5 text-xs text-muted-foreground cursor-pointer shrink-0">
               <input
                 type="checkbox"
                 checked={showOnlyFreeInvoices}

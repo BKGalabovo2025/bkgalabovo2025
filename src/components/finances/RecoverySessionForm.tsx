@@ -729,7 +729,7 @@ export function RecoverySessionForm({
                     onChange={(e) =>
                       handleAthleteCountChange(parseInt(e.target.value) || 1)
                     }
-                    className="h-9 rounded-lg bg-zinc-50/50 dark:bg-zinc-900/50"
+                    className="h-9 rounded-lg bg-muted/30"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -746,7 +746,7 @@ export function RecoverySessionForm({
                     onChange={(e) =>
                       setNumberOfDays(parseInt(e.target.value) || 1)
                     }
-                    className="h-9 rounded-lg bg-zinc-50/50 dark:bg-zinc-900/50"
+                    className="h-9 rounded-lg bg-muted/30"
                   />
                 </div>
               </div>
@@ -765,7 +765,7 @@ export function RecoverySessionForm({
                   onChange={(e) =>
                     setProceduresPerDay(parseInt(e.target.value) || 1)
                   }
-                  className="h-9 rounded-lg bg-zinc-50/50 dark:bg-zinc-900/50"
+                  className="h-9 rounded-lg bg-muted/30"
                 />
               </div>
             </div>

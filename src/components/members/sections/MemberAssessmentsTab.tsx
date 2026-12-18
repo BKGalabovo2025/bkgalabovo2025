@@ -378,7 +378,7 @@ export const MemberAssessmentsTab = ({
                       <span className="mb-1 block text-xs font-bold tracking-wide text-indigo-800 uppercase dark:text-indigo-300">
                         Треньорски Анализ
                       </span>
-                      <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                      <p className="text-sm leading-relaxed text-muted-foreground">
                         {getBeepTestReport(entry)}
                       </p>
                     </div>

@@ -169,7 +169,7 @@ export default function CampsClient({ section = "all" }: CampsClientProps) {
                     </Button>
                   </div>
                 </div>
-                <CardDescription className="flex items-center gap-1.5 pt-2 text-zinc-600 dark:text-zinc-300">
+                <CardDescription className="flex items-center gap-1.5 pt-2 text-muted-foreground">
                   <MapPin size={16} />
                   <span>{camp.location || "Без локация"}</span>
                 </CardDescription>
@@ -255,7 +255,7 @@ export default function CampsClient({ section = "all" }: CampsClientProps) {
             <p className="text-[11px] font-bold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
               Приключили
             </p>
-            <p className="mt-1 text-2xl font-black text-zinc-600 dark:text-zinc-300">
+            <p className="mt-1 text-2xl font-black text-muted-foreground">
               {kpiStats.past}
             </p>
           </CardContent>

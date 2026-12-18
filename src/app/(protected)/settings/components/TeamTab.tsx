@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useSettingsStore } from "@/store/use-settings-store";
 
 const inputClass =
-  "h-11 rounded-xl border-border/80 bg-zinc-50/50 dark:bg-zinc-900/50 text-sm font-light shadow-none focus-visible:ring-primary";
+  "h-11 rounded-xl border-border/80 bg-muted/30 text-sm font-light shadow-none focus-visible:ring-primary";
 
 export function TeamTab() {
   const { formData, handleTherapistChange, addTherapist, removeTherapist } =

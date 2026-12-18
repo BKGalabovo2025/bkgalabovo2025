@@ -124,11 +124,11 @@ export function FeedbackDashboardCard() {
                 </div>
 
                 {rev.reviewText ? (
-                  <p className="line-clamp-2 text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-300">
+                  <p className="line-clamp-2 text-[11px] leading-relaxed text-muted-foreground">
                     &ldquo;{rev.reviewText}&rdquo;
                   </p>
                 ) : rev.highlightQuote ? (
-                  <p className="line-clamp-2 text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-300">
+                  <p className="line-clamp-2 text-[11px] leading-relaxed text-muted-foreground">
                     &ldquo;{rev.highlightQuote}&rdquo;
                   </p>
                 ) : (

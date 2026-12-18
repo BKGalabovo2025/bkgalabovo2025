@@ -2,10 +2,23 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { getSiteConfig } from "@/config/sites";
 import { getAdminDb } from "@/lib/firebase-admin";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
+  const rate = await checkRateLimit(
+    `backup-download:${getClientIp(request)}`,
+    15,
+    60_000
+  );
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Твърде много заявки. Опитайте след минута." },
+      { status: 429 }
+    );
+  }
+
   const { searchParams } = new URL(request.url);
   const listOnly = searchParams.get("list") === "true";
   const requestedBackupId = searchParams.get("backupId");

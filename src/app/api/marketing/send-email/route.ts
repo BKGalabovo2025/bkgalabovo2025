@@ -7,6 +7,7 @@ export const maxDuration = 60;
 import { ensureAdminWithSite } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { signUnsubscribeToken } from "@/lib/marketing-unsubscribe";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 const SendEmailSchema = z.object({
   recipients: z
@@ -38,6 +39,18 @@ const SendEmailSchema = z.object({
 
 export async function POST(request: Request) {
   try {
+    const rate = await checkRateLimit(
+      `marketing-email:${getClientIp(request)}`,
+      10,
+      60_000
+    );
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: "Твърде много заявки за изпращане. Опитайте след минута." },
+        { status: 429 }
+      );
+    }
+
     const authHeader = request.headers.get("authorization");
     const token = authHeader?.split("Bearer ")[1];
     let adminUid = "admin";

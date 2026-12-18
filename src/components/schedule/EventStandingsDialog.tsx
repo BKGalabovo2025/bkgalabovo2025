@@ -190,7 +190,7 @@ export const EventStandingsDialog: React.FC<EventStandingsDialogProps> = ({
                 className="hidden"
                 disabled={isUploading}
               />
-              <p className="mb-3 text-xs text-zinc-600 dark:text-zinc-300">
+              <p className="mb-3 text-xs text-muted-foreground">
                 Качете официално класиране или съдийски протоколи (.rtf, .pdf,
                 Word, Excel или снимки). Файловете се отчитат автоматично и в
                 годишния отчет, дори без създадена командировка.

@@ -113,7 +113,7 @@ export function ReservationHistory({
 
       <div className="hidden overflow-hidden rounded-3xl border border-zinc-100 bg-white shadow-sm shadow-black/2 md:block dark:border-zinc-800 dark:bg-zinc-950">
         <Table>
-          <TableHeader className="bg-zinc-50/50 dark:bg-zinc-900/50">
+          <TableHeader className="bg-muted/30">
             <TableRow className="border-zinc-100 hover:bg-transparent dark:border-zinc-800">
               <TableHead className="h-12 text-[10px] font-bold tracking-widest text-zinc-400 uppercase">
                 Дата и Час

@@ -330,7 +330,7 @@ export function TemplateEditorDialog({
                         />
                         <Label
                           htmlFor={`req_${idx}`}
-                          className="cursor-pointer text-xs font-semibold text-zinc-600 dark:text-zinc-300"
+                          className="cursor-pointer text-xs font-semibold text-muted-foreground"
                         >
                           Задължителен
                         </Label>

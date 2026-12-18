@@ -237,7 +237,7 @@ const LiabilitiesReport = ({
           <>
             <div className="hidden overflow-x-auto md:block">
               <Table>
-                <TableHeader className="bg-zinc-50/50 dark:bg-zinc-900/50">
+                <TableHeader className="bg-muted/30">
                   <TableRow className="h-16 border-none hover:bg-transparent">
                     <TableHead className="px-8 text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
                       Член
@@ -267,7 +267,7 @@ const LiabilitiesReport = ({
                       </TableCell>
                       <TableCell>
                         <div className="flex flex-col gap-1.5">
-                          <span className="flex items-center gap-2 text-sm font-light text-zinc-600 dark:text-zinc-300">
+                          <span className="flex items-center gap-2 text-sm font-light text-muted-foreground">
                             <Mail
                               className="size-3.5 text-zinc-300 dark:text-zinc-500"
                               strokeWidth={1.5}
@@ -311,11 +311,11 @@ const LiabilitiesReport = ({
                     </p>
                   </div>
                   <div className="flex flex-col gap-1.5 rounded-xl bg-zinc-50 p-3 dark:bg-zinc-900">
-                    <span className="flex items-center gap-2 text-xs font-medium text-zinc-600 dark:text-zinc-300">
+                    <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
                       <Mail className="size-3.5 text-zinc-400" />
                       {member.email || "—"}
                     </span>
-                    <span className="flex items-center gap-2 text-xs font-medium text-zinc-600 dark:text-zinc-300">
+                    <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
                       {member.phone || "—"}
                     </span>
                   </div>

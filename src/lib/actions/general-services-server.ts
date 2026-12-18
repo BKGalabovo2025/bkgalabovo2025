@@ -7,7 +7,7 @@ import { z } from "zod";
 
 import { parseActionInput, siteIdSchema } from "@/lib/actions/zod-helpers";
 import { logAuditEvent } from "@/lib/audit-logger";
-import { ensureAdminFromSession } from "@/lib/auth-utils";
+import { ensureAdminWithSite } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { serverCache } from "@/lib/server-cache";
 import { GeneralService, GeneralServiceEvent, Sale } from "@/types";
@@ -56,7 +56,10 @@ function snapToData<T>(
 
 export async function getGeneralServicesServerAction(activeBranch: string) {
   try {
-    const user = await ensureAdminFromSession();
+    const user = await ensureAdminWithSite(
+      undefined,
+      activeBranch || "bkgalabovo"
+    );
     if (!user) {
       throw new Error("Неоторизиран достъп.");
     }
@@ -98,7 +101,10 @@ export async function createGeneralServiceAction(
   data: Omit<GeneralService, "id" | "createdAt" | "updatedAt" | "createdBy">
 ) {
   try {
-    const user = await ensureAdminFromSession();
+    const user = await ensureAdminWithSite(
+      undefined,
+      data.siteId || "bkgalabovo"
+    );
     const parsed = parseActionInput(CreateGeneralServiceSchema, data);
     if (!parsed.ok) {
       return { success: false, error: parsed.error };
@@ -158,8 +164,6 @@ export async function updateGeneralServiceAction(
   data: Partial<GeneralService>
 ) {
   try {
-    const user = await ensureAdminFromSession();
-
     const adminDb = getAdminDb();
     const now = new Date().toISOString();
 
@@ -171,6 +175,10 @@ export async function updateGeneralServiceAction(
     }
 
     const oldData = docSnap.data() as GeneralService;
+    const user = await ensureAdminWithSite(
+      undefined,
+      oldData.siteId || "bkgalabovo"
+    );
 
     const updateData = {
       ...data,
@@ -220,8 +228,6 @@ export async function updateGeneralServiceAction(
 
 export async function deleteGeneralServiceAction(id: string) {
   try {
-    const user = await ensureAdminFromSession();
-
     const adminDb = getAdminDb();
     const now = new Date().toISOString();
 
@@ -233,6 +239,10 @@ export async function deleteGeneralServiceAction(id: string) {
     }
 
     const oldData = docSnap.data() as GeneralService;
+    const user = await ensureAdminWithSite(
+      undefined,
+      oldData.siteId || "bkgalabovo"
+    );
 
     await docRef.delete();
 
@@ -273,7 +283,10 @@ export async function deleteGeneralServiceAction(id: string) {
 
 export async function getGeneralServiceHistoryAction(activeBranch: string) {
   try {
-    const user = await ensureAdminFromSession();
+    const user = await ensureAdminWithSite(
+      undefined,
+      activeBranch || "bkgalabovo"
+    );
     if (!user) throw new Error("Неоторизиран достъп.");
 
     const adminDb = getAdminDb();
@@ -315,7 +328,10 @@ export async function executeGeneralServiceSaleAction(
   clientName?: string
 ) {
   try {
-    const user = await ensureAdminFromSession();
+    const user = await ensureAdminWithSite(
+      undefined,
+      saleData.siteId || "bkgalabovo"
+    );
 
     const adminDb = getAdminDb();
     const now = new Date().toISOString();
@@ -380,8 +396,6 @@ export async function executeGeneralServiceSaleAction(
 
 export async function deleteGeneralServiceSaleAction(saleId: string) {
   try {
-    const user = await ensureAdminFromSession();
-
     const adminDb = getAdminDb();
     const batch = adminDb.batch();
 
@@ -389,6 +403,7 @@ export async function deleteGeneralServiceSaleAction(saleId: string) {
     const saleRef = adminDb.collection("sales").doc(saleId);
     const saleSnap = await saleRef.get();
     const saleSiteId = (saleSnap.data()?.siteId as string) || "bkgalabovo";
+    const user = await ensureAdminWithSite(undefined, saleSiteId);
     batch.delete(saleRef);
 
     // Изтриваме свързаното събитие в историята

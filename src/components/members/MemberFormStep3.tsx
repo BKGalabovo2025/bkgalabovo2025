@@ -381,7 +381,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
                       {...field}
                       value={field.value || ""}
                       rows={4}
-                      className="resize-none rounded-2xl border-border/60 bg-zinc-50/50 dark:bg-zinc-900/50 p-4 text-sm font-light focus:bg-white dark:focus:bg-zinc-900 focus:ring-0"
+                      className="resize-none rounded-2xl border-border/60 bg-muted/30 p-4 text-sm font-light focus:bg-white dark:focus:bg-zinc-900 focus:ring-0"
                     />
                   </FormControl>
                   <FormDescription className="ml-1 text-[10px] font-light tracking-wider text-zinc-400 uppercase">

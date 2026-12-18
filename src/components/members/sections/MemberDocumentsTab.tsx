@@ -123,7 +123,7 @@ const DocumentRow = ({
       : "bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 border-zinc-950 dark:border-zinc-100 hover:bg-zinc-800 dark:hover:bg-zinc-200";
 
   return (
-    <div className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-zinc-100/50 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50 p-5 sm:gap-6 sm:rounded-4xl sm:p-8 lg:flex-row lg:items-center">
+    <div className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-zinc-100/50 dark:border-zinc-800 bg-muted/30 p-5 sm:gap-6 sm:rounded-4xl sm:p-8 lg:flex-row lg:items-center">
       <div className="flex w-full items-center gap-4 sm:gap-6">
         <div
           className={cn(
@@ -1104,7 +1104,7 @@ export const MemberDocumentsTab = ({
   return (
     <div className="space-y-4 rounded-3xl border border-border/60 bg-background p-4 sm:space-y-6 sm:rounded-4xl sm:p-8 lg:rounded-5xl lg:p-10">
       {/* Compact Readiness Summary & Quick Links */}
-      <div className="flex flex-col gap-4 rounded-2xl border border-border/60 bg-zinc-50/70 dark:bg-zinc-900/50 p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-2xl border border-border/60 bg-muted/40 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold text-foreground">
@@ -1439,7 +1439,7 @@ export const MemberDocumentsTab = ({
             {declarations.map((decl) => (
               <div
                 key={decl.id}
-                className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-zinc-100/50 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50 p-5 sm:flex-row sm:items-center sm:p-6"
+                className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-zinc-100/50 dark:border-zinc-800 bg-muted/30 p-5 sm:flex-row sm:items-center sm:p-6"
               >
                 <div className="flex items-center gap-4">
                   <div className="rounded-xl bg-blue-50 dark:bg-blue-950/40 p-3 text-blue-600 dark:text-blue-400">

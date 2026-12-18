@@ -212,7 +212,7 @@ export function RecoveryCatalogView({
             size="sm"
             variant="ghost"
             onClick={() => handleCopyLink(row.original)}
-            className="h-8 text-xs font-semibold text-zinc-600 dark:text-zinc-300 cursor-pointer"
+            className="h-8 text-xs font-semibold text-muted-foreground cursor-pointer"
             title="Копирай директен линк"
           >
             Линк

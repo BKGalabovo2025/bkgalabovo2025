@@ -467,7 +467,7 @@ export default function StandingsReport({
       {showSources && (
         <BentoCard className="p-4 rounded-xl border border-border/80 space-y-2.5">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-300">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               Качени документи за {selectedYear} г. ({sources.length} бр.)
             </h3>
             <Button

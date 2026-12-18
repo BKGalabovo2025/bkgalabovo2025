@@ -275,7 +275,7 @@ export function ParentRequestsSectionView() {
                         </span>
                       </div>
 
-                      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-600 dark:text-zinc-300">
+                      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
                         <span className="flex items-center gap-1.5">
                           <Phone size={13} className="text-muted-foreground" />
                           <a

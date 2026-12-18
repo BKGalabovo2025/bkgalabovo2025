@@ -163,7 +163,7 @@ export function DocumentRequestsHistory({
       </div>
 
       {loading && requests.length === 0 ? (
-        <div className="rounded-2xl border border-border/60 bg-zinc-50/50 dark:bg-zinc-900/50 p-6 text-center text-xs text-zinc-400">
+        <div className="rounded-2xl border border-border/60 bg-muted/30 p-6 text-center text-xs text-zinc-400">
           Зареждане на история на линковете...
         </div>
       ) : requests.length === 0 ? (

@@ -510,7 +510,7 @@ export default function RankingsClient({
 
             <div className="hidden overflow-x-auto md:block">
               <Table>
-                <TableHeader className="bg-zinc-50/50 dark:bg-zinc-900/50">
+                <TableHeader className="bg-muted/30">
                   <TableRow className="h-10 border-zinc-100 hover:bg-transparent dark:border-zinc-800">
                     <TableHead className="w-16 text-center text-[10px] tracking-[0.2em] text-zinc-400 uppercase">
                       №
@@ -611,7 +611,7 @@ export default function RankingsClient({
                                 </div>
                               )}
                           </TableCell>
-                          <TableCell className="text-center text-sm text-zinc-600 dark:text-zinc-300">
+                          <TableCell className="text-center text-sm text-muted-foreground">
                             {entry.tournamentsPlayed}
                           </TableCell>
                           <TableCell className="text-center text-sm text-emerald-600 dark:text-emerald-400">

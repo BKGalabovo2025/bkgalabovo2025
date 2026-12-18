@@ -2,7 +2,7 @@
 import "server-only";
 
 import { logAuditEvent } from "@/lib/audit-logger";
-import { ensureAdmin } from "@/lib/auth-utils";
+import { ensureAdmin, ensureAdminWithSite } from "@/lib/auth-utils";
 import { allocateDocumentNumber } from "@/lib/document-numbering";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { serializeFirestoreData } from "@/lib/serialize-utils";
@@ -45,6 +45,7 @@ export async function issueDocumentNumberAction(input: {
         .join(" ") ||
       "Член на клуба";
     const siteId = (memberData.siteId as string) || "bkgalabovo";
+    await ensureAdminWithSite(input.idToken, siteId);
 
     const record = await allocateDocumentNumber(adminDb, {
       siteId,
@@ -98,6 +99,7 @@ export async function getIssuedDocumentNumberAction(input: {
       return { success: false, error: "Номерът не е намерен." };
     }
     const data = { id: snap.id, ...snap.data() } as DocumentNumberRecord;
+    await ensureAdminWithSite(input.idToken, data.siteId || "bkgalabovo");
     if (
       data.memberId !== input.memberId ||
       data.documentKey !== input.documentKey
@@ -125,7 +127,7 @@ export async function listDocumentNumbersAction(
   siteId: string = "bkgalabovo"
 ): Promise<ActionResult<DocumentNumberRecord[]>> {
   try {
-    await ensureAdmin(idToken);
+    await ensureAdminWithSite(idToken, siteId);
     const adminDb = getAdminDb();
     const snap = await adminDb
       .collection("document_numbers")

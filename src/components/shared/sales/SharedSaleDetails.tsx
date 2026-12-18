@@ -408,7 +408,7 @@ export function SharedSaleDetails({
                   <p className="text-[10px] leading-none font-medium tracking-[0.2em] text-zinc-300 uppercase dark:text-zinc-500">
                     Дата
                   </p>
-                  <p className="text-sm font-medium text-zinc-600 dark:text-zinc-300">
+                  <p className="text-sm font-medium text-muted-foreground">
                     {new Date(sale.saleDate).toLocaleDateString("bg-BG", {
                       day: "2-digit",
                       month: "long",

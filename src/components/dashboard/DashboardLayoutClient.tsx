@@ -1,6 +1,7 @@
 "use client";
 
-import { RefreshCw } from "lucide-react";
+import { HelpCircle, RefreshCw } from "lucide-react";
+import Link from "next/link";
 import React from "react";
 
 import { PageHeader } from "@/components/layout/page-header";
@@ -31,9 +32,20 @@ export function DashboardLayoutClient({
       >
         <div className="flex items-center gap-2">
           <Button
+            asChild
+            variant="outline"
+            size="sm"
+            className="h-9 rounded-xl border-border px-3 text-xs text-muted-foreground hover:bg-muted hover:text-foreground"
+          >
+            <Link href="/help" title="Ръководство за работа и потоци">
+              <HelpCircle className="mr-1.5 size-3.5" />
+              {language === "bg" ? "Ръководство" : "Help"}
+            </Link>
+          </Button>
+          <Button
             variant="outline"
             size="icon"
-            className="flex size-9 shrink-0 items-center justify-center rounded-xl border-zinc-200 transition-all hover:bg-zinc-50 shadow-2xs dark:border-zinc-800 dark:hover:bg-zinc-800"
+            className="flex size-9 shrink-0 items-center justify-center rounded-xl border-border transition-all hover:bg-muted shadow-2xs"
             onClick={() => handleRefresh(false)}
             disabled={refreshing}
             aria-label={
@@ -43,7 +55,7 @@ export function DashboardLayoutClient({
           >
             <RefreshCw
               className={cn(
-                "size-3.5 text-zinc-600 transition-transform duration-500 dark:text-zinc-300",
+                "size-3.5 text-muted-foreground transition-transform duration-500",
                 refreshing && "animate-spin"
               )}
             />

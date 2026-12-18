@@ -940,7 +940,7 @@ export default function ActiveSessionClient({ sessionId }: Props) {
                   <div className="mt-6 grid grid-cols-1 gap-8 border-t border-zinc-100 pt-4 duration-300 animate-in fade-in sm:grid-cols-2 dark:border-zinc-800">
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
-                        <span className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300">
+                        <span className="flex items-center gap-2 text-muted-foreground">
                           <Activity className="size-4" /> RPE (Умора: 1-10)
                         </span>
                         <span className="text-lg font-black text-indigo-600 dark:text-indigo-400">
@@ -970,7 +970,7 @@ export default function ActiveSessionClient({ sessionId }: Props) {
 
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
-                        <span className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300">
+                        <span className="flex items-center gap-2 text-muted-foreground">
                           <Target className="size-4" /> Старание (1-5)
                         </span>
                         <span className="text-lg font-black text-emerald-600 dark:text-emerald-400">

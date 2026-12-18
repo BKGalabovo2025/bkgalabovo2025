@@ -11,6 +11,7 @@ import {
   isUserSuperAdmin,
 } from "@/lib/auth-utils";
 import { getAdminStorage } from "@/lib/firebase-admin";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { assembleFileDocBuffer } from "@/lib/server/stored-file-reader";
 
 const FIRESTORE_MAX_FILE_SIZE = 15 * 1024 * 1024; // 15MB max per file using Firestore chunking
@@ -201,6 +202,18 @@ async function saveFileToCloudStorage(
 
 export async function GET(request: NextRequest) {
   try {
+    const rate = await checkRateLimit(
+      `upload-get:${getClientIp(request)}`,
+      120,
+      60_000
+    );
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: "Too many file requests" },
+        { status: 429 }
+      );
+    }
+
     const { searchParams } = new URL(request.url);
     const fileId = searchParams.get("fileId");
     const siteId = searchParams.get("siteId") || getSiteConfig().id;
@@ -506,6 +519,21 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
+    const rate = await checkRateLimit(
+      `upload-post:${getClientIp(request)}`,
+      40,
+      60_000
+    );
+    if (!rate.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Твърде много качвания. Опитайте след минута.",
+        },
+        { status: 429 }
+      );
+    }
+
     const authHeader = request.headers.get("authorization");
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return NextResponse.json(
@@ -727,6 +755,18 @@ export async function POST(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
   try {
+    const rate = await checkRateLimit(
+      `upload-delete:${getClientIp(request)}`,
+      40,
+      60_000
+    );
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { success: false, error: "Твърде много заявки. Опитайте след минута." },
+        { status: 429 }
+      );
+    }
+
     const authHeader = request.headers.get("authorization");
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return NextResponse.json(

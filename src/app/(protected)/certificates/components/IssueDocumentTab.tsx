@@ -1467,7 +1467,7 @@ export function IssueDocumentTab({
                 activeTemplate.visualConfig?.includeBackside ? (
                   <div className="grid w-full grid-cols-1 gap-6 xl:grid-cols-2">
                     <div className="space-y-1.5">
-                      <span className="block text-center text-xs font-bold text-zinc-600 dark:text-zinc-300">
+                      <span className="block text-center text-xs font-bold text-muted-foreground">
                         📄 Лице (Front)
                       </span>
                       <CertificateDocumentPreview

@@ -530,7 +530,7 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
                         <TableCell className="px-8 text-[11px] font-medium text-zinc-400">
                           {formatDateShort(s.saleDate)}
                         </TableCell>
-                        <TableCell className="text-sm font-light text-zinc-600 dark:text-zinc-300">
+                        <TableCell className="text-sm font-light text-muted-foreground">
                           <div className="flex flex-col">
                             {s.memberId &&
                             s.memberId !== "GUEST_EXTERNAL" &&

@@ -7,7 +7,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
 import { logAuditEvent } from "@/lib/audit-logger";
-import { ensureAdmin } from "@/lib/auth-utils";
+import { ensureAdminWithSite } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { serverCache } from "@/lib/server-cache";
 
@@ -128,9 +128,12 @@ export async function createClubService(
 ): Promise<ServiceState> {
   try {
     if (!idToken) throw new Error("Missing ID Token");
-    const user = await ensureAdmin(idToken);
-    const adminDb = getAdminDb();
     const rawData = parseFormData(formData);
+    const user = await ensureAdminWithSite(
+      idToken,
+      (rawData.siteId as string) || "bkgalabovo"
+    );
+    const adminDb = getAdminDb();
 
     const validatedFields = ServiceSchema.safeParse(rawData);
     if (!validatedFields.success) {
@@ -217,9 +220,12 @@ export async function updateClubService(
 ): Promise<ServiceState> {
   try {
     if (!id || !idToken) throw new Error("Missing ID or ID Token");
-    const user = await ensureAdmin(idToken);
-    const adminDb = getAdminDb();
     const rawData = parseFormData(formData);
+    const user = await ensureAdminWithSite(
+      idToken,
+      (rawData.siteId as string) || "bkgalabovo"
+    );
+    const adminDb = getAdminDb();
 
     const validatedFields = ServiceSchema.safeParse(rawData);
     if (!validatedFields.success) {
@@ -297,7 +303,6 @@ export async function updateClubService(
 
 export async function deleteClubService(idToken: string, id: string) {
   try {
-    const user = await ensureAdmin(idToken);
     const adminDb = getAdminDb();
 
     const serviceRef = adminDb.collection("clubServices").doc(id);
@@ -311,6 +316,10 @@ export async function deleteClubService(idToken: string, id: string) {
     }
 
     const serviceData = serviceSnap.data();
+    const user = await ensureAdminWithSite(
+      idToken,
+      (serviceData?.siteId as string) || "bkgalabovo"
+    );
     await serviceRef.delete();
 
     await logHistory(
@@ -417,7 +426,7 @@ export async function createRecoverySession(
 ): Promise<ServiceState> {
   try {
     if (!idToken) throw new Error("Missing ID Token");
-    const user = await ensureAdmin(idToken);
+    const user = await ensureAdminWithSite(idToken, "recoveryzone");
     const adminDb = getAdminDb();
 
     const validatedFields = parseRecoveryFormData(formData);
@@ -489,7 +498,7 @@ export async function updateRecoverySession(
 ): Promise<ServiceState> {
   try {
     if (!id || !idToken) throw new Error("Missing ID or ID Token");
-    const user = await ensureAdmin(idToken);
+    const user = await ensureAdminWithSite(idToken, "recoveryzone");
     const adminDb = getAdminDb();
 
     const validatedFields = parseRecoveryFormData(formData);
@@ -572,7 +581,7 @@ export async function updateRecoverySession(
 
 export async function deleteRecoverySession(idToken: string, id: string) {
   try {
-    const user = await ensureAdmin(idToken);
+    const user = await ensureAdminWithSite(idToken, "recoveryzone");
     const adminDb = getAdminDb();
 
     const doc = await adminDb.collection("sessions").doc(id).get();
@@ -846,7 +855,10 @@ export async function executeTrainingSaleAction(
   clientName?: string
 ) {
   try {
-    const user = await ensureAdmin(idToken);
+    const user = await ensureAdminWithSite(
+      idToken,
+      (saleData.siteId as string) || "bkgalabovo"
+    );
     const adminDb = getAdminDb();
     const now = new Date().toISOString();
 

@@ -751,7 +751,7 @@ export function CertificateDocumentPreview({
                 className={`text-xs leading-relaxed sm:text-sm ${
                   isAiBackground && isLightText
                     ? "text-white/90 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]"
-                    : "text-zinc-600 dark:text-zinc-300"
+                    : "text-muted-foreground"
                 }`}
               >
                 {nomination ||
@@ -889,7 +889,7 @@ export function CertificateDocumentPreview({
                 className={`text-xs leading-relaxed sm:text-sm ${
                   isAiBackground && isLightText
                     ? "text-white/90"
-                    : "text-zinc-600 dark:text-zinc-300"
+                    : "text-muted-foreground"
                 }`}
               >
                 {skillsSummary ||

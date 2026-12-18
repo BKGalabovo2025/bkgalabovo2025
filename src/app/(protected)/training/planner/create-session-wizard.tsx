@@ -1195,7 +1195,7 @@ function PhaseAccordionCard({
         <div className="flex items-center gap-2.5">
           <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-white shadow-xs dark:bg-zinc-800">
             {isExpanded ? (
-              <ChevronDown className="size-4 text-zinc-600 dark:text-zinc-300" />
+              <ChevronDown className="size-4 text-muted-foreground" />
             ) : (
               <ChevronUp className="size-4 rotate-90 text-zinc-400" />
             )}

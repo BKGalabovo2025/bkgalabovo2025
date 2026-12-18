@@ -164,7 +164,7 @@ export const EventAttachmentSection: React.FC<EventAttachmentSectionProps> = ({
               {isUploadingAttachment ? (
                 <>
                   <Loader2 className="size-6 animate-spin text-zinc-500" />
-                  <span className="text-xs font-medium text-zinc-600 dark:text-zinc-300">
+                  <span className="text-xs font-medium text-muted-foreground">
                     Качване на документа...
                   </span>
                 </>

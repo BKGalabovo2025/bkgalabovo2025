@@ -1438,7 +1438,7 @@ export function ShadowSetupForm({
                           className={`truncate text-[11px] font-semibold leading-snug ${
                             isSelected
                               ? "text-blue-100"
-                              : "text-zinc-600 dark:text-zinc-300"
+                              : "text-muted-foreground"
                           }`}
                         >
                           {a.sub}
