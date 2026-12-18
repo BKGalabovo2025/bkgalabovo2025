@@ -165,9 +165,16 @@ function getOverdueReminders(
 }
 
 function getUnpaidTrainingReminders(
-  recentTrainings: ScheduleEvent[]
+  recentTrainings: ScheduleEvent[],
+  members: Array<{
+    id: string;
+    firstName?: string;
+    lastName?: string;
+    isCoach?: boolean;
+  }> = []
 ): Reminder[] {
   const reminders: Reminder[] = [];
+  const memberById = new Map(members.map((m) => [m.id, m]));
 
   for (const training of recentTrainings) {
     if (!training.attendees || training.attendees.length === 0) continue;
@@ -175,15 +182,27 @@ function getUnpaidTrainingReminders(
     for (const attendee of training.attendees) {
       // paymentStatus might be undefined in older records, so check explicitly if not "paid"
       if (attendee.attended && attendee.paymentStatus !== "paid") {
+        const member = attendee.memberId
+          ? memberById.get(attendee.memberId)
+          : undefined;
+        if (member?.isCoach) continue;
+
+        const resolvedName =
+          (attendee.name || "").trim() ||
+          (member
+            ? `${member.firstName || ""} ${member.lastName || ""}`.trim()
+            : "");
+        if (!resolvedName) continue;
+
         reminders.push({
           id: `unpaid-training-${training.id}-${attendee.memberId}`,
           title: "Неплатено посещение",
-          description: `${attendee.name} присъства на тренировка на ${new Date(training.startDate).toLocaleDateString("bg-BG", { timeZone: "Europe/Sofia" })}, но няма отчетено плащане.`,
+          description: `${resolvedName} присъства на тренировка на ${new Date(training.startDate).toLocaleDateString("bg-BG", { timeZone: "Europe/Sofia" })}, но няма отчетено плащане.`,
           dueDate: new Date().toISOString(),
           isCompleted: false,
           type: "warning",
           memberId: attendee.memberId,
-          memberName: attendee.name,
+          memberName: resolvedName,
           relatedId: training.id,
           relatedLink: `/members/${attendee.memberId}`,
         });
@@ -649,7 +668,7 @@ export async function getDashboardDataServerAction(activeBranch: string) {
               ? []
               : [
                   ...getOverdueReminders(activeMembers, unpaidSales),
-                  ...getUnpaidTrainingReminders(recentTrainings),
+                  ...getUnpaidTrainingReminders(recentTrainings, activeMembers),
                 ];
 
           return {
