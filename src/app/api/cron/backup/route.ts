@@ -9,8 +9,43 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
 const BACKUP_CHUNK_SIZE = 200;
+const MAX_CHUNK_BYTES = 650_000;
 const BACKUP_RETENTION_DAYS = 30;
 const ALL_BACKUP_SITES = ["bkgalabovo", "recoveryzone"] as const;
+
+function splitDocsIntoSafeChunks(docs: unknown[]): unknown[][] {
+  const chunks: unknown[][] = [];
+  let currentChunk: unknown[] = [];
+  let currentBytes = 0;
+
+  for (const doc of docs) {
+    let docBytes = 1024;
+    try {
+      docBytes = Buffer.byteLength(JSON.stringify(doc), "utf8");
+    } catch {
+      docBytes = 1024;
+    }
+
+    const wouldExceedCount = currentChunk.length >= BACKUP_CHUNK_SIZE;
+    const wouldExceedBytes =
+      currentChunk.length > 0 && currentBytes + docBytes > MAX_CHUNK_BYTES;
+
+    if (wouldExceedCount || wouldExceedBytes) {
+      chunks.push(currentChunk);
+      currentChunk = [];
+      currentBytes = 0;
+    }
+
+    currentChunk.push(doc);
+    currentBytes += docBytes;
+  }
+
+  if (currentChunk.length > 0) {
+    chunks.push(currentChunk);
+  }
+
+  return chunks;
+}
 
 async function checkAuth(request: Request): Promise<boolean> {
   const authHeader = request.headers.get("authorization");
@@ -154,21 +189,21 @@ async function executeBackup(siteId = getSiteConfig().id) {
     createdAt: now.toISOString(),
   });
 
-  // 4. Save collections segmented in 200-doc chunks to avoid Firestore 1MB document limit
+  // 4. Save collections segmented in safe size/count chunks to avoid Firestore 1MB document limit
   for (const [colName, docs] of Object.entries(collectionsData)) {
     if (docs.length === 0) continue;
-    if (docs.length <= BACKUP_CHUNK_SIZE) {
+    const chunks = splitDocsIntoSafeChunks(docs);
+    if (chunks.length === 1) {
       await backupRef.collection("collections").doc(colName).set({
         collection: colName,
         chunkIndex: 0,
-        count: docs.length,
-        data: docs,
+        count: chunks[0].length,
+        data: chunks[0],
         updatedAt: now.toISOString(),
       });
     } else {
-      for (let i = 0; i < docs.length; i += BACKUP_CHUNK_SIZE) {
-        const chunk = docs.slice(i, i + BACKUP_CHUNK_SIZE);
-        const chunkIndex = Math.floor(i / BACKUP_CHUNK_SIZE);
+      for (let chunkIndex = 0; chunkIndex < chunks.length; chunkIndex++) {
+        const chunk = chunks[chunkIndex];
         await backupRef
           .collection("collections")
           .doc(`${colName}__chunk_${chunkIndex}`)
@@ -253,9 +288,21 @@ export async function GET(request: Request) {
     });
   } catch (error: unknown) {
     console.error("Backup Cron Error:", error);
-    await recordCronRun("backup", "error");
+    try {
+      await recordCronRun("backup", "error");
+    } catch {
+      // ignore telemetry write failure when DB quota is exhausted
+    }
+    const rawMsg = error instanceof Error ? error.message : String(error);
+    const isQuota =
+      rawMsg.includes("RESOURCE_EXHAUSTED") ||
+      rawMsg.includes("Quota exceeded");
     return NextResponse.json(
-      { error: "Backup execution failed" },
+      {
+        error: isQuota
+          ? "Квотата на Firestore е временно изчерпана. Опитайте по-късно."
+          : `Backup execution failed: ${rawMsg}`,
+      },
       { status: 500 }
     );
   }
