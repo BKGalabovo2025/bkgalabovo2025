@@ -25,7 +25,6 @@ import { cn, handleKeyboardClick } from "@/lib/utils";
 
 import { BirthdayReminder } from "../BirthdayReminder";
 import { CourtsOccupancyCard } from "../CourtsOccupancyCard";
-import { DashboardNotifications } from "../dashboard-notifications";
 import {
   DashboardEvent,
   DashboardProduct,
@@ -37,7 +36,7 @@ import { InquiriesNotificationCard } from "../InquiriesNotificationCard";
 export function DashboardOverviewView() {
   const router = useRouter();
   const { t, language } = useLanguage();
-  const { stats, reminders, isRecoveryZone } = useDashboardContext();
+  const { stats, isRecoveryZone } = useDashboardContext();
 
   const monthlyRevenue =
     stats?.revenueCurrentMonth ?? stats?.revenueLast30Days ?? 0;
@@ -599,9 +598,8 @@ export function DashboardOverviewView() {
         <InquiriesNotificationCard />
       </div>
 
-      {/* Community, Reviews & Alerts Grid: Reminders, Customer Reviews & Birthdays */}
-      <div className="grid grid-cols-1 gap-2.5 sm:gap-3.5 md:grid-cols-2 lg:grid-cols-3">
-        <DashboardNotifications reminders={isRecoveryZone ? [] : reminders} />
+      {/* Community, Reviews & Birthdays Grid */}
+      <div className="grid grid-cols-1 gap-2.5 sm:gap-3.5 md:grid-cols-2">
         <FeedbackDashboardCard />
         <BirthdayReminder />
       </div>
