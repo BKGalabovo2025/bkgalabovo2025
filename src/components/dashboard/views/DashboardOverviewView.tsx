@@ -23,15 +23,12 @@ import { useLanguage } from "@/context/language-context";
 import { formatPrice } from "@/lib/currency";
 import { cn, handleKeyboardClick } from "@/lib/utils";
 
-import { BirthdayReminder } from "../BirthdayReminder";
 import { CourtsOccupancyCard } from "../CourtsOccupancyCard";
 import {
   DashboardEvent,
   DashboardProduct,
   useDashboardContext,
 } from "../DashboardContext";
-import { FeedbackDashboardCard } from "../FeedbackDashboardCard";
-import { InquiriesNotificationCard } from "../InquiriesNotificationCard";
 
 export function DashboardOverviewView() {
   const router = useRouter();
@@ -592,17 +589,8 @@ export function DashboardOverviewView() {
         )}
       </div>
 
-      {/* Middle Operations Grid: Courts & Inquiries */}
-      <div className="grid grid-cols-1 gap-2.5 sm:gap-3.5 lg:grid-cols-2">
-        <CourtsOccupancyCard />
-        <InquiriesNotificationCard />
-      </div>
-
-      {/* Community, Reviews & Birthdays Grid */}
-      <div className="grid grid-cols-1 gap-2.5 sm:gap-3.5 md:grid-cols-2">
-        <FeedbackDashboardCard />
-        <BirthdayReminder />
-      </div>
+      {/* Courts Occupancy */}
+      <CourtsOccupancyCard />
     </div>
   );
 }
