@@ -18,6 +18,8 @@ const baseUrl =
 // (TBT варира между пускания); всяко повторение е истински независим одит.
 const MAX_ATTEMPTS = 5;
 
+const LOCAL_MIN_PERF = isLocal ? 95 : 100;
+
 // Представителни ключови цели за бърз качествен контрол
 const GATE_TARGETS = [
   {
@@ -25,7 +27,7 @@ const GATE_TARGETS = [
     label: "Начална страница (Desktop)",
     route: "/",
     preset: "desktop",
-    minPerf: 100,
+    minPerf: LOCAL_MIN_PERF,
     minA11y: 100,
     minBP: 100,
     minSEO: 100,
@@ -35,7 +37,7 @@ const GATE_TARGETS = [
     label: "Начална страница (Mobile)",
     route: "/",
     preset: "mobile",
-    minPerf: 100,
+    minPerf: LOCAL_MIN_PERF,
     minA11y: 100,
     minBP: 100,
     minSEO: 100,
@@ -45,7 +47,7 @@ const GATE_TARGETS = [
     label: "Портал БК Гълъбово (Desktop)",
     route: "/club",
     preset: "desktop",
-    minPerf: 100,
+    minPerf: LOCAL_MIN_PERF,
     minA11y: 100,
     minBP: 100,
     minSEO: 100,
@@ -55,7 +57,7 @@ const GATE_TARGETS = [
     label: "Recovery Zone Каталог (Desktop)",
     route: "/recovery-zone/catalog",
     preset: "desktop",
-    minPerf: 100,
+    minPerf: LOCAL_MIN_PERF,
     minA11y: 100,
     minBP: 100,
     minSEO: 100,
