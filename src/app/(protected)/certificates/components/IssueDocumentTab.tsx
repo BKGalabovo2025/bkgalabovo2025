@@ -820,10 +820,10 @@ export function IssueDocumentTab({
               <form onSubmit={handleIssueSubmit} className="space-y-3">
                 {/* 1. Template Selector */}
                 <div className="space-y-1">
-                  <Label className="text-xs font-bold text-foreground/80">
+                  <span className="text-xs font-bold text-foreground/80">
                     Избор на одобрен шаблон{" "}
                     <span className="text-red-500">*</span>
-                  </Label>
+                  </span>
                   <Select
                     value={selectedTemplateId}
                     onValueChange={(val) => setSelectedTemplateId(val)}
@@ -844,10 +844,10 @@ export function IssueDocumentTab({
                 {/* 1.1 Tournament Integration Selector */}
                 <div className="space-y-2.5 rounded-2xl border border-amber-200 bg-amber-50/50 p-3.5 dark:border-amber-900/40 dark:bg-amber-950/20">
                   <div className="flex items-center justify-between">
-                    <Label className="flex items-center gap-1.5 text-xs font-black text-amber-950 uppercase dark:text-amber-200">
+                    <span className="flex items-center gap-1.5 text-xs font-black text-amber-950 uppercase dark:text-amber-200">
                       <Trophy className="size-3.5 text-amber-600" />
                       Зареди данни от Турнир:
-                    </Label>
+                    </span>
                     {selectedTournamentId && (
                       <button
                         type="button"
@@ -881,9 +881,9 @@ export function IssueDocumentTab({
                       {tournamentEntries.length > 0 ? (
                         <>
                           <div className="space-y-1">
-                            <Label className="text-[11px] font-bold text-amber-900 dark:text-amber-200">
+                            <span className="text-[11px] font-bold text-amber-900 dark:text-amber-200">
                               Избери класиран състезател от турнира:
-                            </Label>
+                            </span>
                             <Select
                               onValueChange={handleSelectTournamentPlayer}
                             >
@@ -952,10 +952,10 @@ export function IssueDocumentTab({
                 {/* 1.2 Camp Integration Selector */}
                 <div className="space-y-2.5 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-3.5 dark:border-emerald-900/40 dark:bg-emerald-950/20">
                   <div className="flex items-center justify-between">
-                    <Label className="flex items-center gap-1.5 text-xs font-black text-emerald-950 uppercase dark:text-emerald-200">
+                    <span className="flex items-center gap-1.5 text-xs font-black text-emerald-950 uppercase dark:text-emerald-200">
                       <span>🏕️</span>
                       Зареди данни от Спортен Лагер:
-                    </Label>
+                    </span>
                     {selectedCampId && (
                       <button
                         type="button"
@@ -1029,10 +1029,10 @@ export function IssueDocumentTab({
                 {/* 2. Recipient Mode Selector */}
                 <div className="space-y-2 pt-1">
                   <div className="flex items-center justify-between">
-                    <Label className="text-xs font-bold text-foreground/80">
+                    <span className="text-xs font-bold text-foreground/80">
                       Получател на документа{" "}
                       <span className="text-red-500">*</span>
-                    </Label>
+                    </span>
                     <div className="flex rounded-xl bg-zinc-100 p-0.5 dark:bg-zinc-800">
                       <button
                         type="button"
@@ -1155,9 +1155,9 @@ export function IssueDocumentTab({
                   {/* Recipient Details Inputs */}
                   <div className="space-y-2.5 pt-1">
                     <div className="space-y-1">
-                      <Label className="text-[11px] font-bold text-muted-foreground">
+                      <span className="text-[11px] font-bold text-muted-foreground">
                         Трите имена на получателя
-                      </Label>
+                      </span>
                       <Input
                         value={recipientName}
                         onChange={(e) => setRecipientName(e.target.value)}
@@ -1168,9 +1168,9 @@ export function IssueDocumentTab({
                     </div>
 
                     <div className="space-y-1">
-                      <Label className="text-[11px] font-bold text-muted-foreground">
+                      <span className="text-[11px] font-bold text-muted-foreground">
                         Училище / Детска градина / Клуб
-                      </Label>
+                      </span>
                       <Input
                         value={recipientInstitution}
                         onChange={(e) =>
@@ -1192,9 +1192,9 @@ export function IssueDocumentTab({
                     </div>
 
                     <div className="space-y-1">
-                      <Label className="text-[11px] font-bold text-amber-900 dark:text-amber-300">
+                      <span className="text-[11px] font-bold text-amber-900 dark:text-amber-300">
                         Класиране / Отличие
-                      </Label>
+                      </span>
                       <Select
                         value={awardRank}
                         onValueChange={(val) => setAwardRank(val as AwardRank)}
@@ -1223,9 +1223,9 @@ export function IssueDocumentTab({
                     </div>
 
                     <div className="space-y-1">
-                      <Label className="text-[11px] font-bold text-amber-900 dark:text-amber-300">
+                      <span className="text-[11px] font-bold text-amber-900 dark:text-amber-300">
                         Турнир / Събитие
-                      </Label>
+                      </span>
                       <Input
                         value={eventTitle}
                         onChange={(e) => setEventTitle(e.target.value)}
@@ -1234,9 +1234,9 @@ export function IssueDocumentTab({
                     </div>
 
                     <div className="space-y-1">
-                      <Label className="text-[11px] font-bold text-amber-900 dark:text-amber-300">
+                      <span className="text-[11px] font-bold text-amber-900 dark:text-amber-300">
                         Повод / Номинация (по избор)
-                      </Label>
+                      </span>
                       <Input
                         value={nomination}
                         onChange={(e) => setNomination(e.target.value)}
@@ -1255,9 +1255,9 @@ export function IssueDocumentTab({
                     </div>
 
                     <div className="space-y-1">
-                      <Label className="text-[11px] font-bold text-teal-900 dark:text-teal-300">
+                      <span className="text-[11px] font-bold text-teal-900 dark:text-teal-300">
                         Валиден за услуга / стока:
-                      </Label>
+                      </span>
                       <Input
                         value={voucherServiceType}
                         onChange={(e) => setVoucherServiceType(e.target.value)}
@@ -1285,9 +1285,9 @@ export function IssueDocumentTab({
 
                     <div className="grid grid-cols-2 gap-2">
                       <div className="space-y-1">
-                        <Label className="text-[11px] font-bold text-teal-900 dark:text-teal-300">
+                        <span className="text-[11px] font-bold text-teal-900 dark:text-teal-300">
                           Стойност / Отстъпка
-                        </Label>
+                        </span>
                         <Input
                           value={voucherValue}
                           onChange={(e) => setVoucherValue(e.target.value)}
@@ -1296,9 +1296,9 @@ export function IssueDocumentTab({
                         />
                       </div>
                       <div className="space-y-1">
-                        <Label className="text-[11px] font-bold text-teal-900 dark:text-teal-300">
+                        <span className="text-[11px] font-bold text-teal-900 dark:text-teal-300">
                           Код на ваучера
-                        </Label>
+                        </span>
                         <Input
                           value={voucherPromoCode}
                           onChange={(e) => setVoucherPromoCode(e.target.value)}
@@ -1310,9 +1310,9 @@ export function IssueDocumentTab({
 
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1">
-                        <Label className="text-[11px] font-bold text-teal-900 dark:text-teal-300">
+                        <span className="text-[11px] font-bold text-teal-900 dark:text-teal-300">
                           Брой процедури / сесии
-                        </Label>
+                        </span>
                         <Input
                           type="number"
                           min={1}
@@ -1324,9 +1324,9 @@ export function IssueDocumentTab({
                         />
                       </div>
                       <div className="space-y-1">
-                        <Label className="text-[11px] font-bold text-teal-900 dark:text-teal-300">
+                        <span className="text-[11px] font-bold text-teal-900 dark:text-teal-300">
                           Срок на валидност
-                        </Label>
+                        </span>
                         <Input
                           value={voucherExpiryDate}
                           onChange={(e) => setVoucherExpiryDate(e.target.value)}
@@ -1346,9 +1346,9 @@ export function IssueDocumentTab({
                     </div>
 
                     <div className="space-y-1">
-                      <Label className="text-[11px] font-bold text-blue-900 dark:text-blue-300">
+                      <span className="text-[11px] font-bold text-blue-900 dark:text-blue-300">
                         Обучителни часове
-                      </Label>
+                      </span>
                       <Input
                         type="number"
                         min={1}

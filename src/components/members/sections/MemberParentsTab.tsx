@@ -621,10 +621,10 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
                 {/* Permissions Checklist (Вариант Б) */}
                 <div className="pt-4">
                   <div className="flex items-center justify-between mb-2">
-                    <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                    <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                       Видимост на данни за това дете (Всичко немаркирано е
                       скрито):
-                    </Label>
+                    </span>
                     <Button
                       size="sm"
                       disabled={isSavingPerms[parent.id]}

@@ -267,7 +267,7 @@ export function DeclarationSignDialog({
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="space-y-2">
-              <Label className="font-bold">Име на състезателя</Label>
+              <span className="font-bold">Име на състезателя</span>
               <Input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -276,7 +276,7 @@ export function DeclarationSignDialog({
               />
             </div>
             <div className="space-y-2">
-              <Label className="font-bold">Телефон</Label>
+              <span className="font-bold">Телефон</span>
               <Input
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
@@ -348,7 +348,7 @@ export function DeclarationSignDialog({
 
           {isMinor && (
             <div className="space-y-2">
-              <Label className="font-bold">Име на родител/настойник</Label>
+              <span className="font-bold">Име на родител/настойник</span>
               <Input
                 value={parentName}
                 onChange={(e) => setParentName(e.target.value)}
@@ -361,9 +361,9 @@ export function DeclarationSignDialog({
           <div className="space-y-4">
             <div className="space-y-2">
               <div className="mb-2 flex items-center justify-between">
-                <Label className="font-bold">
+                <span className="font-bold">
                   Подпис на състезателя / Athlete&apos;s Signature *
-                </Label>
+                </span>
                 <Button
                   variant="ghost"
                   size="sm"
@@ -385,9 +385,9 @@ export function DeclarationSignDialog({
             {isMinor && (
               <div className="mt-4 space-y-2">
                 <div className="mb-2 flex items-center justify-between">
-                  <Label className="font-bold text-red-500">
+                  <span className="font-bold text-red-500">
                     Подпис на родител/настойник / Parent/Guardian Signature *
-                  </Label>
+                  </span>
                   <Button
                     variant="ghost"
                     size="sm"

@@ -73,28 +73,40 @@ export function ProfileTab() {
         </div>
         <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
           <div className="space-y-2">
-            <Label className="text-[11px] font-medium tracking-widest text-zinc-400 uppercase">
+            <Label
+              htmlFor="profile-first-name"
+              className="text-[11px] font-medium tracking-widest text-zinc-400 uppercase"
+            >
               Име
             </Label>
             <Input
+              id="profile-first-name"
               defaultValue="Бадминтон клуб"
               className="h-11 rounded-xl border-zinc-200/80 bg-zinc-50/50 text-sm font-light shadow-none focus-visible:ring-primary dark:border-zinc-800 dark:bg-zinc-900/50"
             />
           </div>
           <div className="space-y-2">
-            <Label className="text-[11px] font-medium tracking-widest text-zinc-400 uppercase">
+            <Label
+              htmlFor="profile-last-name"
+              className="text-[11px] font-medium tracking-widest text-zinc-400 uppercase"
+            >
               Фамилия
             </Label>
             <Input
+              id="profile-last-name"
               defaultValue="Гълъбово"
               className="h-11 rounded-xl border-zinc-200/80 bg-zinc-50/50 text-sm font-light shadow-none focus-visible:ring-primary dark:border-zinc-800 dark:bg-zinc-900/50"
             />
           </div>
           <div className="space-y-2 md:col-span-2">
-            <Label className="text-[11px] font-medium tracking-widest text-zinc-400 uppercase">
+            <Label
+              htmlFor="profile-email"
+              className="text-[11px] font-medium tracking-widest text-zinc-400 uppercase"
+            >
               Имейл Адрес
             </Label>
             <Input
+              id="profile-email"
               defaultValue={user?.email || ""}
               disabled
               className="h-11 cursor-not-allowed rounded-xl border-zinc-200/80 bg-zinc-50/50 text-sm font-light opacity-60 shadow-none dark:border-zinc-800 dark:bg-zinc-900/50"

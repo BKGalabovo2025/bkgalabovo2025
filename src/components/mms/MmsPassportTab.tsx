@@ -379,7 +379,7 @@ export function MmsPassportTab({
                 className="grid grid-cols-1 gap-3 rounded-xl border border-border/70 bg-muted/30 p-3 sm:grid-cols-2 lg:grid-cols-5 "
               >
                 <div className="space-y-1">
-                  <Label className="text-[11px]">Име и фамилия</Label>
+                  <span className="text-[11px]">Име и фамилия</span>
                   <Input
                     value={c.name}
                     onChange={(e) =>
@@ -390,7 +390,7 @@ export function MmsPassportTab({
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-[11px]">Рег. № ЗФВС (чл. 9)</Label>
+                  <span className="text-[11px]">Рег. № ЗФВС (чл. 9)</span>
                   <Input
                     value={c.zfvsRegNumber}
                     onChange={(e) =>
@@ -401,7 +401,7 @@ export function MmsPassportTab({
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-[11px]">Вид и № договор</Label>
+                  <span className="text-[11px]">Вид и № договор</span>
                   <div className="flex gap-1.5">
                     <Select
                       value={c.contractType}
@@ -430,7 +430,7 @@ export function MmsPassportTab({
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-[11px]">Дата договор / Квалиф.</Label>
+                  <span className="text-[11px]">Дата договор / Квалиф.</span>
                   <div className="flex gap-1.5">
                     <Input
                       type="date"
@@ -452,7 +452,7 @@ export function MmsPassportTab({
                 </div>
                 <div className="flex items-end gap-2">
                   <div className="flex-1 space-y-1">
-                    <Label className="text-[11px]">Мес. EUR × мес.</Label>
+                    <span className="text-[11px]">Мес. EUR × мес.</span>
                     <div className="flex gap-1">
                       <Input
                         type="number"
@@ -561,7 +561,7 @@ export function MmsPassportTab({
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
                   <div className="space-y-1 lg:col-span-2">
-                    <Label className="text-[11px]">Спортна база</Label>
+                    <span className="text-[11px]">Спортна база</span>
                     <Input
                       value={fac.facilityName}
                       onChange={(e) =>
@@ -571,7 +571,7 @@ export function MmsPassportTab({
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-[11px]">№ договор / анекс</Label>
+                    <span className="text-[11px]">№ договор / анекс</span>
                     <Input
                       value={fac.contractNumber}
                       onChange={(e) =>
@@ -584,7 +584,7 @@ export function MmsPassportTab({
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-[11px]">Дата сключване</Label>
+                    <span className="text-[11px]">Дата сключване</span>
                     <Input
                       type="date"
                       value={fac.contractDate}
@@ -595,7 +595,7 @@ export function MmsPassportTab({
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-[11px]">Валиден от</Label>
+                    <span className="text-[11px]">Валиден от</span>
                     <Input
                       type="date"
                       value={fac.validFrom}
@@ -606,7 +606,7 @@ export function MmsPassportTab({
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-[11px]">Валиден до</Label>
+                    <span className="text-[11px]">Валиден до</span>
                     <Input
                       type="date"
                       value={fac.validTo}

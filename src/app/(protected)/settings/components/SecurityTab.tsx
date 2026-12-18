@@ -1,4 +1,4 @@
-﻿import {
+import {
   EmailAuthProvider,
   reauthenticateWithCredential,
   updatePassword,
@@ -103,9 +103,12 @@ export function SecurityTab() {
 
         <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
           <div className="space-y-2">
-            <Label className={labelClass}>Текуща парола</Label>
+            <Label htmlFor="security-current-password" className={labelClass}>
+              Текуща парола
+            </Label>
             <div className="relative">
               <Input
+                id="security-current-password"
                 type={showCurrentPassword ? "text" : "password"}
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
@@ -127,9 +130,12 @@ export function SecurityTab() {
           </div>
           <div className="hidden md:block"></div>
           <div className="space-y-2">
-            <Label className={labelClass}>Нова парола</Label>
+            <Label htmlFor="security-new-password" className={labelClass}>
+              Нова парола
+            </Label>
             <div className="relative">
               <Input
+                id="security-new-password"
                 type={showNewPassword ? "text" : "password"}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
@@ -150,9 +156,12 @@ export function SecurityTab() {
             </div>
           </div>
           <div className="space-y-2">
-            <Label className={labelClass}>Повтори новата парола</Label>
+            <Label htmlFor="security-repeat-password" className={labelClass}>
+              Повтори новата парола
+            </Label>
             <div className="relative">
               <Input
+                id="security-repeat-password"
                 type={showRepeatPassword ? "text" : "password"}
                 value={repeatPassword}
                 onChange={(e) => setRepeatPassword(e.target.value)}

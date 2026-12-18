@@ -175,9 +175,9 @@ export function ParentPortalDialogs() {
 
           <form onSubmit={handleSubmitAbsence} className="space-y-4 pt-2">
             <div>
-              <Label className="text-xs font-semibold text-foreground/80">
+              <span className="text-xs font-semibold text-foreground/80">
                 Период на отсъствието:
-              </Label>
+              </span>
               <RadioGroup
                 value={absenceType}
                 onValueChange={(v: "single_day" | "period") =>

@@ -41,7 +41,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/context/auth-context";
 import { useMembers } from "@/hooks/useMembers";
@@ -1051,10 +1050,10 @@ export function UploadVoucherTab({
 
                 {/* Purpose input */}
                 <div className="space-y-1">
-                  <Label className="text-xs font-bold text-foreground/80">
+                  <span className="text-xs font-bold text-foreground/80">
                     За какво е предназначен (Описание на услугата / Отличието){" "}
                     <span className="text-red-500">*</span>
-                  </Label>
+                  </span>
                   <Input
                     placeholder="напр. 8 безплатни тренировки по бадминтон"
                     value={purpose}
@@ -1081,9 +1080,9 @@ export function UploadVoucherTab({
                   <div className="grid grid-cols-1 gap-2.5 pt-1 sm:grid-cols-2">
                     <div className="space-y-1">
                       <div className="flex items-center justify-between">
-                        <Label className="text-xs font-bold text-foreground/80">
+                        <span className="text-xs font-bold text-foreground/80">
                           Брой тренировки
-                        </Label>
+                        </span>
                         <span className="font-mono text-xs font-black text-amber-600 dark:text-amber-400">
                           {totalSessions}{" "}
                           {totalSessions === 1 ? "тренировка" : "тренировки"}
@@ -1109,9 +1108,9 @@ export function UploadVoucherTab({
 
                     <div className="space-y-1">
                       <div className="flex items-center justify-between">
-                        <Label className="text-xs font-bold text-foreground/80">
+                        <span className="text-xs font-bold text-foreground/80">
                           Срок на валидност
-                        </Label>
+                        </span>
                         <span className="text-[10px] font-bold text-zinc-500">
                           {validityMode === "custom_date"
                             ? `до ${new Date(customExpiryDate).toLocaleDateString("bg-BG")}`
@@ -1246,9 +1245,9 @@ export function UploadVoucherTab({
                 {/* Partners & Sponsors Checklist */}
                 <div className="space-y-1.5 pt-0.5">
                   <div className="flex items-center justify-between">
-                    <Label className="text-xs font-bold text-foreground">
+                    <span className="text-xs font-bold text-foreground">
                       🤝 Партньори и Спонсори
-                    </Label>
+                    </span>
                     <input
                       ref={partnerLogoInputRef}
                       type="file"
@@ -1397,9 +1396,9 @@ export function UploadVoucherTab({
               <Card className="space-y-3 rounded-xl sm:rounded-2xl border border-emerald-200/80 bg-white p-2.5 sm:p-3.5 shadow-xs dark:border-emerald-900/50 dark:bg-zinc-900">
                 {/* Mode Selector (3 options) */}
                 <div className="space-y-1.5">
-                  <Label className="text-xs font-bold text-foreground">
+                  <span className="text-xs font-bold text-foreground">
                     Изберете начин за издаване:
-                  </Label>
+                  </span>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
                     <button
                       type="button"
@@ -1446,9 +1445,9 @@ export function UploadVoucherTab({
                 {targetMode === "single" && (
                   <div className="space-y-2.5 rounded-xl border border-zinc-200/80 bg-zinc-50/40 p-2.5 sm:p-3 dark:border-zinc-800 dark:bg-zinc-950/40">
                     <div className="flex items-center justify-between">
-                      <Label className="text-xs font-bold text-foreground/80">
+                      <span className="text-xs font-bold text-foreground/80">
                         Получател (Единично дете):
-                      </Label>
+                      </span>
                       <div className="flex items-center rounded-lg bg-zinc-200/70 p-0.5 dark:bg-zinc-800">
                         <button
                           type="button"
@@ -1509,10 +1508,10 @@ export function UploadVoucherTab({
                       </div>
                     ) : (
                       <div className="space-y-1">
-                        <Label className="text-xs font-bold text-foreground/80">
+                        <span className="text-xs font-bold text-foreground/80">
                           Име на детето / получателя{" "}
                           <span className="text-red-500">*</span>
-                        </Label>
+                        </span>
                         <Input
                           placeholder="напр. Габриела Митева"
                           value={recipientName}
@@ -1529,9 +1528,9 @@ export function UploadVoucherTab({
                   <div className="space-y-2 rounded-xl border border-zinc-200/80 bg-zinc-50/40 p-2.5 sm:p-3 dark:border-zinc-800 dark:bg-zinc-950/40">
                     <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
                       <div>
-                        <Label className="text-xs font-bold text-foreground/80">
+                        <span className="text-xs font-bold text-foreground/80">
                           Отбележете децата от клуба:
-                        </Label>
+                        </span>
                         <span className="ml-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
                           (Избрани: {selectedClubMemberIds.length} от{" "}
                           {members.length})
@@ -1613,9 +1612,9 @@ export function UploadVoucherTab({
                 {targetMode === "class_list" && (
                   <div className="space-y-2 rounded-xl border border-zinc-200/80 bg-zinc-50/40 p-2.5 sm:p-3 dark:border-zinc-800 dark:bg-zinc-950/40">
                     <div className="flex items-center justify-between">
-                      <Label className="text-xs font-bold text-foreground/80">
+                      <span className="text-xs font-bold text-foreground/80">
                         Списък с имена (по едно на ред):
-                      </Label>
+                      </span>
                       <Badge
                         variant="outline"
                         className={`text-[10px] font-bold ${

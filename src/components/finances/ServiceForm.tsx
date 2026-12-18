@@ -263,9 +263,9 @@ export function ServiceForm({
 
               <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-2">
                 <div className="space-y-4">
-                  <Label className="text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+                  <span className="text-xs font-semibold tracking-wider text-zinc-500 uppercase">
                     Добавяне на снимка от компютъра
-                  </Label>
+                  </span>
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
@@ -297,9 +297,9 @@ export function ServiceForm({
                 </div>
 
                 <div className="space-y-4">
-                  <Label className="text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+                  <span className="text-xs font-semibold tracking-wider text-zinc-500 uppercase">
                     Избор от качените в /public/планове (Мултиселекция)
-                  </Label>
+                  </span>
                   <div className="custom-scrollbar grid max-h-55 grid-cols-2 gap-3 overflow-y-auto pr-2">
                     {localImages.map((img) => {
                       const selectedList = imageUrl
@@ -356,10 +356,10 @@ export function ServiceForm({
               {imageUrl ? (
                 <div className="space-y-4 border-t border-zinc-100 pt-6 dark:border-zinc-800">
                   <div className="flex items-center justify-between">
-                    <Label className="text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+                    <span className="text-xs font-semibold tracking-wider text-zinc-500 uppercase">
                       Избрани снимки (
                       {imageUrl.split(",").filter(Boolean).length})
-                    </Label>
+                    </span>
                     <Button
                       type="button"
                       variant="ghost"
@@ -427,9 +427,9 @@ export function ServiceForm({
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               <div className="space-y-4">
-                <Label className="ml-1 text-xs font-medium tracking-widest text-zinc-500 uppercase">
+                <span className="ml-1 text-xs font-medium tracking-widest text-zinc-500 uppercase">
                   Целеви групи
-                </Label>
+                </span>
                 <div className="grid grid-cols-1 gap-3 pt-2">
                   {["Деца", "Любители"].map((group) => (
                     <label
@@ -458,9 +458,9 @@ export function ServiceForm({
               </div>
 
               <div className="space-y-4">
-                <Label className="ml-1 text-xs font-medium tracking-widest text-zinc-500 uppercase">
+                <span className="ml-1 text-xs font-medium tracking-widest text-zinc-500 uppercase">
                   Тип на услугата
-                </Label>
+                </span>
                 <input type="hidden" name="type" value={serviceType} />
                 <RadioGroup
                   value={serviceType}
@@ -484,7 +484,7 @@ export function ServiceForm({
                     },
                     { value: "Членски внос", label: "Членски внос" },
                   ].map((option) => (
-                    <label
+                    <span
                       key={option.value}
                       className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-4 transition-all ${serviceType === option.value ? "border-zinc-950 bg-zinc-950 text-white dark:border-white dark:bg-white dark:text-zinc-950" : "border-zinc-100 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"}`}
                     >
@@ -499,7 +499,7 @@ export function ServiceForm({
                       <span className="text-sm font-medium">
                         {option.label}
                       </span>
-                    </label>
+                    </span>
                   ))}
                 </RadioGroup>
                 {errors?.type && (
@@ -525,9 +525,9 @@ export function ServiceForm({
             <div className="space-y-4">
               <div className="space-y-6 animate-in slide-in-from-right-4">
                 <div className="space-y-2">
-                  <Label className="ml-1 font-medium text-zinc-500">
+                  <span className="ml-1 font-medium text-zinc-500">
                     Период на фактуриране
-                  </Label>
+                  </span>
                   <input
                     type="hidden"
                     name="billingPeriod"

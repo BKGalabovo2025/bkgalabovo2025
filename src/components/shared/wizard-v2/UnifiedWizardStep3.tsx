@@ -107,9 +107,9 @@ export const UnifiedWizardStep3 = () => {
         )}
 
         <div className="grid gap-1.5">
-          <Label className="text-[11px] font-bold text-foreground/80">
+          <span className="text-[11px] font-bold text-foreground/80">
             Начин на плащане *
-          </Label>
+          </span>
           <div className="flex gap-2.5">
             {[
               { value: "В брой", icon: Banknote, label: "В брой" },
@@ -134,9 +134,9 @@ export const UnifiedWizardStep3 = () => {
         </div>
 
         <div className="grid gap-1.5">
-          <Label className="text-[11px] font-bold text-foreground/80">
+          <span className="text-[11px] font-bold text-foreground/80">
             Статус на плащане *
-          </Label>
+          </span>
           <div className="flex gap-2.5">
             <button
               type="button"

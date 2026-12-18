@@ -36,7 +36,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Textarea } from "@/components/ui/textarea";
 import { useDeepLinkHighlight } from "@/hooks/useDeepLinkHighlight";
@@ -646,9 +645,9 @@ export default function TheoryClient({
           <Card className="rounded-2xl border-border dark:bg-zinc-900">
             <CardContent className="space-y-4 p-6">
               <div>
-                <Label className="mb-1 font-bold dark:text-zinc-100">
+                <span className="mb-1 font-bold dark:text-zinc-100">
                   Заглавие на теста
-                </Label>
+                </span>
                 <Input
                   placeholder="напр. Шампион по правилата 🏆"
                   value={newTitle}
@@ -657,9 +656,9 @@ export default function TheoryClient({
                 />
               </div>
               <div>
-                <Label className="mb-1 font-bold dark:text-zinc-100">
+                <span className="mb-1 font-bold dark:text-zinc-100">
                   Описание (за децата)
-                </Label>
+                </span>
                 <Textarea
                   placeholder="Кратко описание на теста..."
                   value={newDesc}
@@ -1029,9 +1028,9 @@ export default function TheoryClient({
                               {typeof userAnswer === "number" &&
                                 userAnswer !== q.correctAnswer && (
                                   <div className="mt-3 rounded-lg bg-orange-50 p-3 dark:bg-orange-950/30">
-                                    <Label className="mb-1 text-[10px] font-bold text-orange-800 uppercase dark:text-orange-300">
+                                    <span className="mb-1 text-[10px] font-bold text-orange-800 uppercase dark:text-orange-300">
                                       AI Анализ на грешката (Редактируем)
-                                    </Label>
+                                    </span>
                                     <Textarea
                                       value={coachExplanations[q.id] || ""}
                                       onChange={(e) =>
@@ -1079,9 +1078,9 @@ export default function TheoryClient({
                               </p>
                             </div>
                             <div>
-                              <Label className="mb-1 font-bold text-indigo-900 dark:text-indigo-200">
+                              <span className="mb-1 font-bold text-indigo-900 dark:text-indigo-200">
                                 Оцени отговора (0–{maxPoints} точки)
-                              </Label>
+                              </span>
                               <Input
                                 type="number"
                                 min={0}
@@ -1097,9 +1096,9 @@ export default function TheoryClient({
                         );
                       })()}
                       <div>
-                        <Label className="mb-1 font-bold dark:text-zinc-200">
+                        <span className="mb-1 font-bold dark:text-zinc-200">
                           Рецензия / Препоръка от Треньора
-                        </Label>
+                        </span>
                         <Textarea
                           placeholder='напр. "Супер си с правилата, но научи по-добре точкуването при двойки!"'
                           value={coachFeedback}
@@ -1286,9 +1285,9 @@ export default function TheoryClient({
                               {typeof userAnswer === "number" &&
                                 userAnswer !== q.correctAnswer && (
                                   <div className="mt-3 rounded-lg bg-orange-50 p-3 dark:bg-orange-950/30">
-                                    <Label className="mb-1 text-[10px] font-bold text-orange-800 uppercase dark:text-orange-300">
+                                    <span className="mb-1 text-[10px] font-bold text-orange-800 uppercase dark:text-orange-300">
                                       AI Анализ на грешката
-                                    </Label>
+                                    </span>
                                     <p className="text-xs text-orange-900 dark:text-orange-200">
                                       {r.aiExplanations?.[q.id] ||
                                         q.explanation ||
@@ -1368,7 +1367,7 @@ export default function TheoryClient({
           </div>
           <div className="custom-scrollbar flex-1 overflow-y-auto overscroll-contain p-3.5 sm:p-4.5 space-y-3 min-h-0">
             <div className="space-y-3">
-              <Label className="font-bold">Търси и избери дете</Label>
+              <span className="font-bold">Търси и избери дете</span>
               <Input
                 placeholder="Въведи име..."
                 value={memberSearchQuery}

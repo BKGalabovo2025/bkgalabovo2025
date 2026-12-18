@@ -570,9 +570,9 @@ export function RecoveryInquiryDialog({
 
                 {/* Goal Selection */}
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300">
+                  <span className="block text-xs font-semibold text-zinc-300">
                     Основна цел на посещението
-                  </label>
+                  </span>
                   <div className="mt-1 grid grid-cols-2 gap-1.5">
                     {goalsList.map((g) => (
                       <button
@@ -593,9 +593,9 @@ export function RecoveryInquiryDialog({
 
                 {/* Preferred Time Slot */}
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300">
+                  <span className="block text-xs font-semibold text-zinc-300">
                     Предпочитан часови диапазон
-                  </label>
+                  </span>
                   <div className="mt-1 grid grid-cols-2 gap-1.5">
                     {timeSlots.map((slot) => (
                       <button

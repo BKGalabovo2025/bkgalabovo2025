@@ -13,7 +13,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -189,9 +188,9 @@ export function IndividualParentCallDialog({
             {/* Child selector if parent has linked children */}
             {childrenList.length > 0 && (
               <div className="space-y-1.5">
-                <Label className="text-xs font-bold text-foreground/80">
+                <span className="text-xs font-bold text-foreground/80">
                   Относно състезател / дете:
-                </Label>
+                </span>
                 <Select
                   value={selectedChildId}
                   onValueChange={setSelectedChildId}
@@ -215,9 +214,9 @@ export function IndividualParentCallDialog({
 
             {/* Outcome selector */}
             <div className="space-y-1.5">
-              <Label className="text-xs font-bold text-foreground/80">
+              <span className="text-xs font-bold text-foreground/80">
                 Резултат от обаждането:
-              </Label>
+              </span>
               <Select value={outcome} onValueChange={setOutcome}>
                 <SelectTrigger className="h-9 rounded-xl text-xs w-full">
                   <SelectValue />
@@ -234,9 +233,9 @@ export function IndividualParentCallDialog({
 
             {/* Notes */}
             <div className="space-y-1.5">
-              <Label className="text-xs font-bold text-foreground/80">
+              <span className="text-xs font-bold text-foreground/80">
                 Детайлни бележки от разговора:
-              </Label>
+              </span>
               <Textarea
                 rows={3}
                 value={notes}

@@ -12,7 +12,6 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { certificateIssuanceService } from "@/services/certificate-issuance-service";
 import { IssuedCertificate } from "@/types/certificates";
@@ -134,9 +133,9 @@ export function RedeemVoucherDialog({
           {certificate.details.usageLog &&
             certificate.details.usageLog.length > 0 && (
               <div className="space-y-1.5">
-                <Label className="text-[11px] font-bold tracking-wider text-zinc-500 uppercase">
+                <span className="text-[11px] font-bold tracking-wider text-zinc-500 uppercase">
                   История на ползванията ({certificate.details.usageLog.length})
-                </Label>
+                </span>
                 <div className="max-h-24 space-y-1 overflow-y-auto pr-1 text-xs">
                   {certificate.details.usageLog.map((log, idx) => (
                     <div
@@ -164,9 +163,9 @@ export function RedeemVoucherDialog({
 
           {/* Note input */}
           <div className="space-y-1.5 pt-1">
-            <Label className="text-xs font-bold text-foreground/80">
+            <span className="text-xs font-bold text-foreground/80">
               Бележка към процедурата (по избор)
-            </Label>
+            </span>
             <Textarea
               value={note}
               onChange={(e) => setNote(e.target.value)}

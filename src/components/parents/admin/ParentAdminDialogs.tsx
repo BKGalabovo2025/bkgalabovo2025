@@ -379,9 +379,9 @@ export function ParentAdminDialogs() {
 
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Label className="text-xs font-bold uppercase text-muted-foreground">
+                  <span className="text-xs font-bold uppercase text-muted-foreground">
                     Права за видимост на данни за това дете:
-                  </Label>
+                  </span>
                   <div className="flex items-center gap-1.5">
                     <Button
                       type="button"

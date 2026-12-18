@@ -6,7 +6,6 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useAuth } from "@/context/auth-context";
 import { createMemberAction } from "@/lib/actions/members";
 import { cn } from "@/lib/utils";
@@ -160,9 +159,9 @@ export const UnifiedWizardStep1 = () => {
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <Label className="text-[10px] font-bold text-zinc-500 uppercase">
+              <span className="text-[10px] font-bold text-zinc-500 uppercase">
                 Име *
-              </Label>
+              </span>
               <Input
                 placeholder="Име"
                 value={newGuestFirstName}
@@ -171,9 +170,9 @@ export const UnifiedWizardStep1 = () => {
               />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-[10px] font-bold text-zinc-500 uppercase">
+              <span className="text-[10px] font-bold text-zinc-500 uppercase">
                 Фамилия *
-              </Label>
+              </span>
               <Input
                 placeholder="Фамилия"
                 value={newGuestLastName}
@@ -185,9 +184,9 @@ export const UnifiedWizardStep1 = () => {
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <Label className="text-[10px] font-bold text-zinc-500 uppercase">
+              <span className="text-[10px] font-bold text-zinc-500 uppercase">
                 Телефон *
-              </Label>
+              </span>
               <Input
                 placeholder="Телефон"
                 value={newGuestPhone}
@@ -196,9 +195,9 @@ export const UnifiedWizardStep1 = () => {
               />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-[10px] font-bold text-zinc-500 uppercase">
+              <span className="text-[10px] font-bold text-zinc-500 uppercase">
                 Имейл
-              </Label>
+              </span>
               <Input
                 placeholder="Имейл (по избор)"
                 value={newGuestEmail}

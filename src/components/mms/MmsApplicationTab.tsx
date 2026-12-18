@@ -735,7 +735,7 @@ export function MmsApplicationTab({
 
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
                     <div className="col-span-2 space-y-1">
-                      <Label className="text-[10px]">Наименование</Label>
+                      <span className="text-[10px]">Наименование</span>
                       <Input
                         value={comp.title}
                         onChange={(e) => updateRow({ title: e.target.value })}
@@ -743,7 +743,7 @@ export function MmsApplicationTab({
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-[10px]">Град / Място</Label>
+                      <span className="text-[10px]">Град / Място</span>
                       <Input
                         value={comp.location}
                         onChange={(e) =>
@@ -753,7 +753,7 @@ export function MmsApplicationTab({
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-[10px]">Период</Label>
+                      <span className="text-[10px]">Период</span>
                       <Input
                         value={comp.period}
                         onChange={(e) => updateRow({ period: e.target.value })}
@@ -761,7 +761,7 @@ export function MmsApplicationTab({
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-[10px]">Спортисти / Дни</Label>
+                      <span className="text-[10px]">Спортисти / Дни</span>
                       <div className="flex gap-1">
                         <Input
                           type="number"
@@ -784,7 +784,7 @@ export function MmsApplicationTab({
                       </div>
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-[10px]">Пансионат/ден (€)</Label>
+                      <span className="text-[10px]">Пансионат/ден (€)</span>
                       <Input
                         type="number"
                         step="0.01"
@@ -798,7 +798,7 @@ export function MmsApplicationTab({
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-[10px]">Такси правоуч. (€)</Label>
+                      <span className="text-[10px]">Такси правоуч. (€)</span>
                       <Input
                         type="number"
                         step="0.01"
@@ -812,7 +812,7 @@ export function MmsApplicationTab({
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-[10px]">Транспорт (€)</Label>
+                      <span className="text-[10px]">Транспорт (€)</span>
                       <Input
                         type="number"
                         step="0.01"

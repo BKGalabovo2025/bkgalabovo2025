@@ -25,7 +25,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { SmartTrainingPlan } from "@/lib/smart-session-generator";
 import { cn } from "@/lib/utils";
@@ -941,9 +940,9 @@ export default function ActiveSessionClient({ sessionId }: Props) {
                   <div className="mt-6 grid grid-cols-1 gap-8 border-t border-zinc-100 pt-4 duration-300 animate-in fade-in sm:grid-cols-2 dark:border-zinc-800">
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
-                        <Label className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300">
+                        <span className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300">
                           <Activity className="size-4" /> RPE (Умора: 1-10)
-                        </Label>
+                        </span>
                         <span className="text-lg font-black text-indigo-600 dark:text-indigo-400">
                           {att.rpe}
                         </span>
@@ -971,9 +970,9 @@ export default function ActiveSessionClient({ sessionId }: Props) {
 
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
-                        <Label className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300">
+                        <span className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300">
                           <Target className="size-4" /> Старание (1-5)
-                        </Label>
+                        </span>
                         <span className="text-lg font-black text-emerald-600 dark:text-emerald-400">
                           {att.effort}
                         </span>
@@ -1000,10 +999,10 @@ export default function ActiveSessionClient({ sessionId }: Props) {
                     </div>
 
                     <div className="space-y-2 sm:col-span-2">
-                      <Label className="text-xs text-zinc-500">
+                      <span className="text-xs text-zinc-500">
                         Лична бележка за състезателя (напр. забележки по
                         техниката, оплаквания):
-                      </Label>
+                      </span>
                       <input
                         type="text"
                         placeholder="Напр. Отлично темпо при кроса, затруднение при втория сет"
@@ -1024,9 +1023,9 @@ export default function ActiveSessionClient({ sessionId }: Props) {
 
       {/* Coach Notes */}
       <div className="mb-8 space-y-2">
-        <Label className="dark:text-zinc-200">
+        <span className="dark:text-zinc-200">
           Треньорски Дневник (Бележки за сесията)
-        </Label>
+        </span>
         <Textarea
           placeholder="Напр. Групата беше много разсеяна днес. Утре да наблегнем на дисциплината..."
           className="h-32 border-amber-200 bg-amber-50/50 focus-visible:ring-amber-500 dark:border-amber-800/60 dark:bg-amber-950/20 dark:text-zinc-100"

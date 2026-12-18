@@ -30,7 +30,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { plannerService } from "@/services/planner-service";
 import { useAppStore } from "@/store/use-app-store";
@@ -257,9 +256,9 @@ export default function AnnualPlansClient() {
                     </CardDescription>
                   </div>
                   <div className="flex flex-col sm:items-end gap-2 rounded-lg border bg-background p-3 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
-                    <Label className="text-xs text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       Начало на Сезона (Динамично)
-                    </Label>
+                    </span>
                     <Input
                       type="date"
                       value={plan.seasonStartDate || ""}

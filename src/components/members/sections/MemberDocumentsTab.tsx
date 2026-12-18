@@ -1528,9 +1528,9 @@ export const MemberDocumentsTab = ({
 
           <div className="space-y-4 pt-2">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-foreground">
+              <span className="text-xs font-bold text-foreground">
                 Дата на медицинския преглед (по печат):
-              </label>
+              </span>
               <Input
                 type="date"
                 value={medicalCertDate}
@@ -1543,9 +1543,9 @@ export const MemberDocumentsTab = ({
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-foreground">
+              <span className="text-xs font-bold text-foreground">
                 Файл (снимка или PDF):
-              </label>
+              </span>
               <Input
                 type="file"
                 accept="image/*,application/pdf"

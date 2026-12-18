@@ -721,9 +721,9 @@ export function TripStatementEditDialog({
           {/* Team Duration Inputs */}
           <div className="rounded-xl border border-zinc-200 bg-zinc-50/80 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
             <div className="mb-2.5 flex items-center justify-between">
-              <Label className="text-xs font-semibold text-foreground">
+              <span className="text-xs font-semibold text-foreground">
                 Реален престой на отбора (основни дни/нощи):
-              </Label>
+              </span>
               <Button
                 type="button"
                 variant="ghost"

@@ -282,9 +282,9 @@ export function CoachPhotosManager({
           {/* Info & Stats */}
           <div>
             <div className="flex items-center gap-2">
-              <Label className="text-sm font-semibold text-foreground">
+              <span className="text-sm font-semibold text-foreground">
                 Снимки и галерия на треньора
-              </Label>
+              </span>
               <Badge
                 variant="outline"
                 className="border-primary/30 bg-primary/10 text-xs font-semibold text-primary"

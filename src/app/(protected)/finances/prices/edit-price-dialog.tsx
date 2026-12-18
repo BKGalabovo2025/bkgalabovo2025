@@ -104,9 +104,9 @@ export function EditPriceDialog({
             )}
           </div>
           <div className="flex items-center justify-between rounded-xl border border-zinc-100 bg-zinc-50 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-900">
-            <Label className="text-xs font-semibold text-muted-foreground">
+            <span className="text-xs font-semibold text-muted-foreground">
               Текуща цена:
-            </Label>
+            </span>
             <span className="text-base font-bold text-foreground">
               {formatPrice(price.value)}
             </span>

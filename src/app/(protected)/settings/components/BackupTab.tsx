@@ -345,12 +345,12 @@ export function BackupTab() {
                   className="border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs text-emerald-600 dark:text-emerald-400"
                 >
                   <span className="mr-1.5 inline-block size-2 animate-pulse rounded-full bg-emerald-500" />
-                  Активен (00:00 ч.)
+                  Активен (Неделя 20:00 UTC / Дневен синхр. 07:00 UTC)
                 </Badge>
               </div>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                Защита на клубните данни чрез ежедневен пълен експорт в Vercel
-                Cloud.
+                Седмичен пълен JSON експорт в Firestore (`system_backups`) +
+                ежедневно уеднаквяване с резервната база.
               </p>
             </div>
           </div>
@@ -409,10 +409,11 @@ export function BackupTab() {
               </span>
             </div>
             <p className="mt-1.5 text-base font-medium text-foreground">
-              Всеки ден в 00:00 ч.
+              Неделя в 20:00 UTC (архив)
             </p>
-            <p className="text-[11px] text-zinc-400">
-              Българско време (21:00 UTC чрез Vercel Cron)
+            <p className="text-[11px] text-muted-foreground">
+              22:00/23:00 ч. БГ (Vercel Cron, пази 30 дни) • Синхронизация на
+              двете бази: всеки ден 07:00 UTC (09:00/10:00 ч. БГ)
             </p>
           </div>
 
@@ -441,12 +442,65 @@ export function BackupTab() {
               </span>
             </div>
             <p className="mt-1.5 text-base font-medium text-foreground">
-              Структуриран JSON
+              Структуриран JSON + Реална синхр.
             </p>
-            <p className="text-[11px] text-zinc-400">
-              100% съвместим за възстановяване във всяка система
+            <p className="text-[11px] text-muted-foreground">
+              JSON архивът пази всички колекции и метаданни (30 дни); бинарните
+              файлове (`chunks`) се пазят чрез двупосочната синхронизация.
             </p>
           </div>
+        </div>
+
+        <div className="rounded-xl border border-border/60 bg-muted/30 p-3.5 text-xs text-muted-foreground">
+          <p className="font-semibold text-foreground">
+            Как работи защитата на данните (3 нива):
+          </p>
+          <ul className="mt-1.5 list-disc space-y-1 pl-4">
+            <li>
+              <strong>Реално време (Failover):</strong> При изчерпване на
+              квотата на основната база (`bkgalabovo2025`), записите и четенията
+              автоматично превключват към резервната (`bkgalabovo2025-backup`).
+            </li>
+            <li>
+              <strong>Двупосочна синхронизация:</strong> Изпълнява се
+              автоматично всеки ден в 07:00 UTC (09:00/10:00 ч. БГ) и при
+              натискане на бутона <em>„Уеднакви базите данни“</em> — включително
+              за подколекциите под `sites/*` (ММС, Класирания, Субсидии,
+              Фактури) и `chunks` на файловете.
+            </li>
+            <li>
+              <strong>Седмичен JSON архив:</strong> Създава се всяка неделя в
+              20:00 UTC (22:00/23:00 ч. БГ) и чрез бутона{" "}
+              <em>„Направи архив сега“</em>; пази се 30 дни за пълно офлайн
+              сваляне.
+            </li>
+          </ul>
+        </div>
+
+        <div className="rounded-xl border border-border/60 bg-muted/30 p-3.5 text-xs text-muted-foreground">
+          <p className="font-semibold text-foreground">
+            Как работи защитата на данните (3 нива):
+          </p>
+          <ul className="mt-1.5 list-disc space-y-1 pl-4">
+            <li>
+              <strong>Реално време (Failover):</strong> При изчерпване на
+              квотата на основната база (`bkgalabovo2025`), записите и четенията
+              автоматично превключват към резервната (`bkgalabovo2025-backup`).
+            </li>
+            <li>
+              <strong>Двупосочна синхронизация:</strong> Изпълнява се
+              автоматично всеки ден в 07:00 UTC (09:00/10:00 ч. БГ) и при
+              натискане на бутона <em>„Уеднакви базите данни“</em> — включително
+              за подколекциите под `sites/*` (ММС, Класирания, Субсидии,
+              Фактури) и `chunks` на файловете.
+            </li>
+            <li>
+              <strong>Седмичен JSON архив:</strong> Създава се всяка неделя в
+              20:00 UTC (22:00/23:00 ч. БГ) и чрез бутона{" "}
+              <em>„Направи архив сега“</em>; пази се 30 дни за пълно офлайн
+              сваляне.
+            </li>
+          </ul>
         </div>
       </BentoCard>
 

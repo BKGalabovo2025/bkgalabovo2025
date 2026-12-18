@@ -327,9 +327,9 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
 
           <div className="mt-3 flex flex-col items-end justify-between gap-3 sm:flex-row">
             <div className="w-full space-y-1.5 sm:w-1/3">
-              <label className="text-xs font-semibold tracking-widest text-zinc-600 uppercase dark:text-zinc-400">
+              <span className="text-xs font-semibold tracking-widest text-zinc-600 uppercase dark:text-zinc-400">
                 Обща цена / Застраховка
-              </label>
+              </span>
               <div className="flex gap-2">
                 <Input
                   type="number"

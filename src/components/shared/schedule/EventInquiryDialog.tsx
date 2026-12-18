@@ -351,12 +351,12 @@ export function EventInquiryDialog({
                   {/* Name and Phone in 2 cols */}
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div className="space-y-1">
-                      <label className="flex items-center gap-1.5 text-xs font-semibold text-zinc-300">
+                      <span className="flex items-center gap-1.5 text-xs font-semibold text-zinc-300">
                         <User size={13} className="text-blue-400" />
                         <span>
                           Име и Фамилия <span className="text-rose-400">*</span>
                         </span>
-                      </label>
+                      </span>
                       <Input
                         type="text"
                         placeholder="Напр. Иван Иванов"
@@ -368,13 +368,13 @@ export function EventInquiryDialog({
                     </div>
 
                     <div className="space-y-1">
-                      <label className="flex items-center gap-1.5 text-xs font-semibold text-zinc-300">
+                      <span className="flex items-center gap-1.5 text-xs font-semibold text-zinc-300">
                         <Phone size={13} className="text-blue-400" />
                         <span>
                           Телефон за връзка{" "}
                           <span className="text-rose-400">*</span>
                         </span>
-                      </label>
+                      </span>
                       <Input
                         type="tel"
                         placeholder="Напр. 0899 123 456"
@@ -388,10 +388,10 @@ export function EventInquiryDialog({
 
                   {/* Target (Self vs Child) */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-zinc-300">
+                    <span className="text-xs font-semibold text-zinc-300">
                       За кого е ЗАПИТВАНЕТО?{" "}
                       <span className="text-rose-400">*</span>
-                    </label>
+                    </span>
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
@@ -442,9 +442,9 @@ export function EventInquiryDialog({
 
                   {/* Skill level */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-zinc-300">
+                    <span className="text-xs font-semibold text-zinc-300">
                       Ниво на игра:
-                    </label>
+                    </span>
                     <div className="grid grid-cols-3 gap-2">
                       {[
                         { key: "beginner", label: "Начинаещ" },
@@ -470,9 +470,9 @@ export function EventInquiryDialog({
 
                   {/* Notes / Questions */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-zinc-300">
+                    <span className="text-xs font-semibold text-zinc-300">
                       Бележка / Въпрос (по желание):
-                    </label>
+                    </span>
                     <Textarea
                       placeholder="Имате ли въпроси за екипировка, график или друго..."
                       value={notes}

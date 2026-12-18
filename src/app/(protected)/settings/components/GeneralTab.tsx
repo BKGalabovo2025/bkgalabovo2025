@@ -1,4 +1,4 @@
-﻿import { Building2, Globe, Mail, MapPin, Phone } from "lucide-react";
+import { Building2, Globe, Mail, MapPin, Phone } from "lucide-react";
 
 import { InstagramIcon } from "@/components/icons/social-icons";
 import { BentoCard } from "@/components/ui/bento-card";
@@ -26,8 +26,11 @@ export function GeneralTab() {
         </div>
         <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
           <div className="space-y-2">
-            <Label className={labelClass}>Име на клуба</Label>
+            <Label htmlFor="club-name" className={labelClass}>
+              Име на клуба
+            </Label>
             <Input
+              id="club-name"
               value={bkgData.name || ""}
               onChange={(e) =>
                 handleInputChange("bkgalabovo", "name", e.target.value)
@@ -36,11 +39,12 @@ export function GeneralTab() {
             />
           </div>
           <div className="space-y-2">
-            <Label className={labelClass}>
+            <Label htmlFor="club-email" className={labelClass}>
               <Mail className="mr-1 inline size-3" />
               Официален Имейл
             </Label>
             <Input
+              id="club-email"
               value={bkgData.email || ""}
               onChange={(e) =>
                 handleInputChange("bkgalabovo", "email", e.target.value)
@@ -49,11 +53,12 @@ export function GeneralTab() {
             />
           </div>
           <div className="space-y-2">
-            <Label className={labelClass}>
+            <Label htmlFor="club-phone" className={labelClass}>
               <Phone className="mr-1 inline size-3" />
               Телефон за връзка
             </Label>
             <Input
+              id="club-phone"
               value={bkgData.phone || ""}
               onChange={(e) =>
                 handleInputChange("bkgalabovo", "phone", e.target.value)
@@ -62,11 +67,12 @@ export function GeneralTab() {
             />
           </div>
           <div className="space-y-2">
-            <Label className={labelClass}>
+            <Label htmlFor="club-website" className={labelClass}>
               <Globe className="mr-1 inline size-3" />
               Уебсайт
             </Label>
             <Input
+              id="club-website"
               value={bkgData.website || ""}
               onChange={(e) =>
                 handleInputChange("bkgalabovo", "website", e.target.value)
@@ -76,11 +82,12 @@ export function GeneralTab() {
             />
           </div>
           <div className="space-y-2 md:col-span-2">
-            <Label className={labelClass}>
+            <Label htmlFor="club-hall-name" className={labelClass}>
               <Building2 className="mr-1 inline size-3" />
               Спортна зала / Комплекс (Пълно наименование)
             </Label>
             <Input
+              id="club-hall-name"
               value={bkgData.hallName || ""}
               onChange={(e) =>
                 handleInputChange("bkgalabovo", "hallName", e.target.value)
@@ -90,11 +97,12 @@ export function GeneralTab() {
             />
           </div>
           <div className="space-y-2 md:col-span-2">
-            <Label className={labelClass}>
+            <Label htmlFor="club-address" className={labelClass}>
               <MapPin className="mr-1 inline size-3" />
               Адрес
             </Label>
             <Input
+              id="club-address"
               value={bkgData.address || ""}
               onChange={(e) =>
                 handleInputChange("bkgalabovo", "address", e.target.value)
@@ -110,11 +118,12 @@ export function GeneralTab() {
           </p>
           <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
             <div className="space-y-2">
-              <Label className={labelClass}>
+              <Label htmlFor="club-instagram" className={labelClass}>
                 <InstagramIcon className="mr-1 inline size-3 text-pink-500" />
                 Instagram
               </Label>
               <Input
+                id="club-instagram"
                 value={bkgData.instagram || ""}
                 onChange={(e) =>
                   handleInputChange("bkgalabovo", "instagram", e.target.value)
@@ -124,7 +133,7 @@ export function GeneralTab() {
               />
             </div>
             <div className="space-y-2">
-              <Label className={labelClass}>
+              <Label htmlFor="club-facebook" className={labelClass}>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="24"
@@ -142,6 +151,7 @@ export function GeneralTab() {
                 Facebook Група
               </Label>
               <Input
+                id="club-facebook"
                 value={bkgData.facebookGroup || ""}
                 onChange={(e) =>
                   handleInputChange(

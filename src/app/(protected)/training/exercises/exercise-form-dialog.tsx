@@ -7,7 +7,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -183,7 +182,7 @@ export default function ExerciseFormDialog({
 
         <div className="custom-scrollbar flex-1 overflow-y-auto overscroll-contain p-3.5 sm:p-4.5 space-y-3 min-h-0">
           <div className="space-y-2">
-            <Label>Име на упражнението *</Label>
+            <span>Име на упражнението *</span>
             <Input
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -193,7 +192,7 @@ export default function ExerciseFormDialog({
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Категория</Label>
+              <span>Категория</span>
               <Select
                 value={category}
                 onValueChange={(val: ExerciseCategory) => setCategory(val)}
@@ -212,7 +211,7 @@ export default function ExerciseFormDialog({
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Локация</Label>
+              <span>Локация</span>
               <Select
                 value={locations[0] || "court"}
                 onValueChange={(val: string) => {
@@ -232,7 +231,7 @@ export default function ExerciseFormDialog({
           </div>
 
           <div className="space-y-2">
-            <Label>Възрастови групи *</Label>
+            <span>Възрастови групи *</span>
             <div className="flex flex-wrap gap-2">
               {AGE_GROUPS.map((ag) => (
                 <Badge
@@ -248,7 +247,7 @@ export default function ExerciseFormDialog({
           </div>
 
           <div className="space-y-2">
-            <Label>Описание</Label>
+            <span>Описание</span>
             <Textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
@@ -258,7 +257,7 @@ export default function ExerciseFormDialog({
           </div>
 
           <div className="space-y-2">
-            <Label>Треньорски насоки (по една на ред)</Label>
+            <span>Треньорски насоки (по една на ред)</span>
             <Textarea
               value={coachingPoints}
               onChange={(e) => setCoachingPoints(e.target.value)}
@@ -269,7 +268,7 @@ export default function ExerciseFormDialog({
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Продължителност (минути)</Label>
+              <span>Продължителност (минути)</span>
               <Input
                 type="number"
                 value={duration}
@@ -277,7 +276,7 @@ export default function ExerciseFormDialog({
               />
             </div>
             <div className="space-y-2">
-              <Label>Източник (опционално)</Label>
+              <span>Източник (опционално)</span>
               <Input
                 value={source}
                 onChange={(e) => setSource(e.target.value)}
@@ -287,7 +286,7 @@ export default function ExerciseFormDialog({
           </div>
 
           <div className="space-y-2">
-            <Label>Нужна екипировка (Уреди)</Label>
+            <span>Нужна екипировка (Уреди)</span>
             <div className="mb-2 flex flex-wrap gap-2">
               {POPULAR_EQUIPMENT.map((eq) => (
                 <Badge
@@ -351,7 +350,7 @@ export default function ExerciseFormDialog({
           </div>
 
           <div className="space-y-2">
-            <Label>Предварителни умения (Prerequisites)</Label>
+            <span>Предварителни умения (Prerequisites)</span>
             <div className="mb-2 flex flex-wrap gap-2">
               {POPULAR_PREREQUISITES.map((req) => (
                 <Badge
@@ -418,7 +417,7 @@ export default function ExerciseFormDialog({
           </div>
 
           <div className="space-y-2">
-            <Label>Видео линк (YouTube / Local path)</Label>
+            <span>Видео линк (YouTube / Local path)</span>
             <Input
               value={videoUrl}
               onChange={(e) => setVideoUrl(e.target.value)}

@@ -179,9 +179,9 @@ export function TemplateEditorDialog({
             {/* Meta info */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5 sm:col-span-2">
-                <Label className="text-xs font-bold text-foreground/85">
+                <span className="text-xs font-bold text-foreground/85">
                   Име на шаблона *
-                </Label>
+                </span>
                 <Input
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -191,9 +191,9 @@ export function TemplateEditorDialog({
               </div>
 
               <div className="space-y-1.5 sm:col-span-2">
-                <Label className="text-xs font-bold text-foreground/85">
+                <span className="text-xs font-bold text-foreground/85">
                   Описание на шаблона
-                </Label>
+                </span>
                 <Input
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
@@ -203,9 +203,9 @@ export function TemplateEditorDialog({
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs font-bold text-foreground/85">
+                <span className="text-xs font-bold text-foreground/85">
                   Тип събитие по подразбиране
-                </Label>
+                </span>
                 <Select
                   value={eventType}
                   onValueChange={(val) =>
@@ -289,9 +289,7 @@ export function TemplateEditorDialog({
 
                     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200/60 pt-1 dark:border-zinc-800">
                       <div className="flex items-center gap-2">
-                        <Label className="text-[11px] text-zinc-500">
-                          Тип:
-                        </Label>
+                        <span className="text-[11px] text-zinc-500">Тип:</span>
                         <Select
                           value={q.type}
                           onValueChange={(val) =>
@@ -342,9 +340,9 @@ export function TemplateEditorDialog({
                     {/* Options for Select type */}
                     {q.type === "select" && (
                       <div className="space-y-1 pt-2">
-                        <Label className="text-[11px] text-zinc-500">
+                        <span className="text-[11px] text-zinc-500">
                           Опции за избор (разделени със запетая):
-                        </Label>
+                        </span>
                         <Input
                           value={(q.options || []).join(", ")}
                           onChange={(e) =>

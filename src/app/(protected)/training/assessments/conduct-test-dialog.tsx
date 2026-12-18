@@ -7,7 +7,6 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -201,7 +200,7 @@ export default function ConductTestDialog({
           </div>
 
           <div>
-            <Label className="dark:text-zinc-200">Дата на провеждане</Label>
+            <span className="dark:text-zinc-200">Дата на провеждане</span>
             <Input
               type="date"
               value={date}
@@ -212,9 +211,9 @@ export default function ConductTestDialog({
 
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <Label className="text-base font-bold dark:text-zinc-100">
+              <span className="text-base font-bold dark:text-zinc-100">
                 Участници и Резултати
-              </Label>
+              </span>
               <Button
                 type="button"
                 variant="outline"

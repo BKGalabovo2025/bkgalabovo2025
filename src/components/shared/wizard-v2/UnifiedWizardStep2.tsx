@@ -9,7 +9,6 @@ import { format } from "date-fns";
 import { bg } from "date-fns/locale";
 import { CalendarDays, Check, CheckSquare } from "lucide-react";
 
-import { Label } from "@/components/ui/label";
 import { formatPrice } from "@/lib/currency";
 import { cn } from "@/lib/utils";
 import { Member, ScheduleEvent } from "@/types";
@@ -135,9 +134,9 @@ const WizardStep2Subscription = ({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <Label className="text-xs font-bold tracking-widest text-zinc-700 uppercase dark:text-zinc-300">
+        <span className="text-xs font-bold tracking-widest text-zinc-700 uppercase dark:text-zinc-300">
           Изберете месеци за плащане
-        </Label>
+        </span>
         {unpaidMonths.length > 1 && (
           <button
             type="button"
@@ -342,9 +341,9 @@ const WizardStep2Individual = ({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <Label className="text-xs font-bold tracking-widest text-zinc-700 uppercase dark:text-zinc-300">
+        <span className="text-xs font-bold tracking-widest text-zinc-700 uppercase dark:text-zinc-300">
           Изберете {eventLabel} за плащане
-        </Label>
+        </span>
         {unpaidEvents.length > 0 && (
           <button
             type="button"

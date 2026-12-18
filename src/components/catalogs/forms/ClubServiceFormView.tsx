@@ -10,7 +10,6 @@ import { UniversalMediaUpload } from "@/components/shared/media/UniversalMediaUp
 import { BentoCard } from "@/components/ui/bento-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -157,9 +156,9 @@ export function ClubServiceFormView({
       <BentoCard className="overflow-hidden rounded-3xl border border-zinc-200/80 bg-white p-5 sm:p-8 shadow-xs dark:border-zinc-800 dark:bg-zinc-950">
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <Label className="text-xs font-semibold">
+            <span className="text-xs font-semibold">
               Наименование на услугата
-            </Label>
+            </span>
             <Input
               required
               placeholder="напр. Наем на ракета Yonex, Наплитане на ракета, Шкафче..."
@@ -171,7 +170,7 @@ export function ClubServiceFormView({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <Label className="text-xs font-semibold">Цена (EUR / лв.)</Label>
+              <span className="text-xs font-semibold">Цена (EUR / лв.)</span>
               <Input
                 type="number"
                 step="0.01"
@@ -184,7 +183,7 @@ export function ClubServiceFormView({
             </div>
 
             <div>
-              <Label className="text-xs font-semibold">Тип тарифиране</Label>
+              <span className="text-xs font-semibold">Тип тарифиране</span>
               <Select
                 value={pricingUnit}
                 onValueChange={(v: "fixed" | "per_hour" | "per_session") =>
@@ -205,9 +204,9 @@ export function ClubServiceFormView({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <Label className="text-xs font-semibold">
+              <span className="text-xs font-semibold">
                 Изпълнител / Отговорник
-              </Label>
+              </span>
               <Input
                 placeholder="напр. Треньор, Клуб, Външен майстор"
                 value={performerName}
@@ -217,7 +216,7 @@ export function ClubServiceFormView({
             </div>
 
             <div>
-              <Label className="text-xs font-semibold">Тип изпълнител</Label>
+              <span className="text-xs font-semibold">Тип изпълнител</span>
               <Select
                 value={performerType}
                 onValueChange={(v: "internal" | "external") =>
@@ -238,7 +237,7 @@ export function ClubServiceFormView({
           </div>
 
           <div>
-            <Label className="text-xs font-semibold">Описание (по избор)</Label>
+            <span className="text-xs font-semibold">Описание (по избор)</span>
             <Textarea
               rows={3}
               placeholder="Детайли за услугата, правила за ползване, условия..."
@@ -249,7 +248,7 @@ export function ClubServiceFormView({
           </div>
 
           <div>
-            <Label className="text-xs font-semibold">Снимка на услугата</Label>
+            <span className="text-xs font-semibold">Снимка на услугата</span>
             <div className="mt-1.5">
               <UniversalMediaUpload
                 value={imageUrl}

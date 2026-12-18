@@ -10,7 +10,6 @@ import { UniversalMediaUpload } from "@/components/shared/media/UniversalMediaUp
 import { BentoCard } from "@/components/ui/bento-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
   createProductAction,
@@ -153,7 +152,7 @@ export function ProductFormView({
       <BentoCard className="overflow-hidden rounded-3xl border border-zinc-200/80 bg-white p-5 sm:p-8 shadow-xs dark:border-zinc-800 dark:bg-zinc-950">
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <Label className="text-xs font-semibold">Наименование</Label>
+            <span className="text-xs font-semibold">Наименование</span>
             <Input
               required
               placeholder="напр. Yonex Nanoflare 700, Пера Aeroclub TR, Грип..."
@@ -165,7 +164,7 @@ export function ProductFormView({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <Label className="text-xs font-semibold">Категория</Label>
+              <span className="text-xs font-semibold">Категория</span>
               <Input
                 required
                 placeholder="Ракети, Пера, Екипировка, Грипове..."
@@ -176,7 +175,7 @@ export function ProductFormView({
             </div>
 
             <div>
-              <Label className="text-xs font-semibold">Цена (EUR / лв.)</Label>
+              <span className="text-xs font-semibold">Цена (EUR / лв.)</span>
               <Input
                 type="number"
                 step="0.01"
@@ -190,7 +189,7 @@ export function ProductFormView({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <Label className="text-xs font-semibold">Наличност (бр.)</Label>
+              <span className="text-xs font-semibold">Наличност (бр.)</span>
               <Input
                 type="number"
                 step="1"
@@ -202,9 +201,9 @@ export function ProductFormView({
             </div>
 
             <div>
-              <Label className="text-xs font-semibold">
+              <span className="text-xs font-semibold">
                 Минимален праг за презареждане
-              </Label>
+              </span>
               <Input
                 type="number"
                 step="1"
@@ -217,7 +216,7 @@ export function ProductFormView({
           </div>
 
           <div>
-            <Label className="text-xs font-semibold">Описание (по избор)</Label>
+            <span className="text-xs font-semibold">Описание (по избор)</span>
             <Textarea
               rows={3}
               placeholder="Кратко описание, спецификация, грамаж, размер или характеристики..."
@@ -228,7 +227,7 @@ export function ProductFormView({
           </div>
 
           <div>
-            <Label className="text-xs font-semibold">Снимка на артикула</Label>
+            <span className="text-xs font-semibold">Снимка на артикула</span>
             <div className="mt-1.5">
               <UniversalMediaUpload
                 value={formImageUrl}

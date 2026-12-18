@@ -943,7 +943,7 @@ export default function InvoicesWarehouseClient({
               </p>
             ) : (
               <div className="space-y-1.5">
-                <Label className="text-xs">Изберете командировка</Label>
+                <span className="text-xs">Изберете командировка</span>
                 <Select
                   value={selectedTripId}
                   onValueChange={setSelectedTripId}

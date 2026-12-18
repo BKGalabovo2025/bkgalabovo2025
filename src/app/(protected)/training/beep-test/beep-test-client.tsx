@@ -417,9 +417,9 @@ export default function BeepTestClient({
             <Card className="border-border dark:bg-zinc-900">
               <CardContent className="space-y-4 p-4 sm:p-5">
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-foreground/85">
+                  <span className="text-sm font-bold text-foreground/85">
                     Период на теста
-                  </label>
+                  </span>
                   <Select
                     value={selectedPeriod}
                     onValueChange={(v) =>
@@ -441,9 +441,9 @@ export default function BeepTestClient({
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <label className="text-sm font-bold text-foreground/85">
+                    <span className="text-sm font-bold text-foreground/85">
                       Възрастова група
-                    </label>
+                    </span>
                     <Select
                       value={selectedAgeGroup}
                       onValueChange={setSelectedAgeGroup}
@@ -465,9 +465,9 @@ export default function BeepTestClient({
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-sm font-bold text-foreground/85">
+                    <span className="text-sm font-bold text-foreground/85">
                       Пол
-                    </label>
+                    </span>
                     <Select
                       value={selectedGender}
                       onValueChange={setSelectedGender}
@@ -487,9 +487,9 @@ export default function BeepTestClient({
                 {filteredMembers.length > 0 && (
                   <div className="space-y-3 border-t border-zinc-100 pt-4 dark:border-zinc-800">
                     <div className="flex items-center justify-between">
-                      <label className="text-sm font-bold text-foreground/85">
+                      <span className="text-sm font-bold text-foreground/85">
                         Избрани участници ({selectedParticipantIds.length})
-                      </label>
+                      </span>
                       <Button
                         variant="ghost"
                         size="sm"

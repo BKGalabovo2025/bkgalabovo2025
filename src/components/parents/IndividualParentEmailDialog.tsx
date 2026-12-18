@@ -238,9 +238,9 @@ export function IndividualParentEmailDialog({
             {/* Child selector if parent has linked children */}
             {childrenList.length > 0 && (
               <div className="space-y-1.5">
-                <Label className="text-xs font-bold text-foreground/80">
+                <span className="text-xs font-bold text-foreground/80">
                   Относно състезател / дете:
-                </Label>
+                </span>
                 <Select
                   value={selectedChildId}
                   onValueChange={handleChildChange}
@@ -262,10 +262,10 @@ export function IndividualParentEmailDialog({
             {/* Template selector */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <Label className="text-xs font-bold text-foreground/80 flex items-center gap-1">
+                <span className="text-xs font-bold text-foreground/80 flex items-center gap-1">
                   <Sparkles size={12} className="text-amber-500" />
                   <span>Готов шаблон за съобщение:</span>
-                </Label>
+                </span>
               </div>
               <Select
                 value={selectedTemplateId}

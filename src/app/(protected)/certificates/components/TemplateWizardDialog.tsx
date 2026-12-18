@@ -1055,9 +1055,9 @@ export function TemplateWizardDialog({
 
                     {/* Quick Title Chips */}
                     <div className="space-y-1 pt-1">
-                      <Label className="text-[10px] font-semibold text-zinc-500">
+                      <span className="text-[10px] font-semibold text-zinc-500">
                         Бързи готови заглавия:
-                      </Label>
+                      </span>
                       <div className="flex flex-wrap gap-1.5">
                         {[
                           "Грамота за 1-во място — Шампион",
@@ -1096,9 +1096,9 @@ export function TemplateWizardDialog({
                   {/* Status & Voucher Options */}
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1.5">
-                      <Label className="text-xs font-bold">
+                      <span className="text-xs font-bold">
                         Статус на шаблона
-                      </Label>
+                      </span>
                       <Select
                         value={status}
                         onValueChange={(val) =>
@@ -1121,9 +1121,9 @@ export function TemplateWizardDialog({
 
                     {type === "voucher" && (
                       <div className="space-y-1.5">
-                        <Label className="text-xs font-bold">
+                        <span className="text-xs font-bold">
                           Брой сесии / тренировки
-                        </Label>
+                        </span>
                         <Input
                           type="number"
                           min={1}
@@ -1198,9 +1198,9 @@ export function TemplateWizardDialog({
 
                   {/* 1. Target Audience Selector */}
                   <div className="space-y-2">
-                    <Label className="text-xs font-bold">
+                    <span className="text-xs font-bold">
                       Целева аудитория на документа:
-                    </Label>
+                    </span>
                     <div className="grid grid-cols-3 gap-2">
                       <button
                         type="button"
@@ -1267,9 +1267,9 @@ export function TemplateWizardDialog({
 
                   {/* 1.1 AI Visual Style Mode (Абстрактен лукс vs Спортна илюстрация) */}
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-bold">
+                    <span className="text-xs font-bold">
                       Визуален стил на генерацията:
-                    </Label>
+                    </span>
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
@@ -1313,9 +1313,9 @@ export function TemplateWizardDialog({
 
                     <div className="grid grid-cols-2 gap-2.5">
                       <div className="space-y-1">
-                        <Label className="text-[11px] font-bold">
+                        <span className="text-[11px] font-bold">
                           Име на състезанието
-                        </Label>
+                        </span>
                         <Input
                           value={eventName}
                           onChange={(e) => {
@@ -1327,9 +1327,9 @@ export function TemplateWizardDialog({
                         />
                       </div>
                       <div className="space-y-1">
-                        <Label className="text-[11px] font-bold">
+                        <span className="text-[11px] font-bold">
                           Място / Град
-                        </Label>
+                        </span>
                         <Input
                           value={eventLocation}
                           onChange={(e) => {
@@ -1344,9 +1344,9 @@ export function TemplateWizardDialog({
 
                     <div className="grid grid-cols-2 gap-2.5">
                       <div className="space-y-1">
-                        <Label className="text-[11px] font-bold">
+                        <span className="text-[11px] font-bold">
                           Класиране / Отличие
-                        </Label>
+                        </span>
                         <Input
                           value={eventRank}
                           onChange={(e) => {
@@ -1358,9 +1358,9 @@ export function TemplateWizardDialog({
                         />
                       </div>
                       <div className="space-y-1">
-                        <Label className="text-[11px] font-bold">
+                        <span className="text-[11px] font-bold">
                           Специална тема / Детайли
-                        </Label>
+                        </span>
                         <Input
                           value={customTheme}
                           onChange={(e) => {
@@ -1377,11 +1377,11 @@ export function TemplateWizardDialog({
                   {/* 3. Generated & Editable Bulgarian Prompt Textarea */}
                   <div className="space-y-2.5 rounded-2xl border border-purple-200 bg-purple-50/50 p-4 dark:border-purple-900/50 dark:bg-purple-950/20">
                     <div className="flex items-center justify-between">
-                      <Label className="flex items-center gap-1.5 text-xs font-black text-purple-900 dark:text-purple-300">
+                      <span className="flex items-center gap-1.5 text-xs font-black text-purple-900 dark:text-purple-300">
                         <Sparkles className="size-3.5 text-purple-600" />
                         Генериран Промпт на БЪЛГАРСКИ ЕЗИК (Можете да го
                         редактирате):
-                      </Label>
+                      </span>
                       <Button
                         type="button"
                         variant="ghost"
@@ -1511,9 +1511,9 @@ export function TemplateWizardDialog({
                     {/* 3 Selectable Visual Variant Cards */}
                     {batchVariants.length > 0 && (
                       <div className="space-y-2 pt-1">
-                        <Label className="text-xs font-bold text-zinc-600 dark:text-zinc-300">
+                        <span className="text-xs font-bold text-zinc-600 dark:text-zinc-300">
                           Изберете фон от последната партида:
-                        </Label>
+                        </span>
                         <div className="grid grid-cols-3 gap-2">
                           {batchVariants.map((variant, idx) => {
                             const isSelected =
@@ -1559,9 +1559,9 @@ export function TemplateWizardDialog({
 
                     {/* Custom Image Upload Fallback */}
                     <div className="border-t border-zinc-200 pt-3 dark:border-zinc-800">
-                      <Label className="mb-1.5 block text-[11px] font-semibold text-zinc-500">
+                      <span className="mb-1.5 block text-[11px] font-semibold text-zinc-500">
                         Или качете собствено изображение за фон:
-                      </Label>
+                      </span>
                       <UniversalMediaUpload
                         label=""
                         storageFolder="certificate-backgrounds"
@@ -1595,9 +1595,9 @@ export function TemplateWizardDialog({
 
                   {/* Orientation Switcher */}
                   <div className="space-y-2">
-                    <Label className="text-xs font-bold">
+                    <span className="text-xs font-bold">
                       Ориентация на документа:
-                    </Label>
+                    </span>
                     <div className="grid grid-cols-2 gap-3">
                       <button
                         type="button"
@@ -1646,10 +1646,10 @@ export function TemplateWizardDialog({
                   {/* Golden Digital Seal Styles & Custom Upload */}
                   <div className="space-y-2 rounded-2xl border border-zinc-200 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-900/50">
                     <div className="flex items-center justify-between">
-                      <Label className="flex items-center gap-1.5 text-xs font-black text-zinc-800 uppercase dark:text-zinc-200">
+                      <span className="flex items-center gap-1.5 text-xs font-black text-zinc-800 uppercase dark:text-zinc-200">
                         <Award className="size-3.5 text-amber-500" />
                         Официален Дигитален Печат:
-                      </Label>
+                      </span>
                       <button
                         type="button"
                         onClick={() => setShowSeal(!showSeal)}
@@ -1730,9 +1730,9 @@ export function TemplateWizardDialog({
                         {/* Custom PNG Seal Upload */}
                         {(sealStyle === "custom_upload" || customSealUrl) && (
                           <div className="rounded-xl border border-dashed border-zinc-300 p-2.5 dark:border-zinc-700">
-                            <Label className="mb-1 block text-[11px] font-medium text-zinc-500">
+                            <span className="mb-1 block text-[11px] font-medium text-zinc-500">
                               Качете прозрачен PNG печат (300 DPI):
-                            </Label>
+                            </span>
                             <UniversalMediaUpload
                               label=""
                               storageFolder="certificate-seals"
@@ -1753,9 +1753,9 @@ export function TemplateWizardDialog({
 
                   {/* Curated Luxury Color Palettes */}
                   <div className="space-y-2">
-                    <Label className="text-xs font-bold">
+                    <span className="text-xs font-bold">
                       Готови луксозни цветови палитри:
-                    </Label>
+                    </span>
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                       {CURATED_PALETTES.map((pal) => (
                         <button
@@ -1788,9 +1788,9 @@ export function TemplateWizardDialog({
 
                   {/* Element Visibility Toggles */}
                   <div className="space-y-2 rounded-2xl border border-zinc-200 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-900/50">
-                    <Label className="text-xs font-black tracking-wider text-zinc-700 uppercase dark:text-zinc-300">
+                    <span className="text-xs font-black tracking-wider text-zinc-700 uppercase dark:text-zinc-300">
                       Включени графични компоненти:
-                    </Label>
+                    </span>
                     <div className="grid grid-cols-2 gap-2 pt-1">
                       <button
                         type="button"
@@ -1835,12 +1835,12 @@ export function TemplateWizardDialog({
                       </button>
 
                       <div className="flex flex-col justify-center px-1">
-                        <Label className="flex justify-between text-[11px] font-bold">
+                        <span className="flex justify-between text-[11px] font-bold">
                           <span>Воден знак сила:</span>
                           <span className="text-zinc-500">
                             {watermarkOpacity}%
                           </span>
-                        </Label>
+                        </span>
                         <input
                           type="range"
                           min="0"
@@ -1858,9 +1858,9 @@ export function TemplateWizardDialog({
                     {/* Custom QR URL Input if QR is enabled */}
                     {showQrCode && (
                       <div className="pt-2">
-                        <Label className="text-[11px] font-medium text-zinc-500">
+                        <span className="text-[11px] font-medium text-zinc-500">
                           Персонализиран линк за QR кода (по избор):
-                        </Label>
+                        </span>
                         <Input
                           value={customQrUrl}
                           onChange={(e) => setCustomQrUrl(e.target.value)}
@@ -1874,10 +1874,10 @@ export function TemplateWizardDialog({
                   {/* Contrast Scrim & Text Color Customization */}
                   <div className="grid grid-cols-2 gap-3 pt-1">
                     <div className="space-y-1.5">
-                      <Label className="flex justify-between text-xs font-bold">
+                      <span className="flex justify-between text-xs font-bold">
                         <span>Затъмнение / Контраст</span>
                         <span className="text-zinc-500">{overlayOpacity}%</span>
-                      </Label>
+                      </span>
                       <input
                         type="range"
                         min="0"
@@ -1892,9 +1892,7 @@ export function TemplateWizardDialog({
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label className="text-xs font-bold">
-                        Цвят на текста
-                      </Label>
+                      <span className="text-xs font-bold">Цвят на текста</span>
                       <Select
                         value={textColorMode}
                         onValueChange={(val) =>
@@ -1933,9 +1931,9 @@ export function TemplateWizardDialog({
 
                   {/* Quick Preset Pills for Signatories (ROLES ONLY!) */}
                   <div className="space-y-1.5">
-                    <Label className="text-[11px] font-semibold text-zinc-500">
+                    <span className="text-[11px] font-semibold text-zinc-500">
                       Бързи длъжности за попълване:
-                    </Label>
+                    </span>
                     <div className="flex flex-wrap gap-1.5">
                       {[
                         "Треньор",
@@ -1959,9 +1957,9 @@ export function TemplateWizardDialog({
                   {/* Primary Signatory */}
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1.5">
-                      <Label className="text-xs font-bold">
+                      <span className="text-xs font-bold">
                         Длъжност (Главно лице)
-                      </Label>
+                      </span>
                       <Input
                         value={signatoryTitle}
                         onChange={(e) => setSignatoryTitle(e.target.value)}
@@ -1970,9 +1968,9 @@ export function TemplateWizardDialog({
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-xs font-bold">
+                      <span className="text-xs font-bold">
                         Име на лицето (попълва се на ръка)
-                      </Label>
+                      </span>
                       <Input
                         value={signatoryName}
                         onChange={(e) => setSignatoryName(e.target.value)}
@@ -1985,9 +1983,9 @@ export function TemplateWizardDialog({
                   {/* Co-Signatory (For Official Awards) */}
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1.5">
-                      <Label className="text-xs font-bold">
+                      <span className="text-xs font-bold">
                         Втора длъжност (по избор)
-                      </Label>
+                      </span>
                       <Input
                         value={coSignatoryTitle}
                         onChange={(e) => setCoSignatoryTitle(e.target.value)}
@@ -1996,9 +1994,9 @@ export function TemplateWizardDialog({
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-xs font-bold">
+                      <span className="text-xs font-bold">
                         Име (Второ лице)
-                      </Label>
+                      </span>
                       <Input
                         value={coSignatoryName}
                         onChange={(e) => setCoSignatoryName(e.target.value)}
@@ -2011,9 +2009,9 @@ export function TemplateWizardDialog({
                   {/* Badge Text & Honors */}
                   <div className="space-y-2 rounded-2xl border border-zinc-200 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-900/50">
                     <div className="flex items-center justify-between">
-                      <Label className="text-xs font-bold">
+                      <span className="text-xs font-bold">
                         Отличие / Бадж на документа:
-                      </Label>
+                      </span>
                       <label className="flex items-center gap-1.5 text-[11px] font-bold text-muted-foreground">
                         <input
                           type="checkbox"
@@ -2059,10 +2057,10 @@ export function TemplateWizardDialog({
 
                   {/* Custom Date Field */}
                   <div className="space-y-1.5">
-                    <Label className="flex items-center gap-1.5 text-xs font-bold">
+                    <span className="flex items-center gap-1.5 text-xs font-bold">
                       <Calendar className="size-3.5 text-zinc-500" />
                       Дата на документа (по избор):
-                    </Label>
+                    </span>
                     <Input
                       value={customDate}
                       onChange={(e) => setCustomDate(e.target.value)}
@@ -2074,9 +2072,9 @@ export function TemplateWizardDialog({
                   {/* Sponsors Checklist */}
                   <div className="space-y-2 border-t border-zinc-200 pt-2 dark:border-zinc-800">
                     <div className="flex items-center justify-between">
-                      <Label className="text-xs font-bold">
+                      <span className="text-xs font-bold">
                         Активни Партньори & Спонсори във футера
-                      </Label>
+                      </span>
                       <div className="flex gap-2">
                         <button
                           type="button"
@@ -2138,9 +2136,9 @@ export function TemplateWizardDialog({
                     {/* Backside Configuration (Двустранна грамота) */}
                     <div className="space-y-3 rounded-2xl border border-zinc-200 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-900/50">
                       <div className="flex items-center justify-between">
-                        <Label className="flex items-center gap-1.5 text-xs font-black text-zinc-900 uppercase dark:text-white">
+                        <span className="flex items-center gap-1.5 text-xs font-black text-zinc-900 uppercase dark:text-white">
                           <span>📜 Гръб на документа (двустранен печат)</span>
-                        </Label>
+                        </span>
                         <label className="flex items-center gap-1.5 text-xs font-bold text-muted-foreground">
                           <input
                             type="checkbox"
@@ -2187,9 +2185,9 @@ export function TemplateWizardDialog({
 
                           {backsideStyle === "coach_message" && (
                             <div className="space-y-1.5">
-                              <Label className="text-[11px] font-bold">
+                              <span className="text-[11px] font-bold">
                                 Текст на посланието от треньора / ръководството:
-                              </Label>
+                              </span>
                               <Textarea
                                 value={backsideMessage}
                                 onChange={(e) =>
@@ -2203,9 +2201,9 @@ export function TemplateWizardDialog({
                           )}
 
                           <div className="space-y-1.5">
-                            <Label className="text-[11px] font-bold">
+                            <span className="text-[11px] font-bold">
                               Подписващо лице за гърба (по избор):
-                            </Label>
+                            </span>
                             <Input
                               value={backsideSignatory}
                               onChange={(e) =>
@@ -2222,17 +2220,21 @@ export function TemplateWizardDialog({
                     {/* Voucher Specific Fields */}
                     {type === "voucher" && (
                       <div className="space-y-3 rounded-2xl border border-amber-300/50 bg-amber-50/50 p-4 dark:border-amber-900/40 dark:bg-amber-950/30">
-                        <Label className="flex items-center gap-1.5 text-xs font-black text-amber-900 uppercase dark:text-amber-200">
+                        <span className="flex items-center gap-1.5 text-xs font-black text-amber-900 uppercase dark:text-amber-200">
                           <Ticket className="size-4" />
                           Специфични детайли за Ваучера:
-                        </Label>
+                        </span>
 
                         {/* Service Category */}
                         <div className="space-y-1.5">
-                          <Label className="text-xs font-bold">
+                          <Label
+                            htmlFor="wizard-voucher-service-type"
+                            className="text-xs font-bold"
+                          >
                             Валиден за услуга / стока:
                           </Label>
                           <Input
+                            id="wizard-voucher-service-type"
                             value={voucherServiceType}
                             onChange={(e) =>
                               setVoucherServiceType(e.target.value)
@@ -2262,9 +2264,9 @@ export function TemplateWizardDialog({
                         {/* Value, Code & Expiry */}
                         <div className="grid grid-cols-3 gap-2 pt-1">
                           <div className="space-y-1">
-                            <Label className="text-[11px] font-bold">
+                            <span className="text-[11px] font-bold">
                               Стойност:
-                            </Label>
+                            </span>
                             <Input
                               value={voucherValue}
                               onChange={(e) => setVoucherValue(e.target.value)}
@@ -2273,9 +2275,9 @@ export function TemplateWizardDialog({
                             />
                           </div>
                           <div className="space-y-1">
-                            <Label className="text-[11px] font-bold">
+                            <span className="text-[11px] font-bold">
                               Промокод / Код:
-                            </Label>
+                            </span>
                             <Input
                               value={voucherPromoCode}
                               onChange={(e) =>
@@ -2286,9 +2288,9 @@ export function TemplateWizardDialog({
                             />
                           </div>
                           <div className="space-y-1">
-                            <Label className="text-[11px] font-bold">
+                            <span className="text-[11px] font-bold">
                               Валиден до:
-                            </Label>
+                            </span>
                             <Input
                               value={voucherExpiryDate}
                               onChange={(e) =>
@@ -2369,9 +2371,9 @@ export function TemplateWizardDialog({
 
                   {/* Resolution Toggle for Professional Printing */}
                   <div className="space-y-1.5 rounded-xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900">
-                    <Label className="text-xs font-bold">
+                    <span className="text-xs font-bold">
                       Резолюция на експортираните файлове:
-                    </Label>
+                    </span>
                     <div className="grid grid-cols-2 gap-2 pt-1">
                       <button
                         type="button"
@@ -2400,9 +2402,9 @@ export function TemplateWizardDialog({
 
                   {/* Quick Test Actions: Print, PDF, PNG */}
                   <div className="space-y-2">
-                    <Label className="text-xs font-bold text-zinc-600 dark:text-zinc-300">
+                    <span className="text-xs font-bold text-zinc-600 dark:text-zinc-300">
                       Тестови действия за проверка на качеството:
-                    </Label>
+                    </span>
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                       <Button
                         type="button"

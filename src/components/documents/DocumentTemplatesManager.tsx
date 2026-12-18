@@ -1134,9 +1134,9 @@ export function DocumentTemplatesManager() {
 
       {/* 5. Изисквания за подписи */}
       <div className="rounded-2xl border border-zinc-200 bg-zinc-50/70 p-4 space-y-2 dark:border-zinc-800 dark:bg-zinc-900/60">
-        <Label className="text-xs font-bold text-foreground">
+        <span className="text-xs font-bold text-foreground">
           Кой подписва този документ?
-        </Label>
+        </span>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
           <label
             htmlFor="sig-parent"

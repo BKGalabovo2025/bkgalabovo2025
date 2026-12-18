@@ -497,7 +497,10 @@ export function SmartSessionBuilderDialog({
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
               <div className="space-y-3 rounded-2xl border border-zinc-200/80 bg-zinc-50/60 p-4 lg:col-span-5 dark:border-zinc-800 dark:bg-zinc-900/50">
                 <div className="flex items-center justify-between">
-                  <Label className="flex items-center gap-1.5 text-xs font-bold uppercase text-foreground/85">
+                  <Label
+                    htmlFor="smart-session-schedule-select"
+                    className="flex items-center gap-1.5 text-xs font-bold uppercase text-foreground/85"
+                  >
                     <Calendar className="size-3.5 text-indigo-500" />
                     1. Тренировка от Графика & Присъстващи (
                     {selectedMemberIds.length})
@@ -506,6 +509,7 @@ export function SmartSessionBuilderDialog({
 
                 {scheduleEvents.length > 0 && (
                   <select
+                    id="smart-session-schedule-select"
                     aria-label="Избери тренировка от Графика"
                     value={selectedEventId}
                     onChange={(e) => handleSelectScheduleEvent(e.target.value)}
@@ -590,13 +594,13 @@ export function SmartSessionBuilderDialog({
 
               {/* Стъпка 2: Параметри, Инвентар и 4 Режима на деня */}
               <div className="space-y-4 rounded-2xl border border-zinc-200/80 bg-zinc-50/60 p-4 lg:col-span-7 dark:border-zinc-800 dark:bg-zinc-900/50">
-                <Label className="text-xs font-bold uppercase text-foreground/85">
+                <span className="text-xs font-bold uppercase text-foreground/85">
                   2. Време, Кортове, Инвентар и Режим на деня
-                </Label>
+                </span>
 
                 <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                   <div>
-                    <Label className="text-[11px]">Загрявка (мин)</Label>
+                    <span className="text-[11px]">Загрявка (мин)</span>
                     <Input
                       type="number"
                       min={5}
@@ -609,7 +613,7 @@ export function SmartSessionBuilderDialog({
                     />
                   </div>
                   <div>
-                    <Label className="text-[11px]">Основна (мин)</Label>
+                    <span className="text-[11px]">Основна (мин)</span>
                     <Input
                       type="number"
                       min={15}
@@ -622,7 +626,7 @@ export function SmartSessionBuilderDialog({
                     />
                   </div>
                   <div>
-                    <Label className="text-[11px]">Край (мин)</Label>
+                    <span className="text-[11px]">Край (мин)</span>
                     <Input
                       type="number"
                       min={5}
@@ -635,7 +639,7 @@ export function SmartSessionBuilderDialog({
                     />
                   </div>
                   <div>
-                    <Label className="text-[11px]">Кортове (от 6)</Label>
+                    <span className="text-[11px]">Кортове (от 6)</span>
                     <Input
                       type="number"
                       min={1}
@@ -653,9 +657,9 @@ export function SmartSessionBuilderDialog({
 
                 {/* 4 Режима на деня с обяснение */}
                 <div className="space-y-1.5">
-                  <Label className="text-[11px] font-semibold">
+                  <span className="text-[11px] font-semibold">
                     Режим на деня
-                  </Label>
+                  </span>
                   <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
                     {(Object.keys(DAY_MODE_META) as DayMode[]).map((mode) => (
                       <button
@@ -711,9 +715,9 @@ export function SmartSessionBuilderDialog({
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-[11px] font-semibold">
+                  <span className="text-[11px] font-semibold">
                     Инвентар за днес (от модул Инвентар):
-                  </Label>
+                  </span>
                   <div className="flex flex-wrap gap-1.5">
                     {equipmentOptions.map((eq) => {
                       const active = selectedEquipment.includes(eq);

@@ -31,7 +31,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -603,9 +602,9 @@ const GroupsManagementSection = ({
   return (
     <div>
       <div className="flex items-center justify-between">
-        <Label className="text-xs font-bold text-foreground/80">
+        <span className="text-xs font-bold text-foreground/80">
           Управление на групи
-        </Label>
+        </span>
         <button
           type="button"
           onClick={() => {
@@ -1366,7 +1365,7 @@ function SessionStep1Settings({
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <div className="space-y-4">
             <div>
-              <Label className="text-xs text-zinc-500">Заглавие</Label>
+              <span className="text-xs text-zinc-500">Заглавие</span>
               <Input
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
@@ -1375,7 +1374,7 @@ function SessionStep1Settings({
             </div>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <div>
-                <Label className="text-xs text-zinc-500">Дата</Label>
+                <span className="text-xs text-zinc-500">Дата</span>
                 <Input
                   type="date"
                   value={date}
@@ -1383,7 +1382,7 @@ function SessionStep1Settings({
                 />
               </div>
               <div>
-                <Label className="text-xs text-zinc-500">Локация</Label>
+                <span className="text-xs text-zinc-500">Локация</span>
                 <Select
                   value={location}
                   onValueChange={(val) => setLocation(val as LocationType)}
@@ -1405,9 +1404,9 @@ function SessionStep1Settings({
 
             {location === "other" && (
               <div className="rounded-lg border border-indigo-200 bg-indigo-50/50 p-2.5 dark:border-indigo-900/50 dark:bg-indigo-950/30">
-                <Label className="text-xs font-semibold text-indigo-900 dark:text-indigo-300">
+                <span className="text-xs font-semibold text-indigo-900 dark:text-indigo-300">
                   Име / адрес на локацията (ръчно):
-                </Label>
+                </span>
                 <Input
                   value={customLocation}
                   onChange={(e) => setCustomLocation(e.target.value)}
@@ -1419,7 +1418,7 @@ function SessionStep1Settings({
 
             <div className="grid grid-cols-3 gap-2">
               <div>
-                <Label className="text-xs text-zinc-500">Начален час</Label>
+                <span className="text-xs text-zinc-500">Начален час</span>
                 <Input
                   type="time"
                   value={startTime}
@@ -1433,7 +1432,7 @@ function SessionStep1Settings({
                 />
               </div>
               <div>
-                <Label className="text-xs text-zinc-500">Краен час</Label>
+                <span className="text-xs text-zinc-500">Краен час</span>
                 <Input
                   type="time"
                   value={endTime}
@@ -1441,7 +1440,7 @@ function SessionStep1Settings({
                 />
               </div>
               <div>
-                <Label className="text-xs text-zinc-500">Време (мин)</Label>
+                <span className="text-xs text-zinc-500">Време (мин)</span>
                 <Input
                   type="number"
                   min={10}
@@ -2432,7 +2431,7 @@ export default function CreateSessionWizard({
           </div>
           <div className="custom-scrollbar flex-1 overflow-y-auto overscroll-contain p-3.5 sm:p-4.5 space-y-3 min-h-0">
             <div>
-              <Label>Общо време на станцията (мин)</Label>
+              <span>Общо време на станцията (мин)</span>
               <Input
                 type="number"
                 value={stationDuration}
@@ -2443,7 +2442,7 @@ export default function CreateSessionWizard({
             </div>
 
             <div className="space-y-3 border-t pt-4 dark:border-zinc-800">
-              <Label className="dark:text-zinc-200">Разпределение</Label>
+              <span className="dark:text-zinc-200">Разпределение</span>
               {stationRotations.map((r, i) => (
                 <div
                   key={i}

@@ -162,9 +162,9 @@ export function QuickAddMemberDialog({
           <div className="custom-scrollbar flex-1 overflow-y-auto overscroll-contain p-3.5 sm:p-4.5 space-y-3">
             {/* Membership Type Selector */}
             <div className="space-y-1.5">
-              <Label className="text-xs font-bold uppercase text-zinc-500">
+              <span className="text-xs font-bold uppercase text-zinc-500">
                 Принадлежност към клуба
-              </Label>
+              </span>
               <div className="grid grid-cols-2 gap-2.5">
                 <button
                   type="button"
@@ -273,9 +273,9 @@ export function QuickAddMemberDialog({
             {/* Gender & Phone */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               <div className="space-y-1.5">
-                <Label className="text-xs font-bold uppercase text-zinc-500">
+                <span className="text-xs font-bold uppercase text-zinc-500">
                   Пол
-                </Label>
+                </span>
                 <div className="flex gap-1.5">
                   <button
                     type="button"

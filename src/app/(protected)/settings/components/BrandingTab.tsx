@@ -1,4 +1,4 @@
-﻿import { Image as ImageIcon, Palette } from "lucide-react";
+import { Image as ImageIcon, Palette } from "lucide-react";
 import Image from "next/image";
 
 import { BentoCard } from "@/components/ui/bento-card";
@@ -27,9 +27,12 @@ export function BrandingTab() {
         </div>
         <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
           <div className="space-y-2">
-            <Label className={labelClass}>Лого на клуба (Светла тема)</Label>
+            <Label htmlFor="brand-logo-light" className={labelClass}>
+              Лого на клуба (Светла тема)
+            </Label>
             <div className="flex gap-3">
               <Input
+                id="brand-logo-light"
                 value={bkgData.logo || ""}
                 onChange={(e) =>
                   handleInputChange("bkgalabovo", "logo", e.target.value)
@@ -56,9 +59,12 @@ export function BrandingTab() {
             </div>
           </div>
           <div className="space-y-2">
-            <Label className={labelClass}>Лого на клуба (Тъмна тема)</Label>
+            <Label htmlFor="brand-logo-dark" className={labelClass}>
+              Лого на клуба (Тъмна тема)
+            </Label>
             <div className="flex gap-3">
               <Input
+                id="brand-logo-dark"
                 value={bkgData.logo || ""}
                 onChange={(e) =>
                   handleInputChange("bkgalabovo", "logo", e.target.value)
@@ -86,9 +92,12 @@ export function BrandingTab() {
           </div>
 
           <div className="space-y-2">
-            <Label className={labelClass}>Лого Recovery Zone</Label>
+            <Label htmlFor="brand-rz-logo" className={labelClass}>
+              Лого Recovery Zone
+            </Label>
             <div className="flex gap-3">
               <Input
+                id="brand-rz-logo"
                 value={rzData.logo || ""}
                 onChange={(e) =>
                   handleInputChange("recoveryzone", "logo", e.target.value)
@@ -116,9 +125,12 @@ export function BrandingTab() {
           </div>
 
           <div className="space-y-2">
-            <Label className={labelClass}>Основен Цвят (Primary)</Label>
+            <Label htmlFor="brand-primary-color" className={labelClass}>
+              Основен Цвят (Primary)
+            </Label>
             <div className="flex gap-3">
               <Input
+                id="brand-primary-color"
                 type="color"
                 value={bkgData.primaryColor || "#0ea5e9"}
                 onChange={(e) =>

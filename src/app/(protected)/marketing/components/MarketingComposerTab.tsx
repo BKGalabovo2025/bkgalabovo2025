@@ -461,7 +461,10 @@ export function MarketingComposerTab({
           {availableTemplates.length > 0 && (
             <div className="space-y-1">
               <div className="flex items-center justify-between">
-                <Label className="text-xs font-semibold text-foreground/80">
+                <Label
+                  htmlFor="marketing-template-select"
+                  className="text-xs font-semibold text-foreground/80"
+                >
                   Шаблони за{" "}
                   {senderProfile === "recoveryzone"
                     ? "Recovery Zone by ZM"
@@ -475,7 +478,10 @@ export function MarketingComposerTab({
                 </span>
               </div>
               <Select onValueChange={handleTemplateChange}>
-                <SelectTrigger className="h-8.5 rounded-xl text-xs font-medium">
+                <SelectTrigger
+                  id="marketing-template-select"
+                  className="h-8.5 rounded-xl text-xs font-medium"
+                >
                   <SelectValue placeholder="-- Изберете готов шаблон --" />
                 </SelectTrigger>
                 <SelectContent className="rounded-xl">

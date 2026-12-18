@@ -242,11 +242,11 @@ export function CreateCampaignDialog({
             <div className="custom-scrollbar flex-1 overflow-y-auto overscroll-contain p-3.5 sm:p-4.5 space-y-3 min-h-0">
               {/* Choose Event from calendar */}
               <div className="space-y-1.5">
-                <Label className="text-xs font-bold text-foreground/85">
+                <span className="text-xs font-bold text-foreground/85">
                   {isRecovery
                     ? "Свържи с конкретно събитие или кампания (по избор)"
                     : "Свържи със събитие от клубния график (по избор)"}
-                </Label>
+                </span>
                 <Select
                   value={selectedEventId}
                   onValueChange={handleEventSelect}
@@ -281,9 +281,9 @@ export function CreateCampaignDialog({
               {/* Event Type & Template */}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label className="text-xs font-bold text-foreground/85">
+                  <span className="text-xs font-bold text-foreground/85">
                     Тип на събитието
-                  </Label>
+                  </span>
                   <Select
                     value={selectedEventType}
                     onValueChange={(val) =>
@@ -322,9 +322,9 @@ export function CreateCampaignDialog({
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-xs font-bold text-foreground/85">
+                  <span className="text-xs font-bold text-foreground/85">
                     Шаблон с въпроси
-                  </Label>
+                  </span>
                   <Select
                     value={selectedTemplateId}
                     onValueChange={setSelectedTemplateId}
@@ -345,11 +345,11 @@ export function CreateCampaignDialog({
 
               {/* Campaign Title */}
               <div className="space-y-1.5">
-                <Label className="text-xs font-bold text-foreground/85">
+                <span className="text-xs font-bold text-foreground/85">
                   {isRecovery
                     ? "Заглавие на анкетата (видимо за клиентите) *"
                     : "Заглавие на анкетата (видимо за родителите) *"}
-                </Label>
+                </span>
                 <Input
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
@@ -364,11 +364,11 @@ export function CreateCampaignDialog({
 
               {/* Description */}
               <div className="space-y-1.5">
-                <Label className="text-xs font-bold text-foreground/85">
+                <span className="text-xs font-bold text-foreground/85">
                   {isRecovery
                     ? "Кратко описание / обръщение към клиентите"
                     : "Кратко описание / обръщение към родителите"}
-                </Label>
+                </span>
                 <Textarea
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
@@ -384,9 +384,9 @@ export function CreateCampaignDialog({
 
               {/* Target Audience */}
               <div className="space-y-1.5">
-                <Label className="text-xs font-bold text-foreground/85">
+                <span className="text-xs font-bold text-foreground/85">
                   Целева аудитория
-                </Label>
+                </span>
                 <Select
                   value={targetAudience}
                   onValueChange={(v) =>

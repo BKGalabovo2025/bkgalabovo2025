@@ -1,7 +1,6 @@
 "use client";
 
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 
 import { useReservationDialog } from "./ReservationDialogContext";
@@ -38,9 +37,9 @@ export const ReservationStep2Package = () => {
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label className="text-[10px] font-black tracking-widest text-zinc-400 uppercase">
+              <span className="text-[10px] font-black tracking-widest text-zinc-400 uppercase">
                 Начален час
-              </Label>
+              </span>
               <Input
                 type="datetime-local"
                 className="h-10 text-sm"
@@ -77,9 +76,9 @@ export const ReservationStep2Package = () => {
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-[10px] font-black tracking-widest text-zinc-400 uppercase">
+              <span className="text-[10px] font-black tracking-widest text-zinc-400 uppercase">
                 Краен час
-              </Label>
+              </span>
               <Input
                 type="datetime-local"
                 className="h-10 text-sm"
@@ -101,9 +100,9 @@ export const ReservationStep2Package = () => {
           {isRecoveryZone && (
             <div className="space-y-4 border-t border-zinc-200/50 pt-4 dark:border-zinc-800">
               <div className="space-y-2">
-                <Label className="text-[10px] font-black tracking-widest text-zinc-400 uppercase">
+                <span className="text-[10px] font-black tracking-widest text-zinc-400 uppercase">
                   Зона за Клиент 1
-                </Label>
+                </span>
                 <div className="grid grid-cols-3 gap-2">
                   {services
                     .find((s) => s.id === serviceId)
@@ -135,9 +134,9 @@ export const ReservationStep2Package = () => {
 
               {isTwoClients && (
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-black tracking-widest text-zinc-400 uppercase">
+                  <span className="text-[10px] font-black tracking-widest text-zinc-400 uppercase">
                     Зона за Клиент 2
-                  </Label>
+                  </span>
                   <div className="grid grid-cols-3 gap-2">
                     {services
                       .find((s) => s.id === serviceId)

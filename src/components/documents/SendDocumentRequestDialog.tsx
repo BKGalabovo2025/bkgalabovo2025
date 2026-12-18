@@ -263,9 +263,9 @@ export function SendDocumentRequestDialog({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                   Линк за споделяне
-                </label>
+                </span>
                 <div className="flex gap-2">
                   <Input
                     readOnly
@@ -336,9 +336,9 @@ export function SendDocumentRequestDialog({
             <div className="mt-2 space-y-4">
               {/* 1. Member Selector */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-foreground">
+                <span className="text-xs font-bold text-foreground">
                   1. Изберете състезател / член на клуба:
-                </label>
+                </span>
 
                 {selectedMember ? (
                   <div className="flex items-center justify-between rounded-2xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/30 p-3 text-xs">
@@ -404,9 +404,9 @@ export function SendDocumentRequestDialog({
 
               {/* 2. Document Template Selector */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-foreground">
+                <span className="text-xs font-bold text-foreground">
                   2. Изберете документ / бланка:
-                </label>
+                </span>
                 <select
                   value={selectedDocType}
                   onChange={(e) =>

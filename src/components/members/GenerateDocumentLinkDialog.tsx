@@ -232,9 +232,9 @@ export function GenerateDocumentLinkDialog({
 
               {/* URL Input and Copy */}
               <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
                   Линк за споделяне
-                </label>
+                </span>
                 <div className="flex gap-2">
                   <Input
                     readOnly
@@ -257,9 +257,9 @@ export function GenerateDocumentLinkDialog({
 
               {/* Quick Share Buttons */}
               <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
                   Бързо изпращане
-                </label>
+                </span>
                 <div className="grid grid-cols-2 gap-2">
                   <Button
                     type="button"

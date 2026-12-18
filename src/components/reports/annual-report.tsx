@@ -33,7 +33,6 @@ import { Badge } from "@/components/ui/badge";
 import { BentoCard } from "@/components/ui/bento-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -483,9 +482,9 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
       <BentoCard className="p-4 rounded-xl border border-zinc-200/80 bg-zinc-50/50 dark:border-zinc-800 dark:bg-zinc-900/50">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>
-            <Label className="text-[11px] font-medium text-muted-foreground">
+            <span className="text-[11px] font-medium text-muted-foreground">
               Треньор (Изготвил отчета):
-            </Label>
+            </span>
             <Input
               value={coachName}
               onChange={(e) => setCoachName(e.target.value)}
@@ -493,9 +492,9 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
             />
           </div>
           <div>
-            <Label className="text-[11px] font-medium text-muted-foreground">
+            <span className="text-[11px] font-medium text-muted-foreground">
               Длъжност:
-            </Label>
+            </span>
             <Input
               value={coachRole}
               onChange={(e) => setCoachRole(e.target.value)}
@@ -503,9 +502,9 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
             />
           </div>
           <div>
-            <Label className="text-[11px] font-medium text-muted-foreground">
+            <span className="text-[11px] font-medium text-muted-foreground">
               Спортен клуб / Организация:
-            </Label>
+            </span>
             <Input
               value={report.organizationName}
               onChange={(e) =>
@@ -637,9 +636,9 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
         </div>
 
         <div className="mt-4">
-          <Label className="text-xs text-zinc-500">
+          <span className="text-xs text-zinc-500">
             Въведение и описание на тренировъчния процес:
-          </Label>
+          </span>
           <Textarea
             value={report.trainings.description}
             onChange={(e) =>
@@ -657,9 +656,9 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
 
         {/* Мрежа с месеците */}
         <div className="mt-4">
-          <Label className="text-xs font-medium text-foreground/80">
+          <span className="text-xs font-medium text-foreground/80">
             Разпределение на тренировките по месеци през {selectedYear} година:
-          </Label>
+          </span>
           <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4 md:grid-cols-6">
             {report.trainings.monthly.map((m, idx) => (
               <div
@@ -715,9 +714,9 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
         </div>
 
         <div className="mt-4">
-          <Label className="text-xs text-zinc-500">
+          <span className="text-xs text-zinc-500">
             Описание на турнирната дейност на родна сцена:
-          </Label>
+          </span>
           <Textarea
             value={report.organizedTournaments.description}
             onChange={(e) =>
@@ -857,9 +856,9 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
         </div>
 
         <div className="mt-4">
-          <Label className="text-xs text-zinc-500">
+          <span className="text-xs text-zinc-500">
             Описание на лагерната подготовка:
-          </Label>
+          </span>
           <Textarea
             value={report.sportsCamp.description}
             onChange={(e) =>
@@ -904,9 +903,9 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
         </div>
 
         <div className="mt-4">
-          <Label className="text-xs text-zinc-500">
+          <span className="text-xs text-zinc-500">
             Описание на обществената дейност:
-          </Label>
+          </span>
           <Textarea
             value={report.demonstrations.description}
             onChange={(e) =>
@@ -1171,10 +1170,10 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
         {/* 6B. Списък с автоматично извлечените медалисти от съдийските протоколи */}
         <div className="mt-5 space-y-2">
           <div className="flex items-center justify-between">
-            <Label className="text-xs font-semibold text-foreground">
+            <span className="text-xs font-semibold text-foreground">
               Автоматично извлечени медалисти за „БК Гълъбово“ (
               {report.medalsAnalysis.medalsList.length}):
-            </Label>
+            </span>
           </div>
 
           {report.medalsAnalysis.medalsList.length > 0 ? (

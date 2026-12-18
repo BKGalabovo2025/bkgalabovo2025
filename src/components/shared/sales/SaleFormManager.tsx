@@ -26,7 +26,6 @@ import { SearchableMemberSelect } from "@/components/tournaments/searchable-memb
 import { BentoCard } from "@/components/ui/bento-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { getProductsServerAction } from "@/lib/actions/products-server";
 import { formatPrice } from "@/lib/currency";
 import { cn } from "@/lib/utils";
@@ -681,9 +680,9 @@ export function SaleFormManager({
               <div className="mt-4">
                 {customerType === "member" ? (
                   <div className="space-y-2">
-                    <Label className="text-xs font-semibold text-foreground/80">
+                    <span className="text-xs font-semibold text-foreground/80">
                       Изберете състезател от картотеката:
-                    </Label>
+                    </span>
                     <SearchableMemberSelect
                       value={selectedMemberId}
                       onChange={(id) => setSelectedMemberId(id)}
@@ -694,9 +693,9 @@ export function SaleFormManager({
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1.5">
-                      <Label className="text-xs font-semibold text-foreground/80">
+                      <span className="text-xs font-semibold text-foreground/80">
                         Име на клиента:
-                      </Label>
+                      </span>
                       <Input
                         placeholder="Три имена на клиента..."
                         value={clientName}
@@ -705,9 +704,9 @@ export function SaleFormManager({
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-xs font-semibold text-foreground/80">
+                      <span className="text-xs font-semibold text-foreground/80">
                         Телефон за връзка:
-                      </Label>
+                      </span>
                       <Input
                         placeholder="Напр. 0888 123 456"
                         value={clientPhone}
@@ -734,9 +733,9 @@ export function SaleFormManager({
 
               {/* Status Radio Pills */}
               <div className="space-y-2">
-                <Label className="text-xs font-semibold text-foreground/80">
+                <span className="text-xs font-semibold text-foreground/80">
                   Статус на продажбата:
-                </Label>
+                </span>
                 <div className="grid grid-cols-3 gap-1.5">
                   <button
                     type="button"
@@ -784,9 +783,9 @@ export function SaleFormManager({
 
               {/* Payment Method */}
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-foreground/80">
+                <span className="text-xs font-semibold text-foreground/80">
                   Начин на плащане:
-                </Label>
+                </span>
                 <select
                   value={paymentMethod}
                   onChange={(e) => setPaymentMethod(e.target.value)}
@@ -802,9 +801,9 @@ export function SaleFormManager({
 
               {/* Sale Date */}
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-foreground/80">
+                <span className="text-xs font-semibold text-foreground/80">
                   Дата на продажбата:
-                </Label>
+                </span>
                 <div className="relative">
                   <Input
                     type="date"
@@ -817,9 +816,9 @@ export function SaleFormManager({
 
               {/* Note / Remarks */}
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-foreground/80">
+                <span className="text-xs font-semibold text-foreground/80">
                   Бележка / Забележка:
-                </Label>
+                </span>
                 <textarea
                   rows={2}
                   placeholder="Въведете допълнителни бележки към продажбата..."

@@ -503,9 +503,9 @@ export function AiWorkoutGeneratorModal({
     return (
       <div className="space-y-6">
         <div className="space-y-2">
-          <Label className="text-xs font-semibold text-foreground/80">
+          <span className="text-xs font-semibold text-foreground/80">
             Основен тренировъчен фокус
-          </Label>
+          </span>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {TARGET_GOALS.map((g) => {
               const isSelected = targetGoal === g.value;
@@ -530,9 +530,9 @@ export function AiWorkoutGeneratorModal({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="space-y-1.5">
-            <Label className="text-xs font-semibold text-foreground/80">
+            <span className="text-xs font-semibold text-foreground/80">
               Начална дата на цикъла
-            </Label>
+            </span>
             <Input
               type="date"
               value={startDate}
@@ -542,9 +542,9 @@ export function AiWorkoutGeneratorModal({
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-xs font-semibold text-foreground/80">
+            <span className="text-xs font-semibold text-foreground/80">
               Продължителност
-            </Label>
+            </span>
             <Select
               value={String(cycleDurationDays)}
               onValueChange={(val) => setCycleDurationDays(Number(val))}
@@ -562,9 +562,9 @@ export function AiWorkoutGeneratorModal({
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-xs font-semibold text-foreground/80">
+            <span className="text-xs font-semibold text-foreground/80">
               Сесии на седмица
-            </Label>
+            </span>
             <Select
               value={String(sessionsPerWeek)}
               onValueChange={(val) => setSessionsPerWeek(Number(val))}
@@ -609,9 +609,9 @@ export function AiWorkoutGeneratorModal({
         </div>
 
         <div className="space-y-1.5">
-          <Label className="text-xs font-semibold text-foreground/80">
+          <span className="text-xs font-semibold text-foreground/80">
             Специфични бележки от треньора (опционално)
-          </Label>
+          </span>
           <Textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}

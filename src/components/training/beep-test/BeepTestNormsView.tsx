@@ -5,7 +5,6 @@ import React, { useState } from "react";
 
 import { BentoCard } from "@/components/ui/bento-card";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   calculateVO2Max,
   evaluateBadmintonScore,
@@ -238,7 +237,7 @@ export function BeepTestNormsView() {
             <div className="mt-4 space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Ниво (Level)</Label>
+                  <span className="text-xs">Ниво (Level)</span>
                   <Input
                     type="number"
                     min={1}
@@ -248,7 +247,7 @@ export function BeepTestNormsView() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Совалка (Shuttle)</Label>
+                  <span className="text-xs">Совалка (Shuttle)</span>
                   <Input
                     type="number"
                     min={1}
@@ -263,7 +262,7 @@ export function BeepTestNormsView() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Възрастова група</Label>
+                  <span className="text-xs">Възрастова група</span>
                   <select
                     className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs focus-visible:outline-hidden dark:bg-zinc-900 dark:text-zinc-100"
                     value={calcAgeGroup}
@@ -279,7 +278,7 @@ export function BeepTestNormsView() {
                   </select>
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Пол</Label>
+                  <span className="text-xs">Пол</span>
                   <select
                     className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs focus-visible:outline-hidden dark:bg-zinc-900 dark:text-zinc-100"
                     value={calcGender}

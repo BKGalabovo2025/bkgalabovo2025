@@ -1626,7 +1626,9 @@ export function CampItineraryClient({
               {formType === "training" && (
                 <div className="grid gap-2 border-t pt-4">
                   <div className="flex items-center justify-between">
-                    <Label>Бързи упражнения (опционално)</Label>
+                    <Label htmlFor="camp-quick-exercise-search">
+                      Бързи упражнения (опционално)
+                    </Label>
                     <span className="text-[10px] text-zinc-500">
                       {formExercises.length} избрани
                     </span>
@@ -1638,6 +1640,7 @@ export function CampItineraryClient({
                       className="absolute top-1/2 left-2.5 -translate-y-1/2 text-zinc-400"
                     />
                     <Input
+                      id="camp-quick-exercise-search"
                       placeholder="Търси упражнение..."
                       value={exerciseSearch}
                       onChange={(e) => setExerciseSearch(e.target.value)}
@@ -1719,7 +1722,7 @@ export function CampItineraryClient({
 
                   <div className="mt-2 grid gap-2 border-t pt-4 dark:border-zinc-800">
                     <div className="flex items-center justify-between">
-                      <Label>Управление на групи (опционално)</Label>
+                      <span>Управление на групи (опционално)</span>
                       <span className="text-[10px] text-zinc-500">
                         {formGroups.length} групи
                       </span>
