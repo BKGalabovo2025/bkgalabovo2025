@@ -86,10 +86,13 @@ export function BackupTab() {
     setSyncing(true);
     try {
       const token = await user?.getIdToken();
-      const res = await fetch("/api/cron/sync-backup?full=true", {
-        method: "POST",
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-      });
+      const res = await fetch(
+        "/api/cron/sync-backup?full=true&restoreMissing=true",
+        {
+          method: "POST",
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+        }
+      );
 
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
