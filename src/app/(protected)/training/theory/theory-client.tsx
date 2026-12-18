@@ -791,7 +791,7 @@ export default function TheoryClient({
           {filteredSentResults.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-zinc-200 py-20 text-center dark:border-zinc-800">
               <Send className="mx-auto mb-4 size-10 text-zinc-300 dark:text-zinc-700" />
-              <h3 className="font-bold text-zinc-700 dark:text-zinc-200">
+              <h3 className="font-bold text-foreground/85">
                 Няма изпратени тестове
               </h3>
               <p className="text-sm text-zinc-400">
@@ -879,7 +879,7 @@ export default function TheoryClient({
           {filteredPendingResults.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-zinc-200 py-20 text-center dark:border-zinc-800">
               <Check className="mx-auto mb-4 size-10 text-green-400" />
-              <h3 className="font-bold text-zinc-700 dark:text-zinc-200">
+              <h3 className="font-bold text-foreground/85">
                 Всичко е проверено!
               </h3>
               <p className="text-sm text-zinc-400">
@@ -1130,9 +1130,7 @@ export default function TheoryClient({
           {filteredReviewedResults.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-zinc-200 py-20 text-center dark:border-zinc-800">
               <History className="mx-auto mb-4 size-10 text-zinc-300 dark:text-zinc-700" />
-              <h3 className="font-bold text-zinc-700 dark:text-zinc-200">
-                Няма история
-              </h3>
+              <h3 className="font-bold text-foreground/85">Няма история</h3>
               <p className="text-sm text-zinc-400">
                 Все още нямате проверени тестове.
               </p>

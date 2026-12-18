@@ -207,7 +207,7 @@ export function RecoveryReservationsHistory() {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="size-8 text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+                          className="size-8 text-zinc-400 hover:text-foreground"
                           disabled={isProcessing === res.id}
                         >
                           {isProcessing === res.id ? (
@@ -309,7 +309,7 @@ export function RecoveryReservationsHistory() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="size-8 text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+                        className="size-8 text-zinc-400 hover:text-foreground"
                         disabled={isProcessing === res.id}
                       >
                         {isProcessing === res.id ? (

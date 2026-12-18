@@ -553,7 +553,7 @@ export function MemberTripsTabView() {
                   }}
                   className={`rounded-xl text-xs font-bold ${
                     signedTrip
-                      ? "border-zinc-300 dark:border-zinc-700"
+                      ? "border-border"
                       : "bg-blue-600 text-white hover:bg-blue-700"
                   }`}
                 >

@@ -371,7 +371,7 @@ const RtfViewer: React.FC<{
       <div className="shrink-0 flex items-center justify-between border-b border-zinc-200 bg-white/90 px-4 py-2.5 backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/90">
         <div className="flex items-center gap-2">
           <FileCode className="size-4 text-blue-600" />
-          <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-200">
+          <span className="text-xs font-semibold text-foreground/85">
             Официален съдийски протокол от срещите (RTF)
           </span>
         </div>
@@ -591,7 +591,7 @@ const DocxViewer: React.FC<{
       <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 bg-white/95 px-4 py-2.5 backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/95">
         <div className="flex items-center gap-2">
           <FileCode className="size-4 text-blue-600" />
-          <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-200">
+          <span className="text-xs font-semibold text-foreground/85">
             {name || "Word Документ (.docx)"}
           </span>
         </div>

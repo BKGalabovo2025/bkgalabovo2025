@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   FileCheck2,
@@ -11,6 +11,7 @@ import {
 import React, { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 
+import { ReportingFlowStrip } from "@/components/shared/ReportingFlowStrip";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -167,6 +168,8 @@ export function MmsWorkspaceClient() {
           </Button>
         </div>
       </div>
+
+      <ReportingFlowStrip current="mms" />
 
       {isLoading || !project || !passport || !liveContext ? (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-border/80 bg-white py-20 dark:bg-muted-950">

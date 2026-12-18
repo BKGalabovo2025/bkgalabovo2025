@@ -132,7 +132,7 @@ export const EventAttachmentSection: React.FC<EventAttachmentSectionProps> = ({
                 "flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-all",
                 attachmentMode === "upload"
                   ? "bg-white text-zinc-950 shadow-xs dark:bg-zinc-800 dark:text-white"
-                  : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200"
+                  : "text-zinc-500 hover:text-foreground"
               )}
             >
               Качи файл от устройството
@@ -144,7 +144,7 @@ export const EventAttachmentSection: React.FC<EventAttachmentSectionProps> = ({
                 "flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-all",
                 attachmentMode === "link"
                   ? "bg-white text-zinc-950 shadow-xs dark:bg-zinc-800 dark:text-white"
-                  : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200"
+                  : "text-zinc-500 hover:text-foreground"
               )}
             >
               Постави външен линк

@@ -304,7 +304,7 @@ export function MarketingTemplatesTab({
                   variant="ghost"
                   size="sm"
                   onClick={() => handleOpenEdit(tmpl)}
-                  className="size-7.5 rounded-lg p-0 text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
+                  className="size-7.5 rounded-lg p-0 text-zinc-500 hover:text-foreground"
                   title="Редактирай"
                 >
                   <PenLine className="size-3.5" />

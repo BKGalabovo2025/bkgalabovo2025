@@ -226,12 +226,16 @@ async function syncCollection(
         const bData = backupDocs.get(id);
         const pTime = getDocTime(pData);
         const bTime = getDocTime(bData);
-        if (pTime > 0 && bTime > 0) {
-          if (pTime > bTime) {
-            toWriteToBackup.push({ id, data: pData });
-          } else if (bTime > pTime) {
-            toWriteToPrimary.push({ id, data: bData! });
-          }
+        if (pTime > bTime) {
+          toWriteToBackup.push({ id, data: pData });
+        } else if (bTime > pTime) {
+          toWriteToPrimary.push({ id, data: bData! });
+        } else if (
+          pTime === 0 &&
+          bTime === 0 &&
+          JSON.stringify(pData) !== JSON.stringify(bData)
+        ) {
+          toWriteToBackup.push({ id, data: pData });
         }
       }
     }
@@ -266,6 +270,19 @@ async function syncCollection(
       if (count > 0) {
         await batch.commit();
       }
+      if (collectionName.endsWith("/uploaded_files")) {
+        for (const item of toWriteToBackup) {
+          if (Number(item.data?.chunksCount || 0) > 0) {
+            await syncCollection(
+              primaryDb,
+              backupDb,
+              `${collectionName}/${item.id}/chunks`,
+              isFullSync,
+              restoreMissing
+            );
+          }
+        }
+      }
     }
 
     // 4. Batch commit to primary
@@ -288,9 +305,57 @@ async function syncCollection(
       if (count > 0) {
         await batch.commit();
       }
+      if (collectionName.endsWith("/uploaded_files")) {
+        for (const item of toWriteToPrimary) {
+          if (Number(item.data?.chunksCount || 0) > 0) {
+            await syncCollection(
+              primaryDb,
+              backupDb,
+              `${collectionName}/${item.id}/chunks`,
+              isFullSync,
+              restoreMissing
+            );
+          }
+        }
+      }
     }
 
     const total = toWriteToBackup.length + toWriteToPrimary.length;
+
+    // Ensure chunks subcollections are also synced for existing uploaded_files docs during full sync
+    if (isFullSync && collectionName.endsWith("/uploaded_files")) {
+      const checkedIds = new Set<string>([
+        ...toWriteToBackup.map((i) => i.id),
+        ...toWriteToPrimary.map((i) => i.id),
+      ]);
+      for (const [id, data] of primaryDocs.entries()) {
+        if (!checkedIds.has(id) && Number(data?.chunksCount || 0) > 0) {
+          await syncCollection(
+            primaryDb,
+            backupDb,
+            `${collectionName}/${id}/chunks`,
+            isFullSync,
+            restoreMissing
+          );
+        }
+      }
+      for (const [id, data] of backupDocs.entries()) {
+        if (
+          !checkedIds.has(id) &&
+          !primaryDocs.has(id) &&
+          Number(data?.chunksCount || 0) > 0
+        ) {
+          await syncCollection(
+            primaryDb,
+            backupDb,
+            `${collectionName}/${id}/chunks`,
+            isFullSync,
+            restoreMissing
+          );
+        }
+      }
+    }
+
     return {
       syncedToBackup: toWriteToBackup.length,
       syncedToPrimary: toWriteToPrimary.length,
@@ -461,6 +526,63 @@ export async function GET(request: Request) {
       col,
       result.synced
     );
+  }
+
+  // Синхронизиране на всички подколекции под sites/{siteId}/* (ММС, класирания, субсидии, фактури, качени файлове)
+  if (!quotaHit) {
+    try {
+      const [pSiteDocs, bSiteDocs] = await Promise.all([
+        primaryDb
+          .collection("sites")
+          .listDocuments()
+          .catch(() => []),
+        backupDb
+          .collection("sites")
+          .listDocuments()
+          .catch(() => []),
+      ]);
+      const siteIds = new Set<string>(["bkgalabovo", "recoveryzone"]);
+      pSiteDocs.forEach((d) => siteIds.add(d.id));
+      bSiteDocs.forEach((d) => siteIds.add(d.id));
+
+      for (const siteId of siteIds) {
+        if (quotaHit) break;
+        const [pSubCols, bSubCols] = await Promise.all([
+          primaryDb
+            .collection("sites")
+            .doc(siteId)
+            .listCollections()
+            .catch(() => []),
+          backupDb
+            .collection("sites")
+            .doc(siteId)
+            .listCollections()
+            .catch(() => []),
+        ]);
+        const subColNames = new Set<string>();
+        pSubCols.forEach((c) => subColNames.add(c.id));
+        bSubCols.forEach((c) => subColNames.add(c.id));
+
+        for (const subCol of subColNames) {
+          const subPath = `sites/${siteId}/${subCol}`;
+          const subRes = await syncCollection(
+            primaryDb,
+            backupDb,
+            subPath,
+            isFullSync,
+            restoreMissing
+          );
+          results[subPath] = subRes;
+          if (subRes.skipped && subRes.error === "RESOURCE_EXHAUSTED") {
+            quotaHit = true;
+            break;
+          }
+          totalSynced += subRes.synced;
+        }
+      }
+    } catch (err) {
+      console.warn("[sync-backup] ⚠️ Subcollection sync warning:", err);
+    }
   }
 
   // Записваме лог за синхронизацията в резервната база

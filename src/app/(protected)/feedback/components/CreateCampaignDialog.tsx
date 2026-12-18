@@ -242,7 +242,7 @@ export function CreateCampaignDialog({
             <div className="custom-scrollbar flex-1 overflow-y-auto overscroll-contain p-3.5 sm:p-4.5 space-y-3 min-h-0">
               {/* Choose Event from calendar */}
               <div className="space-y-1.5">
-                <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-200">
+                <Label className="text-xs font-bold text-foreground/85">
                   {isRecovery
                     ? "Свържи с конкретно събитие или кампания (по избор)"
                     : "Свържи със събитие от клубния график (по избор)"}
@@ -281,7 +281,7 @@ export function CreateCampaignDialog({
               {/* Event Type & Template */}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-200">
+                  <Label className="text-xs font-bold text-foreground/85">
                     Тип на събитието
                   </Label>
                   <Select
@@ -322,7 +322,7 @@ export function CreateCampaignDialog({
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-200">
+                  <Label className="text-xs font-bold text-foreground/85">
                     Шаблон с въпроси
                   </Label>
                   <Select
@@ -345,7 +345,7 @@ export function CreateCampaignDialog({
 
               {/* Campaign Title */}
               <div className="space-y-1.5">
-                <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-200">
+                <Label className="text-xs font-bold text-foreground/85">
                   {isRecovery
                     ? "Заглавие на анкетата (видимо за клиентите) *"
                     : "Заглавие на анкетата (видимо за родителите) *"}
@@ -364,7 +364,7 @@ export function CreateCampaignDialog({
 
               {/* Description */}
               <div className="space-y-1.5">
-                <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-200">
+                <Label className="text-xs font-bold text-foreground/85">
                   {isRecovery
                     ? "Кратко описание / обръщение към клиентите"
                     : "Кратко описание / обръщение към родителите"}
@@ -384,7 +384,7 @@ export function CreateCampaignDialog({
 
               {/* Target Audience */}
               <div className="space-y-1.5">
-                <Label className="text-xs font-bold text-zinc-700 dark:text-zinc-200">
+                <Label className="text-xs font-bold text-foreground/85">
                   Целева аудитория
                 </Label>
                 <Select

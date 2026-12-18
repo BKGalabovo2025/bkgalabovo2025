@@ -179,7 +179,7 @@ const DocumentRow = ({
         {onUploadFile && (
           <Button
             variant="outline"
-            className="h-10 flex-1 rounded-lg border-zinc-200 dark:border-zinc-700 bg-zinc-50/60 dark:bg-zinc-900/60 px-3 text-[9px] font-semibold tracking-wider text-foreground/80 uppercase transition-all hover:bg-muted hover:text-zinc-900 dark:hover:text-zinc-100 sm:h-11 sm:rounded-xl sm:px-4 sm:text-[10px] lg:flex-none"
+            className="h-10 flex-1 rounded-lg border-zinc-200 dark:border-zinc-700 bg-zinc-50/60 dark:bg-zinc-900/60 px-3 text-[9px] font-semibold tracking-wider text-foreground/80 uppercase transition-all hover:bg-muted hover:text-foreground sm:h-11 sm:rounded-xl sm:px-4 sm:text-[10px] lg:flex-none"
             onClick={onUploadFile}
             title="Прикачи скан или снимка на документ"
           >
@@ -1136,14 +1136,14 @@ export const MemberDocumentsTab = ({
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/documents/templates"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-card px-3 py-1.5 text-xs font-semibold text-zinc-700 dark:text-zinc-200 transition-colors hover:bg-muted"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-card px-3 py-1.5 text-xs font-semibold text-foreground/85 transition-colors hover:bg-muted"
           >
             <FileText className="size-3.5" />
             Шаблони
           </Link>
           <Link
             href="/documents/signed"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-card px-3 py-1.5 text-xs font-semibold text-zinc-700 dark:text-zinc-200 transition-colors hover:bg-muted"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-card px-3 py-1.5 text-xs font-semibold text-foreground/85 transition-colors hover:bg-muted"
           >
             <ScrollText className="size-3.5" />
             Подписани

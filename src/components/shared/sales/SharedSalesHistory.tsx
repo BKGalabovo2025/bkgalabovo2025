@@ -208,7 +208,7 @@ export function SharedSalesHistory({
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="size-8 text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+                          className="size-8 text-zinc-400 hover:text-foreground"
                           disabled={isDeleting === sale.id}
                           aria-label="Опции за продажбата"
                         >
@@ -301,7 +301,7 @@ export function SharedSalesHistory({
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="size-8 text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+                      className="size-8 text-zinc-400 hover:text-foreground"
                       disabled={isDeleting === sale.id}
                       aria-label="Опции за продажбата"
                     >

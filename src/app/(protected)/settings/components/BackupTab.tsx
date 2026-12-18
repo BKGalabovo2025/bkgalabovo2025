@@ -86,10 +86,13 @@ export function BackupTab() {
     setSyncing(true);
     try {
       const token = await user?.getIdToken();
-      const res = await fetch("/api/cron/sync-backup?full=true", {
-        method: "POST",
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-      });
+      const res = await fetch(
+        "/api/cron/sync-backup?full=true&restoreMissing=true",
+        {
+          method: "POST",
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+        }
+      );
 
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
@@ -461,7 +464,7 @@ export function BackupTab() {
             size="sm"
             onClick={fetchBackups}
             disabled={loading}
-            className="h-9 px-3 text-xs text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
+            className="h-9 px-3 text-xs text-zinc-500 hover:text-foreground"
           >
             <RefreshCw
               className={`mr-2 size-3.5 ${loading ? "animate-spin" : ""}`}

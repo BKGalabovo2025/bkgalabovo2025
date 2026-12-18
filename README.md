@@ -18,6 +18,7 @@
 5. **Турнирен и състезателен мениджмънт:** Автоматично генериране на турнирни схеми (Round Robin / директна елиминация) и динамична ранглиста на клуба.
 6. **Родителски портал и Публични услуги:** Заявки за документи и служебни бележки, QR верификация на сертификати и ваучери (`/cert/[id]`), спортен календар за родители.
 7. **Интерактивни тренировъчни инструменти:** Shadow Trainer с визуализация на корт и звукова сигнализация, Beep Test (протокол за кардио издръжливост) и годишни планове.
+8. **ММС (Програма за развитие на спортните клубове):** Динамично кандидатстване и отчитане по годишни бланки (Приложение 1–4), Паспорт на клуба, AI анализ на изискванията и експорт в Word/Excel (`/mms`), както и вграден Помощен център (`/help`).
 
 ---
 
@@ -26,14 +27,14 @@
 Проектът е изграден по най-високите съвременни стандарти за уеб архитектура и бързина:
 
 - **Среда за изпълнение:** Node.js `24.x` LTS.
-- **Frontend Framework:** [Next.js 16.4.6](https://nextjs.org/) (App Router, Turbopack, Server Actions, React Server Components).
+- **Frontend Framework:** [Next.js 16.5.1](https://nextjs.org/) (App Router, Turbopack, Server Actions, React Server Components).
 - **Библиотека за интерфейс:** [React 19.3.0](https://react.dev/) + [Framer Motion 12.43](https://motion.dev/).
 - **Стилизиране & Дизайн система:** [Tailwind CSS 4.3.3](https://tailwindcss.com/) + Shadcn/ui (Radix UI примитиви) с пълна поддръжка на тъмна тема (`next-themes`).
 - **Backend & База данни:** [Firebase 12.19](https://firebase.google.com/) (Cloud Firestore, Authentication, Cloud Storage) и [Firebase Admin SDK 13.10](https://firebase.google.com/docs/admin/setup).
 - **Хостинг и CI/CD:** [Vercel](https://vercel.com/) (Edge Network, Serverless Functions) с автоматизирани GitHub Actions работни потоци за качество и деплой.
 - **Интелигентно разпознаване & Експорт:** OCR сканиране чрез `tesseract.js 7.0`, PDF генерация чрез `jspdf 4.2` и `pdf-lib 1.17`, електронни таблици чрез `exceljs 4.4` и графичен подпис чрез собствен HTML5 `<canvas>` компонент (`SignatureCanvas`).
 - **Контрол на качеството (QA):**
-  - **Vitest 4.1.11:** 105+ тестови файла с 729+ преминаващи модулни и интеграционни теста.
+  - **Vitest 4.1.12:** 116+ тестови файла с 790+ преминаващи модулни и интеграционни теста.
   - **Playwright 1.63:** End-to-End и визуални регресионни тестове.
   - **Lighthouse CI:** Автоматизирани одити за Performance, Accessibility, Best Practices и SEO.
   - **Линтинг и сигурност:** ESLint 10, Stylelint 17, TypeScript 6.0 (строг типчекинг), Knip, Madge, Dependency Cruiser.
@@ -46,7 +47,8 @@
 - `POST / GET / DELETE /api/upload` — Качване/сваляне/изтриване на файлове (Cloud Storage signed URLs + chunked Firestore fallback).
 - `POST / GET / PATCH / DELETE /api/inquiries` — Публични запитвания (rate-limited + Zod) и админ управление по `siteId`.
 - `POST /api/send-email` & `POST /api/marketing/send-email` — Системни и масови имейли (до 200 получатели).
-- `POST /api/ai/generate-workout`, `POST /api/quiz/ai-eval`, `POST /api/quiz/ai-feedback` — Gemini AI генерация и оценка на тренировки/тестове.
+- `POST /api/ai/generate-workout`, `POST /api/ai/parse-invoice`, `POST /api/ai/extract-standings`, `POST /api/ai/verify-trip-protocols`, `POST /api/ai/mms/*`, `POST /api/quiz/ai-eval`, `POST /api/quiz/ai-feedback` — Gemini AI услуги (генерация на тренировки, разчитане на фактури и протоколи, ММС анализ и оценка на тестове) през споделения клиент `src/lib/gemini-mms.ts`.
+- `GET /api/health` — Проверка на състоянието на приложението и връзката с Firestore.
 - `POST /api/parents/session-report` — Отчет за активност в Родителския портал.
 - `GET /api/admin/backup/download` — Изтегляне на криптирани/резервни JSON архиви по `siteId`.
 - `GET /api/cron/*` — `backup`, `sync-backup`, `check-statuses`, `reminders`, `cleanup-uploads` (защитени с `CRON_SECRET`).
@@ -116,6 +118,7 @@ NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=bkgalabovo2025.firebasestorage.app
 NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
 NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
 FIREBASE_SERVICE_ACCOUNT_JSON={"type":"service_account",...}
+GEMINI_API_KEY=your_gemini_api_key
 EMAIL_USER=your_email@gmail.com
 EMAIL_PASS=your_app_password
 ```
@@ -161,5 +164,5 @@ npm run deploy:indexes
 
 ---
 
-_Последна актуализация: 09.11.2026 г._  
+_Последна актуализация: 17.12.2026 г._  
 _Бадминтон клуб „Гълъбово“ & Recovery Zone by ZM © 2026_

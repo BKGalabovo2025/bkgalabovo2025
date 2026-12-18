@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import {
   Award,
   BarChart,
@@ -10,6 +10,7 @@ import {
   FileSignature,
   FileText,
   HeartHandshake,
+  HelpCircle,
   Home,
   Landmark,
   ListTree,
@@ -161,8 +162,8 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
               </SidebarMenuButton>
             </SidebarMenuItem>
 
-            <li className="mt-2 px-4 py-2 text-[10px] font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
-              Управление и Бизнес Център
+            <li className="mt-2 px-4 py-2 text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
+              Хора и Комуникация
             </li>
 
             <SidebarMenuItem>
@@ -230,7 +231,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
 
                 {/* Live Parent Activity Widget inside expanded sidebar */}
                 {open && parents.length > 0 && (
-                  <div className="mx-2 mt-1 mb-2 rounded-xl border border-zinc-200/70 bg-zinc-50/70 p-2.5 text-xs dark:border-zinc-800/80 dark:bg-zinc-900/50">
+                  <div className="mx-2 mt-1 mb-2 rounded-xl border border-border/70 bg-muted/50 p-2.5 text-xs">
                     <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
                       <span className="flex items-center gap-1">
                         <Users size={11} />
@@ -251,7 +252,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
                         return (
                           <div
                             key={p.id}
-                            className="flex items-start justify-between gap-1.5 rounded-lg bg-white/80 p-1.5 dark:bg-zinc-800/60 shadow-2xs"
+                            className="flex items-start justify-between gap-1.5 rounded-lg bg-background/80 p-1.5 shadow-2xs"
                           >
                             <div className="min-w-0 flex-1">
                               <div className="flex items-center gap-1.5">
@@ -259,7 +260,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
                                   className={`size-2 shrink-0 rounded-full ${
                                     online
                                       ? "bg-emerald-500 ring-2 ring-emerald-300 dark:ring-emerald-900 animate-pulse"
-                                      : "bg-zinc-300 dark:bg-zinc-600"
+                                      : "bg-muted-foreground/40"
                                   }`}
                                   title={
                                     online ? "На линия в момента" : "Офлайн"
@@ -289,24 +290,6 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
             <SidebarMenuItem>
               <SidebarMenuButton
                 asChild
-                isActive={pathname.startsWith("/documents")}
-                className="h-11 rounded-xl border-none px-3 transition-all hover:bg-primary/5 hover:text-primary dark:hover:bg-primary/10"
-              >
-                <Link
-                  prefetch={false}
-                  href="/documents"
-                  className="flex w-full items-center gap-3"
-                  onClick={() => isMobile && setOpen(false)}
-                >
-                  <FileText size={18} strokeWidth={1.5} />
-                  <span className="text-[14px]">Документи & Бланки</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
                 isActive={
                   pathname.startsWith("/inquiries") ||
                   pathname.startsWith("/marketing") ||
@@ -317,35 +300,19 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
                 <Link
                   prefetch={false}
                   href="/inquiries"
+                  title="Запитвания, Маркетинг кампании и Отзиви"
                   className="flex w-full items-center gap-3"
                   onClick={() => isMobile && setOpen(false)}
                 >
                   <MessageSquareHeart size={18} strokeWidth={1.5} />
-                  <span className="text-[14px]">Комуникация & CRM</span>
+                  <span className="text-[14px]">Комуникация и Кампании</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
 
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                isActive={
-                  pathname.startsWith("/certificates") ||
-                  pathname.startsWith("/partners")
-                }
-                className="h-11 rounded-xl border-none px-3 transition-all hover:bg-primary/5 hover:text-primary dark:hover:bg-primary/10"
-              >
-                <Link
-                  prefetch={false}
-                  href="/certificates"
-                  className="flex w-full items-center gap-3"
-                  onClick={() => isMobile && setOpen(false)}
-                >
-                  <Award size={18} strokeWidth={1.5} />
-                  <span className="text-[14px]">Сертификати & Партньори</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
+            <li className="mt-4 px-4 py-2 text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
+              График, Зала и Каталози
+            </li>
 
             <SidebarMenuItem>
               <SidebarMenuButton
@@ -375,7 +342,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
                     <Calendar size={18} strokeWidth={1.5} />
                   )}
                   <span className="text-[14px]">
-                    {!isRecoveryZone ? "График" : "Резервации & Релакс"}
+                    {!isRecoveryZone ? "График" : "Резервации и Релакс"}
                   </span>
                 </Link>
               </SidebarMenuButton>
@@ -438,6 +405,28 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
                 </SidebarMenuButton>
               </SidebarMenuItem>
             )}
+
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname.startsWith("/documents")}
+                className="h-11 rounded-xl border-none px-3 transition-all hover:bg-primary/5 hover:text-primary dark:hover:bg-primary/10"
+              >
+                <Link
+                  prefetch={false}
+                  href="/documents"
+                  className="flex w-full items-center gap-3"
+                  onClick={() => isMobile && setOpen(false)}
+                >
+                  <FileText size={18} strokeWidth={1.5} />
+                  <span className="text-[14px]">Документи и Бланки</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+
+            <li className="mt-4 px-4 py-2 text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
+              Финанси, Отчети и ММС
+            </li>
 
             <SidebarMenuItem>
               <SidebarMenuButton
@@ -513,6 +502,32 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
               </SidebarMenuButton>
             </SidebarMenuItem>
 
+            <li className="mt-4 px-4 py-2 text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
+              Партньори и Система
+            </li>
+
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                asChild
+                isActive={
+                  pathname.startsWith("/certificates") ||
+                  pathname.startsWith("/partners")
+                }
+                className="h-11 rounded-xl border-none px-3 transition-all hover:bg-primary/5 hover:text-primary dark:hover:bg-primary/10"
+              >
+                <Link
+                  prefetch={false}
+                  href="/certificates"
+                  title="Сертификати, ваучери и спонсори"
+                  className="flex w-full items-center gap-3"
+                  onClick={() => isMobile && setOpen(false)}
+                >
+                  <Award size={18} strokeWidth={1.5} />
+                  <span className="text-[14px]">Сертификати и Партньори</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+
             <SidebarMenuItem>
               <SidebarMenuButton
                 asChild
@@ -533,7 +548,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
 
             {!isRecoveryZone && (
               <>
-                <li className="mt-4 px-4 py-2 text-[10px] font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                <li className="mt-4 px-4 py-2 text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
                   Тренировъчен процес
                 </li>
 
@@ -550,6 +565,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
                     <Link
                       prefetch={false}
                       href="/training/planner"
+                      title="Седмичен планер, годишни планове и библиотека упражнения"
                       className="flex w-full items-center gap-3"
                       onClick={() => isMobile && setOpen(false)}
                     >
@@ -588,11 +604,14 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
                     <Link
                       prefetch={false}
                       href="/training/shadow"
+                      title="Сенчести тренировки и таймер на корта"
                       className="flex w-full items-center gap-3"
                       onClick={() => isMobile && setOpen(false)}
                     >
                       <Zap size={18} strokeWidth={1.5} />
-                      <span className="text-[14px]">Shadow Training</span>
+                      <span className="text-[14px]">
+                        Сенчести тренировки (Shadow)
+                      </span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -610,6 +629,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
                     <Link
                       prefetch={false}
                       href="/training/assessments"
+                      title="Оценяване на умения, Бийп тест и Теоретични тестове"
                       className="flex w-full items-center gap-3"
                       onClick={() => isMobile && setOpen(false)}
                     >
@@ -631,11 +651,12 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
                     <Link
                       prefetch={false}
                       href="/tournaments"
+                      title="Турнири, схеми и клубна ранглиста"
                       className="flex w-full items-center gap-3"
                       onClick={() => isMobile && setOpen(false)}
                     >
                       <Trophy size={18} strokeWidth={1.5} />
-                      <span className="text-[14px]">Турнири & Ранглиста</span>
+                      <span className="text-[14px]">Турнири и Ранглиста</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -648,11 +669,28 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
         <SidebarMenu className="gap-2">
           <SidebarMenuItem>
             <SidebarMenuButton
+              asChild
+              isActive={pathname.startsWith("/help")}
+              className="h-11 rounded-xl border-none px-3 text-muted-foreground transition-all hover:bg-muted hover:text-foreground"
+            >
+              <Link
+                prefetch={false}
+                href="/help"
+                className="flex w-full items-center gap-3"
+                onClick={() => isMobile && setOpen(false)}
+              >
+                <HelpCircle size={18} strokeWidth={1.5} />
+                <span className="text-[14px]">Ръководство и Помощ</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton
               type="button"
               onClick={() =>
                 setTheme(resolvedTheme === "dark" ? "light" : "dark")
               }
-              className="h-11 cursor-pointer rounded-xl border-none px-3 text-zinc-600 transition-all hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
+              className="h-11 cursor-pointer rounded-xl border-none px-3 text-muted-foreground transition-all hover:bg-muted hover:text-foreground"
             >
               {mounted && resolvedTheme === "dark" ? (
                 <Sun size={18} strokeWidth={1.5} className="text-amber-400" />
@@ -670,7 +708,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
             <SidebarMenuButton
               type="button"
               onClick={logout}
-              className="h-11 cursor-pointer rounded-xl border-none px-3 text-zinc-500 transition-all hover:bg-red-50 hover:text-red-500 dark:text-zinc-400 dark:hover:bg-red-900/10"
+              className="h-11 cursor-pointer rounded-xl border-none px-3 text-muted-foreground transition-all hover:bg-destructive/10 hover:text-destructive"
             >
               <LogOut size={18} strokeWidth={1.5} />{" "}
               <span className="text-[14px]">Изход</span>
