@@ -40,6 +40,7 @@ vi.mock("nodemailer", () => ({
 vi.mock("@/lib/auth-utils", () => ({
   ensureAdmin: vi.fn(),
   ensureAdminFromSession: mockEnsureAdminFromSession,
+  ensureAdminWithSite: mockEnsureAdminFromSession,
   getAuthUserFromSessionCookie: mockGetAuthUserFromSessionCookie,
 }));
 

@@ -7,7 +7,7 @@ import { z } from "zod";
 
 import { parseActionInput, siteIdSchema } from "@/lib/actions/zod-helpers";
 import { logAuditEvent } from "@/lib/audit-logger";
-import { ensureAdminWithSite } from "@/lib/auth-utils";
+import { ensureAdminFromSession, ensureAdminWithSite } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { serverCache } from "@/lib/server-cache";
 import { GeneralService, GeneralServiceEvent, Sale } from "@/types";
@@ -164,6 +164,7 @@ export async function updateGeneralServiceAction(
   data: Partial<GeneralService>
 ) {
   try {
+    await ensureAdminFromSession();
     const adminDb = getAdminDb();
     const now = new Date().toISOString();
 
@@ -228,6 +229,7 @@ export async function updateGeneralServiceAction(
 
 export async function deleteGeneralServiceAction(id: string) {
   try {
+    await ensureAdminFromSession();
     const adminDb = getAdminDb();
     const now = new Date().toISOString();
 
