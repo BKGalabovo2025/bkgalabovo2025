@@ -226,12 +226,16 @@ async function syncCollection(
         const bData = backupDocs.get(id);
         const pTime = getDocTime(pData);
         const bTime = getDocTime(bData);
-        if (pTime > 0 && bTime > 0) {
-          if (pTime > bTime) {
-            toWriteToBackup.push({ id, data: pData });
-          } else if (bTime > pTime) {
-            toWriteToPrimary.push({ id, data: bData! });
-          }
+        if (pTime > bTime) {
+          toWriteToBackup.push({ id, data: pData });
+        } else if (bTime > pTime) {
+          toWriteToPrimary.push({ id, data: bData! });
+        } else if (
+          pTime === 0 &&
+          bTime === 0 &&
+          JSON.stringify(pData) !== JSON.stringify(bData)
+        ) {
+          toWriteToBackup.push({ id, data: pData });
         }
       }
     }
@@ -317,6 +321,41 @@ async function syncCollection(
     }
 
     const total = toWriteToBackup.length + toWriteToPrimary.length;
+
+    // Ensure chunks subcollections are also synced for existing uploaded_files docs during full sync
+    if (isFullSync && collectionName.endsWith("/uploaded_files")) {
+      const checkedIds = new Set<string>([
+        ...toWriteToBackup.map((i) => i.id),
+        ...toWriteToPrimary.map((i) => i.id),
+      ]);
+      for (const [id, data] of primaryDocs.entries()) {
+        if (!checkedIds.has(id) && Number(data?.chunksCount || 0) > 0) {
+          await syncCollection(
+            primaryDb,
+            backupDb,
+            `${collectionName}/${id}/chunks`,
+            isFullSync,
+            restoreMissing
+          );
+        }
+      }
+      for (const [id, data] of backupDocs.entries()) {
+        if (
+          !checkedIds.has(id) &&
+          !primaryDocs.has(id) &&
+          Number(data?.chunksCount || 0) > 0
+        ) {
+          await syncCollection(
+            primaryDb,
+            backupDb,
+            `${collectionName}/${id}/chunks`,
+            isFullSync,
+            restoreMissing
+          );
+        }
+      }
+    }
+
     return {
       syncedToBackup: toWriteToBackup.length,
       syncedToPrimary: toWriteToPrimary.length,
