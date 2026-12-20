@@ -30,8 +30,12 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { formatPrice } from "@/lib/currency";
 import { exportToCSV } from "@/lib/export-utils";
-import { generateLiabilityReport } from "@/services/report-service";
+import {
+  generateDetailedLiabilityReport,
+  type LiabilityReportDetail,
+} from "@/services/report-service";
 import { Member } from "@/types";
 
 interface LiabilitiesReportProps {
@@ -40,11 +44,12 @@ interface LiabilitiesReportProps {
   initialMonth: number;
 }
 
-// Генерираме последните 5 години за падащото меню
 const years = Array.from({ length: 5 }, (_, i) =>
   (new Date().getFullYear() - i).toString()
 );
+
 const months = [
+  { value: "all", label: "Цялата година" },
   { value: "1", label: "Януари" },
   { value: "2", label: "Февруари" },
   { value: "3", label: "Март" },
@@ -59,42 +64,89 @@ const months = [
   { value: "12", label: "Декември" },
 ];
 
+const SHORT_MONTHS = [
+  "",
+  "Яну",
+  "Фев",
+  "Мар",
+  "Апр",
+  "Май",
+  "Юни",
+  "Юли",
+  "Авг",
+  "Сеп",
+  "Окт",
+  "Ное",
+  "Дек",
+];
+
+function toInitialDetails(
+  members: Member[],
+  initialMonth: number
+): LiabilityReportDetail[] {
+  return members.map((member) => ({
+    member,
+    unpaidMonths: [initialMonth],
+    paidMonthsCount: 0,
+    lastPaymentDate: null,
+    lastPaymentAmount: null,
+  }));
+}
+
 const LiabilitiesReport = ({
   initialUnpaidMembers,
   initialYear,
   initialMonth,
 }: LiabilitiesReportProps) => {
-  const [unpaidMembers, setUnpaidMembers] =
-    useState<Member[]>(initialUnpaidMembers);
+  const [rows, setRows] = useState<LiabilityReportDetail[]>(() =>
+    toInitialDetails(initialUnpaidMembers, initialMonth)
+  );
   const [isLoading, setIsLoading] = useState(false);
   const [hasSearched, setHasSearched] = useState(true);
 
   const [year, setYear] = useState(initialYear.toString());
   const [month, setMonth] = useState(initialMonth.toString());
 
+  const totalUnpaidMonths = rows.reduce(
+    (sum, r) => sum + r.unpaidMonths.length,
+    0
+  );
+
   const handleGenerateReport = async () => {
     setIsLoading(true);
     setHasSearched(true);
     try {
-      const reportData = await generateLiabilityReport(
+      const reportData = await generateDetailedLiabilityReport(
         parseInt(year, 10),
-        parseInt(month, 10)
+        month === "all" ? "all" : parseInt(month, 10)
       );
-      setUnpaidMembers(reportData);
+      setRows(reportData);
     } catch (error) {
       console.error("Failed to generate liability report:", error);
-      setUnpaidMembers([]);
+      setRows([]);
     } finally {
       setIsLoading(false);
     }
   };
 
   const handleExport = () => {
-    const dataToExport = unpaidMembers.map((member) => ({
-      Име: member.firstName,
-      Фамилия: member.lastName,
-      Имейл: member.email || "Н/А",
-      Телефон: member.phone || "Н/А",
+    const dataToExport = rows.map((row) => ({
+      Име: row.member.firstName,
+      Фамилия: row.member.lastName,
+      Неплатени_месеци_брой: row.unpaidMonths.length,
+      Неплатени_месеци: row.unpaidMonths
+        .map((m) => SHORT_MONTHS[m] || String(m))
+        .join(", "),
+      Платени_месеци_в_периода: row.paidMonthsCount,
+      Последно_плащане: row.lastPaymentDate
+        ? new Date(row.lastPaymentDate).toLocaleDateString("bg-BG", {
+            timeZone: "Europe/Sofia",
+          })
+        : "Няма",
+      Последна_сума:
+        row.lastPaymentAmount != null ? row.lastPaymentAmount.toFixed(2) : "—",
+      Имейл: row.member.email || "Н/А",
+      Телефон: row.member.phone || "Н/А",
     }));
     exportToCSV(dataToExport, `liability-report-${month}-${year}`);
   };
@@ -102,13 +154,13 @@ const LiabilitiesReport = ({
   return (
     <div className="space-y-6">
       {/* Filters Card */}
-      <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-3.5 sm:p-4.5 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+      <BentoCard className="rounded-2xl border border-border/80 bg-card p-3.5 sm:p-4.5 shadow-none">
         <div className="flex flex-col items-end gap-3 sm:gap-4 md:flex-row">
           <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
               <Label
                 htmlFor="liabilities-year"
-                className="ml-1 text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-zinc-400 uppercase"
+                className="ml-1 text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-muted-foreground uppercase"
               >
                 Година
               </Label>
@@ -116,11 +168,11 @@ const LiabilitiesReport = ({
                 <SelectTrigger
                   id="liabilities-year"
                   aria-label="Година"
-                  className="h-10 rounded-xl border-zinc-100 bg-zinc-50/50 shadow-none focus:ring-zinc-200 dark:border-zinc-800 dark:bg-zinc-900/50"
+                  className="h-10 rounded-xl border-border bg-muted/40 shadow-none"
                 >
                   <SelectValue placeholder="Избери година" />
                 </SelectTrigger>
-                <SelectContent className="rounded-xl border-zinc-100 shadow-2xl dark:border-zinc-800">
+                <SelectContent className="rounded-xl border-border shadow-2xl">
                   {years.map((y) => (
                     <SelectItem key={y} value={y}>
                       {y}
@@ -132,19 +184,19 @@ const LiabilitiesReport = ({
             <div className="space-y-1.5">
               <Label
                 htmlFor="liabilities-month"
-                className="ml-1 text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-zinc-400 uppercase"
+                className="ml-1 text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-muted-foreground uppercase"
               >
-                Месец
+                Месец / Период
               </Label>
               <Select value={month} onValueChange={setMonth}>
                 <SelectTrigger
                   id="liabilities-month"
-                  aria-label="Месец"
-                  className="h-10 rounded-xl border-zinc-100 bg-zinc-50/50 shadow-none focus:ring-zinc-200 dark:border-zinc-800 dark:bg-zinc-900/50"
+                  aria-label="Месец или цялата година"
+                  className="h-10 rounded-xl border-border bg-muted/40 shadow-none"
                 >
                   <SelectValue placeholder="Избери месец" />
                 </SelectTrigger>
-                <SelectContent className="rounded-xl border-zinc-100 shadow-2xl dark:border-zinc-800">
+                <SelectContent className="rounded-xl border-border shadow-2xl">
                   {months.map((m) => (
                     <SelectItem key={m.value} value={m.value}>
                       {m.label}
@@ -168,11 +220,11 @@ const LiabilitiesReport = ({
               )}
               Генерирай
             </Button>
-            {unpaidMembers.length > 0 && (
+            {rows.length > 0 && (
               <Button
                 onClick={handleExport}
                 variant="outline"
-                className="h-10 rounded-xl border-zinc-200 px-5 text-[10px] sm:text-[11px] font-medium tracking-widest uppercase transition-all hover:bg-zinc-50 dark:border-zinc-800"
+                className="h-10 rounded-xl border-border px-5 text-[10px] sm:text-[11px] font-medium tracking-widest uppercase transition-all hover:bg-muted/60"
               >
                 <Download className="mr-2 size-3.5" strokeWidth={1.5} /> Експорт
               </Button>
@@ -181,35 +233,53 @@ const LiabilitiesReport = ({
         </div>
       </BentoCard>
 
-      {/* Summary Stat Card */}
-      {hasSearched && !isLoading && unpaidMembers.length > 0 && (
-        <BentoCard className="rounded-2xl border border-rose-200/80 bg-rose-50/20 p-3.5 sm:p-4 shadow-none dark:border-rose-900/50 dark:bg-rose-950/10">
-          <div className="mb-1.5 flex items-center gap-2.5 text-rose-500">
-            <AlertCircle className="size-4" strokeWidth={1.5} />
-            <span className="text-[10px] sm:text-[11px] font-medium tracking-[0.2em] uppercase">
-              Общо неплатили за периода
-            </span>
-          </div>
-          <p className="text-2xl sm:text-3xl font-light tracking-tight text-rose-600">
-            {unpaidMembers.length}{" "}
-            <span className="text-base sm:text-lg">души</span>
-          </p>
-        </BentoCard>
+      {/* Summary Stat Cards */}
+      {hasSearched && !isLoading && rows.length > 0 && (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <BentoCard className="rounded-2xl border border-rose-200/80 bg-rose-50/20 p-3.5 sm:p-4 shadow-none dark:border-rose-900/50 dark:bg-rose-950/10">
+            <div className="mb-1.5 flex items-center gap-2.5 text-rose-500">
+              <AlertCircle className="size-4" strokeWidth={1.5} />
+              <span className="text-[10px] sm:text-[11px] font-medium tracking-[0.2em] uppercase">
+                Общо длъжници (
+                {month === "all"
+                  ? `цяла ${year}`
+                  : `${months.find((m) => m.value === month)?.label} ${year}`}
+                )
+              </span>
+            </div>
+            <p className="text-2xl sm:text-3xl font-light tracking-tight text-rose-600">
+              {rows.length} <span className="text-base sm:text-lg">души</span>
+            </p>
+          </BentoCard>
+
+          <BentoCard className="rounded-2xl border border-amber-200/80 bg-amber-50/20 p-3.5 sm:p-4 shadow-none dark:border-amber-900/50 dark:bg-amber-950/10">
+            <div className="mb-1.5 flex items-center gap-2.5 text-amber-600 dark:text-amber-400">
+              <Users className="size-4" strokeWidth={1.5} />
+              <span className="text-[10px] sm:text-[11px] font-medium tracking-[0.2em] uppercase">
+                Общо неплатени месеци
+              </span>
+            </div>
+            <p className="text-2xl sm:text-3xl font-light tracking-tight text-amber-700 dark:text-amber-300">
+              {totalUnpaidMonths}{" "}
+              <span className="text-base sm:text-lg">месеца</span>
+            </p>
+          </BentoCard>
+        </div>
       )}
 
       {/* Results Table Card */}
-      <BentoCard className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
-        <div className="flex items-center justify-between border-b border-zinc-100 p-3.5 sm:p-4 dark:border-zinc-800">
-          <h3 className="flex items-center gap-2 text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+      <BentoCard className="overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-none">
+        <div className="flex items-center justify-between border-b border-border p-3.5 sm:p-4">
+          <h3 className="flex items-center gap-2 text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
             <Users className="size-3.5 text-primary" strokeWidth={1.5} />
             Списък на длъжници
           </h3>
           {hasSearched && (
             <Badge
-              variant={unpaidMembers.length > 0 ? "destructive" : "outline"}
+              variant={rows.length > 0 ? "destructive" : "outline"}
               className="rounded-full border-none px-3 py-0.5 text-[10px] font-medium tracking-widest uppercase"
             >
-              {unpaidMembers.length} задължения
+              {rows.length} длъжници
             </Badge>
           )}
         </div>
@@ -217,14 +287,14 @@ const LiabilitiesReport = ({
         {isLoading ? (
           <div className="p-8 sm:p-12 text-center">
             <Loader2
-              className="mx-auto mb-3 size-8 animate-spin text-zinc-300 dark:text-zinc-600"
+              className="mx-auto mb-3 size-8 animate-spin text-muted-foreground/60"
               strokeWidth={1.5}
             />
-            <p className="text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+            <p className="text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
               Проверка на плащания...
             </p>
           </div>
-        ) : unpaidMembers.length === 0 ? (
+        ) : rows.length === 0 ? (
           <div className="p-8 sm:p-12 text-center text-emerald-600">
             <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/30">
               <Users className="size-6" strokeWidth={1.5} />
@@ -238,56 +308,99 @@ const LiabilitiesReport = ({
             <div className="hidden overflow-x-auto md:block">
               <Table>
                 <TableHeader className="bg-muted/30">
-                  <TableRow className="h-16 border-none hover:bg-transparent">
-                    <TableHead className="px-8 text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                  <TableRow className="h-14 border-none hover:bg-transparent">
+                    <TableHead className="px-6 text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                       Член
                     </TableHead>
-                    <TableHead className="text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                    <TableHead className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
+                      Неплатени месеци
+                    </TableHead>
+                    <TableHead className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
+                      Последно плащане
+                    </TableHead>
+                    <TableHead className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                       Контакти
                     </TableHead>
-                    <TableHead className="pr-8 text-right text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                    <TableHead className="pr-6 text-right text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                       Действие
                     </TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {unpaidMembers.map((member) => (
+                  {rows.map((row) => (
                     <TableRow
-                      key={member.id}
-                      className="h-24 border-zinc-50 transition-colors hover:bg-zinc-50/50 dark:border-zinc-800/80 dark:hover:bg-zinc-900/40"
+                      key={row.member.id}
+                      className="border-border/70 transition-colors hover:bg-muted/40"
                     >
-                      <TableCell className="px-8">
-                        <Link
-                          href={`/members/${member.id}/sales`}
-                          className="text-sm font-medium text-zinc-900 hover:text-indigo-600 hover:underline dark:text-zinc-100 dark:hover:text-indigo-400"
-                        >{`${member.firstName} ${member.lastName}`}</Link>
-                        <p className="mt-1 text-[10px] font-light tracking-widest text-rose-500 uppercase dark:text-rose-400">
-                          Неплатен абонамент
+                      <TableCell className="px-6 py-4">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Link
+                            href={`/members/${row.member.id}/sales`}
+                            className="text-sm font-medium text-foreground hover:text-primary hover:underline"
+                          >{`${row.member.firstName} ${row.member.lastName}`}</Link>
+                          {row.member.familyId && (
+                            <Badge variant="outline" className="text-[10px]">
+                              Семеен
+                            </Badge>
+                          )}
+                        </div>
+                        <p className="mt-0.5 text-[10px] font-light tracking-widest text-rose-500 uppercase dark:text-rose-400">
+                          {row.unpaidMonths.length} неплатени мес.
                         </p>
                       </TableCell>
                       <TableCell>
-                        <div className="flex flex-col gap-1.5">
-                          <span className="flex items-center gap-2 text-sm font-light text-muted-foreground">
+                        <div className="flex flex-wrap gap-1 max-w-60">
+                          {row.unpaidMonths.map((m) => (
+                            <Badge
+                              key={m}
+                              variant="secondary"
+                              className="text-[10px] font-medium"
+                            >
+                              {SHORT_MONTHS[m] || m}
+                            </Badge>
+                          ))}
+                        </div>
+                      </TableCell>
+                      <TableCell className="text-xs text-muted-foreground">
+                        {row.lastPaymentDate ? (
+                          <div>
+                            <p className="font-medium text-foreground">
+                              {new Date(row.lastPaymentDate).toLocaleDateString(
+                                "bg-BG",
+                                { timeZone: "Europe/Sofia" }
+                              )}
+                            </p>
+                            {row.lastPaymentAmount != null && (
+                              <p>{formatPrice(row.lastPaymentAmount)}</p>
+                            )}
+                          </div>
+                        ) : (
+                          <span>Няма плащане</span>
+                        )}
+                      </TableCell>
+                      <TableCell>
+                        <div className="flex flex-col gap-1">
+                          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
                             <Mail
-                              className="size-3.5 text-zinc-300 dark:text-zinc-500"
+                              className="size-3.5 text-muted-foreground/60"
                               strokeWidth={1.5}
-                            />{" "}
-                            {member.email || "—"}
+                            />
+                            {row.member.email || "—"}
                           </span>
-                          <span className="text-xs font-light text-muted-foreground">
-                            {member.phone || "—"}
+                          <span className="text-xs text-muted-foreground">
+                            {row.member.phone || "—"}
                           </span>
                         </div>
                       </TableCell>
-                      <TableCell className="pr-8 text-right">
+                      <TableCell className="pr-6 text-right">
                         <Button
                           asChild
                           variant="ghost"
                           size="sm"
-                          className="h-10 rounded-xl px-6 text-[10px] font-medium tracking-widest text-zinc-600 uppercase transition-all hover:bg-rose-50 hover:text-rose-500 dark:text-zinc-300 dark:hover:bg-rose-950/30 dark:hover:text-rose-400"
+                          className="h-9 rounded-xl px-4 text-[10px] font-medium tracking-widest text-muted-foreground uppercase transition-all hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/30 dark:hover:text-rose-400"
                         >
                           <Link
-                            href={`/marketing/composer?memberId=${member.id}`}
+                            href={`/marketing/composer?memberId=${row.member.id}`}
                           >
                             Напомняне
                           </Link>
@@ -298,34 +411,51 @@ const LiabilitiesReport = ({
                 </TableBody>
               </Table>
             </div>
-            <div className="flex flex-col divide-y divide-zinc-50 md:hidden dark:divide-zinc-800">
-              {unpaidMembers.map((member) => (
-                <div key={member.id} className="flex flex-col gap-4 p-6">
-                  <div>
+            <div className="flex flex-col divide-y divide-border md:hidden">
+              {rows.map((row) => (
+                <div key={row.member.id} className="flex flex-col gap-3 p-5">
+                  <div className="flex items-center justify-between gap-2">
                     <Link
-                      href={`/members/${member.id}/sales`}
-                      className="text-sm font-medium text-zinc-900 hover:text-indigo-600 hover:underline dark:text-zinc-100 dark:hover:text-indigo-400"
-                    >{`${member.firstName} ${member.lastName}`}</Link>
-                    <p className="mt-1 text-[10px] font-medium tracking-widest text-rose-500 uppercase dark:text-rose-400">
-                      Неплатен абонамент
-                    </p>
+                      href={`/members/${row.member.id}/sales`}
+                      className="text-sm font-medium text-foreground hover:text-primary hover:underline"
+                    >{`${row.member.firstName} ${row.member.lastName}`}</Link>
+                    <Badge variant="destructive" className="text-[10px]">
+                      {row.unpaidMonths.length} мес.
+                    </Badge>
                   </div>
-                  <div className="flex flex-col gap-1.5 rounded-xl bg-zinc-50 p-3 dark:bg-zinc-900">
-                    <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                      <Mail className="size-3.5 text-zinc-400" />
-                      {member.email || "—"}
+                  <div className="flex flex-wrap gap-1">
+                    {row.unpaidMonths.map((m) => (
+                      <Badge
+                        key={m}
+                        variant="secondary"
+                        className="text-[10px]"
+                      >
+                        {SHORT_MONTHS[m] || m}
+                      </Badge>
+                    ))}
+                  </div>
+                  <div className="flex flex-col gap-1 rounded-xl bg-muted/50 p-3 text-xs text-muted-foreground">
+                    <span>
+                      Последно плащане:{" "}
+                      {row.lastPaymentDate
+                        ? `${new Date(row.lastPaymentDate).toLocaleDateString("bg-BG", { timeZone: "Europe/Sofia" })} (${formatPrice(row.lastPaymentAmount || 0)})`
+                        : "Няма плащане"}
                     </span>
-                    <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                      {member.phone || "—"}
+                    <span className="flex items-center gap-1.5">
+                      <Mail className="size-3.5" />
+                      {row.member.email || "—"}
                     </span>
+                    <span>{row.member.phone || "—"}</span>
                   </div>
                   <Button
                     asChild
                     variant="outline"
                     size="sm"
-                    className="h-10 w-full border-rose-200 bg-rose-50 text-[10px] tracking-widest text-rose-500 uppercase hover:bg-rose-100 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-400 dark:hover:bg-rose-950/50"
+                    className="h-10 w-full rounded-xl text-[10px] font-medium tracking-widest uppercase"
                   >
-                    <Link href={`/marketing/composer?memberId=${member.id}`}>
+                    <Link
+                      href={`/marketing/composer?memberId=${row.member.id}`}
+                    >
                       Напомняне
                     </Link>
                   </Button>

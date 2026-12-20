@@ -10,6 +10,118 @@ export interface AttendanceReportItem {
   attendanceCount: number;
 }
 
+export interface LiabilityReportDetail {
+  member: Member;
+  unpaidMonths: number[];
+  paidMonthsCount: number;
+  lastPaymentDate: string | null;
+  lastPaymentAmount: number | null;
+}
+
+/**
+ * Генерира подробен отчет за задълженията за конкретен месец или цялата година.
+ * @param year Годината на проверката.
+ * @param month Месец (1-12) или "all" за цялата година (до текущия месец за текущата година).
+ */
+export const generateDetailedLiabilityReport = async (
+  year: number,
+  month: number | "all"
+): Promise<LiabilityReportDetail[]> => {
+  const [allMembers, allSales] = await Promise.all([
+    getAllMembers(),
+    getSales(),
+  ]);
+
+  const now = new Date();
+  const maxMonth =
+    month === "all"
+      ? year === now.getFullYear()
+        ? Math.max(1, now.getMonth() + 1)
+        : 12
+      : month;
+  const targetMonths =
+    month === "all"
+      ? Array.from({ length: maxMonth }, (_, i) => i + 1)
+      : [month];
+
+  const paidMonthsByMember = new Map<string, Set<number>>();
+  const lastPaymentByMember = new Map<
+    string,
+    { date: string; amount: number; ts: number }
+  >();
+
+  const recordMemberPayment = (
+    memberId: string,
+    saleDate: string,
+    amount: number,
+    monthsCovered: number[]
+  ) => {
+    if (!paidMonthsByMember.has(memberId)) {
+      paidMonthsByMember.set(memberId, new Set<number>());
+    }
+    const set = paidMonthsByMember.get(memberId)!;
+    for (const m of monthsCovered) set.add(m);
+
+    const ts = new Date(saleDate).getTime();
+    if (!Number.isNaN(ts)) {
+      const existing = lastPaymentByMember.get(memberId);
+      if (!existing || ts > existing.ts) {
+        lastPaymentByMember.set(memberId, { date: saleDate, amount, ts });
+      }
+    }
+  };
+
+  for (const sale of allSales) {
+    const memberIds = new Set<string>();
+    if (sale.memberId) memberIds.add(sale.memberId);
+    const attendanceIds = (sale as { memberIdsForAttendance?: string[] })
+      .memberIdsForAttendance;
+    if (Array.isArray(attendanceIds)) {
+      for (const id of attendanceIds) {
+        if (id) memberIds.add(id);
+      }
+    }
+    if (memberIds.size === 0) continue;
+
+    const coveredMonths = targetMonths.filter((m) =>
+      doesSaleCoverMonth(sale, year, m)
+    );
+    const rawDate =
+      (sale as { saleDate?: string }).saleDate || sale.createdAt || "";
+    const amount = Number(sale.totalAmount || 0);
+
+    for (const mid of memberIds) {
+      recordMemberPayment(mid, rawDate, amount, coveredMonths);
+    }
+  }
+
+  const results: LiabilityReportDetail[] = [];
+  for (const member of allMembers) {
+    if (member.status !== "active" || member.isGuest) continue;
+    const paidSet = paidMonthsByMember.get(member.id) || new Set<number>();
+    const unpaidMonths = targetMonths.filter((m) => !paidSet.has(m));
+    if (unpaidMonths.length === 0) continue;
+
+    const lastPay = lastPaymentByMember.get(member.id);
+    results.push({
+      member,
+      unpaidMonths,
+      paidMonthsCount: targetMonths.length - unpaidMonths.length,
+      lastPaymentDate: lastPay?.date || null,
+      lastPaymentAmount: lastPay?.amount ?? null,
+    });
+  }
+
+  return results.sort((a, b) => {
+    if (b.unpaidMonths.length !== a.unpaidMonths.length) {
+      return b.unpaidMonths.length - a.unpaidMonths.length;
+    }
+    const nameA = `${a.member.firstName} ${a.member.lastName}`;
+    const nameB = `${b.member.firstName} ${b.member.lastName}`;
+    return nameA.localeCompare(nameB, "bg");
+  });
+};
+
 /**
  * Генерира отчет за задълженията за даден месец и година с 2 паралелни четения (без N+1).
  * @param year Годината на проверката.
