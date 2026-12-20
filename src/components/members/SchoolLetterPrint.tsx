@@ -412,12 +412,6 @@ export const SchoolLetterPrint = ({
       memberId={memberId}
       memberName={fullName}
       documentTitle={DOCUMENT_NUMBER_LABELS[documentKey]}
-      dateValue={date}
-      onDateChange={(val) => {
-        const next = val || todayIso();
-        setDate(next);
-        setDateText(formatBgDate(next));
-      }}
       printButtonLabel="Принтирай (A4)"
       printPageMargin="12mm 15mm 12mm 15mm"
       printFontSize="11pt"
