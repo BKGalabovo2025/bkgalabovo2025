@@ -235,7 +235,7 @@ export function OfficialDocumentRenderer({
         </div>
 
         <div className="my-6">
-          <p className="font-bold text-base">Госпо/дин/жо Директор ,</p>
+          <p className="font-bold text-base">Господин/Госпожо Директор,</p>
         </div>
 
         <div className="my-6 space-y-4 text-justify text-sm leading-relaxed">
@@ -254,7 +254,7 @@ export function OfficialDocumentRenderer({
 
           <p className="indent-6">
             Същ/ият/ата е включен/а/ в представителния отбор по бадминтон на{" "}
-            <strong>„Бадминтон клуб Гълъбово” гр.Гълъбово</strong> и като
+            <strong>„Бадминтон клуб Гълъбово“</strong>, гр. Гълъбово, и като
             състезател ще вземе участие в тренировъчния процес за предстоящите
             турнири и първенства.
           </p>
@@ -309,7 +309,7 @@ export function OfficialDocumentRenderer({
         </div>
 
         <div className="my-6">
-          <p className="font-bold text-base">Госпо/дин/жо Директор ,</p>
+          <p className="font-bold text-base">Господин/Госпожо Директор,</p>
         </div>
 
         <div className="my-6 space-y-4 text-justify text-sm leading-relaxed">
@@ -336,7 +336,7 @@ export function OfficialDocumentRenderer({
 
           <p className="indent-6">
             Същ/ият/ата е включен/а/ в представителния отбор по бадминтон на{" "}
-            <strong>„Бадминтон клуб Гълъбово” гр.Гълъбово</strong> и като
+            <strong>„Бадминтон клуб Гълъбово“</strong>, гр. Гълъбово, и като
             състезател ще вземе участие в{" "}
             <span className="font-bold underline">
               {tournamentName ||
