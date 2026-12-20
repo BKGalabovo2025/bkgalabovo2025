@@ -6,6 +6,7 @@ import {
   Camera,
   Car,
   CheckCircle2,
+  Clock,
   Euro,
   FileText,
   Lock,
@@ -810,6 +811,66 @@ export function TripOverviewView() {
           })()}
         </BentoCard>
       </div>
+
+      {/* История на корекциите */}
+      <BentoCard className="p-5 space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Clock className="size-4 text-primary" />
+            <h3 className="text-sm font-bold text-foreground">
+              История на корекциите
+            </h3>
+          </div>
+          <Badge variant="outline" className="text-[11px]">
+            {Array.isArray(trip.editHistory) ? trip.editHistory.length : 0}{" "}
+            записа
+          </Badge>
+        </div>
+
+        {!Array.isArray(trip.editHistory) || trip.editHistory.length === 0 ? (
+          <p className="text-xs text-muted-foreground">
+            Няма записани последващи корекции за тази командировка. Всяка бъдеща
+            промяна по данните, документите или разходите ще се записва тук с
+            дата, час и автор.
+          </p>
+        ) : (
+          <ul className="space-y-2 max-h-72 overflow-y-auto pr-1">
+            {[...trip.editHistory].reverse().map((entry, idx) => (
+              <li
+                key={`${entry.at}-${idx}`}
+                className="rounded-xl border border-border bg-muted/40 px-3.5 py-2.5 text-xs"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-semibold text-foreground">
+                    {new Date(entry.at).toLocaleString("bg-BG", {
+                      timeZone: "Europe/Sofia",
+                    })}
+                  </span>
+                  <span className="text-[11px] text-muted-foreground">
+                    {entry.by}
+                  </span>
+                </div>
+                {entry.summary && (
+                  <p className="mt-1 text-foreground/90">{entry.summary}</p>
+                )}
+                {entry.fields && entry.fields.length > 0 && (
+                  <div className="mt-1.5 flex flex-wrap gap-1">
+                    {entry.fields.map((f, fIdx) => (
+                      <Badge
+                        key={`${f}-${fIdx}`}
+                        variant="secondary"
+                        className="text-[10px] font-medium"
+                      >
+                        {f}
+                      </Badge>
+                    ))}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </BentoCard>
     </div>
   );
 }

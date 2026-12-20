@@ -125,6 +125,13 @@ export const TripProtocolAttachmentSchema = z.object({
   createdAt: z.string().datetime().optional(),
 });
 
+export const BusinessTripHistoryEntrySchema = z.object({
+  at: z.string(),
+  by: z.string(),
+  fields: z.array(z.string()),
+  summary: z.string().optional(),
+});
+
 /**
  * Основен модел за Командировка / Пътуване
  */
@@ -226,6 +233,7 @@ export const BusinessTripSchema = z.object({
       })
     )
     .optional(),
+  editHistory: z.array(BusinessTripHistoryEntrySchema).optional(),
   createdAt: z.string().datetime().optional(),
   updatedAt: z.string().datetime().optional(),
 });
@@ -255,6 +263,9 @@ export const TripExpenseSchema = z.object({
 // TypeScript Типове (Types)
 // ---------------------------------------------------------
 
+export type BusinessTripHistoryEntry = z.infer<
+  typeof BusinessTripHistoryEntrySchema
+>;
 export type BusinessTrip = z.infer<typeof BusinessTripSchema>;
 export type AdditionalVehicle = z.infer<typeof AdditionalVehicleSchema>;
 export type TripExpense = z.infer<typeof TripExpenseSchema>;

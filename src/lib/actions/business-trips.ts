@@ -1,6 +1,7 @@
 "use server";
 import "server-only";
 
+import { FieldValue } from "firebase-admin/firestore";
 import { revalidatePath } from "next/cache";
 
 import { logAuditEvent } from "@/lib/audit-logger";
@@ -494,6 +495,79 @@ export async function createBusinessTripAction(
   }
 }
 
+const TRIP_FIELD_LABELS: Record<string, string> = {
+  title: "Заглавие",
+  destination: "Дестинация",
+  startDate: "Начална дата",
+  endDate: "Крайна дата",
+  coachId: "Треньор / Ръководител",
+  coachName: "Име на ръководител",
+  coachRole: "Длъжност на ръководител",
+  coachIsAthlete: "Треньор като състезател",
+  organizer: "Организатор",
+  hostClub: "Домакин",
+  participantsIds: "Участници / Състезатели",
+  transportType: "Вид транспорт",
+  expensesCoverage: "Покрити разходи",
+  vehicle: "Основно МПС / маршрут",
+  additionalVehicles: "Допълнителни автомобили",
+  publicTransportDailyFareEUR: "Билет обществен транспорт",
+  publicTransportDaysCount: "Брой дни обществен транспорт",
+  financials: "Финансови параметри",
+  status: "Статус",
+  orderDate: "Дата на заповед",
+  orderNumber: "Номер на заповед",
+  usDecision: "Решение на УС",
+  usDecisionDate: "Дата на заседание на УС",
+  usProtocolNumber: "Номер на протокол",
+  usDecisionNotes: "Бележки на УС",
+  usMeetingLocation: "Място на заседание на УС",
+  usMeetingTime: "Час на заседание на УС",
+  usBoardMembers: "Присъстващи членове на УС",
+  usMeetingChair: "Председателстващ заседанието",
+  usMeetingSecretary: "Протоколчик",
+  protocolText: "Текст на протокола (ПР)",
+  reportText: "Текст на доклада (ДК)",
+  attachMatchProtocols: "Прикачване на протоколи/класиране",
+  matchProtocols: "Файлове с класиране",
+  actualDays: "Действителни дни",
+  actualNights: "Действителни нощувки",
+  participantOverrides: "Корекции на дни/нощувки по участник",
+  signatures: "Подписи",
+};
+
+const IGNORED_HISTORY_FIELDS = new Set([
+  "id",
+  "createdAt",
+  "updatedAt",
+  "editHistory",
+  "protocolDownloadedAt",
+  "decisionDownloadedAt",
+  "orderDownloadedAt",
+  "statementDownloadedAt",
+  "fuelDownloadedAt",
+  "attendanceDownloadedAt",
+  "reportDownloadedAt",
+  "matchProtocolDownloadedAt",
+]);
+
+async function appendTripHistoryEntry(
+  adminDb: ReturnType<typeof getAdminDb>,
+  tripId: string,
+  entry: { at: string; by: string; fields: string[]; summary?: string }
+): Promise<void> {
+  try {
+    await adminDb
+      .collection("business_trips")
+      .doc(tripId)
+      .update({
+        editHistory: FieldValue.arrayUnion(entry),
+      });
+  } catch (histErr) {
+    console.warn("Failed to append trip editHistory entry:", histErr);
+  }
+}
+
 export async function updateBusinessTripAction(
   id: string,
   data: Partial<BusinessTrip>
@@ -501,6 +575,12 @@ export async function updateBusinessTripAction(
   try {
     const adminUser = await ensureAdmin();
     const adminDb = getAdminDb();
+    const tripRef = adminDb.collection("business_trips").doc(id);
+    const prevSnap = await tripRef.get();
+    const prevData = (prevSnap.exists ? prevSnap.data() : {}) as Record<
+      string,
+      unknown
+    >;
 
     const sanitizedData = JSON.parse(JSON.stringify(data)) as Record<
       string,
@@ -514,7 +594,7 @@ export async function updateBusinessTripAction(
     // participantsIds: [], status: "draft", coachIsAthlete: false) for omitted
     // keys! Strip any key that was NOT explicitly provided in `data` so partial
     // updates NEVER wipe participantsIds or reset status/coachIsAthlete.
-    const immutableTripKeys = new Set(["id", "createdAt"]);
+    const immutableTripKeys = new Set(["id", "createdAt", "editHistory"]);
     const explicitKeys = new Set(Object.keys(sanitizedData));
     const safeValidatedData: Record<string, unknown> = {};
     for (const [key, val] of Object.entries(validatedData)) {
@@ -523,15 +603,35 @@ export async function updateBusinessTripAction(
       }
     }
 
+    const changedKeys = Object.keys(safeValidatedData).filter((k) => {
+      if (IGNORED_HISTORY_FIELDS.has(k)) return false;
+      return (
+        JSON.stringify(prevData[k] ?? null) !==
+        JSON.stringify(safeValidatedData[k] ?? null)
+      );
+    });
+
+    const nowIso = new Date().toISOString();
     const updatePayload: Record<string, unknown> = {
       ...safeValidatedData,
-      updatedAt: new Date().toISOString(),
+      updatedAt: nowIso,
     };
     if (data.siteId) {
       updatePayload.siteId = data.siteId;
     }
 
-    await adminDb.collection("business_trips").doc(id).update(updatePayload);
+    if (changedKeys.length > 0) {
+      const changedLabels = changedKeys.map((k) => TRIP_FIELD_LABELS[k] || k);
+      const historyEntry = {
+        at: nowIso,
+        by: adminUser.email || adminUser.uid,
+        fields: changedLabels,
+        summary: `Коригирани полета: ${changedLabels.join(", ")}`,
+      };
+      updatePayload.editHistory = FieldValue.arrayUnion(historyEntry);
+    }
+
+    await tripRef.update(updatePayload);
 
     // Синхронизиране на качените протоколи/класирания към свързаното събитие в графика
     if (
@@ -686,7 +786,7 @@ export async function addTripExpenseAction(
   data: Omit<TripExpense, "id">
 ): Promise<{ success: boolean; id?: string; error?: string }> {
   try {
-    await ensureAdmin();
+    const adminUser = await ensureAdmin();
     const adminDb = getAdminDb();
 
     const validatedData = TripExpenseSchema.omit({ id: true }).parse({
@@ -696,6 +796,12 @@ export async function addTripExpenseAction(
     const sanitizedData = JSON.parse(JSON.stringify(validatedData));
 
     const docRef = await adminDb.collection("trip_expenses").add(sanitizedData);
+    await appendTripHistoryEntry(adminDb, validatedData.tripId, {
+      at: new Date().toISOString(),
+      by: adminUser.email || adminUser.uid,
+      fields: ["Добавен разход"],
+      summary: `Добавен разход: ${validatedData.expenseType} (${validatedData.amountEUR.toFixed(2)} EUR${validatedData.documentNumber ? `, док. № ${validatedData.documentNumber}` : ""})`,
+    });
     revalidateAccountingPaths(validatedData.tripId);
     return { success: true, id: docRef.id };
   } catch (error) {
@@ -715,8 +821,14 @@ export async function updateTripExpenseAction(
   data: Partial<TripExpense>
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    await ensureAdmin();
+    const adminUser = await ensureAdmin();
     const adminDb = getAdminDb();
+
+    const expenseRef = adminDb.collection("trip_expenses").doc(id);
+    const expenseSnap = await expenseRef.get();
+    const existingExpense = expenseSnap.exists
+      ? (expenseSnap.data() as Partial<TripExpense>)
+      : {};
 
     const sanitizedInput = JSON.parse(JSON.stringify(data)) as Record<
       string,
@@ -740,16 +852,31 @@ export async function updateTripExpenseAction(
       }
     }
 
-    await adminDb
-      .collection("trip_expenses")
-      .doc(id)
-      .update({
-        ...safeValidatedData,
-        updatedAt: new Date().toISOString(),
+    await expenseRef.update({
+      ...safeValidatedData,
+      updatedAt: new Date().toISOString(),
+    });
+    const linkedTripId =
+      typeof data.tripId === "string"
+        ? data.tripId
+        : typeof existingExpense.tripId === "string"
+          ? existingExpense.tripId
+          : undefined;
+    if (linkedTripId) {
+      const amt =
+        typeof safeValidatedData.amountEUR === "number"
+          ? safeValidatedData.amountEUR
+          : typeof existingExpense.amountEUR === "number"
+            ? existingExpense.amountEUR
+            : undefined;
+      await appendTripHistoryEntry(adminDb, linkedTripId, {
+        at: new Date().toISOString(),
+        by: adminUser.email || adminUser.uid,
+        fields: ["Корекция на разход"],
+        summary: `Редактиран разход${amt != null ? ` (${amt.toFixed(2)} EUR)` : ""}${existingExpense.documentNumber ? `, док. № ${existingExpense.documentNumber}` : ""}`,
       });
-    revalidateAccountingPaths(
-      typeof data.tripId === "string" ? data.tripId : undefined
-    );
+    }
+    revalidateAccountingPaths(linkedTripId);
     return { success: true };
   } catch (error) {
     console.error("Error in updateTripExpenseAction:", error);
@@ -767,11 +894,24 @@ export async function deleteTripExpenseAction(
   id: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    await ensureAdmin();
+    const adminUser = await ensureAdmin();
     const adminDb = getAdminDb();
 
-    await adminDb.collection("trip_expenses").doc(id).delete();
-    revalidateAccountingPaths();
+    const expenseRef = adminDb.collection("trip_expenses").doc(id);
+    const expenseSnap = await expenseRef.get();
+    const existingExpense = expenseSnap.exists
+      ? (expenseSnap.data() as Partial<TripExpense>)
+      : {};
+    await expenseRef.delete();
+    if (existingExpense.tripId) {
+      await appendTripHistoryEntry(adminDb, existingExpense.tripId, {
+        at: new Date().toISOString(),
+        by: adminUser.email || adminUser.uid,
+        fields: ["Изтрит разход"],
+        summary: `Изтрит разход: ${existingExpense.expenseType || "разход"}${typeof existingExpense.amountEUR === "number" ? ` (${existingExpense.amountEUR.toFixed(2)} EUR)` : ""}${existingExpense.documentNumber ? `, док. № ${existingExpense.documentNumber}` : ""}`,
+      });
+    }
+    revalidateAccountingPaths(existingExpense.tripId);
     return { success: true };
   } catch (error) {
     console.error("Error in deleteTripExpenseAction:", error);
