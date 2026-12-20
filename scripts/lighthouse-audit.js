@@ -101,6 +101,7 @@ async function getSampleRouteParams(adminApp) {
       campsSnap,
       certsSnap,
       docsSnap,
+      productsSnap,
     ] = await Promise.all([
       db
         .collection("members")
@@ -144,6 +145,11 @@ async function getSampleRouteParams(adminApp) {
         .limit(1)
         .get()
         .catch(() => null),
+      db
+        .collection("products")
+        .limit(1)
+        .get()
+        .catch(() => null),
     ]);
 
     if (membersSnap && !membersSnap.empty) {
@@ -172,6 +178,9 @@ async function getSampleRouteParams(adminApp) {
       if (docData && docData.token) {
         params.token = docData.token;
       }
+    }
+    if (productsSnap && !productsSnap.empty) {
+      params.productId = productsSnap.docs[0].id;
     }
   } catch {
     // fallback
@@ -246,6 +255,14 @@ function discoverRoutes(sampleParams = {}) {
             testRoute = testRoute.replace(
               /\[id\]/g,
               sampleParams.tournamentId || "demo"
+            );
+          } else if (
+            route.startsWith("/club/shop/") ||
+            route.startsWith("/catalogs/shop/")
+          ) {
+            testRoute = testRoute.replace(
+              /\[id\]/g,
+              sampleParams.productId || sampleParams.id || "demo"
             );
           } else {
             testRoute = testRoute.replace(/\[id\]/g, sampleParams.id || "demo");
