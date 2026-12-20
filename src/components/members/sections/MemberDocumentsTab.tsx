@@ -92,7 +92,7 @@ interface DocumentRowProps {
   /** Button variant when not completed. Defaults to dark (zinc-950). */
   pendingVariant?: "dark" | "danger";
   onPrint: () => void;
-  onToggle: () => void;
+  onToggle?: () => void;
   onGenerateLink?: () => void;
   onViewSignature?: () => void;
   onUploadFile?: () => void;
@@ -213,16 +213,18 @@ const DocumentRow = ({
           <Printer className="mr-2 size-3.5 sm:size-4" strokeWidth={1.5} />
           Печат
         </Button>
-        <Button
-          variant="outline"
-          className={cn(
-            "h-10 flex-1 rounded-lg border-border/60 px-4 text-[9px] font-medium tracking-widest uppercase transition-all sm:h-11 sm:rounded-xl sm:px-6 sm:text-[10px] lg:flex-none",
-            !isCompleted && pendingClass
-          )}
-          onClick={onToggle}
-        >
-          {isCompleted ? cancelLabel : submitLabel}
-        </Button>
+        {onToggle && (
+          <Button
+            variant="outline"
+            className={cn(
+              "h-10 flex-1 rounded-lg border-border/60 px-4 text-[9px] font-medium tracking-widest uppercase transition-all sm:h-11 sm:rounded-xl sm:px-6 sm:text-[10px] lg:flex-none",
+              !isCompleted && pendingClass
+            )}
+            onClick={onToggle}
+          >
+            {isCompleted ? cancelLabel : submitLabel}
+          </Button>
+        )}
       </div>
     </div>
   );
@@ -1181,10 +1183,9 @@ export const MemberDocumentsTab = ({
               member.hasTravelDeclaration,
               member.hasSafetyInstruction,
               member.hasAmateurContract,
-              member.hasTerminationRequest,
             ].filter(Boolean).length
           }{" "}
-          / 7 отбелязани
+          / 6 готови
         </span>
       </div>
 
@@ -1211,32 +1212,6 @@ export const MemberDocumentsTab = ({
         }
         onToggle={() =>
           toggle("membershipApplication", !!member.hasMembershipApplication)
-        }
-      />
-
-      <DocumentRow
-        icon={UserMinus}
-        isCompleted={!!member.hasTerminationRequest}
-        title={
-          terminationTpl
-            ? `${terminationTpl.title} (v${terminationTpl.version})`
-            : "Молба за прекратяване"
-        }
-        statusText={terminationStatus}
-        submitLabel="Отбележи предадена"
-        onViewSignature={
-          terminationReq ? () => handleOpenPreview(terminationReq) : undefined
-        }
-        onGenerateLink={() => handleOpenLinkDialog("terminationRequest")}
-        onPrint={() =>
-          handlePrintDocumentTemplate(
-            terminationTpl,
-            "terminationRequest",
-            `/members/${member.id}/termination-request`
-          )
-        }
-        onToggle={() =>
-          toggle("terminationRequest", !!member.hasTerminationRequest)
         }
       />
 
@@ -1470,22 +1445,46 @@ export const MemberDocumentsTab = ({
         }
       />
 
-      {(schoolLetters.length > 0 || customTemplates.length > 0) && (
-        <div className="mt-8 mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
-          <div>
-            <h3 className="text-sm font-bold text-foreground">
-              3. Бланки за печат при нужда (без задължителен статус)
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Училищни писма и допълнителни клубни шаблони от /documents. Не се
-              отчитат като липсващи документи.
-            </p>
-          </div>
-          <span className="rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
-            {schoolLetters.length + customTemplates.length} бланки
-          </span>
+      <div className="mt-8 mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
+        <div>
+          <h3 className="text-sm font-bold text-foreground">
+            3. Бланки за печат при нужда (без задължителен статус)
+          </h3>
+          <p className="text-xs text-muted-foreground">
+            Училищни писма, молба за прекратяване и допълнителни шаблони от
+            /documents. Не се отчитат като липсващи документи.
+          </p>
         </div>
-      )}
+        <span className="rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
+          {1 + schoolLetters.length + customTemplates.length} бланки
+        </span>
+      </div>
+
+      <DocumentRow
+        icon={UserMinus}
+        isCompleted={!!member.hasTerminationRequest}
+        title={
+          terminationTpl
+            ? `${terminationTpl.title} (v${terminationTpl.version})`
+            : "Молба за прекратяване"
+        }
+        statusText={terminationStatus}
+        submitLabel="Отбележи предадена"
+        onViewSignature={
+          terminationReq ? () => handleOpenPreview(terminationReq) : undefined
+        }
+        onGenerateLink={() => handleOpenLinkDialog("terminationRequest")}
+        onPrint={() =>
+          handlePrintDocumentTemplate(
+            terminationTpl,
+            "terminationRequest",
+            `/members/${member.id}/termination-request`
+          )
+        }
+        onToggle={() =>
+          toggle("terminationRequest", !!member.hasTerminationRequest)
+        }
+      />
 
       {schoolLetters.map(({ id, path, purpose, tpl }) => (
         <DocumentRow
@@ -1500,9 +1499,6 @@ export const MemberDocumentsTab = ({
           }
           submitLabel="Печат"
           onPrint={() => window.open(`/members/${member.id}/${path}`, "_blank")}
-          onToggle={() =>
-            window.open(`/members/${member.id}/${path}`, "_blank")
-          }
         />
       ))}
 
@@ -1516,9 +1512,6 @@ export const MemberDocumentsTab = ({
           statusText={tpl.description || "Официален клубен образец"}
           submitLabel="Печат"
           onPrint={() =>
-            handlePrintDocumentTemplate(tpl, null, `/members/${member.id}`)
-          }
-          onToggle={() =>
             handlePrintDocumentTemplate(tpl, null, `/members/${member.id}`)
           }
         />
