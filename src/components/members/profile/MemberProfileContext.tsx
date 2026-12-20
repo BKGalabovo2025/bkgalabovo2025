@@ -14,6 +14,7 @@ import {
   getInitials,
   getValidAvatarUrl,
 } from "@/lib/utils";
+import { doesSaleCoverMonth } from "@/services/sales-service";
 import { Member, Sale, ScheduleEvent } from "@/types";
 
 export type DocumentField =
@@ -51,6 +52,7 @@ export interface MemberProfileContextType {
   isOverdue: boolean;
   overdueReason: string | null;
   lastPayment: Date | null;
+  hasCurrentMonthPayment: boolean;
   avatarUrl?: string;
   initials: string;
 }
@@ -123,10 +125,18 @@ export function MemberProfileProvider({
     activeSales
   );
 
+  const isSaleForMember = (s: Sale) =>
+    s.memberId === activeMember.id ||
+    (Array.isArray(
+      (s as { memberIdsForAttendance?: string[] }).memberIdsForAttendance
+    ) &&
+      (
+        s as { memberIdsForAttendance?: string[] }
+      ).memberIdsForAttendance!.includes(activeMember.id));
+
   const latestSaleDate = (() => {
     const completedSales = activeSales.filter(
-      (s) =>
-        s.memberId === activeMember.id && s.isPaid && s.status === "completed"
+      (s) => isSaleForMember(s) && s.isPaid && s.status === "completed"
     );
     if (completedSales.length === 0) return null;
     completedSales.sort(
@@ -134,6 +144,13 @@ export function MemberProfileProvider({
     );
     return new Date(completedSales[0].saleDate);
   })();
+
+  const now = new Date();
+  const hasCurrentMonthPayment = activeSales.some(
+    (s) =>
+      isSaleForMember(s) &&
+      doesSaleCoverMonth(s, now.getFullYear(), now.getMonth() + 1)
+  );
 
   const formatPhoneType = (phoneType: string | null | undefined) => {
     if (!phoneType) return null;
@@ -219,6 +236,7 @@ export function MemberProfileProvider({
         isOverdue,
         overdueReason,
         lastPayment: latestSaleDate,
+        hasCurrentMonthPayment,
         avatarUrl,
         initials,
       }}

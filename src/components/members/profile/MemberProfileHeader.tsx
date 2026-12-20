@@ -21,18 +21,23 @@ import { useMemberProfileContext } from "./MemberProfileContext";
 
 function getFinancialStatusColor(
   isOverdue: boolean,
-  hasLastPayment: boolean
+  hasLastPayment: boolean,
+  needsCurrentMonth: boolean
 ): string {
   if (isOverdue) return "text-rose-600 dark:text-rose-400";
+  if (needsCurrentMonth) return "text-amber-600 dark:text-amber-400";
   if (!hasLastPayment) return "text-muted-foreground";
   return "text-emerald-600 dark:text-emerald-400";
 }
 
 function getFinancialStatusLabel(
   isOverdue: boolean,
-  hasLastPayment: boolean
+  hasLastPayment: boolean,
+  needsCurrentMonth: boolean,
+  currentMonthLabel: string
 ): string {
   if (isOverdue) return "Дължи такса";
+  if (needsCurrentMonth) return `Няма абонамент за ${currentMonthLabel}`;
   if (!hasLastPayment) return "Няма продажби";
   return "Платено";
 }
@@ -47,9 +52,18 @@ export function MemberProfileHeader() {
     isOverdue,
     overdueReason,
     lastPayment,
+    hasCurrentMonthPayment,
     avatarUrl,
     initials,
   } = useMemberProfileContext();
+
+  const currentMonthLabel = new Date().toLocaleDateString("bg-BG", {
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/Sofia",
+  });
+  const needsCurrentMonth =
+    member.status === "active" && !member.isGuest && !hasCurrentMonthPayment;
 
   const handleCopyProfileLink = () => {
     if (typeof window === "undefined") return;
@@ -272,25 +286,40 @@ export function MemberProfileHeader() {
                           <span
                             className={cn(
                               "text-sm font-bold tracking-wide",
-                              getFinancialStatusColor(isOverdue, !!lastPayment)
+                              getFinancialStatusColor(
+                                isOverdue,
+                                !!lastPayment,
+                                needsCurrentMonth
+                              )
                             )}
                           >
-                            {getFinancialStatusLabel(isOverdue, !!lastPayment)}
+                            {getFinancialStatusLabel(
+                              isOverdue,
+                              !!lastPayment,
+                              needsCurrentMonth,
+                              currentMonthLabel
+                            )}
                           </span>
                           {lastPayment && (
                             <>
-                              <span className="size-1 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                              <span className="size-1 rounded-full bg-border" />
                               <span className="text-xs font-semibold text-foreground/80">
                                 {lastPayment.toLocaleDateString("bg-BG")}
                               </span>
                             </>
                           )}
                         </div>
-                        {overdueReason && (
-                          <p className="mt-1 text-xs text-muted-foreground">
-                            {overdueReason}
-                          </p>
-                        )}
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          {isOverdue
+                            ? overdueReason
+                            : needsCurrentMonth
+                              ? lastPayment
+                                ? `Последно плащане: ${lastPayment.toLocaleDateString("bg-BG")}`
+                                : "Няма отчетено плащане за текущия месец"
+                              : hasCurrentMonthPayment
+                                ? `Покрит текущ месец (${currentMonthLabel})`
+                                : overdueReason}
+                        </p>
                       </div>
                     </Link>
                   </TooltipTrigger>
