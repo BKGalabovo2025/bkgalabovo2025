@@ -76,16 +76,16 @@ export const SignatureDialog = ({
     >
       <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-lg flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
         {/* Fixed Sticky Header */}
-        <div className="shrink-0 flex items-center justify-between border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
-          <div className="flex items-center gap-3 pr-8">
-            <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-zinc-950 text-white dark:bg-zinc-800">
+        <div className="shrink-0 border-b border-border/60 bg-muted/40 px-4 py-3 sm:px-5 sm:py-3.5">
+          <div className="flex min-w-0 items-start gap-3 pr-8">
+            <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl bg-zinc-950 text-white dark:bg-zinc-800">
               <PenLine className="size-4" strokeWidth={1.5} />
             </div>
-            <div className="min-w-0">
-              <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
+            <div className="min-w-0 flex-1">
+              <DialogTitle className="text-base font-bold leading-snug text-foreground sm:text-lg">
                 {title}
               </DialogTitle>
-              <p className="truncate text-xs text-muted-foreground">
+              <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                 {description}
               </p>
             </div>
