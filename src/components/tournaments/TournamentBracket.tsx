@@ -49,7 +49,7 @@ export function TournamentBracket({
 
   if (catMatches.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-200 bg-zinc-50/50 px-6 py-16 text-center dark:border-zinc-800 dark:bg-zinc-900/30">
+      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-muted/40 px-6 py-16 text-center dark:bg-zinc-900/30">
         <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:text-amber-400">
           <Trophy className="size-6" strokeWidth={1.5} />
         </div>
@@ -86,10 +86,10 @@ export function TournamentBracket({
       {/* Progress bar */}
       <div className="space-y-2 px-1">
         <div className="flex items-center justify-between">
-          <span className="text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+          <span className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
             Прогрес на турнира
           </span>
-          <span className="text-[11px] font-medium text-zinc-600 tabular-nums">
+          <span className="text-[11px] font-medium text-muted-foreground tabular-nums">
             {completedCount}/{catMatches.length} мача ({progress}%)
           </span>
         </div>
@@ -121,12 +121,12 @@ export function TournamentBracket({
                     "flex size-6 items-center justify-center rounded-full text-[10px] font-black",
                     colIdx === 0
                       ? "bg-primary text-white"
-                      : "bg-zinc-100 text-zinc-500 dark:bg-zinc-800"
+                      : "bg-muted text-muted-foreground"
                   )}
                 >
                   {round}
                 </div>
-                <span className="text-[10px] font-bold tracking-[0.2em] text-zinc-400 uppercase">
+                <span className="text-[10px] font-bold tracking-[0.2em] text-muted-foreground uppercase">
                   Кръг {round}
                 </span>
                 <div className="h-px flex-1 bg-muted" />
@@ -146,7 +146,7 @@ export function TournamentBracket({
                       "overflow-hidden rounded-3xl border transition-all duration-300",
                       isCompleted
                         ? "border-emerald-100 bg-emerald-50/30 dark:border-emerald-900/30 dark:bg-emerald-950/10"
-                        : "border-zinc-100 bg-white hover:border-primary/30 dark:border-zinc-800 dark:bg-zinc-950"
+                        : "border-border/70 bg-card hover:border-primary/30"
                     )}
                   >
                     {/* Completed badge */}
@@ -177,8 +177,8 @@ export function TournamentBracket({
                                 match.winnerEntryId === match.player1EntryId
                                 ? "bg-emerald-500 text-white"
                                 : isCompleted
-                                  ? "bg-zinc-100/50 text-zinc-400 dark:bg-zinc-800/50"
-                                  : "bg-zinc-50 text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                                  ? "bg-zinc-100/50 text-muted-foreground"
+                                  : "bg-muted/50 text-foreground/80"
                             )}
                           >
                             <div className="flex min-w-0 items-center gap-2">
@@ -213,8 +213,8 @@ export function TournamentBracket({
                                 match.winnerEntryId === match.player2EntryId
                                 ? "bg-emerald-500 text-white"
                                 : isCompleted
-                                  ? "bg-zinc-100/50 text-zinc-400 dark:bg-zinc-800/50"
-                                  : "bg-zinc-50 text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                                  ? "bg-zinc-100/50 text-muted-foreground"
+                                  : "bg-muted/50 text-foreground/80"
                             )}
                           >
                             <div className="flex min-w-0 items-center gap-2">

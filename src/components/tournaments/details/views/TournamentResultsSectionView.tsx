@@ -119,7 +119,7 @@ export function TournamentResultsSectionView() {
   return (
     <div className="space-y-6">
       <div className="relative max-w-sm">
-        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-zinc-400" />
+        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           placeholder="Търсене на участник в класирането..."
           value={searchQuery}
@@ -202,16 +202,16 @@ export function TournamentResultsSectionView() {
 
         return (
           <BentoCard key={cat} className="mb-4 overflow-hidden p-0">
-            <div className="flex flex-col items-start justify-between gap-3 border-b border-zinc-100 p-3.5 sm:p-4.5 md:flex-row md:items-center dark:border-zinc-800">
+            <div className="flex flex-col items-start justify-between gap-3 border-b border-border/70 p-3.5 sm:p-4.5 md:flex-row md:items-center">
               <div>
-                <h3 className="flex items-center gap-2 text-base font-medium text-zinc-900 sm:text-lg dark:text-white">
+                <h3 className="flex items-center gap-2 text-base font-medium text-foreground sm:text-lg">
                   <Trophy
                     className="size-4 text-amber-400 sm:size-5"
                     strokeWidth={1.5}
                   />
                   Класиране – {getCategoryName(cat)}
                 </h3>
-                <p className="mt-0.5 text-xs font-light text-zinc-400 sm:text-sm">
+                <p className="mt-0.5 text-xs font-light text-muted-foreground sm:text-sm">
                   {catMatches.length} от{" "}
                   {matches.filter((m) => m.categoryId === cat).length} мача
                   изиграни
@@ -264,7 +264,7 @@ export function TournamentResultsSectionView() {
                         Загуби
                       </TableHead>
                       <TableHead className="text-center">Т. Разлика</TableHead>
-                      <TableHead className="text-center font-medium text-zinc-400">
+                      <TableHead className="text-center font-medium text-muted-foreground">
                         Точки
                       </TableHead>
                     </TableRow>
@@ -294,7 +294,7 @@ export function TournamentResultsSectionView() {
                               onClick={() => handleCopyStandingLink(s.entryId)}
                               title="Копирай директен линк"
                               aria-label="Копирай директен линк"
-                              className="size-7 text-zinc-400 hover:text-indigo-600"
+                              className="size-7 text-muted-foreground hover:text-indigo-600"
                             >
                               {copiedId === s.entryId ? (
                                 <Check className="size-3.5 text-emerald-500" />
@@ -363,7 +363,7 @@ export function TournamentResultsSectionView() {
                           onClick={() => handleCopyStandingLink(s.entryId)}
                           title="Копирай директен линк"
                           aria-label="Копирай директен линк"
-                          className="size-7 text-zinc-400 hover:text-indigo-600"
+                          className="size-7 text-muted-foreground hover:text-indigo-600"
                         >
                           {copiedId === s.entryId ? (
                             <Check className="size-3.5 text-emerald-500" />
@@ -383,11 +383,11 @@ export function TournamentResultsSectionView() {
                     </div>
 
                     <div className="grid grid-cols-4 gap-2 border-t border-zinc-50 pt-3 dark:border-zinc-900">
-                      <div className="rounded-lg bg-zinc-50 py-2 text-center dark:bg-zinc-800/50">
-                        <div className="mb-1 text-[9px] tracking-widest text-zinc-400 uppercase">
+                      <div className="rounded-lg bg-muted/50 py-2 text-center">
+                        <div className="mb-1 text-[9px] tracking-widest text-muted-foreground uppercase">
                           Из.
                         </div>
-                        <div className="text-xs font-semibold text-zinc-700 tabular-nums dark:text-zinc-300">
+                        <div className="text-xs font-semibold text-foreground/80 tabular-nums">
                           {s.played}
                         </div>
                       </div>
@@ -407,11 +407,11 @@ export function TournamentResultsSectionView() {
                           {s.losses}
                         </div>
                       </div>
-                      <div className="flex flex-col items-center justify-center rounded-lg bg-zinc-50 py-2 text-center dark:bg-zinc-800/50">
-                        <div className="mb-1 text-[9px] tracking-widest text-zinc-400 uppercase">
+                      <div className="flex flex-col items-center justify-center rounded-lg bg-muted/50 py-2 text-center">
+                        <div className="mb-1 text-[9px] tracking-widest text-muted-foreground uppercase">
                           Разл.
                         </div>
-                        <span className="font-mono text-xs font-semibold tracking-wider text-zinc-700 tabular-nums dark:text-zinc-300">
+                        <span className="font-mono text-xs font-semibold tracking-wider text-foreground/80 tabular-nums">
                           {s.gamesWon}:{s.gamesLost}
                         </span>
                       </div>
@@ -421,7 +421,7 @@ export function TournamentResultsSectionView() {
               </div>
 
               {catMatches.length === 0 && (
-                <p className="mt-8 text-center text-sm font-light text-zinc-400">
+                <p className="mt-8 text-center text-sm font-light text-muted-foreground">
                   Все още няма изиграни мачове в тази категория.
                 </p>
               )}

@@ -130,7 +130,7 @@ function TournamentDetailsInner({ children }: { children: React.ReactNode }) {
           <Button
             variant="outline"
             onClick={() => setIsEditDialogOpen(true)}
-            className="rounded-xl border-slate-200 shadow-sm dark:border-zinc-800"
+            className="rounded-xl border-border shadow-sm"
           >
             <Pencil className="mr-2 size-4" /> Редактирай
           </Button>
@@ -140,14 +140,14 @@ function TournamentDetailsInner({ children }: { children: React.ReactNode }) {
       <div className="space-y-6">
         {/* Диалог за записване на участник */}
         <Dialog open={isEntryDialogOpen} onOpenChange={setIsEntryDialogOpen}>
-          <DialogContent className="flex max-h-[90dvh] w-[calc(100%-1.25rem)] flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl sm:max-h-[85vh] sm:w-full sm:max-w-2xl lg:max-w-3xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
-            <div className="flex shrink-0 items-center justify-between border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 pr-10 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+          <DialogContent className="flex max-h-[90dvh] w-[calc(100%-1.25rem)] flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl sm:max-h-[85vh] sm:w-full sm:max-w-2xl lg:max-w-3xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+            <div className="flex shrink-0 items-center justify-between border-b border-border/70 bg-muted/40 px-4 py-3 pr-10 sm:px-5 sm:py-3.5 dark:bg-zinc-900/40">
               <div className="flex items-center gap-2.5">
                 <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-primary/20">
                   <UserPlus className="size-4" />
                 </div>
                 <div className="min-w-0">
-                  <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
+                  <DialogTitle className="truncate text-base font-bold text-foreground sm:text-lg">
                     Записване за турнира
                   </DialogTitle>
                   <p className="truncate text-xs text-muted-foreground">
@@ -168,14 +168,14 @@ function TournamentDetailsInner({ children }: { children: React.ReactNode }) {
 
         {/* Диалог за редактиране на турнира */}
         <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
-          <DialogContent className="flex max-h-[90dvh] w-[calc(100%-1.25rem)] flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl sm:max-h-[85vh] sm:w-full sm:max-w-2xl lg:max-w-3xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
-            <div className="flex shrink-0 items-center justify-between border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 pr-10 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+          <DialogContent className="flex max-h-[90dvh] w-[calc(100%-1.25rem)] flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl sm:max-h-[85vh] sm:w-full sm:max-w-2xl lg:max-w-3xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+            <div className="flex shrink-0 items-center justify-between border-b border-border/70 bg-muted/40 px-4 py-3 pr-10 sm:px-5 sm:py-3.5 dark:bg-zinc-900/40">
               <div className="flex items-center gap-2.5">
                 <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400">
                   <Trophy className="size-4" />
                 </div>
                 <div className="min-w-0">
-                  <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
+                  <DialogTitle className="truncate text-base font-bold text-foreground sm:text-lg">
                     Редактиране на турнир
                   </DialogTitle>
                   <p className="truncate text-xs text-muted-foreground">

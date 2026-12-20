@@ -26,12 +26,12 @@ export function TournamentMatchesSectionView() {
 
   return (
     <BentoCard className="overflow-hidden p-0">
-      <div className="flex flex-col items-start justify-between gap-3 border-b border-zinc-100 p-3.5 sm:flex-row sm:items-center sm:p-4.5 dark:border-zinc-800">
+      <div className="flex flex-col items-start justify-between gap-3 border-b border-border/70 p-3.5 sm:flex-row sm:items-center sm:p-4.5">
         <div>
-          <h3 className="text-base font-medium text-zinc-900 sm:text-lg dark:text-white">
+          <h3 className="text-base font-medium text-foreground sm:text-lg">
             Генератор на мачове
           </h3>
-          <p className="mt-0.5 text-xs font-light text-zinc-400 sm:text-sm">
+          <p className="mt-0.5 text-xs font-light text-muted-foreground sm:text-sm">
             Схема на турнира (Система Бергер)
           </p>
         </div>
@@ -41,7 +41,7 @@ export function TournamentMatchesSectionView() {
           className={cn(
             "h-9.5 rounded-xl px-4 text-[10px] sm:text-[11px] font-medium tracking-widest uppercase shadow-none transition-all",
             matches.length > 0
-              ? "border border-zinc-200 bg-white text-zinc-950 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white"
+              ? "border border-border bg-card text-foreground hover:bg-muted/60"
               : "bg-zinc-950 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
           )}
         >
@@ -74,7 +74,7 @@ export function TournamentMatchesSectionView() {
               return (
                 <div key={cat} className="space-y-6">
                   <div className="flex items-center rounded-lg border bg-muted px-4 py-3">
-                    <h3 className="text-lg font-medium tracking-widest text-zinc-500 uppercase">
+                    <h3 className="text-lg font-medium tracking-widest text-muted-foreground uppercase">
                       {getCategoryName(cat)}
                     </h3>
                   </div>
@@ -82,7 +82,7 @@ export function TournamentMatchesSectionView() {
                   {/* Предстоящи мачове */}
                   {pendingMatches.length > 0 && (
                     <div className="ml-0 sm:ml-4">
-                      <h4 className="mb-6 flex items-center text-[11px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                      <h4 className="mb-6 flex items-center text-[11px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                         <span className="mr-2 size-2 rounded-full bg-blue-400"></span>
                         Предстоящи мачове ({pendingMatches.length})
                       </h4>
@@ -90,7 +90,7 @@ export function TournamentMatchesSectionView() {
                         {pendingMatches.map((match) => (
                           <div
                             key={match.id}
-                            className="flex flex-col justify-between rounded-2xl border border-zinc-200/80 bg-white p-3.5 sm:p-4 shadow-none transition-all hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950"
+                            className="flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-3.5 sm:p-4 shadow-none transition-all hover:border-zinc-300"
                           >
                             <div className="mb-3 flex items-center justify-between border-b pb-2 dark:border-zinc-800">
                               <Badge variant="outline" className="text-[10px]">
@@ -136,7 +136,7 @@ export function TournamentMatchesSectionView() {
                   {/* Изиграни мачове */}
                   {completedMatches.length > 0 && (
                     <div className="ml-0 sm:ml-4">
-                      <h4 className="mb-4 flex items-center text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                      <h4 className="mb-4 flex items-center text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                         <CheckCircle2
                           className="mr-2 size-4 text-emerald-500"
                           strokeWidth={1.5}
@@ -147,7 +147,7 @@ export function TournamentMatchesSectionView() {
                         {completedMatches.map((match) => (
                           <div
                             key={match.id}
-                            className="flex flex-col justify-between rounded-2xl border border-zinc-200/80 bg-zinc-50/50 p-3.5 sm:p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-900/50"
+                            className="flex flex-col justify-between rounded-2xl border border-border/80 bg-muted/40 p-3.5 sm:p-4 shadow-none"
                           >
                             <div className="mb-4 flex items-center justify-between border-b border-muted-foreground/20 pb-2">
                               <Badge
@@ -163,7 +163,7 @@ export function TournamentMatchesSectionView() {
 
                             <div className="mb-4 space-y-3">
                               <div
-                                className={`flex items-center justify-between font-light ${match.winnerEntryId === match.player1EntryId ? "text-emerald-600 dark:text-emerald-400" : "text-zinc-500"}`}
+                                className={`flex items-center justify-between font-light ${match.winnerEntryId === match.player1EntryId ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"}`}
                               >
                                 <div className="flex items-center gap-2 truncate pr-2">
                                   {match.winnerEntryId ===
@@ -179,7 +179,7 @@ export function TournamentMatchesSectionView() {
                                 срещу
                               </div>
                               <div
-                                className={`flex items-center justify-between font-light ${match.winnerEntryId === match.player2EntryId ? "text-emerald-600 dark:text-emerald-400" : "text-zinc-500"}`}
+                                className={`flex items-center justify-between font-light ${match.winnerEntryId === match.player2EntryId ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"}`}
                               >
                                 <div className="flex items-center gap-2 truncate pr-2">
                                   {match.winnerEntryId ===
@@ -200,7 +200,7 @@ export function TournamentMatchesSectionView() {
                               <Button
                                 variant="outline"
                                 size="sm"
-                                className="h-10 rounded-xl border-zinc-200 px-4 text-[10px] font-medium tracking-widest uppercase shadow-none transition-all hover:bg-zinc-950 hover:text-white dark:border-zinc-800 dark:hover:bg-zinc-100 dark:hover:text-zinc-950"
+                                className="h-10 rounded-xl border-border px-4 text-[10px] font-medium tracking-widest uppercase shadow-none transition-all hover:bg-zinc-950 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-950"
                                 onClick={() => setSelectedMatch(match)}
                               >
                                 Редактирай

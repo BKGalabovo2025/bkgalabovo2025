@@ -163,14 +163,14 @@ export function TournamentForm({
               name="title"
               render={({ field }) => (
                 <FormItem className="sm:col-span-2">
-                  <FormLabel className="text-[11px] font-medium tracking-widest text-zinc-400 uppercase">
+                  <FormLabel className="text-[11px] font-medium tracking-widest text-muted-foreground uppercase">
                     Име на турнира
                   </FormLabel>
                   <FormControl>
                     <Input
                       placeholder="Напр. Пролетен турнир Гълъбово 2026"
                       {...field}
-                      className="h-10 rounded-xl border-zinc-100 bg-zinc-50/50 text-xs sm:text-sm font-light shadow-none focus-visible:ring-primary dark:border-zinc-800 dark:bg-zinc-900/50"
+                      className="h-10 rounded-xl border-border/70 bg-muted/40 text-xs sm:text-sm font-light shadow-none focus-visible:ring-primary"
                     />
                   </FormControl>
                   <FormMessage />
@@ -190,7 +190,7 @@ export function TournamentForm({
                       </span>
                       Свържи с тренировка от графика
                     </FormLabel>
-                    <p className="mt-0.5 text-[11px] font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                    <p className="mt-0.5 text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
                       По избор — автоматично синхронизира датата, локацията и
                       позволява зареждане на участниците
                     </p>
@@ -229,12 +229,9 @@ export function TournamentForm({
                             }
                           }
                         }}
-                        className="h-10 w-full cursor-pointer appearance-none rounded-xl border border-amber-200/80 bg-white px-3 pr-9 text-xs sm:text-sm font-light text-zinc-900 shadow-none outline-none focus-visible:ring-1 focus-visible:ring-primary dark:border-zinc-800 dark:bg-zinc-950 dark:text-white"
+                        className="h-10 w-full cursor-pointer appearance-none rounded-xl border border-amber-200/80 bg-card px-3 pr-9 text-xs sm:text-sm font-light text-foreground shadow-none outline-none focus-visible:ring-1 focus-visible:ring-primary dark:border-zinc-800"
                       >
-                        <option
-                          value=""
-                          className="bg-white text-zinc-900 dark:bg-zinc-950 dark:text-white"
-                        >
+                        <option value="" className="bg-card text-foreground">
                           {loadingEvents
                             ? "Зареждане на тренировките от графика..."
                             : "— Без връзка с графика —"}
@@ -243,13 +240,13 @@ export function TournamentForm({
                           <option
                             key={event.id}
                             value={event.id}
-                            className="bg-white text-zinc-900 dark:bg-zinc-950 dark:text-white"
+                            className="bg-card text-foreground"
                           >
                             {label}
                           </option>
                         ))}
                       </select>
-                      <div className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-zinc-400 opacity-50">
+                      <div className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground opacity-50">
                         <ChevronDown className="size-4" strokeWidth={1.5} />
                       </div>
                     </div>
@@ -268,7 +265,7 @@ export function TournamentForm({
                 field: ControllerRenderProps<TournamentFormValues, "startDate">;
               }) => (
                 <FormItem>
-                  <FormLabel className="text-[11px] font-medium tracking-widest text-zinc-400 uppercase">
+                  <FormLabel className="text-[11px] font-medium tracking-widest text-muted-foreground uppercase">
                     Начална дата
                   </FormLabel>
                   <FormControl>
@@ -282,7 +279,7 @@ export function TournamentForm({
                           : "";
                         field.onChange(date);
                       }}
-                      className="h-10 rounded-xl border-zinc-100 bg-zinc-50/50 text-xs sm:text-sm font-light shadow-none focus-visible:ring-primary dark:border-zinc-800 dark:bg-zinc-900/50"
+                      className="h-10 rounded-xl border-border/70 bg-muted/40 text-xs sm:text-sm font-light shadow-none focus-visible:ring-primary"
                     />
                   </FormControl>
                   <FormMessage />
@@ -299,7 +296,7 @@ export function TournamentForm({
                 field: ControllerRenderProps<TournamentFormValues, "endDate">;
               }) => (
                 <FormItem>
-                  <FormLabel className="text-[11px] font-medium tracking-widest text-zinc-400 uppercase">
+                  <FormLabel className="text-[11px] font-medium tracking-widest text-muted-foreground uppercase">
                     Крайна дата
                   </FormLabel>
                   <FormControl>
@@ -313,7 +310,7 @@ export function TournamentForm({
                           : "";
                         field.onChange(date);
                       }}
-                      className="h-10 rounded-xl border-zinc-100 bg-zinc-50/50 text-xs sm:text-sm font-light shadow-none focus-visible:ring-primary dark:border-zinc-800 dark:bg-zinc-900/50"
+                      className="h-10 rounded-xl border-border/70 bg-muted/40 text-xs sm:text-sm font-light shadow-none focus-visible:ring-primary"
                     />
                   </FormControl>
                   <FormMessage />
@@ -330,14 +327,14 @@ export function TournamentForm({
                 field: ControllerRenderProps<TournamentFormValues, "location">;
               }) => (
                 <FormItem>
-                  <FormLabel className="text-[11px] font-medium tracking-widest text-zinc-400 uppercase">
+                  <FormLabel className="text-[11px] font-medium tracking-widest text-muted-foreground uppercase">
                     Локация
                   </FormLabel>
                   <FormControl>
                     <Input
                       placeholder="Напр. Спортна зала Гълъбово"
                       {...field}
-                      className="h-10 rounded-xl border-zinc-100 bg-zinc-50/50 text-xs sm:text-sm font-light shadow-none focus-visible:ring-primary dark:border-zinc-800 dark:bg-zinc-900/50"
+                      className="h-10 rounded-xl border-border/70 bg-muted/40 text-xs sm:text-sm font-light shadow-none focus-visible:ring-primary"
                     />
                   </FormControl>
                   <FormMessage />
@@ -354,7 +351,7 @@ export function TournamentForm({
                 field: ControllerRenderProps<TournamentFormValues, "format">;
               }) => (
                 <FormItem>
-                  <FormLabel className="text-[11px] font-medium tracking-widest text-zinc-400 uppercase">
+                  <FormLabel className="text-[11px] font-medium tracking-widest text-muted-foreground uppercase">
                     Формат на игра
                   </FormLabel>
                   <FormControl>
@@ -364,13 +361,13 @@ export function TournamentForm({
                         name="format"
                         value={field.value}
                         onChange={(e) => field.onChange(e.target.value)}
-                        className="h-10 w-full cursor-pointer appearance-none rounded-xl border border-zinc-100 bg-zinc-50/50 px-3 text-xs sm:text-sm font-light text-zinc-900 shadow-none outline-none focus-visible:ring-1 focus-visible:ring-primary dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-white"
+                        className="h-10 w-full cursor-pointer appearance-none rounded-xl border border-border/70 bg-muted/40 px-3 text-xs sm:text-sm font-light text-foreground shadow-none outline-none focus-visible:ring-1 focus-visible:ring-primary"
                       >
                         <option value="berger">Групи (Бергер)</option>
                         <option value="knockout">Елиминация</option>
                         <option value="mixed">Смесен</option>
                       </select>
-                      <div className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-zinc-400 opacity-50">
+                      <div className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground opacity-50">
                         <ChevronDown className="size-4" strokeWidth={1.5} />
                       </div>
                     </div>
@@ -389,7 +386,7 @@ export function TournamentForm({
                 field: ControllerRenderProps<TournamentFormValues, "status">;
               }) => (
                 <FormItem className="sm:col-span-2">
-                  <FormLabel className="text-[11px] font-medium tracking-widest text-zinc-400 uppercase">
+                  <FormLabel className="text-[11px] font-medium tracking-widest text-muted-foreground uppercase">
                     Статус на събитието
                   </FormLabel>
                   <FormControl>
@@ -399,14 +396,14 @@ export function TournamentForm({
                         name="status"
                         value={field.value}
                         onChange={(e) => field.onChange(e.target.value)}
-                        className="h-10 w-full cursor-pointer appearance-none rounded-xl border border-zinc-100 bg-zinc-50/50 px-3 text-xs sm:text-sm font-light text-zinc-900 shadow-none outline-none focus-visible:ring-1 focus-visible:ring-primary dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-white"
+                        className="h-10 w-full cursor-pointer appearance-none rounded-xl border border-border/70 bg-muted/40 px-3 text-xs sm:text-sm font-light text-foreground shadow-none outline-none focus-visible:ring-1 focus-visible:ring-primary"
                       >
                         <option value="upcoming">Предстоящ</option>
                         <option value="registration_open">Записване</option>
                         <option value="ongoing">В ход</option>
                         <option value="completed">Приключил</option>
                       </select>
-                      <div className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-zinc-400 opacity-50">
+                      <div className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground opacity-50">
                         <ChevronDown className="size-4" strokeWidth={1.5} />
                       </div>
                     </div>
@@ -416,7 +413,7 @@ export function TournamentForm({
               )}
             />
 
-            <div className="space-y-3 rounded-2xl border border-zinc-100 bg-zinc-50/50 p-3.5 sm:p-4 sm:col-span-2 dark:border-zinc-900 dark:bg-zinc-900/30">
+            <div className="space-y-3 rounded-2xl border border-border/70 bg-muted/40 p-3.5 sm:p-4 sm:col-span-2 dark:border-zinc-900 dark:bg-zinc-900/30">
               <div className="flex items-center justify-between">
                 <div>
                   <label
@@ -428,7 +425,7 @@ export function TournamentForm({
                     </span>{" "}
                     Такса за участие
                   </label>
-                  <p className="mt-0.5 text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
+                  <p className="mt-0.5 text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
                     Турнирът изисква ли такса?
                   </p>
                 </div>
@@ -443,7 +440,7 @@ export function TournamentForm({
                     else if (form.getValues("entryFee") === 0)
                       form.setValue("entryFee", 10);
                   }}
-                  className="size-5 cursor-pointer rounded border-zinc-300 accent-zinc-950 dark:border-zinc-700 dark:accent-white"
+                  className="size-5 cursor-pointer rounded border-border accent-zinc-950 dark:accent-white"
                 />
               </div>
 
@@ -460,7 +457,7 @@ export function TournamentForm({
                     >;
                   }) => (
                     <FormItem className="duration-300 animate-in fade-in slide-in-from-top-2">
-                      <FormLabel className="text-[11px] font-medium tracking-widest text-zinc-400 uppercase">
+                      <FormLabel className="text-[11px] font-medium tracking-widest text-muted-foreground uppercase">
                         Сума в Евро (€)
                       </FormLabel>
                       <FormControl>
@@ -471,9 +468,9 @@ export function TournamentForm({
                             onChange={(
                               e: React.ChangeEvent<HTMLInputElement>
                             ) => field.onChange(Number(e.target.value))}
-                            className="h-10 rounded-xl border-zinc-100 bg-white pr-10 text-xs sm:text-sm font-light shadow-none dark:border-zinc-800 dark:bg-zinc-950"
+                            className="h-10 rounded-xl border-border/70 bg-card pr-10 text-xs sm:text-sm font-light shadow-none"
                           />
-                          <span className="absolute top-1/2 right-3 -translate-y-1/2 font-light text-zinc-400 text-xs">
+                          <span className="absolute top-1/2 right-3 -translate-y-1/2 font-light text-muted-foreground text-xs">
                             €
                           </span>
                         </div>
@@ -504,7 +501,7 @@ export function TournamentForm({
                       </span>{" "}
                       Система за точкуване
                     </FormLabel>
-                    <p className="mt-0.5 text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
+                    <p className="mt-0.5 text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
                       Резултатите ще се валидират спрямо избрания формат.
                     </p>
                   </div>
@@ -515,7 +512,7 @@ export function TournamentForm({
                         name="matchFormatId"
                         value={field.value}
                         onChange={(e) => field.onChange(e.target.value)}
-                        className="h-10 w-full cursor-pointer appearance-none rounded-xl border border-primary/10 bg-white px-3 text-xs sm:text-sm font-light text-zinc-900 shadow-none outline-none focus-visible:ring-1 focus-visible:ring-primary dark:bg-zinc-950 dark:text-white"
+                        className="h-10 w-full cursor-pointer appearance-none rounded-xl border border-primary/10 bg-card px-3 text-xs sm:text-sm font-light text-foreground shadow-none outline-none focus-visible:ring-1 focus-visible:ring-primary"
                       >
                         {MATCH_FORMAT_PRESETS.map((preset) => (
                           <option key={preset.id} value={preset.id}>
@@ -523,7 +520,7 @@ export function TournamentForm({
                           </option>
                         ))}
                       </select>
-                      <div className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-zinc-400 opacity-50">
+                      <div className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground opacity-50">
                         <ChevronDown className="size-4" strokeWidth={1.5} />
                       </div>
                     </div>
@@ -544,7 +541,7 @@ export function TournamentForm({
                   "countsForRanking"
                 >;
               }) => (
-                <FormItem className="flex flex-row items-center justify-between rounded-2xl border border-zinc-100 bg-zinc-50/50 p-3.5 sm:p-4 sm:col-span-2 dark:border-zinc-900 dark:bg-zinc-900/30">
+                <FormItem className="flex flex-row items-center justify-between rounded-2xl border border-border/70 bg-muted/40 p-3.5 sm:p-4 sm:col-span-2 dark:border-zinc-900 dark:bg-zinc-900/30">
                   <div className="space-y-0.5">
                     <label
                       htmlFor="tournament-countsForRanking"
@@ -556,7 +553,7 @@ export function TournamentForm({
                       />
                       Ранглиста
                     </label>
-                    <p className="text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
+                    <p className="text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
                       Резултатите носят точки за класирането
                     </p>
                   </div>
@@ -567,7 +564,7 @@ export function TournamentForm({
                       type="checkbox"
                       checked={field.value}
                       onChange={(e) => field.onChange(e.target.checked)}
-                      className="size-5 cursor-pointer rounded border-zinc-300 accent-zinc-950 dark:border-zinc-700 dark:accent-white"
+                      className="size-5 cursor-pointer rounded border-border accent-zinc-950 dark:accent-white"
                     />
                   </FormControl>
                 </FormItem>
@@ -586,7 +583,7 @@ export function TournamentForm({
                 >;
               }) => (
                 <FormItem>
-                  <FormLabel className="text-[11px] font-medium tracking-widest text-zinc-400 uppercase">
+                  <FormLabel className="text-[11px] font-medium tracking-widest text-muted-foreground uppercase">
                     Коефициент
                   </FormLabel>
                   <FormControl>
@@ -597,7 +594,7 @@ export function TournamentForm({
                       onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                         field.onChange(Number(e.target.value))
                       }
-                      className="h-10 rounded-xl border-zinc-100 bg-zinc-50/50 text-xs sm:text-sm font-light shadow-none dark:border-zinc-800 dark:bg-zinc-900/50"
+                      className="h-10 rounded-xl border-border/70 bg-muted/40 text-xs sm:text-sm font-light shadow-none"
                     />
                   </FormControl>
                   <FormMessage />
@@ -616,12 +613,12 @@ export function TournamentForm({
                   "categories"
                 >;
               }) => (
-                <FormItem className="rounded-2xl border border-zinc-100 bg-white p-3.5 sm:p-4 sm:col-span-2 dark:border-zinc-900 dark:bg-zinc-950">
+                <FormItem className="rounded-2xl border border-border/70 bg-card p-3.5 sm:p-4 sm:col-span-2 dark:border-zinc-900">
                   <div className="mb-3">
                     <div className="text-sm font-medium text-foreground">
                       Категории
                     </div>
-                    <p className="mt-0.5 text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
+                    <p className="mt-0.5 text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
                       Изберете дисциплини за провеждане
                     </p>
                   </div>
@@ -635,7 +632,7 @@ export function TournamentForm({
                             "flex cursor-pointer flex-row items-center space-x-2.5 rounded-xl border p-2.5 transition-all",
                             isChecked
                               ? "border-primary/20 bg-primary/5 text-primary dark:border-primary/30 dark:bg-primary/10"
-                              : "border-zinc-100 bg-zinc-50/50 text-zinc-500 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400 dark:hover:bg-zinc-900"
+                              : "border-border/70 bg-muted/40 text-muted-foreground hover:bg-muted/60"
                           )}
                           onClick={() =>
                             handleCategoryToggle(
@@ -660,7 +657,7 @@ export function TournamentForm({
                               )
                             }
                             onClick={(e) => e.stopPropagation()}
-                            className="size-4.5 cursor-pointer rounded border-zinc-300 accent-zinc-950 dark:border-zinc-700 dark:accent-white"
+                            className="size-4.5 cursor-pointer rounded border-border accent-zinc-950 dark:accent-white"
                           />
                           <label
                             htmlFor={`cat-${item.id}`}
@@ -689,14 +686,14 @@ export function TournamentForm({
                 >;
               }) => (
                 <FormItem className="sm:col-span-2">
-                  <FormLabel className="text-[11px] font-medium tracking-widest text-zinc-400 uppercase">
+                  <FormLabel className="text-[11px] font-medium tracking-widest text-muted-foreground uppercase">
                     Описание / Бележки
                   </FormLabel>
                   <FormControl>
                     <Textarea
                       placeholder="Допълнителна информация за турнира..."
                       {...field}
-                      className="min-h-20 rounded-xl border-zinc-100 bg-zinc-50/50 p-3 text-xs sm:text-sm font-light shadow-none focus-visible:ring-primary dark:border-zinc-800 dark:bg-zinc-900/50"
+                      className="min-h-20 rounded-xl border-border/70 bg-muted/40 p-3 text-xs sm:text-sm font-light shadow-none focus-visible:ring-primary"
                     />
                   </FormControl>
                   <FormMessage />
@@ -707,14 +704,14 @@ export function TournamentForm({
         </div>
 
         {/* Fixed Sticky Footer */}
-        <div className="shrink-0 flex items-center justify-end gap-2 border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/80">
+        <div className="shrink-0 flex items-center justify-end gap-2 border-t border-border/70 bg-muted/50 px-4 py-2.5 sm:px-5 sm:py-3">
           <Button
             type="button"
             variant="ghost"
             size="sm"
             onClick={onClose}
             disabled={isSubmitting}
-            className="h-9 rounded-xl px-4 text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+            className="h-9 rounded-xl px-4 text-xs font-bold text-muted-foreground hover:text-foreground"
           >
             Отказ
           </Button>

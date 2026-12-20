@@ -101,7 +101,7 @@ export function SearchableMemberSelect({
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
         className={cn(
-          "flex h-9.5 w-full items-center justify-between rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-xs sm:text-sm shadow-xs transition-all",
+          "flex h-9.5 w-full items-center justify-between rounded-xl border border-border bg-white px-3 py-1.5 text-xs sm:text-sm shadow-xs transition-all",
           "hover:border-zinc-300 hover:bg-zinc-50/50 focus:outline-none focus:ring-2 focus:ring-primary/20",
           "dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/50",
           disabled && "cursor-not-allowed opacity-50",
@@ -120,7 +120,7 @@ export function SearchableMemberSelect({
                 {selectedMember.firstName} {selectedMember.lastName}
               </span>
               {selectedMember.ageGroup && (
-                <span className="hidden sm:inline-block rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+                <span className="hidden sm:inline-block rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
                   {selectedMember.ageGroup}
                 </span>
               )}
@@ -133,7 +133,7 @@ export function SearchableMemberSelect({
           )}
         </div>
 
-        <div className="flex items-center gap-1 text-zinc-400">
+        <div className="flex items-center gap-1 text-muted-foreground">
           {selectedMember && !disabled && (
             <span
               role="button"
@@ -149,7 +149,7 @@ export function SearchableMemberSelect({
                   onChange("");
                 }
               }}
-              className="rounded-md p-0.5 hover:bg-zinc-100 hover:text-zinc-600 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
+              className="rounded-md p-0.5 hover:bg-muted hover:text-zinc-600 dark:hover:text-zinc-200"
             >
               <X className="size-3.5" />
             </span>
@@ -163,25 +163,25 @@ export function SearchableMemberSelect({
         <div
           role="listbox"
           aria-label="Списък със състезатели"
-          className="absolute z-50 mt-1.5 flex max-h-72 w-full flex-col overflow-hidden rounded-xl border border-zinc-200/90 bg-white p-1.5 shadow-xl transition-all dark:border-zinc-800 dark:bg-zinc-950"
+          className="absolute z-50 mt-1.5 flex max-h-72 w-full flex-col overflow-hidden rounded-xl border border-zinc-200/90 bg-card p-1.5 shadow-xl transition-all"
         >
           {/* Search Input Box */}
           <div className="relative mb-1.5 shrink-0">
-            <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-zinc-400" />
+            <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
             <input
               ref={inputRef}
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Търсене на състезател по име..."
-              className="h-8.5 w-full rounded-lg border border-zinc-200 bg-zinc-50/80 pr-7 pl-8 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-primary/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary/20 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:bg-zinc-950"
+              className="h-8.5 w-full rounded-lg border border-border bg-muted/50 pr-7 pl-8 text-xs text-foreground placeholder:text-zinc-400 focus:border-primary/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary/20 dark:placeholder:text-zinc-500 dark:focus:bg-zinc-950"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Изчисти търсенето"
-                className="absolute top-1/2 right-2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
+                className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground hover:text-zinc-600 dark:hover:text-zinc-200"
               >
                 <X className="size-3" />
               </button>
@@ -205,7 +205,7 @@ export function SearchableMemberSelect({
                       "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-xs transition-colors",
                       isSelected
                         ? "bg-primary/10 font-semibold text-primary dark:bg-primary/20 dark:text-primary-foreground"
-                        : "text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800/80 dark:hover:text-white"
+                        : "text-foreground/80 hover:bg-muted hover:text-foreground dark:hover:bg-zinc-800/80"
                     )}
                   >
                     <div className="flex min-w-0 items-center gap-2">
@@ -214,7 +214,7 @@ export function SearchableMemberSelect({
                           "flex size-6 shrink-0 items-center justify-center rounded-full text-[10px] font-bold",
                           isSelected
                             ? "bg-primary text-white"
-                            : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
+                            : "bg-muted text-muted-foreground"
                         )}
                       >
                         {m.firstName?.[0] || ""}
@@ -225,7 +225,7 @@ export function SearchableMemberSelect({
                           {m.firstName} {m.lastName}
                         </p>
                         {m.ageGroup && (
-                          <p className="truncate text-[10px] text-zinc-400">
+                          <p className="truncate text-[10px] text-muted-foreground">
                             {m.ageGroup}
                           </p>
                         )}
@@ -238,11 +238,11 @@ export function SearchableMemberSelect({
                 );
               })
             ) : (
-              <div className="py-6 text-center text-xs text-zinc-400">
+              <div className="py-6 text-center text-xs text-muted-foreground">
                 <User className="mx-auto mb-1.5 size-5 opacity-40" />
                 <p>Няма намерени състезатели</p>
                 {searchQuery && (
-                  <p className="mt-0.5 text-[10px] text-zinc-400">
+                  <p className="mt-0.5 text-[10px] text-muted-foreground">
                     за &quot;{searchQuery}&quot;
                   </p>
                 )}

@@ -89,18 +89,18 @@ export function TournamentParticipantsSectionView() {
 
   return (
     <BentoCard className="overflow-hidden p-0">
-      <div className="flex flex-col items-start justify-between gap-3 border-b border-zinc-100 p-3.5 sm:flex-row sm:items-center sm:p-4.5 dark:border-zinc-800">
+      <div className="flex flex-col items-start justify-between gap-3 border-b border-border/70 p-3.5 sm:flex-row sm:items-center sm:p-4.5">
         <div className="flex flex-1 flex-col sm:flex-row sm:items-center gap-3 w-full">
           <div>
-            <h3 className="text-base font-medium text-zinc-900 sm:text-lg dark:text-white">
+            <h3 className="text-base font-medium text-foreground sm:text-lg">
               Списък с участници
             </h3>
-            <p className="mt-0.5 text-xs font-light text-zinc-400 sm:text-sm">
+            <p className="mt-0.5 text-xs font-light text-muted-foreground sm:text-sm">
               Всички регистрирани играчи за този турнир
             </p>
           </div>
           <div className="relative flex-1 max-w-xs">
-            <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-zinc-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input
               placeholder="Търсене на участник..."
               value={searchQuery}
@@ -192,7 +192,7 @@ export function TournamentParticipantsSectionView() {
                           entry.partnerMemberId ? (
                             <Link
                               href={`/members/${entry.partnerMemberId}`}
-                              className="font-medium text-zinc-900 hover:text-indigo-600 hover:underline dark:text-zinc-100 dark:hover:text-indigo-400"
+                              className="font-medium text-foreground hover:text-indigo-600 hover:underline dark:hover:text-indigo-400"
                             >
                               {getPlayerName(
                                 entry.partnerMemberId,
@@ -218,7 +218,7 @@ export function TournamentParticipantsSectionView() {
                               onClick={() => handleCopyLink(entry.id!)}
                               title="Копирай директен линк към участник"
                               aria-label="Копирай директен линк към участник"
-                              className="text-zinc-400 hover:text-indigo-600"
+                              className="text-muted-foreground hover:text-indigo-600"
                             >
                               {copiedId === entry.id ? (
                                 <Check className="size-4 text-emerald-500" />
@@ -271,7 +271,7 @@ export function TournamentParticipantsSectionView() {
                           onClick={() => handleCopyLink(entry.id!)}
                           title="Копирай директен линк към участник"
                           aria-label="Копирай директен линк към участник"
-                          className="size-8 shrink-0 rounded-lg text-zinc-400 hover:text-indigo-600"
+                          className="size-8 shrink-0 rounded-lg text-muted-foreground hover:text-indigo-600"
                         >
                           {copiedId === entry.id ? (
                             <Check className="size-4 text-emerald-500" />
@@ -299,7 +299,7 @@ export function TournamentParticipantsSectionView() {
                       {entry.memberId ? (
                         <Link
                           href={`/members/${entry.memberId}`}
-                          className="text-sm font-medium text-zinc-900 hover:text-indigo-600 hover:underline dark:text-white dark:hover:text-indigo-400"
+                          className="text-sm font-medium text-foreground hover:text-indigo-600 hover:underline dark:hover:text-indigo-400"
                         >
                           {getPlayerName(entry.memberId, entry.externalName)}
                         </Link>
@@ -317,7 +317,7 @@ export function TournamentParticipantsSectionView() {
                         {entry.partnerMemberId ? (
                           <Link
                             href={`/members/${entry.partnerMemberId}`}
-                            className="text-sm font-medium text-zinc-900 hover:text-indigo-600 hover:underline dark:text-white dark:hover:text-indigo-400"
+                            className="text-sm font-medium text-foreground hover:text-indigo-600 hover:underline dark:hover:text-indigo-400"
                           >
                             {getPlayerName(
                               entry.partnerMemberId,

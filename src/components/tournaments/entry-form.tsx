@@ -168,7 +168,7 @@ export function EntryForm({
                       <SelectValue placeholder="Изберете дисциплина" />
                     </SelectTrigger>
                   </FormControl>
-                  <SelectContent className="z-50 max-h-75 overflow-y-auto border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
+                  <SelectContent className="z-50 max-h-75 overflow-y-auto border-border bg-card">
                     {allowedCategories.map((cat) => (
                       <SelectItem key={cat} value={cat}>
                         {getCategoryName(cat)}
@@ -199,7 +199,7 @@ export function EntryForm({
           </div>
 
           {isBulkMode && !isDoubles ? (
-            <div className="space-y-2.5 rounded-xl border border-zinc-200/90 bg-zinc-50/50 p-3 dark:border-zinc-800 dark:bg-zinc-900/30">
+            <div className="space-y-2.5 rounded-xl border border-zinc-200/90 bg-muted/40 p-3 dark:bg-zinc-900/30">
               <div className="flex items-center justify-between">
                 <FormLabel className="text-xs font-semibold text-foreground">
                   Избери участници ({selectedMemberIds.length})
@@ -228,7 +228,7 @@ export function EntryForm({
                       <button
                         type="button"
                         onClick={() => setSelectedMemberIds([])}
-                        className="text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-300"
+                        className="text-muted-foreground hover:text-foreground dark:hover:text-zinc-300"
                       >
                         Изчисти
                       </button>
@@ -239,19 +239,19 @@ export function EntryForm({
 
               {/* Търсачка за състезатели в групов режим */}
               <div className="relative">
-                <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-zinc-400" />
+                <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   value={bulkSearch}
                   onChange={(e) => setBulkSearch(e.target.value)}
                   placeholder="Търсене на състезател по име..."
-                  className="h-8.5 rounded-lg border-zinc-200 bg-white pr-7 pl-8 text-xs focus-visible:ring-1 focus-visible:ring-primary dark:border-zinc-800 dark:bg-zinc-900"
+                  className="h-8.5 rounded-lg border-border bg-card pr-7 pl-8 text-xs focus-visible:ring-1 focus-visible:ring-primary"
                 />
                 {bulkSearch && (
                   <button
                     type="button"
                     onClick={() => setBulkSearch("")}
                     aria-label="Изчисти търсенето"
-                    className="absolute top-1/2 right-2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
+                    className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground hover:text-zinc-600 dark:hover:text-zinc-200"
                   >
                     <X className="size-3" />
                   </button>
@@ -284,7 +284,7 @@ export function EntryForm({
                         {m.firstName} {m.lastName}
                       </span>
                       {m.ageGroup && (
-                        <span className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+                        <span className="rounded-md bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
                           {m.ageGroup}
                         </span>
                       )}
@@ -439,14 +439,14 @@ export function EntryForm({
         </div>
 
         {/* Fixed Sticky Footer */}
-        <div className="shrink-0 flex items-center justify-end gap-2 border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="shrink-0 flex items-center justify-end gap-2 border-t border-border/70 bg-muted/50 px-4 py-2.5 sm:px-5 sm:py-3">
           <Button
             type="button"
             variant="ghost"
             size="sm"
             onClick={onClose}
             disabled={isSubmitting}
-            className="h-9 rounded-xl px-4 text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+            className="h-9 rounded-xl px-4 text-xs font-bold text-muted-foreground hover:text-foreground"
           >
             <X className="mr-1.5 size-3.5" /> Отказ
           </Button>
