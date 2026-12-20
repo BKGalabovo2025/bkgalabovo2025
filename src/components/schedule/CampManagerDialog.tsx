@@ -302,10 +302,10 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
     >
       <DialogContent
         key={event?.id}
-        className="flex max-h-[90dvh] sm:max-h-[85vh] h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-4xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5"
+        className="flex max-h-[90dvh] sm:max-h-[85vh] h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-4xl flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5"
         aria-describedby={descriptionId}
       >
-        <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div className="shrink-0 border-b border-border/70 bg-muted/40 px-4 py-3 sm:px-5 sm:py-3.5 dark:bg-zinc-900/40">
           <DialogHeader>
             <div className="flex items-center gap-3">
               <div className="rounded-xl bg-emerald-100 p-2 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400">
@@ -317,7 +317,7 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
                 </DialogTitle>
                 <DialogDescription
                   id={descriptionId}
-                  className="mt-0.5 line-clamp-1 text-xs text-zinc-500"
+                  className="mt-0.5 line-clamp-1 text-xs text-muted-foreground"
                 >
                   {event?.title || "Лагер"}
                 </DialogDescription>
@@ -327,7 +327,7 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
 
           <div className="mt-3 flex flex-col items-end justify-between gap-3 sm:flex-row">
             <div className="w-full space-y-1.5 sm:w-1/3">
-              <span className="text-xs font-semibold tracking-widest text-zinc-600 uppercase dark:text-zinc-400">
+              <span className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
                 Обща цена / Застраховка
               </span>
               <div className="flex gap-2">
@@ -354,7 +354,7 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
 
             <div className="flex w-full gap-2 sm:w-2/3">
               <div className="relative flex-1">
-                <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-zinc-400" />
+                <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   placeholder="Търсене на член..."
                   value={searchTerm}
@@ -387,7 +387,7 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
           <div className="space-y-4 p-3.5 sm:p-4.5">
             {/* Members Search Results (to add to camp) */}
             {searchTerm && (
-              <div className="border-b border-zinc-100 pb-4 dark:border-zinc-900">
+              <div className="border-b border-border/70 pb-4 dark:border-zinc-900">
                 <h3 className="mb-4 text-sm font-semibold text-foreground">
                   Резултати от търсенето
                 </h3>
@@ -404,7 +404,7 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
                         className={`flex cursor-pointer items-center justify-between rounded-xl border p-3 transition-colors ${
                           isPresent
                             ? "border-emerald-200 bg-emerald-50 dark:border-emerald-900/30 dark:bg-emerald-900/10"
-                            : "border-zinc-100 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-800/50"
+                            : "border-border/70 hover:bg-muted/60"
                         }`}
                       >
                         <span className="text-sm font-medium">
@@ -413,7 +413,7 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
                         {isPresent ? (
                           <Check className="size-4 text-emerald-500" />
                         ) : (
-                          <Plus className="size-4 text-zinc-400" />
+                          <Plus className="size-4 text-muted-foreground" />
                         )}
                       </div>
                     );
@@ -440,7 +440,7 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
                   return (
                     <div
                       key={attendee.memberId}
-                      className="flex flex-col items-center justify-between gap-3 rounded-xl border border-zinc-100 bg-white p-4 shadow-sm sm:flex-row dark:border-zinc-800 dark:bg-zinc-900/50"
+                      className="flex flex-col items-center justify-between gap-3 rounded-xl border border-border/70 bg-card p-4 shadow-sm sm:flex-row"
                     >
                       {/* Info & Medical */}
                       <div className="flex w-full flex-1 items-center gap-4 sm:w-auto">
@@ -465,7 +465,7 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
                             </span>
                             {(attendee.isGuest ||
                               attendee.memberId?.startsWith("guest_")) && (
-                              <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-bold tracking-wider text-zinc-600 uppercase dark:bg-zinc-800 dark:text-zinc-300">
+                              <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
                                 Гост
                               </span>
                             )}
@@ -503,14 +503,14 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
                                 }
                               />
                               <span
-                                className={`font-medium ${attendee.isCampLeader ? "text-amber-600" : "text-zinc-500"}`}
+                                className={`font-medium ${attendee.isCampLeader ? "text-amber-600" : "text-muted-foreground"}`}
                               >
                                 Ръководител
                               </span>
                             </label>
 
                             <div className="flex items-center gap-2">
-                              <Hotel className="size-3 text-zinc-400" />
+                              <Hotel className="size-3 text-muted-foreground" />
                               <Input
                                 placeholder="Стая №"
                                 value={attendee.campRoom || ""}
@@ -529,10 +529,12 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
                       </div>
 
                       {/* Finances */}
-                      <div className="mt-4 flex w-full flex-col items-end gap-2 border-t border-zinc-100 pt-4 sm:mt-0 sm:w-auto sm:border-t-0 sm:pt-0 dark:border-zinc-800">
+                      <div className="mt-4 flex w-full flex-col items-end gap-2 border-t border-border/70 pt-4 sm:mt-0 sm:w-auto sm:border-t-0 sm:pt-0">
                         {/* Custom Price */}
                         <div className="flex items-center gap-3">
-                          <span className="text-xs text-zinc-500">Цена:</span>
+                          <span className="text-xs text-muted-foreground">
+                            Цена:
+                          </span>
                           <Input
                             type="number"
                             placeholder={totalCampPrice.toString()}
@@ -552,7 +554,9 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
 
                         {/* Deposit */}
                         <div className="flex items-center gap-3">
-                          <span className="text-xs text-zinc-500">Капаро:</span>
+                          <span className="text-xs text-muted-foreground">
+                            Капаро:
+                          </span>
                           {deposit > 0 ? (
                             <div className="flex items-center gap-1">
                               <span className="font-mono text-sm font-medium text-emerald-600">
@@ -632,7 +636,7 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
                         {/* Remainder */}
                         {deposit > 0 && attendeePrice > 0 && (
                           <div className="flex items-center gap-3">
-                            <span className="text-xs text-zinc-500">
+                            <span className="text-xs text-muted-foreground">
                               Остатък:
                             </span>
                             {isFullyPaid ? (
@@ -707,7 +711,7 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
                         {/* Insurance */}
                         {campInsurancePrice > 0 && (
                           <div className="flex items-center gap-3">
-                            <span className="text-xs text-zinc-500">
+                            <span className="text-xs text-muted-foreground">
                               Застраховка:
                             </span>
                             {attendee.campInsurancePaid &&
@@ -785,7 +789,7 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
                 })}
 
                 {attendeesList.length === 0 && (
-                  <div className="rounded-xl border border-dashed py-8 text-center text-sm text-zinc-500 dark:border-zinc-800">
+                  <div className="rounded-xl border border-dashed py-8 text-center text-sm text-muted-foreground dark:border-zinc-800">
                     Няма добавени участници. Изберете от списъка долу или
                     добавете гост.
                   </div>
@@ -795,9 +799,9 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
           </div>
         </ScrollArea>
 
-        <div className="shrink-0 border-t border-zinc-100 bg-zinc-50/80 px-4 py-3 sm:px-6 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="shrink-0 border-t border-border/70 bg-muted/50 px-4 py-3 sm:px-6 sm:py-3.5">
           <div className="flex w-full items-center justify-between">
-            <div className="text-xs font-medium text-zinc-500">
+            <div className="text-xs font-medium text-muted-foreground">
               <span className="font-bold text-foreground">
                 {attendeesList.length}
               </span>{" "}

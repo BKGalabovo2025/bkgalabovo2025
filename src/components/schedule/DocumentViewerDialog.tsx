@@ -367,8 +367,8 @@ const RtfViewer: React.FC<{
   }
 
   return (
-    <div className="flex size-full flex-col overflow-hidden bg-zinc-100 dark:bg-zinc-950">
-      <div className="shrink-0 flex items-center justify-between border-b border-zinc-200 bg-white/90 px-4 py-2.5 backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/90">
+    <div className="flex size-full flex-col overflow-hidden bg-muted">
+      <div className="shrink-0 flex items-center justify-between border-b border-border bg-white/90 px-4 py-2.5 backdrop-blur-sm dark:bg-zinc-900/90">
         <div className="flex items-center gap-2">
           <FileCode className="size-4 text-blue-600" />
           <span className="text-xs font-semibold text-foreground/85">
@@ -386,7 +386,7 @@ const RtfViewer: React.FC<{
         </a>
       </div>
       <div className="flex-1 overflow-auto p-4 sm:p-6">
-        <div className="mx-auto max-w-4xl rounded-xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="mx-auto max-w-4xl rounded-xl border border-border bg-card p-6 shadow-sm">
           <pre className="whitespace-pre-wrap font-sans text-xs sm:text-sm leading-relaxed text-foreground">
             {content}
           </pre>
@@ -413,7 +413,7 @@ const DocxContentRenderer: React.FC<{ blocks: DocxBlock[] }> = ({ blocks }) => {
 
           const headingClass = block.isHeading
             ? block.headingLevel === 1
-              ? "text-base sm:text-lg font-bold text-zinc-950 dark:text-white pt-2 pb-1"
+              ? "text-base sm:text-lg font-bold text-foreground pt-2 pb-1"
               : "text-sm sm:text-base font-semibold text-foreground pt-1.5 pb-0.5"
             : "";
 
@@ -455,14 +455,14 @@ const DocxContentRenderer: React.FC<{ blocks: DocxBlock[] }> = ({ blocks }) => {
                       key={rowIdx}
                       className={
                         rowIdx === 0
-                          ? "bg-zinc-50 font-semibold dark:bg-zinc-800"
+                          ? "bg-muted/50 font-semibold"
                           : "border-t border-border"
                       }
                     >
                       {row.cells.map((cell, cellIdx) => (
                         <td
                           key={cellIdx}
-                          className="border-r last:border-r-0 border-zinc-200 p-2 sm:p-2.5 dark:border-zinc-800 align-top"
+                          className="border-r last:border-r-0 border-border p-2 sm:p-2.5 align-top"
                         >
                           <DocxContentRenderer blocks={cell.paragraphs} />
                         </td>
@@ -587,8 +587,8 @@ const DocxViewer: React.FC<{
   }
 
   return (
-    <div className="flex size-full flex-col overflow-hidden bg-zinc-100 dark:bg-zinc-950">
-      <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 bg-white/95 px-4 py-2.5 backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/95">
+    <div className="flex size-full flex-col overflow-hidden bg-muted">
+      <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-b border-border bg-white/95 px-4 py-2.5 backdrop-blur-sm dark:bg-zinc-900/95">
         <div className="flex items-center gap-2">
           <FileCode className="size-4 text-blue-600" />
           <span className="text-xs font-semibold text-foreground/85">
@@ -600,7 +600,7 @@ const DocxViewer: React.FC<{
             <button
               type="button"
               onClick={onSwitchToExternalViewer}
-              className="flex items-center gap-1.5 text-xs font-medium text-zinc-600 hover:text-blue-600 dark:text-zinc-400 dark:hover:text-blue-400 cursor-pointer"
+              className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer"
             >
               <ExternalLink className="size-3.5" />
               Външен четец (Google / Office)
@@ -619,7 +619,7 @@ const DocxViewer: React.FC<{
       </div>
 
       <div className="flex-1 overflow-auto p-4 sm:p-6 lg:p-8">
-        <div className="mx-auto max-w-4xl min-h-125 rounded-xl border border-zinc-200 bg-white p-6 sm:p-10 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="mx-auto max-w-4xl min-h-125 rounded-xl border border-border bg-card p-6 sm:p-10 shadow-sm">
           <DocxContentRenderer blocks={blocks} />
         </div>
       </div>
@@ -729,7 +729,7 @@ const DocumentViewerBody: React.FC<ViewerBodyProps> = ({
   if (isOffice || (isDocx && showDocxExternal)) {
     if (isLocalUrl) {
       return (
-        <div className="flex size-full flex-col items-center justify-center p-8 text-center bg-slate-50 dark:bg-zinc-900/50">
+        <div className="flex size-full flex-col items-center justify-center p-8 text-center bg-muted/50">
           <div className="mb-4 rounded-2xl bg-white p-4 shadow-sm dark:bg-zinc-800">
             {getDocumentIcon(documentType, "size-10")}
           </div>
@@ -763,7 +763,7 @@ const DocumentViewerBody: React.FC<ViewerBodyProps> = ({
 
     return (
       <div className="flex size-full flex-col">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 bg-amber-50/90 px-4 py-2 text-xs text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-200">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-amber-50/90 px-4 py-2 text-xs text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-200">
           <span>
             Визуализация през <strong>{currentViewerName}</strong>. Ако
             документът не се зарежда:
@@ -995,9 +995,9 @@ export const DocumentViewerDialog: React.FC<DocumentViewerDialogProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="flex max-h-[94dvh] sm:max-h-[90vh] h-[90vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-5xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+      <DialogContent className="flex max-h-[94dvh] sm:max-h-[90vh] h-[90vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-5xl flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
         {/* Header */}
-        <div className="flex shrink-0 items-center justify-between border-b border-zinc-100 bg-zinc-50/70 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/50">
+        <div className="flex shrink-0 items-center justify-between border-b border-border/70 bg-muted/40 px-4 py-2.5 sm:px-5 sm:py-3">
           <DialogHeader className="p-0 max-w-[55%] sm:max-w-[70%]">
             <div className="flex items-center gap-2.5 sm:gap-3">
               <div className="rounded-xl bg-white p-1.5 sm:p-2 shadow-xs dark:bg-zinc-800 shrink-0">
@@ -1024,7 +1024,7 @@ export const DocumentViewerDialog: React.FC<DocumentViewerDialogProps> = ({
               variant="outline"
               size="sm"
               asChild
-              className="h-9 gap-1.5 rounded-xl border-zinc-200 bg-white text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+              className="h-9 gap-1.5 rounded-xl border-border bg-card text-xs font-medium text-foreground/80 hover:bg-muted"
             >
               <a
                 href={documentUrl}
@@ -1055,7 +1055,7 @@ export const DocumentViewerDialog: React.FC<DocumentViewerDialogProps> = ({
                   };
                 }
               }}
-              className="h-9 gap-1.5 rounded-xl border-zinc-200 bg-white text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+              className="h-9 gap-1.5 rounded-xl border-border bg-card text-xs font-medium text-foreground/80 hover:bg-muted"
               title="Принтирай наредбата"
             >
               <Printer className="size-3.5" />
@@ -1066,7 +1066,7 @@ export const DocumentViewerDialog: React.FC<DocumentViewerDialogProps> = ({
               variant="outline"
               size="sm"
               asChild
-              className="h-9 gap-1.5 rounded-xl border-zinc-200 bg-white text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+              className="h-9 gap-1.5 rounded-xl border-border bg-card text-xs font-medium text-foreground/80 hover:bg-muted"
             >
               <a href={documentUrl} target="_blank" rel="noopener noreferrer">
                 <ExternalLink className="size-3.5" />
@@ -1077,7 +1077,7 @@ export const DocumentViewerDialog: React.FC<DocumentViewerDialogProps> = ({
         </div>
 
         {/* Content Viewer Body */}
-        <div className="relative flex-1 overflow-hidden bg-zinc-100 dark:bg-zinc-900">
+        <div className="relative flex-1 overflow-hidden bg-muted">
           <DocumentViewerBody
             isPdf={isPdf}
             isDocx={isDocx}

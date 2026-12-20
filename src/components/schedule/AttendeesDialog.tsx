@@ -197,17 +197,17 @@ export const AttendeesDialog: React.FC<AttendeesDialogProps> = ({
       >
         <DialogContent
           key={event?.id}
-          className="flex max-h-[90dvh] sm:max-h-[85vh] h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5"
+          className="flex max-h-[90dvh] sm:max-h-[85vh] h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-xl flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5"
           aria-describedby={descriptionId}
         >
-          <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+          <div className="shrink-0 border-b border-border/70 bg-muted/40 px-4 py-3 sm:px-5 sm:py-3.5 dark:bg-zinc-900/40">
             <DialogHeader>
               <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
                 Присъстващи
               </DialogTitle>
               <DialogDescription
                 id={descriptionId}
-                className="mt-0.5 line-clamp-1 text-xs text-zinc-500"
+                className="mt-0.5 line-clamp-1 text-xs text-muted-foreground"
               >
                 {event?.title || "Събитие"}
               </DialogDescription>
@@ -215,12 +215,12 @@ export const AttendeesDialog: React.FC<AttendeesDialogProps> = ({
 
             <div className="mt-3">
               <div className="relative">
-                <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-zinc-400" />
+                <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   placeholder="Търсене на състезател..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="h-9 sm:h-10 rounded-xl border-zinc-200 bg-white pl-10 text-xs sm:text-sm transition-all focus:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900"
+                  className="h-9 sm:h-10 rounded-xl border-border bg-card pl-10 text-xs sm:text-sm transition-all focus:border-zinc-400"
                 />
               </div>
             </div>
@@ -281,20 +281,20 @@ export const AttendeesDialog: React.FC<AttendeesDialogProps> = ({
                       }}
                       className={`group flex items-center justify-between rounded-lg px-3 py-2.5 transition-all ${
                         isBeforeRegistration
-                          ? "cursor-not-allowed bg-zinc-50/50 text-zinc-400 opacity-40 dark:bg-zinc-900/10 dark:text-zinc-600"
+                          ? "cursor-not-allowed bg-muted/40 text-muted-foreground opacity-40 dark:bg-zinc-900/10 dark:text-zinc-600"
                           : isPresent
                             ? "cursor-pointer bg-primary/10 text-primary"
-                            : "cursor-pointer text-zinc-700 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-900/50"
+                            : "cursor-pointer text-foreground/80 hover:bg-muted/60 dark:hover:bg-zinc-900/50"
                       }`}
                     >
                       <div className="flex min-w-0 items-center gap-3">
                         <div
                           className={`flex size-5 shrink-0 items-center justify-center rounded border transition-all ${
                             isBeforeRegistration
-                              ? "border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900"
+                              ? "border-border bg-muted"
                               : isPresent
                                 ? "border-primary bg-primary text-white"
-                                : "border-zinc-300 bg-white dark:border-zinc-800 dark:bg-zinc-900"
+                                : "border-border bg-card"
                           }`}
                         >
                           {isPresent && !isBeforeRegistration && (
@@ -379,15 +379,17 @@ export const AttendeesDialog: React.FC<AttendeesDialogProps> = ({
                 })
               ) : (
                 <div className="py-12 text-center">
-                  <p className="text-xs text-zinc-400">Няма намерени членове</p>
+                  <p className="text-xs text-muted-foreground">
+                    Няма намерени членове
+                  </p>
                 </div>
               )}
             </div>
           </ScrollArea>
 
-          <div className="shrink-0 border-t border-zinc-100 bg-zinc-50/80 px-4 py-3 sm:px-6 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/60">
+          <div className="shrink-0 border-t border-border/70 bg-muted/50 px-4 py-3 sm:px-6 sm:py-3.5">
             <div className="flex w-full items-center justify-between">
-              <div className="text-xs font-medium text-zinc-500">
+              <div className="text-xs font-medium text-muted-foreground">
                 <span className="font-bold text-foreground">
                   {attendeeIds.size}
                 </span>{" "}

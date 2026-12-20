@@ -290,11 +290,11 @@ export function InquiriesTab({
   return (
     <div className="space-y-6">
       {/* Status Explanation Banner / Toggle */}
-      <div className="rounded-2xl border border-zinc-200/80 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
+      <div className="rounded-2xl border border-border/80 bg-muted/40 p-4 dark:bg-zinc-900/40">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <HelpCircle className="size-4 text-emerald-500" />
-            <span className="text-xs font-bold tracking-wider text-zinc-800 uppercase dark:text-zinc-200">
+            <span className="text-xs font-bold tracking-wider text-foreground uppercase">
               Ръководство за статусите на запитванията
             </span>
           </div>
@@ -310,8 +310,8 @@ export function InquiriesTab({
         </div>
 
         {showStatusHelp && (
-          <div className="mt-3 grid grid-cols-1 gap-3 border-t border-zinc-200/60 pt-3 text-xs sm:grid-cols-2 lg:grid-cols-4 dark:border-zinc-800">
-            <div className="rounded-xl bg-white p-3 shadow-2xs dark:bg-zinc-950">
+          <div className="mt-3 grid grid-cols-1 gap-3 border-t border-border/60 pt-3 text-xs sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-xl bg-card p-3 shadow-2xs">
               <div className="flex items-center gap-1.5 font-bold text-rose-500">
                 <span className="size-2 rounded-full bg-rose-500" />
                 <span>НОВО</span>
@@ -322,7 +322,7 @@ export function InquiriesTab({
               </p>
             </div>
 
-            <div className="rounded-xl bg-white p-3 shadow-2xs dark:bg-zinc-950">
+            <div className="rounded-xl bg-card p-3 shadow-2xs">
               <div className="flex items-center gap-1.5 font-bold text-amber-500">
                 <span className="size-2 rounded-full bg-amber-500" />
                 <span>СВЪРЗАН</span>
@@ -333,7 +333,7 @@ export function InquiriesTab({
               </p>
             </div>
 
-            <div className="rounded-xl bg-white p-3 shadow-2xs dark:bg-zinc-950">
+            <div className="rounded-xl bg-card p-3 shadow-2xs">
               <div className="flex items-center gap-1.5 font-bold text-emerald-500">
                 <span className="size-2 rounded-full bg-emerald-500" />
                 <span>ЗАПИСАН</span>
@@ -344,8 +344,8 @@ export function InquiriesTab({
               </p>
             </div>
 
-            <div className="rounded-xl bg-white p-3 shadow-2xs dark:bg-zinc-950">
-              <div className="flex items-center gap-1.5 font-bold text-zinc-500">
+            <div className="rounded-xl bg-card p-3 shadow-2xs">
+              <div className="flex items-center gap-1.5 font-bold text-muted-foreground">
                 <span className="size-2 rounded-full bg-zinc-400" />
                 <span>АРХИВ</span>
               </div>
@@ -360,8 +360,8 @@ export function InquiriesTab({
 
       {/* Source/Branch Filter (Visible only when Club Admin views all) */}
       {!isRecovery && (
-        <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-zinc-200/80 bg-zinc-50/70 p-3 dark:border-zinc-800 dark:bg-zinc-900/40">
-          <span className="mr-2 text-xs font-extrabold tracking-wider text-zinc-500 uppercase">
+        <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-border/80 bg-muted/40 p-3 dark:bg-zinc-900/40">
+          <span className="mr-2 text-xs font-extrabold tracking-wider text-muted-foreground uppercase">
             Източник на запитването:
           </span>
           <button
@@ -370,11 +370,11 @@ export function InquiriesTab({
             className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all ${
               sourceFilter === "all"
                 ? "bg-zinc-950 text-white shadow-xs dark:bg-white dark:text-zinc-950"
-                : "border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
+                : "border border-border bg-card text-muted-foreground hover:bg-muted"
             }`}
           >
             <span>Всички запитвания</span>
-            <span className="py-0.2 rounded-full bg-zinc-200 px-1.5 text-[10px] text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+            <span className="py-0.2 rounded-full bg-muted px-1.5 text-[10px] text-foreground/80">
               {inquiries.length}
             </span>
           </button>
@@ -435,7 +435,7 @@ export function InquiriesTab({
             const itemClass = `flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all ${
               statusFilter === item.key
                 ? "bg-zinc-950 text-white shadow-sm dark:bg-white dark:text-zinc-950"
-                : "border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
+                : "border border-border bg-card text-muted-foreground hover:bg-muted/60"
             }`;
             const inner = (
               <>
@@ -446,7 +446,7 @@ export function InquiriesTab({
                       ? "bg-rose-500 text-white"
                       : statusFilter === item.key
                         ? "bg-zinc-800 text-zinc-300 dark:bg-zinc-200 dark:text-zinc-800"
-                        : "bg-zinc-100 text-zinc-500 dark:bg-zinc-800"
+                        : "bg-muted text-muted-foreground"
                   }`}
                 >
                   {item.count}
@@ -492,7 +492,7 @@ export function InquiriesTab({
         {/* Right side search + refresh */}
         <div className="flex items-center gap-3">
           <div className="relative flex-1 sm:w-64">
-            <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-zinc-400" />
+            <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               id="inquiries-search-input"
               name="inquiries-search-input"
@@ -520,21 +520,21 @@ export function InquiriesTab({
 
       {/* Inquiries List */}
       {isLoading ? (
-        <div className="flex flex-col items-center justify-center py-20 text-zinc-400">
+        <div className="flex flex-col items-center justify-center py-20 text-muted-foreground">
           <Loader2 className="size-8 animate-spin text-primary" />
           <p className="mt-3 text-xs tracking-wider uppercase">
             Зареждане на запитванията...
           </p>
         </div>
       ) : filteredInquiries.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-zinc-200 py-16 text-center dark:border-zinc-800">
-          <div className="flex size-14 items-center justify-center rounded-2xl bg-zinc-100 text-zinc-400 dark:bg-zinc-900">
+        <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-border py-16 text-center">
+          <div className="flex size-14 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
             <Inbox className="size-6" />
           </div>
           <h3 className="mt-4 text-sm font-semibold text-foreground">
             Няма намерени запитвания
           </h3>
-          <p className="mt-1 text-xs text-zinc-500">
+          <p className="mt-1 text-xs text-muted-foreground">
             {statusFilter !== "all"
               ? "Няма запитвания с избран статус."
               : "Все още няма изпратени запитвания от уебсайта."}
@@ -601,7 +601,7 @@ export function InquiriesTab({
                           variant="ghost"
                           size="icon"
                           onClick={() => handleCopyInquiryLink(inq.id!)}
-                          className="size-8 rounded-xl text-zinc-400 hover:bg-zinc-100 hover:text-blue-600 dark:hover:bg-zinc-800 dark:hover:text-blue-400"
+                          className="size-8 rounded-xl text-muted-foreground hover:bg-muted hover:text-blue-600 dark:hover:text-blue-400"
                           title="Копирай директен линк към запитването"
                           aria-label="Копирай директен линк към запитването"
                         >
@@ -619,7 +619,7 @@ export function InquiriesTab({
                           setEditingInquiry(inq);
                           setIsEditDialogOpen(true);
                         }}
-                        className="size-8 rounded-xl text-zinc-400 hover:bg-zinc-100 hover:text-zinc-800 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                        className="size-8 rounded-xl text-muted-foreground hover:bg-muted hover:text-zinc-800 dark:hover:text-zinc-100"
                         title="Редактирай запитване"
                         aria-label="Редактирай запитване"
                       >
@@ -629,15 +629,15 @@ export function InquiriesTab({
                   </div>
 
                   {/* Candidate Details */}
-                  <div className="mt-4 grid grid-cols-1 gap-3 rounded-2xl border border-zinc-100 bg-zinc-50/70 p-4 text-xs sm:grid-cols-2 dark:border-zinc-900 dark:bg-zinc-900/50">
+                  <div className="mt-4 grid grid-cols-1 gap-3 rounded-2xl border border-border/70 bg-muted/40 p-4 text-xs sm:grid-cols-2 dark:border-zinc-900">
                     <div>
-                      <span className="text-[10px] font-semibold text-zinc-400 uppercase">
+                      <span className="text-[10px] font-semibold text-muted-foreground uppercase">
                         {inq.siteId === "recoveryzone" ? "Клиент" : "Кандидат"}
                       </span>
                       <p className="mt-0.5 font-bold text-foreground">
                         {inq.name}
                       </p>
-                      <p className="text-[11px] text-zinc-500">
+                      <p className="text-[11px] text-muted-foreground">
                         {inq.siteId === "recoveryzone"
                           ? inq.goal
                             ? `Цел: ${inq.goal}`
@@ -649,7 +649,7 @@ export function InquiriesTab({
                     </div>
 
                     <div>
-                      <span className="text-[10px] font-semibold text-zinc-400 uppercase">
+                      <span className="text-[10px] font-semibold text-muted-foreground uppercase">
                         Телефон за връзка
                       </span>
                       <div className="mt-0.5 flex items-center gap-2">
@@ -660,7 +660,7 @@ export function InquiriesTab({
                           {inq.phone}
                         </a>
                       </div>
-                      <p className="text-[11px] text-zinc-500">
+                      <p className="text-[11px] text-muted-foreground">
                         {inq.siteId === "recoveryzone"
                           ? inq.preferredTimeSlot
                             ? `Час: ${inq.preferredTimeSlot}`
@@ -676,8 +676,8 @@ export function InquiriesTab({
 
                   {/* Notes / Questions if present */}
                   {inq.notes && (
-                    <div className="mt-3 rounded-xl bg-zinc-100/70 p-3 text-xs text-zinc-700 italic dark:bg-zinc-900 dark:text-zinc-300">
-                      <span className="font-semibold text-zinc-500 not-italic">
+                    <div className="mt-3 rounded-xl bg-zinc-100/70 p-3 text-xs text-foreground/80 italic">
+                      <span className="font-semibold text-muted-foreground not-italic">
                         Въпрос/Бележка:{" "}
                       </span>
                       &quot;{inq.notes}&quot;
@@ -685,8 +685,8 @@ export function InquiriesTab({
                   )}
 
                   {/* Footer Actions */}
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-100 pt-4 dark:border-zinc-900">
-                    <span className="text-[11px] text-zinc-400">
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4 dark:border-zinc-900">
+                    <span className="text-[11px] text-muted-foreground">
                       Получено:{" "}
                       {new Date(inq.createdAt).toLocaleDateString("bg-BG")} в{" "}
                       {new Date(inq.createdAt).toLocaleTimeString("bg-BG", {
@@ -699,7 +699,7 @@ export function InquiriesTab({
                     <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                       <a
                         href={`tel:${inq.phone.replace(/\s+/g, "")}`}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border bg-card px-3 text-xs font-semibold text-foreground/80 transition-colors hover:bg-muted/60"
                         title="Обаждане по телефон"
                       >
                         <Phone className="size-3.5 text-emerald-500" />
@@ -741,7 +741,7 @@ export function InquiriesTab({
                             size="sm"
                             disabled={isUpdating}
                             onClick={() => handleUpdateStatus(inq.id!, "new")}
-                            className="h-9 rounded-xl text-xs font-semibold text-zinc-500 hover:text-zinc-700 dark:text-zinc-400"
+                            className="h-9 rounded-xl text-xs font-semibold text-muted-foreground hover:text-zinc-700"
                             title="Върни статус в Ново"
                           >
                             <Undo2 className="mr-1 size-3.5" />В Ново
@@ -802,7 +802,7 @@ export function InquiriesTab({
                           onClick={() =>
                             handleUpdateStatus(inq.id!, "archived")
                           }
-                          className="h-9 rounded-xl text-xs text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
+                          className="h-9 rounded-xl text-xs text-muted-foreground hover:text-zinc-700 dark:hover:text-zinc-200"
                           title="Премести в архив"
                         >
                           <Archive className="size-3.5" />
@@ -813,7 +813,7 @@ export function InquiriesTab({
                           size="sm"
                           disabled={isUpdating}
                           onClick={() => handleUpdateStatus(inq.id!, "new")}
-                          className="h-9 rounded-xl text-xs text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
+                          className="h-9 rounded-xl text-xs text-muted-foreground hover:text-zinc-700 dark:hover:text-zinc-200"
                           title="Върни в активни (Нови)"
                         >
                           <Undo2 className="mr-1 size-3.5" />
@@ -830,7 +830,7 @@ export function InquiriesTab({
                           setDeletingInquiry(inq);
                           setIsDeleteDialogOpen(true);
                         }}
-                        className="size-9 rounded-xl text-zinc-400 hover:bg-rose-500/10 hover:text-rose-600 dark:hover:bg-rose-500/20 dark:hover:text-rose-400"
+                        className="size-9 rounded-xl text-muted-foreground hover:bg-rose-500/10 hover:text-rose-600 dark:hover:bg-rose-500/20 dark:hover:text-rose-400"
                         title="Изтрий запитването постоянно"
                       >
                         <Trash2 className="size-3.5" />
@@ -869,7 +869,7 @@ export function InquiriesTab({
         open={isDeleteDialogOpen}
         onOpenChange={setIsDeleteDialogOpen}
       >
-        <AlertDialogContent className="max-h-[90dvh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-md rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950">
+        <AlertDialogContent className="max-h-[90dvh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-md rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-2xl">
           <AlertDialogHeader>
             <AlertDialogTitle className="text-base sm:text-lg font-bold">
               Изтриване на запитване

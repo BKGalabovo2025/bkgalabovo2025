@@ -112,8 +112,8 @@ export function WorkoutDayPreviewModal({
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-2xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
-        <div className="shrink-0 flex items-center justify-between border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+      <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-2xl flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+        <div className="shrink-0 flex items-center justify-between border-b border-border/70 bg-muted/40 px-4 py-3 sm:px-5 sm:py-3.5 dark:bg-zinc-900/40">
           <div className="flex items-center gap-2.5">
             <span className="flex size-8 items-center justify-center rounded-xl bg-purple-100 text-purple-600 dark:bg-purple-950 dark:text-purple-300">
               <Sparkles className="size-4.5" />
@@ -122,7 +122,7 @@ export function WorkoutDayPreviewModal({
               <DialogTitle className="text-base font-bold text-foreground">
                 AI Тренировъчен План за {memberName}
               </DialogTitle>
-              <DialogDescription className="text-xs text-zinc-500">
+              <DialogDescription className="text-xs text-muted-foreground">
                 {workout.programTitle}
               </DialogDescription>
             </div>
@@ -146,7 +146,7 @@ export function WorkoutDayPreviewModal({
             </div>
           )}
 
-          <div className="flex flex-col justify-between gap-2 rounded-2xl border border-zinc-200 bg-zinc-50 p-3.5 sm:flex-row sm:items-center dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="flex flex-col justify-between gap-2 rounded-2xl border border-border bg-muted/50 p-3.5 sm:flex-row sm:items-center">
             <div>
               <h4 className="text-sm font-bold text-foreground">
                 {workout.dayName}
@@ -159,7 +159,7 @@ export function WorkoutDayPreviewModal({
               <p className="text-xs text-muted-foreground">{workout.focus}</p>
             </div>
             <div className="flex items-center gap-2">
-              <span className="flex items-center gap-1 text-zinc-500">
+              <span className="flex items-center gap-1 text-muted-foreground">
                 <Clock className="size-3.5" />
                 <span>{workout.durationMinutes} мин</span>
               </span>
@@ -191,7 +191,7 @@ export function WorkoutDayPreviewModal({
           {workout.exercises && workout.exercises.length > 0 && (
             <div className="overflow-x-auto rounded-2xl border border-border">
               <table className="w-full text-left text-xs">
-                <thead className="bg-zinc-100 text-[10px] text-zinc-600 uppercase dark:bg-zinc-900 dark:text-zinc-400">
+                <thead className="bg-muted text-[10px] text-muted-foreground uppercase">
                   <tr>
                     <th className="p-2.5">Упражнение</th>
                     <th className="p-2.5 text-center">Серии</th>
@@ -230,7 +230,7 @@ export function WorkoutDayPreviewModal({
                           />
                         </div>
                         {ex.techniqueTip && (
-                          <div className="text-[10px] text-zinc-500 italic">
+                          <div className="text-[10px] text-muted-foreground italic">
                             {ex.techniqueTip}
                           </div>
                         )}
@@ -263,7 +263,7 @@ export function WorkoutDayPreviewModal({
                 ))}
               </ul>
               {workout.safetyAudit.coachSafetyNotes && (
-                <p className="mt-1.5 border-t border-zinc-200/50 pt-1 text-[10px] text-zinc-600 italic dark:text-zinc-400">
+                <p className="mt-1.5 border-t border-zinc-200/50 pt-1 text-[10px] text-muted-foreground italic">
                   {workout.safetyAudit.coachSafetyNotes}
                 </p>
               )}
@@ -281,7 +281,7 @@ export function WorkoutDayPreviewModal({
 
           {workout.recoveryRecommendations &&
             workout.recoveryRecommendations.length > 0 && (
-              <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-3 text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300">
+              <div className="rounded-2xl border border-border bg-muted/50 p-3 text-foreground/80">
                 <strong className="font-semibold text-foreground">
                   Възстановяване след тренировката:
                 </strong>
@@ -289,7 +289,7 @@ export function WorkoutDayPreviewModal({
                   {workout.recoveryRecommendations.map((rec, i) => (
                     <span
                       key={i}
-                      className="rounded-lg bg-zinc-200/80 px-2 py-0.5 text-[11px] dark:bg-zinc-800"
+                      className="rounded-lg bg-zinc-200/80 px-2 py-0.5 text-[11px]"
                     >
                       {rec}
                     </span>
@@ -317,7 +317,7 @@ export function WorkoutDayPreviewModal({
                     Отчитане на тренировката:
                   </h4>
                 </div>
-                <p className="mt-0.5 text-[11px] text-zinc-500">
+                <p className="mt-0.5 text-[11px] text-muted-foreground">
                   {isCompleted
                     ? "Тренировката е маркирана като проведена в спортния дневник."
                     : "Отбележете изпълнението и субективната умора на състезателя."}
@@ -331,7 +331,7 @@ export function WorkoutDayPreviewModal({
                     variant="outline"
                     disabled={isSaving}
                     onClick={() => handleToggleComplete(false)}
-                    className="h-8 rounded-xl border-zinc-300 text-xs text-zinc-600 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300"
+                    className="h-8 rounded-xl border-border text-xs text-muted-foreground hover:bg-muted"
                   >
                     <RotateCcw className="mr-1.5 size-3.5" /> Маркирай
                     предстояща
@@ -378,7 +378,7 @@ export function WorkoutDayPreviewModal({
                       className={`size-6 rounded-md text-[10px] font-bold transition-all ${
                         rpeRating === num
                           ? "bg-purple-600 text-white shadow-xs"
-                          : "border border-purple-200 bg-white text-zinc-700 hover:bg-purple-100 dark:border-purple-800 dark:bg-zinc-900 dark:text-zinc-300"
+                          : "border border-purple-200 bg-card text-foreground/80 hover:bg-purple-100 dark:border-purple-800"
                       }`}
                     >
                       {num}
@@ -393,7 +393,7 @@ export function WorkoutDayPreviewModal({
                   placeholder="Бележка от треньора (напр. Отлична реакция на совалки, лека умора в бедрата)..."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="h-8 flex-1 rounded-lg border border-purple-200 bg-white px-2.5 text-[11px] text-zinc-900 placeholder:text-zinc-400 focus:outline-hidden dark:border-purple-800 dark:bg-zinc-900 dark:text-zinc-100"
+                  className="h-8 flex-1 rounded-lg border border-purple-200 bg-card px-2.5 text-[11px] text-foreground placeholder:text-zinc-400 focus:outline-hidden dark:border-purple-800"
                 />
                 <Button
                   size="sm"

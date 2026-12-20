@@ -35,7 +35,7 @@ export function MonthlyScheduleStep3({
         isActive ? "block opacity-100" : "hidden opacity-0"
       )}
     >
-      <div className="space-y-4 rounded-3xl border border-zinc-100 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-900/50">
+      <div className="space-y-4 rounded-3xl border border-border/70 bg-muted/50 p-6">
         <div className="mb-4 flex items-center gap-3 text-emerald-500">
           <CheckCircle2 className="size-6" />
           <h3 className="text-sm font-medium">
@@ -44,25 +44,25 @@ export function MonthlyScheduleStep3({
         </div>
         <div className="space-y-3">
           <div className="grid grid-cols-2 gap-2 text-xs">
-            <span className="text-[10px] font-medium tracking-wider text-zinc-500 uppercase">
+            <span className="text-[10px] font-medium tracking-wider text-muted-foreground uppercase">
               Събитие:
             </span>
             <span className="font-medium">{currentValues.title}</span>
-            <span className="text-[10px] font-medium tracking-wider text-zinc-500 uppercase">
+            <span className="text-[10px] font-medium tracking-wider text-muted-foreground uppercase">
               Място:
             </span>
             <span className="font-medium">{currentValues.location}</span>
-            <span className="text-[10px] font-medium tracking-wider text-zinc-500 uppercase">
+            <span className="text-[10px] font-medium tracking-wider text-muted-foreground uppercase">
               Месец:
             </span>
             <span className="font-medium">{currentValues.month}</span>
-            <span className="text-[10px] font-medium tracking-wider text-zinc-500 uppercase">
+            <span className="text-[10px] font-medium tracking-wider text-muted-foreground uppercase">
               Час:
             </span>
             <span className="font-medium">
               {currentValues.startTime} - {currentValues.endTime}
             </span>
-            <span className="text-[10px] font-medium tracking-wider text-zinc-500 uppercase">
+            <span className="text-[10px] font-medium tracking-wider text-muted-foreground uppercase">
               Дни:
             </span>
             <span className="font-medium">{selectedDaysLabels}</span>

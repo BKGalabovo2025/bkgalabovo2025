@@ -57,14 +57,14 @@ export function MonthlyScheduleStep2({
         name="month"
         render={({ field }) => (
           <FormItem>
-            <FormLabel className="mb-2 flex items-center gap-2 text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+            <FormLabel className="mb-2 flex items-center gap-2 text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
               <Calendar className="size-3" /> Месец за генериране
             </FormLabel>
             <FormControl>
               <Input
                 id="monthly-schedule-month"
                 type="month"
-                className="h-12 rounded-2xl border-zinc-100 bg-zinc-50/50 text-center text-sm font-light transition-all focus:border-zinc-200 focus:ring-0 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                className="h-12 rounded-2xl border-border/70 bg-muted/40 text-center text-sm font-light transition-all focus:border-zinc-200 focus:ring-0 dark:text-zinc-100"
                 {...field}
               />
             </FormControl>
@@ -78,14 +78,14 @@ export function MonthlyScheduleStep2({
           name="startTime"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="mb-2 flex items-center gap-2 text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+              <FormLabel className="mb-2 flex items-center gap-2 text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                 <Clock className="size-3" /> Начален час
               </FormLabel>
               <FormControl>
                 <Input
                   id="monthly-schedule-startTime"
                   type="time"
-                  className="h-12 rounded-2xl border-zinc-100 bg-zinc-50/50 text-sm font-light transition-all focus:border-zinc-200 focus:ring-0 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                  className="h-12 rounded-2xl border-border/70 bg-muted/40 text-sm font-light transition-all focus:border-zinc-200 focus:ring-0 dark:text-zinc-100"
                   onKeyDown={onKeyDown}
                   {...field}
                 />
@@ -100,14 +100,14 @@ export function MonthlyScheduleStep2({
           name="endTime"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="mb-2 flex items-center gap-2 text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+              <FormLabel className="mb-2 flex items-center gap-2 text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                 <Clock className="size-3" /> Краен час
               </FormLabel>
               <FormControl>
                 <Input
                   id="monthly-schedule-endTime"
                   type="time"
-                  className="h-12 rounded-2xl border-zinc-100 bg-zinc-50/50 text-sm font-light transition-all focus:border-zinc-200 focus:ring-0 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                  className="h-12 rounded-2xl border-border/70 bg-muted/40 text-sm font-light transition-all focus:border-zinc-200 focus:ring-0 dark:text-zinc-100"
                   onKeyDown={onKeyDown}
                   {...field}
                 />
@@ -119,7 +119,7 @@ export function MonthlyScheduleStep2({
       </div>
 
       <div className="space-y-4">
-        <FormLabel className="mb-4 block text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+        <FormLabel className="mb-4 block text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
           Повторение в дните (Дни от седмицата)
         </FormLabel>
         <div className="flex flex-wrap gap-2">
@@ -142,7 +142,7 @@ export function MonthlyScheduleStep2({
                   "flex h-12 min-w-[50px] flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl border transition-all outline-none select-none focus-visible:ring-2 focus-visible:ring-zinc-950 md:min-w-15",
                   isSelected
                     ? "border-zinc-950 bg-zinc-950 text-white shadow-lg shadow-zinc-950/20 dark:border-white dark:bg-white dark:text-zinc-950"
-                    : "border-zinc-100 bg-white text-zinc-400 hover:border-zinc-200 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700 dark:hover:bg-zinc-800"
+                    : "border-border/70 bg-card text-muted-foreground hover:border-zinc-200 hover:bg-muted/60 dark:hover:border-zinc-700"
                 )}
               >
                 <span className="text-[11px] font-medium tracking-widest uppercase">

@@ -262,7 +262,7 @@ export const EventListItem = React.memo<EventListItemProps>(
       attendeesData.list.length - visibleAttendees.length;
 
     let cardClasses =
-      "bg-background border-zinc-100 dark:border-zinc-900 hover:border-zinc-200 dark:hover:border-zinc-800";
+      "bg-background border-border/70 dark:border-zinc-900 hover:border-zinc-200 dark:hover:border-zinc-800";
     if (event.isCancelled) {
       cardClasses =
         "bg-rose-50/30 dark:bg-rose-950/20 border-rose-100 dark:border-rose-900/30 opacity-80";
@@ -291,9 +291,13 @@ export const EventListItem = React.memo<EventListItemProps>(
             ></div>
             <div className="grow space-y-3">
               <div className="flex flex-wrap items-center gap-3">
-                <div className="flex items-center gap-2 rounded-full border border-zinc-100 bg-zinc-50 px-3 py-1 dark:border-zinc-800 dark:bg-zinc-900">
-                  <Tag size={12} strokeWidth={2} className="text-zinc-400" />
-                  <span className="text-[10px] font-bold tracking-widest text-zinc-500 uppercase">
+                <div className="flex items-center gap-2 rounded-full border border-border/70 bg-muted/50 px-3 py-1">
+                  <Tag
+                    size={12}
+                    strokeWidth={2}
+                    className="text-muted-foreground"
+                  />
+                  <span className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
                     {translation}
                   </span>
                 </div>
@@ -389,7 +393,7 @@ export const EventListItem = React.memo<EventListItemProps>(
               </div>
 
               <h3
-                className={`text-2xl leading-tight font-light tracking-tight text-zinc-950 dark:text-white ${event.isCancelled ? "text-zinc-500 line-through dark:text-zinc-500" : ""}`}
+                className={`text-2xl leading-tight font-light tracking-tight text-zinc-950 dark:text-white ${event.isCancelled ? "text-muted-foreground line-through" : ""}`}
               >
                 {event.title}
               </h3>
@@ -431,7 +435,7 @@ export const EventListItem = React.memo<EventListItemProps>(
 
               {event.attachmentUrl && (
                 <div className="pt-0.5">
-                  <div className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-zinc-200/90 bg-zinc-50/90 px-3 py-1.5 text-xs text-zinc-800 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-200">
+                  <div className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-zinc-200/90 bg-zinc-50/90 px-3 py-1.5 text-xs text-foreground shadow-2xs dark:bg-zinc-900/70">
                     <button
                       type="button"
                       onClick={(e) => {
@@ -444,12 +448,12 @@ export const EventListItem = React.memo<EventListItemProps>(
                       <span className="max-w-50 truncate sm:max-w-80">
                         {event.attachmentName || "Наредба за състезанието"}
                       </span>
-                      <span className="rounded-md bg-zinc-200/60 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
+                      <span className="rounded-md bg-zinc-200/60 px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
                         {getDocumentTypeBadge(event.attachmentType)}
                       </span>
                     </button>
 
-                    <div className="flex items-center gap-1 border-l border-zinc-200 pl-2 dark:border-zinc-700">
+                    <div className="flex items-center gap-1 border-l border-border pl-2">
                       <button
                         type="button"
                         onClick={(e) => {
@@ -467,7 +471,7 @@ export const EventListItem = React.memo<EventListItemProps>(
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-medium text-zinc-500 hover:bg-zinc-200/50 hover:text-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
+                        className="inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-medium text-muted-foreground hover:bg-zinc-200/50 hover:text-zinc-800 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
                         title="Изтегли файла"
                       >
                         <Download className="size-3" />
@@ -558,9 +562,9 @@ export const EventListItem = React.memo<EventListItemProps>(
               )}
 
               {event.description && (
-                <div className="rounded-2xl border border-zinc-100 bg-zinc-50/60 p-3.5 text-xs font-light text-zinc-600 dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:text-zinc-300">
+                <div className="rounded-2xl border border-border/70 bg-zinc-50/60 p-3.5 text-xs font-light text-muted-foreground dark:bg-zinc-900/40">
                   <div className="flex items-start gap-2.5">
-                    <FileText className="mt-0.5 size-3.5 shrink-0 text-zinc-400" />
+                    <FileText className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
                     <div className="min-w-0 flex-1">
                       <div
                         className={cn(
@@ -579,7 +583,7 @@ export const EventListItem = React.memo<EventListItemProps>(
                             e.stopPropagation();
                             setIsDescriptionExpanded(!isDescriptionExpanded);
                           }}
-                          className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
+                          className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-muted-foreground hover:text-foreground"
                         >
                           <span>
                             {isDescriptionExpanded
@@ -673,17 +677,17 @@ export const EventListItem = React.memo<EventListItemProps>(
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="group/btn size-12 rounded-2xl transition-all hover:bg-zinc-50 dark:hover:bg-zinc-900"
+                    className="group/btn size-12 rounded-2xl transition-all hover:bg-muted/60"
                     onClick={() => onManageAttendees(event)}
                     aria-label={`Присъствия за ${event.title}`}
                   >
                     <Users
-                      className="size-5 text-zinc-400 transition-colors group-hover/btn:text-zinc-950 dark:group-hover/btn:text-white"
+                      className="size-5 text-muted-foreground transition-colors group-hover/btn:text-zinc-950 dark:group-hover/btn:text-white"
                       strokeWidth={1.5}
                     />
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent className="rounded-xl border-zinc-100 bg-white px-4 py-2 dark:border-zinc-800 dark:bg-zinc-950">
+                <TooltipContent className="rounded-xl border-border/70 bg-card px-4 py-2">
                   <p className="text-[10px] font-bold tracking-widest uppercase">
                     Присъствия
                   </p>
@@ -695,17 +699,17 @@ export const EventListItem = React.memo<EventListItemProps>(
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="group/btn size-12 rounded-2xl transition-all hover:bg-zinc-50 dark:hover:bg-zinc-900"
+                    className="group/btn size-12 rounded-2xl transition-all hover:bg-muted/60"
                     onClick={() => onPrint(event)}
                     aria-label={`Принтирай списък за ${event.title}`}
                   >
                     <Printer
-                      className="size-5 text-zinc-400 transition-colors group-hover/btn:text-zinc-950 dark:group-hover/btn:text-white"
+                      className="size-5 text-muted-foreground transition-colors group-hover/btn:text-zinc-950 dark:group-hover/btn:text-white"
                       strokeWidth={1.5}
                     />
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent className="rounded-xl border-zinc-100 bg-white px-4 py-2 dark:border-zinc-800 dark:bg-zinc-950">
+                <TooltipContent className="rounded-xl border-border/70 bg-card px-4 py-2">
                   <p className="text-[10px] font-bold tracking-widest uppercase">
                     Принтирай списък
                   </p>
@@ -717,17 +721,17 @@ export const EventListItem = React.memo<EventListItemProps>(
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="group/btn size-12 rounded-2xl transition-all hover:bg-zinc-50 dark:hover:bg-zinc-900"
+                    className="group/btn size-12 rounded-2xl transition-all hover:bg-muted/60"
                     onClick={() => onEdit(event)}
                     aria-label={`Редактирай ${event.title}`}
                   >
                     <Edit
-                      className="size-5 text-zinc-400 transition-colors group-hover/btn:text-zinc-950 dark:group-hover/btn:text-white"
+                      className="size-5 text-muted-foreground transition-colors group-hover/btn:text-zinc-950 dark:group-hover/btn:text-white"
                       strokeWidth={1.5}
                     />
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent className="rounded-xl border-zinc-100 bg-white px-4 py-2 dark:border-zinc-800 dark:bg-zinc-950">
+                <TooltipContent className="rounded-xl border-border/70 bg-card px-4 py-2">
                   <p className="text-[10px] font-bold tracking-widest uppercase">
                     Редактирай
                   </p>
@@ -749,12 +753,12 @@ export const EventListItem = React.memo<EventListItemProps>(
                         aria-label={`Управление на командировки за ${event.title}`}
                       >
                         <Car
-                          className="size-5 text-zinc-400 transition-colors group-hover/btn:text-blue-600"
+                          className="size-5 text-muted-foreground transition-colors group-hover/btn:text-blue-600"
                           strokeWidth={1.5}
                         />
                       </Button>
                     </TooltipTrigger>
-                    <TooltipContent className="rounded-xl border-zinc-100 bg-white px-4 py-2 dark:border-zinc-800 dark:bg-zinc-950">
+                    <TooltipContent className="rounded-xl border-border/70 bg-card px-4 py-2">
                       <p className="text-[10px] font-bold tracking-widest text-blue-600 uppercase">
                         Решение на УС &amp; Командировка
                       </p>
@@ -783,7 +787,7 @@ export const EventListItem = React.memo<EventListItemProps>(
                             "size-5 transition-colors",
                             (event.standingsAttachments?.length || 0) > 0
                               ? "text-amber-500 group-hover/btn:text-amber-600"
-                              : "text-zinc-400 group-hover/btn:text-amber-600"
+                              : "text-muted-foreground group-hover/btn:text-amber-600"
                           )}
                           strokeWidth={1.5}
                         />
@@ -794,7 +798,7 @@ export const EventListItem = React.memo<EventListItemProps>(
                         )}
                       </Button>
                     </TooltipTrigger>
-                    <TooltipContent className="rounded-xl border-amber-100 bg-white px-4 py-2 dark:border-amber-900/30 dark:bg-zinc-950">
+                    <TooltipContent className="rounded-xl border-amber-100 bg-card px-4 py-2 dark:border-amber-900/30">
                       <p className="text-[10px] font-bold tracking-widest text-amber-600 uppercase">
                         Класиране / Протоколи
                       </p>
@@ -834,7 +838,7 @@ export const EventListItem = React.memo<EventListItemProps>(
                       )}
                     </Button>
                   </TooltipTrigger>
-                  <TooltipContent className="rounded-xl border-amber-100 bg-white px-4 py-2 text-amber-700 dark:border-amber-900/30 dark:bg-zinc-950 dark:text-amber-400">
+                  <TooltipContent className="rounded-xl border-amber-100 bg-card px-4 py-2 text-amber-700 dark:border-amber-900/30 dark:text-amber-400">
                     <p className="text-[10px] font-bold tracking-widest uppercase">
                       {event.clubNotParticipating
                         ? "Клубът участва"
@@ -872,7 +876,7 @@ export const EventListItem = React.memo<EventListItemProps>(
                     )}
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent className="rounded-xl border-orange-100 bg-white px-4 py-2 text-orange-600 dark:border-orange-900/30 dark:bg-zinc-950">
+                <TooltipContent className="rounded-xl border-orange-100 bg-card px-4 py-2 text-orange-600 dark:border-orange-900/30">
                   <p className="text-[10px] font-bold tracking-widest uppercase">
                     {event.isCancelled ? "Възстанови" : "Отмени"}
                   </p>
@@ -894,7 +898,7 @@ export const EventListItem = React.memo<EventListItemProps>(
                     />
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent className="rounded-xl border-rose-100 bg-white px-4 py-2 text-rose-600 dark:border-rose-900/30 dark:bg-zinc-950">
+                <TooltipContent className="rounded-xl border-rose-100 bg-card px-4 py-2 text-rose-600 dark:border-rose-900/30">
                   <p className="text-[10px] font-bold tracking-widest uppercase">
                     Изтрий
                   </p>
@@ -905,7 +909,7 @@ export const EventListItem = React.memo<EventListItemProps>(
         </div>
         {attendeesData.list.length > 0 && !event.isCancelled && (
           <div
-            className="flex cursor-pointer items-center gap-6 rounded-b-2xl border-t border-zinc-100 px-6 py-4 transition-colors hover:bg-zinc-50 dark:border-zinc-900 dark:hover:bg-zinc-900/50"
+            className="flex cursor-pointer items-center gap-6 rounded-b-2xl border-t border-border/70 px-6 py-4 transition-colors hover:bg-muted/60 dark:border-zinc-900 dark:hover:bg-zinc-900/50"
             onClick={() => onManageAttendees(event)}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
@@ -916,7 +920,7 @@ export const EventListItem = React.memo<EventListItemProps>(
             tabIndex={0}
             aria-label={`Управление на ${attendeesData.list.length} присъстващи`}
           >
-            <strong className="shrink-0 text-[10px] font-medium tracking-[0.2em] text-zinc-600 uppercase dark:text-zinc-400">
+            <strong className="shrink-0 text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
               Присъствали:
             </strong>
             <div className="flex items-center">
@@ -953,7 +957,7 @@ export const EventListItem = React.memo<EventListItemProps>(
                                 src={member.avatarUrl ?? undefined}
                                 alt={formatFullName(member)}
                               />
-                              <AvatarFallback className="bg-zinc-100 text-xs font-medium text-zinc-400 dark:bg-zinc-800">
+                              <AvatarFallback className="bg-muted text-xs font-medium text-muted-foreground">
                                 {getInitials(formatFullName(member))}
                               </AvatarFallback>
                             </Avatar>
@@ -967,7 +971,7 @@ export const EventListItem = React.memo<EventListItemProps>(
                             )}
                           </div>
                         </TooltipTrigger>
-                        <TooltipContent className="rounded-lg border-zinc-100 text-[10px] font-medium tracking-widest uppercase dark:border-zinc-800">
+                        <TooltipContent className="rounded-lg border-border/70 text-[10px] font-medium tracking-widest uppercase">
                           <p>
                             {formatFullName(member)}
                             {hasActiveWorkout
@@ -981,7 +985,7 @@ export const EventListItem = React.memo<EventListItemProps>(
                 </div>
               </TooltipProvider>
               {hiddenAttendeesCount > 0 && (
-                <div className="z-0 ml-2 flex size-10 items-center justify-center rounded-full border-2 border-white bg-zinc-50 text-[10px] font-medium text-zinc-400 dark:border-zinc-950 dark:bg-zinc-900">
+                <div className="z-0 ml-2 flex size-10 items-center justify-center rounded-full border-2 border-white bg-muted/50 text-[10px] font-medium text-muted-foreground dark:border-zinc-950">
                   +{hiddenAttendeesCount}
                 </div>
               )}

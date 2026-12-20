@@ -135,11 +135,11 @@ export function EditInquiryDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-lg md:max-w-xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+      <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-lg md:max-w-xl flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
         {/* Fixed Sticky Header */}
-        <div className="shrink-0 flex items-center justify-between border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div className="shrink-0 flex items-center justify-between border-b border-border/70 bg-muted/40 px-4 py-3 sm:px-5 sm:py-3.5 dark:bg-zinc-900/40">
           <div className="min-w-0 pr-8">
-            <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
+            <DialogTitle className="truncate text-base font-bold text-foreground sm:text-lg">
               Редактиране на запитване
             </DialogTitle>
             <DialogDescription className="truncate text-xs text-muted-foreground">
@@ -157,7 +157,7 @@ export function EditInquiryDialog({
             <div className="space-y-1.5">
               <Label
                 htmlFor="edit-inq-status"
-                className="text-xs font-bold tracking-wider text-zinc-600 uppercase dark:text-zinc-400"
+                className="text-xs font-bold tracking-wider text-muted-foreground uppercase"
               >
                 Статус на запитването
               </Label>
@@ -442,13 +442,13 @@ export function EditInquiryDialog({
           </div>
 
           {/* Fixed Sticky Footer */}
-          <div className="shrink-0 flex items-center justify-end gap-2 border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+          <div className="shrink-0 flex items-center justify-end gap-2 border-t border-border/70 bg-muted/50 px-4 py-2.5 sm:px-5 sm:py-3">
             <Button
               type="button"
               variant="ghost"
               onClick={onClose}
               disabled={isSaving}
-              className="h-9 rounded-xl px-4 text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+              className="h-9 rounded-xl px-4 text-xs font-bold text-muted-foreground hover:text-foreground"
             >
               Отказ
             </Button>
