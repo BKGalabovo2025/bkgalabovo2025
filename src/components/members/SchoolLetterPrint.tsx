@@ -53,6 +53,16 @@ const formatBgDate = (iso: string) => {
   return `${d}.${m}.${y}`;
 };
 
+const parseBgDateToIso = (bg: string): string | null => {
+  const m = bg.trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  if (!m) return null;
+  const day = Number(m[1]);
+  const month = Number(m[2]);
+  const year = Number(m[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+  return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+};
+
 const formatSofiaDateFromIso = (isoStr?: string) => {
   if (!isoStr) return "";
   const parsed = new Date(isoStr);
@@ -141,6 +151,9 @@ export const SchoolLetterPrint = ({
     event: "",
   });
   const [date, setDate] = useState<string>(todayIso());
+  const [dateText, setDateText] = useState<string>(() =>
+    formatBgDate(todayIso())
+  );
   const [initialized, setInitialized] = useState(false);
   const [scheduleEvents, setScheduleEvents] = useState<ScheduleEvent[]>([]);
   const [selectedEventId, setSelectedEventId] = useState<string>("");
@@ -171,6 +184,7 @@ export const SchoolLetterPrint = ({
     const suggestedIssueDate = getSofiaIsoDaysBefore(ev.startDate, 2);
     if (suggestedIssueDate) {
       setDate(suggestedIssueDate);
+      setDateText(formatBgDate(suggestedIssueDate));
     }
   }, []);
 
@@ -399,7 +413,11 @@ export const SchoolLetterPrint = ({
       memberName={fullName}
       documentTitle={DOCUMENT_NUMBER_LABELS[documentKey]}
       dateValue={date}
-      onDateChange={(val) => setDate(val || todayIso())}
+      onDateChange={(val) => {
+        const next = val || todayIso();
+        setDate(next);
+        setDateText(formatBgDate(next));
+      }}
       printButtonLabel="Принтирай (A4)"
       printPageMargin="12mm 15mm 12mm 15mm"
       printFontSize="11pt"
@@ -522,8 +540,24 @@ export const SchoolLetterPrint = ({
       <div className="mt-14 flex items-end justify-between font-serif text-[11pt]">
         <div className="space-y-1">
           <p className="font-medium text-slate-800">гр. Гълъбово</p>
-          <div className="w-36 border-b border-slate-700 pb-0.5">
-            <span className="font-medium">Дата: {formatBgDate(date)} г.</span>
+          <div className="inline-flex items-baseline gap-1 font-medium">
+            <span>Дата:</span>
+            <input
+              type="text"
+              value={dateText}
+              onChange={(e) => {
+                const raw = e.target.value;
+                setDateText(raw);
+                const parsedIso = parseBgDateToIso(raw);
+                if (parsedIso) {
+                  setDate(parsedIso);
+                }
+              }}
+              placeholder="дд.мм.гггг"
+              aria-label="Дата на издаване"
+              className="w-28 border-b border-dotted border-slate-600 bg-transparent px-0.5 text-center font-serif text-[11pt] font-medium outline-none focus:border-blue-600 print:border-solid print:border-slate-700"
+            />
+            <span>г.</span>
           </div>
         </div>
 
