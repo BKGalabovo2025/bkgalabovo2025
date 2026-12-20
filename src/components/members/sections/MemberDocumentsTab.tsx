@@ -97,6 +97,7 @@ interface DocumentRowProps {
   onViewSignature?: () => void;
   onUploadFile?: () => void;
   onViewFile?: () => void;
+  templateHref?: string;
 }
 
 const DocumentRow = ({
@@ -114,6 +115,7 @@ const DocumentRow = ({
   onViewSignature,
   onUploadFile,
   onViewFile,
+  templateHref,
 }: DocumentRowProps) => {
   const IconComponent = isCompleted || !AltIcon ? Icon : AltIcon;
 
@@ -188,6 +190,23 @@ const DocumentRow = ({
               strokeWidth={2}
             />
             Качи файл
+          </Button>
+        )}
+
+        {templateHref && (
+          <Button
+            asChild
+            variant="outline"
+            className="h-10 flex-1 rounded-lg border-border/60 bg-muted/40 px-3 text-[9px] font-semibold tracking-wider text-muted-foreground uppercase transition-all hover:bg-muted hover:text-foreground sm:h-11 sm:rounded-xl sm:px-4 sm:text-[10px] lg:flex-none"
+            title="Отвори шаблона в /documents/templates"
+          >
+            <Link href={templateHref}>
+              <FileText
+                className="mr-1.5 size-3.5 sm:size-4"
+                strokeWidth={1.75}
+              />
+              Шаблон
+            </Link>
           </Button>
         )}
 
@@ -1203,6 +1222,11 @@ export const MemberDocumentsTab = ({
           membershipReq ? () => handleOpenPreview(membershipReq) : undefined
         }
         onGenerateLink={() => handleOpenLinkDialog("membershipApplication")}
+        templateHref={
+          membershipTpl
+            ? `/documents/templates?template=${membershipTpl.id}`
+            : undefined
+        }
         onPrint={() =>
           handlePrintDocumentTemplate(
             membershipTpl,
@@ -1231,6 +1255,11 @@ export const MemberDocumentsTab = ({
             : undefined
         }
         onGenerateLink={() => handleOpenLinkDialog("internalRules")}
+        templateHref={
+          internalRulesTpl
+            ? `/documents/templates?template=${internalRulesTpl.id}`
+            : undefined
+        }
         onPrint={() =>
           handlePrintDocumentTemplate(
             internalRulesTpl,
@@ -1256,6 +1285,11 @@ export const MemberDocumentsTab = ({
           declarationReq ? () => handleOpenPreview(declarationReq) : undefined
         }
         onGenerateLink={() => handleOpenLinkDialog("signedDeclaration")}
+        templateHref={
+          declarationTpl
+            ? `/documents/templates?template=${declarationTpl.id}`
+            : undefined
+        }
         onPrint={() =>
           handlePrintDocumentTemplate(
             declarationTpl,
@@ -1282,6 +1316,11 @@ export const MemberDocumentsTab = ({
           travelReq ? () => handleOpenPreview(travelReq) : undefined
         }
         onGenerateLink={() => handleOpenLinkDialog("travelDeclaration")}
+        templateHref={
+          travelTpl
+            ? `/documents/templates?template=${travelTpl.id}`
+            : undefined
+        }
         onPrint={() =>
           handlePrintDocumentTemplate(
             travelTpl,
@@ -1308,6 +1347,11 @@ export const MemberDocumentsTab = ({
           safetyReq ? () => handleOpenPreview(safetyReq) : undefined
         }
         onGenerateLink={() => handleOpenLinkDialog("safetyInstruction")}
+        templateHref={
+          safetyTpl
+            ? `/documents/templates?template=${safetyTpl.id}`
+            : undefined
+        }
         onPrint={() =>
           handlePrintDocumentTemplate(
             safetyTpl,
@@ -1336,6 +1380,11 @@ export const MemberDocumentsTab = ({
             : undefined
         }
         onGenerateLink={() => handleOpenLinkDialog("amateurContract")}
+        templateHref={
+          amateurContractTpl
+            ? `/documents/templates?template=${amateurContractTpl.id}`
+            : undefined
+        }
         onPrint={() =>
           handlePrintDocumentTemplate(
             amateurContractTpl,
@@ -1384,6 +1433,11 @@ export const MemberDocumentsTab = ({
             : undefined
         }
         onGenerateLink={() => handleOpenLinkDialog("licenseApplication")}
+        templateHref={
+          licenseApplicationTpl
+            ? `/documents/templates?template=${licenseApplicationTpl.id}`
+            : undefined
+        }
         onPrint={() =>
           handlePrintDocumentTemplate(
             licenseApplicationTpl,
@@ -1406,6 +1460,11 @@ export const MemberDocumentsTab = ({
         }
         statusText={licenseStatus}
         submitLabel="Активирай"
+        templateHref={
+          athleteCardTpl
+            ? `/documents/templates?template=${athleteCardTpl.id}`
+            : undefined
+        }
         onPrint={() =>
           handlePrintDocumentTemplate(
             athleteCardTpl,
@@ -1433,6 +1492,11 @@ export const MemberDocumentsTab = ({
             : undefined
         }
         onUploadFile={handleOpenMedicalModal}
+        templateHref={
+          medicalCertificateTpl
+            ? `/documents/templates?template=${medicalCertificateTpl.id}`
+            : undefined
+        }
         onPrint={() =>
           handlePrintDocumentTemplate(
             medicalCertificateTpl,
@@ -1474,6 +1538,11 @@ export const MemberDocumentsTab = ({
           terminationReq ? () => handleOpenPreview(terminationReq) : undefined
         }
         onGenerateLink={() => handleOpenLinkDialog("terminationRequest")}
+        templateHref={
+          terminationTpl
+            ? `/documents/templates?template=${terminationTpl.id}`
+            : undefined
+        }
         onPrint={() =>
           handlePrintDocumentTemplate(
             terminationTpl,
@@ -1498,6 +1567,7 @@ export const MemberDocumentsTab = ({
               : purpose
           }
           submitLabel="Печат"
+          templateHref={`/documents/templates?template=${tpl!.id}`}
           onPrint={() => window.open(`/members/${member.id}/${path}`, "_blank")}
         />
       ))}
@@ -1511,6 +1581,7 @@ export const MemberDocumentsTab = ({
           title={`${tpl.title} (v${tpl.version})`}
           statusText={tpl.description || "Официален клубен образец"}
           submitLabel="Печат"
+          templateHref={`/documents/templates?template=${tpl.id}`}
           onPrint={() =>
             handlePrintDocumentTemplate(tpl, null, `/members/${member.id}`)
           }
