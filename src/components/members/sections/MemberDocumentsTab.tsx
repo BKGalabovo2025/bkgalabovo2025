@@ -2,6 +2,7 @@
 
 import {
   AlertTriangle,
+  Calendar,
   CheckCircle,
   ClipboardCheck,
   Contact,
@@ -55,12 +56,13 @@ import {
 } from "@/lib/actions/declarations";
 import { getMemberDocumentRequestsAction } from "@/lib/actions/document-requests";
 import { getDocumentTemplatesAction } from "@/lib/actions/document-templates";
+import { getEventsFeedAction } from "@/lib/actions/events";
 import { uploadAdminMedicalCertificateAction } from "@/lib/actions/members";
 import { confirmDialog } from "@/lib/confirm-dialog";
 import { getCalendarYearValidity } from "@/lib/document-validity";
 import { isMatchingParticipation } from "@/lib/services-fees";
 import { cn } from "@/lib/utils";
-import { Member, SignedDeclaration } from "@/types";
+import { Member, ScheduleEvent, SignedDeclaration } from "@/types";
 import { DocumentRequest, DocumentType } from "@/types/document-request.types";
 import { DocumentTemplate } from "@/types/document-template.types";
 
@@ -553,6 +555,9 @@ export const MemberDocumentsTab = ({
   );
   const [previewTemplate, setPreviewTemplate] =
     useState<DocumentTemplate | null>(null);
+  const [fridayCompetitions, setFridayCompetitions] = useState<ScheduleEvent[]>(
+    []
+  );
   const [internalLinkDialogOpen, setInternalLinkDialogOpen] = useState(false);
   const isLinkDialogOpen = Boolean(urlDocType) || internalLinkDialogOpen;
 
@@ -690,6 +695,77 @@ export const MemberDocumentsTab = ({
     }
     fetchDeclarations();
   }, [member.id]);
+
+  useEffect(() => {
+    let active = true;
+    const siteId =
+      typeof member.siteId === "string" && member.siteId
+        ? member.siteId
+        : "bkgalabovo";
+
+    const isFridayInSofia = (isoStr?: string) => {
+      if (!isoStr) return false;
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return false;
+      const weekday = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Europe/Sofia",
+        weekday: "short",
+      }).format(d);
+      return weekday === "Fri";
+    };
+
+    getEventsFeedAction({ siteId, timeframe: "all" })
+      .then((res) => {
+        if (!active || !res.success || !Array.isArray(res.events)) return;
+        const now = Date.now();
+        const matches = (res.events as ScheduleEvent[]).filter((ev) => {
+          if (ev.isCancelled || ev.clubNotParticipating) return false;
+          if (
+            ev.type !== "competition" &&
+            ev.type !== "camp" &&
+            ev.type !== "event"
+          ) {
+            return false;
+          }
+          const isParticipant =
+            (Array.isArray(ev.attendeeMemberIds) &&
+              ev.attendeeMemberIds.includes(member.id)) ||
+            (Array.isArray(ev.attendees) &&
+              ev.attendees.some((a) => a.memberId === member.id));
+          if (!isParticipant) return false;
+          return isFridayInSofia(ev.startDate);
+        });
+
+        matches.sort((a, b) => {
+          const aUpcoming =
+            new Date(a.endDate || a.startDate).getTime() >= now - 86400000
+              ? 0
+              : 1;
+          const bUpcoming =
+            new Date(b.endDate || b.startDate).getTime() >= now - 86400000
+              ? 0
+              : 1;
+          if (aUpcoming !== bUpcoming) return aUpcoming - bUpcoming;
+          if (aUpcoming === 0) {
+            return (
+              new Date(a.startDate).getTime() - new Date(b.startDate).getTime()
+            );
+          }
+          return (
+            new Date(b.startDate).getTime() - new Date(a.startDate).getTime()
+          );
+        });
+
+        setFridayCompetitions(matches);
+      })
+      .catch((err) =>
+        console.error("Error fetching member competitions for absence:", err)
+      );
+
+    return () => {
+      active = false;
+    };
+  }, [member.id, member.siteId]);
 
   const handleMedicalFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -1617,22 +1693,83 @@ export const MemberDocumentsTab = ({
       />
 
       {schoolLetters.map(({ id, path, purpose, tpl }) => (
-        <DocumentRow
-          key={id}
-          icon={GraduationCap}
-          isCompleted={false}
-          title={tpl!.title}
-          version={tpl!.version}
-          statusText={
-            member.educationInstitution
-              ? `${purpose} Училище: ${member.educationInstitution}`
-              : purpose
-          }
-          submitLabel="Печат"
-          onPreviewTemplate={() => setPreviewTemplate(tpl!)}
-          templateHref={`/documents/templates?template=${tpl!.id}`}
-          onPrint={() => window.open(`/members/${member.id}/${path}`, "_blank")}
-        />
+        <div key={id} className="space-y-2">
+          <DocumentRow
+            icon={GraduationCap}
+            isCompleted={false}
+            title={tpl!.title}
+            version={tpl!.version}
+            statusText={
+              member.educationInstitution
+                ? `${purpose} Училище: ${member.educationInstitution}`
+                : purpose
+            }
+            submitLabel="Печат"
+            onPreviewTemplate={() => setPreviewTemplate(tpl!)}
+            templateHref={`/documents/templates?template=${tpl!.id}`}
+            onPrint={() =>
+              window.open(`/members/${member.id}/${path}`, "_blank")
+            }
+          />
+          {id === "schoolAbsence" && fridayCompetitions.length > 0 && (
+            <div className="ml-4 sm:ml-10 rounded-xl border border-amber-200/80 bg-amber-50/60 p-3 dark:border-amber-900/60 dark:bg-amber-950/20">
+              <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-amber-900 dark:text-amber-200">
+                <Calendar className="size-3.5" />
+                Състезания от петък с отбелязан {member.firstName} (
+                {fridayCompetitions.length})
+              </div>
+              <div className="space-y-1.5">
+                {fridayCompetitions.map((ev) => {
+                  const fmt = (iso?: string) => {
+                    if (!iso) return "";
+                    const d = new Date(iso);
+                    if (Number.isNaN(d.getTime())) return "";
+                    return new Intl.DateTimeFormat("bg-BG", {
+                      timeZone: "Europe/Sofia",
+                      day: "2-digit",
+                      month: "2-digit",
+                      year: "numeric",
+                    }).format(d);
+                  };
+                  const fromStr = fmt(ev.startDate);
+                  const toStr = fmt(ev.endDate) || fromStr;
+                  const dateRange =
+                    fromStr === toStr ? fromStr : `${fromStr} – ${toStr}`;
+                  return (
+                    <div
+                      key={ev.id}
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200/70 bg-card/80 px-3 py-2 text-xs dark:border-amber-900/50"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <span className="font-semibold text-foreground">
+                          {ev.title}
+                        </span>
+                        <span className="ml-2 text-muted-foreground">
+                          Петък, {dateRange}
+                          {ev.location ? ` • ${ev.location}` : ""}
+                        </span>
+                      </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="h-7 rounded-lg border-amber-300 bg-background px-2.5 text-[11px] font-semibold text-amber-900 hover:bg-amber-100 dark:border-amber-800 dark:text-amber-200 dark:hover:bg-amber-950/60"
+                        onClick={() =>
+                          window.open(
+                            `/members/${member.id}/school-absence?eventId=${encodeURIComponent(ev.id)}`,
+                            "_blank"
+                          )
+                        }
+                      >
+                        <Printer className="mr-1 size-3" />
+                        Издай бележка
+                      </Button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
       ))}
 
       {/* Dynamic Custom Templates configured in /documents */}

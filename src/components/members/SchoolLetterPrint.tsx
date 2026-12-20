@@ -1,7 +1,7 @@
 "use client";
 
 import { Calendar } from "lucide-react";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 
 import { PrintableDocumentShell } from "@/components/members/documents/PrintableDocumentShell";
@@ -97,6 +97,8 @@ export const SchoolLetterPrint = ({
   signatureCaption,
 }: SchoolLetterPrintProps) => {
   const params = useParams();
+  const searchParams = useSearchParams();
+  const requestedEventId = searchParams?.get("eventId") || "";
   const memberId = params.id as string;
   const { member, loading } = useMemberProfile(memberId);
   const chairperson = useChairpersonSignature();
@@ -204,16 +206,21 @@ export const SchoolLetterPrint = ({
 
         setScheduleEvents(sorted);
 
-        // Auto-select if there is an upcoming competition/camp/event for this member
-        const autoMatch = sorted.find(
-          (ev) =>
-            isMemberParticipant(ev) &&
-            new Date(ev.endDate || ev.startDate).getTime() >=
-              nowMs - 24 * 60 * 60 * 1000 &&
-            (ev.type === "competition" ||
-              ev.type === "camp" ||
-              ev.type === "event")
-        );
+        // Prefer ?eventId= from URL, otherwise auto-select an upcoming event for this member
+        const requestedMatch = requestedEventId
+          ? sorted.find((ev) => ev.id === requestedEventId)
+          : undefined;
+        const autoMatch =
+          requestedMatch ||
+          sorted.find(
+            (ev) =>
+              isMemberParticipant(ev) &&
+              new Date(ev.endDate || ev.startDate).getTime() >=
+                nowMs - 24 * 60 * 60 * 1000 &&
+              (ev.type === "competition" ||
+                ev.type === "camp" ||
+                ev.type === "event")
+          );
         if (autoMatch) {
           setSelectedEventId(autoMatch.id);
           applyScheduleEvent(autoMatch);
@@ -224,7 +231,7 @@ export const SchoolLetterPrint = ({
     return () => {
       active = false;
     };
-  }, [member, memberId, applyScheduleEvent]);
+  }, [member, memberId, applyScheduleEvent, requestedEventId]);
 
   const lines = useMemo(
     () => normalizeTemplatePlaceholders(content).split("\n"),
