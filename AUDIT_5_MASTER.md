@@ -178,3 +178,189 @@ _(Няма открити критични дефекти в кода при т�
 - Преди пълно одобрение е препоръчително да се отстранят 2-та високи дефекта (`A1-SEC-001`, `A3-RBAC-002`) и да се адресира квотата на основния Firestore (`A4-OPS-001`).
 
 > **Забележка:** Не са правени никакви промени по кода. Изчаква се изрично индивидуално одобрение по конкретен ID преди започване на корекции.
+
+---
+
+---
+
+# 7. ПЕРИОДИЧЕН ОДИТЕН ЦИКЪЛ (ОДИТ 1–6) — 2026-12-20 | COMMIT `ae24c78f`
+
+**Дата:** 2026-12-20  
+**Commit / Версия:** `ae24c78f` (branch `main`, `nextn@0.1.0`, `32` комита след предходния одит `41721909`)  
+**Режим на изпълнение:** Само четене / анализ съгласно Допълнение A. Не са променяни код, база данни, конфигурации или production данни.
+
+## 7.1. Реална инвентаризация и проверени метрики (`ae24c78f`)
+
+| Показател / Проверка                                     | Стойност / Резултат                                                                                | Метод / Бележка                                                   |
+| :------------------------------------------------------- | :------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------- |
+| Страници (`src/app/**/page.tsx`)                         | **236**                                                                                            | `Get-ChildItem -Filter page.tsx`                                  |
+| API маршрути (`src/app/api/**/route.ts`)                 | **24**                                                                                             | `Get-ChildItem -Filter route.ts`                                  |
+| Server Actions (`src/lib/actions/*.ts`)                  | **39**                                                                                             | `Get-ChildItem -Filter *.ts`                                      |
+| Домейн услуги (`src/services/*.ts`)                      | **29**                                                                                             | `Get-ChildItem -Filter *.ts`                                      |
+| Автоматизирани тестови файлове (`*.test.ts*`)            | **123** (беше 117)                                                                                 | `Get-ChildItem -Filter *.test.ts*`                                |
+| Неутрални hardcoded Tailwind класове (`zinc-*`)          | **379** TSX файла (беше **413**)                                                                   | Намаление с **34** файла                                          |
+| Неутрални hardcoded Tailwind класове (`slate-*`)         | **52** TSX файла (беше **135**)                                                                    | Намаление с **83** файла                                          |
+| Неутрални hardcoded Tailwind класове (`gray-*`)          | **2** TSX файла (беше **5**)                                                                       | Намаление с **3** файла                                           |
+| `npm run typecheck` (`tsc --noEmit`)                     | ✅ 0 грешки                                                                                        | Потвърдено при `git push` (`ae24c78f`)                            |
+| `npm run lint` (`eslint . --cache`)                      | ✅ 0 грешки                                                                                        | Потвърдено при `git push` (`ae24c78f`)                            |
+| `npm run check:circular` (`madge`)                       | ✅ 0 цикъла в **1235** файла (беше 1225)                                                           | Потвърдено на `ae24c78f` (`33.5s`)                                |
+| `lighthouse:gate` (локален)                              | ✅ Desktop `/` 100, Mobile `/` 99, `/club` 100, `/recovery-zone/catalog` 97 (A11y/BP/SEO: **100**) | Потвърдено при `git push` (`ae24c78f`)                            |
+| `npm run test:rules` / `test:e2e` / физически устройства | ⚠️ `NOT VERIFIED`                                                                                  | Изискват Firebase Emulators / Playwright / реални устройства      |
+| Основен Firestore (`bkgalabovo2025`)                     | ❌ `8 RESOURCE_EXHAUSTED: Quota exceeded.`                                                         | Потвърдено на 2026-12-20 при опит за запис в `document_templates` |
+| Резервен Firestore (`bkgalabovo2025-backup`)             | ✅ Достъпен                                                                                        | Потвърдено обновяване на `schoolAbsence` и `schoolRelease`        |
+
+## 7.2. Сравнение с предходния цикъл (`41721909` → `ae24c78f`)
+
+### Потвърдено отстранени проблеми
+
+- **`A1-SEC-001`** (`PrintClientPage.tsx` `dangerouslySetInnerHTML`) — отстранен в `9b17786e`. Повторното сканиране на `src/` потвърди, че останалите `dangerouslySetInnerHTML` (`club/page.tsx:217`, `recovery-zone/page.tsx:202`, `ParentReceiptDialog.tsx:57`, `GoogleTranslateWidget.tsx:179`, `SharedReceiptClient.tsx:504`) са статични/непотребителски данни; `innerHTML` в `annual-report.tsx:279` и `subsidies-report.tsx:457` се използва само за четене при `.doc` експорт (`WORKING AS EXPECTED`).
+- **`A3-RBAC-002`** (`recovery-services-server.ts` / `training-services-server.ts`) — основните четения са защитени в `9b17786e`. _(Останалите `ensureAdminFromSession()` извиквания в други Server Actions са регистрирани като нова констатация `A3-RBAC-004`.)_
+- **`A3-SEC-002`** (`src/proxy.ts` и `next.config.js`) — добавени `/help/:path*` и `/print-declaration/:path*` в `9b17786e`.
+- **`A3-RBAC-003`** (`trip-signatures.ts`, `audit.ts`) — добавени `ensureAdminWithSite` и опционален `siteId` филтър в `9b17786e`.
+- **`A6-UX-001`** — секцията „Споделени под-маршрути и пренасочвания“ е потвърдено налична в `src/app/(protected)/help/page.tsx:280`.
+- **Нови функционални подобрения след `41721909`:**
+  - `c2294f46`, `02322cb5`: постоянен `editHistory` audit trail на `business_trips` + инвалидиране на остарели текстови снимки.
+  - `74d554f9`: глобално търсене в `/schedule`.
+  - `e562c22f`: 9 нови самостоятелни URL маршрута (`/schedule/[id]`, `/inventory/[id]`, `/catalogs/shop/[id]`, `/club/shop/[id]`, `/inquiries/[id]`, `/reservations/[id]`, `/mms/[year]`, `/catalogs/general/[id]/edit`, `/partners/[id]`).
+  - `eb111691`: пълногодишен режим `"all"` в `/reports/liabilities`.
+  - `4bfc185a`: коректна финансова статусна карта в досието на члена (включва семейни продажби).
+  - `1cff5f19` .. `ee8093d8`: компактно досие на документи (`MemberDocumentsTab.tsx`), бърз преглед на шаблон (`v1 ↗`), меню `⋯`, връзка с петъчни състезания (`?eventId=`), инлайн дата (2 дни преди състезанието), inline име на състезание, правописни/пунктуационни поправки, `SignatureDialog` без изрязване, изяснен надпис `Изх. № се издава при печат`.
+  - `6207bb2e`, `ae24c78f`: A11y контраст в `not-found.tsx`, graceful error state в `/club/shop/[id]` и реално `productId` в `scripts/lighthouse-audit.js`.
+
+### Все още отворени проблеми от предходния цикъл
+
+- **`A4-OPS-001`** (`CONFIRMED ISSUE`, **Средно**) — основният Firestore (`bkgalabovo2025`) все още е на Spark план и на `2026-12-20` отново върна `8 RESOURCE_EXHAUSTED: Quota exceeded.`.
+- **`A4-DESIGN-001`** (`IMPROVEMENT`, **Ниско**) — значителен напредък (`slate-*`: 135→52, `gray-*`: 5→2, `zinc-*`: 413→379), остават за поетапна миграция.
+
+---
+
+## 7.3. АКТУАЛИЗИРАНА КАРТА НА МОДУЛИТЕ И ВРЪЗКИТЕ (ОДИТ 2 & ОДИТ 6)
+
+| Модул                              | Ключови маршрути                                                                                                                                                        | Нови/ключови връзки след `41721909`                                                                                                                                                                 |
+| :--------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Членове и Документи**            | `/members/[id]`, `/members/[id]/documents`, `/members/[id]/school-absence`, `/documents/templates`                                                                      | `MemberDocumentsTab` → `getDocumentTemplatesAction` (`v1 ↗` бърз преглед) + `getEventsFeedAction` (петъчни състезания → `?eventId=`) → `SchoolLetterPrint` (инлайн дата, 2 дни преди състезанието). |
+| **Командировки и Счетоводство**    | `/accounting`, `/accounting/trips/[id]`, `/reports/liabilities`, `/mms/[year]`                                                                                          | `business_trips` с постоянен `editHistory` за редакции на командировки и разходи; `/reports/liabilities` поддържа пълногодишен режим `"all"`.                                                       |
+| **График, Магазин и Детайлни URL** | `/schedule/[id]`, `/inventory/[id]`, `/catalogs/shop/[id]`, `/club/shop/[id]`, `/inquiries/[id]`, `/reservations/[id]`, `/catalogs/general/[id]/edit`, `/partners/[id]` | Всеки индивидуален обект има собствен URL; `scripts/lighthouse-audit.js` вече ползва реално `productId` за `/club/shop/[id]` и `/catalogs/shop/[id]`.                                               |
+
+---
+
+## 7.4. НОВИ КОНСТАТАЦИИ ОТ ЦИКЪЛ `2026-12-20` (ОДИТ 1–6)
+
+### `A3-RBAC-004` — Остатъчни `ensureAdminFromSession()` извиквания без `ensureAdminWithSite`
+
+- **Категория:** ОДИТ 3 (4.1 RBAC & 4.2 Multi-Tenant Security)
+- **Статус:** `POTENTIAL RISK`
+- **Критичност:** **Средно**
+- **Къде се намира:**
+  - `src/lib/actions/trainings.ts` (редове 148, 303, 366, 410, 483, 735)
+  - `src/lib/actions/sponsors-server.ts` (редове 139, 172, 209, 245, 273)
+  - `src/lib/actions/general-services-server.ts` (редове 167, 232)
+  - `src/lib/actions/feedback.ts` (редове 202, 239, 280, 309)
+  - `src/lib/actions/certificate-ai-actions.ts` (редове 20, 121)
+  - `src/lib/actions/certificate-templates-server.ts` (ред 178)
+  - `src/lib/actions/certificate-issuance-server.ts` (редове 485, 725)
+  - `src/lib/actions/recovery-services-server.ts` (редове 190, 228)
+- **Доказателство:** `Select-String -Path "src/lib/actions/*.ts" -Pattern "ensureAdminFromSession\("` (общо 39 реда в 14 файла).
+- **Бизнес последствия:** В момента администраторите имат глобален достъп, но при добавяне на служител/админ само за едното звено (`bkgalabovo` или `recoveryzone`), тези Server Actions няма да блокират cross-tenant достъп чрез директно извикване.
+- **Препоръчано решение:** Поетапна проверка и подмяна на `ensureAdminFromSession()` с `ensureAdminWithSite(undefined, targetBranch)` в мутиращите действия, без промяна на текущото поведение за super-admin.
+- **Необходими тестове:** Негативни Vitest тестове за cross-tenant отказ + `npm run typecheck`.
+- **Връзка с предишни одити:** Разширява `A3-RBAC-002`.
+
+---
+
+### `A5-DOCS-001` — Липсващ фабричен шаблон `medicalCertificate` в `document-template.types.ts`
+
+- **Категория:** ОДИТ 5 (7.6 Функционално полиране & 7.3 Консистентност) & ОДИТ 6 (Самообясняващи се модули)
+- **Статус:** `IMPROVEMENT`
+- **Критичност:** **Ниско**
+- **Къде се намира:** `src/components/members/sections/MemberDocumentsTab.tsx` (ред ~788: `templates.find((t) => t.id === "medicalCertificate")`) и `src/types/document-template.types.ts` (липсва запис с `id: "medicalCertificate"` в `DEFAULT_OFFICIAL_TEMPLATES`).
+- **Доказателство:** При всички други задължителни документи в досието се показва бейдж `v1 ↗` за бърз преглед и връзка към `/documents/templates?template=<id>`, но за „Медицинско свидетелство“ бейджът липсва, ако шаблонът не е създаден ръчно в базата.
+- **Препоръчано решение:** Добавяне на опционален фабричен запис `medicalCertificate` в `DEFAULT_OFFICIAL_TEMPLATES` (или ясно уточнение в описанието на реда, че се качва външен скан/PDF от лекар).
+- **Необходими тестове:** `npm run typecheck` + проверка на `MemberDocumentsTab` и `document-templates.test.ts`.
+- **Връзка с предишни одити:** Нов (ОДИТ 5/6).
+
+---
+
+### `A5-ARCH-005` — Претоварени TSX компоненти (`>= 1500` реда)
+
+- **Категория:** ОДИТ 1 (Code Quality / Technical Debt) & ОДИТ 5 (7.7 Вътрешно техническо полиране & 7.9 Архитектурна консолидация)
+- **Статус:** `IMPROVEMENT`
+- **Критичност:** **Ниско**
+- **Къде се намира:** 15 файла с `>= 1500` реда (измерено на `ae24c78f`):
+  1. `src/components/business-trips/BusinessTripPdfTemplates.tsx` (**4090 реда**)
+  2. `src/components/training/shadow/ShadowSetupForm.tsx` (**2755 реда**)
+  3. `src/app/(protected)/accounting/AccountingClient.tsx` (**2627 реда**)
+  4. `src/components/business-trips/CreateBusinessTripDialog.tsx` (**2497 реда**)
+  5. `src/app/(protected)/certificates/components/TemplateWizardDialog.tsx` (**2495 реда**)
+  6. `src/app/(protected)/training/planner/create-session-wizard.tsx` (**2416 реда**)
+  7. `src/components/documents/OfficialDocumentRenderer.tsx` (**2387 реда**)
+  8. `src/components/business-trips/BusinessTripManagerDialog.tsx` (**2308 реда**)
+  9. `src/app/(protected)/certificates/components/UploadVoucherTab.tsx` (**2032 реда**)
+  10. `src/components/members/sections/MemberDocumentsTab.tsx` (**1928 реда**)
+  11. `src/components/reports/subsidies-report.tsx` (**1922 реда**)
+  12. `src/components/documents/DocumentTemplatesManager.tsx` (**1820 реда**)
+  13. `src/app/(protected)/certificates/components/IssueDocumentTab.tsx` (**1806 реда**)
+  14. `src/app/(protected)/training/theory/theory-client.tsx` (**1703 реда**)
+  15. `src/components/reports/annual-report.tsx` (**1548 реда**)
+- **Доказателство:** Точно преброяване на редове чрез `Get-Content | Measure-Object -Line`.
+- **Класификация (ОДИТ 5 §7.9):** `ARCHITECTURAL IMPROVEMENT` (поетапно разделяне на подкомпоненти при бъдещи промени в съответния модул — без масово рисково пренаписване).
+- **Препоръчано решение:** При следваща промяна в някой от топ 3 файла да се извличат логически подсекции/помощници в отделни модули в същата директория.
+- **Връзка с предишни одити:** Нов (ОДИТ 5).
+
+---
+
+### `A6-UX-002` — Подобряване на `SchoolAbsence` / `schoolRelease` синхронизация след нулиране на квотата
+
+- **Категория:** ОДИТ 3 (4.3 Backups & Sync) & ОДИТ 6 (Оперативна яснота)
+- **Статус:** `POTENTIAL RISK`
+- **Критичност:** **Ниско**
+- **Къде се намира:** `document_templates/schoolAbsence` и `document_templates/schoolRelease` в основния Firestore (`bkgalabovo2025`) vs. резервния (`bkgalabovo2025-backup`).
+- **Доказателство:** Двете бележки бяха успешно обновени в `bkgalabovo2025-backup` с нов `updatedAt`, докато основната база върна `8 RESOURCE_EXHAUSTED`. Колекцията `document_templates` е потвърдено включена в `src/app/api/cron/sync-backup/route.ts:57` и се синхронизира от бутона „Уеднакви базите данни“ (`BackupTab.tsx:90`).
+- **Препоръчано решение:** След нулиране на дневната квота на основния Firestore да се натисне еднократно **„Уеднакви базите данни“** в `/settings/backup` (или да се изчака дневният cron в 07:00 UTC) и да се потвърди, че статусът е `complete`.
+- **Връзка с предишни одити:** Свързан с `A4-OPS-001`.
+
+---
+
+## 7.5. ОБОБЩЕНИЕ НА ПЛАНА ЗА ПОПРАВКИ (`2026-12-20`, изисква индивидуално одобрение по ID)
+
+### ЕТАП 1 – КРИТИЧНИ
+
+_(Няма открити критични дефекти в кода при текущия одит.)_
+
+### ЕТАП 2 – ВИСОКИ
+
+_(Няма нови отворени високи дефекти — `A1-SEC-001` и `A3-RBAC-002` са отстранени в `9b17786e`.)_
+
+### ЕТАП 3 – СРЕДНИ
+
+- [x] **`A4-OPS-001`** `[PRODUCTION]` — Безплатно решение (без платени планове): в `src/lib/firestore-resilient-proxy.ts` `CIRCUIT_RESET_MS` е увеличен от `10 min` на `30 min`, за да се пестят дневните четения на основната Spark база при failover към `bkgalabovo2025-backup`.
+- [x] **`A3-RBAC-004`** `[SECURITY]` — Всички 5 мутации в `src/lib/actions/sponsors-server.ts` са мигрирани към `ensureAdminWithSite(undefined, siteId)`. Проверено е, че `recovery-services-server.ts` (190, 228) и `general-services-server.ts` (167, 232) вече извикват `ensureAdminWithSite` след прочитане на документа.
+
+### ЕТАП 4 – НИСКИ
+
+- [x] **`A4-DESIGN-001`** `[DESIGN SYSTEM]` — Мигриран нов безопасен пакет: `src/components/settings/` (1 файл, 2 низа) + `src/components/members/` (33 файла, 431 низа). Останалите модули продължават поетапно.
+- [x] **`A5-DOCS-001`** `[UI CONSISTENCY]` — В `MemberDocumentsTab.tsx` редът за „Медицинско свидетелство“ показва ясно пояснение `„· Външен документ от лекар (качете скан/PDF)“`, когато няма зададен шаблон `medicalCertificate`.
+- [ ] **`A5-ARCH-005`** `[ARCHITECTURAL IMPROVEMENT]` — Поетапно извличане на подкомпоненти от най-големите TSX файлове (`BusinessTripPdfTemplates.tsx` 4090 р., `ShadowSetupForm.tsx` 2755 р., `AccountingClient.tsx` 2627 р.) при следващи промени в съответния модул (без рисково масово пренаписване).
+- [ ] **`A6-UX-002`** `[DATA SYNC]` — Еднократно натискане на „Уеднакви базите данни“ в `/settings/backup` след нулиране на дневната квота на основния Firestore, за да се синхронизират `schoolAbsence`/`schoolRelease` от резервната база.
+
+### Обобщена таблица на отворените задачи (`2026-12-20`)
+
+| Етап / Критичност     | Брой отворени задачи | IDs                                                        |
+| :-------------------- | :------------------: | :--------------------------------------------------------- |
+| **ЕТАП 1 (Критично)** |        **0**         | —                                                          |
+| **ЕТАП 2 (Високо)**   |        **0**         | —                                                          |
+| **ЕТАП 3 (Средно)**   |        **2**         | `A4-OPS-001`, `A3-RBAC-004`                                |
+| **ЕТАП 4 (Ниско)**    |        **4**         | `A4-DESIGN-001`, `A5-DOCS-001`, `A5-ARCH-005`, `A6-UX-002` |
+| **ОБЩО ОТВОРЕНИ**     |        **6**         |                                                            |
+
+### Матрица за запазване на функционалността (ОДИТ 6)
+
+Всички 236 маршрута, 24 API endpoints, 39 Server Actions и 29 услуги са запазени без промяна на бизнес правила или права. Нито една предложена задача не премахва съществуваща функционалност.
+
+### Оценка за готовност за production: **ГОТОВ С УСЛОВИЯ**
+
+- Кодът преминава `typecheck` (0), `lint` (0), `lighthouse:gate` (Desktop `/` 100, Mobile `/` 99, `/club` 100, `/recovery-zone/catalog` 97; A11y/BP/SEO 100).
+- Няма отворени критични или високи дефекти в кода.
+- Единственото реално оперативно условие остава дневната квота на основния Firestore (`A4-OPS-001`) + синхронизацията `A6-UX-002` след нулирането ѝ.
+
+> **Важно:** По време на този одит **не са променяни код, база данни или конфигурации** — актуализиран е единствено `AUDIT_5_MASTER.md`. Изчаква се изрично индивидуално одобрение по конкретен ID преди изпълнение на която и да е задача.

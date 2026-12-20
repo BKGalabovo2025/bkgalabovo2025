@@ -47,12 +47,12 @@ export function MembersFamiliesView({
 
   return (
     <div className="space-y-4">
-      <BentoCard className="flex items-center gap-3.5 rounded-2xl border border-zinc-200/80 bg-white p-3.5 sm:p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
-        <div className="shrink-0 rounded-xl bg-zinc-100 p-2.5 text-zinc-600 sm:p-3 dark:bg-zinc-800 dark:text-zinc-300">
+      <BentoCard className="flex items-center gap-3.5 rounded-2xl border border-border/80 bg-card p-3.5 sm:p-4 shadow-none">
+        <div className="shrink-0 rounded-xl bg-muted p-2.5 text-muted-foreground sm:p-3">
           <FamilyIcon className="size-5" />
         </div>
         <div className="space-y-0.5">
-          <p className="text-[10px] font-semibold tracking-wider text-zinc-600 uppercase sm:text-[11px] dark:text-zinc-400">
+          <p className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase sm:text-[11px]">
             Относно Семейните профили
           </p>
           <p className="text-xs leading-relaxed font-light text-muted-foreground">
@@ -71,11 +71,11 @@ export function MembersFamiliesView({
           return (
             <BentoCard
               key={family.id}
-              className="space-y-3 rounded-2xl border border-zinc-200/80 bg-white p-3.5 sm:p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950"
+              className="space-y-3 rounded-2xl border border-border/80 bg-card p-3.5 sm:p-4 shadow-none"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="rounded-xl bg-zinc-100 p-2 dark:bg-zinc-800">
+                  <div className="rounded-xl bg-muted p-2">
                     <FamilyIcon className="size-4.5 text-muted-foreground" />
                   </div>
                   <h2 className="text-sm font-semibold text-foreground">
@@ -114,7 +114,7 @@ export function MembersFamiliesView({
               <Button
                 variant="ghost"
                 title="Отваря пълната страница на семейството с финансова история и списък на членовете."
-                className="mt-2 w-full rounded-xl text-[10px] font-semibold tracking-widest uppercase hover:bg-zinc-50 dark:hover:bg-zinc-900"
+                className="mt-2 w-full rounded-xl text-[10px] font-semibold tracking-widest uppercase hover:bg-muted/60"
                 onClick={() => router.push(`/families/${family.id}`)}
               >
                 Детайли & Членове

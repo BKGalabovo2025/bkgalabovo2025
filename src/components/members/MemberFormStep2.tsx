@@ -57,10 +57,10 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
   };
 
   return (
-    <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-none duration-300 animate-in fade-in slide-in-from-right-4 dark:border-zinc-800 dark:bg-zinc-950">
+    <BentoCard className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-none duration-300 animate-in fade-in slide-in-from-right-4">
       <div className="mb-4 flex items-center gap-2">
-        <Phone className="size-4 text-zinc-400" strokeWidth={1.5} />
-        <h3 className="text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase sm:text-[11px]">
+        <Phone className="size-4 text-muted-foreground" strokeWidth={1.5} />
+        <h3 className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
           Стъпка 2: Контакти
         </h3>
       </div>
@@ -71,14 +71,14 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
           control={form.control}
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase sm:text-[11px]">
+              <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
                 Телефон
               </FormLabel>
               <FormControl>
                 <Input
                   {...field}
                   value={field.value || ""}
-                  className="h-11 rounded-xl border-zinc-100 bg-zinc-50/50 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-zinc-900"
+                  className="h-11 rounded-xl border-border/70 bg-muted/40 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:focus:bg-zinc-900"
                 />
               </FormControl>
               <FormMessage />
@@ -91,7 +91,7 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
           control={form.control}
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase sm:text-[11px]">
+              <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
                 Имейл
               </FormLabel>
               <FormControl>
@@ -99,7 +99,7 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
                   type="email"
                   {...field}
                   value={field.value || ""}
-                  className="h-11 rounded-xl border-zinc-100 bg-zinc-50/50 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-zinc-900"
+                  className="h-11 rounded-xl border-border/70 bg-muted/40 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:focus:bg-zinc-900"
                 />
               </FormControl>
               <FormMessage />
@@ -113,14 +113,14 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
             control={form.control}
             render={({ field }) => (
               <FormItem className="sm:col-span-2">
-                <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase sm:text-[11px]">
+                <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
                   Адрес
                 </FormLabel>
                 <FormControl>
                   <Input
                     {...field}
                     value={field.value || ""}
-                    className="h-11 rounded-xl border-zinc-100 bg-zinc-50/50 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-zinc-900"
+                    className="h-11 rounded-xl border-border/70 bg-muted/40 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:focus:bg-zinc-900"
                   />
                 </FormControl>
                 <FormMessage />
@@ -132,7 +132,7 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
         {/* 1. Родител / Настойник */}
         {!isGuestOnly && (
           <div className="mt-4 border-t border-border/60 pt-6 sm:col-span-2">
-            <h4 className="mb-2 text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase sm:text-[11px]">
+            <h4 className="mb-2 text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
               Родител / Настойник (за контакт и родителски портал)
             </h4>
             <div className="rounded-2xl border border-blue-100 bg-blue-50/40 p-4 dark:border-blue-900/40 dark:bg-blue-950/20">
@@ -142,7 +142,7 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
                   control={form.control}
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-medium tracking-wider text-zinc-500 uppercase">
+                      <FormLabel className="text-[10px] font-medium tracking-wider text-muted-foreground uppercase">
                         Име и фамилия
                       </FormLabel>
                       <FormControl>
@@ -150,7 +150,7 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
                           {...field}
                           value={field.value || ""}
                           placeholder="Име на родител"
-                          className="h-10 rounded-xl border-zinc-200 bg-white text-xs focus:bg-white dark:border-zinc-800 dark:bg-zinc-900 dark:focus:bg-zinc-900"
+                          className="h-10 rounded-xl border-border bg-card text-xs focus:bg-white dark:focus:bg-zinc-900"
                         />
                       </FormControl>
                       <FormMessage />
@@ -162,7 +162,7 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
                   control={form.control}
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-medium tracking-wider text-zinc-500 uppercase">
+                      <FormLabel className="text-[10px] font-medium tracking-wider text-muted-foreground uppercase">
                         Телефон на родител
                       </FormLabel>
                       <FormControl>
@@ -170,7 +170,7 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
                           {...field}
                           value={field.value || ""}
                           placeholder="напр. 0888 123 456"
-                          className="h-10 rounded-xl border-zinc-200 bg-white text-xs focus:bg-white dark:border-zinc-800 dark:bg-zinc-900 dark:focus:bg-zinc-900"
+                          className="h-10 rounded-xl border-border bg-card text-xs focus:bg-white dark:focus:bg-zinc-900"
                         />
                       </FormControl>
                       <FormMessage />
@@ -182,7 +182,7 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
                   control={form.control}
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-medium tracking-wider text-zinc-500 uppercase">
+                      <FormLabel className="text-[10px] font-medium tracking-wider text-muted-foreground uppercase">
                         Ел. поща на родител
                       </FormLabel>
                       <FormControl>
@@ -191,7 +191,7 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
                           {...field}
                           value={field.value || ""}
                           placeholder="roditel@example.com"
-                          className="h-10 rounded-xl border-zinc-200 bg-white text-xs focus:bg-white dark:border-zinc-800 dark:bg-zinc-900 dark:focus:bg-zinc-900"
+                          className="h-10 rounded-xl border-border bg-card text-xs focus:bg-white dark:focus:bg-zinc-900"
                         />
                       </FormControl>
                       <FormMessage />
@@ -208,10 +208,10 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
           <div className="mt-2 border-t border-border/60 pt-6 sm:col-span-2">
             <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h4 className="text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase sm:text-[11px]">
+                <h4 className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
                   Спешен Контакт
                 </h4>
-                <p className="mt-0.5 text-xs text-zinc-500">
+                <p className="mt-0.5 text-xs text-muted-foreground">
                   Посочете лице за връзка при спешни случаи.
                 </p>
               </div>
@@ -221,7 +221,7 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
                 name="hasEmergencyContact"
                 control={form.control}
                 render={({ field }) => (
-                  <label className="flex items-center gap-2 cursor-pointer select-none rounded-xl border border-zinc-200 bg-zinc-50/80 px-3 py-2 text-xs font-semibold text-zinc-800 transition-all hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:bg-zinc-800">
+                  <label className="flex items-center gap-2 cursor-pointer select-none rounded-xl border border-border bg-muted/50 px-3 py-2 text-xs font-semibold text-foreground transition-all hover:bg-muted">
                     <Checkbox
                       checked={Boolean(field.value)}
                       onCheckedChange={(checked) => {
@@ -277,7 +277,7 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
 
                 {/* Избор дали това да е Майката или Бащата */}
                 <div className="mb-4">
-                  <FormLabel className="text-[10px] font-medium tracking-wider text-zinc-500 uppercase">
+                  <FormLabel className="text-[10px] font-medium tracking-wider text-muted-foreground uppercase">
                     Кой да бъде спешен контакт? (Майка / Баща / Друг) *
                   </FormLabel>
                   <FormField
@@ -301,7 +301,7 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
                                 "rounded-xl px-3 py-1.5 text-xs font-bold transition-all",
                                 isSelected
                                   ? "bg-amber-600 text-white shadow-xs"
-                                  : "bg-white text-zinc-700 border border-zinc-200 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                                  : "bg-card text-foreground/80 border border-border hover:bg-muted/60"
                               )}
                             >
                               {role.label}
@@ -319,7 +319,7 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
                     control={form.control}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-zinc-700 uppercase sm:text-[11px] dark:text-zinc-300">
+                        <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-foreground/80 uppercase sm:text-[11px]">
                           Име на контакт *
                         </FormLabel>
                         <FormControl>
@@ -327,7 +327,7 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
                             {...field}
                             value={field.value || ""}
                             placeholder="Име и фамилия"
-                            className="h-10 rounded-xl border-zinc-200 bg-white text-xs focus:bg-white sm:h-11 dark:border-zinc-800 dark:bg-zinc-900 dark:focus:bg-zinc-900"
+                            className="h-10 rounded-xl border-border bg-card text-xs focus:bg-white sm:h-11 dark:focus:bg-zinc-900"
                           />
                         </FormControl>
                         <FormMessage />
@@ -339,7 +339,7 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
                     control={form.control}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-zinc-700 uppercase sm:text-[11px] dark:text-zinc-300">
+                        <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-foreground/80 uppercase sm:text-[11px]">
                           Телефон на контакт *
                         </FormLabel>
                         <FormControl>
@@ -347,7 +347,7 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
                             {...field}
                             value={field.value || ""}
                             placeholder="напр. 0888 123 456"
-                            className="h-10 rounded-xl border-zinc-200 bg-white text-xs focus:bg-white sm:h-11 dark:border-zinc-800 dark:bg-zinc-900 dark:focus:bg-zinc-900"
+                            className="h-10 rounded-xl border-border bg-card text-xs focus:bg-white sm:h-11 dark:focus:bg-zinc-900"
                           />
                         </FormControl>
                         <FormMessage />
@@ -357,7 +357,7 @@ export function MemberFormStep2({ form, isActive }: MemberFormStep2Props) {
                 </div>
               </div>
             ) : (
-              <p className="text-[11px] text-zinc-400 italic">
+              <p className="text-[11px] text-muted-foreground italic">
                 Не е посочен спешен контакт (полетата не са задължителни).
               </p>
             )}

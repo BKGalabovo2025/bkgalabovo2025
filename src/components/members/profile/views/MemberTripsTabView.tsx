@@ -340,7 +340,7 @@ export function MemberTripsTabView() {
 
   if (loading) {
     return (
-      <div className="py-16 text-center text-xs text-zinc-400">
+      <div className="py-16 text-center text-xs text-muted-foreground">
         <div className="mx-auto mb-2 size-6 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
         Зареждане на командировките и участията...
       </div>
@@ -351,7 +351,7 @@ export function MemberTripsTabView() {
     <div className="space-y-6">
       {/* Metrics Row */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <BentoCard className="flex flex-col justify-between rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-4 shadow-none">
           <span className="text-xs font-medium text-muted-foreground">
             Общо пътувания
           </span>
@@ -360,7 +360,7 @@ export function MemberTripsTabView() {
           </p>
         </BentoCard>
 
-        <BentoCard className="flex flex-col justify-between rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-4 shadow-none">
           <span className="text-xs font-medium text-muted-foreground">
             Като състезател
           </span>
@@ -369,7 +369,7 @@ export function MemberTripsTabView() {
           </p>
         </BentoCard>
 
-        <BentoCard className="flex flex-col justify-between rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-4 shadow-none">
           <span className="text-xs font-medium text-muted-foreground">
             Като ръководител
           </span>
@@ -378,7 +378,7 @@ export function MemberTripsTabView() {
           </p>
         </BentoCard>
 
-        <BentoCard className="flex flex-col justify-between rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-4 shadow-none">
           <span className="text-xs font-medium text-muted-foreground">
             Подписани ведомости
           </span>
@@ -401,7 +401,7 @@ export function MemberTripsTabView() {
             (t) => t.status === "completed"
           ).length;
           return (
-            <BentoCard className="flex flex-col justify-between rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+            <BentoCard className="flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-4 shadow-none">
               <span className="text-xs font-medium text-muted-foreground">
                 Служебни км (лично МПС)
               </span>
@@ -417,7 +417,7 @@ export function MemberTripsTabView() {
       </div>
 
       {/* Official Stored Signature Panel */}
-      <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+      <BentoCard className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-none">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
@@ -433,8 +433,8 @@ export function MemberTripsTabView() {
                   Активен в профила
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 rounded-md bg-zinc-100 px-2 py-0.5 text-[10px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
-                  <XCircle className="size-3 text-zinc-400" />
+                <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                  <XCircle className="size-3 text-muted-foreground" />
                   Няма съхранен подпис
                 </span>
               )}
@@ -453,7 +453,7 @@ export function MemberTripsTabView() {
               <>
                 <div
                   title="Съхранен официален подпис"
-                  className="flex h-12 w-28 shrink-0 items-center justify-center rounded-xl border border-zinc-200 bg-white p-1 shadow-sm dark:border-zinc-700 dark:bg-white"
+                  className="flex h-12 w-28 shrink-0 items-center justify-center rounded-xl border border-border bg-white p-1 shadow-sm dark:bg-white"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -488,7 +488,7 @@ export function MemberTripsTabView() {
                   }}
                   className="rounded-xl text-xs font-semibold"
                 >
-                  <PenTool className="mr-1.5 size-3.5 text-zinc-500" />
+                  <PenTool className="mr-1.5 size-3.5 text-muted-foreground" />
                   Нов подпис
                 </Button>
 
@@ -603,7 +603,7 @@ export function MemberTripsTabView() {
                 size="sm"
                 variant="outline"
                 onClick={handleCopySigningLink}
-                className="h-8 rounded-lg border-blue-300 bg-white text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:border-blue-700 dark:bg-zinc-900 dark:text-blue-300"
+                className="h-8 rounded-lg border-blue-300 bg-card text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:border-blue-700 dark:text-blue-300"
               >
                 {linkCopied ? (
                   <Check className="mr-1.5 size-3.5 text-emerald-600" />
@@ -616,7 +616,7 @@ export function MemberTripsTabView() {
                 asChild
                 size="sm"
                 variant="outline"
-                className="h-8 rounded-lg border-blue-300 bg-white text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:border-blue-700 dark:bg-zinc-900 dark:text-blue-300"
+                className="h-8 rounded-lg border-blue-300 bg-card text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:border-blue-700 dark:text-blue-300"
               >
                 <a
                   href={signingLinkUrl}
@@ -635,7 +635,7 @@ export function MemberTripsTabView() {
       {/* Trips List */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-bold text-zinc-900 uppercase tracking-wider dark:text-white">
+          <h3 className="text-sm font-bold text-foreground uppercase tracking-wider">
             Хронология на командировките ({trips.length})
           </h3>
           <div className="flex flex-wrap items-center gap-2">
@@ -658,7 +658,7 @@ export function MemberTripsTabView() {
         </div>
 
         {trips.length === 0 ? (
-          <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-12 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
+          <BentoCard className="rounded-2xl border border-border/80 bg-card p-12 text-center text-xs text-muted-foreground">
             <Briefcase className="mx-auto mb-2.5 size-8 text-zinc-300 dark:text-zinc-700" />
             <p className="font-semibold text-foreground">
               Няма регистрирани командировки
@@ -687,14 +687,14 @@ export function MemberTripsTabView() {
               return (
                 <BentoCard
                   key={trip.id}
-                  className="space-y-3 rounded-2xl border border-zinc-200/80 bg-white p-4.5 shadow-none transition-all hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700"
+                  className="space-y-3 rounded-2xl border border-border/80 bg-card p-4.5 shadow-none transition-all hover:border-zinc-300 dark:hover:border-zinc-700"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <Link
                           href={`/accounting/trips/${trip.id}`}
-                          className="text-sm font-bold text-zinc-900 hover:text-blue-600 dark:text-white dark:hover:text-blue-400"
+                          className="text-sm font-bold text-foreground hover:text-blue-600 dark:hover:text-blue-400"
                         >
                           {trip.title}
                         </Link>
@@ -713,11 +713,11 @@ export function MemberTripsTabView() {
 
                       <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
                         <span className="inline-flex items-center gap-1">
-                          <MapPin className="size-3.5 text-zinc-400" />
+                          <MapPin className="size-3.5 text-muted-foreground" />
                           {trip.destination}
                         </span>
                         <span className="inline-flex items-center gap-1">
-                          <Calendar className="size-3.5 text-zinc-400" />
+                          <Calendar className="size-3.5 text-muted-foreground" />
                           {formatDateShort(trip.startDate)} –{" "}
                           {formatDateShort(trip.endDate)}
                         </span>
@@ -755,16 +755,16 @@ export function MemberTripsTabView() {
                   </div>
 
                   {/* Badges / Document Numbers row */}
-                  <div className="flex flex-wrap items-center gap-2 border-t border-zinc-100 pt-2.5 text-[11px] dark:border-zinc-800">
-                    <span className="inline-flex items-center gap-1 rounded bg-zinc-100 px-2 py-0.5 font-mono text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                  <div className="flex flex-wrap items-center gap-2 border-t border-border/70 pt-2.5 text-[11px]">
+                    <span className="inline-flex items-center gap-1 rounded bg-muted px-2 py-0.5 font-mono text-foreground/80">
                       <FileText className="size-3" />
                       Заповед: {getTripOrderNumber(trip)}
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded bg-zinc-100 px-2 py-0.5 font-mono text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                    <span className="inline-flex items-center gap-1 rounded bg-muted px-2 py-0.5 font-mono text-foreground/80">
                       <Shield className="size-3" />
                       Решение: {getTripDecisionNumber(trip)}
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded bg-zinc-100 px-2 py-0.5 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                    <span className="inline-flex items-center gap-1 rounded bg-muted px-2 py-0.5 text-foreground/80">
                       <Repeat className="size-3 text-indigo-500" />
                       {isDaily
                         ? "Ежедневно (без нощувка)"

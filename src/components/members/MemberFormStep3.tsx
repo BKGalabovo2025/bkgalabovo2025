@@ -43,10 +43,10 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
   if (isGuestOnly) return null;
 
   return (
-    <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-none duration-300 animate-in fade-in slide-in-from-right-4 dark:border-zinc-800 dark:bg-zinc-950">
+    <BentoCard className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-none duration-300 animate-in fade-in slide-in-from-right-4">
       <div className="mb-4 flex items-center gap-2">
-        <FileText className="size-4 text-zinc-400" strokeWidth={1.5} />
-        <h3 className="text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase sm:text-[11px]">
+        <FileText className="size-4 text-muted-foreground" strokeWidth={1.5} />
+        <h3 className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
           {isRecoveryMember
             ? "Стъпка 3: Здравно досие и бележки"
             : "Стъпка 3: Допълнителни данни"}
@@ -60,14 +60,14 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
               control={form.control}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase sm:text-[11px]">
+                  <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
                     Учебно заведение
                   </FormLabel>
                   <FormControl>
                     <Input
                       {...field}
                       value={field.value || ""}
-                      className="h-11 rounded-xl border-zinc-100 bg-zinc-50/50 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-zinc-900"
+                      className="h-11 rounded-xl border-border/70 bg-muted/40 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:focus:bg-zinc-900"
                     />
                   </FormControl>
                   <FormMessage />
@@ -79,7 +79,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
               name="apparelSize"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase sm:text-[11px]">
+                  <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
                     Размер екипировка
                   </FormLabel>
                   <FormControl>
@@ -87,7 +87,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
                       {...field}
                       value={field.value || ""}
                       placeholder="напр. M, L, XL"
-                      className="h-11 rounded-xl border-zinc-100 bg-zinc-50/50 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-zinc-900"
+                      className="h-11 rounded-xl border-border/70 bg-muted/40 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:focus:bg-zinc-900"
                     />
                   </FormControl>
                   <FormMessage />
@@ -99,7 +99,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
               name="skillLevel"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase sm:text-[11px]">
+                  <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
                     Ниво на умения
                   </FormLabel>
                   <FormControl>
@@ -107,7 +107,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
                       onValueChange={field.onChange}
                       value={field.value || ""}
                     >
-                      <SelectTrigger className="h-11 rounded-xl border-zinc-100 bg-zinc-50/50 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-zinc-900">
+                      <SelectTrigger className="h-11 rounded-xl border-border/70 bg-muted/40 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:focus:bg-zinc-900">
                         <SelectValue placeholder="Избери ниво" />
                       </SelectTrigger>
                       <SelectContent className="rounded-xl border-border/60">
@@ -120,7 +120,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
                       </SelectContent>
                     </Select>
                   </FormControl>
-                  <p className="mt-1 text-[10px] leading-relaxed text-zinc-400">
+                  <p className="mt-1 text-[10px] leading-relaxed text-muted-foreground">
                     Ако изберете &quot;Напреднало&quot; или
                     &quot;Професионално&quot;, в публичния отбор ще излиза като
                     &quot;Състезател&quot;, иначе &quot;Любител&quot;.
@@ -137,7 +137,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
           name="status"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase sm:text-[11px]">
+              <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
                 Статус
               </FormLabel>
               <FormControl>
@@ -145,7 +145,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
                   onValueChange={field.onChange}
                   value={field.value || ""}
                 >
-                  <SelectTrigger className="h-11 rounded-xl border-zinc-100 bg-zinc-50/50 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-zinc-900">
+                  <SelectTrigger className="h-11 rounded-xl border-border/70 bg-muted/40 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:focus:bg-zinc-900">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="rounded-xl border-border/60">
@@ -187,10 +187,10 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
                       className="size-5"
                     />
                     <div className="space-y-1 leading-none">
-                      <p className="text-sm font-medium text-zinc-950 dark:text-zinc-100">
+                      <p className="text-sm font-medium text-foreground">
                         Декларация
                       </p>
-                      <p className="text-[10px] font-light tracking-wider text-zinc-400 uppercase">
+                      <p className="text-[10px] font-light tracking-wider text-muted-foreground uppercase">
                         Подписана декларация
                       </p>
                     </div>
@@ -213,10 +213,10 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
                       className="size-5"
                     />
                     <div className="space-y-1 leading-none">
-                      <p className="text-sm font-medium text-zinc-950 dark:text-zinc-100">
+                      <p className="text-sm font-medium text-foreground">
                         Медицинско
                       </p>
-                      <p className="text-[10px] font-light tracking-wider text-zinc-400 uppercase">
+                      <p className="text-[10px] font-light tracking-wider text-muted-foreground uppercase">
                         Предадено за годината
                       </p>
                     </div>
@@ -234,10 +234,10 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
                   >
                     <VisualCheckbox checked={isLicensed} className="size-5" />
                     <div className="space-y-1 leading-none">
-                      <p className="text-sm font-medium text-zinc-950 dark:text-zinc-100">
+                      <p className="text-sm font-medium text-foreground">
                         Картотека
                       </p>
-                      <p className="text-[10px] font-light tracking-wider text-zinc-400 uppercase">
+                      <p className="text-[10px] font-light tracking-wider text-muted-foreground uppercase">
                         Картотекиран в БФБ
                       </p>
                     </div>
@@ -265,10 +265,10 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
                         className="size-5"
                       />
                       <div className="space-y-1 leading-none">
-                        <p className="text-sm font-medium text-zinc-950 dark:text-zinc-100">
+                        <p className="text-sm font-medium text-foreground">
                           Национален състезател (ММС)
                         </p>
-                        <p className="text-[10px] font-light tracking-wider text-zinc-400 uppercase">
+                        <p className="text-[10px] font-light tracking-wider text-muted-foreground uppercase">
                           Участие в национален отбор (МСК)
                         </p>
                       </div>
@@ -284,7 +284,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
                                 {...field}
                                 value={field.value || ""}
                                 placeholder="Година / период (напр. 2026)"
-                                className="h-10 rounded-xl border-zinc-200 bg-white text-sm dark:border-zinc-700 dark:bg-zinc-900"
+                                className="h-10 rounded-xl border-border bg-card text-sm"
                               />
                             </FormControl>
                           </FormItem>
@@ -312,10 +312,10 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
                         className="size-5"
                       />
                       <div className="space-y-1 leading-none">
-                        <p className="text-sm font-medium text-zinc-950 dark:text-zinc-100">
+                        <p className="text-sm font-medium text-foreground">
                           Постъпил в спортно училище (ММС)
                         </p>
-                        <p className="text-[10px] font-light tracking-wider text-zinc-400 uppercase">
+                        <p className="text-[10px] font-light tracking-wider text-muted-foreground uppercase">
                           Бонус по Методиката на ММС
                         </p>
                       </div>
@@ -331,7 +331,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
                                 {...field}
                                 value={field.value || ""}
                                 placeholder="Учебна година (напр. 2025/2026)"
-                                className="h-10 rounded-xl border-zinc-200 bg-white text-sm dark:border-zinc-700 dark:bg-zinc-900"
+                                className="h-10 rounded-xl border-border bg-card text-sm"
                               />
                             </FormControl>
                           </FormItem>
@@ -351,7 +351,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
               control={form.control}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase sm:text-[11px]">
+                  <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
                     Здравно състояние / Алергии / Предишни травми
                   </FormLabel>
                   <FormControl>
@@ -373,7 +373,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
               control={form.control}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase sm:text-[11px]">
+                  <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
                     Общи Бележки (вътрешни за треньора)
                   </FormLabel>
                   <FormControl>
@@ -384,7 +384,7 @@ export function MemberFormStep3({ form, isActive }: MemberFormStep3Props) {
                       className="resize-none rounded-2xl border-border/60 bg-muted/30 p-4 text-sm font-light focus:bg-white dark:focus:bg-zinc-900 focus:ring-0"
                     />
                   </FormControl>
-                  <FormDescription className="ml-1 text-[10px] font-light tracking-wider text-zinc-400 uppercase">
+                  <FormDescription className="ml-1 text-[10px] font-light tracking-wider text-muted-foreground uppercase">
                     Вътрешни бележки, видими само за администратори.
                   </FormDescription>
                   <FormMessage />

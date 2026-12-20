@@ -97,9 +97,9 @@ const InfoRow = ({
     >
       <div className="flex items-center gap-4">
         <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted/50">
-          <Icon className="size-3.5 text-zinc-400" strokeWidth={1.5} />
+          <Icon className="size-3.5 text-muted-foreground" strokeWidth={1.5} />
         </div>
-        <span className="tracking-widest2 text-[10px] font-medium text-zinc-400 uppercase">
+        <span className="tracking-widest2 text-[10px] font-medium text-muted-foreground uppercase">
           {label}
         </span>
       </div>
@@ -108,7 +108,7 @@ const InfoRow = ({
           {value}
         </span>
       ) : (
-        <span className="max-w-xl pl-12 text-sm leading-relaxed font-light text-zinc-400">
+        <span className="max-w-xl pl-12 text-sm leading-relaxed font-light text-muted-foreground">
           {value}
         </span>
       )}
@@ -198,7 +198,7 @@ export const MemberPersonalTab = ({
                     "rounded-full border px-2 py-0.5 text-[10px] font-medium",
                     member.isSkillLevelAutoCalculated
                       ? "border-green-200 dark:border-green-900/50 bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-300"
-                      : "border-zinc-200 dark:border-zinc-700 bg-muted/50 text-muted-foreground"
+                      : "border-border bg-muted/50 text-muted-foreground"
                   )}
                 >
                   {member.isSkillLevelAutoCalculated
@@ -226,7 +226,7 @@ export const MemberPersonalTab = ({
           }
         />
         <div className="md:col-span-2">
-          <div className="my-6 h-px bg-zinc-50 dark:bg-zinc-800/60" />
+          <div className="my-6 h-px bg-muted/50" />
         </div>
         <InfoRow
           icon={Calendar}
@@ -323,7 +323,7 @@ export const MemberPersonalTab = ({
 
       {familyMembers && familyMembers.length > 0 && (
         <div className="mt-16">
-          <h3 className="tracking-widest3 mb-8 flex items-center gap-3 text-[11px] font-medium text-zinc-400 uppercase">
+          <h3 className="tracking-widest3 mb-8 flex items-center gap-3 text-[11px] font-medium text-muted-foreground uppercase">
             <Users className="size-4" strokeWidth={1.5} />
             Членове на семейството
           </h3>
@@ -331,7 +331,7 @@ export const MemberPersonalTab = ({
             {familyMembers.map((familyMember) => (
               <div
                 key={familyMember.id}
-                className="group flex cursor-pointer items-center gap-4 rounded-2xl border border-border/60 p-4 transition-all hover:bg-zinc-50 dark:hover:bg-zinc-900"
+                className="group flex cursor-pointer items-center gap-4 rounded-2xl border border-border/60 p-4 transition-all hover:bg-muted/60"
                 onClick={() => router.push(`/members/${familyMember.id}`)}
               >
                 <Avatar className="size-12 rounded-xl ring-1 ring-zinc-100 dark:ring-zinc-800">
@@ -339,7 +339,7 @@ export const MemberPersonalTab = ({
                     src={familyMember.avatarUrl ?? undefined}
                     alt={formatFullName(familyMember)}
                   />
-                  <AvatarFallback className="bg-muted/50 text-zinc-400">
+                  <AvatarFallback className="bg-muted/50 text-muted-foreground">
                     {getInitials(formatFullName(familyMember))}
                   </AvatarFallback>
                 </Avatar>
@@ -347,7 +347,7 @@ export const MemberPersonalTab = ({
                   <p className="truncate text-sm font-medium text-foreground">
                     {formatFullName(familyMember)}
                   </p>
-                  <p className="mt-1 truncate text-[10px] font-light tracking-widest text-zinc-400 uppercase">
+                  <p className="mt-1 truncate text-[10px] font-light tracking-widest text-muted-foreground uppercase">
                     {getFamilyMemberStatusLabel(familyMember.status)}
                   </p>
                 </div>

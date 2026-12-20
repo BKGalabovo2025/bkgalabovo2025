@@ -47,7 +47,7 @@ export const MemberTheoryTab = ({ memberId }: MemberTheoryTabProps) => {
       <div className="rounded-2xl border border-dashed border-border py-16 text-center">
         <History className="mx-auto mb-4 size-10 text-zinc-300 dark:text-zinc-700" />
         <h3 className="font-bold text-foreground/80">Няма попълнени тестове</h3>
-        <p className="mt-1 text-sm text-zinc-400">
+        <p className="mt-1 text-sm text-muted-foreground">
           Това дете все още не е предало нито един теоретичен тест.
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -59,7 +59,7 @@ export const MemberTheoryTab = ({ memberId }: MemberTheoryTabProps) => {
           </Link>
           <Link
             href="/training/theory/review"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-4 py-2 text-xs font-semibold text-foreground/80 transition-colors hover:bg-muted"
           >
             Проверка на тестове
           </Link>
@@ -96,7 +96,7 @@ export const MemberTheoryTab = ({ memberId }: MemberTheoryTabProps) => {
         </Link>
         <Link
           href="/training/theory/review"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 py-2 text-xs font-semibold text-foreground/80 transition-colors hover:bg-muted"
         >
           Проверка на тестове
         </Link>
@@ -128,7 +128,7 @@ export const MemberTheoryTab = ({ memberId }: MemberTheoryTabProps) => {
                 <button
                   type="button"
                   onClick={() => void handleDelete(r.id)}
-                  className="shrink-0 rounded-lg p-1 text-zinc-400 transition-colors hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-600"
+                  className="shrink-0 rounded-lg p-1 text-muted-foreground transition-colors hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-600"
                   title="Изтрий теста"
                 >
                   <Trash2 className="size-4" />
@@ -141,7 +141,7 @@ export const MemberTheoryTab = ({ memberId }: MemberTheoryTabProps) => {
                     <Trophy className="size-5" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold tracking-widest text-zinc-400 uppercase">
+                    <p className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
                       Резултат
                     </p>
                     <p className="font-bold text-foreground">
@@ -170,7 +170,7 @@ export const MemberTheoryTab = ({ memberId }: MemberTheoryTabProps) => {
 
                 {isReviewed && r.coachFeedback && (
                   <div className="mt-2 rounded-xl bg-muted/50 p-3">
-                    <p className="mb-1 text-[10px] font-bold text-zinc-400 uppercase">
+                    <p className="mb-1 text-[10px] font-bold text-muted-foreground uppercase">
                       Отзив от треньор
                     </p>
                     <p className="text-xs text-foreground/80 italic">

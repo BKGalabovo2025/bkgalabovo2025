@@ -146,7 +146,7 @@ export function DocumentRequestsHistory({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <History className="size-4 text-muted-foreground" />
-          <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-950 dark:text-zinc-100">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-foreground">
             История на изпратени линкове за онлайн подписване
           </h4>
         </div>
@@ -156,18 +156,18 @@ export function DocumentRequestsHistory({
           size="sm"
           onClick={fetchRequests}
           disabled={loading}
-          className="h-7 px-2 text-[11px] text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+          className="h-7 px-2 text-[11px] text-muted-foreground hover:text-foreground"
         >
           Обнови списъка
         </Button>
       </div>
 
       {loading && requests.length === 0 ? (
-        <div className="rounded-2xl border border-border/60 bg-muted/30 p-6 text-center text-xs text-zinc-400">
+        <div className="rounded-2xl border border-border/60 bg-muted/30 p-6 text-center text-xs text-muted-foreground">
           Зареждане на история на линковете...
         </div>
       ) : requests.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border bg-zinc-50/40 dark:bg-zinc-900/40 p-6 text-center text-xs text-zinc-400">
+        <div className="rounded-2xl border border-dashed border-border bg-zinc-50/40 dark:bg-zinc-900/40 p-6 text-center text-xs text-muted-foreground">
           Все още няма генерирани линкове за онлайн подписване за този
           състезател.
         </div>
@@ -175,7 +175,7 @@ export function DocumentRequestsHistory({
         <div className="overflow-hidden rounded-2xl border border-border/80 bg-card">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-zinc-50 dark:bg-zinc-800/80 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground border-b border-border/60">
+              <thead className="bg-muted/50 dark:bg-zinc-800/80 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground border-b border-border/60">
                 <tr>
                   <th className="px-4 py-3">Документ</th>
                   <th className="px-4 py-3">Годишна валидност</th>
@@ -206,7 +206,7 @@ export function DocumentRequestsHistory({
                     >
                       <td className="px-4 py-3 font-medium text-foreground">
                         <div>{req.documentTitle}</div>
-                        <div className="text-[10px] text-zinc-400">
+                        <div className="text-[10px] text-muted-foreground">
                           Изпратен на:{" "}
                           {new Date(req.createdAt).toLocaleDateString("bg-BG")}
                         </div>
@@ -263,13 +263,13 @@ export function DocumentRequestsHistory({
                               {req.parentData.parentName}
                             </p>
                             {signedDate && (
-                              <p className="text-[10px] text-zinc-400">
+                              <p className="text-[10px] text-muted-foreground">
                                 {signedDate} ч.
                               </p>
                             )}
                           </div>
                         ) : (
-                          <span className="text-zinc-400">—</span>
+                          <span className="text-muted-foreground">—</span>
                         )}
                       </td>
                       <td className="px-4 py-3 text-right">
@@ -280,7 +280,7 @@ export function DocumentRequestsHistory({
                             size="sm"
                             title="Пълен преглед на документа с положените подписи"
                             onClick={() => setPreviewRequest(req)}
-                            className="h-8 px-2.5 text-[11px] font-semibold border-zinc-200 dark:border-zinc-700 hover:bg-zinc-950 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-950"
+                            className="h-8 px-2.5 text-[11px] font-semibold border-border hover:bg-zinc-950 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-950"
                           >
                             <Eye className="size-3.5 mr-1 text-emerald-600 dark:text-emerald-400" />{" "}
                             Преглед
@@ -294,7 +294,7 @@ export function DocumentRequestsHistory({
                                 size="sm"
                                 title="Копирай линк"
                                 onClick={() => handleCopyLink(req.token)}
-                                className="h-8 px-2 text-xs text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+                                className="h-8 px-2 text-xs text-muted-foreground hover:text-foreground"
                               >
                                 <Copy className="size-3.5 mr-1" /> Копирай
                               </Button>

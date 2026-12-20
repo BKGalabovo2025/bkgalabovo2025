@@ -495,7 +495,7 @@ export function MembersTableComponent({
     return (
       <Badge
         variant="outline"
-        className="border-zinc-200 bg-zinc-50 text-[9px] font-semibold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+        className="border-border bg-muted/50 text-[9px] font-semibold text-foreground/80"
       >
         Клубен
       </Badge>
@@ -515,23 +515,23 @@ export function MembersTableComponent({
             className={cn(
               "group relative flex items-center gap-2.5 rounded-2xl border p-2.5 sm:p-3.5 text-left transition-all duration-200 outline-none",
               statusFilter === "all"
-                ? "border-zinc-950 bg-white ring-2 ring-zinc-950/10 shadow-xs dark:border-white dark:bg-zinc-900 dark:ring-white/10"
-                : "border-zinc-200/80 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700"
+                ? "border-zinc-950 bg-card ring-2 ring-zinc-950/10 shadow-xs dark:border-white dark:ring-white/10"
+                : "border-border/80 bg-card hover:border-zinc-300 dark:hover:border-zinc-700"
             )}
           >
-            <div className="shrink-0 rounded-xl bg-zinc-100 p-2 text-zinc-900 transition-colors group-hover:bg-zinc-200 dark:bg-zinc-800 dark:text-white">
+            <div className="shrink-0 rounded-xl bg-muted p-2 text-foreground transition-colors group-hover:bg-zinc-200">
               <Users className="size-4 sm:size-4.5" strokeWidth={1.5} />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[10px] font-semibold tracking-wider text-zinc-500 uppercase sm:text-[11px] dark:text-zinc-400">
+              <p className="truncate text-[10px] font-semibold tracking-wider text-muted-foreground uppercase sm:text-[11px]">
                 {kpiTitle}
               </p>
-              <p className="text-lg font-bold text-zinc-900 sm:text-2xl dark:text-white tabular-nums">
+              <p className="text-lg font-bold text-foreground sm:text-2xl tabular-nums">
                 {stats.total}
               </p>
             </div>
             {statusFilter === "all" && (
-              <span className="hidden sm:inline-block absolute top-2 right-2.5 text-[9px] font-bold text-zinc-500 uppercase tracking-widest">
+              <span className="hidden sm:inline-block absolute top-2 right-2.5 text-[9px] font-bold text-muted-foreground uppercase tracking-widest">
                 Активен
               </span>
             )}
@@ -546,14 +546,14 @@ export function MembersTableComponent({
               "group relative flex items-center gap-2.5 rounded-2xl border p-2.5 sm:p-3.5 text-left transition-all duration-200 outline-none",
               statusFilter === "active"
                 ? "border-emerald-600 bg-emerald-50/40 ring-2 ring-emerald-500/20 shadow-xs dark:border-emerald-500 dark:bg-emerald-950/20"
-                : "border-zinc-200/80 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700"
+                : "border-border/80 bg-card hover:border-zinc-300 dark:hover:border-zinc-700"
             )}
           >
             <div className="shrink-0 rounded-xl bg-emerald-500/10 p-2 text-emerald-600 transition-colors group-hover:bg-emerald-500/20 dark:bg-emerald-950/40 dark:text-emerald-400">
               <UserCheck className="size-4 sm:size-4.5" strokeWidth={1.5} />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[10px] font-semibold tracking-wider text-zinc-500 uppercase sm:text-[11px] dark:text-zinc-400">
+              <p className="truncate text-[10px] font-semibold tracking-wider text-muted-foreground uppercase sm:text-[11px]">
                 Активни
               </p>
               <p className="text-lg font-bold text-emerald-600 sm:text-2xl tabular-nums dark:text-emerald-400">
@@ -576,14 +576,14 @@ export function MembersTableComponent({
               "group relative flex items-center gap-2.5 rounded-2xl border p-2.5 sm:p-3.5 text-left transition-all duration-200 outline-none",
               statusFilter === "inactive"
                 ? "border-rose-600 bg-rose-50/40 ring-2 ring-rose-500/20 shadow-xs dark:border-rose-500 dark:bg-rose-950/20"
-                : "border-zinc-200/80 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700"
+                : "border-border/80 bg-card hover:border-zinc-300 dark:hover:border-zinc-700"
             )}
           >
             <div className="shrink-0 rounded-xl bg-rose-500/10 p-2 text-rose-600 transition-colors group-hover:bg-rose-500/20 dark:bg-rose-950/40 dark:text-rose-400">
               <UserMinus className="size-4 sm:size-4.5" strokeWidth={1.5} />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[10px] font-semibold tracking-wider text-zinc-500 uppercase sm:text-[11px] dark:text-zinc-400">
+              <p className="truncate text-[10px] font-semibold tracking-wider text-muted-foreground uppercase sm:text-[11px]">
                 Неактивни
               </p>
               <p className="text-lg font-bold text-rose-600 sm:text-2xl tabular-nums dark:text-rose-400">
@@ -599,28 +599,28 @@ export function MembersTableComponent({
         </div>
 
         {/* 2. Bento Картодържач с Toolbar и Таблица */}
-        <BentoCard className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-none">
           {/* Контролен бар: Търсене, Експорт и Плаващи масови действия */}
-          <div className="border-b border-zinc-100 p-3 sm:p-4 dark:border-zinc-900">
+          <div className="border-b border-border/70 p-3 sm:p-4 dark:border-zinc-900">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
               {/* Поле за търсене и компактни филтри */}
               <div className="flex w-full flex-1 flex-wrap items-center gap-2 sm:w-auto">
                 <div className="relative w-full sm:w-64 lg:w-72">
                   <Search
-                    className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-zinc-400"
+                    className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground"
                     strokeWidth={1.5}
                   />
                   <Input
                     placeholder="Име, имейл, тел., родител, ЕГН..."
                     value={searchTerm}
                     onChange={(e) => handleSearchChange(e.target.value)}
-                    className="h-9 rounded-xl border-zinc-200/80 bg-zinc-50/60 pl-8.5 pr-8 text-xs font-normal shadow-none transition-all focus-visible:bg-white focus-visible:ring-primary dark:border-zinc-800 dark:bg-zinc-900/60 dark:focus-visible:bg-zinc-900"
+                    className="h-9 rounded-xl border-border/80 bg-zinc-50/60 pl-8.5 pr-8 text-xs font-normal shadow-none transition-all focus-visible:bg-white focus-visible:ring-primary dark:focus-visible:bg-zinc-900"
                   />
                   {searchTerm && (
                     <button
                       type="button"
                       onClick={() => handleSearchChange("")}
-                      className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-md p-1 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
+                      className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-md p-1 text-muted-foreground hover:text-zinc-600 dark:hover:text-zinc-200"
                       aria-label="Изчисти търсенето"
                     >
                       <X className="size-3" />
@@ -635,7 +635,7 @@ export function MembersTableComponent({
                 >
                   <SelectTrigger
                     aria-label="Филтър по възрастова група"
-                    className="h-9 w-[145px] rounded-xl border-zinc-200/80 bg-zinc-50/60 text-xs shadow-none dark:border-zinc-800 dark:bg-zinc-900/60"
+                    className="h-9 w-[145px] rounded-xl border-border/80 bg-zinc-50/60 text-xs shadow-none"
                   >
                     <SelectValue placeholder="Възрастова група" />
                   </SelectTrigger>
@@ -658,7 +658,7 @@ export function MembersTableComponent({
                 >
                   <SelectTrigger
                     aria-label="Филтър по документи"
-                    className="h-9 w-[165px] rounded-xl border-zinc-200/80 bg-zinc-50/60 text-xs shadow-none dark:border-zinc-800 dark:bg-zinc-900/60"
+                    className="h-9 w-[165px] rounded-xl border-border/80 bg-zinc-50/60 text-xs shadow-none"
                   >
                     <SelectValue placeholder="Документи" />
                   </SelectTrigger>
@@ -680,9 +680,9 @@ export function MembersTableComponent({
                   size="sm"
                   title="Изтегля текущия филтриран списък като Excel / CSV файл."
                   onClick={handleExport}
-                  className="h-9 rounded-xl border-zinc-200 px-3 text-[11px] font-medium tracking-wider uppercase hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900"
+                  className="h-9 rounded-xl border-border px-3 text-[11px] font-medium tracking-wider uppercase hover:bg-muted/60"
                 >
-                  <Download className="mr-1.5 size-3.5 text-zinc-500" />
+                  <Download className="mr-1.5 size-3.5 text-muted-foreground" />
                   <span>Експорт CSV</span>
                 </Button>
               </div>
@@ -738,7 +738,7 @@ export function MembersTableComponent({
                     size="sm"
                     title="Изчиства маркирането."
                     onClick={() => setSelectedIds([])}
-                    className="h-7.5 rounded-lg px-2 text-[10px] font-medium uppercase tracking-wider text-zinc-400 hover:bg-zinc-800 hover:text-white dark:hover:bg-zinc-200"
+                    className="h-7.5 rounded-lg px-2 text-[10px] font-medium uppercase tracking-wider text-muted-foreground hover:bg-zinc-800 hover:text-white dark:hover:bg-zinc-200"
                   >
                     Отказ
                   </Button>
@@ -750,8 +750,8 @@ export function MembersTableComponent({
           {/* 4. Desktop View: High-Density Table на 100% мащаб */}
           <div className="custom-scrollbar hidden w-full min-w-0 overflow-x-auto md:block">
             <Table className="w-full">
-              <TableHeader className="bg-zinc-50/60 dark:bg-zinc-900/60">
-                <TableRow className="border-zinc-100 hover:bg-transparent dark:border-zinc-900">
+              <TableHeader className="bg-zinc-50/60">
+                <TableRow className="border-border/70 hover:bg-transparent dark:border-zinc-900">
                   <TableHead className="w-10 px-3 py-2.5">
                     <span className="sr-only">Избор</span>
                     <div
@@ -765,7 +765,7 @@ export function MembersTableComponent({
                           paginatedMembers.length > 0
                         }
                         onChange={toggleSelectAll}
-                        className="size-4 cursor-pointer rounded border-zinc-300 accent-zinc-950 dark:border-zinc-700 dark:accent-white"
+                        className="size-4 cursor-pointer rounded border-border accent-zinc-950 dark:accent-white"
                         aria-label="Избери всички на текущата страница"
                       />
                     </div>
@@ -823,7 +823,7 @@ export function MembersTableComponent({
                             type="checkbox"
                             checked={selectedIds.includes(member.id)}
                             onChange={() => toggleSelect(member.id)}
-                            className="size-4 cursor-pointer rounded border-zinc-300 accent-zinc-950 dark:border-zinc-700 dark:accent-white"
+                            className="size-4 cursor-pointer rounded border-border accent-zinc-950 dark:accent-white"
                             aria-label={`Избери ${member.firstName} ${member.lastName}`}
                           />
                         </TableCell>
@@ -842,13 +842,13 @@ export function MembersTableComponent({
                                   className="size-full object-cover"
                                 />
                               ) : (
-                                <AvatarFallback className="flex items-center justify-center rounded-lg bg-zinc-100 text-[10px] font-semibold text-zinc-600 transition-all duration-300 group-hover:bg-zinc-950 group-hover:text-white dark:bg-zinc-800 dark:text-zinc-400">
+                                <AvatarFallback className="flex items-center justify-center rounded-lg bg-muted text-[10px] font-semibold text-muted-foreground transition-all duration-300 group-hover:bg-zinc-950 group-hover:text-white">
                                   {(member.firstName || "")[0]}
                                   {(member.lastName || "")[0]}
                                 </AvatarFallback>
                               )}
                             </Avatar>
-                            <span className="font-semibold text-xs whitespace-nowrap text-zinc-900 transition-colors group-hover:text-primary sm:text-[13px] dark:text-white">
+                            <span className="font-semibold text-xs whitespace-nowrap text-foreground transition-colors group-hover:text-primary sm:text-[13px]">
                               {member.firstName} {member.lastName}
                             </span>
                           </div>
@@ -857,7 +857,7 @@ export function MembersTableComponent({
                           <div className="space-y-0.5">
                             <div className="flex items-center gap-2 text-muted-foreground">
                               <Mail
-                                className="size-3 shrink-0 text-zinc-400"
+                                className="size-3 shrink-0 text-muted-foreground"
                                 strokeWidth={1.5}
                               />
                               <span className="max-w-[170px] truncate text-[11px] font-normal">
@@ -867,7 +867,7 @@ export function MembersTableComponent({
                             {member.phone && (
                               <div className="flex items-center gap-2 text-muted-foreground">
                                 <Phone
-                                  className="size-3 shrink-0 text-zinc-400"
+                                  className="size-3 shrink-0 text-muted-foreground"
                                   strokeWidth={1.5}
                                 />
                                 <span className="max-w-[170px] truncate text-[11px] font-normal tabular-nums">
@@ -884,13 +884,13 @@ export function MembersTableComponent({
                             {ageGrp && (
                               <Badge
                                 variant="outline"
-                                className="h-5 rounded-lg border-zinc-200/80 bg-zinc-50/50 px-2 py-0 text-[9px] font-medium tracking-wider uppercase dark:border-zinc-800 dark:bg-zinc-900/50"
+                                className="h-5 rounded-lg border-border/80 bg-muted/40 px-2 py-0 text-[9px] font-medium tracking-wider uppercase"
                               >
                                 {ageGrp}
                               </Badge>
                             )}
                             {!ageGrp && !showCategoryBadge && (
-                              <span className="text-[11px] text-zinc-400">
+                              <span className="text-[11px] text-muted-foreground">
                                 —
                               </span>
                             )}
@@ -899,7 +899,7 @@ export function MembersTableComponent({
                         <TableCell className="hidden px-3 py-2 lg:table-cell">
                           <div className="flex items-center gap-1.5 text-muted-foreground">
                             <Calendar
-                              className="size-3 text-zinc-400"
+                              className="size-3 text-muted-foreground"
                               strokeWidth={1.5}
                             />
                             <span className="text-[10px] font-medium tracking-wider uppercase tabular-nums">
@@ -917,7 +917,7 @@ export function MembersTableComponent({
                               "inline-flex items-center gap-1.5 rounded-full border-none px-2.5 py-0.5 text-[9px] font-semibold tracking-wider uppercase shadow-none",
                               member.status === "active"
                                 ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-400"
-                                : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
+                                : "bg-muted text-muted-foreground"
                             )}
                           >
                             <span
@@ -946,7 +946,7 @@ export function MembersTableComponent({
                                 handleCopyMemberLink(e, member.id)
                               }
                               aria-label={`Копирай линк за ${member.firstName} ${member.lastName}`}
-                              className="size-7.5 rounded-lg text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
+                              className="size-7.5 rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-zinc-700 dark:hover:text-zinc-200"
                             >
                               {copiedId === member.id ? (
                                 <Check
@@ -967,7 +967,7 @@ export function MembersTableComponent({
                                 router.push(`/members/${member.id}/edit`);
                               }}
                               aria-label={`Редактирай ${member.firstName} ${member.lastName}`}
-                              className="size-7.5 rounded-lg text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
+                              className="size-7.5 rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-zinc-700 dark:hover:text-zinc-200"
                             >
                               <Pencil className="size-3.5" strokeWidth={1.5} />
                             </Button>
@@ -984,7 +984,7 @@ export function MembersTableComponent({
                                 )
                               }
                               aria-label={`Изтрий ${member.firstName} ${member.lastName}`}
-                              className="size-7.5 rounded-lg text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40"
+                              className="size-7.5 rounded-lg text-muted-foreground transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40"
                             >
                               <Trash2 className="size-3.5" strokeWidth={1.5} />
                             </Button>
@@ -996,15 +996,15 @@ export function MembersTableComponent({
                 ) : (
                   <TableRow>
                     <TableCell colSpan={7} className="h-44 text-center">
-                      <div className="flex flex-col items-center justify-center text-zinc-400">
+                      <div className="flex flex-col items-center justify-center text-muted-foreground">
                         <Users
                           className="mb-2 size-8 opacity-25"
                           strokeWidth={1.5}
                         />
-                        <p className="text-sm font-semibold tracking-wider text-zinc-800 uppercase dark:text-zinc-200">
+                        <p className="text-sm font-semibold tracking-wider text-foreground uppercase">
                           {emptyMessage}
                         </p>
-                        <p className="mt-0.5 text-[11px] font-normal text-zinc-500">
+                        <p className="mt-0.5 text-[11px] font-normal text-muted-foreground">
                           Опитайте с друго име или изберете друг филтър от
                           горните карти.
                         </p>
@@ -1017,7 +1017,7 @@ export function MembersTableComponent({
           </div>
 
           {/* 5. Mobile View: Touch-first Cards */}
-          <div className="divide-y divide-zinc-100 md:hidden dark:divide-zinc-900">
+          <div className="divide-y divide-border md:hidden dark:divide-zinc-900">
             {paginatedMembers.length > 0 ? (
               paginatedMembers.map((member) => (
                 <div
@@ -1049,7 +1049,7 @@ export function MembersTableComponent({
                           type="checkbox"
                           checked={selectedIds.includes(member.id)}
                           onChange={() => toggleSelect(member.id)}
-                          className="size-4 cursor-pointer rounded border-zinc-300 accent-zinc-950 dark:border-zinc-700 dark:accent-white"
+                          className="size-4 cursor-pointer rounded border-border accent-zinc-950 dark:accent-white"
                           aria-label={`Избери ${member.firstName} ${member.lastName}`}
                         />
                       </div>
@@ -1063,19 +1063,19 @@ export function MembersTableComponent({
                             className="size-full object-cover"
                           />
                         ) : (
-                          <AvatarFallback className="flex items-center justify-center rounded-lg bg-zinc-100 text-[10px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
+                          <AvatarFallback className="flex items-center justify-center rounded-lg bg-muted text-[10px] font-semibold text-muted-foreground">
                             {(member.firstName || "")[0]}
                             {(member.lastName || "")[0]}
                           </AvatarFallback>
                         )}
                       </Avatar>
                       <div className="min-w-0 flex-1">
-                        <div className="text-xs font-semibold text-zinc-900 truncate dark:text-white">
+                        <div className="text-xs font-semibold text-foreground truncate">
                           {member.firstName} {member.lastName}
                         </div>
                         <div className="mt-0.5 flex items-center gap-1.5 text-muted-foreground">
                           <Mail
-                            className="size-3 shrink-0 text-zinc-400"
+                            className="size-3 shrink-0 text-muted-foreground"
                             strokeWidth={1.5}
                           />
                           <span className="truncate text-[10px] font-normal">
@@ -1085,7 +1085,7 @@ export function MembersTableComponent({
                         {member.phone && (
                           <div className="mt-0.5 flex items-center gap-1.5 text-muted-foreground">
                             <Phone
-                              className="size-3 shrink-0 text-zinc-400"
+                              className="size-3 shrink-0 text-muted-foreground"
                               strokeWidth={1.5}
                             />
                             <span className="truncate text-[10px] font-normal tabular-nums">
@@ -1101,7 +1101,7 @@ export function MembersTableComponent({
                           "rounded-full border-none px-2 py-0.5 text-[9px] font-semibold tracking-wider uppercase shadow-none",
                           member.status === "active"
                             ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-400"
-                            : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
+                            : "bg-muted text-muted-foreground"
                         )}
                       >
                         {member.status === "active" ? "Активен" : "Неактивен"}
@@ -1114,7 +1114,7 @@ export function MembersTableComponent({
                           router.push(`/members/${member.id}/edit`);
                         }}
                         aria-label={`Редактирай ${member.firstName} ${member.lastName}`}
-                        className="size-7 rounded-lg text-zinc-400 transition-colors hover:text-zinc-700 dark:hover:text-zinc-200"
+                        className="size-7 rounded-lg text-muted-foreground transition-colors hover:text-zinc-700 dark:hover:text-zinc-200"
                       >
                         <Pencil className="size-3.5" strokeWidth={1.5} />
                       </Button>
@@ -1123,7 +1123,7 @@ export function MembersTableComponent({
                         size="icon"
                         onClick={(e) => handleCopyMemberLink(e, member.id)}
                         aria-label={`Копирай линк за ${member.firstName} ${member.lastName}`}
-                        className="size-7 rounded-lg text-zinc-400 transition-colors hover:text-zinc-700 dark:hover:text-zinc-200"
+                        className="size-7 rounded-lg text-muted-foreground transition-colors hover:text-zinc-700 dark:hover:text-zinc-200"
                       >
                         {copiedId === member.id ? (
                           <Check
@@ -1145,16 +1145,16 @@ export function MembersTableComponent({
                           )
                         }
                         aria-label={`Изтрий ${member.firstName} ${member.lastName}`}
-                        className="size-7 rounded-lg text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-500 dark:hover:bg-rose-950/40"
+                        className="size-7 rounded-lg text-muted-foreground transition-colors hover:bg-rose-50 hover:text-rose-500 dark:hover:bg-rose-950/40"
                       >
                         <Trash2 className="size-3.5" strokeWidth={1.5} />
                       </Button>
                     </div>
                   </div>
                   <div className="flex items-center justify-between border-t border-zinc-100/80 pt-2 dark:border-zinc-900">
-                    <div className="flex items-center gap-1.5 text-zinc-500">
+                    <div className="flex items-center gap-1.5 text-muted-foreground">
                       <Calendar
-                        className="size-3 text-zinc-400"
+                        className="size-3 text-muted-foreground"
                         strokeWidth={1.5}
                       />
                       <span className="text-[9px] font-medium tracking-wider uppercase tabular-nums">
@@ -1170,7 +1170,7 @@ export function MembersTableComponent({
                       {(member.ageGroup || member.dateOfBirth) && (
                         <Badge
                           variant="outline"
-                          className="h-4.5 rounded-lg border-zinc-200/80 bg-transparent px-2 py-0 text-[9px] font-medium tracking-wider uppercase dark:border-zinc-800"
+                          className="h-4.5 rounded-lg border-border/80 bg-transparent px-2 py-0 text-[9px] font-medium tracking-wider uppercase"
                         >
                           {member.ageGroup || getAgeGroup(member.dateOfBirth!)}
                         </Badge>
@@ -1182,10 +1182,10 @@ export function MembersTableComponent({
             ) : (
               <div className="p-8 text-center">
                 <Users
-                  className="mx-auto mb-2 size-8 text-zinc-400 opacity-20"
+                  className="mx-auto mb-2 size-8 text-muted-foreground opacity-20"
                   strokeWidth={1.5}
                 />
-                <p className="text-xs font-semibold tracking-wider text-zinc-800 uppercase dark:text-zinc-200">
+                <p className="text-xs font-semibold tracking-wider text-foreground uppercase">
                   {emptyMessage}
                 </p>
               </div>
@@ -1195,7 +1195,7 @@ export function MembersTableComponent({
           {/* 6. Пагинация с индикатор за брой записи */}
           {totalPages > 1 && (
             <div className="flex flex-col items-center justify-between gap-2.5 border-t border-zinc-100/80 bg-zinc-50/40 p-2.5 sm:flex-row sm:p-3.5 dark:border-zinc-900 dark:bg-zinc-900/40">
-              <p className="order-2 text-[10px] font-medium tracking-wider text-zinc-500 uppercase sm:order-1 sm:text-[11px] dark:text-zinc-400">
+              <p className="order-2 text-[10px] font-medium tracking-wider text-muted-foreground uppercase sm:order-1 sm:text-[11px]">
                 Показани{" "}
                 <span className="font-semibold text-foreground tabular-nums">
                   {(currentPage - 1) * ITEMS_PER_PAGE + 1}
@@ -1221,12 +1221,12 @@ export function MembersTableComponent({
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   disabled={currentPage === 1}
                   aria-label="Предишна страница"
-                  className="size-8.5 rounded-lg border-zinc-200 bg-white p-0 shadow-none hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-800 dark:hover:bg-zinc-700"
+                  className="size-8.5 rounded-lg border-border bg-white p-0 shadow-none hover:bg-muted/60 dark:bg-zinc-800 dark:hover:bg-zinc-700"
                 >
                   <ChevronLeft className="size-3.5" />
                 </Button>
 
-                <div className="min-w-15 rounded-lg border border-zinc-200/80 bg-white px-3 py-1.5 text-center text-[10px] font-bold tracking-wider uppercase shadow-none dark:border-zinc-800 dark:bg-zinc-800">
+                <div className="min-w-15 rounded-lg border border-border/80 bg-white px-3 py-1.5 text-center text-[10px] font-bold tracking-wider uppercase shadow-none dark:bg-zinc-800">
                   {currentPage} / {totalPages}
                 </div>
 
@@ -1239,7 +1239,7 @@ export function MembersTableComponent({
                   }
                   disabled={currentPage === totalPages}
                   aria-label="Следваща страница"
-                  className="size-8.5 rounded-lg border-zinc-200 bg-white p-0 shadow-none hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-800 dark:hover:bg-zinc-700"
+                  className="size-8.5 rounded-lg border-border bg-white p-0 shadow-none hover:bg-muted/60 dark:bg-zinc-800 dark:hover:bg-zinc-700"
                 >
                   <ChevronRight className="size-3.5" />
                 </Button>

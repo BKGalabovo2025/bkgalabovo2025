@@ -1262,7 +1262,7 @@ export const MemberDocumentsTab = ({
               </span>
             )}
           </div>
-          <div className="h-2 w-full max-w-sm overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
+          <div className="h-2 w-full max-w-sm overflow-hidden rounded-full bg-muted">
             <div
               className={cn(
                 "h-full rounded-full transition-all duration-500",
@@ -1279,14 +1279,14 @@ export const MemberDocumentsTab = ({
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/documents/templates"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-card px-3 py-1.5 text-xs font-semibold text-foreground/85 transition-colors hover:bg-muted"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground/85 transition-colors hover:bg-muted"
           >
             <FileText className="size-3.5" />
             Шаблони
           </Link>
           <Link
             href="/documents/signed"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-card px-3 py-1.5 text-xs font-semibold text-foreground/85 transition-colors hover:bg-muted"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground/85 transition-colors hover:bg-muted"
           >
             <ScrollText className="size-3.5" />
             Подписани
@@ -1615,7 +1615,18 @@ export const MemberDocumentsTab = ({
             : "Медицинско свидетелство"
         }
         version={medicalCertificateTpl?.version}
-        statusText={medicalStatus}
+        statusText={
+          medicalCertificateTpl ? (
+            medicalStatus
+          ) : (
+            <span>
+              {medicalStatus}
+              <span className="ml-1.5 text-[11px] text-muted-foreground/80">
+                · Външен документ от лекар (качете скан/PDF)
+              </span>
+            </span>
+          )
+        }
         submitLabel="Отбележи предадено"
         pendingVariant="danger"
         onViewFile={
@@ -1799,7 +1810,7 @@ export const MemberDocumentsTab = ({
             {declarations.map((decl) => (
               <div
                 key={decl.id}
-                className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-zinc-100/50 dark:border-zinc-800 bg-muted/30 p-5 sm:flex-row sm:items-center sm:p-6"
+                className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-zinc-100/50 bg-muted/30 p-5 sm:flex-row sm:items-center sm:p-6"
               >
                 <div className="flex items-center gap-4">
                   <div className="rounded-xl bg-blue-50 dark:bg-blue-950/40 p-3 text-blue-600 dark:text-blue-400">
@@ -1822,7 +1833,7 @@ export const MemberDocumentsTab = ({
                 <div className="flex w-full shrink-0 gap-2 sm:w-auto">
                   <Button
                     variant="outline"
-                    className="h-10 flex-1 rounded-xl border-zinc-200 dark:border-zinc-700 px-6 text-xs font-medium transition-all hover:bg-zinc-950 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-950 sm:flex-none"
+                    className="h-10 flex-1 rounded-xl border-border px-6 text-xs font-medium transition-all hover:bg-zinc-950 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-950 sm:flex-none"
                     onClick={() =>
                       window.open(`/print-declaration/${decl.id}`, "_blank")
                     }
@@ -1953,7 +1964,7 @@ export const MemberDocumentsTab = ({
               <span className="flex size-8 items-center justify-center rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400">
                 <Stethoscope className="size-4" />
               </span>
-              <DialogTitle className="text-base sm:text-lg font-bold text-zinc-950 dark:text-zinc-100">
+              <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
                 Прикачи медицинско свидетелство
               </DialogTitle>
             </div>
@@ -1974,7 +1985,7 @@ export const MemberDocumentsTab = ({
                 onChange={(e) => setMedicalCertDate(e.target.value)}
                 className="h-10 rounded-xl text-xs font-medium"
               />
-              <p className="text-[10px] text-zinc-400">
+              <p className="text-[10px] text-muted-foreground">
                 Валидността е 6 месеца (180 дни) от тази дата.
               </p>
             </div>

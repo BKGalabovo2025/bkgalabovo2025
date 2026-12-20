@@ -4,7 +4,7 @@ import "server-only";
 import { revalidatePath } from "next/cache";
 
 import { parseActionInput, siteIdSchema } from "@/lib/actions/zod-helpers";
-import { ensureAdminFromSession, ensureAdminWithSite } from "@/lib/auth-utils";
+import { ensureAdminWithSite } from "@/lib/auth-utils";
 import { readWithFallback, writeWithFallback } from "@/lib/db-failover";
 import {
   DEFAULT_INITIAL_SPONSORS,
@@ -136,7 +136,7 @@ export async function createSponsorAction(
   data: SponsorPartnerCreateInput
 ): Promise<{ success: boolean; id?: string; error?: string }> {
   try {
-    await ensureAdminFromSession();
+    await ensureAdminWithSite(undefined, siteId);
     const cleanData = JSON.parse(
       JSON.stringify({
         ...data,
@@ -169,7 +169,7 @@ export async function updateSponsorAction(
   siteId: "bkgalabovo" | "recoveryzone" = "bkgalabovo"
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    await ensureAdminFromSession();
+    await ensureAdminWithSite(undefined, siteId);
     const cleanData = JSON.parse(
       JSON.stringify({
         ...data,
@@ -206,7 +206,7 @@ export async function toggleSponsorActiveAction(
   siteId: "bkgalabovo" | "recoveryzone" = "bkgalabovo"
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    await ensureAdminFromSession();
+    await ensureAdminWithSite(undefined, siteId);
     await writeWithFallback(
       (db) =>
         db.collection(SPONSORS_COLLECTION).doc(id).set(
@@ -242,7 +242,7 @@ export async function deleteSponsorAction(
   siteId: "bkgalabovo" | "recoveryzone" = "bkgalabovo"
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    await ensureAdminFromSession();
+    await ensureAdminWithSite(undefined, siteId);
     if (id.includes("_sponsor_default_")) {
       return { success: true };
     }
@@ -270,7 +270,7 @@ export async function seedInitialSponsorsAction(
   siteId: "bkgalabovo" | "recoveryzone"
 ): Promise<{ success: boolean; count?: number; error?: string }> {
   try {
-    await ensureAdminFromSession();
+    await ensureAdminWithSite(undefined, siteId);
     const list = DEFAULT_INITIAL_SPONSORS.filter((s) => s.siteId === siteId);
     const now = new Date().toISOString();
 

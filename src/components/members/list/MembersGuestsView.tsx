@@ -142,7 +142,7 @@ export function MembersGuestsView({ initialMembers }: MembersGuestsViewProps) {
       <div className="space-y-4">
         {/* Информационна лента */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <BentoCard className="flex items-center gap-3.5 rounded-2xl border border-zinc-200/80 bg-white p-3.5 sm:p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+          <BentoCard className="flex items-center gap-3.5 rounded-2xl border border-border/80 bg-card p-3.5 sm:p-4 shadow-none">
             <div className="shrink-0 rounded-xl bg-amber-500/10 p-2.5 text-amber-600 sm:p-3 dark:text-amber-400">
               <UserCog className="size-5" strokeWidth={1.5} />
             </div>
@@ -156,8 +156,8 @@ export function MembersGuestsView({ initialMembers }: MembersGuestsViewProps) {
             </div>
           </BentoCard>
 
-          <BentoCard className="flex items-center gap-3.5 rounded-2xl border border-zinc-200/80 bg-white p-3.5 sm:p-4 shadow-none sm:col-span-2 dark:border-zinc-800 dark:bg-zinc-950">
-            <div className="shrink-0 rounded-xl bg-zinc-100 p-2.5 text-zinc-600 sm:p-3 dark:bg-zinc-800 dark:text-zinc-300">
+          <BentoCard className="flex items-center gap-3.5 rounded-2xl border border-border/80 bg-card p-3.5 sm:p-4 shadow-none sm:col-span-2">
+            <div className="shrink-0 rounded-xl bg-muted p-2.5 text-muted-foreground sm:p-3">
               <UserPlus className="size-5" strokeWidth={1.5} />
             </div>
             <div className="space-y-0.5">
@@ -174,8 +174,8 @@ export function MembersGuestsView({ initialMembers }: MembersGuestsViewProps) {
         </div>
 
         {/* Списък с карти за гости */}
-        <BentoCard className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-none dark:border-zinc-800 dark:bg-zinc-950">
-          <div className="flex flex-col gap-3 border-b border-zinc-100 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5 dark:border-zinc-900">
+        <BentoCard className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-none">
+          <div className="flex flex-col gap-3 border-b border-border/70 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5 dark:border-zinc-900">
             <div className="flex items-center gap-2.5">
               <UserCog className="size-4 text-amber-500" strokeWidth={1.5} />
               <h2 className="text-sm font-semibold text-foreground">
@@ -185,7 +185,7 @@ export function MembersGuestsView({ initialMembers }: MembersGuestsViewProps) {
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative w-full sm:w-56">
                 <Search
-                  className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-zinc-400"
+                  className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground"
                   strokeWidth={1.5}
                 />
                 <Input
@@ -195,7 +195,7 @@ export function MembersGuestsView({ initialMembers }: MembersGuestsViewProps) {
                     setSearchTerm(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="h-8.5 rounded-xl border-zinc-200/80 bg-zinc-50/60 pl-8.5 pr-7 text-xs shadow-none dark:border-zinc-800 dark:bg-zinc-900/60"
+                  className="h-8.5 rounded-xl border-border/80 bg-zinc-50/60 pl-8.5 pr-7 text-xs shadow-none"
                 />
                 {searchTerm && (
                   <button
@@ -205,7 +205,7 @@ export function MembersGuestsView({ initialMembers }: MembersGuestsViewProps) {
                       setCurrentPage(1);
                     }}
                     aria-label="Изчисти търсенето"
-                    className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-0.5 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
+                    className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-0.5 text-muted-foreground hover:text-zinc-600 dark:hover:text-zinc-200"
                   >
                     <X className="size-3" />
                   </button>
@@ -221,7 +221,7 @@ export function MembersGuestsView({ initialMembers }: MembersGuestsViewProps) {
               >
                 <SelectTrigger
                   aria-label="Филтър по статус"
-                  className="h-8.5 w-[130px] rounded-xl border-zinc-200/80 bg-zinc-50/60 text-xs shadow-none dark:border-zinc-800 dark:bg-zinc-900/60"
+                  className="h-8.5 w-[130px] rounded-xl border-border/80 bg-zinc-50/60 text-xs shadow-none"
                 >
                   <SelectValue placeholder="Статус" />
                 </SelectTrigger>
@@ -250,7 +250,7 @@ export function MembersGuestsView({ initialMembers }: MembersGuestsViewProps) {
               <p className="mb-2 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
                 Няма регистрирани външни клиенти
               </p>
-              <p className="mx-auto max-w-sm text-xs leading-relaxed font-normal text-zinc-500">
+              <p className="mx-auto max-w-sm text-xs leading-relaxed font-normal text-muted-foreground">
                 {guestMembers.length === 0
                   ? "Когато добавите външен клиент, неговият профил и история на посещенията ще се появят тук."
                   : "Няма гости, отговарящи на зададените критерии за търсене."}
@@ -264,7 +264,7 @@ export function MembersGuestsView({ initialMembers }: MembersGuestsViewProps) {
                     key={guest.id}
                     title="Кликнете за отваряне на досието на госта."
                     onClick={() => router.push(`/members/${guest.id}`)}
-                    className="group cursor-pointer rounded-2xl border border-zinc-100 bg-white p-4 transition-all duration-200 hover:border-amber-200 hover:shadow-md hover:shadow-amber-500/5 dark:border-zinc-900 dark:bg-zinc-950 dark:hover:border-amber-900/50"
+                    className="group cursor-pointer rounded-2xl border border-border/70 bg-card p-4 transition-all duration-200 hover:border-amber-200 hover:shadow-md hover:shadow-amber-500/5 dark:border-zinc-900 dark:hover:border-amber-900/50"
                   >
                     <div className="mb-3.5 flex items-start justify-between">
                       <div className="flex items-center gap-3">
@@ -273,7 +273,7 @@ export function MembersGuestsView({ initialMembers }: MembersGuestsViewProps) {
                           {(guest.lastName || "")[0]}
                         </div>
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold text-zinc-900 transition-colors group-hover:text-amber-600 dark:text-white dark:group-hover:text-amber-400">
+                          <p className="truncate text-sm font-semibold text-foreground transition-colors group-hover:text-amber-600 dark:group-hover:text-amber-400">
                             {guest.firstName} {guest.lastName}
                           </p>
                           <p className="mt-0.5 truncate text-[10px] font-normal text-muted-foreground">
@@ -290,7 +290,7 @@ export function MembersGuestsView({ initialMembers }: MembersGuestsViewProps) {
                     <div className="flex items-center justify-between border-t border-zinc-100/80 pt-2.5 text-muted-foreground dark:border-zinc-900">
                       <div className="flex items-center gap-1.5">
                         <Calendar
-                          className="size-3 text-zinc-400"
+                          className="size-3 text-muted-foreground"
                           strokeWidth={1.5}
                         />
                         <span className="text-[9px] font-medium tracking-wider uppercase tabular-nums">
@@ -312,7 +312,7 @@ export function MembersGuestsView({ initialMembers }: MembersGuestsViewProps) {
                           )
                         }
                         aria-label={`Изтрий ${guest.firstName} ${guest.lastName}`}
-                        className="size-7 rounded-lg text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40"
+                        className="size-7 rounded-lg text-muted-foreground transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40"
                       >
                         <Trash2 className="size-3.5" strokeWidth={1.5} />
                       </Button>
@@ -323,7 +323,7 @@ export function MembersGuestsView({ initialMembers }: MembersGuestsViewProps) {
 
               {totalPages > 1 && (
                 <div className="flex flex-col items-center justify-between gap-2.5 border-t border-zinc-100/80 bg-zinc-50/40 p-3 sm:flex-row sm:p-4 dark:border-zinc-900 dark:bg-zinc-900/40">
-                  <p className="text-[10px] font-medium tracking-wider text-zinc-500 uppercase sm:text-[11px] dark:text-zinc-400">
+                  <p className="text-[10px] font-medium tracking-wider text-muted-foreground uppercase sm:text-[11px]">
                     Показани{" "}
                     <span className="font-semibold text-foreground tabular-nums">
                       {(currentPage - 1) * ITEMS_PER_PAGE + 1}
@@ -348,11 +348,11 @@ export function MembersGuestsView({ initialMembers }: MembersGuestsViewProps) {
                       onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                       disabled={currentPage === 1}
                       aria-label="Предишна страница"
-                      className="size-8 rounded-lg border-zinc-200 bg-white p-0 shadow-none hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-800 dark:hover:bg-zinc-700"
+                      className="size-8 rounded-lg border-border bg-white p-0 shadow-none hover:bg-muted/60 dark:bg-zinc-800 dark:hover:bg-zinc-700"
                     >
                       <ChevronLeft className="size-3.5" />
                     </Button>
-                    <div className="min-w-14 rounded-lg border border-zinc-200/80 bg-white px-2.5 py-1 text-center text-[10px] font-bold tracking-wider uppercase dark:border-zinc-800 dark:bg-zinc-800">
+                    <div className="min-w-14 rounded-lg border border-border/80 bg-white px-2.5 py-1 text-center text-[10px] font-bold tracking-wider uppercase dark:bg-zinc-800">
                       {currentPage} / {totalPages}
                     </div>
                     <Button
@@ -363,7 +363,7 @@ export function MembersGuestsView({ initialMembers }: MembersGuestsViewProps) {
                       }
                       disabled={currentPage === totalPages}
                       aria-label="Следваща страница"
-                      className="size-8 rounded-lg border-zinc-200 bg-white p-0 shadow-none hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-800 dark:hover:bg-zinc-700"
+                      className="size-8 rounded-lg border-border bg-white p-0 shadow-none hover:bg-muted/60 dark:bg-zinc-800 dark:hover:bg-zinc-700"
                     >
                       <ChevronRight className="size-3.5" />
                     </Button>

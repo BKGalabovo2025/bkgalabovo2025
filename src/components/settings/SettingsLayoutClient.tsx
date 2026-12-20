@@ -102,7 +102,7 @@ export function SettingsLayoutClient({ children }: SettingsLayoutClientProps) {
     return (
       <div className="flex min-h-100 flex-col items-center justify-center space-y-4">
         <div className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-        <p className="text-xs font-light tracking-widest text-zinc-500 uppercase dark:text-zinc-400">
+        <p className="text-xs font-light tracking-widest text-muted-foreground uppercase">
           Зареждане на настройки...
         </p>
       </div>
@@ -138,7 +138,7 @@ export function SettingsLayoutClient({ children }: SettingsLayoutClientProps) {
 
         {/* Section Content Pane */}
         <div className="flex-1 min-w-0">
-          <div className="rounded-2xl border border-zinc-200/80 bg-zinc-50/50 p-4 sm:p-5 lg:p-6 dark:border-zinc-800/80 dark:bg-zinc-900/30">
+          <div className="rounded-2xl border border-border/80 bg-muted/40 p-4 sm:p-5 lg:p-6 dark:bg-zinc-900/30">
             <div className="duration-300 animate-in fade-in-50">{children}</div>
           </div>
         </div>

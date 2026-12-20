@@ -46,10 +46,10 @@ export function MemberFormStep1({
   const isGuestOnly = isGuest && !isClubMember && !isRecoveryMember && !isCoach;
 
   return (
-    <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-none duration-300 animate-in fade-in slide-in-from-right-4 dark:border-zinc-800 dark:bg-zinc-950">
+    <BentoCard className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-none duration-300 animate-in fade-in slide-in-from-right-4">
       {!isRecoveryBranch && (
-        <div className="mb-5 border-b border-zinc-100 pb-5 dark:border-zinc-800">
-          <FormLabel className="mb-3 block text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase sm:text-[11px]">
+        <div className="mb-5 border-b border-border/70 pb-5">
+          <FormLabel className="mb-3 block text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
             Роли на профила (може да изберете повече от една) *
           </FormLabel>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -65,8 +65,8 @@ export function MemberFormStep1({
               className={cn(
                 "relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 p-4 transition-all",
                 isClubMember
-                  ? "border-zinc-950 bg-zinc-50 dark:border-white dark:bg-zinc-900"
-                  : "border-zinc-100 bg-white hover:border-border dark:bg-zinc-950 dark:hover:border-zinc-700"
+                  ? "border-zinc-950 bg-muted/50 dark:border-white"
+                  : "border-border/70 bg-card hover:border-border dark:hover:border-zinc-700"
               )}
             >
               <div className="absolute top-3 right-3">
@@ -75,22 +75,18 @@ export function MemberFormStep1({
               <Users
                 className={cn(
                   "mb-2 size-6",
-                  isClubMember
-                    ? "text-zinc-950 dark:text-white"
-                    : "text-zinc-400"
+                  isClubMember ? "text-foreground" : "text-muted-foreground"
                 )}
               />
               <span
                 className={cn(
                   "text-xs font-semibold tracking-wider uppercase",
-                  isClubMember
-                    ? "text-zinc-950 dark:text-white"
-                    : "text-zinc-500"
+                  isClubMember ? "text-foreground" : "text-muted-foreground"
                 )}
               >
                 Клубен Член
               </span>
-              <span className="mt-1 text-center text-[10px] text-zinc-400">
+              <span className="mt-1 text-center text-[10px] text-muted-foreground">
                 Пълно досие с документи
               </span>
             </div>
@@ -108,7 +104,7 @@ export function MemberFormStep1({
                 "relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 p-4 transition-all",
                 isRecoveryMember
                   ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/20"
-                  : "border-zinc-100 bg-white hover:border-border dark:bg-zinc-950 dark:hover:border-zinc-700"
+                  : "border-border/70 bg-card hover:border-border dark:hover:border-zinc-700"
               )}
             >
               <div className="absolute top-3 right-3">
@@ -119,7 +115,7 @@ export function MemberFormStep1({
                   "mb-2 size-6",
                   isRecoveryMember
                     ? "text-emerald-600 dark:text-emerald-400"
-                    : "text-zinc-400"
+                    : "text-muted-foreground"
                 )}
               />
               <span
@@ -127,12 +123,12 @@ export function MemberFormStep1({
                   "text-xs font-semibold tracking-wider uppercase",
                   isRecoveryMember
                     ? "text-emerald-700 dark:text-emerald-400"
-                    : "text-zinc-500"
+                    : "text-muted-foreground"
                 )}
               >
                 Възстановяване
               </span>
-              <span className="mt-1 text-center text-[10px] text-zinc-400">
+              <span className="mt-1 text-center text-[10px] text-muted-foreground">
                 Досие + Здравен статус
               </span>
             </div>
@@ -148,7 +144,7 @@ export function MemberFormStep1({
                 "relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 p-4 transition-all",
                 isGuest
                   ? "border-amber-500 bg-amber-50 dark:bg-amber-950/20"
-                  : "border-zinc-100 bg-white hover:border-border dark:bg-zinc-950 dark:hover:border-zinc-700"
+                  : "border-border/70 bg-card hover:border-border dark:hover:border-zinc-700"
               )}
             >
               <div className="absolute top-3 right-3">
@@ -159,7 +155,7 @@ export function MemberFormStep1({
                   "mb-2 size-6",
                   isGuest
                     ? "text-amber-600 dark:text-amber-400"
-                    : "text-zinc-400"
+                    : "text-muted-foreground"
                 )}
               />
               <span
@@ -167,12 +163,12 @@ export function MemberFormStep1({
                   "text-xs font-semibold tracking-wider uppercase",
                   isGuest
                     ? "text-amber-700 dark:text-amber-400"
-                    : "text-zinc-500"
+                    : "text-muted-foreground"
                 )}
               >
                 Външен / Гост
               </span>
-              <span className="mt-1 text-center text-[10px] text-zinc-400">
+              <span className="mt-1 text-center text-[10px] text-muted-foreground">
                 Бърз профил (име и телефон)
               </span>
             </div>
@@ -187,7 +183,7 @@ export function MemberFormStep1({
                 "relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 p-4 transition-all",
                 isCoach
                   ? "border-amber-500 bg-amber-50 dark:bg-amber-950/20"
-                  : "border-zinc-100 bg-white hover:border-border dark:bg-zinc-950 dark:hover:border-zinc-700"
+                  : "border-border/70 bg-card hover:border-border dark:hover:border-zinc-700"
               )}
             >
               <div className="absolute top-3 right-3">
@@ -198,7 +194,7 @@ export function MemberFormStep1({
                   "mb-2 size-6",
                   isCoach
                     ? "text-amber-600 dark:text-amber-400"
-                    : "text-zinc-400"
+                    : "text-muted-foreground"
                 )}
               />
               <span
@@ -206,12 +202,12 @@ export function MemberFormStep1({
                   "text-xs font-semibold tracking-wider uppercase",
                   isCoach
                     ? "text-amber-700 dark:text-amber-400"
-                    : "text-zinc-500"
+                    : "text-muted-foreground"
                 )}
               >
                 Треньор
               </span>
-              <span className="mt-1 text-center text-[10px] text-zinc-400">
+              <span className="mt-1 text-center text-[10px] text-muted-foreground">
                 Треньорски права
               </span>
             </div>
@@ -220,8 +216,8 @@ export function MemberFormStep1({
       )}
 
       <div className="mb-6 flex items-center gap-2">
-        <User className="size-4 text-zinc-400" strokeWidth={1.5} />
-        <h3 className="text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase sm:text-[11px]">
+        <User className="size-4 text-muted-foreground" strokeWidth={1.5} />
+        <h3 className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
           Стъпка 1: Основна информация
         </h3>
       </div>
@@ -231,13 +227,13 @@ export function MemberFormStep1({
           control={form.control}
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase sm:text-[11px]">
+              <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
                 Име *
               </FormLabel>
               <FormControl>
                 <Input
                   {...field}
-                  className="h-11 rounded-xl border-zinc-100 bg-zinc-50/50 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-zinc-900"
+                  className="h-11 rounded-xl border-border/70 bg-muted/40 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:focus:bg-zinc-900"
                 />
               </FormControl>
               <FormMessage />
@@ -249,13 +245,13 @@ export function MemberFormStep1({
           control={form.control}
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase sm:text-[11px]">
+              <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
                 Фамилия *
               </FormLabel>
               <FormControl>
                 <Input
                   {...field}
-                  className="h-11 rounded-xl border-zinc-100 bg-zinc-50/50 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-zinc-900"
+                  className="h-11 rounded-xl border-border/70 bg-muted/40 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:focus:bg-zinc-900"
                 />
               </FormControl>
               <FormMessage />
@@ -268,14 +264,14 @@ export function MemberFormStep1({
             control={form.control}
             render={({ field }) => (
               <FormItem className="sm:col-span-2">
-                <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase sm:text-[11px]">
+                <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
                   Презиме
                 </FormLabel>
                 <FormControl>
                   <Input
                     {...field}
                     value={field.value || ""}
-                    className="h-11 rounded-xl border-zinc-100 bg-zinc-50/50 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-zinc-900"
+                    className="h-11 rounded-xl border-border/70 bg-muted/40 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:focus:bg-zinc-900"
                   />
                 </FormControl>
                 <FormMessage />
@@ -291,7 +287,7 @@ export function MemberFormStep1({
               name="gender"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase sm:text-[11px]">
+                  <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
                     Пол
                   </FormLabel>
                   <FormControl>
@@ -299,7 +295,7 @@ export function MemberFormStep1({
                       onValueChange={field.onChange}
                       value={field.value || ""}
                     >
-                      <SelectTrigger className="h-11 rounded-xl border-zinc-100 bg-zinc-50/50 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-zinc-900">
+                      <SelectTrigger className="h-11 rounded-xl border-border/70 bg-muted/40 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:focus:bg-zinc-900">
                         <SelectValue placeholder="Изберете пол" />
                       </SelectTrigger>
                       <SelectContent className="rounded-xl border-border/60">
@@ -329,7 +325,7 @@ export function MemberFormStep1({
               control={form.control}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase sm:text-[11px]">
+                  <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
                     ЕГН (за състезателни документи)
                   </FormLabel>
                   <FormControl>
@@ -338,7 +334,7 @@ export function MemberFormStep1({
                       value={field.value || ""}
                       placeholder="10-цифрено ЕГН"
                       maxLength={10}
-                      className="h-11 rounded-xl border-zinc-100 bg-zinc-50/50 font-mono text-sm tracking-wider focus:bg-white focus:ring-0 sm:h-12 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-zinc-900"
+                      className="h-11 rounded-xl border-border/70 bg-muted/40 font-mono text-sm tracking-wider focus:bg-white focus:ring-0 sm:h-12 dark:focus:bg-zinc-900"
                     />
                   </FormControl>
                   <FormMessage />
@@ -350,7 +346,7 @@ export function MemberFormStep1({
               control={form.control}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase sm:text-[11px]">
+                  <FormLabel className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
                     Месторождение (гр./с.)
                   </FormLabel>
                   <FormControl>
@@ -358,7 +354,7 @@ export function MemberFormStep1({
                       {...field}
                       value={field.value || ""}
                       placeholder="напр. гр. Гълъбово"
-                      className="h-11 rounded-xl border-zinc-100 bg-zinc-50/50 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-zinc-900"
+                      className="h-11 rounded-xl border-border/70 bg-muted/40 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:focus:bg-zinc-900"
                     />
                   </FormControl>
                   <FormMessage />
@@ -371,7 +367,7 @@ export function MemberFormStep1({
 
       {/* --- СНИМКА ЗА ПРОФИЛА & ПУБЛИЧЕН ОТБОР --- */}
       {!isGuestOnly && (
-        <div className="mt-8 space-y-6 border-t border-zinc-100 pt-8 dark:border-zinc-800">
+        <div className="mt-8 space-y-6 border-t border-border/70 pt-8">
           <FormField
             name="avatarUrl"
             control={form.control}
@@ -400,7 +396,7 @@ export function MemberFormStep1({
               const showOnPublicTeam = form.watch("showOnPublicTeam");
               return (
                 <div
-                  className="flex h-auto min-h-11 cursor-pointer flex-row items-center justify-between rounded-2xl border border-zinc-100 bg-zinc-50/50 p-4 transition-colors hover:bg-zinc-100/60 dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:bg-zinc-800"
+                  className="flex h-auto min-h-11 cursor-pointer flex-row items-center justify-between rounded-2xl border border-border/70 bg-muted/40 p-4 transition-colors hover:bg-zinc-100/60 dark:hover:bg-zinc-800"
                   role="button"
                   tabIndex={0}
                   onKeyDown={handleKeyboardClick}
@@ -414,7 +410,7 @@ export function MemberFormStep1({
                     <p className="text-[11px] font-medium text-foreground/80">
                       Показвай в публичния отбор
                     </p>
-                    <p className="text-[10px] leading-relaxed font-normal text-zinc-400">
+                    <p className="text-[10px] leading-relaxed font-normal text-muted-foreground">
                       Ако е избрано, състезателят ще се показва на публичната
                       страница /club/team.
                     </p>

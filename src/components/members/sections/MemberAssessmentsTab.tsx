@@ -173,7 +173,7 @@ export const MemberAssessmentsTab = ({
   if (isLoading) {
     return (
       <div className="flex h-48 items-center justify-center">
-        <Loader2 className="size-8 animate-spin text-zinc-400" />
+        <Loader2 className="size-8 animate-spin text-muted-foreground" />
       </div>
     );
   }
@@ -213,9 +213,9 @@ export const MemberAssessmentsTab = ({
           profile={fundamentalProfile}
           onConductTest={handleOpenQuickTest}
         />
-        <div className="rounded-3xl border border-zinc-100 bg-zinc-50 py-12 text-center dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="rounded-3xl border border-border/70 bg-muted/50 py-12 text-center">
           <TrendingUp className="mx-auto mb-4 size-12 text-zinc-300 dark:text-zinc-600" />
-          <h3 className="text-lg font-bold text-zinc-700 dark:text-zinc-100">
+          <h3 className="text-lg font-bold text-foreground/80">
             Няма данни от тестове
           </h3>
           <p className="mt-2 text-sm text-muted-foreground">
@@ -232,7 +232,7 @@ export const MemberAssessmentsTab = ({
             </Link>
             <Link
               href={`/training/beep-test?memberId=${memberId}`}
-              className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700"
+              className="inline-flex items-center gap-2 rounded-xl border border-border bg-white px-4 py-2 text-xs font-semibold text-foreground/80 transition-colors hover:bg-muted dark:bg-zinc-800 dark:hover:bg-zinc-700"
             >
               <Activity className="size-3.5" />
               Бийп тест
@@ -271,7 +271,7 @@ export const MemberAssessmentsTab = ({
         </Link>
         <Link
           href={`/training/beep-test?memberId=${memberId}`}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 py-2 text-xs font-semibold text-foreground/80 transition-colors hover:bg-muted"
         >
           <Activity className="size-3.5" />
           Бийп тест
@@ -279,7 +279,7 @@ export const MemberAssessmentsTab = ({
       </div>
       {/* BEEP TEST RESULTS CARD */}
       {beepResults.length > 0 && (
-        <div className="rounded-3xl border border-indigo-100 bg-white p-5 shadow-sm shadow-indigo-100/50 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-none">
+        <div className="rounded-3xl border border-indigo-100 bg-card p-5 shadow-sm shadow-indigo-100/50 sm:p-6 dark:border-zinc-800 dark:shadow-none">
           <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row">
             <div>
               <h3 className="flex items-center gap-2 text-xl font-black text-indigo-950 dark:text-zinc-100">
@@ -304,7 +304,7 @@ export const MemberAssessmentsTab = ({
             yDomain={["dataMin - 5", "dataMax + 5"]}
           />
 
-          <div className="mt-6 space-y-4 border-t border-zinc-100 pt-4 dark:border-zinc-800">
+          <div className="mt-6 space-y-4 border-t border-border/70 pt-4">
             {[...beepResults].reverse().map((entry) => {
               const metrics = calculateBeepTestMetrics(
                 entry.level,
@@ -332,7 +332,7 @@ export const MemberAssessmentsTab = ({
                         <span className="font-black text-indigo-600 dark:text-indigo-400">
                           {entry.vo2max} ml/kg/min
                         </span>{" "}
-                        <span className="mx-1 text-zinc-400">•</span>{" "}
+                        <span className="mx-1 text-muted-foreground">•</span>{" "}
                         {entry.period}
                       </div>
                       <div className="mt-2 flex flex-wrap gap-2 text-xs">
@@ -362,7 +362,7 @@ export const MemberAssessmentsTab = ({
                         </div>
                       </div>
                     </div>
-                    <div className="rounded-lg bg-white/60 px-3 py-1.5 text-xs font-bold text-zinc-500 shadow-sm sm:text-right dark:bg-zinc-900 dark:text-zinc-400">
+                    <div className="rounded-lg bg-white/60 px-3 py-1.5 text-xs font-bold text-muted-foreground shadow-sm sm:text-right dark:bg-zinc-900">
                       {format(new Date(entry.date), "dd MMMM yyyy", {
                         locale: bg,
                       })}
@@ -400,7 +400,7 @@ export const MemberAssessmentsTab = ({
         return (
           <div
             key={testName}
-            className="rounded-3xl border border-zinc-100 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900"
+            className="rounded-3xl border border-border/70 bg-card p-5 sm:p-6"
           >
             <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row">
               <div>
@@ -420,7 +420,7 @@ export const MemberAssessmentsTab = ({
             <MemberAssessmentsChart data={chartData} />
 
             {/* HISTORY LIST */}
-            <div className="mt-6 space-y-3 border-t border-zinc-100 pt-4 dark:border-zinc-800">
+            <div className="mt-6 space-y-3 border-t border-border/70 pt-4">
               {[...data].reverse().map(
                 (
                   entry // Reverse just for the list to show newest first
@@ -446,7 +446,7 @@ export const MemberAssessmentsTab = ({
                   return (
                     <div
                       key={entry.id}
-                      className="flex flex-col overflow-hidden rounded-xl bg-zinc-50 dark:border dark:border-zinc-800 dark:bg-zinc-950/60"
+                      className="flex flex-col overflow-hidden rounded-xl bg-muted/50 dark:border dark:border-zinc-800 dark:bg-zinc-950/60"
                     >
                       <div className="flex items-center justify-between px-4 py-3 text-sm">
                         <div>
@@ -454,7 +454,7 @@ export const MemberAssessmentsTab = ({
                             {entry.scoreDisplay}
                           </span>
                           {entry.notes && (
-                            <span className="ml-2 text-zinc-500 italic dark:text-zinc-400">
+                            <span className="ml-2 text-muted-foreground italic">
                               - {entry.notes}
                             </span>
                           )}

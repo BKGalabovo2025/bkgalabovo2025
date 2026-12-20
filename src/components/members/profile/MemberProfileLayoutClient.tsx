@@ -109,13 +109,13 @@ function MemberProfileInner({ children }: { children: React.ReactNode }) {
       {!isAiWorkoutNew && (prevSection || nextSection) && (
         <nav
           aria-label="Навигация между секциите"
-          className="flex items-center justify-between gap-3 border-t border-zinc-200/80 pt-6 dark:border-zinc-800"
+          className="flex items-center justify-between gap-3 border-t border-border/80 pt-6"
         >
           <div>
             {prevSection && (
               <Link
                 href={getMemberSectionHref(memberId, prevSection)}
-                className="inline-flex items-center gap-2 rounded-xl border border-zinc-200/80 bg-white px-4 py-2.5 text-xs font-medium text-zinc-700 transition-all hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                className="inline-flex items-center gap-2 rounded-xl border border-border/80 bg-card px-4 py-2.5 text-xs font-medium text-foreground/80 transition-all hover:border-zinc-300 hover:bg-muted/60 hover:text-foreground dark:hover:border-zinc-700"
               >
                 <span aria-hidden="true">←</span>
                 <span>Предишна секция: {prevSection.label}</span>
@@ -126,7 +126,7 @@ function MemberProfileInner({ children }: { children: React.ReactNode }) {
             {nextSection && (
               <Link
                 href={getMemberSectionHref(memberId, nextSection)}
-                className="inline-flex items-center gap-2 rounded-xl border border-zinc-200/80 bg-white px-4 py-2.5 text-xs font-medium text-zinc-700 transition-all hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                className="inline-flex items-center gap-2 rounded-xl border border-border/80 bg-card px-4 py-2.5 text-xs font-medium text-foreground/80 transition-all hover:border-zinc-300 hover:bg-muted/60 hover:text-foreground dark:hover:border-zinc-700"
               >
                 <span>Следваща секция: {nextSection.label}</span>
                 <span aria-hidden="true">→</span>

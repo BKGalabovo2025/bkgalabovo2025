@@ -167,7 +167,7 @@ export function GenerateDocumentLinkDialog({
             <span className="flex size-7.5 items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
               <LinkIcon className="size-4" />
             </span>
-            <DialogTitle className="text-base sm:text-lg font-bold text-zinc-950 dark:text-zinc-100">
+            <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
               Линк за онлайн подписване
             </DialogTitle>
           </div>
@@ -179,7 +179,7 @@ export function GenerateDocumentLinkDialog({
 
         <div className="mt-2.5 space-y-3">
           {/* Document & Member pill */}
-          <div className="rounded-2xl border border-border/60 bg-zinc-50/80 dark:bg-zinc-900/80 p-3.5 space-y-1.5 text-xs">
+          <div className="rounded-2xl border border-border/60 bg-muted/50 p-3.5 space-y-1.5 text-xs">
             <div className="flex justify-between items-center">
               <span className="text-muted-foreground">Документ:</span>
               <span className="font-semibold text-foreground">
@@ -232,7 +232,7 @@ export function GenerateDocumentLinkDialog({
 
               {/* URL Input and Copy */}
               <div className="space-y-1.5">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                   Линк за споделяне
                 </span>
                 <div className="flex gap-2">
@@ -257,7 +257,7 @@ export function GenerateDocumentLinkDialog({
 
               {/* Quick Share Buttons */}
               <div className="space-y-1.5">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                   Бързо изпращане
                 </span>
                 <div className="grid grid-cols-2 gap-2">

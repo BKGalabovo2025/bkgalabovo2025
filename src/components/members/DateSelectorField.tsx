@@ -147,7 +147,7 @@ function DateSelectorInputs({ field, label, years }: DateSelectorInputsProps) {
 
   return (
     <FormItem className="flex flex-col">
-      <div className="mt-0.5 mb-1.5 text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase sm:text-[11px]">
+      <div className="mt-0.5 mb-1.5 text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase sm:text-[11px]">
         {label}
       </div>
       <div className="grid grid-cols-3 gap-2" role="group" aria-label={label}>
@@ -159,7 +159,7 @@ function DateSelectorInputs({ field, label, years }: DateSelectorInputsProps) {
         >
           <SelectTrigger
             aria-label={`${label} - Година`}
-            className="h-11 rounded-xl border-zinc-100 bg-zinc-50/50 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-zinc-900"
+            className="h-11 rounded-xl border-border/70 bg-muted/40 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:focus:bg-zinc-900"
           >
             <SelectValue placeholder="Година" />
           </SelectTrigger>
@@ -181,7 +181,7 @@ function DateSelectorInputs({ field, label, years }: DateSelectorInputsProps) {
         >
           <SelectTrigger
             aria-label={`${label} - Месец`}
-            className="h-11 rounded-xl border-zinc-100 bg-zinc-50/50 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-zinc-900"
+            className="h-11 rounded-xl border-border/70 bg-muted/40 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:focus:bg-zinc-900"
           >
             <SelectValue placeholder="Месец" />
           </SelectTrigger>
@@ -204,7 +204,7 @@ function DateSelectorInputs({ field, label, years }: DateSelectorInputsProps) {
         >
           <SelectTrigger
             aria-label={`${label} - Ден`}
-            className="h-11 rounded-xl border-zinc-100 bg-zinc-50/50 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-zinc-900"
+            className="h-11 rounded-xl border-border/70 bg-muted/40 text-sm focus:bg-white focus:ring-0 sm:h-12 dark:focus:bg-zinc-900"
           >
             <SelectValue placeholder="Ден" />
           </SelectTrigger>

@@ -67,7 +67,7 @@ const eventTypeDetails: Record<
   other: {
     translation: "Други",
     icon: HelpCircle,
-    color: "text-zinc-400",
+    color: "text-muted-foreground",
     bgColor: "bg-muted/50",
   },
 };
@@ -142,8 +142,7 @@ export function MemberAttendanceHistory({
     }
     return {
       label: "Неактивен (30д)",
-      badgeClass:
-        "border-zinc-200 bg-zinc-100 text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400",
+      badgeClass: "border-border bg-muted text-muted-foreground",
     };
   }, [memberParticipationEvents, memberId, cutoff30d]);
 
@@ -201,7 +200,7 @@ export function MemberAttendanceHistory({
     return (
       <div className="flex justify-center py-20">
         <Loader2
-          className="size-8 animate-spin text-zinc-400 dark:text-zinc-600"
+          className="size-8 animate-spin text-muted-foreground dark:text-zinc-600"
           strokeWidth={1.5}
         />
       </div>
@@ -217,10 +216,10 @@ export function MemberAttendanceHistory({
             strokeWidth={1}
           />
         </div>
-        <h3 className="tracking-widest3 mb-3 text-[11px] font-medium text-zinc-400 uppercase">
+        <h3 className="tracking-widest3 mb-3 text-[11px] font-medium text-muted-foreground uppercase">
           Няма регистрирани присъствия
         </h3>
-        <p className="mx-auto max-w-md text-sm leading-relaxed font-light text-zinc-400">
+        <p className="mx-auto max-w-md text-sm leading-relaxed font-light text-muted-foreground">
           Когато този член бъде маркиран като присъствал на събитие, записите ще
           се появят тук.
         </p>
@@ -233,7 +232,7 @@ export function MemberAttendanceHistory({
       {/* Header Stats */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div className="flex h-32 flex-col justify-between rounded-3xl bg-zinc-950 dark:bg-zinc-900 p-6 text-white shadow-xl shadow-zinc-950/10 sm:h-40 sm:rounded-5xl sm:p-8">
-          <p className="tracking-widest2 text-[9px] font-medium text-zinc-400 uppercase sm:text-[10px]">
+          <p className="tracking-widest2 text-[9px] font-medium text-muted-foreground uppercase sm:text-[10px]">
             Общо посещения
           </p>
           <div className="flex items-end justify-between">
@@ -250,11 +249,11 @@ export function MemberAttendanceHistory({
         </div>
 
         <div className="flex h-32 flex-col justify-between rounded-3xl border border-border/60 bg-card p-6 sm:h-40 sm:rounded-5xl sm:p-8">
-          <p className="tracking-widest2 text-[9px] font-medium text-zinc-400 uppercase sm:text-[10px]">
+          <p className="tracking-widest2 text-[9px] font-medium text-muted-foreground uppercase sm:text-[10px]">
             Последна активност
           </p>
           <div className="flex items-end justify-between">
-            <h2 className="text-base font-light text-zinc-950 dark:text-zinc-100 sm:text-xl">
+            <h2 className="text-base font-light text-foreground sm:text-xl">
               {memberParticipationEvents.length > 0
                 ? format(
                     new Date(memberParticipationEvents[0].startDate),
@@ -265,7 +264,7 @@ export function MemberAttendanceHistory({
                   )
                 : "—"}
             </h2>
-            <div className="flex size-9 items-center justify-center rounded-xl bg-zinc-50 dark:bg-zinc-800 sm:size-12">
+            <div className="flex size-9 items-center justify-center rounded-xl bg-muted/50 sm:size-12">
               <CalendarIcon
                 className="size-4 text-zinc-300 dark:text-zinc-500 sm:size-5"
                 strokeWidth={1.5}
@@ -275,7 +274,7 @@ export function MemberAttendanceHistory({
         </div>
 
         <div className="flex h-32 flex-col justify-between rounded-3xl border border-border/60 bg-card p-6 sm:col-span-2 sm:h-40 sm:rounded-5xl sm:p-8 lg:col-span-1">
-          <p className="tracking-widest2 text-[9px] font-medium text-zinc-400 uppercase sm:text-[10px]">
+          <p className="tracking-widest2 text-[9px] font-medium text-muted-foreground uppercase sm:text-[10px]">
             Месечен статус
           </p>
           <div className="flex items-end justify-between">
@@ -288,7 +287,7 @@ export function MemberAttendanceHistory({
             >
               {activity30d.label}
             </Badge>
-            <div className="flex size-9 items-center justify-center rounded-xl bg-zinc-50 dark:bg-zinc-800 sm:size-12">
+            <div className="flex size-9 items-center justify-center rounded-xl bg-muted/50 sm:size-12">
               <Trophy
                 className="size-4 text-zinc-300 dark:text-zinc-600 sm:size-5"
                 strokeWidth={1.5}
@@ -307,7 +306,7 @@ export function MemberAttendanceHistory({
             "rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors",
             attendanceFilter === "all"
               ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
-              : "border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800"
+              : "border border-border bg-card text-muted-foreground hover:bg-muted/60"
           )}
         >
           Всички ({memberParticipationEvents.length})
@@ -319,7 +318,7 @@ export function MemberAttendanceHistory({
             "rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors",
             attendanceFilter === "attended"
               ? "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-zinc-950"
-              : "border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800"
+              : "border border-border bg-card text-muted-foreground hover:bg-muted/60"
           )}
         >
           Присъствал ({attendedCount})
@@ -331,7 +330,7 @@ export function MemberAttendanceHistory({
             "rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors",
             attendanceFilter === "missed"
               ? "bg-rose-600 text-white dark:bg-rose-500 dark:text-white"
-              : "border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800"
+              : "border border-border bg-card text-muted-foreground hover:bg-muted/60"
           )}
         >
           Отсъствал ({missedCount})
@@ -347,7 +346,7 @@ export function MemberAttendanceHistory({
           {Object.entries(groupedEvents).map(([monthKey, monthData]) => (
             <div key={monthKey} className="relative">
               <div className="mb-8 flex items-center gap-6">
-                <h3 className="tracking-widest2 shrink-0 text-sm font-medium text-zinc-950 dark:text-zinc-100 uppercase">
+                <h3 className="tracking-widest2 shrink-0 text-sm font-medium text-foreground uppercase">
                   {monthData.monthName}{" "}
                   <span className="ml-1 text-zinc-300 dark:text-zinc-600">
                     {monthData.year}
@@ -356,7 +355,7 @@ export function MemberAttendanceHistory({
                 <div className="h-px grow bg-muted" />
                 <Badge
                   variant="outline"
-                  className="rounded-full border-border/60 bg-muted/30 px-4 py-1 text-[10px] font-medium tracking-widest text-zinc-400 uppercase"
+                  className="rounded-full border-border/60 bg-muted/30 px-4 py-1 text-[10px] font-medium tracking-widest text-muted-foreground uppercase"
                 >
                   {monthData.total} посещения
                 </Badge>
@@ -378,7 +377,7 @@ export function MemberAttendanceHistory({
                             strokeWidth={1.5}
                           />
                         </div>
-                        <h4 className="tracking-widest2 text-[10px] font-medium text-zinc-400 uppercase">
+                        <h4 className="tracking-widest2 text-[10px] font-medium text-muted-foreground uppercase">
                           {details.translation}{" "}
                           <span className="ml-1 text-muted-foreground">
                             / {events.length}
@@ -441,10 +440,10 @@ function MemberAttendanceEventCard({
     >
       <div className="mb-4 flex items-start justify-between">
         <div className="space-y-1">
-          <p className="text-xs font-medium text-zinc-950 dark:text-zinc-100 transition-colors group-hover:text-zinc-900 dark:group-hover:text-white">
+          <p className="text-xs font-medium text-foreground transition-colors group-hover:text-zinc-900 dark:group-hover:text-white">
             {event.title}
           </p>
-          <p className="text-[10px] font-light tracking-widest text-zinc-400 uppercase">
+          <p className="text-[10px] font-light tracking-widest text-muted-foreground uppercase">
             {format(new Date(event.startDate), "dd MMMM", { locale: bg })}
           </p>
           {attendeeRecord?.attended === false && (
@@ -528,7 +527,7 @@ function MemberAttendanceEventCard({
                 className="size-2.5 text-zinc-300 dark:text-zinc-600"
                 strokeWidth={1.5}
               />
-              <span className="text-[8px] font-light text-zinc-400">
+              <span className="text-[8px] font-light text-muted-foreground">
                 Платено на: {new Date(payDate).toLocaleDateString("bg-BG")}
                 {saleId && (
                   <span className="ml-1 text-zinc-300 dark:text-zinc-600">
@@ -543,15 +542,15 @@ function MemberAttendanceEventCard({
 
       <div className="mt-auto flex items-center gap-4 border-t border-zinc-50 dark:border-zinc-800/60 pt-4">
         <div className="flex items-center gap-1.5">
-          <Clock className="size-3 text-zinc-400 dark:text-zinc-600" />
-          <span className="text-[10px] font-light tracking-widest text-zinc-400 uppercase">
+          <Clock className="size-3 text-muted-foreground dark:text-zinc-600" />
+          <span className="text-[10px] font-light tracking-widest text-muted-foreground uppercase">
             {formatTimeRange(event.startDate, event.endDate)}
           </span>
         </div>
         {event.location && (
           <div className="ml-auto flex items-center gap-1.5">
-            <MapPin className="size-3 text-zinc-400 dark:text-zinc-600" />
-            <span className="max-w-20 truncate text-[10px] font-light text-zinc-400">
+            <MapPin className="size-3 text-muted-foreground dark:text-zinc-600" />
+            <span className="max-w-20 truncate text-[10px] font-light text-muted-foreground">
               {event.location}
             </span>
           </div>

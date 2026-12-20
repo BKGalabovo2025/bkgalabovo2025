@@ -147,7 +147,7 @@ export function MemberTrainingsHistory({ memberId }: Props) {
 
   if (trainings.length === 0) {
     return (
-      <div className="rounded-3xl border border-zinc-100 bg-white p-10 text-center text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
+      <div className="rounded-3xl border border-border/70 bg-card p-10 text-center text-muted-foreground">
         {error ? (
           <p className="text-sm text-red-500">Грешка: {error}</p>
         ) : (
@@ -220,8 +220,8 @@ export function MemberTrainingsHistory({ memberId }: Props) {
 
       {/* Badges Section */}
       {badges.length > 0 && (
-        <div className="rounded-3xl border border-zinc-100 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-950">
-          <h3 className="mb-4 flex items-center gap-2 text-[11px] font-medium tracking-widest text-zinc-400 uppercase">
+        <div className="rounded-3xl border border-border/70 bg-card p-6">
+          <h3 className="mb-4 flex items-center gap-2 text-[11px] font-medium tracking-widest text-muted-foreground uppercase">
             <Medal className="size-4" /> Значки за постижения
           </h3>
           <div className="flex flex-wrap gap-3">
@@ -243,8 +243,8 @@ export function MemberTrainingsHistory({ memberId }: Props) {
       )}
 
       {/* History List */}
-      <div className="rounded-3xl border border-zinc-100 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-950">
-        <h3 className="mb-6 flex items-center gap-2 text-[11px] font-medium tracking-widest text-zinc-400 uppercase">
+      <div className="rounded-3xl border border-border/70 bg-card p-6">
+        <h3 className="mb-6 flex items-center gap-2 text-[11px] font-medium tracking-widest text-muted-foreground uppercase">
           <Zap className="size-4" /> Shadow тренировки (Общо: {totalMinutes}{" "}
           мин)
         </h3>
@@ -267,7 +267,7 @@ export function MemberTrainingsHistory({ memberId }: Props) {
             return (
               <Card
                 key={session.id}
-                className="border-zinc-100 shadow-none transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900"
+                className="border-border/70 shadow-none transition-colors hover:bg-muted/60"
               >
                 <CardContent className="flex flex-col justify-between gap-4 p-4 sm:flex-row sm:items-center">
                   <div>
@@ -293,12 +293,12 @@ export function MemberTrainingsHistory({ memberId }: Props) {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-4 text-sm text-zinc-600 sm:gap-6 dark:text-zinc-300">
+                  <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground sm:gap-6">
                     <div className="text-center">
                       <div className="font-bold">
                         {`${mins} мин ${secs} сек`}
                       </div>
-                      <div className="text-[10px] text-zinc-400 uppercase">
+                      <div className="text-[10px] text-muted-foreground uppercase">
                         Време
                       </div>
                     </div>
@@ -306,7 +306,7 @@ export function MemberTrainingsHistory({ memberId }: Props) {
                       <div className="font-bold">
                         {`${session.shadowDetails?.setsCompleted ?? session.shadowDetails?.totalSets ?? 1} / ${session.shadowDetails?.totalSets || 1}`}
                       </div>
-                      <div className="text-[10px] text-zinc-400 uppercase">
+                      <div className="text-[10px] text-muted-foreground uppercase">
                         Серии
                       </div>
                     </div>
@@ -315,7 +315,7 @@ export function MemberTrainingsHistory({ memberId }: Props) {
                       variant="outline"
                       size="sm"
                       onClick={() => handleOpenSession(session)}
-                      className="h-8 rounded-xl border-zinc-200 text-xs font-bold hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"
+                      className="h-8 rounded-xl border-border text-xs font-bold hover:bg-muted"
                     >
                       <Eye size={13} className="mr-1.5" />
                       Детайли & Heatmap
@@ -356,9 +356,9 @@ export function MemberTrainingsHistory({ memberId }: Props) {
 
             <div className="space-y-4 pt-2">
               {/* Key Metrics */}
-              <div className="grid grid-cols-3 gap-2 rounded-2xl border border-zinc-100 bg-zinc-50/80 p-3 text-center dark:border-zinc-800 dark:bg-zinc-900/60">
+              <div className="grid grid-cols-3 gap-2 rounded-2xl border border-border/70 bg-muted/50 p-3 text-center">
                 <div>
-                  <span className="text-[10px] font-bold text-zinc-400 uppercase">
+                  <span className="text-[10px] font-bold text-muted-foreground uppercase">
                     Продължителност
                   </span>
                   <p className="text-xs font-black text-foreground">
@@ -370,7 +370,7 @@ export function MemberTrainingsHistory({ memberId }: Props) {
                   </p>
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold text-zinc-400 uppercase">
+                  <span className="text-[10px] font-bold text-muted-foreground uppercase">
                     Серии / Движения
                   </span>
                   <p className="text-xs font-black text-foreground">
@@ -379,7 +379,7 @@ export function MemberTrainingsHistory({ memberId }: Props) {
                   </p>
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold text-zinc-400 uppercase">
+                  <span className="text-[10px] font-bold text-muted-foreground uppercase">
                     Индивидуално RPE
                   </span>
                   <p className="text-xs font-black text-blue-600 dark:text-blue-400">
@@ -400,8 +400,8 @@ export function MemberTrainingsHistory({ memberId }: Props) {
               </div>
 
               {/* Court Visualizer */}
-              <div className="flex flex-col items-center rounded-2xl border border-dashed border-zinc-200 bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
-                <span className="mb-2 text-[11px] font-bold tracking-wider text-zinc-500 uppercase">
+              <div className="flex flex-col items-center rounded-2xl border border-dashed border-border bg-muted/40 p-4 dark:bg-zinc-900/40">
+                <span className="mb-2 text-[11px] font-bold tracking-wider text-muted-foreground uppercase">
                   Схема на корта
                 </span>
                 <div className="w-full max-w-56">
@@ -432,9 +432,9 @@ export function MemberTrainingsHistory({ memberId }: Props) {
                   );
                   if (totalHits === 0) return null;
                   return (
-                    <div className="space-y-2 rounded-2xl border border-zinc-200 bg-zinc-50/70 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/50">
+                    <div className="space-y-2 rounded-2xl border border-border bg-muted/40 p-3.5">
                       <div className="flex items-center justify-between">
-                        <h4 className="text-xs font-bold tracking-wider text-zinc-500 uppercase">
+                        <h4 className="text-xs font-bold tracking-wider text-muted-foreground uppercase">
                           Разпределение по зони (Heatmap)
                         </h4>
                         <span className="text-xs font-bold text-foreground/80">
@@ -451,7 +451,7 @@ export function MemberTrainingsHistory({ memberId }: Props) {
                           return (
                             <div
                               key={zoneKey}
-                              className="flex items-center justify-between rounded-xl border border-zinc-200/80 bg-white px-3 py-2 text-xs dark:border-zinc-800 dark:bg-zinc-900"
+                              className="flex items-center justify-between rounded-xl border border-border/80 bg-card px-3 py-2 text-xs"
                             >
                               <span className="font-semibold text-foreground">
                                 {label}
@@ -469,7 +469,7 @@ export function MemberTrainingsHistory({ memberId }: Props) {
 
               {/* Notes */}
               {selectedSession.notes && (
-                <div className="rounded-2xl border border-zinc-100 bg-zinc-50 p-3 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+                <div className="rounded-2xl border border-border/70 bg-muted/50 p-3 text-xs text-muted-foreground">
                   <span className="font-bold text-foreground">
                     Бележки от треньора:
                   </span>{" "}

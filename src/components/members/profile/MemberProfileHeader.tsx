@@ -87,7 +87,7 @@ export function MemberProfileHeader() {
               <Button
                 variant="outline"
                 onClick={() => router.push("/members")}
-                className="h-10 w-full rounded-xl border-zinc-200 bg-white px-5 text-[11px] font-semibold tracking-wider text-zinc-700 uppercase shadow-2xs transition-all hover:bg-zinc-50 hover:text-zinc-950 sm:h-11 sm:w-auto dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="h-10 w-full rounded-xl border-border bg-card px-5 text-[11px] font-semibold tracking-wider text-foreground/80 uppercase shadow-2xs transition-all hover:bg-muted/60 hover:text-foreground sm:h-11 sm:w-auto"
               >
                 <ArrowLeft className="mr-2.5 size-4" strokeWidth={1.75} />{" "}
                 Всички членове
@@ -106,7 +106,7 @@ export function MemberProfileHeader() {
                   variant="outline"
                   onClick={handleCopyProfileLink}
                   title="Копирай директен линк към досието"
-                  className="h-10 flex-1 rounded-xl border-zinc-200 bg-white px-3.5 text-[11px] font-semibold tracking-wider text-zinc-700 uppercase shadow-2xs transition-all hover:bg-zinc-50 hover:text-zinc-950 sm:h-11 sm:flex-initial sm:px-4 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                  className="h-10 flex-1 rounded-xl border-border bg-card px-3.5 text-[11px] font-semibold tracking-wider text-foreground/80 uppercase shadow-2xs transition-all hover:bg-muted/60 hover:text-foreground sm:h-11 sm:flex-initial sm:px-4"
                 >
                   {copiedLink ? (
                     <Check
@@ -170,7 +170,7 @@ export function MemberProfileHeader() {
         </div>
 
         {/* Member Profile Hero Bento Card */}
-        <div className="overflow-hidden rounded-3xl border border-zinc-200/80 bg-white shadow-2xs dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="overflow-hidden rounded-3xl border border-border/80 bg-card shadow-2xs">
           <div className="relative h-28 w-full bg-linear-to-r from-zinc-100 via-zinc-50 to-zinc-100 sm:h-36 dark:from-zinc-900 dark:via-zinc-800/40 dark:to-zinc-900">
             <div className="absolute inset-0 bg-radial from-transparent to-zinc-100/40 dark:to-zinc-900/40" />
           </div>
@@ -179,13 +179,13 @@ export function MemberProfileHeader() {
             <div className="flex flex-col items-center gap-5 text-center md:flex-row md:items-end md:gap-7 md:text-left">
               {/* Avatar */}
               <div className="group relative">
-                <Avatar className="size-28 rounded-3xl border-4 border-white bg-zinc-50 shadow-md ring-1 ring-zinc-200/50 sm:size-36 sm:border-[6px] dark:border-zinc-900 dark:bg-zinc-800 dark:ring-zinc-800">
+                <Avatar className="size-28 rounded-3xl border-4 border-white bg-muted/50 shadow-md ring-1 ring-zinc-200/50 sm:size-36 sm:border-[6px] dark:border-zinc-900 dark:ring-zinc-800">
                   <AvatarImage
                     src={avatarUrl}
                     alt={fullName}
                     className="object-cover"
                   />
-                  <AvatarFallback className="flex items-center justify-center bg-zinc-100 text-3xl font-semibold text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+                  <AvatarFallback className="flex items-center justify-center bg-muted text-3xl font-semibold text-muted-foreground">
                     {initials}
                   </AvatarFallback>
                 </Avatar>
@@ -194,7 +194,7 @@ export function MemberProfileHeader() {
               {/* Identity & Badges */}
               <div className="mb-1 flex-1 space-y-2 sm:mb-2 sm:space-y-3">
                 <div className="flex flex-wrap items-center justify-center gap-3 md:justify-start">
-                  <h2 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-zinc-50">
+                  <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
                     {fullName}
                   </h2>
                   {member.isCoach && (
@@ -237,7 +237,7 @@ export function MemberProfileHeader() {
                       <TooltipTrigger asChild>
                         <Badge
                           variant="outline"
-                          className="rounded-full border-zinc-200 bg-zinc-50 px-3 py-0.5 text-[10px] font-semibold tracking-wider text-zinc-600 uppercase dark:border-zinc-800 dark:bg-zinc-800 dark:text-zinc-400"
+                          className="rounded-full border-border bg-muted/50 px-3 py-0.5 text-[10px] font-semibold tracking-wider text-muted-foreground uppercase"
                         >
                           {ageGroup}
                         </Badge>
@@ -254,7 +254,7 @@ export function MemberProfileHeader() {
                   {member.isClubMember && (
                     <Badge
                       variant="outline"
-                      className="rounded-full border-zinc-200 bg-zinc-50 px-2.5 py-0.5 text-[10px] font-medium text-zinc-500 uppercase dark:border-zinc-800 dark:bg-zinc-800/60 dark:text-zinc-400"
+                      className="rounded-full border-border bg-muted/50 px-2.5 py-0.5 text-[10px] font-medium text-muted-foreground uppercase"
                     >
                       БК Гълъбово
                     </Badge>
@@ -276,10 +276,10 @@ export function MemberProfileHeader() {
                   <TooltipTrigger asChild>
                     <Link
                       href={`/members/${member.id}/sales`}
-                      className="flex items-center justify-between gap-4 rounded-2xl border border-zinc-200/80 bg-zinc-50/80 p-4 shadow-2xs transition-colors hover:border-zinc-300 hover:bg-zinc-100/80 sm:p-5 md:justify-start md:gap-5 dark:border-zinc-800 dark:bg-zinc-800/40 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/70"
+                      className="flex items-center justify-between gap-4 rounded-2xl border border-border/80 bg-muted/50 p-4 shadow-2xs transition-colors hover:border-zinc-300 hover:bg-zinc-100/80 sm:p-5 md:justify-start md:gap-5 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/70"
                     >
                       <div>
-                        <p className="mb-1 text-[10px] font-semibold tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
+                        <p className="mb-1 text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
                           Финансов статус
                         </p>
                         <div className="flex items-center gap-2.5">

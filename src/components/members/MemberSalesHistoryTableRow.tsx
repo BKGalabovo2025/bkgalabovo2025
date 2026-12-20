@@ -40,7 +40,7 @@ interface MemberSalesHistoryTableRowProps {
 function getBadgeClass(variant: string) {
   if (variant === "default") return "bg-emerald-500 text-white";
   if (variant === "secondary") return "bg-amber-500 text-white";
-  return "bg-muted text-zinc-400 border-border/60";
+  return "bg-muted text-muted-foreground border-border/60";
 }
 
 export function MemberSalesHistoryTableRow({
@@ -79,7 +79,7 @@ export function MemberSalesHistoryTableRow({
           {itemsList}
         </div>
         {isSubscription && (
-          <div className="mt-0.5 text-[9px] tracking-widest text-zinc-400 uppercase">
+          <div className="mt-0.5 text-[9px] tracking-widest text-muted-foreground uppercase">
             Услуга
           </div>
         )}
@@ -101,7 +101,7 @@ export function MemberSalesHistoryTableRow({
               "Външен клиент"}
             {sale.client2Name ? ` & ${sale.client2Name}` : ""}
           </span>
-          <span className="text-[10px] text-zinc-400">
+          <span className="text-[10px] text-muted-foreground">
             {sale.note ||
               (sale.clientPhone && sale.client2Phone
                 ? `${sale.clientPhone} / ${sale.client2Phone}`
@@ -126,7 +126,7 @@ export function MemberSalesHistoryTableRow({
           {statusDetails.text}
         </Badge>
       </TableCell>
-      <TableCell className="py-4 text-right text-xs font-medium text-zinc-950 dark:text-zinc-100">
+      <TableCell className="py-4 text-right text-xs font-medium text-foreground">
         {formatPrice(sale.totalAmount)}
       </TableCell>
       <TableCell
@@ -140,7 +140,7 @@ export function MemberSalesHistoryTableRow({
                 aria-haspopup="true"
                 size="icon"
                 variant="ghost"
-                className="size-7 rounded-lg text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
+                className="size-7 rounded-lg text-muted-foreground hover:text-foreground"
               >
                 <MoreHorizontal className="size-3.5" />
                 <span className="sr-only">Toggle menu</span>

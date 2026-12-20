@@ -180,11 +180,11 @@ export function MembersNavHeader({ counts }: MembersNavHeaderProps) {
             title="Автоматично проверява валидността на членските такси и обновява статуса (активен/неактивен)."
             onClick={handleSyncStatuses}
             disabled={isSyncing}
-            className="h-9 flex-1 sm:flex-initial rounded-xl border-zinc-200 px-3 text-[11px] font-medium uppercase tracking-wider hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900"
+            className="h-9 flex-1 sm:flex-initial rounded-xl border-border px-3 text-[11px] font-medium uppercase tracking-wider hover:bg-muted/60"
           >
             <RefreshCw
               className={cn(
-                "mr-1.5 size-3.5 text-zinc-500",
+                "mr-1.5 size-3.5 text-muted-foreground",
                 isSyncing && "animate-spin text-primary"
               )}
             />
@@ -205,7 +205,7 @@ export function MembersNavHeader({ counts }: MembersNavHeaderProps) {
 
       {/* Навигационни подстраници (Sticky Tab Bar) с динамични живи броячи */}
       <div className="sticky top-0 z-20 -mx-1 p-1 bg-background/80 backdrop-blur-md transition-all">
-        <div className="no-scrollbar flex h-auto w-full flex-nowrap gap-1 overflow-x-auto rounded-xl border border-zinc-200/80 bg-zinc-100/70 p-1 sm:inline-flex sm:w-fit dark:border-zinc-800 dark:bg-zinc-900/70">
+        <div className="no-scrollbar flex h-auto w-full flex-nowrap gap-1 overflow-x-auto rounded-xl border border-border/80 bg-zinc-100/70 p-1 sm:inline-flex sm:w-fit dark:bg-zinc-900/70">
           {NAV_TABS.map((tab) => {
             const isActive =
               activeSectionId === tab.id ||
@@ -222,8 +222,8 @@ export function MembersNavHeader({ counts }: MembersNavHeaderProps) {
                 className={cn(
                   "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold tracking-wider whitespace-nowrap uppercase transition-all duration-200",
                   isActive
-                    ? "bg-white text-zinc-950 shadow-xs dark:bg-zinc-800 dark:text-white"
-                    : "text-zinc-500 hover:bg-zinc-200/60 hover:text-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-200"
+                    ? "bg-white text-foreground shadow-xs dark:bg-zinc-800"
+                    : "text-muted-foreground hover:bg-zinc-200/60 hover:text-zinc-800 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-200"
                 )}
               >
                 <Icon className="size-3.5" />
@@ -233,8 +233,8 @@ export function MembersNavHeader({ counts }: MembersNavHeaderProps) {
                     className={cn(
                       "ml-1 rounded-full px-1.5 py-0.2 text-[9px] font-bold tabular-nums",
                       isActive
-                        ? "bg-zinc-100 text-zinc-900 dark:bg-zinc-700 dark:text-white"
-                        : "bg-zinc-200/70 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
+                        ? "bg-muted text-foreground dark:bg-zinc-700"
+                        : "bg-zinc-200/70 text-muted-foreground"
                     )}
                   >
                     {tab.count}

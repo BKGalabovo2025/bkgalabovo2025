@@ -12,7 +12,7 @@ const MemberAiWorkoutsTab = dynamic(
     ),
   {
     loading: () => (
-      <div className="animate-pulse p-8 text-center text-slate-400">
+      <div className="animate-pulse p-8 text-center text-muted-foreground">
         Зареждане на AI програми...
       </div>
     ),

@@ -38,7 +38,7 @@ const STATUS_STYLE: Record<
     dot: "bg-zinc-300 dark:bg-zinc-600",
     label: "Няма входен тест",
     badgeClass:
-      "border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800/70 dark:text-zinc-300",
+      "border-border bg-muted/50 text-muted-foreground dark:bg-zinc-800/70",
   },
   learn: {
     dot: "bg-rose-500",
@@ -73,13 +73,13 @@ export function FundamentalMapCard({
   ).length;
 
   return (
-    <Card className="rounded-3xl border-zinc-200/80 bg-white shadow-2xs dark:border-zinc-800 dark:bg-zinc-900/60">
+    <Card className="rounded-3xl border-border/80 bg-card shadow-2xs">
       <CardContent className="space-y-4 p-5">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
               <BookOpen className="size-4 text-indigo-600 dark:text-indigo-400" />
-              <h3 className="text-base font-bold text-zinc-950 dark:text-white">
+              <h3 className="text-base font-bold text-foreground">
                 Карта на BWF фундаментите ({profile.ageGroup})
               </h3>
             </div>
@@ -171,7 +171,7 @@ export function FundamentalMapCard({
             return (
               <div
                 key={ev.fundamentalId}
-                className="flex flex-col justify-between gap-2 rounded-2xl border border-zinc-200/80 bg-zinc-50/50 p-3 dark:border-zinc-800 dark:bg-zinc-950/50"
+                className="flex flex-col justify-between gap-2 rounded-2xl border border-border/80 bg-muted/40 p-3 dark:bg-zinc-950/50"
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
@@ -235,7 +235,7 @@ export function FundamentalMapCard({
                         {ev.trainingsSinceLastTest}/{RETEST_TRAINING_THRESHOLD}
                       </span>
                     </div>
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
                       <div
                         className={cn(
                           "h-full rounded-full transition-all",

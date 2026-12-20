@@ -81,7 +81,7 @@ const formatSaleDateCell = (sale: import("@/types").Sale) => {
         <span className="text-sm font-medium text-foreground">
           {formattedDate}
         </span>
-        <div className="mt-0.5 text-[10px] text-zinc-400">
+        <div className="mt-0.5 text-[10px] text-muted-foreground">
           {timeRange} ({hours} ч.)
         </div>
       </>
@@ -93,7 +93,7 @@ const formatSaleDateCell = (sale: import("@/types").Sale) => {
       <span className="text-sm font-medium text-foreground">
         {formattedDate}
       </span>
-      <div className="mt-0.5 text-[10px] text-zinc-400">
+      <div className="mt-0.5 text-[10px] text-muted-foreground">
         {start.toLocaleTimeString("bg-BG", {
           hour: "2-digit",
           minute: "2-digit",
@@ -271,28 +271,28 @@ export const MemberSalesHistory = ({
               <button
                 type="button"
                 onClick={() => toggleYear(year)}
-                className="flex w-full items-center justify-between border-b border-border/60 bg-zinc-50/50 dark:bg-zinc-900/60 p-5 text-left transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/60 sm:p-6"
+                className="flex w-full items-center justify-between border-b border-border/60 bg-muted/40 p-5 text-left transition-colors hover:bg-muted/60 sm:p-6"
               >
                 <div className="flex items-center gap-3 sm:gap-4">
-                  <span className="text-lg font-light tracking-tight text-zinc-950 dark:text-zinc-100 sm:text-xl">
+                  <span className="text-lg font-light tracking-tight text-foreground sm:text-xl">
                     {year} г.
                   </span>
                   <Badge
                     variant="outline"
-                    className="rounded-full border-zinc-200 dark:border-zinc-700 px-2.5 py-0.5 text-[8px] font-medium tracking-widest text-zinc-400 uppercase sm:text-[9px]"
+                    className="rounded-full border-border px-2.5 py-0.5 text-[8px] font-medium tracking-widest text-muted-foreground uppercase sm:text-[9px]"
                   >
                     {yearSales.length}{" "}
                     {yearSales.length === 1 ? "запис" : "записа"}
                   </Badge>
                 </div>
                 <div className="flex items-center gap-3 sm:gap-4">
-                  <span className="text-xs font-medium text-zinc-950 dark:text-zinc-100 sm:text-sm">
+                  <span className="text-xs font-medium text-foreground sm:text-sm">
                     Общо: {formatPrice(yearTotal)}
                   </span>
                   <MoreHorizontal
                     className={cn(
-                      "size-4 text-zinc-400 transition-transform duration-300",
-                      isExpanded && "rotate-90 text-zinc-950 dark:text-zinc-100"
+                      "size-4 text-muted-foreground transition-transform duration-300",
+                      isExpanded && "rotate-90 text-foreground"
                     )}
                   />
                 </div>
@@ -305,22 +305,22 @@ export const MemberSalesHistory = ({
                     <Table>
                       <TableHeader>
                         <TableRow className="border-border/60 bg-muted/30 hover:bg-zinc-50/50 dark:hover:bg-zinc-900/50">
-                          <TableHead className="h-10 pl-5 text-[9px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                          <TableHead className="h-10 pl-5 text-[9px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                             Дата
                           </TableHead>
-                          <TableHead className="h-10 text-[9px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                          <TableHead className="h-10 text-[9px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                             Услуга / Продукт
                           </TableHead>
-                          <TableHead className="h-10 text-[9px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                          <TableHead className="h-10 text-[9px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                             Клиент(и)
                           </TableHead>
-                          <TableHead className="h-10 text-[9px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                          <TableHead className="h-10 text-[9px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                             Плащане
                           </TableHead>
-                          <TableHead className="h-10 text-[9px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                          <TableHead className="h-10 text-[9px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                             Статус
                           </TableHead>
-                          <TableHead className="h-10 text-right text-[9px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                          <TableHead className="h-10 text-right text-[9px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                             Обща сума
                           </TableHead>
                           <TableHead className="h-10 w-15">
@@ -409,10 +409,10 @@ export const MemberSalesHistory = ({
     <div className="rounded-3xl border border-border/60 bg-background p-4 sm:rounded-4xl sm:p-8 lg:rounded-5xl lg:p-10">
       <div className="mb-8 flex flex-col items-start justify-between gap-6 sm:mb-12 md:flex-row md:items-center">
         <div>
-          <h2 className="mb-2 text-2xl font-light tracking-tighter text-zinc-950 dark:text-zinc-100 sm:text-3xl">
+          <h2 className="mb-2 text-2xl font-light tracking-tighter text-foreground sm:text-3xl">
             История на продажбите
           </h2>
-          <p className="text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+          <p className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
             Списък с всички регистрирани плащания и услуги.
           </p>
         </div>

@@ -113,20 +113,20 @@ export function DocumentNumberBadge({ documentKey }: DocumentNumberBadgeProps) {
 
   return (
     <div
-      className="absolute top-[6mm] right-[8mm] text-[9pt] text-right font-sans leading-tight text-slate-700"
+      className="absolute top-[6mm] right-[8mm] text-[9pt] text-right font-sans leading-tight text-foreground/80"
       data-testid="document-number-badge"
     >
       {record ? (
         <>
           <div className="font-bold tracking-wide">№ {record.number}</div>
-          <div className="text-[8pt] text-slate-500">
+          <div className="text-[8pt] text-muted-foreground">
             {formatIssuedAt(record.issuedAt)}
           </div>
         </>
       ) : error ? (
         <div className="text-[8pt] text-rose-600 print:hidden">{error}</div>
       ) : (
-        <div className="text-[8pt] text-slate-400 print:hidden">
+        <div className="text-[8pt] text-muted-foreground print:hidden">
           Издаване на номер...
         </div>
       )}

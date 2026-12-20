@@ -222,7 +222,7 @@ export function MemberTrainingVolumeTab({ memberId }: Props) {
                     </span>
                     <Badge
                       variant="outline"
-                      className="text-[10px] font-medium text-zinc-600 dark:border-zinc-700 dark:text-zinc-300"
+                      className="text-[10px] font-medium text-muted-foreground dark:border-zinc-700"
                     >
                       {getLocationLabel(s.location)}
                     </Badge>
@@ -257,7 +257,7 @@ export function MemberTrainingVolumeTab({ memberId }: Props) {
                 </div>
                 <div className="flex gap-4">
                   <div className="text-center">
-                    <div className="mb-0.5 text-xs font-bold tracking-wider text-zinc-400 uppercase">
+                    <div className="mb-0.5 text-xs font-bold tracking-wider text-muted-foreground uppercase">
                       Умора
                     </div>
                     <div
@@ -267,7 +267,7 @@ export function MemberTrainingVolumeTab({ memberId }: Props) {
                     </div>
                   </div>
                   <div className="text-center">
-                    <div className="mb-0.5 text-xs font-bold tracking-wider text-zinc-400 uppercase">
+                    <div className="mb-0.5 text-xs font-bold tracking-wider text-muted-foreground uppercase">
                       Старание
                     </div>
                     <div className="text-lg font-black text-emerald-600 dark:text-emerald-400">

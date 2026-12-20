@@ -44,7 +44,7 @@ function getMobileBadgeClass(variant: string) {
     return "bg-emerald-500 text-white shadow-lg shadow-emerald-500/10";
   if (variant === "secondary")
     return "bg-amber-500 text-white shadow-lg shadow-amber-500/10";
-  return "bg-muted text-zinc-400 border-border/60";
+  return "bg-muted text-muted-foreground border-border/60";
 }
 
 export function MemberSalesHistoryMobileCard({
@@ -77,10 +77,10 @@ export function MemberSalesHistoryMobileCard({
     >
       <div className="mb-3 flex items-start justify-between">
         <div className="space-y-1">
-          <p className="text-[8px] font-medium tracking-widest text-zinc-400 uppercase">
+          <p className="text-[8px] font-medium tracking-widest text-muted-foreground uppercase">
             {formatSaleDateMobile(sale)}
           </p>
-          <h3 className="line-clamp-2 text-xs leading-relaxed font-medium text-zinc-950 dark:text-zinc-100">
+          <h3 className="line-clamp-2 text-xs leading-relaxed font-medium text-foreground">
             {itemsList}
           </h3>
           <div className="mt-1 flex flex-col">
@@ -93,7 +93,7 @@ export function MemberSalesHistoryMobileCard({
                 "Външен клиент"}
               {sale.client2Name ? ` & ${sale.client2Name}` : ""}
             </span>
-            <span className="text-[9px] text-zinc-400">
+            <span className="text-[9px] text-muted-foreground">
               {sale.note ||
                 (sale.clientPhone && sale.client2Phone
                   ? `${sale.clientPhone} / ${sale.client2Phone}`
@@ -120,7 +120,7 @@ export function MemberSalesHistoryMobileCard({
               <Button
                 size="icon"
                 variant="ghost"
-                className="size-6 rounded-lg text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
+                className="size-6 rounded-lg text-muted-foreground hover:text-foreground"
                 aria-label="Още опции"
               >
                 <MoreHorizontal className="size-3" />
@@ -165,9 +165,9 @@ export function MemberSalesHistoryMobileCard({
       <div className="flex items-center justify-between border-t border-zinc-100/50 dark:border-zinc-800/60 pt-3">
         <div className="flex flex-wrap items-center gap-1.5">
           <div className="flex size-5 items-center justify-center rounded-full border border-border/60 bg-card">
-            <Receipt className="size-2.5 text-zinc-400" />
+            <Receipt className="size-2.5 text-muted-foreground" />
           </div>
-          <span className="text-[8px] font-medium tracking-widest text-zinc-400 uppercase">
+          <span className="text-[8px] font-medium tracking-widest text-muted-foreground uppercase">
             {getSaleTypeText(sale.type, isSubscription)}
           </span>
           <span className="text-[8px] font-normal text-zinc-400/80">
@@ -178,7 +178,7 @@ export function MemberSalesHistoryMobileCard({
             })}
           </span>
         </div>
-        <span className="text-sm font-medium tracking-tight text-zinc-950 dark:text-zinc-100">
+        <span className="text-sm font-medium tracking-tight text-foreground">
           {formatPrice(sale.totalAmount)}
         </span>
       </div>

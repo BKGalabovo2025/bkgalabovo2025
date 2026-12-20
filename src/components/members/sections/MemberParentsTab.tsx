@@ -411,7 +411,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
   return (
     <div className="space-y-6">
       {/* Top action bar */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-zinc-100 bg-zinc-50/50 p-4 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800 dark:bg-zinc-900/50">
+      <div className="flex flex-col gap-3 rounded-2xl border border-border/70 bg-muted/40 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h3 className="text-sm font-bold uppercase text-foreground">
             Свързани родители за {member.firstName} {member.lastName}
@@ -425,19 +425,19 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/parents/accounts"
-            className="inline-flex items-center rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+            className="inline-flex items-center rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground/80 transition-colors hover:bg-muted"
           >
             Акаунти
           </Link>
           <Link
             href="/parents/activity"
-            className="inline-flex items-center rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+            className="inline-flex items-center rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground/80 transition-colors hover:bg-muted"
           >
             Активност
           </Link>
           <Link
             href="/parents/messages"
-            className="inline-flex items-center rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+            className="inline-flex items-center rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground/80 transition-colors hover:bg-muted"
           >
             Комуникация
           </Link>
@@ -475,12 +475,12 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
 
       {/* Linked parents list */}
       {linkedParents.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-zinc-200 p-8 text-center dark:border-zinc-800">
-          <HeartHandshake size={36} className="mx-auto text-zinc-400" />
+        <div className="rounded-2xl border border-dashed border-border p-8 text-center">
+          <HeartHandshake size={36} className="mx-auto text-muted-foreground" />
           <h4 className="mt-2 text-sm font-bold text-foreground">
             Все още няма регистриран родител за този член
           </h4>
-          <p className="mt-1 text-xs text-zinc-500 max-w-sm mx-auto">
+          <p className="mt-1 text-xs text-muted-foreground max-w-sm mx-auto">
             Родителят може да подаде заявка за регистрация през сайта на клуба
             или можете да го добавите директно с бутона по-горе.
           </p>
@@ -503,10 +503,10 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
             return (
               <div
                 key={parent.id}
-                className="overflow-hidden rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/60"
+                className="overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-xs"
               >
                 {/* Parent Profile Header */}
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-zinc-100 pb-4 dark:border-zinc-800/80">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border/70 pb-4">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <h4 className="text-base font-black text-foreground">
@@ -554,7 +554,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
                       )}
                     </div>
 
-                    <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-500">
+                    <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
                       <span className="flex items-center gap-1">
                         <Phone size={12} />
                         <a
@@ -645,7 +645,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
                     </Button>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 rounded-xl border border-zinc-100 bg-zinc-50/60 p-3 text-xs dark:border-zinc-800/60 dark:bg-zinc-950/40">
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 rounded-xl border border-border/70 bg-zinc-50/60 p-3 text-xs dark:border-zinc-800/60 dark:bg-zinc-950/40">
                     {PERMISSION_FIELDS.map(({ key, label }) => {
                       const isChecked = Boolean(perms[key]);
                       return (
@@ -681,7 +681,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
                           преглед и подпис)
                         </span>
                       </p>
-                      <p className="text-[11px] text-zinc-500">
+                      <p className="text-[11px] text-muted-foreground">
                         Използва актуалния шаблон от админ панела. При подпис
                         автоматично се добавя към досието на {member.firstName}.
                       </p>
@@ -700,7 +700,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
                           [parent.id]: e.target.value as DocumentType,
                         }))
                       }
-                      className="flex-1 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-800 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200"
+                      className="flex-1 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-foreground"
                     >
                       {OFFICIAL_DOC_OPTIONS.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -730,7 +730,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
 
                   {memberDocRequests.length > 0 && (
                     <div className="space-y-1.5 pt-1">
-                      <p className="text-[11px] font-bold text-zinc-500 uppercase">
+                      <p className="text-[11px] font-bold text-muted-foreground uppercase">
                         Статус на изпратените документи за {member.firstName}:
                       </p>
                       <div className="grid gap-1.5">
@@ -740,13 +740,13 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
                           return (
                             <div
                               key={docReq.id}
-                              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-200/80 bg-zinc-50/70 px-3 py-2 text-xs dark:border-zinc-800 dark:bg-zinc-950/50"
+                              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/80 bg-muted/40 px-3 py-2 text-xs dark:bg-zinc-950/50"
                             >
                               <div className="flex items-center gap-2 min-w-0">
                                 <span className="font-bold text-foreground truncate">
                                   📄 {docReq.documentTitle}
                                 </span>
-                                <span className="text-[10px] text-zinc-400">
+                                <span className="text-[10px] text-muted-foreground">
                                   (изпратен:{" "}
                                   {new Date(
                                     docReq.createdAt
@@ -822,21 +822,21 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
                         🟢 На линия в момента
                       </span>
                     ) : (
-                      <span className="text-zinc-400 flex items-center gap-1.5">
+                      <span className="text-muted-foreground flex items-center gap-1.5">
                         <span className="size-2 rounded-full bg-zinc-300 dark:bg-zinc-600" />
                         Офлайн
                       </span>
                     )}
 
                     {parent.lastAction && (
-                      <span className="text-[11px] text-zinc-500">
+                      <span className="text-[11px] text-muted-foreground">
                         • {parent.lastAction}
                       </span>
                     )}
                   </div>
 
-                  <div className="text-[11px] text-zinc-400 flex items-center gap-1">
-                    <Clock size={12} className="text-zinc-400" />
+                  <div className="text-[11px] text-muted-foreground flex items-center gap-1">
+                    <Clock size={12} className="text-muted-foreground" />
                     {parent.lastLoginAt ? (
                       <span>
                         Последен вход:{" "}
@@ -871,7 +871,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
               <DialogTitle className="text-lg font-black uppercase text-foreground">
                 Добавяне на родител за {member.firstName}
               </DialogTitle>
-              <DialogDescription className="text-xs text-zinc-500">
+              <DialogDescription className="text-xs text-muted-foreground">
                 Въведете данни за родителя. Системата ще създаде профил и ще му
                 изпрати имейл с данни за достъп.
               </DialogDescription>
@@ -930,7 +930,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
                     onChange={(e) =>
                       setParentRole(e.target.value as ParentRole)
                     }
-                    className="mt-1 w-full rounded-xl border border-zinc-300 bg-white p-2 text-xs text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white"
+                    className="mt-1 w-full rounded-xl border border-border bg-card p-2 text-xs text-foreground"
                   >
                     <option value="mother">Майка</option>
                     <option value="father">Баща</option>
@@ -997,7 +997,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
               <DialogTitle className="text-center text-lg font-black uppercase text-foreground pt-2">
                 {credentialsModal.title || "Данни за вход в Родителския портал"}
               </DialogTitle>
-              <DialogDescription className="text-center text-xs text-zinc-500">
+              <DialogDescription className="text-center text-xs text-muted-foreground">
                 За състезателя{" "}
                 <span className="font-bold text-foreground">
                   {credentialsModal.childName}
@@ -1044,25 +1044,27 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
               <div className="rounded-2xl border border-blue-100 bg-blue-50/50 p-4 dark:border-blue-900/40 dark:bg-blue-950/20 space-y-3">
                 <div className="text-xs space-y-1.5 text-foreground/80">
                   <div className="flex justify-between">
-                    <span className="text-zinc-500">Родител:</span>
+                    <span className="text-muted-foreground">Родител:</span>
                     <span className="font-bold">
                       {credentialsModal.parentName}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-zinc-500">Потребител (вход с):</span>
+                    <span className="text-muted-foreground">
+                      Потребител (вход с):
+                    </span>
                     <span className="font-mono font-semibold">
                       {credentialsModal.parentPhone}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-zinc-500">Имейл:</span>
+                    <span className="text-muted-foreground">Имейл:</span>
                     <span className="font-medium">
                       {credentialsModal.parentEmail}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-zinc-500">Линк за вход:</span>
+                    <span className="text-muted-foreground">Линк за вход:</span>
                     <span className="font-medium text-blue-600 dark:text-blue-400">
                       bkgalabovo2025.vercel.app/club/parents/login
                     </span>
@@ -1073,7 +1075,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
                   <div className="text-[11px] font-bold uppercase tracking-wider text-blue-900 dark:text-blue-300 mb-1.5">
                     Временна парола:
                   </div>
-                  <div className="flex items-center justify-between rounded-xl bg-white p-3 border border-blue-200 dark:bg-zinc-900 dark:border-zinc-800 shadow-xs">
+                  <div className="flex items-center justify-between rounded-xl bg-card p-3 border border-blue-200 dark:border-zinc-800 shadow-xs">
                     <span className="font-mono text-lg font-black tracking-widest text-blue-700 dark:text-blue-400 select-all">
                       {credentialsModal.tempPassword}
                     </span>
@@ -1141,7 +1143,7 @@ export function MemberParentsTab({ member, onUpdate }: MemberParentsTabProps) {
                       }));
                     }, 2500);
                   }}
-                  className="w-full rounded-xl border-zinc-200 text-xs font-bold py-2.5 hover:bg-zinc-100 dark:border-zinc-800 dark:hover:bg-zinc-800"
+                  className="w-full rounded-xl border-border text-xs font-bold py-2.5 hover:bg-muted"
                 >
                   {credentialsModal.copiedMessage ? (
                     <>

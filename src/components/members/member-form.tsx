@@ -324,7 +324,7 @@ export const MemberForm = ({
         className="flex h-full flex-col"
       >
         {/* STEP PROGRESS BAR */}
-        <div className="mb-8 h-1.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-900">
+        <div className="mb-8 h-1.5 w-full overflow-hidden rounded-full bg-muted">
           <div
             className="h-full bg-zinc-950 transition-all duration-300 dark:bg-zinc-50"
             // eslint-disable-next-line react/forbid-dom-props
@@ -343,7 +343,7 @@ export const MemberForm = ({
         </div>
 
         {/* НАВИГАЦИОННИ БУТОНИ */}
-        <div className="mt-6 flex items-center justify-between border-t border-zinc-100 pt-6 dark:border-zinc-900">
+        <div className="mt-6 flex items-center justify-between border-t border-border/70 pt-6 dark:border-zinc-900">
           <div>
             {step > 1 ? (
               <Button
@@ -351,7 +351,7 @@ export const MemberForm = ({
                 variant="outline"
                 onClick={handlePrevStep}
                 disabled={isSubmitting}
-                className="flex h-11 items-center gap-2 rounded-xl border-border px-6 text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase hover:bg-zinc-50 dark:hover:bg-zinc-900 sm:h-12 sm:text-[11px]"
+                className="flex h-11 items-center gap-2 rounded-xl border-border px-6 text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase hover:bg-muted/60 sm:h-12 sm:text-[11px]"
               >
                 <ArrowLeft className="size-4" strokeWidth={1.5} /> Назад
               </Button>
@@ -361,7 +361,7 @@ export const MemberForm = ({
                 variant="outline"
                 onClick={onClose}
                 disabled={isSubmitting}
-                className="flex h-11 items-center gap-2 rounded-xl border-border px-6 text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase hover:bg-zinc-50 dark:hover:bg-zinc-900 sm:h-12 sm:text-[11px]"
+                className="flex h-11 items-center gap-2 rounded-xl border-border px-6 text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase hover:bg-muted/60 sm:h-12 sm:text-[11px]"
               >
                 <X className="size-4" strokeWidth={1.5} /> Отказ
               </Button>

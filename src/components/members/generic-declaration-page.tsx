@@ -164,7 +164,7 @@ export const GenericDeclarationPage = ({
               variant="outline"
               onClick={() => setSignatureOpen(true)}
               disabled={isSaving}
-              className="h-9 rounded-xl border-zinc-200 text-[10px] font-medium tracking-widest text-zinc-700 uppercase transition-all hover:border-zinc-950 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800"
+              className="h-9 rounded-xl border-border text-[10px] font-medium tracking-widest text-foreground/80 uppercase transition-all hover:border-zinc-950 hover:bg-muted/60 dark:bg-zinc-900 dark:hover:border-zinc-700"
             >
               {isSaving ? (
                 <Loader2 className="mr-2 size-4 animate-spin" />

@@ -15,7 +15,7 @@ export function MemberAiWorkoutNewView() {
       <div>
         <Link
           href={`/members/${memberId}/ai-workouts`}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200/80 bg-white px-3.5 py-2 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-card px-3.5 py-2 text-xs font-medium text-foreground/80 transition-colors hover:border-zinc-300 hover:bg-muted/60 hover:text-foreground dark:hover:border-zinc-700"
         >
           ← Обратно към AI Програми
         </Link>
