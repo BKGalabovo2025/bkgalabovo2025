@@ -147,7 +147,7 @@ export function RecoveryClientsList({
     <div className="space-y-4 sm:space-y-5">
       {/* Stats */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-        <BentoCard className="flex items-center gap-3.5 rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-none sm:p-4.5 dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="flex items-center gap-3.5 rounded-2xl border border-border/80 bg-card p-4 shadow-none sm:p-4.5">
           <div className="shrink-0 rounded-xl bg-indigo-500/10 p-3 text-indigo-600 dark:text-indigo-400">
             <Activity className="size-5" strokeWidth={1.5} />
           </div>
@@ -160,8 +160,8 @@ export function RecoveryClientsList({
             </p>
           </div>
         </BentoCard>
-        <BentoCard className="flex items-center gap-3.5 rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-none sm:col-span-2 sm:p-4.5 dark:border-zinc-800 dark:bg-zinc-950">
-          <div className="shrink-0 rounded-xl bg-zinc-100 p-3 text-zinc-500 dark:bg-zinc-800">
+        <BentoCard className="flex items-center gap-3.5 rounded-2xl border border-border/80 bg-card p-4 shadow-none sm:col-span-2 sm:p-4.5">
+          <div className="shrink-0 rounded-xl bg-muted p-3 text-muted-foreground">
             <FileText className="size-5" strokeWidth={1.5} />
           </div>
           <div className="space-y-0.5">
@@ -178,8 +178,8 @@ export function RecoveryClientsList({
       </div>
 
       {/* Cards List */}
-      <div className="rounded-2xl border border-zinc-200/80 bg-white shadow-none dark:border-zinc-800 dark:bg-zinc-950">
-        <div className="flex flex-col gap-3 border-b border-zinc-100 p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-4 dark:border-zinc-900">
+      <div className="rounded-2xl border border-border/80 bg-card shadow-none">
+        <div className="flex flex-col gap-3 border-b border-border/70 p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-4 dark:border-zinc-900">
           <div className="flex items-center gap-2.5">
             <Activity className="size-4 text-indigo-500" strokeWidth={1.5} />
             <h2 className="text-sm font-semibold text-foreground">
@@ -189,7 +189,7 @@ export function RecoveryClientsList({
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative w-full sm:w-56">
               <Search
-                className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-zinc-400"
+                className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground"
                 strokeWidth={1.5}
               />
               <Input
@@ -199,7 +199,7 @@ export function RecoveryClientsList({
                   setSearchTerm(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="h-8.5 rounded-xl border-zinc-200/80 bg-zinc-50/60 pl-8.5 pr-7 text-xs shadow-none dark:border-zinc-800 dark:bg-zinc-900/60"
+                className="h-8.5 rounded-xl border-border/80 bg-zinc-50/60 pl-8.5 pr-7 text-xs shadow-none"
               />
               {searchTerm && (
                 <button
@@ -209,7 +209,7 @@ export function RecoveryClientsList({
                     setCurrentPage(1);
                   }}
                   aria-label="Изчисти търсенето"
-                  className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-0.5 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
+                  className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-0.5 text-muted-foreground hover:text-zinc-600 dark:hover:text-zinc-200"
                 >
                   <X className="size-3" />
                 </button>
@@ -225,7 +225,7 @@ export function RecoveryClientsList({
             >
               <SelectTrigger
                 aria-label="Филтър по статус"
-                className="h-8.5 w-[130px] rounded-xl border-zinc-200/80 bg-zinc-50/60 text-xs shadow-none dark:border-zinc-800 dark:bg-zinc-900/60"
+                className="h-8.5 w-[130px] rounded-xl border-border/80 bg-zinc-50/60 text-xs shadow-none"
               >
                 <SelectValue placeholder="Статус" />
               </SelectTrigger>
@@ -261,7 +261,7 @@ export function RecoveryClientsList({
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 gap-3 rounded-b-2xl bg-zinc-50/50 p-3 sm:grid-cols-2 sm:p-4 lg:grid-cols-3 dark:bg-zinc-950/50">
+            <div className="grid grid-cols-1 gap-3 rounded-b-2xl bg-muted/40 p-3 sm:grid-cols-2 sm:p-4 lg:grid-cols-3 dark:bg-zinc-950/50">
               {paginatedClients.map((client) => (
                 <div
                   key={client.id}
@@ -269,7 +269,7 @@ export function RecoveryClientsList({
                   tabIndex={0}
                   onKeyDown={handleKeyboardClick}
                   onClick={() => router.push(`/members/${client.id}`)}
-                  className="group cursor-pointer rounded-3xl border border-zinc-100 bg-white p-5 transition-all duration-300 hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-500/5 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-indigo-800"
+                  className="group cursor-pointer rounded-3xl border border-border/70 bg-card p-5 transition-all duration-300 hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-500/5 dark:hover:border-indigo-800"
                 >
                   <div className="mb-4 flex items-start justify-between">
                     <div className="flex items-center gap-3">
@@ -326,7 +326,7 @@ export function RecoveryClientsList({
 
             {totalPages > 1 && (
               <div className="flex flex-col items-center justify-between gap-2.5 border-t border-zinc-100/80 bg-zinc-50/40 p-3 sm:flex-row sm:p-4 dark:border-zinc-900 dark:bg-zinc-900/40">
-                <p className="text-[10px] font-medium tracking-wider text-zinc-500 uppercase sm:text-[11px] dark:text-zinc-400">
+                <p className="text-[10px] font-medium tracking-wider text-muted-foreground uppercase sm:text-[11px]">
                   Показани{" "}
                   <span className="font-semibold text-foreground tabular-nums">
                     {(currentPage - 1) * ITEMS_PER_PAGE + 1}
@@ -351,11 +351,11 @@ export function RecoveryClientsList({
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={currentPage === 1}
                     aria-label="Предишна страница"
-                    className="size-8 rounded-lg border-zinc-200 bg-white p-0 shadow-none hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-800 dark:hover:bg-zinc-700"
+                    className="size-8 rounded-lg border-border bg-white p-0 shadow-none hover:bg-muted/60 dark:bg-zinc-800 dark:hover:bg-zinc-700"
                   >
                     <ChevronLeft className="size-3.5" />
                   </Button>
-                  <div className="min-w-14 rounded-lg border border-zinc-200/80 bg-white px-2.5 py-1 text-center text-[10px] font-bold tracking-wider uppercase dark:border-zinc-800 dark:bg-zinc-800">
+                  <div className="min-w-14 rounded-lg border border-border/80 bg-white px-2.5 py-1 text-center text-[10px] font-bold tracking-wider uppercase dark:bg-zinc-800">
                     {currentPage} / {totalPages}
                   </div>
                   <Button
@@ -366,7 +366,7 @@ export function RecoveryClientsList({
                     }
                     disabled={currentPage === totalPages}
                     aria-label="Следваща страница"
-                    className="size-8 rounded-lg border-zinc-200 bg-white p-0 shadow-none hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-800 dark:hover:bg-zinc-700"
+                    className="size-8 rounded-lg border-border bg-white p-0 shadow-none hover:bg-muted/60 dark:bg-zinc-800 dark:hover:bg-zinc-700"
                   >
                     <ChevronRight className="size-3.5" />
                   </Button>

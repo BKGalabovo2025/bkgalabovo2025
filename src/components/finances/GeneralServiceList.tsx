@@ -194,10 +194,7 @@ export function GeneralServiceList() {
     return (
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {[1, 2, 3].map((i) => (
-          <div
-            key={i}
-            className="h-48 animate-pulse rounded-2xl bg-zinc-100 dark:bg-zinc-900/50"
-          />
+          <div key={i} className="h-48 animate-pulse rounded-2xl bg-muted" />
         ))}
       </div>
     );
@@ -207,14 +204,14 @@ export function GeneralServiceList() {
     <div className="space-y-6">
       <div className="group relative max-w-md">
         <Search
-          className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-zinc-400"
+          className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
           strokeWidth={1.5}
         />
         <Input
           placeholder="Търсене на клубна услуга или наем..."
           value={searchTerm}
           onChange={(e) => handleSearchChange(e.target.value)}
-          className="h-9 rounded-xl border border-zinc-200 bg-white pl-9 text-xs shadow-none dark:border-zinc-800 dark:bg-zinc-900"
+          className="h-9 rounded-xl border border-border bg-card pl-9 text-xs shadow-none"
         />
       </div>
 
@@ -238,12 +235,12 @@ export function GeneralServiceList() {
             );
           })
         ) : (
-          <div className="col-span-full rounded-2xl border-2 border-dashed border-zinc-200/80 bg-zinc-50/30 py-10 sm:py-14 text-center dark:border-zinc-800 dark:bg-zinc-900/10">
+          <div className="col-span-full rounded-2xl border-2 border-dashed border-border/80 bg-zinc-50/30 py-10 sm:py-14 text-center dark:bg-zinc-900/10">
             <Wrench
               className="mx-auto mb-2 size-8 text-zinc-300 dark:text-zinc-700"
               strokeWidth={1.5}
             />
-            <p className="text-xs sm:text-sm font-light text-zinc-400">
+            <p className="text-xs sm:text-sm font-light text-muted-foreground">
               Няма намерени клубни услуги
             </p>
             {searchTerm && (
@@ -263,12 +260,12 @@ export function GeneralServiceList() {
         open={!!serviceToDelete}
         onOpenChange={(open) => !open && setServiceToDelete(null)}
       >
-        <AlertDialogContent className="max-h-[90dvh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-md rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950">
+        <AlertDialogContent className="max-h-[90dvh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-md rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-2xl">
           <AlertDialogHeader>
             <AlertDialogTitle className="text-base sm:text-lg font-bold text-foreground">
               Изтриване на услуга
             </AlertDialogTitle>
-            <AlertDialogDescription className="mt-1 text-xs sm:text-sm leading-relaxed text-zinc-500">
+            <AlertDialogDescription className="mt-1 text-xs sm:text-sm leading-relaxed text-muted-foreground">
               Сигурни ли сте, че искате да изтриете &quot;
               {serviceToDelete?.name}&quot;? Това действие не може да бъде
               отменено.
@@ -277,7 +274,7 @@ export function GeneralServiceList() {
           <AlertDialogFooter className="mt-4 gap-2">
             <AlertDialogCancel
               disabled={isDeleting}
-              className="rounded-xl border-zinc-200 text-xs dark:border-zinc-800"
+              className="rounded-xl border-border text-xs"
             >
               Отказ
             </AlertDialogCancel>
@@ -378,15 +375,15 @@ function ClubServiceCard({
     <BentoCard
       id={`item-${service.id}`}
       className={cn(
-        "group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-white p-0 shadow-xs transition-all duration-300 hover:shadow-md dark:bg-zinc-950",
+        "group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-card p-0 shadow-xs transition-all duration-300 hover:shadow-md",
         isSelected
           ? "border-blue-500 ring-2 ring-blue-500/60 shadow-lg bg-blue-50/15 dark:border-blue-400 dark:ring-blue-400/60 dark:bg-blue-950/20"
-          : "border-zinc-200/80 hover:border-zinc-300 dark:border-zinc-800 dark:hover:border-zinc-700"
+          : "border-border/80 hover:border-zinc-300 dark:hover:border-zinc-700"
       )}
     >
       {/* Top Header / Media */}
       {service.imageUrl ? (
-        <div className="relative h-28 sm:h-32 w-full overflow-hidden border-b border-zinc-100 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="relative h-28 sm:h-32 w-full overflow-hidden border-b border-border/70 bg-muted/50">
           <Image
             src={service.imageUrl}
             alt={service.name}
@@ -402,7 +399,7 @@ function ClubServiceCard({
 
           {/* Pricing unit badge in bottom-left */}
           <div className="absolute bottom-2 left-2 z-10 flex items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 rounded-md border border-zinc-200/80 bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-zinc-700 shadow-2xs backdrop-blur-md dark:border-zinc-700 dark:bg-zinc-900/90 dark:text-zinc-200">
+            <span className="inline-flex items-center gap-1 rounded-md border border-border/80 bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-foreground/80 shadow-2xs backdrop-blur-md dark:bg-zinc-900/90">
               <Wrench className="size-3 text-blue-600 dark:text-blue-400" />
               <span>{getPricingUnitLabel(service.pricingUnit)}</span>
             </span>
@@ -418,7 +415,7 @@ function ClubServiceCard({
             <button
               type="button"
               onClick={onCopyLink}
-              className="inline-flex size-7 items-center justify-center rounded-lg border border-zinc-200/80 bg-white/90 text-zinc-600 shadow-2xs backdrop-blur-md transition-all hover:bg-white hover:text-blue-600 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-300 cursor-pointer"
+              className="inline-flex size-7 items-center justify-center rounded-lg border border-border/80 bg-white/90 text-muted-foreground shadow-2xs backdrop-blur-md transition-all hover:bg-white hover:text-blue-600 dark:bg-zinc-900/90 cursor-pointer"
               title={`Копирай директен линк към ${service.name}`}
               aria-label={`Копирай директен линк към ${service.name}`}
             >
@@ -438,7 +435,7 @@ function ClubServiceCard({
                   variant="ghost"
                   size="icon"
                   aria-label="Опции за клубната услуга"
-                  className="size-7 rounded-lg border border-zinc-200/80 bg-white/90 text-zinc-600 shadow-2xs backdrop-blur-md hover:bg-white dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-300 cursor-pointer"
+                  className="size-7 rounded-lg border border-border/80 bg-white/90 text-muted-foreground shadow-2xs backdrop-blur-md hover:bg-white dark:bg-zinc-900/90 cursor-pointer"
                 >
                   <MoreHorizontal className="size-3.5" />
                 </Button>
@@ -451,14 +448,16 @@ function ClubServiceCard({
                   onClick={onCopyLink}
                   className="gap-2 rounded-lg py-1.5 text-xs cursor-pointer"
                 >
-                  <Link2 className="size-3.5 text-zinc-400" /> Копирай линк
+                  <Link2 className="size-3.5 text-muted-foreground" /> Копирай
+                  линк
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link
                     href={`/catalogs/club-services/${service.id}/edit`}
                     className="flex w-full items-center gap-2 rounded-lg py-1.5 text-xs cursor-pointer"
                   >
-                    <Edit className="size-3.5 text-zinc-400" /> Редактиране
+                    <Edit className="size-3.5 text-muted-foreground" />{" "}
+                    Редактиране
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem
@@ -473,7 +472,7 @@ function ClubServiceCard({
         </div>
       ) : (
         /* Compact Header when NO Image (High density, 38px) */
-        <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50/70 px-3.5 py-2.5 dark:border-zinc-800/80 dark:bg-zinc-900/50">
+        <div className="flex items-center justify-between border-b border-border/70 bg-muted/40 px-3.5 py-2.5">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="inline-flex items-center gap-1.5 rounded-md border border-blue-200/80 bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-blue-700 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-300">
               <Wrench className="size-3 text-blue-600 dark:text-blue-400 shrink-0" />
@@ -491,7 +490,7 @@ function ClubServiceCard({
             <button
               type="button"
               onClick={onCopyLink}
-              className="inline-flex size-7 items-center justify-center rounded-lg border border-zinc-200/80 bg-white text-zinc-600 shadow-2xs transition-all hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-blue-700 dark:hover:text-blue-300 cursor-pointer"
+              className="inline-flex size-7 items-center justify-center rounded-lg border border-border/80 bg-card text-muted-foreground shadow-2xs transition-all hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-300 cursor-pointer"
               title={`Копирай директен линк към ${service.name}`}
               aria-label={`Копирай директен линк към ${service.name}`}
             >
@@ -511,7 +510,7 @@ function ClubServiceCard({
                   variant="ghost"
                   size="icon"
                   aria-label="Опции за клубната услуга"
-                  className="size-7 rounded-lg border border-zinc-200/80 bg-white text-zinc-600 shadow-2xs hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 cursor-pointer"
+                  className="size-7 rounded-lg border border-border/80 bg-card text-muted-foreground shadow-2xs hover:bg-muted cursor-pointer"
                 >
                   <MoreHorizontal className="size-3.5" />
                 </Button>
@@ -524,14 +523,16 @@ function ClubServiceCard({
                   onClick={onCopyLink}
                   className="gap-2 rounded-lg py-1.5 text-xs cursor-pointer"
                 >
-                  <Link2 className="size-3.5 text-zinc-400" /> Копирай линк
+                  <Link2 className="size-3.5 text-muted-foreground" /> Копирай
+                  линк
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link
                     href={`/catalogs/club-services/${service.id}/edit`}
                     className="flex w-full items-center gap-2 rounded-lg py-1.5 text-xs cursor-pointer"
                   >
-                    <Edit className="size-3.5 text-zinc-400" /> Редактиране
+                    <Edit className="size-3.5 text-muted-foreground" />{" "}
+                    Редактиране
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem
@@ -551,14 +552,14 @@ function ClubServiceCard({
         <div className="space-y-2.5">
           {/* Title - Fully readable, no clipping */}
           <div>
-            <h4 className="text-sm font-bold text-zinc-900 transition-colors group-hover:text-blue-600 sm:text-base leading-snug dark:text-zinc-100 dark:group-hover:text-blue-400">
+            <h4 className="text-sm font-bold text-foreground transition-colors group-hover:text-blue-600 sm:text-base leading-snug dark:group-hover:text-blue-400">
               {service.name}
             </h4>
 
             {/* Performer info pill */}
             <div className="mt-1 flex flex-wrap items-center gap-1.5">
               <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground">
-                <User size={12} className="text-zinc-400" />
+                <User size={12} className="text-muted-foreground" />
                 <span>Изпълнител: {service.performerName || "Клубът"}</span>
               </span>
               {service.performerType === "external" ? (
@@ -609,10 +610,10 @@ function ClubServiceCard({
         </div>
 
         {/* Bottom Area: Price and Actions */}
-        <div className="mt-3.5 border-t border-zinc-100 pt-3 dark:border-zinc-800/80">
+        <div className="mt-3.5 border-t border-border/70 pt-3">
           <div className="mb-3 flex items-baseline justify-between">
             <div>
-              <span className="text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl dark:text-white">
+              <span className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                 {formatPrice(service.price)}
               </span>
               <span className="ml-1 text-[11px] font-medium text-muted-foreground">
@@ -658,7 +659,7 @@ function ClubServiceCard({
               variant="outline"
               size="sm"
               asChild
-              className="h-8.5 rounded-xl border-zinc-200 text-[11px] font-medium tracking-wide text-zinc-700 shadow-none transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900 flex items-center justify-center gap-1.5 cursor-pointer"
+              className="h-8.5 rounded-xl border-border text-[11px] font-medium tracking-wide text-foreground/80 shadow-none transition-colors hover:bg-muted flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Link href={`/catalogs/club-services/${service.id}/edit`}>
                 <Edit size={13} />

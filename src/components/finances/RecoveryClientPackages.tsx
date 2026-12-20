@@ -44,10 +44,7 @@ export function RecoveryClientPackages() {
     return (
       <div className="space-y-4 p-8">
         {[1, 2, 3].map((i) => (
-          <div
-            key={i}
-            className="h-16 animate-pulse rounded-xl bg-zinc-100 dark:bg-zinc-900"
-          />
+          <div key={i} className="h-16 animate-pulse rounded-xl bg-muted" />
         ))}
       </div>
     );
@@ -79,13 +76,13 @@ export function RecoveryClientPackages() {
 
   return (
     <div className="flex h-full flex-col bg-background">
-      <div className="flex items-center justify-between border-b border-zinc-100 p-6 md:p-8 dark:border-zinc-900">
+      <div className="flex items-center justify-between border-b border-border/70 p-6 md:p-8 dark:border-zinc-900">
         <div>
           <h2 className="flex items-center gap-2 text-xl font-light text-foreground">
             <PackageSearch className="size-5 text-indigo-500" />
             Закупени Пакети
           </h2>
-          <p className="mt-1 text-xs font-light text-zinc-500">
+          <p className="mt-1 text-xs font-light text-muted-foreground">
             Проследяване на пакетите и оставащите сесии на клиентите.
           </p>
         </div>
@@ -105,18 +102,18 @@ export function RecoveryClientPackages() {
       <div className="custom-scrollbar hidden flex-1 overflow-auto md:block">
         {clientPackages.length > 0 && (
           <Table>
-            <TableHeader className="sticky top-0 bg-zinc-50/50 backdrop-blur-sm dark:bg-zinc-900/50">
-              <TableRow className="border-b border-zinc-100 hover:bg-transparent dark:border-zinc-800">
-                <TableHead className="py-5 text-[10px] font-semibold tracking-widest text-zinc-400 uppercase">
+            <TableHeader className="sticky top-0 bg-muted/40 backdrop-blur-sm">
+              <TableRow className="border-b border-border/70 hover:bg-transparent">
+                <TableHead className="py-5 text-[10px] font-semibold tracking-widest text-muted-foreground uppercase">
                   Клиент
                 </TableHead>
-                <TableHead className="py-5 text-[10px] font-semibold tracking-widest text-zinc-400 uppercase">
+                <TableHead className="py-5 text-[10px] font-semibold tracking-widest text-muted-foreground uppercase">
                   Пакет
                 </TableHead>
-                <TableHead className="py-5 text-center text-[10px] font-semibold tracking-widest text-zinc-400 uppercase">
+                <TableHead className="py-5 text-center text-[10px] font-semibold tracking-widest text-muted-foreground uppercase">
                   Оставащи
                 </TableHead>
-                <TableHead className="py-5 text-right text-[10px] font-semibold tracking-widest text-zinc-400 uppercase">
+                <TableHead className="py-5 text-right text-[10px] font-semibold tracking-widest text-muted-foreground uppercase">
                   Статус
                 </TableHead>
                 <TableHead className="w-12"></TableHead>
@@ -126,7 +123,7 @@ export function RecoveryClientPackages() {
               {clientPackages.map((pkg) => (
                 <TableRow
                   key={pkg.id}
-                  className="border-b border-zinc-50 transition-colors hover:bg-zinc-50 dark:border-zinc-900 dark:hover:bg-zinc-900/50"
+                  className="border-b border-zinc-50 transition-colors hover:bg-muted/60 dark:border-zinc-900 dark:hover:bg-zinc-900/50"
                 >
                   <TableCell className="py-4">
                     <div className="flex flex-col">
@@ -135,7 +132,7 @@ export function RecoveryClientPackages() {
                         {pkg.client2Name ? ` & ${pkg.client2Name}` : ""}
                       </span>
                       {pkg.clientPhone && (
-                        <span className="text-xs text-zinc-400">
+                        <span className="text-xs text-muted-foreground">
                           {pkg.clientPhone}
                         </span>
                       )}
@@ -147,7 +144,7 @@ export function RecoveryClientPackages() {
                         {pkg.packageName || "Пакет"}
                       </span>
                       {pkg.purchaseDate && (
-                        <span className="mt-1 text-xs text-zinc-400">
+                        <span className="mt-1 text-xs text-muted-foreground">
                           Закупен:{" "}
                           {format(new Date(pkg.purchaseDate), "dd MMM yyyy", {
                             locale: bg,
@@ -161,7 +158,7 @@ export function RecoveryClientPackages() {
                       <span className="text-lg font-semibold text-foreground">
                         {pkg.sessionsRemaining}
                       </span>
-                      <span className="mt-1 text-xs font-light text-zinc-400">
+                      <span className="mt-1 text-xs font-light text-muted-foreground">
                         / {pkg.sessionsTotal}
                       </span>
                     </div>
@@ -191,7 +188,7 @@ export function RecoveryClientPackages() {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="size-8 text-zinc-400 hover:text-foreground"
+                          className="size-8 text-muted-foreground hover:text-foreground"
                           disabled={isProcessing === pkg.id}
                         >
                           {isProcessing === pkg.id ? (
@@ -233,7 +230,7 @@ export function RecoveryClientPackages() {
                     {pkg.client2Name ? ` & ${pkg.client2Name}` : ""}
                   </span>
                   {pkg.clientPhone && (
-                    <span className="text-xs text-zinc-400">
+                    <span className="text-xs text-muted-foreground">
                       {pkg.clientPhone}
                     </span>
                   )}
@@ -256,13 +253,13 @@ export function RecoveryClientPackages() {
                   </Badge>
                 )}
               </div>
-              <div className="flex items-center justify-between rounded-xl bg-zinc-50 p-3 dark:bg-zinc-900/50">
+              <div className="flex items-center justify-between rounded-xl bg-muted/50 p-3">
                 <div className="flex flex-col">
                   <span className="text-sm font-medium text-muted-foreground">
                     {pkg.packageName || "Пакет"}
                   </span>
                   {pkg.purchaseDate && (
-                    <span className="mt-1 text-xs text-zinc-400">
+                    <span className="mt-1 text-xs text-muted-foreground">
                       Закупен:{" "}
                       {format(new Date(pkg.purchaseDate), "dd MMM yyyy", {
                         locale: bg,
@@ -271,14 +268,14 @@ export function RecoveryClientPackages() {
                   )}
                 </div>
                 <div className="flex flex-col items-end">
-                  <span className="text-[10px] font-medium tracking-widest text-zinc-400 uppercase">
+                  <span className="text-[10px] font-medium tracking-widest text-muted-foreground uppercase">
                     Оставащи
                   </span>
                   <div className="flex items-center gap-1">
                     <span className="text-lg font-bold text-foreground">
                       {pkg.sessionsRemaining}
                     </span>
-                    <span className="text-xs text-zinc-400">
+                    <span className="text-xs text-muted-foreground">
                       / {pkg.sessionsTotal}
                     </span>
                   </div>
@@ -290,7 +287,7 @@ export function RecoveryClientPackages() {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="size-8 text-zinc-400 hover:text-foreground"
+                      className="size-8 text-muted-foreground hover:text-foreground"
                       disabled={isProcessing === pkg.id}
                     >
                       {isProcessing === pkg.id ? (
@@ -319,7 +316,7 @@ export function RecoveryClientPackages() {
               className="mb-4 size-10 text-zinc-200 dark:text-zinc-800"
               strokeWidth={1}
             />
-            <p className="text-sm font-light text-zinc-500">
+            <p className="text-sm font-light text-muted-foreground">
               Няма намерени пакети.
             </p>
           </div>

@@ -101,12 +101,12 @@ export function ServiceForm({
       <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-3">
         {/* Left Column: Basic Info */}
         <div className="space-y-4 sm:space-y-5 lg:col-span-2">
-          <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-4.5 sm:p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+          <BentoCard className="rounded-2xl border border-border/80 bg-card p-4.5 sm:p-5 shadow-none">
             <div className="mb-4 flex items-center gap-2.5">
               <div className="rounded-xl bg-blue-50 p-2 text-blue-600 dark:bg-blue-950/40">
                 <Info className="size-4.5" strokeWidth={1.5} />
               </div>
-              <h3 className="text-lg font-light tracking-tight text-zinc-900 sm:text-xl dark:text-white">
+              <h3 className="text-lg font-light tracking-tight text-foreground sm:text-xl">
                 Основна информация
               </h3>
             </div>
@@ -115,7 +115,7 @@ export function ServiceForm({
               <div className="space-y-1.5">
                 <Label
                   htmlFor="name"
-                  className="ml-1 text-xs font-medium text-zinc-500"
+                  className="ml-1 text-xs font-medium text-muted-foreground"
                 >
                   Име на услугата
                 </Label>
@@ -124,7 +124,7 @@ export function ServiceForm({
                   name="name"
                   defaultValue={initialData?.name}
                   placeholder="напр. Месечен абонамент - Дете"
-                  className="h-11 rounded-xl border-zinc-200/80 bg-zinc-50/50 text-sm transition-all focus:bg-white dark:border-zinc-800 dark:bg-zinc-900/50"
+                  className="h-11 rounded-xl border-border/80 bg-muted/40 text-sm transition-all focus:bg-white"
                   required
                 />
                 {errors?.name && (
@@ -135,7 +135,7 @@ export function ServiceForm({
               <div className="space-y-2">
                 <Label
                   htmlFor="description"
-                  className="ml-1 font-medium text-zinc-500"
+                  className="ml-1 font-medium text-muted-foreground"
                 >
                   Описание
                 </Label>
@@ -145,7 +145,7 @@ export function ServiceForm({
                   defaultValue={initialData?.description}
                   placeholder="Опишете какво включва услугата..."
                   rows={6}
-                  className="resize-none rounded-2xl border-zinc-100 bg-zinc-50 p-4 transition-all focus:bg-white dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:bg-zinc-900"
+                  className="resize-none rounded-2xl border-border/70 bg-muted/50 p-4 transition-all focus:bg-white dark:text-zinc-100 dark:focus:bg-zinc-900"
                   required
                 />
                 {errors?.description && (
@@ -159,7 +159,7 @@ export function ServiceForm({
                 <div className="space-y-2">
                   <Label
                     htmlFor="price"
-                    className="ml-1 font-medium text-zinc-500"
+                    className="ml-1 font-medium text-muted-foreground"
                   >
                     Цена (EUR)
                   </Label>
@@ -171,10 +171,10 @@ export function ServiceForm({
                       step="0.01"
                       defaultValue={initialData?.price}
                       placeholder="0.00"
-                      className="h-14 rounded-2xl border-zinc-100 bg-zinc-50 pl-12 text-lg font-medium transition-all focus:bg-white dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:bg-zinc-900"
+                      className="h-14 rounded-2xl border-border/70 bg-muted/50 pl-12 text-lg font-medium transition-all focus:bg-white dark:text-zinc-100 dark:focus:bg-zinc-900"
                       required
                     />
-                    <span className="absolute top-1/2 left-5 -translate-y-1/2 font-medium text-zinc-400">
+                    <span className="absolute top-1/2 left-5 -translate-y-1/2 font-medium text-muted-foreground">
                       €
                     </span>
                   </div>
@@ -187,7 +187,7 @@ export function ServiceForm({
                 <div className="space-y-2">
                   <Label
                     htmlFor="serviceCurrency"
-                    className="ml-1 font-medium text-zinc-500"
+                    className="ml-1 font-medium text-muted-foreground"
                   >
                     Валута
                   </Label>
@@ -196,19 +196,19 @@ export function ServiceForm({
                     name="currency"
                     value="EUR"
                     readOnly
-                    className="h-14 cursor-not-allowed rounded-2xl border-zinc-100 bg-zinc-100 text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
+                    className="h-14 cursor-not-allowed rounded-2xl border-border/70 bg-muted text-muted-foreground"
                   />
                 </div>
               </div>
             </div>
           </BentoCard>
 
-          <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-4.5 sm:p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+          <BentoCard className="rounded-2xl border border-border/80 bg-card p-4.5 sm:p-5 shadow-none">
             <div className="mb-4 flex items-center gap-2.5">
               <div className="rounded-xl bg-amber-50 p-2 text-amber-600 dark:bg-amber-950/40">
                 <Camera className="size-4.5" strokeWidth={1.5} />
               </div>
-              <h3 className="text-lg font-light tracking-tight text-zinc-900 sm:text-xl dark:text-white">
+              <h3 className="text-lg font-light tracking-tight text-foreground sm:text-xl">
                 Изображения на услугата
               </h3>
             </div>
@@ -263,19 +263,19 @@ export function ServiceForm({
 
               <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-2">
                 <div className="space-y-4">
-                  <span className="text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+                  <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                     Добавяне на снимка от компютъра
                   </span>
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={isUploading}
-                    className="group flex aspect-video w-full flex-col items-center justify-center rounded-3xl border-2 border-dashed border-zinc-200 bg-zinc-50/50 p-6 text-zinc-400 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:border-zinc-700"
+                    className="group flex aspect-video w-full flex-col items-center justify-center rounded-3xl border-2 border-dashed border-border bg-muted/40 p-6 text-muted-foreground transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
                   >
                     {isUploading ? (
                       <>
                         <Loader2 className="mb-3 size-10 animate-spin text-amber-500" />
-                        <span className="text-xs font-light text-zinc-500">
+                        <span className="text-xs font-light text-muted-foreground">
                           Качване на снимката...
                         </span>
                       </>
@@ -285,10 +285,10 @@ export function ServiceForm({
                           className="mb-3 size-10 text-zinc-300 transition-colors group-hover:text-zinc-500 dark:text-zinc-700"
                           strokeWidth={1}
                         />
-                        <span className="text-xs font-semibold text-zinc-600 transition-colors group-hover:text-zinc-900 dark:text-zinc-300 dark:group-hover:text-zinc-100">
+                        <span className="text-xs font-semibold text-muted-foreground transition-colors group-hover:text-zinc-900 dark:group-hover:text-zinc-100">
                           Качете нов файл
                         </span>
-                        <span className="mt-1 text-[10px] font-light text-zinc-400">
+                        <span className="mt-1 text-[10px] font-light text-muted-foreground">
                           (Изисква активиран Firebase Storage)
                         </span>
                       </>
@@ -297,7 +297,7 @@ export function ServiceForm({
                 </div>
 
                 <div className="space-y-4">
-                  <span className="text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+                  <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                     Избор от качените в /public/планове (Мултиселекция)
                   </span>
                   <div className="custom-scrollbar grid max-h-55 grid-cols-2 gap-3 overflow-y-auto pr-2">
@@ -326,7 +326,7 @@ export function ServiceForm({
                           className={`group relative aspect-video overflow-hidden rounded-2xl border transition-all ${
                             isSelected
                               ? "scale-102 border-zinc-950 shadow-md ring-2 ring-zinc-950 dark:border-white dark:ring-white"
-                              : "border-zinc-100 hover:scale-102 hover:border-zinc-300 dark:border-zinc-800 dark:hover:border-zinc-700"
+                              : "border-border/70 hover:scale-102 hover:border-zinc-300 dark:hover:border-zinc-700"
                           }`}
                         >
                           <Image
@@ -354,9 +354,9 @@ export function ServiceForm({
               </div>
 
               {imageUrl ? (
-                <div className="space-y-4 border-t border-zinc-100 pt-6 dark:border-zinc-800">
+                <div className="space-y-4 border-t border-border/70 pt-6">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+                    <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                       Избрани снимки (
                       {imageUrl.split(",").filter(Boolean).length})
                     </span>
@@ -378,7 +378,7 @@ export function ServiceForm({
                         return (
                           <div
                             key={path}
-                            className="group relative aspect-video overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
+                            className="group relative aspect-video overflow-hidden rounded-2xl border border-border bg-muted/50 shadow-sm"
                           >
                             <Image
                               src={path}
@@ -415,26 +415,26 @@ export function ServiceForm({
             </div>
           </BentoCard>
 
-          <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-4.5 sm:p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+          <BentoCard className="rounded-2xl border border-border/80 bg-card p-4.5 sm:p-5 shadow-none">
             <div className="mb-4 flex items-center gap-2.5">
               <div className="rounded-xl bg-purple-50 p-2 text-purple-600 dark:bg-purple-950/40">
                 <Users className="size-4.5" strokeWidth={1.5} />
               </div>
-              <h3 className="text-lg font-light tracking-tight text-zinc-900 sm:text-xl dark:text-white">
+              <h3 className="text-lg font-light tracking-tight text-foreground sm:text-xl">
                 Целеви групи и тип
               </h3>
             </div>
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               <div className="space-y-4">
-                <span className="ml-1 text-xs font-medium tracking-widest text-zinc-500 uppercase">
+                <span className="ml-1 text-xs font-medium tracking-widest text-muted-foreground uppercase">
                   Целеви групи
                 </span>
                 <div className="grid grid-cols-1 gap-3 pt-2">
                   {["Деца", "Любители"].map((group) => (
                     <label
                       key={group}
-                      className="flex cursor-pointer items-center gap-3 rounded-2xl border border-zinc-100 bg-zinc-50 p-4 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800"
+                      className="flex cursor-pointer items-center gap-3 rounded-2xl border border-border/70 bg-muted/50 p-4 transition-colors hover:bg-muted"
                     >
                       <Checkbox
                         name="targetGroups"
@@ -458,7 +458,7 @@ export function ServiceForm({
               </div>
 
               <div className="space-y-4">
-                <span className="ml-1 text-xs font-medium tracking-widest text-zinc-500 uppercase">
+                <span className="ml-1 text-xs font-medium tracking-widest text-muted-foreground uppercase">
                   Тип на услугата
                 </span>
                 <input type="hidden" name="type" value={serviceType} />
@@ -486,7 +486,7 @@ export function ServiceForm({
                   ].map((option) => (
                     <span
                       key={option.value}
-                      className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-4 transition-all ${serviceType === option.value ? "border-zinc-950 bg-zinc-950 text-white dark:border-white dark:bg-white dark:text-zinc-950" : "border-zinc-100 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"}`}
+                      className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-4 transition-all ${serviceType === option.value ? "border-zinc-950 bg-zinc-950 text-white dark:border-white dark:bg-white dark:text-zinc-950" : "border-border/70 bg-muted/50 text-foreground/80 hover:bg-muted"}`}
                     >
                       <RadioGroupItem
                         value={option.value}
@@ -512,12 +512,12 @@ export function ServiceForm({
 
         {/* Right Column: Settings */}
         <div className="space-y-4 sm:space-y-5">
-          <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-4.5 sm:p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+          <BentoCard className="rounded-2xl border border-border/80 bg-card p-4.5 sm:p-5 shadow-none">
             <div className="mb-4 flex items-center gap-2.5">
               <div className="rounded-xl bg-emerald-50 p-2 text-emerald-600 dark:bg-emerald-950/40">
                 <Settings className="size-4.5" strokeWidth={1.5} />
               </div>
-              <h3 className="text-lg font-light tracking-tight text-zinc-900 sm:text-xl dark:text-white">
+              <h3 className="text-lg font-light tracking-tight text-foreground sm:text-xl">
                 Настройки
               </h3>
             </div>
@@ -525,7 +525,7 @@ export function ServiceForm({
             <div className="space-y-4">
               <div className="space-y-6 animate-in slide-in-from-right-4">
                 <div className="space-y-2">
-                  <span className="ml-1 font-medium text-zinc-500">
+                  <span className="ml-1 font-medium text-muted-foreground">
                     Период на фактуриране
                   </span>
                   <input
@@ -537,7 +537,7 @@ export function ServiceForm({
                     value={billingPeriod}
                     onValueChange={setBillingPeriod}
                   >
-                    <SelectTrigger className="h-12 rounded-xl border-zinc-100 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
+                    <SelectTrigger className="h-12 rounded-xl border-border/70 bg-muted/50 dark:text-zinc-100">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -556,7 +556,7 @@ export function ServiceForm({
                 {serviceType === "Абонамент" ||
                 serviceType === "Годишен абонамент" ? (
                   <div className="space-y-6 animate-in slide-in-from-right-4">
-                    <div className="space-y-4 rounded-3xl border border-zinc-100 bg-zinc-50 p-5 dark:border-zinc-800 dark:bg-zinc-900">
+                    <div className="space-y-4 rounded-3xl border border-border/70 bg-muted/50 p-5">
                       <div className="flex items-center justify-between">
                         <Label
                           htmlFor="grantsLicense"
@@ -578,7 +578,7 @@ export function ServiceForm({
                             value={licenseCondition}
                             onValueChange={setLicenseCondition}
                           >
-                            <SelectTrigger className="h-10 rounded-lg border-zinc-200 bg-white text-xs dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100">
+                            <SelectTrigger className="h-10 rounded-lg border-border bg-card text-xs dark:text-zinc-100">
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
@@ -600,9 +600,9 @@ export function ServiceForm({
                                   initialData?.licensePaymentCount || 1
                                 }
                                 aria-label="Брой вноски за картотека"
-                                className="h-10 w-20 bg-white dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                                className="h-10 w-20 bg-card dark:border-zinc-700 dark:text-zinc-100"
                               />
-                              <span className="text-xs text-zinc-500">
+                              <span className="text-xs text-muted-foreground">
                                 вноски
                               </span>
                             </div>
@@ -611,7 +611,7 @@ export function ServiceForm({
                       )}
                     </div>
 
-                    <div className="space-y-4 rounded-3xl border border-zinc-100 bg-zinc-50 p-5 dark:border-zinc-800 dark:bg-zinc-900">
+                    <div className="space-y-4 rounded-3xl border border-border/70 bg-muted/50 p-5">
                       <div className="flex items-center justify-between">
                         <Label
                           htmlFor="grantsApparel"
@@ -633,7 +633,7 @@ export function ServiceForm({
                             value={apparelCondition}
                             onValueChange={setApparelCondition}
                           >
-                            <SelectTrigger className="h-10 rounded-lg border-zinc-200 bg-white text-xs dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100">
+                            <SelectTrigger className="h-10 rounded-lg border-border bg-card text-xs dark:text-zinc-100">
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
@@ -655,9 +655,9 @@ export function ServiceForm({
                                   initialData?.apparelPaymentCount || 6
                                 }
                                 aria-label="Брой вноски за екипировка"
-                                className="h-10 w-20 bg-white dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                                className="h-10 w-20 bg-card dark:border-zinc-700 dark:text-zinc-100"
                               />
-                              <span className="text-xs text-zinc-500">
+                              <span className="text-xs text-muted-foreground">
                                 вноски
                               </span>
                             </div>
@@ -671,7 +671,7 @@ export function ServiceForm({
                     <div className="space-y-2">
                       <Label
                         htmlFor="durationMinutes"
-                        className="ml-1 font-medium text-zinc-500"
+                        className="ml-1 font-medium text-muted-foreground"
                       >
                         Продължителност (минути)
                       </Label>
@@ -680,10 +680,10 @@ export function ServiceForm({
                         name="durationMinutes"
                         type="number"
                         defaultValue={initialData?.durationMinutes || 90}
-                        className="h-12 rounded-xl border-zinc-100 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                        className="h-12 rounded-xl border-border/70 bg-muted/50 dark:text-zinc-100"
                       />
                     </div>
-                    <div className="flex items-center justify-between rounded-2xl border border-zinc-100 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                    <div className="flex items-center justify-between rounded-2xl border border-border/70 bg-muted/50 p-4">
                       <Label
                         htmlFor="requiresBooking"
                         className="cursor-pointer font-medium dark:text-zinc-200"
@@ -699,7 +699,7 @@ export function ServiceForm({
                   </div>
                 )}
 
-                <div className="space-y-4 border-t border-zinc-100 pt-6 dark:border-zinc-800">
+                <div className="space-y-4 border-t border-border/70 pt-6">
                   <div className="flex items-center justify-between">
                     <Label
                       htmlFor="isCoachLed"
@@ -717,7 +717,7 @@ export function ServiceForm({
                     <div className="space-y-2">
                       <Label
                         htmlFor="minMembers"
-                        className="text-[10px] tracking-widest text-zinc-400 uppercase"
+                        className="text-[10px] tracking-widest text-muted-foreground uppercase"
                       >
                         Мин. участници
                       </Label>
@@ -726,13 +726,13 @@ export function ServiceForm({
                         name="minMembers"
                         type="number"
                         defaultValue={initialData?.minMembers || 1}
-                        className="h-10 rounded-lg bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                        className="h-10 rounded-lg bg-muted/50 dark:border-zinc-800 dark:text-zinc-100"
                       />
                     </div>
                     <div className="space-y-2">
                       <Label
                         htmlFor="maxMembers"
-                        className="text-[10px] tracking-widest text-zinc-400 uppercase"
+                        className="text-[10px] tracking-widest text-muted-foreground uppercase"
                       >
                         Макс. участници
                       </Label>
@@ -741,7 +741,7 @@ export function ServiceForm({
                         name="maxMembers"
                         type="number"
                         defaultValue={initialData?.maxMembers || 1}
-                        className="h-10 rounded-lg bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                        className="h-10 rounded-lg bg-muted/50 dark:border-zinc-800 dark:text-zinc-100"
                       />
                     </div>
                   </div>
@@ -757,7 +757,7 @@ export function ServiceForm({
               variant="outline"
               size="default"
               onClick={onCancel}
-              className="h-10 rounded-xl border-zinc-200 text-xs font-light text-zinc-500 transition-all hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-900"
+              className="h-10 rounded-xl border-border text-xs font-light text-muted-foreground transition-all hover:bg-muted/60 hover:text-foreground"
             >
               <X className="mr-1.5 size-4" /> Отказ
             </Button>

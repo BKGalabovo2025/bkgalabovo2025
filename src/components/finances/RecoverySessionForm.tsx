@@ -255,12 +255,12 @@ export function RecoverySessionForm({
       <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-3">
         {/* Left Column: Basic Info */}
         <div className="space-y-4 sm:space-y-5 lg:col-span-2">
-          <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-4.5 sm:p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+          <BentoCard className="rounded-2xl border border-border/80 bg-card p-4.5 sm:p-5 shadow-none">
             <div className="mb-4 flex items-center gap-2.5">
               <div className="rounded-xl bg-blue-50 p-2 text-blue-600 dark:bg-blue-950/40">
                 <Info className="size-4.5" strokeWidth={1.5} />
               </div>
-              <h3 className="text-lg font-light tracking-tight text-zinc-900 sm:text-xl dark:text-white">
+              <h3 className="text-lg font-light tracking-tight text-foreground sm:text-xl">
                 Основна информация
               </h3>
             </div>
@@ -269,7 +269,7 @@ export function RecoverySessionForm({
               <div className="space-y-1.5">
                 <Label
                   htmlFor="name"
-                  className="ml-1 text-xs font-medium text-zinc-500"
+                  className="ml-1 text-xs font-medium text-muted-foreground"
                 >
                   Име на процедурата
                 </Label>
@@ -279,7 +279,7 @@ export function RecoverySessionForm({
                   autoComplete="off"
                   defaultValue={initialData?.name}
                   placeholder="напр. Криотерапия - Цяло тяло"
-                  className="h-11 rounded-xl border-zinc-200/80 bg-zinc-50/50 text-sm transition-all focus:bg-white dark:border-zinc-800 dark:bg-zinc-900/50"
+                  className="h-11 rounded-xl border-border/80 bg-muted/40 text-sm transition-all focus:bg-white"
                   required
                 />
                 {errors?.name && (
@@ -290,7 +290,7 @@ export function RecoverySessionForm({
               </div>
 
               <div className="space-y-2">
-                <p className="ml-1 text-xs font-medium text-zinc-500">
+                <p className="ml-1 text-xs font-medium text-muted-foreground">
                   Категория
                 </p>
                 <div className="grid grid-cols-2 gap-2">
@@ -299,7 +299,7 @@ export function RecoverySessionForm({
                       key={cat}
                       type="button"
                       onClick={() => handleCategoryChange(cat)}
-                      className={`h-9 rounded-xl border text-[10px] font-black tracking-widest uppercase transition-all ${category === cat ? "border-zinc-950 bg-zinc-950 text-white dark:border-white dark:bg-white dark:text-zinc-950" : "border-zinc-200/80 bg-zinc-50/50 text-zinc-400 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/50"}`}
+                      className={`h-9 rounded-xl border text-[10px] font-black tracking-widest uppercase transition-all ${category === cat ? "border-zinc-950 bg-zinc-950 text-white dark:border-white dark:bg-white dark:text-zinc-950" : "border-border/80 bg-muted/40 text-muted-foreground hover:border-zinc-300"}`}
                     >
                       {cat}
                     </button>
@@ -328,7 +328,7 @@ export function RecoverySessionForm({
               <div className="space-y-1.5">
                 <Label
                   htmlFor="description"
-                  className="ml-1 text-xs font-medium text-zinc-500"
+                  className="ml-1 text-xs font-medium text-muted-foreground"
                 >
                   Описание
                 </Label>
@@ -339,9 +339,9 @@ export function RecoverySessionForm({
                     defaultValue={initialData?.description}
                     placeholder="Опишете процедурата и ползите от нея..."
                     rows={3}
-                    className="resize-none rounded-xl border-zinc-200/80 bg-zinc-50/50 p-3 text-sm transition-all focus:bg-white dark:border-zinc-800 dark:bg-zinc-900/50"
+                    className="resize-none rounded-xl border-border/80 bg-muted/40 p-3 text-sm transition-all focus:bg-white"
                   />
-                  <div className="absolute right-3 bottom-3 rounded-lg border border-zinc-100 bg-white/50 px-2.5 py-0.5 text-[9px] font-black tracking-widest text-zinc-400 uppercase backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/50">
+                  <div className="absolute right-3 bottom-3 rounded-lg border border-border/70 bg-white/50 px-2.5 py-0.5 text-[9px] font-black tracking-widest text-muted-foreground uppercase backdrop-blur-sm dark:bg-zinc-900/50">
                     {sessionType}
                   </div>
                 </div>
@@ -354,19 +354,19 @@ export function RecoverySessionForm({
             </div>
           </BentoCard>
 
-          <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-4.5 sm:p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+          <BentoCard className="rounded-2xl border border-border/80 bg-card p-4.5 sm:p-5 shadow-none">
             <div className="mb-4 flex items-center gap-2.5">
               <div className="rounded-xl bg-cyan-50 p-2 text-cyan-600 dark:bg-cyan-950/40">
                 <MapPin className="size-4.5" strokeWidth={1.5} />
               </div>
-              <h3 className="text-lg font-light tracking-tight text-zinc-900 sm:text-xl dark:text-white">
+              <h3 className="text-lg font-light tracking-tight text-foreground sm:text-xl">
                 Зони и ресурси
               </h3>
             </div>
 
             <div className="space-y-6">
               <div className="space-y-4">
-                <p className="ml-1 text-sm font-medium text-zinc-500">
+                <p className="ml-1 text-sm font-medium text-muted-foreground">
                   Зони за ползване
                 </p>
                 <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
@@ -377,7 +377,7 @@ export function RecoverySessionForm({
                       tabIndex={0}
                       onKeyDown={handleKeyboardClick}
                       onClick={() => handleZoneToggle(zone)}
-                      className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-4 transition-all ${zones.includes(zone) ? "border-cyan-600 bg-cyan-600 text-white" : "border-zinc-100 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"}`}
+                      className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-4 transition-all ${zones.includes(zone) ? "border-cyan-600 bg-cyan-600 text-white" : "border-border/70 bg-muted/50 text-foreground/80 hover:bg-muted"}`}
                     >
                       <Checkbox
                         checked={zones.includes(zone)}
@@ -398,7 +398,7 @@ export function RecoverySessionForm({
 
               <div className="space-y-6 border-t border-zinc-50 pt-6 dark:border-zinc-800">
                 <div className="flex items-center gap-2">
-                  <p className="ml-1 text-sm font-medium text-zinc-500">
+                  <p className="ml-1 text-sm font-medium text-muted-foreground">
                     Необходими ресурси за сесията
                   </p>
                 </div>
@@ -406,7 +406,7 @@ export function RecoverySessionForm({
                   <div className="space-y-2">
                     <Label
                       htmlFor="req_compressors"
-                      className="text-xs text-zinc-400"
+                      className="text-xs text-muted-foreground"
                     >
                       Компресори
                     </Label>
@@ -424,7 +424,7 @@ export function RecoverySessionForm({
                             parseInt(e.target.value) || 0
                           )
                         }
-                        className="h-12 rounded-xl bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                        className="h-12 rounded-xl bg-muted/50 dark:border-zinc-800 dark:text-zinc-100"
                       />
                       <span className="text-[10px] whitespace-nowrap text-zinc-300 uppercase">
                         от {siteInventory?.compressors || "?"} налични
@@ -432,7 +432,10 @@ export function RecoverySessionForm({
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="req_legs" className="text-xs text-zinc-400">
+                    <Label
+                      htmlFor="req_legs"
+                      className="text-xs text-muted-foreground"
+                    >
                       Маншети за КРАКА
                     </Label>
                     <div className="flex items-center gap-3">
@@ -449,7 +452,7 @@ export function RecoverySessionForm({
                             parseInt(e.target.value) || 0
                           )
                         }
-                        className="h-12 rounded-xl bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                        className="h-12 rounded-xl bg-muted/50 dark:border-zinc-800 dark:text-zinc-100"
                       />
                       <span className="text-[10px] whitespace-nowrap text-zinc-300 uppercase">
                         от {siteInventory?.attachments?.legs || "?"} налични
@@ -457,7 +460,10 @@ export function RecoverySessionForm({
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="req_arms" className="text-xs text-zinc-400">
+                    <Label
+                      htmlFor="req_arms"
+                      className="text-xs text-muted-foreground"
+                    >
                       Маншети за РЪЦЕ
                     </Label>
                     <div className="flex items-center gap-3">
@@ -474,7 +480,7 @@ export function RecoverySessionForm({
                             parseInt(e.target.value) || 0
                           )
                         }
-                        className="h-12 rounded-xl bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                        className="h-12 rounded-xl bg-muted/50 dark:border-zinc-800 dark:text-zinc-100"
                       />
                       <span className="text-[10px] whitespace-nowrap text-zinc-300 uppercase">
                         от {siteInventory?.attachments?.arms || "?"} налични
@@ -482,7 +488,10 @@ export function RecoverySessionForm({
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="req_hips" className="text-xs text-zinc-400">
+                    <Label
+                      htmlFor="req_hips"
+                      className="text-xs text-muted-foreground"
+                    >
                       Маншети за ТАЗ
                     </Label>
                     <div className="flex items-center gap-3">
@@ -499,7 +508,7 @@ export function RecoverySessionForm({
                             parseInt(e.target.value) || 0
                           )
                         }
-                        className="h-12 rounded-xl bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                        className="h-12 rounded-xl bg-muted/50 dark:border-zinc-800 dark:text-zinc-100"
                       />
                       <span className="text-[10px] whitespace-nowrap text-zinc-300 uppercase">
                         от {siteInventory?.attachments?.hips || "?"} налични
@@ -515,12 +524,12 @@ export function RecoverySessionForm({
             </div>
           </BentoCard>
 
-          <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-4.5 sm:p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+          <BentoCard className="rounded-2xl border border-border/80 bg-card p-4.5 sm:p-5 shadow-none">
             <div className="mb-4 flex items-center gap-2.5">
               <div className="rounded-xl bg-amber-50 p-2 text-amber-600 dark:bg-amber-950/40">
                 <Camera className="size-4.5" strokeWidth={1.5} />
               </div>
-              <h3 className="text-lg font-light tracking-tight text-zinc-900 sm:text-xl dark:text-white">
+              <h3 className="text-lg font-light tracking-tight text-foreground sm:text-xl">
                 Изображения (Банер)
               </h3>
             </div>
@@ -543,7 +552,7 @@ export function RecoverySessionForm({
                       className={`relative aspect-video cursor-pointer overflow-hidden rounded-2xl border-2 transition-all ${
                         isSelected
                           ? "border-amber-500 shadow-md ring-2 ring-amber-500/20"
-                          : "border-zinc-200 hover:border-amber-300 dark:border-zinc-800"
+                          : "border-border hover:border-amber-300"
                       }`}
                     >
                       <Image
@@ -564,9 +573,9 @@ export function RecoverySessionForm({
               </div>
 
               {imageUrl ? (
-                <div className="space-y-4 border-t border-zinc-100 pt-6 dark:border-zinc-800">
+                <div className="space-y-4 border-t border-border/70 pt-6">
                   <div className="flex items-center justify-between">
-                    <p className="text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+                    <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                       Избрани снимки (
                       {imageUrl.split(",").filter(Boolean).length})
                     </p>
@@ -587,7 +596,7 @@ export function RecoverySessionForm({
                       .map((path: string, index: number, arr: string[]) => (
                         <div
                           key={path}
-                          className="group relative aspect-video overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
+                          className="group relative aspect-video overflow-hidden rounded-2xl border border-border bg-muted/50 shadow-sm"
                         >
                           <Image
                             src={path}
@@ -615,18 +624,18 @@ export function RecoverySessionForm({
 
               {/* Display Mode Toggle */}
               {imageUrl && imageUrl.split(",").filter(Boolean).length > 1 && (
-                <div className="space-y-4 border-t border-zinc-100 pt-6 dark:border-zinc-800">
-                  <p className="text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+                <div className="space-y-4 border-t border-border/70 pt-6">
+                  <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                     Режим на показване
                   </p>
-                  <div className="flex rounded-xl border border-zinc-100 bg-zinc-50 p-1 dark:border-zinc-800 dark:bg-zinc-900">
+                  <div className="flex rounded-xl border border-border/70 bg-muted/50 p-1">
                     <button
                       type="button"
                       onClick={() => setImageDisplayMode("collage")}
                       className={`flex-1 rounded-lg py-2 text-sm font-medium transition-all ${
                         imageDisplayMode === "collage"
-                          ? "border border-zinc-200 bg-white text-zinc-900 shadow-sm dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
-                          : "text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
+                          ? "border border-border bg-white text-foreground shadow-sm dark:bg-zinc-800"
+                          : "text-muted-foreground hover:text-zinc-700 dark:hover:text-zinc-200"
                       }`}
                     >
                       Колаж (Обединени)
@@ -636,14 +645,14 @@ export function RecoverySessionForm({
                       onClick={() => setImageDisplayMode("carousel")}
                       className={`flex-1 rounded-lg py-2 text-sm font-medium transition-all ${
                         imageDisplayMode === "carousel"
-                          ? "border border-zinc-200 bg-white text-zinc-900 shadow-sm dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
-                          : "text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
+                          ? "border border-border bg-white text-foreground shadow-sm dark:bg-zinc-800"
+                          : "text-muted-foreground hover:text-zinc-700 dark:hover:text-zinc-200"
                       }`}
                     >
                       Въртележка
                     </button>
                   </div>
-                  <p className="text-xs text-zinc-400">
+                  <p className="text-xs text-muted-foreground">
                     {imageDisplayMode === "collage"
                       ? "Снимките ще бъдат разделени на равни части и показани едновременно."
                       : "Снимките ще се сменят автоматично с възможност за ръчно прелистване."}
@@ -656,12 +665,12 @@ export function RecoverySessionForm({
 
         {/* Right Column: Numbers & Settings */}
         <div className="space-y-4 sm:space-y-5">
-          <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-4.5 sm:p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+          <BentoCard className="rounded-2xl border border-border/80 bg-card p-4.5 sm:p-5 shadow-none">
             <div className="mb-4 flex items-center gap-2.5">
               <div className="rounded-xl bg-emerald-50 p-2 text-emerald-600 dark:bg-emerald-950/40">
                 <Activity className="size-4.5" strokeWidth={1.5} />
               </div>
-              <h3 className="text-lg font-light tracking-tight text-zinc-900 sm:text-xl dark:text-white">
+              <h3 className="text-lg font-light tracking-tight text-foreground sm:text-xl">
                 Параметри
               </h3>
             </div>
@@ -670,7 +679,7 @@ export function RecoverySessionForm({
               <div className="space-y-1.5">
                 <Label
                   htmlFor="price"
-                  className="ml-1 text-xs font-medium text-zinc-500"
+                  className="ml-1 text-xs font-medium text-muted-foreground"
                 >
                   Цена (EUR)
                 </Label>
@@ -682,10 +691,10 @@ export function RecoverySessionForm({
                     step="0.01"
                     autoComplete="off"
                     defaultValue={initialData?.price}
-                    className="h-10 rounded-xl border-zinc-200/80 bg-zinc-50/50 pl-9 text-sm dark:border-zinc-800 dark:bg-zinc-900/50"
+                    className="h-10 rounded-xl border-border/80 bg-muted/40 pl-9 text-sm"
                     required
                   />
-                  <span className="absolute top-1/2 left-3 -translate-y-1/2 text-xs text-zinc-400">
+                  <span className="absolute top-1/2 left-3 -translate-y-1/2 text-xs text-muted-foreground">
                     €
                   </span>
                 </div>
@@ -697,7 +706,7 @@ export function RecoverySessionForm({
               </div>
 
               <div className="space-y-2">
-                <p className="ml-1 text-xs font-medium text-zinc-500">
+                <p className="ml-1 text-xs font-medium text-muted-foreground">
                   Продължителност
                 </p>
                 <div className="grid grid-cols-3 gap-2">
@@ -706,7 +715,7 @@ export function RecoverySessionForm({
                       key={mins}
                       type="button"
                       onClick={() => handleDurationChange(mins)}
-                      className={`h-9 rounded-xl border text-xs font-medium transition-all ${duration === mins ? "border-cyan-600 bg-cyan-600 text-white shadow-sm" : "border-zinc-200/80 bg-zinc-50/50 text-zinc-500 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/50"}`}
+                      className={`h-9 rounded-xl border text-xs font-medium transition-all ${duration === mins ? "border-cyan-600 bg-cyan-600 text-white shadow-sm" : "border-border/80 bg-muted/40 text-muted-foreground hover:border-zinc-300"}`}
                     >
                       {mins} мин
                     </button>
@@ -714,11 +723,11 @@ export function RecoverySessionForm({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 border-t border-zinc-100 pt-3 dark:border-zinc-800">
+              <div className="grid grid-cols-2 gap-3 border-t border-border/70 pt-3">
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="athleteCountInput"
-                    className="text-[10px] tracking-widest text-zinc-400 uppercase"
+                    className="text-[10px] tracking-widest text-muted-foreground uppercase"
                   >
                     Брой спортисти
                   </Label>
@@ -735,7 +744,7 @@ export function RecoverySessionForm({
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="numberOfDaysInput"
-                    className="text-[10px] tracking-widest text-zinc-400 uppercase"
+                    className="text-[10px] tracking-widest text-muted-foreground uppercase"
                   >
                     Брой дни
                   </Label>
@@ -754,7 +763,7 @@ export function RecoverySessionForm({
               <div className="space-y-1.5">
                 <Label
                   htmlFor="proceduresPerDayInput"
-                  className="text-[10px] tracking-widest text-zinc-400 uppercase"
+                  className="text-[10px] tracking-widest text-muted-foreground uppercase"
                 >
                   Процедури на ден
                 </Label>
@@ -778,7 +787,7 @@ export function RecoverySessionForm({
               variant="outline"
               size="default"
               onClick={onCancel}
-              className="h-10 rounded-xl border-zinc-200 text-xs text-zinc-600 transition-all hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-900"
+              className="h-10 rounded-xl border-border text-xs text-muted-foreground transition-all hover:bg-muted/60"
             >
               <X className="mr-1.5 size-4" /> Отказ
             </Button>

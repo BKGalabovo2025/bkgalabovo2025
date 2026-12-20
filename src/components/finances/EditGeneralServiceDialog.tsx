@@ -145,7 +145,7 @@ export const EditGeneralServiceDialog = ({
       case "update":
         return "bg-amber-50 text-amber-700 dark:bg-amber-950/20 dark:text-amber-400";
       default:
-        return "bg-zinc-100 text-zinc-700 dark:bg-zinc-900 dark:text-zinc-400";
+        return "bg-muted text-foreground/80";
     }
   };
 
@@ -221,7 +221,7 @@ export const EditGeneralServiceDialog = ({
         getEventBadgeClass={getEventBadgeClass}
         renderDetails={(move) =>
           move.oldPrice !== undefined && move.newPrice !== undefined ? (
-            <div className="flex items-center justify-between text-[11px] text-zinc-500">
+            <div className="flex items-center justify-between text-[11px] text-muted-foreground">
               <span>Промяна на цена:</span>
               <span>
                 {formatPrice(move.oldPrice)} &rarr; {formatPrice(move.newPrice)}
@@ -249,18 +249,18 @@ export const EditGeneralServiceDialog = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-4xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+      <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-4xl flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
         {/* Fixed Header */}
-        <div className="shrink-0 flex items-center justify-between border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div className="shrink-0 flex items-center justify-between border-b border-border/70 bg-muted/40 px-4 py-3 sm:px-5 sm:py-3.5 dark:bg-zinc-900/40">
           <div className="flex items-center gap-3 pr-8">
             <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-zinc-900 text-white shadow-xs dark:bg-white dark:text-zinc-950">
               <Wrench className="size-4" />
             </div>
             <div className="min-w-0">
-              <DialogTitle className="truncate text-base font-bold text-zinc-950 sm:text-lg dark:text-zinc-50">
+              <DialogTitle className="truncate text-base font-bold text-foreground sm:text-lg">
                 Редактиране на: {service.name}
               </DialogTitle>
-              <DialogDescription className="truncate text-xs text-zinc-400">
+              <DialogDescription className="truncate text-xs text-muted-foreground">
                 Промяна на информацията за услугата и преглед на историята.
               </DialogDescription>
             </div>
@@ -272,7 +272,7 @@ export const EditGeneralServiceDialog = ({
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {/* LEFT COLUMN: Service Details */}
             <div className="space-y-4">
-              <div className="flex items-center gap-2 border-b border-zinc-100 pb-2 dark:border-zinc-900">
+              <div className="flex items-center gap-2 border-b border-border/70 pb-2 dark:border-zinc-900">
                 <Sparkles className="size-4 text-primary" strokeWidth={2} />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
                   Информация за услугата
@@ -330,7 +330,7 @@ export const EditGeneralServiceDialog = ({
                     >
                       <SelectTrigger
                         id="edit-pricingUnit"
-                        className="h-9.5 rounded-xl border-zinc-200 bg-zinc-50 text-xs sm:text-sm dark:border-zinc-800 dark:bg-zinc-900/50"
+                        className="h-9.5 rounded-xl border-border bg-muted/50 text-xs sm:text-sm"
                       >
                         <SelectValue placeholder="Избери..." />
                       </SelectTrigger>
@@ -375,7 +375,7 @@ export const EditGeneralServiceDialog = ({
                     >
                       <SelectTrigger
                         id="edit-performerType"
-                        className="h-9.5 rounded-xl border-zinc-200 bg-zinc-50 text-xs sm:text-sm dark:border-zinc-800 dark:bg-zinc-900/50"
+                        className="h-9.5 rounded-xl border-border bg-muted/50 text-xs sm:text-sm"
                       >
                         <SelectValue placeholder="Избери..." />
                       </SelectTrigger>
@@ -391,7 +391,7 @@ export const EditGeneralServiceDialog = ({
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-zinc-100 bg-zinc-50/50 p-3 dark:border-zinc-800/80 dark:bg-zinc-900/30">
+                <div className="rounded-2xl border border-border/70 bg-muted/40 p-3 dark:bg-zinc-900/30">
                   <UniversalMediaUpload
                     id="edit-imageUrl"
                     label="Изображение / Снимка"
@@ -440,7 +440,7 @@ export const EditGeneralServiceDialog = ({
                 onValueChange={setActiveTab}
                 className="flex w-full flex-1 flex-col"
               >
-                <TabsList className="mb-2.5 flex h-9 w-full rounded-xl border border-zinc-200/40 bg-zinc-100 p-0.5 dark:border-zinc-800/40 dark:bg-zinc-900/50">
+                <TabsList className="mb-2.5 flex h-9 w-full rounded-xl border border-zinc-200/40 bg-muted p-0.5 dark:border-zinc-800/40">
                   <TabsTrigger
                     value="movements"
                     className="flex-1 rounded-lg py-1 text-xs font-semibold shadow-none transition-all data-[state=active]:bg-white data-[state=active]:text-zinc-950 data-[state=active]:shadow-xs dark:data-[state=active]:bg-zinc-800 dark:data-[state=active]:text-white"
@@ -474,13 +474,13 @@ export const EditGeneralServiceDialog = ({
         </div>
 
         {/* Fixed Sticky Footer */}
-        <div className="shrink-0 flex items-center justify-end border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="shrink-0 flex items-center justify-end border-t border-border/70 bg-muted/50 px-4 py-2.5 sm:px-5 sm:py-3">
           <Button
             type="button"
             variant="outline"
             onClick={onClose}
             disabled={isProcessing}
-            className="h-9 rounded-xl border-zinc-200 px-5 text-xs font-medium text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            className="h-9 rounded-xl border-border px-5 text-xs font-medium text-foreground/80 hover:bg-muted hover:text-foreground"
           >
             Затвори
           </Button>

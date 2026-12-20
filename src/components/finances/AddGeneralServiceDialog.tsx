@@ -105,15 +105,15 @@ export const AddGeneralServiceDialog = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-2xl lg:max-w-3xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+      <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-2xl lg:max-w-3xl flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
         {/* Fixed Header */}
-        <div className="shrink-0 flex items-center justify-between border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div className="shrink-0 flex items-center justify-between border-b border-border/70 bg-muted/40 px-4 py-3 sm:px-5 sm:py-3.5 dark:bg-zinc-900/40">
           <div className="flex items-center gap-3 pr-8">
             <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-zinc-900 text-white shadow-xs dark:bg-white dark:text-zinc-950">
               <Sparkles className="size-4" />
             </div>
             <div className="min-w-0">
-              <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-zinc-100">
+              <DialogTitle className="truncate text-base font-bold text-foreground sm:text-lg">
                 Добавяне на клубна услуга
               </DialogTitle>
               <DialogDescription className="truncate text-xs text-muted-foreground">
@@ -182,7 +182,7 @@ export const AddGeneralServiceDialog = ({
                   >
                     <SelectTrigger
                       id="pricingUnit"
-                      className="h-9.5 rounded-xl border-zinc-200 bg-zinc-50 text-xs sm:text-sm dark:border-zinc-800 dark:bg-zinc-900/50"
+                      className="h-9.5 rounded-xl border-border bg-muted/50 text-xs sm:text-sm"
                     >
                       <SelectValue placeholder="Избери..." />
                     </SelectTrigger>
@@ -228,7 +228,7 @@ export const AddGeneralServiceDialog = ({
                   >
                     <SelectTrigger
                       id="performerType"
-                      className="h-9.5 rounded-xl border-zinc-200 bg-zinc-50 text-xs sm:text-sm dark:border-zinc-800 dark:bg-zinc-900/50"
+                      className="h-9.5 rounded-xl border-border bg-muted/50 text-xs sm:text-sm"
                     >
                       <SelectValue placeholder="Избери..." />
                     </SelectTrigger>
@@ -262,7 +262,7 @@ export const AddGeneralServiceDialog = ({
 
             {/* Right Column: Media Upload */}
             <div className="flex flex-col justify-start md:col-span-5">
-              <div className="rounded-2xl border border-zinc-100 bg-zinc-50/50 p-3.5 dark:border-zinc-800/80 dark:bg-zinc-900/30">
+              <div className="rounded-2xl border border-border/70 bg-muted/40 p-3.5 dark:bg-zinc-900/30">
                 <UniversalMediaUpload
                   id="service-imageUrl"
                   label="Снимка / Изображение"
@@ -278,13 +278,13 @@ export const AddGeneralServiceDialog = ({
         </div>
 
         {/* Fixed Sticky Footer */}
-        <div className="shrink-0 flex items-center justify-end gap-2 border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="shrink-0 flex items-center justify-end gap-2 border-t border-border/70 bg-muted/50 px-4 py-2.5 sm:px-5 sm:py-3">
           <Button
             type="button"
             variant="outline"
             onClick={onClose}
             disabled={isProcessing}
-            className="h-9 rounded-xl border-zinc-200 px-4 text-xs font-medium text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            className="h-9 rounded-xl border-border px-4 text-xs font-medium text-foreground/80 hover:bg-muted hover:text-foreground"
           >
             Отказ
           </Button>

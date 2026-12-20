@@ -82,11 +82,11 @@ export function RecoveryMenu({
       {Object.entries(grouped).map(([category, catServices]) => (
         <section key={category} className="space-y-4">
           <div className="flex items-center gap-3">
-            <div className="h-px flex-1 bg-zinc-200/80 dark:bg-zinc-800" />
-            <h3 className="text-xs font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+            <div className="h-px flex-1 bg-zinc-200/80" />
+            <h3 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
               {category} ({catServices.length})
             </h3>
-            <div className="h-px flex-1 bg-zinc-200/80 dark:bg-zinc-800" />
+            <div className="h-px flex-1 bg-zinc-200/80" />
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -109,7 +109,7 @@ export function RecoveryMenu({
       ))}
 
       {services.length === 0 && (
-        <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-zinc-200/80 bg-zinc-50/30 py-10 sm:py-14 text-center text-zinc-400 dark:border-zinc-800 dark:bg-zinc-900/10">
+        <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-border/80 bg-zinc-50/30 py-10 sm:py-14 text-center text-muted-foreground dark:bg-zinc-900/10">
           <p className="text-xs sm:text-sm font-light">
             Все още няма добавени процедури в каталога.
           </p>
@@ -185,15 +185,15 @@ const RecoveryCard = ({
     <BentoCard
       id={`item-${service.id}`}
       className={cn(
-        "group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-white p-0 shadow-xs transition-all duration-300 hover:shadow-md dark:bg-zinc-950",
+        "group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-card p-0 shadow-xs transition-all duration-300 hover:shadow-md",
         isSelected
           ? "border-blue-500 ring-2 ring-blue-500/60 shadow-lg bg-blue-50/15 dark:border-blue-400 dark:ring-blue-400/60 dark:bg-blue-950/20"
-          : "border-zinc-200/80 hover:border-zinc-300 dark:border-zinc-800 dark:hover:border-zinc-700"
+          : "border-border/80 hover:border-zinc-300 dark:hover:border-zinc-700"
       )}
     >
       {/* Top Header / Media */}
       {images.length > 0 ? (
-        <div className="relative h-28 sm:h-32 w-full overflow-hidden border-b border-zinc-100 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="relative h-28 sm:h-32 w-full overflow-hidden border-b border-border/70 bg-muted/50">
           {renderImages()}
 
           {/* Status badge & Selected badge on image */}
@@ -223,7 +223,7 @@ const RecoveryCard = ({
               <button
                 type="button"
                 onClick={onCopyLink}
-                className="inline-flex size-7 items-center justify-center rounded-lg border border-zinc-200/80 bg-white/90 text-zinc-600 shadow-2xs backdrop-blur-md transition-all hover:bg-white hover:text-cyan-600 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-300 cursor-pointer"
+                className="inline-flex size-7 items-center justify-center rounded-lg border border-border/80 bg-white/90 text-muted-foreground shadow-2xs backdrop-blur-md transition-all hover:bg-white hover:text-cyan-600 dark:bg-zinc-900/90 cursor-pointer"
                 title={`Копирай директен линк към ${service.name}`}
                 aria-label={`Копирай директен линк към ${service.name}`}
               >
@@ -244,7 +244,7 @@ const RecoveryCard = ({
                   variant="ghost"
                   size="icon"
                   aria-label="Опции за процедурата"
-                  className="size-7 rounded-lg border border-zinc-200/80 bg-white/90 text-zinc-600 shadow-2xs backdrop-blur-md hover:bg-white dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-300 cursor-pointer"
+                  className="size-7 rounded-lg border border-border/80 bg-white/90 text-muted-foreground shadow-2xs backdrop-blur-md hover:bg-white dark:bg-zinc-900/90 cursor-pointer"
                 >
                   <MoreHorizontal className="size-3.5" />
                 </Button>
@@ -258,14 +258,16 @@ const RecoveryCard = ({
                     onClick={onCopyLink}
                     className="gap-2 rounded-lg py-1.5 text-xs cursor-pointer"
                   >
-                    <Link2 className="size-3.5 text-zinc-400" /> Копирай линк
+                    <Link2 className="size-3.5 text-muted-foreground" /> Копирай
+                    линк
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuItem
                   onClick={onEdit}
                   className="gap-2 rounded-lg py-1.5 text-xs cursor-pointer"
                 >
-                  <Edit className="size-3.5 text-zinc-400" /> Редактиране
+                  <Edit className="size-3.5 text-muted-foreground" />{" "}
+                  Редактиране
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={onDelete}
@@ -279,7 +281,7 @@ const RecoveryCard = ({
         </div>
       ) : (
         /* Compact Header when NO Image (High density, 38px) */
-        <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50/70 px-3.5 py-2.5 dark:border-zinc-800/80 dark:bg-zinc-900/50">
+        <div className="flex items-center justify-between border-b border-border/70 bg-muted/40 px-3.5 py-2.5">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="inline-flex items-center gap-1.5 rounded-md border border-cyan-200/80 bg-cyan-50 px-2 py-0.5 text-[10px] font-semibold text-cyan-700 dark:border-cyan-800 dark:bg-cyan-950/40 dark:text-cyan-300">
               <Activity className="size-3 text-cyan-600 dark:text-cyan-400 shrink-0" />
@@ -310,7 +312,7 @@ const RecoveryCard = ({
               <button
                 type="button"
                 onClick={onCopyLink}
-                className="inline-flex size-7 items-center justify-center rounded-lg border border-zinc-200/80 bg-white text-zinc-600 shadow-2xs transition-all hover:border-cyan-300 hover:bg-cyan-50 hover:text-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-cyan-700 dark:hover:text-cyan-300 cursor-pointer"
+                className="inline-flex size-7 items-center justify-center rounded-lg border border-border/80 bg-card text-muted-foreground shadow-2xs transition-all hover:border-cyan-300 hover:bg-cyan-50 hover:text-cyan-600 dark:hover:border-cyan-700 dark:hover:text-cyan-300 cursor-pointer"
                 title={`Копирай директен линк към ${service.name}`}
                 aria-label={`Копирай директен линк към ${service.name}`}
               >
@@ -331,7 +333,7 @@ const RecoveryCard = ({
                   variant="ghost"
                   size="icon"
                   aria-label="Опции за процедурата"
-                  className="size-7 rounded-lg border border-zinc-200/80 bg-white text-zinc-600 shadow-2xs hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 cursor-pointer"
+                  className="size-7 rounded-lg border border-border/80 bg-card text-muted-foreground shadow-2xs hover:bg-muted cursor-pointer"
                 >
                   <MoreHorizontal className="size-3.5" />
                 </Button>
@@ -345,14 +347,16 @@ const RecoveryCard = ({
                     onClick={onCopyLink}
                     className="gap-2 rounded-lg py-1.5 text-xs cursor-pointer"
                   >
-                    <Link2 className="size-3.5 text-zinc-400" /> Копирай линк
+                    <Link2 className="size-3.5 text-muted-foreground" /> Копирай
+                    линк
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuItem
                   onClick={onEdit}
                   className="gap-2 rounded-lg py-1.5 text-xs cursor-pointer"
                 >
-                  <Edit className="size-3.5 text-zinc-400" /> Редактиране
+                  <Edit className="size-3.5 text-muted-foreground" />{" "}
+                  Редактиране
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={onDelete}
@@ -372,7 +376,7 @@ const RecoveryCard = ({
           {/* Category & Session Type tags */}
           <div className="flex flex-wrap items-center gap-1.5">
             {service.category && (
-              <span className="rounded-md border border-zinc-200/80 bg-zinc-100/80 px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-zinc-600 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+              <span className="rounded-md border border-border/80 bg-muted/80 px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-muted-foreground uppercase">
                 {service.category}
               </span>
             )}
@@ -386,7 +390,7 @@ const RecoveryCard = ({
 
           {/* Title - Fully readable, no clipping */}
           <div>
-            <h4 className="text-sm font-bold text-zinc-900 transition-colors group-hover:text-cyan-600 sm:text-base leading-snug dark:text-zinc-100 dark:group-hover:text-cyan-400">
+            <h4 className="text-sm font-bold text-foreground transition-colors group-hover:text-cyan-600 sm:text-base leading-snug dark:group-hover:text-cyan-400">
               {service.name}
             </h4>
           </div>
@@ -448,10 +452,10 @@ const RecoveryCard = ({
           )}
 
           {/* Key Parameters Grid */}
-          <div className="grid grid-cols-2 gap-1.5 border-t border-zinc-100 pt-2.5 dark:border-zinc-800/80">
+          <div className="grid grid-cols-2 gap-1.5 border-t border-border/70 pt-2.5">
             <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
               <Clock
-                className="size-3 shrink-0 text-zinc-400"
+                className="size-3 shrink-0 text-muted-foreground"
                 strokeWidth={1.5}
               />
               <span className="truncate">
@@ -464,7 +468,7 @@ const RecoveryCard = ({
 
             <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
               <Users
-                className="size-3 shrink-0 text-zinc-400"
+                className="size-3 shrink-0 text-muted-foreground"
                 strokeWidth={1.5}
               />
               <span className="truncate">{service.athleteCount} спортисти</span>
@@ -473,7 +477,7 @@ const RecoveryCard = ({
             {(service.numberOfDays || 1) > 1 && (
               <div className="col-span-2 flex items-center gap-1.5 text-[11px] text-muted-foreground">
                 <Calendar
-                  className="size-3 shrink-0 text-zinc-400"
+                  className="size-3 shrink-0 text-muted-foreground"
                   strokeWidth={1.5}
                 />
                 <span className="truncate">
@@ -486,27 +490,27 @@ const RecoveryCard = ({
 
           {/* Required Resources pills */}
           {service.requiredResources && (
-            <div className="flex flex-wrap gap-1 pt-1 text-[10px] text-zinc-500">
+            <div className="flex flex-wrap gap-1 pt-1 text-[10px] text-muted-foreground">
               {(service.requiredResources.compressors ?? 0) > 0 && (
-                <span className="inline-flex items-center gap-1 rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
+                <span className="inline-flex items-center gap-1 rounded bg-muted px-1.5 py-0.5">
                   <span className="size-1 rounded-full bg-emerald-500" />
                   {service.requiredResources.compressors} компресора
                 </span>
               )}
               {(service.requiredResources.attachments?.legs ?? 0) > 0 && (
-                <span className="inline-flex items-center gap-1 rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
+                <span className="inline-flex items-center gap-1 rounded bg-muted px-1.5 py-0.5">
                   <span className="size-1 rounded-full bg-cyan-500" />
                   {service.requiredResources.attachments?.legs} КРАКА
                 </span>
               )}
               {(service.requiredResources.attachments?.arms ?? 0) > 0 && (
-                <span className="inline-flex items-center gap-1 rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
+                <span className="inline-flex items-center gap-1 rounded bg-muted px-1.5 py-0.5">
                   <span className="size-1 rounded-full bg-blue-500" />
                   {service.requiredResources.attachments?.arms} РЪЦЕ
                 </span>
               )}
               {(service.requiredResources.attachments?.hips ?? 0) > 0 && (
-                <span className="inline-flex items-center gap-1 rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
+                <span className="inline-flex items-center gap-1 rounded bg-muted px-1.5 py-0.5">
                   <span className="size-1 rounded-full bg-purple-500" />
                   {service.requiredResources.attachments?.hips} ТАЗ
                 </span>
@@ -516,10 +520,10 @@ const RecoveryCard = ({
         </div>
 
         {/* Bottom Area: Price and Actions */}
-        <div className="mt-3.5 border-t border-zinc-100 pt-3 dark:border-zinc-800/80">
+        <div className="mt-3.5 border-t border-border/70 pt-3">
           <div className="mb-3 flex items-baseline justify-between">
             <div>
-              <span className="text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl dark:text-white">
+              <span className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                 {formatPrice(service.price)}
               </span>
               <span className="ml-1 text-[11px] font-medium text-muted-foreground">
@@ -545,7 +549,7 @@ const RecoveryCard = ({
               variant="outline"
               size="sm"
               onClick={onEdit}
-              className="h-8.5 rounded-xl border-zinc-200 text-[11px] font-medium tracking-wide text-zinc-700 shadow-none transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900 flex items-center justify-center gap-1.5 cursor-pointer"
+              className="h-8.5 rounded-xl border-border text-[11px] font-medium tracking-wide text-foreground/80 shadow-none transition-colors hover:bg-muted flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Edit size={13} />
               <span>Редакция</span>
