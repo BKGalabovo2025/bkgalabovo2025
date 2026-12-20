@@ -39,9 +39,9 @@ export function UserNav() {
       <DropdownMenuTrigger asChild>
         <Button
           variant="ghost"
-          className="relative size-10 overflow-hidden rounded-full border border-zinc-300 p-0 shadow-xs transition-all hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"
+          className="relative size-10 overflow-hidden rounded-full border border-border p-0 shadow-xs transition-all hover:bg-muted"
         >
-          <Avatar className="size-9 border-2 border-white dark:border-zinc-900">
+          <Avatar className="size-9 border-2 border-background">
             <AvatarImage src={user.photoURL || ""} alt={user.email || "User"} />
             <AvatarFallback className="bg-zinc-950 text-[10px] font-bold text-white">
               {initials}
@@ -50,13 +50,13 @@ export function UserNav() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
-        className="w-64 rounded-2xl border-zinc-100 p-2 shadow-2xl dark:border-zinc-800"
+        className="w-64 rounded-2xl border-border p-2 shadow-2xl"
         align="end"
         forceMount
       >
         <DropdownMenuLabel className="p-4 font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="flex items-center gap-2 text-xs font-bold tracking-widest text-zinc-400 uppercase">
+            <p className="flex items-center gap-2 text-xs font-bold tracking-widest text-muted-foreground uppercase">
               <Shield size={12} className="text-emerald-500" /> Администратор
             </p>
             <p className="truncate pt-1 text-sm leading-none font-medium text-foreground">
@@ -64,11 +64,11 @@ export function UserNav() {
             </p>
           </div>
         </DropdownMenuLabel>
-        <DropdownMenuSeparator className="mx-2 bg-zinc-50 dark:bg-zinc-800" />
+        <DropdownMenuSeparator className="mx-2 bg-border" />
         <DropdownMenuGroup className="p-1">
           <DropdownMenuItem
             onClick={() => router.push("/settings/profile")}
-            className="cursor-pointer rounded-xl px-3 py-2.5 text-xs font-medium tracking-wider text-zinc-600 uppercase transition-colors hover:text-zinc-950 focus:bg-zinc-50 dark:text-zinc-400 dark:hover:text-white dark:focus:bg-zinc-900"
+            className="cursor-pointer rounded-xl px-3 py-2.5 text-xs font-medium tracking-wider text-muted-foreground uppercase transition-colors hover:text-foreground focus:bg-muted"
           >
             <User className="mr-3 size-4" strokeWidth={1.5} />
             Моят Профил
@@ -78,7 +78,7 @@ export function UserNav() {
           </DropdownMenuItem>
           <DropdownMenuItem
             onClick={() => router.push("/settings")}
-            className="cursor-pointer rounded-xl px-3 py-2.5 text-xs font-medium tracking-wider text-zinc-600 uppercase transition-colors hover:text-zinc-950 focus:bg-zinc-50 dark:text-zinc-400 dark:hover:text-white dark:focus:bg-zinc-900"
+            className="cursor-pointer rounded-xl px-3 py-2.5 text-xs font-medium tracking-wider text-muted-foreground uppercase transition-colors hover:text-foreground focus:bg-muted"
           >
             <Settings className="mr-3 size-4" strokeWidth={1.5} />
             Настройки
@@ -90,7 +90,7 @@ export function UserNav() {
             onClick={() =>
               setTheme(resolvedTheme === "dark" ? "light" : "dark")
             }
-            className="cursor-pointer rounded-xl px-3 py-2.5 text-xs font-medium tracking-wider text-zinc-600 uppercase transition-colors hover:text-zinc-950 focus:bg-zinc-50 dark:text-zinc-400 dark:hover:text-white dark:focus:bg-zinc-900"
+            className="cursor-pointer rounded-xl px-3 py-2.5 text-xs font-medium tracking-wider text-muted-foreground uppercase transition-colors hover:text-foreground focus:bg-muted"
           >
             {resolvedTheme === "dark" ? (
               <Sun className="mr-3 size-4 text-amber-400" strokeWidth={1.5} />
@@ -103,7 +103,7 @@ export function UserNav() {
             {resolvedTheme === "dark" ? "Светла тема" : "Тъмна тема"}
           </DropdownMenuItem>
         </DropdownMenuGroup>
-        <DropdownMenuSeparator className="mx-2 bg-zinc-50 dark:bg-zinc-800" />
+        <DropdownMenuSeparator className="mx-2 bg-border" />
         <DropdownMenuItem
           onClick={handleLogout}
           className="cursor-pointer rounded-xl px-3 py-2.5 text-xs font-medium tracking-wider text-rose-500 uppercase transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/30"

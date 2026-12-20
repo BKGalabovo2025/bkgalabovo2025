@@ -51,7 +51,7 @@ export function FeedbackDashboardCard() {
   const totalCount = stats?.totalSubmissions || submissions.length;
 
   return (
-    <BentoCard className="flex flex-col justify-between rounded-2xl border border-zinc-200/80 bg-white p-3.5 sm:p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+    <BentoCard className="flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-3.5 sm:p-4 shadow-none">
       <div>
         {/* Header */}
         <div className="mb-3 flex items-center justify-between">
@@ -69,7 +69,7 @@ export function FeedbackDashboardCard() {
               <h2 className="text-xs font-bold text-foreground">
                 Отзиви и препоръки
               </h2>
-              <p className="text-[10px] text-zinc-400">
+              <p className="text-[10px] text-muted-foreground">
                 Обратна връзка от сайта
               </p>
             </div>
@@ -85,7 +85,7 @@ export function FeedbackDashboardCard() {
                 ⭐ {avgRating.toFixed(1)} ({totalCount})
               </span>
             ) : (
-              <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-[10px] font-medium text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+              <span className="rounded-full bg-muted px-2.5 py-0.5 text-[10px] font-medium text-muted-foreground">
                 0 отзива
               </span>
             )}
@@ -98,7 +98,7 @@ export function FeedbackDashboardCard() {
             {recentReviews.map((rev) => (
               <div
                 key={rev.id}
-                className="group flex flex-col gap-1 rounded-xl border border-amber-100/70 bg-amber-50/20 p-2 sm:p-2.5 transition-all hover:border-amber-300 hover:shadow-2xs dark:border-zinc-800 dark:bg-zinc-900"
+                className="group flex flex-col gap-1 rounded-xl border border-amber-100/70 bg-amber-50/20 p-2 sm:p-2.5 transition-all hover:border-amber-300 hover:shadow-2xs dark:border-border dark:bg-card"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
@@ -132,12 +132,12 @@ export function FeedbackDashboardCard() {
                     &ldquo;{rev.highlightQuote}&rdquo;
                   </p>
                 ) : (
-                  <p className="text-[10px] text-zinc-400 italic">
+                  <p className="text-[10px] text-muted-foreground italic">
                     (Оценка без писмен коментар)
                   </p>
                 )}
 
-                <div className="flex items-center justify-between text-[10px] text-zinc-400">
+                <div className="flex items-center justify-between text-[10px] text-muted-foreground">
                   <span className="max-w-40 truncate">
                     {rev.eventTitle ||
                       rev.campaignTitle ||
@@ -154,7 +154,7 @@ export function FeedbackDashboardCard() {
             ))}
           </div>
         ) : (
-          <div className="my-2 flex items-center gap-3 rounded-2xl border border-zinc-100 bg-zinc-50/70 p-3.5 dark:border-zinc-800/80 dark:bg-zinc-800/40">
+          <div className="my-2 flex items-center gap-3 rounded-2xl border border-border/70 bg-muted/40 p-3.5">
             <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-500 dark:bg-amber-950/60 dark:text-amber-400">
               <MessageSquare className="size-4" />
             </div>
@@ -171,10 +171,10 @@ export function FeedbackDashboardCard() {
       </div>
 
       {/* Footer */}
-      <div className="mt-4 border-t border-zinc-100 pt-3 dark:border-zinc-800">
+      <div className="mt-4 border-t border-border pt-3">
         <Link
           href="/feedback"
-          className="group flex items-center justify-between text-xs font-semibold text-zinc-600 transition-colors hover:text-amber-600 dark:text-zinc-400 dark:hover:text-amber-400"
+          className="group flex items-center justify-between text-xs font-semibold text-muted-foreground transition-colors hover:text-amber-600 dark:hover:text-amber-400"
         >
           <span>Център за отзиви</span>
           <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />

@@ -152,7 +152,7 @@ export const Sidebar = React.forwardRef<
             role="dialog"
             aria-modal="true"
             className={cn(
-              "pointer-events-auto fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col overflow-y-auto no-scrollbar border-r border-zinc-200 bg-white shadow-2xl transition-all duration-300 ease-in-out dark:border-zinc-800 dark:bg-zinc-950",
+              "pointer-events-auto fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col overflow-y-auto no-scrollbar border-r border-sidebar-border bg-sidebar text-sidebar-foreground shadow-2xl transition-all duration-300 ease-in-out",
               open
                 ? "visible translate-x-0 opacity-100"
                 : "invisible -translate-x-full opacity-0 pointer-events-none",
@@ -170,7 +170,7 @@ export const Sidebar = React.forwardRef<
       <div
         ref={ref}
         className={cn(
-          "group peer hidden shrink-0 border-r border-sidebar-border bg-white text-sidebar-foreground transition-all duration-300 ease-in-out md:flex md:flex-col overflow-hidden dark:bg-zinc-950",
+          "group peer hidden shrink-0 border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-all duration-300 ease-in-out md:flex md:flex-col overflow-hidden",
           open
             ? "w-64 min-w-64 max-w-64 opacity-100"
             : "w-0 min-w-0 max-w-0 border-r-0 opacity-0 pointer-events-none",
@@ -308,7 +308,7 @@ export const SidebarTrigger = React.forwardRef<
       ref={ref}
       aria-label={open ? "Затвори меню" : "Отвори меню"}
       className={cn(
-        "relative z-30 flex size-10 items-center justify-center rounded-xl border border-zinc-300 bg-white text-zinc-900 shadow-xs transition-all hover:bg-zinc-100 active:scale-95 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:hover:bg-zinc-800 focus-visible:ring-2 focus-visible:ring-primary",
+        "relative z-30 flex size-10 items-center justify-center rounded-xl border border-border bg-background text-foreground shadow-xs transition-all hover:bg-muted active:scale-95 focus-visible:ring-2 focus-visible:ring-primary",
         className
       )}
       onClick={(e) => {

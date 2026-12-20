@@ -99,7 +99,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
       <SidebarHeader className="flex h-auto flex-col gap-4 border-none p-6">
         <div className="flex w-full items-center justify-between">
           <div className="flex items-center gap-3 overflow-hidden">
-            <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-900">
+            <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-muted">
               <Link
                 prefetch={false}
                 href="/"
@@ -131,7 +131,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
               type="button"
               aria-label="Свий страничната лента"
               onClick={() => setOpen(!open)}
-              className="rounded-lg p-2 text-zinc-400 transition-colors hover:bg-zinc-100 lg:hidden dark:hover:bg-zinc-800"
+              className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:hidden"
             >
               <PanelLeft size={18} />
             </button>

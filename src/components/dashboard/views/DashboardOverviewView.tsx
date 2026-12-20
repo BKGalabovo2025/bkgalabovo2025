@@ -161,7 +161,7 @@ export function DashboardOverviewView() {
     }
     return (
       <div className="space-y-2.5">
-        <div className="space-y-1 border-b border-emerald-100 pb-2 text-zinc-700 dark:border-emerald-800/50 dark:text-zinc-300">
+        <div className="space-y-1 border-b border-emerald-100 pb-2 text-foreground/80 dark:border-emerald-800/50">
           <div className="flex items-center justify-between text-[11px] leading-tight">
             <span className="font-normal text-muted-foreground">
               Тренировки:
@@ -354,7 +354,7 @@ export function DashboardOverviewView() {
         <div className="text-[12px] leading-tight font-medium text-emerald-800 dark:text-emerald-300">
           Всички стоки са в наличност.
         </div>
-        <div className="text-[10px] text-zinc-500">
+        <div className="text-[10px] text-muted-foreground">
           Към каталога на магазина
         </div>
       </div>
@@ -364,7 +364,7 @@ export function DashboardOverviewView() {
   return (
     <div className="space-y-5 duration-500 animate-in fade-in">
       {/* Quick Actions Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-zinc-200/80 bg-white/80 p-3 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/60">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-border/80 bg-card/80 p-3 shadow-xs">
         <div className="flex items-center gap-2 text-xs font-bold text-foreground/80">
           <Sparkles className="size-4 text-emerald-600 dark:text-emerald-400" />
           <span>Бързи действия:</span>
@@ -374,7 +374,7 @@ export function DashboardOverviewView() {
             asChild
             size="sm"
             variant="outline"
-            className="h-8 gap-1.5 rounded-xl border-zinc-200 text-xs font-semibold shadow-2xs hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-800"
+            className="h-8 gap-1.5 rounded-xl border-border text-xs font-semibold shadow-2xs hover:bg-muted"
           >
             <Link href="/sales/new">
               <PlusCircle className="size-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -386,7 +386,7 @@ export function DashboardOverviewView() {
             asChild
             size="sm"
             variant="outline"
-            className="h-8 gap-1.5 rounded-xl border-zinc-200 text-xs font-semibold shadow-2xs hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-800"
+            className="h-8 gap-1.5 rounded-xl border-border text-xs font-semibold shadow-2xs hover:bg-muted"
           >
             <Link href="/members/new">
               <UserPlus className="size-3.5 text-blue-600 dark:text-blue-400" />
@@ -398,7 +398,7 @@ export function DashboardOverviewView() {
             asChild
             size="sm"
             variant="outline"
-            className="h-8 gap-1.5 rounded-xl border-zinc-200 text-xs font-semibold shadow-2xs hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-800"
+            className="h-8 gap-1.5 rounded-xl border-border text-xs font-semibold shadow-2xs hover:bg-muted"
           >
             <Link href={isRecoveryZone ? "/schedule/recovery" : "/schedule"}>
               <Calendar className="size-3.5 text-indigo-600 dark:text-indigo-400" />
@@ -410,7 +410,7 @@ export function DashboardOverviewView() {
             asChild
             size="sm"
             variant="outline"
-            className="h-8 gap-1.5 rounded-xl border-zinc-200 text-xs font-semibold shadow-2xs hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-800"
+            className="h-8 gap-1.5 rounded-xl border-border text-xs font-semibold shadow-2xs hover:bg-muted"
           >
             <Link
               href={isRecoveryZone ? "/catalogs/recovery" : "/catalogs/shop"}

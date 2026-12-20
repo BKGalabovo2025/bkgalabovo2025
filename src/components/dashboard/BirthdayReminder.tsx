@@ -102,18 +102,18 @@ export function BirthdayReminder() {
 
   if (loading) {
     return (
-      <BentoCard className="flex flex-col justify-between rounded-2xl border border-zinc-200/80 bg-white p-3.5 sm:p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+      <BentoCard className="flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-3.5 sm:p-4 shadow-none">
         <div className="mb-3 flex items-center gap-2.5">
           <div className="flex size-7 items-center justify-center rounded-lg bg-rose-50 text-rose-500 dark:bg-rose-950/50">
             <Gift className="size-3.5" strokeWidth={1.75} />
           </div>
           <div>
             <h2 className="text-xs font-bold text-foreground">Рождени дни</h2>
-            <p className="text-[10px] text-zinc-400">Клубен календар</p>
+            <p className="text-[10px] text-muted-foreground">Клубен календар</p>
           </div>
         </div>
         <div className="flex h-24 items-center justify-center">
-          <Loader2 className="size-5 animate-spin text-zinc-300" />
+          <Loader2 className="size-5 animate-spin text-muted-foreground/50" />
         </div>
       </BentoCard>
     );
@@ -122,7 +122,7 @@ export function BirthdayReminder() {
   // When no birthdays in next 14 days, show friendly calm card with closest next birthday
   if (upcomingBirthdays.length === 0) {
     return (
-      <BentoCard className="flex flex-col justify-between rounded-2xl border border-zinc-200/80 bg-white p-3.5 sm:p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+      <BentoCard className="flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-3.5 sm:p-4 shadow-none">
         <div>
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
@@ -133,15 +133,17 @@ export function BirthdayReminder() {
                 <h2 className="text-xs font-bold text-foreground">
                   Рождени дни
                 </h2>
-                <p className="text-[11px] text-zinc-400">Клубен календар</p>
+                <p className="text-[11px] text-muted-foreground">
+                  Клубен календар
+                </p>
               </div>
             </div>
-            <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-[10px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
+            <span className="rounded-full bg-muted px-2.5 py-0.5 text-[10px] font-medium text-muted-foreground">
               14 дни: 0
             </span>
           </div>
 
-          <div className="my-2 rounded-2xl border border-zinc-100 bg-zinc-50/70 p-3.5 dark:border-zinc-800/80 dark:bg-zinc-800/40">
+          <div className="my-2 rounded-2xl border border-border/70 bg-muted/40 p-3.5">
             <div className="flex items-center gap-3">
               <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-500 dark:bg-rose-950/60 dark:text-rose-400">
                 <PartyPopper className="size-4" />
@@ -169,10 +171,10 @@ export function BirthdayReminder() {
           </div>
         </div>
 
-        <div className="mt-4 border-t border-zinc-100 pt-3 dark:border-zinc-800">
+        <div className="mt-4 border-t border-border pt-3">
           <Link
             href="/members"
-            className="group flex items-center justify-between text-xs font-semibold text-zinc-600 transition-colors hover:text-rose-600 dark:text-zinc-400 dark:hover:text-rose-400"
+            className="group flex items-center justify-between text-xs font-semibold text-muted-foreground transition-colors hover:text-rose-600 dark:hover:text-rose-400"
           >
             <span>Картотека на членовете</span>
             <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -183,7 +185,7 @@ export function BirthdayReminder() {
   }
 
   return (
-    <BentoCard className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-rose-200/80 bg-linear-to-br from-rose-50/50 via-white to-rose-50/20 p-3.5 sm:p-4 shadow-none dark:border-rose-900/50 dark:from-rose-950/20 dark:via-zinc-900 dark:to-zinc-900">
+    <BentoCard className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-rose-200/80 bg-linear-to-br from-rose-50/50 via-card to-rose-50/20 p-3.5 sm:p-4 shadow-none dark:border-rose-900/50 dark:from-rose-950/20 dark:via-card dark:to-card">
       <div>
         <div className="relative z-10 mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -212,7 +214,7 @@ export function BirthdayReminder() {
           {upcomingBirthdays.map((bday) => (
             <div
               key={bday.member.id}
-              className="group flex cursor-pointer items-center justify-between rounded-xl border border-rose-100/80 bg-white/95 p-2 sm:p-2.5 backdrop-blur-xs transition-all hover:border-rose-300 hover:shadow-2xs dark:border-zinc-800 dark:bg-zinc-900/95"
+              className="group flex cursor-pointer items-center justify-between rounded-xl border border-rose-100/80 bg-card/95 p-2 sm:p-2.5 backdrop-blur-xs transition-all hover:border-rose-300 hover:shadow-2xs dark:border-border"
               onClick={() => router.push(`/members/${bday.member.id}`)}
             >
               <div className="flex items-center gap-2.5">
@@ -243,11 +245,11 @@ export function BirthdayReminder() {
                     УТРЕ
                   </span>
                 ) : (
-                  <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[9px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
+                  <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-medium text-muted-foreground">
                     След {bday.diffDays} дни
                   </span>
                 )}
-                <span className="text-[10px] text-zinc-400">
+                <span className="text-[10px] text-muted-foreground">
                   {bday.nextBirthday.toLocaleDateString("bg-BG", {
                     day: "numeric",
                     month: "short",
@@ -259,7 +261,7 @@ export function BirthdayReminder() {
         </div>
       </div>
 
-      <div className="relative z-10 mt-4 border-t border-rose-200/50 pt-3 dark:border-zinc-800">
+      <div className="relative z-10 mt-4 border-t border-rose-200/50 pt-3 dark:border-border">
         <Link
           href="/members"
           className="group flex items-center justify-between text-xs font-semibold text-rose-900 transition-colors hover:text-rose-700 dark:text-rose-300 dark:hover:text-rose-100"

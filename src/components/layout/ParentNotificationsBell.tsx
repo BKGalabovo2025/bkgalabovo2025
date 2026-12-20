@@ -125,7 +125,7 @@ export function ParentNotificationsBell() {
           size="icon"
           aria-label={`Известия (${counts.totalPending} чакащи)`}
           className={cn(
-            "relative size-9 rounded-xl border border-zinc-200 bg-white shadow-xs transition-all hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:bg-zinc-900",
+            "relative size-9 rounded-xl border border-border bg-background shadow-xs transition-all hover:bg-muted",
             hasPending &&
               "border-amber-300 bg-amber-50/50 text-amber-700 hover:bg-amber-100 dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-400"
           )}
@@ -137,7 +137,7 @@ export function ParentNotificationsBell() {
             )}
           />
           {hasPending && (
-            <span className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-rose-600 text-[9px] font-bold text-white shadow-sm ring-2 ring-white dark:ring-zinc-950">
+            <span className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-rose-600 text-[9px] font-bold text-white shadow-sm ring-2 ring-background">
               {counts.totalPending > 9 ? "9+" : counts.totalPending}
             </span>
           )}
@@ -147,7 +147,7 @@ export function ParentNotificationsBell() {
       <DropdownMenuContent
         align="end"
         sideOffset={8}
-        className="w-80 rounded-2xl border border-zinc-200 bg-white p-2 shadow-xl dark:border-zinc-800 dark:bg-zinc-900"
+        className="w-80 rounded-2xl border border-border bg-popover p-2 shadow-xl"
       >
         <DropdownMenuLabel className="flex items-center justify-between px-3 py-2">
           <div className="flex items-center gap-2">
@@ -164,7 +164,7 @@ export function ParentNotificationsBell() {
             ) : (
               <Badge
                 variant="outline"
-                className="text-[10px] text-muted-foreground border-zinc-200 dark:border-zinc-700"
+                className="text-[10px] text-muted-foreground border-border"
               >
                 Всичко е прегледано
               </Badge>
@@ -177,7 +177,7 @@ export function ParentNotificationsBell() {
               disabled={isRefreshing}
               aria-label="Опресни известията"
               title="Опресни"
-              className="size-6 rounded-lg text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white cursor-pointer"
+              className="size-6 rounded-lg text-muted-foreground hover:text-foreground cursor-pointer"
             >
               <RefreshCw
                 className={cn("size-3.5", isRefreshing && "animate-spin")}
@@ -195,7 +195,7 @@ export function ParentNotificationsBell() {
                 <Link
                   href="/parents/requests"
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-between rounded-xl px-3 py-2.5 text-xs text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+                  className="flex items-center justify-between rounded-xl px-3 py-2.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
                   <div className="flex items-center gap-2.5">
                     <div className="flex size-7 items-center justify-center rounded-lg bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-400">
@@ -220,7 +220,7 @@ export function ParentNotificationsBell() {
                 <Link
                   href="/parents/absences"
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-between rounded-xl px-3 py-2.5 text-xs text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+                  className="flex items-center justify-between rounded-xl px-3 py-2.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
                   <div className="flex items-center gap-2.5">
                     <div className="flex size-7 items-center justify-center rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400">
@@ -245,7 +245,7 @@ export function ParentNotificationsBell() {
                 <Link
                   href="/parents/corrections"
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-between rounded-xl px-3 py-2.5 text-xs text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+                  className="flex items-center justify-between rounded-xl px-3 py-2.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
                   <div className="flex items-center gap-2.5">
                     <div className="flex size-7 items-center justify-center rounded-lg bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-400">
@@ -291,7 +291,7 @@ export function ParentNotificationsBell() {
                     <Link
                       href={`/members/${doc.memberId}`}
                       onClick={() => setIsOpen(false)}
-                      className="flex items-center justify-between rounded-xl px-2.5 py-2 text-xs text-zinc-700 transition-colors hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                      className="flex items-center justify-between rounded-xl px-2.5 py-2 text-xs text-foreground/80 transition-colors hover:bg-muted hover:text-foreground"
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         <div

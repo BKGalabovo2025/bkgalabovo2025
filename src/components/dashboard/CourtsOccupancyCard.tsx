@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Activity, ArrowRight, CheckCircle2, Clock } from "lucide-react";
 import Link from "next/link";
@@ -85,7 +85,7 @@ export function CourtsOccupancyCard() {
   const targetLink = isRecovery ? "/schedule/recovery" : "/schedule/courts";
 
   return (
-    <div className="flex h-full flex-col justify-between rounded-3xl border border-zinc-200/70 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="flex h-full flex-col justify-between rounded-3xl border border-border/70 bg-card p-6 shadow-xs">
       <div>
         {/* Header */}
         <div className="mb-5 flex items-center justify-between">
@@ -94,10 +94,10 @@ export function CourtsOccupancyCard() {
               <Activity className="size-4.5" strokeWidth={2.2} />
             </div>
             <div>
-              <h2 className="text-xs font-bold text-zinc-900 uppercase dark:text-zinc-100">
+              <h2 className="text-xs font-bold text-foreground uppercase">
                 {title}
               </h2>
-              <p className="text-[11px] text-zinc-400">{subtitle}</p>
+              <p className="text-[11px] text-muted-foreground">{subtitle}</p>
             </div>
           </div>
 
@@ -109,7 +109,7 @@ export function CourtsOccupancyCard() {
                 {totalBookings === 1 ? "резервация" : "резервации"}
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2.5 py-1 text-[11px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+              <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
                 Свободен график
               </span>
             )}
@@ -122,7 +122,7 @@ export function CourtsOccupancyCard() {
             {courtNamesOccupied.map((name) => (
               <span
                 key={name}
-                className="rounded-lg border border-zinc-200/60 bg-zinc-50 px-2 py-0.5 text-[11px] font-semibold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-800 dark:text-zinc-200"
+                className="rounded-lg border border-border/60 bg-muted/60 px-2 py-0.5 text-[11px] font-semibold text-foreground"
               >
                 {name}: Зает
               </span>
@@ -148,10 +148,10 @@ export function CourtsOccupancyCard() {
               return (
                 <div
                   key={res.id}
-                  className="flex items-center justify-between rounded-xl border border-zinc-100 bg-zinc-50/70 p-3 transition-colors hover:border-emerald-200 dark:border-zinc-800 dark:bg-zinc-800/40"
+                  className="flex items-center justify-between rounded-xl border border-border/70 bg-muted/40 p-3 transition-colors hover:border-emerald-200"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white text-xs font-bold text-emerald-700 shadow-2xs dark:bg-zinc-800 dark:text-emerald-300">
+                    <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-background text-xs font-bold text-emerald-700 shadow-2xs dark:text-emerald-300">
                       {res.courtId ? `К${res.courtId}` : "Р"}
                     </div>
 
@@ -159,8 +159,8 @@ export function CourtsOccupancyCard() {
                       <div className="text-xs font-semibold text-foreground">
                         {res.clientName || "Гост"}
                       </div>
-                      <div className="flex items-center gap-1.5 text-[11px] text-zinc-500">
-                        <Clock className="size-3 text-zinc-400" />
+                      <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                        <Clock className="size-3 text-muted-foreground/80" />
                         <span>
                           {startTimeStr} – {endTimeStr} ч.
                         </span>
@@ -195,7 +195,7 @@ export function CourtsOccupancyCard() {
             })}
           </div>
         ) : (
-          <div className="flex items-center gap-3 rounded-2xl border border-zinc-100 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-800/30">
+          <div className="flex items-center gap-3 rounded-2xl border border-border/70 bg-muted/40 p-4">
             <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400">
               <CheckCircle2 className="size-4.5" />
             </div>
@@ -216,7 +216,7 @@ export function CourtsOccupancyCard() {
       </div>
 
       {/* Footer */}
-      <div className="mt-5 border-t border-zinc-100 pt-3 dark:border-zinc-800">
+      <div className="mt-5 border-t border-border pt-3">
         <Link
           href={targetLink}
           className="group flex items-center justify-between text-xs font-semibold text-zinc-600 transition-colors hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-white"
