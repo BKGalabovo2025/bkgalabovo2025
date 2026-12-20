@@ -160,15 +160,15 @@ export const BlockSlotDialog: React.FC<BlockSlotDialogProps> = ({
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-xl md:max-w-2xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+      <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-xl md:max-w-2xl flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
         {/* Fixed Header */}
-        <div className="shrink-0 flex items-center justify-between border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div className="shrink-0 flex items-center justify-between border-b border-border/70 bg-muted/40 px-4 py-3 sm:px-5 sm:py-3.5 dark:bg-zinc-900/40">
           <div className="flex items-center gap-3 pr-8">
             <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400">
               <ShieldAlert className="size-4" />
             </div>
             <div className="min-w-0">
-              <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
+              <DialogTitle className="truncate text-base font-bold text-foreground sm:text-lg">
                 {isEditMode
                   ? "Редактиране на блокиран период"
                   : "Блокиране на часове"}
@@ -192,13 +192,13 @@ export const BlockSlotDialog: React.FC<BlockSlotDialogProps> = ({
                 name="title"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-[10px] font-bold tracking-widest text-zinc-400 uppercase">
+                    <FormLabel className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
                       Причина
                     </FormLabel>
                     <FormControl>
                       <Input
                         placeholder="Напр. Поддръжка, Турнир..."
-                        className="h-9 rounded-xl border-zinc-200 bg-zinc-50/50 font-medium transition-all focus:bg-white focus:ring-0 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-zinc-900"
+                        className="h-9 rounded-xl border-border bg-muted/40 font-medium transition-all focus:bg-white focus:ring-0 dark:focus:bg-zinc-900"
                         {...field}
                       />
                     </FormControl>
@@ -224,10 +224,10 @@ export const BlockSlotDialog: React.FC<BlockSlotDialogProps> = ({
                 render={({ field }) => (
                   <FormItem>
                     <div className="mb-2 flex items-center justify-between">
-                      <div className="text-[10px] font-bold tracking-widest text-zinc-400 uppercase">
+                      <div className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
                         Избор на кортове
                       </div>
-                      <div className="flex items-center space-x-2 rounded-xl border border-zinc-100 bg-zinc-50 px-3 py-1.5 dark:border-zinc-800 dark:bg-zinc-900">
+                      <div className="flex items-center space-x-2 rounded-xl border border-border/70 bg-muted/50 px-3 py-1.5">
                         <Checkbox
                           id="all-courts"
                           checked={field.value?.length === courtCount}
@@ -238,7 +238,7 @@ export const BlockSlotDialog: React.FC<BlockSlotDialogProps> = ({
                         />
                         <label
                           htmlFor="all-courts"
-                          className="cursor-pointer text-[10px] font-black tracking-widest text-zinc-500 uppercase"
+                          className="cursor-pointer text-[10px] font-black tracking-widest text-muted-foreground uppercase"
                         >
                           Всички
                         </label>
@@ -253,7 +253,7 @@ export const BlockSlotDialog: React.FC<BlockSlotDialogProps> = ({
                             "flex cursor-pointer items-center gap-2.5 rounded-xl border p-2.5 transition-all text-xs font-semibold",
                             field.value?.includes(id)
                               ? "border-primary/30 bg-primary/5 text-primary"
-                              : "border-zinc-200 bg-zinc-50/50 text-zinc-600 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/40 dark:text-zinc-400"
+                              : "border-border bg-muted/40 text-muted-foreground hover:border-zinc-300 dark:bg-zinc-900/40"
                           )}
                           onClick={() =>
                             handleCourtToggle(id, field.value, field.onChange)
@@ -274,11 +274,11 @@ export const BlockSlotDialog: React.FC<BlockSlotDialogProps> = ({
             </div>
 
             {/* Fixed Sticky Footer */}
-            <div className="shrink-0 flex items-center justify-end gap-2 border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+            <div className="shrink-0 flex items-center justify-end gap-2 border-t border-border/70 bg-muted/50 px-4 py-2.5 sm:px-5 sm:py-3">
               <Button
                 type="button"
                 variant="ghost"
-                className="h-9 rounded-xl px-4 text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+                className="h-9 rounded-xl px-4 text-xs font-bold text-muted-foreground hover:text-foreground"
                 onClick={() => setIsOpen(false)}
               >
                 Отказ

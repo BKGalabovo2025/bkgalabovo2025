@@ -42,13 +42,13 @@ export const ReservationStep4Review = () => {
   return (
     <div className="space-y-6 duration-300 animate-in fade-in slide-in-from-right-4">
       <div className="space-y-4 rounded-4xl border border-white/40 bg-white/60 p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-xl dark:border-zinc-800/50 dark:bg-zinc-900/40 dark:shadow-[0_8px_30px_rgb(0,0,0,0.1)]">
-        <div className="flex items-center justify-between border-b border-zinc-200 pb-4 dark:border-zinc-800">
+        <div className="flex items-center justify-between border-b border-border pb-4">
           <div className="flex items-center gap-3">
             <div className="flex size-10 items-center justify-center rounded-xl bg-zinc-900 font-bold text-white dark:bg-white dark:text-zinc-900">
               {!isRecoveryZone ? courtId : <Activity className="size-5" />}
             </div>
             <div className="max-w-45">
-              <p className="text-[9px] font-black tracking-widest text-zinc-400 uppercase">
+              <p className="text-[9px] font-black tracking-widest text-muted-foreground uppercase">
                 {!isRecoveryZone ? "Избран Корт" : "Избрана Услуга"}
               </p>
               <p className="truncate text-sm font-bold text-foreground">
@@ -59,7 +59,7 @@ export const ReservationStep4Review = () => {
             </div>
           </div>
           <div className="text-right">
-            <p className="text-[9px] font-black tracking-widest text-zinc-400 uppercase">
+            <p className="text-[9px] font-black tracking-widest text-muted-foreground uppercase">
               Обща Сума
             </p>
             <p className="text-xl font-black tracking-tight text-primary">
@@ -70,7 +70,7 @@ export const ReservationStep4Review = () => {
 
         <div className="grid grid-cols-2 gap-6">
           <div className="space-y-1">
-            <p className="flex items-center gap-1 text-[9px] font-black tracking-widest text-zinc-400 uppercase">
+            <p className="flex items-center gap-1 text-[9px] font-black tracking-widest text-muted-foreground uppercase">
               <Clock className="size-3" /> График
             </p>
             <p className="text-xs font-bold text-foreground/80">
@@ -88,7 +88,7 @@ export const ReservationStep4Review = () => {
             </p>
           </div>
           <div className="space-y-1">
-            <p className="flex items-center gap-1 text-[9px] font-black tracking-widest text-zinc-400 uppercase">
+            <p className="flex items-center gap-1 text-[9px] font-black tracking-widest text-muted-foreground uppercase">
               <User className="size-3" /> Клиент
             </p>
             <p className="truncate text-xs font-bold text-foreground/80">
@@ -105,8 +105,8 @@ export const ReservationStep4Review = () => {
         </div>
 
         {selectedZone && (
-          <div className="border-t border-zinc-200 pt-4 dark:border-zinc-800">
-            <p className="flex items-center gap-1 text-[9px] font-black tracking-widest text-zinc-400 uppercase">
+          <div className="border-t border-border pt-4">
+            <p className="flex items-center gap-1 text-[9px] font-black tracking-widest text-muted-foreground uppercase">
               <Activity className="size-3" /> Избрана Зона
             </p>
             <p className="text-sm font-bold tracking-wider text-cyan-600 uppercase">
@@ -120,10 +120,10 @@ export const ReservationStep4Review = () => {
       <div className="space-y-4 rounded-4xl border border-white/40 bg-white/60 p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-xl dark:border-zinc-800/50 dark:bg-zinc-900/40 dark:shadow-[0_8px_30px_rgb(0,0,0,0.1)]">
         <div className="flex items-center justify-between">
           <div>
-            <h4 className="text-xs font-black tracking-wider text-zinc-900 uppercase dark:text-white">
+            <h4 className="text-xs font-black tracking-wider text-foreground uppercase">
               {isEditMode ? "Статус на плащане" : "Плащане при създаване?"}
             </h4>
-            <p className="mt-1 text-[10px] font-bold tracking-tight text-zinc-400 uppercase">
+            <p className="mt-1 text-[10px] font-bold tracking-tight text-muted-foreground uppercase">
               {isEditMode
                 ? "Промяна на статуса на плащане"
                 : "Маркирайте резервацията като платена веднага"}
@@ -138,9 +138,7 @@ export const ReservationStep4Review = () => {
             }}
             className={cn(
               "relative h-6 w-12 rounded-full p-1 transition-all duration-300 focus:outline-none",
-              form.watch("status") === "paid"
-                ? "bg-emerald-500"
-                : "bg-zinc-200 dark:bg-zinc-800"
+              form.watch("status") === "paid" ? "bg-emerald-500" : "bg-muted"
             )}
           >
             <div
@@ -163,7 +161,7 @@ export const ReservationStep4Review = () => {
                   "h-10 rounded-xl text-[10px] font-bold tracking-wider uppercase transition-all",
                   form.watch("paymentMethod") === method
                     ? "bg-emerald-500 text-white shadow-md shadow-emerald-500/20"
-                    : "border border-zinc-200 bg-white text-zinc-500 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950"
+                    : "border border-border bg-card text-muted-foreground hover:border-zinc-300"
                 )}
               >
                 {(() => {
@@ -183,11 +181,11 @@ export const ReservationStep4Review = () => {
               id="applyPaymentToPackage"
               checked={applyPaymentToPackage}
               onChange={(e) => setApplyPaymentToPackage(e.target.checked)}
-              className="size-4 rounded border-zinc-300 text-emerald-600 focus:ring-emerald-500 dark:border-zinc-700"
+              className="size-4 rounded border-border text-emerald-600 focus:ring-emerald-500"
             />
             <label
               htmlFor="applyPaymentToPackage"
-              className="text-[11px] leading-none font-medium text-zinc-600 peer-disabled:cursor-not-allowed peer-disabled:opacity-70 dark:text-zinc-300"
+              className="text-[11px] leading-none font-medium text-muted-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
             >
               Приложи плащането/статуса за всички дни от пакета (Препоръчително)
             </label>
@@ -203,10 +201,10 @@ export const ReservationStep4Review = () => {
           render={({ field }) => (
             <FormItem className="flex flex-row items-center justify-between space-y-0">
               <div className="space-y-1">
-                <FormLabel className="cursor-pointer text-xs font-black tracking-wider text-zinc-900 uppercase dark:text-white">
+                <FormLabel className="cursor-pointer text-xs font-black tracking-wider text-foreground uppercase">
                   Изпрати потвърждение
                 </FormLabel>
-                <p className="text-[10px] font-bold tracking-tight text-zinc-400 uppercase">
+                <p className="text-[10px] font-bold tracking-tight text-muted-foreground uppercase">
                   Системата автоматично ще изпрати имейл с детайли за
                   резервацията
                 </p>
@@ -217,7 +215,7 @@ export const ReservationStep4Review = () => {
                   onClick={() => field.onChange(!field.value)}
                   className={cn(
                     "relative h-6 w-11 rounded-full p-1 transition-all duration-300 focus:outline-none",
-                    field.value ? "bg-primary" : "bg-zinc-200 dark:bg-zinc-800"
+                    field.value ? "bg-primary" : "bg-muted"
                   )}
                 >
                   <div
@@ -239,7 +237,7 @@ export const ReservationStep4Review = () => {
         name="notes"
         render={({ field }) => (
           <FormItem>
-            <FormLabel className="text-[10px] font-black tracking-widest text-zinc-400 uppercase">
+            <FormLabel className="text-[10px] font-black tracking-widest text-muted-foreground uppercase">
               Бележки (опц.)
             </FormLabel>
             <FormControl>

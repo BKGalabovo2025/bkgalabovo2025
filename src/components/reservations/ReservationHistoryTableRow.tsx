@@ -101,7 +101,7 @@ const getStatusStyles = (status: string) => {
     case "unpaid":
       return "bg-amber-500/10 text-amber-600";
     default:
-      return "bg-zinc-500/10 text-zinc-600";
+      return "bg-zinc-500/10 text-muted-foreground";
   }
 };
 
@@ -135,7 +135,7 @@ export function ReservationHistoryTableRow({
           <span className="font-semibold text-foreground">
             {format(startTime, "dd MMM yyyy", { locale: bg })}
           </span>
-          <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-400">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
             <Clock className="size-3" />
             {format(startTime, "HH:mm")} - {format(endTime, "HH:mm")}
           </div>
@@ -151,7 +151,7 @@ export function ReservationHistoryTableRow({
           <span className="text-sm font-bold text-foreground">
             {getReservationTitle(res)}
           </span>
-          <span className="text-[10px] font-medium tracking-tight text-zinc-400 uppercase">
+          <span className="text-[10px] font-medium tracking-tight text-muted-foreground uppercase">
             {res.client2Phone
               ? `${res.clientPhone} / ${res.client2Phone}`
               : res.clientPhone}
@@ -162,7 +162,7 @@ export function ReservationHistoryTableRow({
         {res.courtId ? (
           <Badge
             variant="outline"
-            className="gap-1.5 rounded-lg border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[10px] font-bold whitespace-nowrap dark:border-zinc-800 dark:bg-zinc-900"
+            className="gap-1.5 rounded-lg border-border bg-muted/50 px-2.5 py-1 text-[10px] font-bold whitespace-nowrap"
           >
             <MapPin className="size-3 text-primary" />
             Корт {res.courtId}
@@ -170,7 +170,7 @@ export function ReservationHistoryTableRow({
         ) : (
           <Badge
             variant="outline"
-            className="gap-1.5 rounded-lg border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[10px] font-bold dark:border-zinc-800 dark:bg-zinc-900"
+            className="gap-1.5 rounded-lg border-border bg-muted/50 px-2.5 py-1 text-[10px] font-bold"
           >
             <Activity className="size-3 text-emerald-500" />
             {(() => {
@@ -193,13 +193,13 @@ export function ReservationHistoryTableRow({
       </TableCell>
       <TableCell>
         {isPackageTail ? (
-          <span className="text-xs font-bold text-zinc-400 italic">
+          <span className="text-xs font-bold text-muted-foreground italic">
             в пакета
           </span>
         ) : (
           <span className="flex items-center gap-1 text-sm font-bold text-foreground">
             {displayPrice}
-            <span className="text-[10px] text-zinc-400">
+            <span className="text-[10px] text-muted-foreground">
               {res.currency || "EUR"}
             </span>
           </span>
@@ -210,7 +210,7 @@ export function ReservationHistoryTableRow({
           <div className="flex size-6 items-center justify-center rounded-full bg-primary/10">
             <User className="size-3 text-primary" />
           </div>
-          <span className="max-w-30 truncate text-xs font-medium text-zinc-500">
+          <span className="max-w-30 truncate text-xs font-medium text-muted-foreground">
             {res.createdBy?.userName || res.teamMemberName || "Система"}
           </span>
         </div>
@@ -235,7 +235,7 @@ export function ReservationHistoryTableRow({
               <Button
                 variant="ghost"
                 size="icon"
-                className="size-8 rounded-lg text-zinc-900 transition-all hover:bg-zinc-100 dark:text-white dark:hover:bg-zinc-800"
+                className="size-8 rounded-lg text-foreground transition-all hover:bg-muted"
                 title="Издай документ"
                 aria-label="Издай документ"
               >
@@ -249,7 +249,7 @@ export function ReservationHistoryTableRow({
               <Button
                 variant="ghost"
                 size="icon"
-                className="size-8 rounded-lg text-zinc-900 transition-all hover:bg-zinc-100 dark:text-white dark:hover:bg-zinc-800"
+                className="size-8 rounded-lg text-foreground transition-all hover:bg-muted"
                 title="Декларация"
                 aria-label="Декларация"
               >
@@ -276,7 +276,7 @@ export function ReservationHistoryTableRow({
               title="Редактирай"
               aria-label="Редактирай"
             >
-              <Pencil className="size-4 text-zinc-400" />
+              <Pencil className="size-4 text-muted-foreground" />
             </Button>
           </ReservationDialog>
 
@@ -321,13 +321,13 @@ export function ReservationHistoryMobileCard({
   const displayPrice = res.totalPrice ?? res.price ?? 0;
 
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-zinc-100 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
+    <div className="flex flex-col gap-4 rounded-2xl border border-border/70 bg-card p-4 shadow-sm">
       <div className="flex items-start justify-between gap-2">
         <div className="flex flex-col gap-1">
           <span className="text-sm font-semibold text-foreground">
             {format(startTime, "dd MMM yyyy", { locale: bg })}
           </span>
-          <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-500">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
             <Clock className="size-3" />
             {format(startTime, "HH:mm")} - {format(endTime, "HH:mm")}
           </div>
@@ -345,7 +345,7 @@ export function ReservationHistoryMobileCard({
         <span className="text-sm font-bold text-foreground">
           {getReservationTitle(res)}
         </span>
-        <span className="text-xs font-medium text-zinc-500">
+        <span className="text-xs font-medium text-muted-foreground">
           {res.client2Phone
             ? `${res.clientPhone} / ${res.client2Phone}`
             : res.clientPhone}
@@ -356,7 +356,7 @@ export function ReservationHistoryMobileCard({
         {res.courtId ? (
           <Badge
             variant="outline"
-            className="gap-1.5 rounded-lg border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[10px] font-bold dark:border-zinc-800 dark:bg-zinc-900"
+            className="gap-1.5 rounded-lg border-border bg-muted/50 px-2.5 py-1 text-[10px] font-bold"
           >
             <MapPin className="size-3 text-primary" />
             Корт {res.courtId}
@@ -364,7 +364,7 @@ export function ReservationHistoryMobileCard({
         ) : (
           <Badge
             variant="outline"
-            className="gap-1.5 rounded-lg border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[10px] font-bold dark:border-zinc-800 dark:bg-zinc-900"
+            className="gap-1.5 rounded-lg border-border bg-muted/50 px-2.5 py-1 text-[10px] font-bold"
           >
             <Activity className="size-3 text-emerald-500" />
             {res.serviceName ||
@@ -374,25 +374,25 @@ export function ReservationHistoryMobileCard({
         )}
 
         {isPackageTail ? (
-          <span className="text-xs font-bold text-zinc-400 italic">
+          <span className="text-xs font-bold text-muted-foreground italic">
             в пакета
           </span>
         ) : (
           <span className="flex items-center gap-1 text-sm font-bold text-foreground">
             {displayPrice}
-            <span className="text-[10px] text-zinc-400">
+            <span className="text-[10px] text-muted-foreground">
               {res.currency || "EUR"}
             </span>
           </span>
         )}
       </div>
 
-      <div className="flex items-center justify-between border-t border-zinc-100 pt-3 dark:border-zinc-800">
+      <div className="flex items-center justify-between border-t border-border/70 pt-3">
         <div className="flex items-center gap-2">
           <div className="flex size-6 items-center justify-center rounded-full bg-primary/10">
             <User className="size-3 text-primary" />
           </div>
-          <span className="max-w-30 truncate text-xs font-medium text-zinc-500">
+          <span className="max-w-30 truncate text-xs font-medium text-muted-foreground">
             {res.createdBy?.userName || res.teamMemberName || "Система"}
           </span>
         </div>
@@ -415,7 +415,7 @@ export function ReservationHistoryMobileCard({
               <Button
                 variant="ghost"
                 size="icon"
-                className="size-8 rounded-lg text-zinc-900 transition-all hover:bg-zinc-100 dark:text-white dark:hover:bg-zinc-800"
+                className="size-8 rounded-lg text-foreground transition-all hover:bg-muted"
                 aria-label="Издай документ"
               >
                 <FileText className="size-4" />
@@ -434,7 +434,7 @@ export function ReservationHistoryMobileCard({
               className="size-8 rounded-lg transition-all hover:bg-muted"
               aria-label="Редактирай"
             >
-              <Pencil className="size-4 text-zinc-400" />
+              <Pencil className="size-4 text-muted-foreground" />
             </Button>
           </ReservationDialog>
 

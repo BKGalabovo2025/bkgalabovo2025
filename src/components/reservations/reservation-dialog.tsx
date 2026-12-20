@@ -78,15 +78,15 @@ const ReservationDialogContent = ({
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+      <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-xl flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
         {/* Wizard Header / Progress */}
-        <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div className="shrink-0 border-b border-border/70 bg-muted/40 px-4 py-3 sm:px-5 sm:py-3.5 dark:bg-zinc-900/40">
           <div className="mb-2.5 sm:mb-3 flex items-center justify-between">
             <div>
-              <DialogTitle className="text-base sm:text-lg font-black tracking-tight text-zinc-950 uppercase italic dark:text-white">
+              <DialogTitle className="text-base sm:text-lg font-black tracking-tight text-foreground uppercase italic">
                 {title}
               </DialogTitle>
-              <DialogDescription className="mt-0.5 text-[10px] font-bold tracking-widest text-zinc-400 uppercase">
+              <DialogDescription className="mt-0.5 text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
                 {description}
               </DialogDescription>
             </div>
@@ -115,7 +115,7 @@ const ReservationDialogContent = ({
                           if (isActive)
                             return "bg-primary text-white shadow-lg shadow-primary/20 scale-110";
                           if (isPast) return "bg-emerald-500 text-white";
-                          return "bg-zinc-200 dark:bg-zinc-800 text-zinc-400";
+                          return "bg-muted text-muted-foreground";
                         })()
                       )}
                     >
@@ -128,14 +128,14 @@ const ReservationDialogContent = ({
                     <span
                       className={cn(
                         "hidden text-[9px] font-black tracking-widest uppercase sm:block",
-                        isActive ? "text-foreground" : "text-zinc-400"
+                        isActive ? "text-foreground" : "text-muted-foreground"
                       )}
                     >
                       {step.label}
                     </span>
                   </div>
                   {idx < steps.length - 1 && (
-                    <div className="mx-2 h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
+                    <div className="mx-2 h-px flex-1 bg-muted" />
                   )}
                 </React.Fragment>
               );
@@ -161,7 +161,7 @@ const ReservationDialogContent = ({
               {currentStep === "details" && <ReservationStep3Details />}
               {currentStep === "review" && <ReservationStep4Review />}
 
-              <div className="flex items-center justify-between border-t border-zinc-100 pt-3 dark:border-zinc-900">
+              <div className="flex items-center justify-between border-t border-border/70 pt-3 dark:border-zinc-900">
                 <Button
                   type="button"
                   variant="ghost"
@@ -170,7 +170,7 @@ const ReservationDialogContent = ({
                       ? handleOpenChange(false)
                       : handleBack()
                   }
-                  className="h-9.5 rounded-xl px-4 text-xs font-semibold tracking-wide text-zinc-500 uppercase hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                  className="h-9.5 rounded-xl px-4 text-xs font-semibold tracking-wide text-muted-foreground uppercase hover:text-foreground"
                 >
                   {currentStep === "time" ? (
                     "Отказ"

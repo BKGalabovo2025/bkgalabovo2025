@@ -87,7 +87,7 @@ export function ReservationHistory({
 
   if (isLoading) {
     return (
-      <div className="p-12 text-center text-zinc-500">
+      <div className="p-12 text-center text-muted-foreground">
         <div className="mx-auto mb-4 size-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
         Зареждане на историята...
       </div>
@@ -96,41 +96,41 @@ export function ReservationHistory({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-4 rounded-2xl border border-zinc-100 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/50">
+      <div className="flex items-center gap-4 rounded-2xl border border-border/70 bg-muted/50 p-4">
         <div className="relative max-w-sm flex-1">
-          <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-zinc-400" />
+          <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder="Търсене по име, телефон или имейл..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="rounded-xl border-zinc-200 bg-white pl-10 dark:border-zinc-800 dark:bg-zinc-950"
+            className="rounded-xl border-border bg-card pl-10"
           />
         </div>
-        <div className="text-[10px] font-bold tracking-widest text-zinc-400 uppercase">
+        <div className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
           Намерени: {filteredReservations.length}
         </div>
       </div>
 
-      <div className="hidden overflow-hidden rounded-3xl border border-zinc-100 bg-white shadow-sm shadow-black/2 md:block dark:border-zinc-800 dark:bg-zinc-950">
+      <div className="hidden overflow-hidden rounded-3xl border border-border/70 bg-card shadow-sm shadow-black/2 md:block">
         <Table>
           <TableHeader className="bg-muted/30">
-            <TableRow className="border-zinc-100 hover:bg-transparent dark:border-zinc-800">
-              <TableHead className="h-12 text-[10px] font-bold tracking-widest text-zinc-400 uppercase">
+            <TableRow className="border-border/70 hover:bg-transparent">
+              <TableHead className="h-12 text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
                 Дата и Час
               </TableHead>
-              <TableHead className="h-12 text-[10px] font-bold tracking-widest text-zinc-400 uppercase">
+              <TableHead className="h-12 text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
                 Клиент
               </TableHead>
-              <TableHead className="h-12 text-[10px] font-bold tracking-widest text-zinc-400 uppercase">
+              <TableHead className="h-12 text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
                 Ресурс / Услуга
               </TableHead>
-              <TableHead className="h-12 text-[10px] font-bold tracking-widest text-zinc-400 uppercase">
+              <TableHead className="h-12 text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
                 Статус
               </TableHead>
-              <TableHead className="h-12 text-[10px] font-bold tracking-widest text-zinc-400 uppercase">
+              <TableHead className="h-12 text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
                 Цена
               </TableHead>
-              <TableHead className="h-12 text-[10px] font-bold tracking-widest text-zinc-400 uppercase">
+              <TableHead className="h-12 text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
                 Направена от
               </TableHead>
               <TableHead className="w-50 text-right"></TableHead>
@@ -141,7 +141,7 @@ export function ReservationHistory({
               <TableRow>
                 <TableCell
                   colSpan={7}
-                  className="h-48 text-center font-medium text-zinc-500"
+                  className="h-48 text-center font-medium text-muted-foreground"
                 >
                   Няма намерени резервации.
                 </TableCell>
@@ -179,7 +179,7 @@ export function ReservationHistory({
 
       <div className="flex flex-col gap-4 md:hidden">
         {filteredReservations.length === 0 ? (
-          <div className="flex h-32 items-center justify-center text-center font-medium text-zinc-500">
+          <div className="flex h-32 items-center justify-center text-center font-medium text-muted-foreground">
             Няма намерени резервации.
           </div>
         ) : (

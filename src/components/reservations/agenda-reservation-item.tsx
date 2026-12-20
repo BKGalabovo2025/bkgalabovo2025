@@ -58,7 +58,7 @@ function TimeColumn({
   endTime: Date;
 }) {
   return (
-    <div className="flex w-full shrink-0 flex-row items-center gap-3 border-b border-zinc-100 pb-3 sm:w-[110px] sm:flex-col sm:items-start sm:border-b-0 sm:pb-0 dark:border-zinc-900">
+    <div className="flex w-full shrink-0 flex-row items-center gap-3 border-b border-border/70 pb-3 sm:w-[110px] sm:flex-col sm:items-start sm:border-b-0 sm:pb-0 dark:border-zinc-900">
       <div className="flex items-center gap-2 text-primary">
         <Clock className="size-4" strokeWidth={2.5} />
         <span className="text-sm font-black tracking-tight">
@@ -68,8 +68,8 @@ function TimeColumn({
           })}
         </span>
       </div>
-      <div className="h-px w-4 bg-zinc-200 sm:hidden dark:bg-zinc-800" />
-      <span className="text-[10px] font-bold tracking-widest text-zinc-400 uppercase">
+      <div className="h-px w-4 bg-muted sm:hidden" />
+      <span className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
         до{" "}
         {endTime.toLocaleTimeString("bg-BG", {
           hour: "2-digit",
@@ -115,7 +115,7 @@ function ClientInfo({
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <div className="flex items-start gap-2">
           {effectiveBranch === "bkgalabovo" ? (
-            <User className="mt-0.5 size-4 shrink-0 text-zinc-400" />
+            <User className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
           ) : (
             <Activity className="mt-0.5 size-4 shrink-0 text-primary" />
           )}
@@ -141,7 +141,9 @@ function ClientInfo({
 
             {reservation.client2Name && (
               <>
-                <span className="mx-1.5 font-normal text-zinc-400">&amp;</span>
+                <span className="mx-1.5 font-normal text-muted-foreground">
+                  &amp;
+                </span>
                 {reservation.client2Id ? (
                   <Link
                     href={`/members/${reservation.client2Id}`}
@@ -164,7 +166,7 @@ function ClientInfo({
             )}
           </h4>
         </div>
-        <div className="flex w-full min-w-0 flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-zinc-500">
+        <div className="flex w-full min-w-0 flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-muted-foreground">
           <div className="flex shrink-0 items-center gap-1.5">
             <Phone className="size-3 shrink-0 opacity-50" />
             {reservation.client2Phone
@@ -306,7 +308,7 @@ function StatusAndActions({
     : rawPhone;
 
   return (
-    <div className="mt-2 flex w-full shrink-0 flex-row flex-wrap items-center justify-between gap-6 border-t border-zinc-100 pt-4 sm:flex-nowrap sm:justify-end 2xl:mt-0 2xl:w-auto 2xl:border-t-0 2xl:pt-0 dark:border-zinc-900">
+    <div className="mt-2 flex w-full shrink-0 flex-row flex-wrap items-center justify-between gap-6 border-t border-border/70 pt-4 sm:flex-nowrap sm:justify-end 2xl:mt-0 2xl:w-auto 2xl:border-t-0 2xl:pt-0 dark:border-zinc-900">
       {/* Status & Price */}
       <div className="flex shrink-0 items-center gap-4 sm:gap-6">
         {effectiveBranch === "recoveryzone" && missingDeclarations > 0 && (
@@ -321,7 +323,7 @@ function StatusAndActions({
         )}
 
         <div className="flex flex-col items-end">
-          <span className="mb-1 text-[10px] font-black tracking-[0.2em] text-zinc-400 uppercase">
+          <span className="mb-1 text-[10px] font-black tracking-[0.2em] text-muted-foreground uppercase">
             Статус
           </span>
           <span
@@ -336,7 +338,7 @@ function StatusAndActions({
           </span>
         </div>
         <div className="flex min-w-[70px] flex-col items-end">
-          <span className="mb-1 text-[10px] font-black tracking-[0.2em] text-zinc-400 uppercase">
+          <span className="mb-1 text-[10px] font-black tracking-[0.2em] text-muted-foreground uppercase">
             Сума
           </span>
           <span className="text-lg font-black tracking-tight text-foreground">
@@ -362,12 +364,12 @@ function StatusAndActions({
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"
-              className="w-48 rounded-2xl border-zinc-100 p-2 dark:border-zinc-800"
+              className="w-48 rounded-2xl border-border/70 p-2"
             >
               {phoneStr && (
                 <DropdownMenuItem
                   asChild
-                  className="cursor-pointer gap-2 rounded-xl py-2.5 text-xs font-bold text-zinc-700 transition-colors focus:bg-emerald-50 focus:text-emerald-600 dark:text-zinc-300 dark:focus:bg-emerald-950/30 dark:focus:text-emerald-400"
+                  className="cursor-pointer gap-2 rounded-xl py-2.5 text-xs font-bold text-foreground/80 transition-colors focus:bg-emerald-50 focus:text-emerald-600 dark:focus:bg-emerald-950/30 dark:focus:text-emerald-400"
                 >
                   <a
                     href={`tel:${phoneStr}`}
@@ -380,7 +382,7 @@ function StatusAndActions({
               )}
 
               <DropdownMenuItem
-                className="mt-1 cursor-pointer gap-2 rounded-xl py-2.5 text-xs font-bold text-zinc-700 transition-colors focus:bg-blue-50 focus:text-blue-600 dark:text-zinc-300 dark:focus:bg-blue-950/30 dark:focus:text-blue-400"
+                className="mt-1 cursor-pointer gap-2 rounded-xl py-2.5 text-xs font-bold text-foreground/80 transition-colors focus:bg-blue-50 focus:text-blue-600 dark:focus:bg-blue-950/30 dark:focus:text-blue-400"
                 onClick={sendSystemEmail}
                 disabled={isSendingEmail}
               >
@@ -393,7 +395,7 @@ function StatusAndActions({
               </DropdownMenuItem>
 
               <DropdownMenuItem
-                className="mt-1 cursor-pointer gap-2 rounded-xl py-2.5 text-xs font-bold text-zinc-700 transition-colors focus:bg-amber-50 focus:text-amber-600 dark:text-zinc-300 dark:focus:bg-amber-950/30 dark:focus:text-amber-400"
+                className="mt-1 cursor-pointer gap-2 rounded-xl py-2.5 text-xs font-bold text-foreground/80 transition-colors focus:bg-amber-50 focus:text-amber-600 dark:focus:bg-amber-950/30 dark:focus:text-amber-400"
                 onClick={(e) => {
                   e.stopPropagation();
                   navigator.clipboard.writeText(messageText);
@@ -425,7 +427,7 @@ function StatusAndActions({
             <Button
               variant="ghost"
               size="icon"
-              className="size-11 rounded-2xl text-zinc-900 transition-all hover:bg-zinc-100 dark:text-white dark:hover:bg-zinc-800"
+              className="size-11 rounded-2xl text-foreground transition-all hover:bg-muted"
               title="Издай документ"
               aria-label="Издай документ"
             >
@@ -463,7 +465,7 @@ function StatusAndActions({
             className="size-11 rounded-2xl transition-all hover:bg-muted"
             aria-label="Редактирай резервация"
           >
-            <Pencil className="size-4 text-zinc-400" />
+            <Pencil className="size-4 text-muted-foreground" />
           </Button>
         </ReservationDialog>
 
@@ -494,7 +496,7 @@ export function AgendaReservationItem(props: AgendaReservationItemProps) {
   };
 
   return (
-    <div className="group relative flex flex-wrap items-center justify-between gap-4 rounded-4xl border border-zinc-100 bg-white p-4 transition-all duration-300 hover:border-primary/20 hover:shadow-xl hover:shadow-black/5 sm:p-6 lg:gap-6 2xl:flex-nowrap dark:border-zinc-900 dark:bg-zinc-950">
+    <div className="group relative flex flex-wrap items-center justify-between gap-4 rounded-4xl border border-border/70 bg-card p-4 transition-all duration-300 hover:border-primary/20 hover:shadow-xl hover:shadow-black/5 sm:p-6 lg:gap-6 2xl:flex-nowrap dark:border-zinc-900">
       {/* --- LEFT SECTION: Time & Info --- */}
       <div className="flex w-full min-w-0 flex-1 flex-col gap-4 sm:flex-row sm:items-center sm:gap-6 2xl:w-auto">
         <TimeColumn

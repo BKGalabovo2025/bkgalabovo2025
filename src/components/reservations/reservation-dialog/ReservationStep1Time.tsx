@@ -106,7 +106,7 @@ export const ReservationStep1Time = () => {
           <FormItem>
             <FormLabel
               htmlFor="reservation-duration"
-              className="flex items-center gap-2 text-[10px] font-black tracking-widest text-zinc-400 uppercase"
+              className="flex items-center gap-2 text-[10px] font-black tracking-widest text-muted-foreground uppercase"
             >
               <Clock className="size-3" /> Време (Часове)
             </FormLabel>
@@ -119,7 +119,7 @@ export const ReservationStep1Time = () => {
                 step="1"
                 value={duration}
                 onChange={(e) => setDuration(parseInt(e.target.value) || 1)}
-                className="h-14 rounded-2xl border-2 border-zinc-100 text-center font-bold focus-visible:ring-primary dark:border-zinc-800"
+                className="h-14 rounded-2xl border-2 border-border/70 text-center font-bold focus-visible:ring-primary"
               />
             </FormControl>
           </FormItem>
@@ -135,7 +135,7 @@ export const ReservationStep1Time = () => {
               <FormItem>
                 <FormLabel
                   htmlFor="reservation-service-select"
-                  className="flex items-center gap-2 text-[10px] font-black tracking-widest text-zinc-400 uppercase"
+                  className="flex items-center gap-2 text-[10px] font-black tracking-widest text-muted-foreground uppercase"
                 >
                   <Activity className="size-3" /> Изберете Услуга
                 </FormLabel>
@@ -146,7 +146,7 @@ export const ReservationStep1Time = () => {
                   <FormControl>
                     <SelectTrigger
                       id="reservation-service-select"
-                      className="h-14 rounded-2xl border-2 border-zinc-100 bg-white focus:ring-primary dark:border-zinc-800 dark:bg-zinc-950"
+                      className="h-14 rounded-2xl border-2 border-border/70 bg-card focus:ring-primary"
                     >
                       <SelectValue placeholder="Изберете услуга (напр. Наем на корт)..." />
                     </SelectTrigger>
@@ -169,7 +169,7 @@ export const ReservationStep1Time = () => {
             name="courtId"
             render={({ field }: { field: any }) => (
               <FormItem>
-                <div className="flex items-center gap-2 text-[10px] font-black tracking-widest text-zinc-400 uppercase">
+                <div className="flex items-center gap-2 text-[10px] font-black tracking-widest text-muted-foreground uppercase">
                   <MapPin className="size-3" /> Изберете Корт
                 </div>
                 <div
@@ -186,7 +186,7 @@ export const ReservationStep1Time = () => {
                         "group relative flex h-16 flex-col items-center justify-center gap-1 overflow-hidden rounded-2xl border-2 font-bold transition-all",
                         field.value === num
                           ? "scale-105 border-primary bg-linear-to-br from-primary to-primary/80 text-white shadow-xl ring-2 shadow-primary/30 ring-primary/20 ring-offset-2 ring-offset-background"
-                          : "border-zinc-200 bg-white text-zinc-500 hover:border-primary/50 hover:bg-primary/5 dark:border-zinc-800 dark:bg-zinc-950"
+                          : "border-border bg-card text-muted-foreground hover:border-primary/50 hover:bg-primary/5"
                       )}
                     >
                       <MapPin
@@ -216,7 +216,7 @@ export const ReservationStep1Time = () => {
           name="serviceId"
           render={({ field }: { field: any }) => (
             <FormItem>
-              <div className="flex items-center gap-2 text-[10px] font-black tracking-widest text-zinc-400 uppercase">
+              <div className="flex items-center gap-2 text-[10px] font-black tracking-widest text-muted-foreground uppercase">
                 <Activity className="size-3" /> Изберете Услуга
               </div>
               <div
@@ -227,7 +227,7 @@ export const ReservationStep1Time = () => {
                 {Object.entries(groupedServices).map(
                   ([category, catServices]) => (
                     <div key={category} className="space-y-3">
-                      <h3 className="pl-1 text-[10px] font-black tracking-[0.2em] text-zinc-400 uppercase">
+                      <h3 className="pl-1 text-[10px] font-black tracking-[0.2em] text-muted-foreground uppercase">
                         {category}
                       </h3>
                       <div className="space-y-2">
@@ -251,7 +251,7 @@ export const ReservationStep1Time = () => {
                               "flex h-14 w-full items-center justify-between rounded-2xl border-2 px-5 font-bold transition-all",
                               field.value === s.id
                                 ? "scale-1.02 border-primary bg-primary text-white shadow-lg shadow-primary/20"
-                                : "border-zinc-100 bg-zinc-50 text-zinc-500 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900"
+                                : "border-border/70 bg-muted/50 text-muted-foreground hover:border-zinc-300"
                             )}
                           >
                             <span className="text-xs tracking-tight uppercase">
@@ -287,7 +287,7 @@ export const ReservationStep1Time = () => {
             return (
               <div className="space-y-4 duration-300 animate-in slide-in-from-top-2">
                 <FormItem>
-                  <div className="flex items-center gap-2 text-[10px] font-black tracking-widest text-zinc-400 uppercase">
+                  <div className="flex items-center gap-2 text-[10px] font-black tracking-widest text-muted-foreground uppercase">
                     <Activity className="size-3" /> Коя зона ще се ползва?{" "}
                     {isTwoClients ? "(КЛИЕНТ 1)" : ""}
                   </div>
@@ -305,7 +305,7 @@ export const ReservationStep1Time = () => {
                           "h-12 rounded-xl border-2 text-[10px] font-bold tracking-wider uppercase transition-all",
                           field.value === zone
                             ? "border-cyan-600 bg-cyan-600 text-white shadow-lg shadow-cyan-600/20"
-                            : "border-zinc-100 bg-zinc-50 text-zinc-500 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900"
+                            : "border-border/70 bg-muted/50 text-muted-foreground hover:border-zinc-300"
                         )}
                       >
                         {zone}
@@ -321,7 +321,7 @@ export const ReservationStep1Time = () => {
                     name="client2Zone"
                     render={({ field: field2 }: { field: any }) => (
                       <FormItem>
-                        <div className="flex items-center gap-2 text-[10px] font-black tracking-widest text-zinc-400 uppercase">
+                        <div className="flex items-center gap-2 text-[10px] font-black tracking-widest text-muted-foreground uppercase">
                           <Activity className="size-3" /> Коя зона ще се ползва?
                           (КЛИЕНТ 2)
                         </div>
@@ -339,7 +339,7 @@ export const ReservationStep1Time = () => {
                                 "h-12 rounded-xl border-2 text-[10px] font-bold tracking-wider uppercase transition-all",
                                 field2.value === zone
                                   ? "border-cyan-600 bg-cyan-600 text-white shadow-lg shadow-cyan-600/20"
-                                  : "border-zinc-100 bg-zinc-50 text-zinc-500 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900"
+                                  : "border-border/70 bg-muted/50 text-muted-foreground hover:border-zinc-300"
                               )}
                             >
                               {zone}
@@ -389,9 +389,7 @@ export const ReservationStep1Time = () => {
             }
             className={cn(
               "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none",
-              ignoreWorkingHoursWarning
-                ? "bg-amber-500"
-                : "bg-zinc-200 dark:bg-zinc-800"
+              ignoreWorkingHoursWarning ? "bg-amber-500" : "bg-muted"
             )}
           >
             <span

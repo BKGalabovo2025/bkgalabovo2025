@@ -145,7 +145,7 @@ export function AgendaView({
             className="size-10 animate-spin text-primary/30"
             strokeWidth={1.5}
           />
-          <p className="text-[10px] font-bold tracking-[0.3em] text-zinc-400 uppercase">
+          <p className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">
             Синхронизиране...
           </p>
         </div>
@@ -156,13 +156,13 @@ export function AgendaView({
   if (sortedItems.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center p-20 text-center">
-        <div className="mb-6 flex size-16 items-center justify-center rounded-3xl border border-zinc-100 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="mb-6 flex size-16 items-center justify-center rounded-3xl border border-border/70 bg-muted/50">
           <Clock className="size-6 text-zinc-300" strokeWidth={1.5} />
         </div>
         <h3 className="mb-2 font-semibold text-foreground">
           Няма планирани събития
         </h3>
-        <p className="mx-auto max-w-xs text-sm text-zinc-400">
+        <p className="mx-auto max-w-xs text-sm text-muted-foreground">
           За избраната дата няма открити резервации или блокирани часове.
         </p>
       </div>

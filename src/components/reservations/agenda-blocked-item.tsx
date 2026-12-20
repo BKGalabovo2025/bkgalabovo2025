@@ -25,7 +25,7 @@ export function AgendaBlockedItem({
   const endTime = slot.endTime.toDate();
 
   return (
-    <div className="group relative flex flex-col gap-6 rounded-4xl border border-dashed border-zinc-200/50 bg-zinc-50/50 p-6 transition-all duration-300 md:flex-row md:items-center dark:border-zinc-800/50 dark:bg-zinc-900/50">
+    <div className="group relative flex flex-col gap-6 rounded-4xl border border-dashed border-zinc-200/50 bg-muted/40 p-6 transition-all duration-300 md:flex-row md:items-center dark:border-zinc-800/50">
       {/* Time Column */}
       <div className="flex shrink-0 flex-row items-center gap-3 md:w-32 md:flex-col md:items-start">
         <div className="flex items-center gap-2 text-primary">
@@ -37,8 +37,8 @@ export function AgendaBlockedItem({
             })}
           </span>
         </div>
-        <div className="h-px w-4 bg-zinc-200 md:hidden dark:bg-zinc-800" />
-        <span className="text-[10px] font-bold tracking-widest text-zinc-400 uppercase">
+        <div className="h-px w-4 bg-muted md:hidden" />
+        <span className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
           до{" "}
           {endTime.toLocaleTimeString("bg-BG", {
             hour: "2-digit",
@@ -71,8 +71,8 @@ export function AgendaBlockedItem({
 
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2">
-              <Lock className="size-4 text-zinc-400" />
-              <h4 className="font-bold text-zinc-900 transition-colors group-hover:text-primary dark:text-white">
+              <Lock className="size-4 text-muted-foreground" />
+              <h4 className="font-bold text-foreground transition-colors group-hover:text-primary">
                 {slot.title}
               </h4>
             </div>
@@ -81,14 +81,14 @@ export function AgendaBlockedItem({
 
         {/* Status */}
         <div className="flex items-center gap-6 md:ml-auto">
-          <div className="rounded-2xl bg-zinc-100 px-4 py-2 text-[10px] font-black tracking-[0.2em] text-zinc-500 uppercase dark:bg-zinc-800">
+          <div className="rounded-2xl bg-muted px-4 py-2 text-[10px] font-black tracking-[0.2em] text-muted-foreground uppercase">
             Блокиран период
           </div>
         </div>
       </div>
 
       {/* Action Buttons */}
-      <div className="flex items-center gap-2 border-t border-zinc-100 pt-4 md:border-t-0 md:pt-0 dark:border-zinc-900">
+      <div className="flex items-center gap-2 border-t border-border/70 pt-4 md:border-t-0 md:pt-0 dark:border-zinc-900">
         <BlockSlotDialog slot={slot} courtCount={courtCount} onSave={() => {}}>
           <Button
             variant="ghost"
@@ -96,7 +96,7 @@ export function AgendaBlockedItem({
             className="size-11 rounded-2xl transition-all hover:bg-muted"
             aria-label="Редактирай блокиран слот"
           >
-            <Pencil className="size-4 text-zinc-400" />
+            <Pencil className="size-4 text-muted-foreground" />
           </Button>
         </BlockSlotDialog>
 

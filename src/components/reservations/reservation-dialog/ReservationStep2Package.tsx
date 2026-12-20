@@ -20,24 +20,24 @@ export const ReservationStep2Package = () => {
 
   return (
     <div className="space-y-6 duration-300 animate-in fade-in slide-in-from-right-4">
-      <h3 className="mb-2 text-sm font-semibold tracking-wider text-zinc-800 uppercase dark:text-zinc-200">
+      <h3 className="mb-2 text-sm font-semibold tracking-wider text-foreground uppercase">
         ПРЕГЛЕД НА ВСИЧКИ ДНИ
       </h3>
-      <p className="text-xs text-zinc-500">
+      <p className="text-xs text-muted-foreground">
         Системата автоматично попълва часовете и зоните за всички дни от пакета.
         Можете да ги промените при нужда.
       </p>
       {packageDays.map((pd, index) => (
         <div
           key={index}
-          className="flex flex-col gap-4 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900"
+          className="flex flex-col gap-4 rounded-2xl border border-border bg-muted/50 p-4"
         >
           <div className="text-xs font-black text-cyan-600">
             ДЕН {pd.dayIndex + 1}
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <span className="text-[10px] font-black tracking-widest text-zinc-400 uppercase">
+              <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase">
                 Начален час
               </span>
               <Input
@@ -76,7 +76,7 @@ export const ReservationStep2Package = () => {
               />
             </div>
             <div className="space-y-2">
-              <span className="text-[10px] font-black tracking-widest text-zinc-400 uppercase">
+              <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase">
                 Краен час
               </span>
               <Input
@@ -98,9 +98,9 @@ export const ReservationStep2Package = () => {
           </div>
 
           {isRecoveryZone && (
-            <div className="space-y-4 border-t border-zinc-200/50 pt-4 dark:border-zinc-800">
+            <div className="space-y-4 border-t border-zinc-200/50 pt-4">
               <div className="space-y-2">
-                <span className="text-[10px] font-black tracking-widest text-zinc-400 uppercase">
+                <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase">
                   Зона за Клиент 1
                 </span>
                 <div className="grid grid-cols-3 gap-2">
@@ -123,7 +123,7 @@ export const ReservationStep2Package = () => {
                           "h-8 rounded-lg border text-[10px] font-bold tracking-wider uppercase transition-all",
                           pd.client1Zone === zone
                             ? "border-cyan-600 bg-cyan-600 text-white"
-                            : "border-zinc-200 bg-white text-zinc-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-400"
+                            : "border-border bg-card text-muted-foreground"
                         )}
                       >
                         {zone}
@@ -134,7 +134,7 @@ export const ReservationStep2Package = () => {
 
               {isTwoClients && (
                 <div className="space-y-2">
-                  <span className="text-[10px] font-black tracking-widest text-zinc-400 uppercase">
+                  <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase">
                     Зона за Клиент 2
                   </span>
                   <div className="grid grid-cols-3 gap-2">
@@ -157,7 +157,7 @@ export const ReservationStep2Package = () => {
                             "h-8 rounded-lg border text-[10px] font-bold tracking-wider uppercase transition-all",
                             pd.client2Zone === zone
                               ? "border-cyan-600 bg-cyan-600 text-white"
-                              : "border-zinc-200 bg-white text-zinc-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-400"
+                              : "border-border bg-card text-muted-foreground"
                           )}
                         >
                           {zone}
