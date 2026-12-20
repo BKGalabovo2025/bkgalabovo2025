@@ -126,10 +126,18 @@ export const SchoolLetterPrint = ({
     const fromStr = formatSofiaDateFromIso(ev.startDate);
     const toStr = formatSofiaDateFromIso(ev.endDate) || fromStr;
     const loc = ev.location?.trim();
+    const period =
+      fromStr && toStr && fromStr !== toStr
+        ? `${fromStr} – ${toStr} г.`
+        : fromStr
+          ? `${fromStr} г.`
+          : "";
+    const metaParts = [
+      loc && !ev.title.toLowerCase().includes(loc.toLowerCase()) ? loc : "",
+      period,
+    ].filter(Boolean);
     const eventLabel =
-      loc && !ev.title.toLowerCase().includes(loc.toLowerCase())
-        ? `${ev.title} (${loc})`
-        : ev.title;
+      metaParts.length > 0 ? `${ev.title} (${metaParts.join(", ")})` : ev.title;
     setValues((prev) => ({
       ...prev,
       dateFrom: fromStr,
