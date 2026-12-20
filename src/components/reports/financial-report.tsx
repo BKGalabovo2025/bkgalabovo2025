@@ -181,17 +181,17 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
     <div className="space-y-4 duration-500 animate-in fade-in">
       {/* Top Controls */}
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-4">
-        <div className="grid grid-cols-1 gap-3 rounded-2xl border border-zinc-200/80 bg-zinc-50/50 p-3 sm:p-4 md:grid-cols-3 lg:col-span-3 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div className="grid grid-cols-1 gap-3 rounded-2xl border border-border/80 bg-muted/40 p-3 sm:p-4 md:grid-cols-3 lg:col-span-3 dark:bg-zinc-900/40">
           <div className="space-y-1">
             <Label
               htmlFor="financial-date-from"
-              className="ml-1 text-[10px] font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
+              className="ml-1 text-[10px] font-medium tracking-wider text-muted-foreground uppercase"
             >
               От дата
             </Label>
             <div className="relative">
               <CalendarIcon
-                className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-zinc-400"
+                className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground"
                 strokeWidth={1.5}
               />
               <Input
@@ -200,20 +200,20 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
                 type="date"
                 value={dateFrom ? formatDateInput(dateFrom) : ""}
                 onChange={handleDateChange(setDateFrom)}
-                className="h-9 rounded-xl border-zinc-200 bg-white pl-9 text-xs font-light shadow-2xs focus:ring-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                className="h-9 rounded-xl border-border bg-card pl-9 text-xs font-light shadow-2xs focus:ring-zinc-200 dark:text-zinc-100"
               />
             </div>
           </div>
           <div className="space-y-1">
             <Label
               htmlFor="financial-date-to"
-              className="ml-1 text-[10px] font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
+              className="ml-1 text-[10px] font-medium tracking-wider text-muted-foreground uppercase"
             >
               До дата
             </Label>
             <div className="relative">
               <CalendarIcon
-                className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-zinc-400"
+                className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground"
                 strokeWidth={1.5}
               />
               <Input
@@ -222,14 +222,14 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
                 type="date"
                 value={dateTo ? formatDateInput(dateTo) : ""}
                 onChange={handleDateChange(setDateTo)}
-                className="h-9 rounded-xl border-zinc-200 bg-white pl-9 text-xs font-light shadow-2xs focus:ring-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                className="h-9 rounded-xl border-border bg-card pl-9 text-xs font-light shadow-2xs focus:ring-zinc-200 dark:text-zinc-100"
               />
             </div>
           </div>
           <div className="space-y-1">
             <Label
               htmlFor="financial-payment-type"
-              className="ml-1 text-[10px] font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
+              className="ml-1 text-[10px] font-medium tracking-wider text-muted-foreground uppercase"
             >
               Тип приходи
             </Label>
@@ -237,17 +237,17 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
               <SelectTrigger
                 id="financial-payment-type"
                 aria-label="Тип приходи"
-                className="h-9 rounded-xl border-zinc-200 bg-white text-xs font-light shadow-2xs focus:ring-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                className="h-9 rounded-xl border-border bg-card text-xs font-light shadow-2xs focus:ring-zinc-200 dark:text-zinc-100"
               >
                 <div className="flex items-center gap-2">
                   <Filter
-                    className="size-3.5 text-zinc-400"
+                    className="size-3.5 text-muted-foreground"
                     strokeWidth={1.5}
                   />
                   <SelectValue placeholder="Всички" />
                 </div>
               </SelectTrigger>
-              <SelectContent className="rounded-xl border-zinc-200 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
+              <SelectContent className="rounded-xl border-border shadow-xl dark:bg-zinc-900">
                 <SelectItem value="all">Всички</SelectItem>
               </SelectContent>
             </Select>
@@ -260,7 +260,7 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
               <Button
                 variant="outline"
                 disabled={data.sales.length === 0 || isPending}
-                className="flex h-9 items-center justify-between rounded-xl border-zinc-200 px-4 text-[10px] font-medium tracking-wider uppercase transition-all hover:bg-zinc-50 shadow-2xs dark:border-zinc-800 dark:hover:bg-zinc-800"
+                className="flex h-9 items-center justify-between rounded-xl border-border px-4 text-[10px] font-medium tracking-wider uppercase transition-all hover:bg-muted/60 shadow-2xs"
               >
                 <div className="flex items-center">
                   {isPending ? (
@@ -274,14 +274,14 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
                   Експорт
                 </div>
                 <ChevronDown
-                  className="ml-3 size-4 text-zinc-400"
+                  className="ml-3 size-4 text-muted-foreground"
                   strokeWidth={1.5}
                 />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"
-              className="w-48 rounded-xl border-zinc-200 p-2 shadow-xl dark:border-zinc-800 dark:bg-zinc-900"
+              className="w-48 rounded-xl border-border p-2 shadow-xl dark:bg-zinc-900"
             >
               <DropdownMenuItem
                 className="flex cursor-pointer items-center rounded-lg p-3 text-sm font-medium"
@@ -391,11 +391,11 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
 
       {/* Analytics Row */}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-        <Card className="col-span-1 overflow-hidden rounded-4xl border border-zinc-200/80 bg-white shadow-none lg:col-span-2 dark:border-zinc-800 dark:bg-zinc-900/60">
-          <CardHeader className="border-b border-zinc-100 p-8 dark:border-zinc-800">
+        <Card className="col-span-1 overflow-hidden rounded-4xl border border-border/80 bg-card shadow-none lg:col-span-2">
+          <CardHeader className="border-b border-border/70 p-8">
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle className="text-[11px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                <CardTitle className="text-[11px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                   Разпределение на приходите
                 </CardTitle>
                 <CardDescription className="mt-2 text-sm font-light text-muted-foreground">
@@ -429,10 +429,13 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
         <div className="space-y-4">
           <Card className="group relative overflow-hidden rounded-4xl border-none bg-zinc-950 text-white shadow-none">
             <div className="absolute top-0 right-0 p-8 opacity-20 transition-opacity group-hover:opacity-30">
-              <TrendingUp className="size-24 text-zinc-400" strokeWidth={1} />
+              <TrendingUp
+                className="size-24 text-muted-foreground"
+                strokeWidth={1}
+              />
             </div>
             <CardContent className="relative z-10 p-8">
-              <p className="text-[11px] font-medium tracking-[0.3em] text-zinc-500 uppercase">
+              <p className="text-[11px] font-medium tracking-[0.3em] text-muted-foreground uppercase">
                 Общ Приход
               </p>
               <h3 className="mt-4 mb-2 text-4xl font-light tracking-tighter">
@@ -441,11 +444,11 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
             </CardContent>
           </Card>
 
-          <Card className="rounded-4xl border border-zinc-200/80 bg-white shadow-none dark:border-zinc-800 dark:bg-zinc-900/60">
+          <Card className="rounded-4xl border border-border/80 bg-card shadow-none">
             <CardContent className="space-y-4 p-7">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase dark:text-zinc-400">
+                  <p className="text-[11px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                     Разходи командировки
                   </p>
                   <p className="mt-1 text-2xl font-semibold tracking-tight text-foreground">
@@ -459,14 +462,14 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
                 </div>
                 <Link
                   href="/accounting"
-                  className="rounded-xl border border-zinc-200 px-2.5 py-1 text-[11px] font-medium text-blue-600 transition-colors hover:border-blue-300 hover:bg-blue-50/60 dark:border-zinc-700 dark:text-blue-400 dark:hover:border-blue-700 dark:hover:bg-blue-950/30"
+                  className="rounded-xl border border-border px-2.5 py-1 text-[11px] font-medium text-blue-600 transition-colors hover:border-blue-300 hover:bg-blue-50/60 dark:text-blue-400 dark:hover:border-blue-700 dark:hover:bg-blue-950/30"
                 >
                   Към Счетоводство →
                 </Link>
               </div>
 
-              <div className="border-t border-zinc-100 pt-3 dark:border-zinc-800">
-                <p className="text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase dark:text-zinc-400">
+              <div className="border-t border-border/70 pt-3">
+                <p className="text-[11px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                   Нетен баланс (Приходи − Командировки)
                 </p>
                 <p
@@ -486,27 +489,27 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
       </div>
 
       {/* Detailed Table */}
-      <Card className="overflow-hidden rounded-5xl border border-zinc-200/80 bg-white shadow-none dark:border-zinc-800 dark:bg-zinc-900/60">
-        <CardHeader className="border-b border-zinc-100 p-8 dark:border-zinc-800">
-          <CardTitle className="text-[11px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+      <Card className="overflow-hidden rounded-5xl border border-border/80 bg-card shadow-none">
+        <CardHeader className="border-b border-border/70 p-8">
+          <CardTitle className="text-[11px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
             Детайлен списък
           </CardTitle>
         </CardHeader>
         <CardContent className="p-0">
           <div className="hidden md:block">
             <Table>
-              <TableHeader className="bg-zinc-50/50 dark:bg-zinc-800/40">
+              <TableHeader className="bg-muted/40">
                 <TableRow className="h-16 border-none hover:bg-transparent">
-                  <TableHead className="px-8 text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                  <TableHead className="px-8 text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                     Дата
                   </TableHead>
-                  <TableHead className="text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                  <TableHead className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                     Член
                   </TableHead>
-                  <TableHead className="text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                  <TableHead className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                     Тип
                   </TableHead>
-                  <TableHead className="text-right text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                  <TableHead className="text-right text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                     Сума
                   </TableHead>
                   <TableHead className="w-15"></TableHead>
@@ -525,9 +528,9 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
                       <TableRow
                         key={s.id}
                         onClick={() => handleRowClick(s.id, s.isPaid)}
-                        className="group h-20 cursor-pointer border-zinc-100 transition-colors hover:bg-zinc-50/50 dark:border-zinc-800 dark:hover:bg-zinc-800/40"
+                        className="group h-20 cursor-pointer border-border/70 transition-colors hover:bg-zinc-50/50 dark:hover:bg-zinc-800/40"
                       >
-                        <TableCell className="px-8 text-[11px] font-medium text-zinc-400">
+                        <TableCell className="px-8 text-[11px] font-medium text-muted-foreground">
                           {formatDateShort(s.saleDate)}
                         </TableCell>
                         <TableCell className="text-sm font-light text-muted-foreground">
@@ -539,7 +542,7 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
                               <Link
                                 href={`/members/${s.memberId}`}
                                 onClick={(e) => e.stopPropagation()}
-                                className="font-medium text-zinc-900 hover:text-indigo-600 hover:underline dark:text-zinc-100 dark:hover:text-indigo-400"
+                                className="font-medium text-foreground hover:text-indigo-600 hover:underline dark:hover:text-indigo-400"
                               >
                                 {s.memberName}
                               </Link>
@@ -549,7 +552,7 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
                               </span>
                             )}
                             {s.linkedMemberName && s.memberId && (
-                              <span className="text-[10px] text-zinc-400">
+                              <span className="text-[10px] text-muted-foreground">
                                 Член:{" "}
                                 <Link
                                   href={`/members/${s.memberId}`}
@@ -610,28 +613,28 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
                                 aria-label="Опции за продажбата"
                               >
                                 {isDeleting === s.id ? (
-                                  <Loader2 className="size-4 animate-spin text-zinc-400" />
+                                  <Loader2 className="size-4 animate-spin text-muted-foreground" />
                                 ) : (
-                                  <MoreVertical className="size-4 text-zinc-400" />
+                                  <MoreVertical className="size-4 text-muted-foreground" />
                                 )}
                               </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent
                               align="end"
-                              className="w-48 rounded-2xl border-zinc-200 p-2 shadow-xl dark:border-zinc-800 dark:bg-zinc-900"
+                              className="w-48 rounded-2xl border-border p-2 shadow-xl dark:bg-zinc-900"
                             >
                               <DropdownMenuItem
                                 className="flex cursor-pointer items-center rounded-lg p-2 text-sm font-medium"
                                 onClick={() => handleRowClick(s.id, s.isPaid)}
                               >
-                                <Eye className="mr-3 size-4 text-zinc-400" />{" "}
+                                <Eye className="mr-3 size-4 text-muted-foreground" />{" "}
                                 Преглед
                               </DropdownMenuItem>
                               <DropdownMenuItem
                                 className="flex cursor-pointer items-center rounded-lg p-2 text-sm font-medium"
                                 onClick={() => handleEdit(s.id)}
                               >
-                                <Edit className="mr-3 size-4 text-zinc-400" />{" "}
+                                <Edit className="mr-3 size-4 text-muted-foreground" />{" "}
                                 Редакция
                               </DropdownMenuItem>
                               <DropdownMenuItem
@@ -658,15 +661,15 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
                 )}
               </TableBody>
               {data.sales.length > 0 && !isPending && (
-                <TableFooter className="border-none bg-zinc-50/50 dark:bg-zinc-800/40">
+                <TableFooter className="border-none bg-muted/40">
                   <TableRow className="h-20 hover:bg-transparent">
                     <TableCell
                       colSpan={3}
-                      className="pr-4 text-right text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase"
+                      className="pr-4 text-right text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase"
                     >
                       Общо за периода
                     </TableCell>
-                    <TableCell className="text-right text-2xl font-light text-zinc-950 dark:text-zinc-50">
+                    <TableCell className="text-right text-2xl font-light text-foreground">
                       {formatPrice(data.total)}
                     </TableCell>
                     <TableCell></TableCell>
@@ -676,7 +679,7 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
             </Table>
           </div>
 
-          <div className="flex flex-col divide-y divide-zinc-100 md:hidden dark:divide-zinc-800">
+          <div className="flex flex-col divide-y divide-border md:hidden">
             {isPending ? (
               <div className="flex h-48 items-center justify-center">
                 <Loader2 className="size-6 animate-spin text-zinc-300" />
@@ -685,10 +688,10 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
               data.sales.map((s) => (
                 <div
                   key={s.id}
-                  className="flex flex-col gap-2 bg-white p-4 transition-colors hover:bg-zinc-50/50 dark:bg-zinc-900/60 dark:hover:bg-zinc-800/40"
+                  className="flex flex-col gap-2 bg-card p-4 transition-colors hover:bg-zinc-50/50 dark:hover:bg-zinc-800/40"
                 >
                   <div className="flex items-start justify-between">
-                    <span className="text-[10px] font-medium tracking-widest text-zinc-400 uppercase">
+                    <span className="text-[10px] font-medium tracking-widest text-muted-foreground uppercase">
                       {formatDateShort(s.saleDate)}
                     </span>
                     <Badge
@@ -723,7 +726,7 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
                         <Link
                           href={`/members/${s.memberId}`}
                           onClick={(e) => e.stopPropagation()}
-                          className="text-sm font-medium text-zinc-900 hover:text-indigo-600 hover:underline dark:text-zinc-100 dark:hover:text-indigo-400"
+                          className="text-sm font-medium text-foreground hover:text-indigo-600 hover:underline dark:hover:text-indigo-400"
                         >
                           {s.memberName}
                         </Link>
@@ -733,7 +736,7 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
                         </span>
                       )}
                       {s.linkedMemberName && s.memberId && (
-                        <span className="text-[10px] text-zinc-400">
+                        <span className="text-[10px] text-muted-foreground">
                           Член:{" "}
                           <Link
                             href={`/members/${s.memberId}`}
@@ -759,28 +762,28 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
                             aria-label="Опции за продажбата"
                           >
                             {isDeleting === s.id ? (
-                              <Loader2 className="size-4 animate-spin text-zinc-400" />
+                              <Loader2 className="size-4 animate-spin text-muted-foreground" />
                             ) : (
-                              <MoreVertical className="size-4 text-zinc-400" />
+                              <MoreVertical className="size-4 text-muted-foreground" />
                             )}
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent
                           align="end"
-                          className="w-48 rounded-2xl border-zinc-200 p-2 shadow-xl dark:border-zinc-800 dark:bg-zinc-900"
+                          className="w-48 rounded-2xl border-border p-2 shadow-xl dark:bg-zinc-900"
                         >
                           <DropdownMenuItem
                             className="flex cursor-pointer items-center rounded-lg p-2 text-sm font-medium"
                             onClick={() => handleRowClick(s.id, s.isPaid)}
                           >
-                            <Eye className="mr-3 size-4 text-zinc-400" />{" "}
+                            <Eye className="mr-3 size-4 text-muted-foreground" />{" "}
                             Преглед
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             className="flex cursor-pointer items-center rounded-lg p-2 text-sm font-medium"
                             onClick={() => handleEdit(s.id)}
                           >
-                            <Edit className="mr-3 size-4 text-zinc-400" />{" "}
+                            <Edit className="mr-3 size-4 text-muted-foreground" />{" "}
                             Редакция
                           </DropdownMenuItem>
                           <DropdownMenuItem
@@ -798,17 +801,17 @@ const FinancialReport = ({ initialData }: FinancialReportProps) => {
               ))
             ) : (
               <div className="flex h-48 items-center justify-center">
-                <p className="text-[11px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                <p className="text-[11px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                   Няма транзакции за този период
                 </p>
               </div>
             )}
             {data.sales.length > 0 && !isPending && (
-              <div className="mt-auto flex items-center justify-between border-t border-zinc-200 bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-800/50">
-                <span className="text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase dark:text-zinc-400">
+              <div className="mt-auto flex items-center justify-between border-t border-border bg-muted/40 p-4">
+                <span className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                   Общо за периода
                 </span>
-                <span className="text-xl font-semibold text-zinc-950 dark:text-zinc-50">
+                <span className="text-xl font-semibold text-foreground">
                   {formatPrice(data.total)}
                 </span>
               </div>

@@ -14,13 +14,13 @@ export function FinancialSectionView() {
   const { initialFinancialData } = useReportsContext();
 
   return (
-    <BentoCard className="overflow-hidden border border-zinc-200/80 bg-white p-3.5 sm:p-5 shadow-xs rounded-2xl dark:border-zinc-800 dark:bg-zinc-950">
-      <div className="mb-4 flex items-center justify-end border-b border-zinc-100 pb-3 dark:border-zinc-800/80">
+    <BentoCard className="overflow-hidden border border-border/80 bg-card p-3.5 sm:p-5 shadow-xs rounded-2xl">
+      <div className="mb-4 flex items-center justify-end border-b border-border/70 pb-3">
         <Button
           asChild
           variant="ghost"
           size="sm"
-          className="h-8 rounded-lg px-3 text-xs font-medium text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+          className="h-8 rounded-lg px-3 text-xs font-medium text-muted-foreground hover:text-foreground"
         >
           <Link href="/accounting">
             <Calculator className="mr-1.5 size-3.5" strokeWidth={1.5} />

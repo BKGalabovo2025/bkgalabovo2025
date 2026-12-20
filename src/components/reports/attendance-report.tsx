@@ -110,13 +110,13 @@ const AttendanceReport = ({
   return (
     <div className="space-y-6">
       {/* Filters Card */}
-      <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-3.5 sm:p-4.5 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+      <BentoCard className="rounded-2xl border border-border/80 bg-card p-3.5 sm:p-4.5 shadow-none">
         <div className="flex flex-col items-end gap-3 sm:gap-4 md:flex-row">
           <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
               <Label
                 htmlFor="attendance-start-date"
-                className="ml-1 flex items-center gap-2 text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-zinc-400 uppercase"
+                className="ml-1 flex items-center gap-2 text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-muted-foreground uppercase"
               >
                 <Calendar className="size-3.5" strokeWidth={1.5} /> Начална дата
               </Label>
@@ -126,13 +126,13 @@ const AttendanceReport = ({
                 type="date"
                 value={startDate ? formatDateInput(startDate) : ""}
                 onChange={handleDateChange(setStartDate)}
-                className="h-10 rounded-xl border-zinc-100 bg-zinc-50/50 text-xs sm:text-sm font-light shadow-none focus:ring-zinc-200 dark:border-zinc-800 dark:bg-zinc-900/50"
+                className="h-10 rounded-xl border-border/70 bg-muted/40 text-xs sm:text-sm font-light shadow-none focus:ring-zinc-200"
               />
             </div>
             <div className="space-y-1.5">
               <Label
                 htmlFor="attendance-end-date"
-                className="ml-1 flex items-center gap-2 text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-zinc-400 uppercase"
+                className="ml-1 flex items-center gap-2 text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-muted-foreground uppercase"
               >
                 <Calendar className="size-3.5" strokeWidth={1.5} /> Крайна дата
               </Label>
@@ -142,7 +142,7 @@ const AttendanceReport = ({
                 type="date"
                 value={endDate ? formatDateInput(endDate) : ""}
                 onChange={handleDateChange(setEndDate)}
-                className="h-10 rounded-xl border-zinc-100 bg-zinc-50/50 text-xs sm:text-sm font-light shadow-none focus:ring-zinc-200 dark:border-zinc-800 dark:bg-zinc-900/50"
+                className="h-10 rounded-xl border-border/70 bg-muted/40 text-xs sm:text-sm font-light shadow-none focus:ring-zinc-200"
               />
             </div>
           </div>
@@ -164,7 +164,7 @@ const AttendanceReport = ({
               <Button
                 onClick={handleExport}
                 variant="outline"
-                className="h-10 rounded-xl border-zinc-200 px-5 text-[10px] sm:text-[11px] font-medium tracking-widest uppercase transition-all hover:bg-zinc-50 dark:border-zinc-800"
+                className="h-10 rounded-xl border-border px-5 text-[10px] sm:text-[11px] font-medium tracking-widest uppercase transition-all hover:bg-muted/60"
               >
                 <Download className="mr-2 size-3.5" strokeWidth={1.5} /> Експорт
               </Button>
@@ -181,8 +181,8 @@ const AttendanceReport = ({
       {/* Stats Cards */}
       {reportData.length > 0 && (
         <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-3">
-          <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-3.5 sm:p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
-            <div className="mb-2 flex items-center gap-2.5 text-zinc-400">
+          <BentoCard className="rounded-2xl border border-border/80 bg-card p-3.5 sm:p-4 shadow-none">
+            <div className="mb-2 flex items-center gap-2.5 text-muted-foreground">
               <Activity className="size-4" strokeWidth={1.5} />
               <span className="text-[10px] sm:text-[11px] font-medium tracking-[0.2em] uppercase">
                 Общо посещения
@@ -193,8 +193,8 @@ const AttendanceReport = ({
             </p>
           </BentoCard>
 
-          <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-3.5 sm:p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
-            <div className="mb-2 flex items-center gap-2.5 text-zinc-400">
+          <BentoCard className="rounded-2xl border border-border/80 bg-card p-3.5 sm:p-4 shadow-none">
+            <div className="mb-2 flex items-center gap-2.5 text-muted-foreground">
               <Users className="size-4" strokeWidth={1.5} />
               <span className="text-[10px] sm:text-[11px] font-medium tracking-[0.2em] uppercase">
                 Активни членове
@@ -205,12 +205,12 @@ const AttendanceReport = ({
             </p>
           </BentoCard>
 
-          <BentoCard className="group relative rounded-2xl border border-zinc-200/80 bg-white p-3.5 sm:p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+          <BentoCard className="group relative rounded-2xl border border-border/80 bg-card p-3.5 sm:p-4 shadow-none">
             <Trophy
               className="absolute top-4 right-4 size-6 text-zinc-100 transition-colors group-hover:text-amber-100 dark:text-zinc-800"
               strokeWidth={1}
             />
-            <div className="mb-2 flex items-center gap-2.5 text-zinc-400">
+            <div className="mb-2 flex items-center gap-2.5 text-muted-foreground">
               <Trophy className="size-4" strokeWidth={1.5} />
               <span className="text-[10px] sm:text-[11px] font-medium tracking-[0.2em] uppercase">
                 Най-активен
@@ -228,7 +228,7 @@ const AttendanceReport = ({
                 "N/A"
               )}
             </p>
-            <p className="mt-1 text-[10px] font-medium tracking-widest text-zinc-400 uppercase">
+            <p className="mt-1 text-[10px] font-medium tracking-widest text-muted-foreground uppercase">
               {topAttendee?.attendanceCount} посещения
             </p>
           </BentoCard>
@@ -236,15 +236,15 @@ const AttendanceReport = ({
       )}
 
       {/* Table Card */}
-      <BentoCard className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
-        <div className="flex items-center justify-between border-b border-zinc-100 p-3.5 sm:p-4 dark:border-zinc-800">
-          <h3 className="flex items-center gap-2 text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+      <BentoCard className="overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-none">
+        <div className="flex items-center justify-between border-b border-border/70 p-3.5 sm:p-4">
+          <h3 className="flex items-center gap-2 text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
             <Users className="size-3.5 text-primary" strokeWidth={1.5} />
             Списък с присъствия
           </h3>
           <Badge
             variant="outline"
-            className="rounded-full border-zinc-200 px-3 py-0.5 text-[10px] font-medium tracking-widest text-zinc-400 uppercase dark:border-zinc-800"
+            className="rounded-full border-border px-3 py-0.5 text-[10px] font-medium tracking-widest text-muted-foreground uppercase"
           >
             {reportData.length} резултата
           </Badge>
@@ -256,7 +256,7 @@ const AttendanceReport = ({
               className="mx-auto mb-3 size-8 animate-spin text-zinc-300 dark:text-zinc-600"
               strokeWidth={1.5}
             />
-            <p className="text-[10px] sm:text-[11px] font-medium tracking-[0.3em] text-zinc-400 uppercase">
+            <p className="text-[10px] sm:text-[11px] font-medium tracking-[0.3em] text-muted-foreground uppercase">
               Обработка на данни...
             </p>
           </div>
@@ -266,13 +266,13 @@ const AttendanceReport = ({
               <Table>
                 <TableHeader className="bg-muted/30">
                   <TableRow className="h-16 border-none hover:bg-transparent">
-                    <TableHead className="px-8 text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                    <TableHead className="px-8 text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                       Член
                     </TableHead>
-                    <TableHead className="text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                    <TableHead className="text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                       Контакти
                     </TableHead>
-                    <TableHead className="pr-8 text-right text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                    <TableHead className="pr-8 text-right text-[10px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                       Брой посещения
                     </TableHead>
                   </TableRow>
@@ -286,9 +286,9 @@ const AttendanceReport = ({
                       <TableCell className="px-8">
                         <Link
                           href={`/members/${item.member.id}/attendance`}
-                          className="text-sm font-medium text-zinc-900 hover:text-indigo-600 hover:underline dark:text-zinc-100 dark:hover:text-indigo-400"
+                          className="text-sm font-medium text-foreground hover:text-indigo-600 hover:underline dark:hover:text-indigo-400"
                         >{`${item.member.firstName} ${item.member.lastName}`}</Link>
-                        <p className="mt-1 text-[10px] font-light tracking-widest text-zinc-400 uppercase">
+                        <p className="mt-1 text-[10px] font-light tracking-widest text-muted-foreground uppercase">
                           {item.member.status}
                         </p>
                       </TableCell>
@@ -301,7 +301,7 @@ const AttendanceReport = ({
                         </p>
                       </TableCell>
                       <TableCell className="pr-8 text-right">
-                        <span className="inline-flex h-10 w-16 items-center justify-center rounded-xl border border-zinc-100 bg-zinc-50 text-sm font-medium text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
+                        <span className="inline-flex h-10 w-16 items-center justify-center rounded-xl border border-border/70 bg-muted/50 text-sm font-medium text-foreground">
                           {item.attendanceCount}
                         </span>
                       </TableCell>
@@ -320,9 +320,9 @@ const AttendanceReport = ({
                     <div>
                       <Link
                         href={`/members/${item.member.id}/attendance`}
-                        className="text-sm font-medium text-zinc-900 hover:text-indigo-600 hover:underline dark:text-zinc-100 dark:hover:text-indigo-400"
+                        className="text-sm font-medium text-foreground hover:text-indigo-600 hover:underline dark:hover:text-indigo-400"
                       >{`${item.member.firstName} ${item.member.lastName}`}</Link>
-                      <p className="mt-1 text-[10px] font-light tracking-widest text-zinc-400 uppercase">
+                      <p className="mt-1 text-[10px] font-light tracking-widest text-muted-foreground uppercase">
                         {item.member.status}
                       </p>
                     </div>
@@ -336,10 +336,10 @@ const AttendanceReport = ({
                     </div>
                   </div>
                   <div className="flex flex-col items-end gap-1">
-                    <span className="text-right text-[10px] font-medium tracking-widest text-zinc-400 uppercase">
+                    <span className="text-right text-[10px] font-medium tracking-widest text-muted-foreground uppercase">
                       Посещения
                     </span>
-                    <span className="inline-flex h-10 w-12 items-center justify-center rounded-xl border border-zinc-100 bg-zinc-50 text-sm font-medium text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
+                    <span className="inline-flex h-10 w-12 items-center justify-center rounded-xl border border-border/70 bg-muted/50 text-sm font-medium text-foreground">
                       {item.attendanceCount}
                     </span>
                   </div>
@@ -355,7 +355,7 @@ const AttendanceReport = ({
                 strokeWidth={1.5}
               />
             </div>
-            <p className="text-xs sm:text-sm font-light tracking-wide text-zinc-400">
+            <p className="text-xs sm:text-sm font-light tracking-wide text-muted-foreground">
               Няма намерени данни за избрания период.
             </p>
           </div>

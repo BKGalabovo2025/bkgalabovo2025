@@ -54,7 +54,7 @@ export function FinancialReportPieChart({
           height={36}
           iconType="circle"
           formatter={(value) => (
-            <span className="text-[10px] font-medium tracking-widest text-zinc-400 uppercase">
+            <span className="text-[10px] font-medium tracking-widest text-muted-foreground uppercase">
               {value}
             </span>
           )}

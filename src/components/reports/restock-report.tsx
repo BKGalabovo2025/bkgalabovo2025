@@ -31,10 +31,10 @@ const RestockReport = ({ initialProducts }: RestockReportProps) => {
   const [productsToRestock] = useState<Product[]>(initialProducts);
 
   return (
-    <Card className="border border-zinc-200/80 bg-white shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+    <Card className="border border-border/80 bg-card shadow-none">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
         <div>
-          <CardTitle className="text-base font-semibold text-zinc-950 dark:text-zinc-100">
+          <CardTitle className="text-base font-semibold text-foreground">
             Протокол за презареждане
           </CardTitle>
           <CardDescription className="text-xs text-muted-foreground">
@@ -87,7 +87,7 @@ const RestockReport = ({ initialProducts }: RestockReportProps) => {
                       <TableCell className="font-medium">
                         <Link
                           href={`/catalogs/shop/${product.id}/edit`}
-                          className="text-zinc-900 hover:text-indigo-600 hover:underline dark:text-zinc-100 dark:hover:text-indigo-400"
+                          className="text-foreground hover:text-indigo-600 hover:underline dark:hover:text-indigo-400"
                         >
                           {product.name}
                         </Link>
@@ -107,7 +107,7 @@ const RestockReport = ({ initialProducts }: RestockReportProps) => {
               {productsToRestock.map((product) => (
                 <div
                   key={product.id}
-                  className="flex flex-col gap-2 rounded-xl border border-zinc-100 bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-900/50"
+                  className="flex flex-col gap-2 rounded-xl border border-border/70 bg-muted/40 p-4"
                 >
                   <div className="text-sm font-medium text-foreground">
                     <Link
@@ -118,13 +118,13 @@ const RestockReport = ({ initialProducts }: RestockReportProps) => {
                     </Link>
                   </div>
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-zinc-500">Наличност:</span>
+                    <span className="text-muted-foreground">Наличност:</span>
                     <span className="font-bold text-rose-600">
                       {product.stock} бр.
                     </span>
                   </div>
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-zinc-500">Праг:</span>
+                    <span className="text-muted-foreground">Праг:</span>
                     <span className="font-medium text-foreground/80">
                       {product.restockThreshold} бр.
                     </span>

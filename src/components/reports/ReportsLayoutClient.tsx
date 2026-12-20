@@ -46,7 +46,7 @@ export function ReportsLayoutClient({ children }: ReportsLayoutClientProps) {
         <Button
           asChild
           variant="outline"
-          className="h-10 rounded-xl border-zinc-200 px-4 text-xs font-medium dark:border-zinc-800"
+          className="h-10 rounded-xl border-border px-4 text-xs font-medium"
         >
           <Link href="/accounting">
             <Calculator className="mr-2 size-4" strokeWidth={1.5} />

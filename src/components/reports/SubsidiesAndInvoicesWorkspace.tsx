@@ -27,7 +27,7 @@ export function SubsidiesAndInvoicesWorkspace({
       onValueChange={(v) => setActiveTab(v as "subsidies" | "invoices")}
       className="w-full space-y-5"
     >
-      <TabsList className="h-10 rounded-xl border border-zinc-200/80 bg-zinc-100/80 p-1 dark:border-zinc-800 dark:bg-zinc-900">
+      <TabsList className="h-10 rounded-xl border border-border/80 bg-muted/80 p-1">
         <TabsTrigger
           value="subsidies"
           className="h-full gap-2 rounded-lg px-4 text-xs font-semibold data-[state=active]:bg-white data-[state=active]:text-indigo-700 data-[state=active]:shadow-2xs dark:data-[state=active]:bg-zinc-800 dark:data-[state=active]:text-indigo-300"

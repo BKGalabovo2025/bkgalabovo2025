@@ -485,7 +485,7 @@ export default function SubsidiesReport({
     return (
       <div className="flex flex-col items-center justify-center py-24 text-center">
         <Loader2 className="size-8 animate-spin text-indigo-600 mb-3" />
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-muted-foreground">
           Зареждане на конструктора за субсидии и командировки...
         </p>
       </div>
@@ -495,7 +495,7 @@ export default function SubsidiesReport({
   return (
     <div className="space-y-6 pb-12">
       {/* 1. Контролна лента */}
-      <BentoCard className="p-4 sm:p-5 rounded-2xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+      <BentoCard className="p-4 sm:p-5 rounded-2xl border border-border/80 bg-card">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-3">
             <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-400">
@@ -661,8 +661,8 @@ export default function SubsidiesReport({
 
         {/* Бързо превключване между субсидии (ММС, Община и др.) */}
         {reports.length > 0 && (
-          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-zinc-100 pt-3 dark:border-zinc-800">
-            <span className="text-[11px] font-medium text-zinc-500 mr-1">
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border/70 pt-3">
+            <span className="text-[11px] font-medium text-muted-foreground mr-1">
               Субсидии за {selectedYear} г.:
             </span>
             {reports.map((rep) => {
@@ -679,7 +679,7 @@ export default function SubsidiesReport({
                     "inline-flex items-center gap-1.5 rounded-xl border px-3 py-1 text-xs font-semibold transition-all",
                     isCurrent
                       ? "border-indigo-600 bg-indigo-600 text-white shadow-xs"
-                      : "border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300"
+                      : "border-border bg-muted/50 text-foreground/80 hover:bg-muted"
                   )}
                 >
                   <span>{rep.title}</span>
@@ -695,7 +695,7 @@ export default function SubsidiesReport({
                 setActiveReport(createEmptyReport(selectedYear, siteId));
                 setSuggestions([]);
               }}
-              className="inline-flex items-center gap-1 rounded-xl border border-dashed border-zinc-300 px-3 py-1 text-xs font-medium text-zinc-600 hover:border-indigo-400 hover:text-indigo-600 dark:border-zinc-700 dark:text-zinc-400"
+              className="inline-flex items-center gap-1 rounded-xl border border-dashed border-border px-3 py-1 text-xs font-medium text-muted-foreground hover:border-indigo-400 hover:text-indigo-600"
             >
               <Plus className="size-3" />
               Добави субсидия
@@ -704,11 +704,11 @@ export default function SubsidiesReport({
         )}
 
         {/* Основни параметри на субсидията */}
-        <div className="mt-4 grid grid-cols-1 gap-3 border-t border-zinc-100 pt-4 sm:grid-cols-3 dark:border-zinc-800">
+        <div className="mt-4 grid grid-cols-1 gap-3 border-t border-border/70 pt-4 sm:grid-cols-3">
           <div className="space-y-1">
             <Label
               htmlFor="subsidy-title"
-              className="text-[11px] text-zinc-500"
+              className="text-[11px] text-muted-foreground"
             >
               Наименование на отчета
             </Label>
@@ -726,7 +726,7 @@ export default function SubsidiesReport({
           <div className="space-y-1">
             <Label
               htmlFor="subsidy-grantor"
-              className="text-[11px] text-zinc-500"
+              className="text-[11px] text-muted-foreground"
             >
               Финансиращ орган (Община / Министерство)
             </Label>
@@ -771,8 +771,8 @@ export default function SubsidiesReport({
 
       {/* 2. Жив калкулатор (KPI лента) */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <BentoCard className="p-4 rounded-2xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-          <p className="text-[11px] font-medium text-zinc-500">
+        <BentoCard className="p-4 rounded-2xl border border-border/80 bg-card">
+          <p className="text-[11px] font-medium text-muted-foreground">
             Получена субсидия
           </p>
           <p className="mt-1 text-xl font-bold text-foreground">
@@ -780,8 +780,8 @@ export default function SubsidiesReport({
           </p>
         </BentoCard>
 
-        <BentoCard className="p-4 rounded-2xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-          <p className="text-[11px] font-medium text-zinc-500">
+        <BentoCard className="p-4 rounded-2xl border border-border/80 bg-card">
+          <p className="text-[11px] font-medium text-muted-foreground">
             Външни разходи ({activeReport.externalExpenses.length})
           </p>
           <p className="mt-1 text-xl font-bold text-rose-600 dark:text-rose-400">
@@ -805,7 +805,7 @@ export default function SubsidiesReport({
               ? "border-emerald-300 bg-emerald-50/70 dark:border-emerald-800 dark:bg-emerald-950/30"
               : isOverBudget
                 ? "border-amber-300 bg-amber-50/70 dark:border-amber-800 dark:bg-amber-950/30"
-                : "border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900"
+                : "border-border/80 bg-card"
           )}
         >
           <div className="flex items-center justify-between">
@@ -817,7 +817,7 @@ export default function SubsidiesReport({
             ) : isOverBudget ? (
               <AlertTriangle className="size-4 text-amber-600" />
             ) : (
-              <Calculator className="size-4 text-zinc-400" />
+              <Calculator className="size-4 text-muted-foreground" />
             )}
           </div>
           <p
@@ -832,7 +832,7 @@ export default function SubsidiesReport({
           >
             {totals.finalBalance.toFixed(2)} €
           </p>
-          <p className="text-[10px] text-zinc-500">
+          <p className="text-[10px] text-muted-foreground">
             Избрани командировки: {totals.tripsSum.toFixed(2)} €
             {isOverBudget
               ? ` (дофинансиране ${Math.abs(totals.finalBalance).toFixed(2)} €)`
@@ -869,13 +869,13 @@ export default function SubsidiesReport({
       )}
 
       {/* 3. Външни разходи (извън клубната система) */}
-      <BentoCard className="p-5 rounded-2xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+      <BentoCard className="p-5 rounded-2xl border border-border/80 bg-card">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="text-sm font-bold text-foreground">
               1. Разходи и фактури по субсидията (Наем, МТО, Заплати и др.)
             </h3>
-            <p className="mt-0.5 text-xs text-zinc-500">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               Въведете директно или изберете фактури от годишния склад — те се
               приспадат от субсидията до точния остатък за командировки.
             </p>
@@ -997,7 +997,7 @@ export default function SubsidiesReport({
             };
 
             return (
-              <div className="mt-4 space-y-2.5 border-t border-zinc-100 pt-3 dark:border-zinc-800">
+              <div className="mt-4 space-y-2.5 border-t border-border/70 pt-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label className="flex items-center gap-2 text-xs font-medium text-foreground/80 cursor-pointer">
                     <input
@@ -1006,7 +1006,7 @@ export default function SubsidiesReport({
                       onChange={(e) =>
                         updateCapSettings({ enabled: e.target.checked })
                       }
-                      className="rounded border-zinc-300"
+                      className="rounded border-border"
                     />
                     <span>
                       Следи процентни лимити по ММС (по избор, променят се всяка
@@ -1032,7 +1032,7 @@ export default function SubsidiesReport({
                     <div className="space-y-1">
                       <Label
                         htmlFor="cap-recovery-percent"
-                        className="text-[10px] text-zinc-500"
+                        className="text-[10px] text-muted-foreground"
                       >
                         т. 4.1.6 Възстановяване (%)
                       </Label>
@@ -1055,7 +1055,7 @@ export default function SubsidiesReport({
                     <div className="space-y-1">
                       <Label
                         htmlFor="cap-mto-percent"
-                        className="text-[10px] text-zinc-500"
+                        className="text-[10px] text-muted-foreground"
                       >
                         т. 4.4 МТО (%)
                       </Label>
@@ -1078,7 +1078,7 @@ export default function SubsidiesReport({
                     <div className="space-y-1">
                       <Label
                         htmlFor="cap-salary-percent"
-                        className="text-[10px] text-zinc-500"
+                        className="text-[10px] text-muted-foreground"
                       >
                         т. 4.6 Възнаграждения (%)
                       </Label>
@@ -1101,7 +1101,7 @@ export default function SubsidiesReport({
                     <div className="space-y-1">
                       <Label
                         htmlFor="cap-org-percent"
-                        className="text-[10px] text-zinc-500"
+                        className="text-[10px] text-muted-foreground"
                       >
                         т. 4.7 Организационни (%)
                       </Label>
@@ -1217,7 +1217,7 @@ export default function SubsidiesReport({
           })()}
 
         {activeReport.externalExpenses.length > 0 ? (
-          <div className="mt-4 divide-y divide-zinc-100 rounded-xl border border-zinc-200/80 dark:divide-zinc-800 dark:border-zinc-800">
+          <div className="mt-4 divide-y divide-border rounded-xl border border-border/80">
             {activeReport.externalExpenses.map((item) => (
               <div
                 key={item.id}
@@ -1232,7 +1232,7 @@ export default function SubsidiesReport({
                     {item.description}
                   </span>
                   {item.documentNumber && (
-                    <span className="text-zinc-400">
+                    <span className="text-muted-foreground">
                       (Док. № {item.documentNumber})
                     </span>
                   )}
@@ -1264,7 +1264,7 @@ export default function SubsidiesReport({
                     variant="ghost"
                     size="icon"
                     onClick={() => handleRemoveExternalExpense(item.id)}
-                    className="size-7 text-zinc-400 hover:text-rose-600"
+                    className="size-7 text-muted-foreground hover:text-rose-600"
                   >
                     <Trash2 className="size-3.5" />
                   </Button>
@@ -1273,7 +1273,7 @@ export default function SubsidiesReport({
             ))}
           </div>
         ) : (
-          <div className="mt-4 rounded-xl border border-dashed border-zinc-200 p-4 text-center text-xs text-zinc-400 dark:border-zinc-800">
+          <div className="mt-4 rounded-xl border border-dashed border-border p-4 text-center text-xs text-muted-foreground">
             Няма добавени външни разходи. Добавете наем, МТО, заплати или други
             разходи по-горе.
           </div>
@@ -1281,14 +1281,14 @@ export default function SubsidiesReport({
       </BentoCard>
 
       {/* 4. Конструктор на командировки */}
-      <BentoCard className="p-5 rounded-2xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+      <BentoCard className="p-5 rounded-2xl border border-border/80 bg-card">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="text-sm font-bold text-foreground">
               2. Комбиниране на командировки (Цел:{" "}
               {totals.remainingForTrips.toFixed(2)} €)
             </h3>
-            <p className="mt-0.5 text-xs text-zinc-500">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               Използвайте автоматичното предложение или отметнете ръчно
               командировките, за да стигнете до 0.00 €.
             </p>
@@ -1302,7 +1302,7 @@ export default function SubsidiesReport({
                 onChange={(e) =>
                   setExcludeUsedInOtherSubsidies(e.target.checked)
                 }
-                className="rounded border-zinc-300"
+                className="rounded border-border"
               />
               <span>Без използвани в др. субсидии</span>
             </label>
@@ -1481,7 +1481,7 @@ export default function SubsidiesReport({
           )}
 
         {/* Списък на всички командировки за годината */}
-        <div className="mt-4 divide-y divide-zinc-100 rounded-xl border border-zinc-200/80 max-h-112 overflow-y-auto dark:divide-zinc-800 dark:border-zinc-800">
+        <div className="mt-4 divide-y divide-border rounded-xl border border-border/80 max-h-112 overflow-y-auto">
           {trips.length > 0 ? (
             trips.map((trip) => {
               const isSelected = activeReport.selectedTripIds.includes(trip.id);
@@ -1495,7 +1495,7 @@ export default function SubsidiesReport({
                       ? "cursor-not-allowed opacity-60 bg-muted/40"
                       : isSelected
                         ? "cursor-pointer bg-indigo-50/70 dark:bg-indigo-950/30"
-                        : "cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-800/40"
+                        : "cursor-pointer hover:bg-muted/60 dark:hover:bg-zinc-800/40"
                   )}
                 >
                   <div className="flex items-start gap-3 min-w-0">
@@ -1504,7 +1504,7 @@ export default function SubsidiesReport({
                       checked={isSelected}
                       disabled={Boolean(usedInOther)}
                       onChange={() => handleToggleTrip(trip.id)}
-                      className="mt-0.5 size-4 rounded border-zinc-300 text-indigo-600 disabled:opacity-50"
+                      className="mt-0.5 size-4 rounded border-border text-indigo-600 disabled:opacity-50"
                     />
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
@@ -1520,7 +1520,7 @@ export default function SubsidiesReport({
                           </Badge>
                         )}
                       </div>
-                      <p className="mt-0.5 text-[11px] text-zinc-500">
+                      <p className="mt-0.5 text-[11px] text-muted-foreground">
                         {trip.startDate ? trip.startDate.split("T")[0] : "—"} ·{" "}
                         {trip.destination} · Дневни:{" "}
                         {trip.perDiemTotal.toFixed(2)} € | Нощувки:{" "}
@@ -1540,14 +1540,14 @@ export default function SubsidiesReport({
               );
             })
           ) : (
-            <div className="p-6 text-center text-xs text-zinc-400">
+            <div className="p-6 text-center text-xs text-muted-foreground">
               Няма намерени командировки за {selectedYear} година.
             </div>
           )}
         </div>
 
         {/* Бутони за директно запазване и печат след избор на командировките */}
-        <div className="mt-4 flex flex-col gap-3 border-t border-zinc-100 pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800">
+        <div className="mt-4 flex flex-col gap-3 border-t border-border/70 pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="text-xs text-muted-foreground">
             <span>
               Избрани: <strong>{totals.selectedTripsList.length} ком.</strong> (
@@ -1616,14 +1616,14 @@ export default function SubsidiesReport({
       <div className="hidden">
         <div
           ref={printableRef}
-          className="bg-white p-8 text-zinc-900 font-sans text-xs leading-relaxed"
+          className="bg-white p-8 text-foreground font-sans text-xs leading-relaxed"
         >
           <div className="text-center border-b-2 border-zinc-800 pb-4 mb-5">
             <h1 className="text-lg font-bold uppercase tracking-wide">
               ФИНАНСОВ ОТЧЕТ ЗА УСВОЯВАНЕ НА СУБСИДИЯ
             </h1>
             <p className="text-sm font-semibold mt-1">{activeReport.title}</p>
-            <p className="text-xs text-zinc-600 mt-0.5">
+            <p className="text-xs text-muted-foreground mt-0.5">
               Финансиращ орган: {activeReport.grantor} · Година: {selectedYear}{" "}
               г.
             </p>
@@ -1631,7 +1631,7 @@ export default function SubsidiesReport({
 
           <table className="w-full border-collapse border border-zinc-400 mb-5 text-xs">
             <thead>
-              <tr className="bg-zinc-100">
+              <tr className="bg-muted">
                 <th className="border border-zinc-400 p-2 text-left">
                   Показател
                 </th>
@@ -1642,7 +1642,7 @@ export default function SubsidiesReport({
             </thead>
             <tbody>
               <tr>
-                <td className="border border-zinc-400 p-2 font-semibold bg-zinc-100">
+                <td className="border border-zinc-400 p-2 font-semibold bg-muted">
                   Общо получена субсидия:
                 </td>
                 <td className="border border-zinc-400 p-2 text-right font-bold">
@@ -1650,7 +1650,7 @@ export default function SubsidiesReport({
                 </td>
               </tr>
               <tr>
-                <td className="border border-zinc-400 p-2 font-semibold bg-zinc-100">
+                <td className="border border-zinc-400 p-2 font-semibold bg-muted">
                   Отчетени преки разходи (наем, МТО, заплати и др.):
                 </td>
                 <td className="border border-zinc-400 p-2 text-right">
@@ -1658,7 +1658,7 @@ export default function SubsidiesReport({
                 </td>
               </tr>
               <tr>
-                <td className="border border-zinc-400 p-2 font-semibold bg-zinc-100">
+                <td className="border border-zinc-400 p-2 font-semibold bg-muted">
                   Отчетени състезателни командировки (
                   {totals.selectedTripsList.length} бр.):
                 </td>
@@ -1667,10 +1667,10 @@ export default function SubsidiesReport({
                 </td>
               </tr>
               <tr>
-                <td className="border border-zinc-400 p-2 font-bold bg-zinc-200">
+                <td className="border border-zinc-400 p-2 font-bold bg-muted">
                   Крайно салдо (остатък от субсидията):
                 </td>
-                <td className="border border-zinc-400 p-2 text-right font-bold bg-zinc-200">
+                <td className="border border-zinc-400 p-2 text-right font-bold bg-muted">
                   {totals.finalBalance.toFixed(2)} €
                 </td>
               </tr>
@@ -1684,7 +1684,7 @@ export default function SubsidiesReport({
               </h2>
               <table className="w-full border-collapse border border-zinc-400 text-[11px]">
                 <thead>
-                  <tr className="bg-zinc-100">
+                  <tr className="bg-muted">
                     <th className="border border-zinc-400 p-1.5 text-left">
                       №
                     </th>
@@ -1732,7 +1732,7 @@ export default function SubsidiesReport({
               </h2>
               <table className="w-full border-collapse border border-zinc-400 text-[11px]">
                 <thead>
-                  <tr className="bg-zinc-100">
+                  <tr className="bg-muted">
                     <th className="border border-zinc-400 p-1.5 text-left">
                       №
                     </th>
@@ -1807,7 +1807,7 @@ export default function SubsidiesReport({
         onOpenChange={(open) => !open && setIsInvoicePickerOpen(false)}
       >
         <DialogContent className="flex max-h-[88vh] w-[calc(100%-1.25rem)] sm:max-w-3xl flex-col gap-0 overflow-hidden rounded-2xl p-0">
-          <DialogHeader className="border-b border-zinc-100 bg-zinc-50/80 px-5 py-4 dark:border-zinc-800 dark:bg-zinc-900/60">
+          <DialogHeader className="border-b border-border/70 bg-muted/50 px-5 py-4">
             <DialogTitle className="flex items-center gap-2 text-base font-bold">
               <Receipt className="size-4 text-indigo-600" />
               Склад за фактури ({selectedYear} г.)
@@ -1820,7 +1820,7 @@ export default function SubsidiesReport({
 
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center p-4 border-b border-border/60">
             <div className="relative flex-1">
-              <Search className="absolute top-2.5 left-3 size-4 text-zinc-400" />
+              <Search className="absolute top-2.5 left-3 size-4 text-muted-foreground" />
               <Input
                 value={invoiceSearch}
                 onChange={(e) => setInvoiceSearch(e.target.value)}
@@ -1833,7 +1833,7 @@ export default function SubsidiesReport({
                 type="checkbox"
                 checked={showOnlyFreeInvoices}
                 onChange={(e) => setShowOnlyFreeInvoices(e.target.checked)}
-                className="rounded border-zinc-300"
+                className="rounded border-border"
               />
               <span>Само свободни (неотчетени)</span>
             </label>
@@ -1841,7 +1841,7 @@ export default function SubsidiesReport({
 
           <div className="flex-1 overflow-y-auto p-4 space-y-2">
             {isLoadingInvoices && (
-              <div className="flex items-center justify-center py-8 text-xs text-zinc-500">
+              <div className="flex items-center justify-center py-8 text-xs text-muted-foreground">
                 <Loader2 className="mr-2 size-4 animate-spin" />
                 Зареждане на склада с фактури...
               </div>
@@ -1875,7 +1875,7 @@ export default function SubsidiesReport({
                 return (
                   <div
                     key={inv.id}
-                    className="flex flex-col gap-2 rounded-xl border border-zinc-200/80 p-3 text-xs sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800"
+                    className="flex flex-col gap-2 rounded-xl border border-border/80 p-3 text-xs sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-1.5">
@@ -1891,7 +1891,7 @@ export default function SubsidiesReport({
                           {inv.description}
                         </span>
                       </div>
-                      <p className="text-[11px] text-zinc-500">
+                      <p className="text-[11px] text-muted-foreground">
                         Док. № {inv.documentNumber || "—"} ·{" "}
                         {inv.documentDate
                           ? inv.documentDate.split("T")[0]

@@ -331,7 +331,7 @@ export default function StandingsReport({
             <Trophy className="size-5 text-amber-500" />
             Отчет на класиранията на клубните състезатели ({selectedYear} г.)
           </h2>
-          <p className="mt-0.5 text-xs text-zinc-500">
+          <p className="mt-0.5 text-xs text-muted-foreground">
             Всички заети места (1, 2, 3/4, 5/8, 9/16, 33 и др.) по възрастова
             група и дисциплина от всички качени документи.
           </p>
@@ -433,28 +433,32 @@ export default function StandingsReport({
       {/* KPI Cards */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <BentoCard className="p-3.5 rounded-xl border border-border/80">
-          <p className="text-[11px] text-zinc-500">Общо класирания</p>
+          <p className="text-[11px] text-muted-foreground">Общо класирания</p>
           <p className="mt-1 text-xl font-bold text-foreground">
             {stats.totalRows}
           </p>
         </BentoCard>
         <BentoCard className="p-3.5 rounded-xl border border-border/80">
-          <p className="text-[11px] text-zinc-500">Клубни състезатели</p>
+          <p className="text-[11px] text-muted-foreground">
+            Клубни състезатели
+          </p>
           <p className="mt-1 text-xl font-bold text-indigo-600">
             {stats.uniqueAthletes}
           </p>
         </BentoCard>
         <BentoCard className="p-3.5 rounded-xl border border-border/80">
-          <p className="text-[11px] text-zinc-500">Призови места (1–3/4)</p>
+          <p className="text-[11px] text-muted-foreground">
+            Призови места (1–3/4)
+          </p>
           <p className="mt-1 text-xl font-bold text-amber-600">
             {stats.podiumCount}
           </p>
         </BentoCard>
         <BentoCard
-          className="p-3.5 rounded-xl border border-border/80 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-900"
+          className="p-3.5 rounded-xl border border-border/80 cursor-pointer hover:bg-muted/60"
           onClick={() => setShowSources((v) => !v)}
         >
-          <p className="text-[11px] text-zinc-500">
+          <p className="text-[11px] text-muted-foreground">
             Разчетени документи (клик)
           </p>
           <p className="mt-1 text-xl font-bold text-emerald-600">
@@ -480,7 +484,7 @@ export default function StandingsReport({
               Скрий
             </Button>
           </div>
-          <div className="max-h-72 overflow-y-auto divide-y divide-zinc-100 rounded-lg border border-zinc-200/70 dark:divide-zinc-800 dark:border-zinc-800">
+          <div className="max-h-72 overflow-y-auto divide-y divide-border rounded-lg border border-border/70">
             {sources.map((src) => (
               <div
                 key={src.fileId}
@@ -502,7 +506,7 @@ export default function StandingsReport({
                       </Badge>
                     )}
                   </div>
-                  <p className="mt-0.5 text-[11px] text-zinc-500">
+                  <p className="mt-0.5 text-[11px] text-muted-foreground">
                     {src.tournamentDate} · {src.tournamentTitle}
                   </p>
                 </div>
@@ -696,7 +700,7 @@ export default function StandingsReport({
       {/* Filters */}
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-12">
         <div className="relative sm:col-span-4">
-          <Search className="absolute top-2.5 left-3 size-4 text-zinc-400" />
+          <Search className="absolute top-2.5 left-3 size-4 text-muted-foreground" />
           <Input
             id="standings-search"
             name="standingsSearch"
@@ -757,7 +761,7 @@ export default function StandingsReport({
       {/* Results Table */}
       <div className="overflow-x-auto rounded-xl border border-border/80">
         <table className="w-full text-left text-xs">
-          <thead className="bg-zinc-50 text-[11px] font-semibold uppercase text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300">
+          <thead className="bg-muted/50 text-[11px] font-semibold uppercase text-muted-foreground">
             <tr>
               <th className="px-3.5 py-2.5">Име и фамилия</th>
               <th className="px-3.5 py-2.5">Възрастова група</th>
@@ -768,17 +772,23 @@ export default function StandingsReport({
               <th className="px-3 py-2.5 text-right print:hidden">Действия</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-100 bg-white dark:divide-zinc-800 dark:bg-zinc-950">
+          <tbody className="divide-y divide-border bg-card">
             {isLoading ? (
               <tr>
-                <td colSpan={7} className="py-10 text-center text-zinc-500">
+                <td
+                  colSpan={7}
+                  className="py-10 text-center text-muted-foreground"
+                >
                   <Loader2 className="mx-auto mb-2 size-5 animate-spin text-indigo-600" />
                   Зареждане на класиранията...
                 </td>
               </tr>
             ) : filteredRows.length === 0 ? (
               <tr>
-                <td colSpan={7} className="py-10 text-center text-zinc-500">
+                <td
+                  colSpan={7}
+                  className="py-10 text-center text-muted-foreground"
+                >
                   Няма намерени класирания по зададените филтри.{" "}
                   {sources.some((s) => !s.isExtracted) && (
                     <span className="block mt-1 text-indigo-600">
@@ -802,7 +812,7 @@ export default function StandingsReport({
                     <td className="px-3.5 py-2.5 font-semibold text-foreground">
                       {row.athleteName}
                       {row.partnerName && (
-                        <span className="block text-[11px] font-normal text-zinc-500">
+                        <span className="block text-[11px] font-normal text-muted-foreground">
                           Партньор: {row.partnerName}
                         </span>
                       )}
@@ -817,7 +827,7 @@ export default function StandingsReport({
                         {STANDINGS_DISCIPLINE_LABELS[row.discipline]}
                       </span>
                       {row.disciplineLabel && (
-                        <span className="block text-[10px] text-zinc-400">
+                        <span className="block text-[10px] text-muted-foreground">
                           {row.disciplineLabel}
                         </span>
                       )}
@@ -829,10 +839,10 @@ export default function StandingsReport({
                           isGold
                             ? "bg-amber-400 text-amber-950"
                             : isSilver
-                              ? "bg-zinc-300 text-zinc-900"
+                              ? "bg-zinc-300 text-foreground"
                               : isBronze
                                 ? "bg-orange-200 text-orange-950"
-                                : "bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200"
+                                : "bg-muted text-foreground"
                         )}
                       >
                         {row.place}
@@ -875,7 +885,7 @@ export default function StandingsReport({
                       <div className="font-medium text-foreground">
                         {row.tournamentTitle}
                       </div>
-                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500">
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
                         <span>{row.tournamentDate || "—"}</span>
                         {row.sourceFileUrl && (
                           <a
@@ -896,7 +906,7 @@ export default function StandingsReport({
                         variant="ghost"
                         size="sm"
                         onClick={() => handleDeleteRow(row.id)}
-                        className="size-7 p-0 text-zinc-400 hover:text-rose-600"
+                        className="size-7 p-0 text-muted-foreground hover:text-rose-600"
                         title="Премахни реда"
                       >
                         <Trash2 className="size-3.5" />
