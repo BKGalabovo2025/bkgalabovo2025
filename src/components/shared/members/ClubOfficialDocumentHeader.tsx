@@ -87,7 +87,7 @@ export function ClubOfficialDocumentHeader({
           ) : (
             <>
               <div className="text-[8pt] text-slate-400 italic print:hidden">
-                Издаване на изх. номер...
+                Изх. № се издава при печат
               </div>
               <div className="hidden text-right print:block text-[8.5pt] text-slate-700">
                 Изх. № ........................ / ............ г.
