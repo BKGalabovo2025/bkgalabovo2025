@@ -11,11 +11,11 @@ export default function NotFound() {
         {/* Subtle decorative glow */}
         <div className="pointer-events-none absolute -top-24 size-48 rounded-full bg-primary/20 blur-3xl" />
 
-        <div className="mb-6 flex size-20 items-center justify-center rounded-2xl border border-zinc-800 bg-zinc-900/80 text-primary shadow-inner">
-          <Search className="size-9 opacity-80" strokeWidth={1.5} />
+        <div className="mb-6 flex size-20 items-center justify-center rounded-2xl border border-zinc-800 bg-zinc-900/80 text-zinc-100 shadow-inner">
+          <Search className="size-9 opacity-90" strokeWidth={1.5} />
         </div>
 
-        <span className="mb-2 text-xs font-semibold tracking-widest text-primary uppercase">
+        <span className="mb-2 text-xs font-semibold tracking-widest text-amber-300 uppercase">
           Грешка 404
         </span>
 

@@ -13,17 +13,24 @@ import type { Product } from "@/types";
 
 export const dynamic = "force-dynamic";
 
-async function getPublicProduct(id: string): Promise<Product | null> {
+async function getPublicProduct(
+  id: string
+): Promise<{ product: Product | null; error: boolean }> {
   try {
     const db = getAdminDb();
     const doc = await db.collection("products").doc(id).get();
-    if (!doc.exists) return null;
+    if (!doc.exists) return { product: null, error: false };
     const data = doc.data() || {};
-    if (data.siteId && data.siteId !== "bkgalabovo") return null;
-    return serializeFirestoreData({ id: doc.id, ...data }) as Product;
+    if (data.siteId && data.siteId !== "bkgalabovo") {
+      return { product: null, error: false };
+    }
+    return {
+      product: serializeFirestoreData({ id: doc.id, ...data }) as Product,
+      error: false,
+    };
   } catch (err) {
     console.error("Error loading public shop product:", err);
-    return null;
+    return { product: null, error: true };
   }
 }
 
@@ -33,7 +40,7 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const product = await getPublicProduct(id);
+  const { product } = await getPublicProduct(id);
   return {
     title: product?.name
       ? `${product.name} | Магазин - БК Гълъбово`
@@ -48,11 +55,42 @@ export default async function PublicShopProductPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const product = await getPublicProduct(id);
-  if (!product) notFound();
+  const { product, error } = await getPublicProduct(id);
+  if (!product && !error) notFound();
+
+  if (!product) {
+    return (
+      <main
+        id="main-content"
+        className="mx-auto w-full max-w-4xl space-y-6 px-4 py-8 sm:px-6"
+      >
+        <Button variant="outline" size="sm" asChild className="rounded-xl">
+          <Link href="/club">
+            <ArrowLeft className="mr-2 size-4" />
+            Назад към портала
+          </Link>
+        </Button>
+        <Card className="border-border">
+          <CardHeader>
+            <CardTitle className="text-xl">
+              Артикулът временно не може да бъде зареден
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground">
+              Моля, опитайте отново след малко или разгледайте клубния портал.
+            </p>
+          </CardContent>
+        </Card>
+      </main>
+    );
+  }
 
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-6 px-4 py-8 sm:px-6">
+    <main
+      id="main-content"
+      className="mx-auto w-full max-w-4xl space-y-6 px-4 py-8 sm:px-6"
+    >
       <Button variant="outline" size="sm" asChild className="rounded-xl">
         <Link href="/club">
           <ArrowLeft className="mr-2 size-4" />
@@ -95,13 +133,13 @@ export default async function PublicShopProductPage({
             </span>
             <Link
               href="/club"
-              className="font-semibold text-primary hover:underline"
+              className="font-semibold text-foreground underline underline-offset-4 hover:opacity-80"
             >
               Свържете се с клуба →
             </Link>
           </div>
         </CardContent>
       </Card>
-    </div>
+    </main>
   );
 }
