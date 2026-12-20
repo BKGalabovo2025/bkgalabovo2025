@@ -492,6 +492,7 @@ export const MemberDocumentsTab = ({
   const { feeOptions } = useClubFeeServices();
   const [declarations, setDeclarations] = useState<SignedDeclaration[]>([]);
   const [templates, setTemplates] = useState<DocumentTemplate[]>([]);
+  const [mountNow] = useState(() => Date.now());
   const [requests, setRequests] = useState<DocumentRequest[]>([]);
   const [previewRequest, setPreviewRequest] = useState<DocumentRequest | null>(
     null
@@ -686,11 +687,6 @@ export const MemberDocumentsTab = ({
     }
   };
 
-  const openPrint = (path: string, field: DocumentField) => {
-    updateDocumentStatus(field, "print");
-    window.open(path, "_blank");
-  };
-
   const toggle = (field: DocumentField, isCompleted: boolean) =>
     updateDocumentStatus(field, isCompleted ? "cancel" : "submit");
 
@@ -721,6 +717,21 @@ export const MemberDocumentsTab = ({
   const travelTpl = templates.find((t) => t.id === "travelDeclaration");
   const safetyTpl = templates.find((t) => t.id === "safetyInstruction");
   const amateurContractTpl = templates.find((t) => t.id === "amateurContract");
+  const isMemberMinor = (() => {
+    if (!member.dateOfBirth) return false;
+    const birth = new Date(member.dateOfBirth);
+    if (Number.isNaN(birth.getTime())) return false;
+    return (mountNow - birth.getTime()) / (1000 * 60 * 60 * 24 * 365.25) < 18;
+  })();
+  const licenseApplicationTpl = templates.find(
+    (t) =>
+      t.id ===
+      (isMemberMinor ? "licenseApplicationMinor" : "licenseApplicationAdult")
+  );
+  const athleteCardTpl = templates.find((t) => t.id === "athleteCard");
+  const medicalCertificateTpl = templates.find(
+    (t) => t.id === "medicalCertificate"
+  );
   const schoolLetters = [
     {
       id: "schoolRelease",
@@ -1151,6 +1162,32 @@ export const MemberDocumentsTab = ({
         </div>
       </div>
 
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
+        <div>
+          <h3 className="text-sm font-bold text-foreground">
+            1. Задължителни клубни документи
+          </h3>
+          <p className="text-xs text-muted-foreground">
+            Свързани директно с шаблоните в /documents/templates. Всяка промяна
+            в шаблона се отразява тук.
+          </p>
+        </div>
+        <span className="rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-semibold text-foreground">
+          {
+            [
+              member.hasMembershipApplication,
+              member.hasInternalRules,
+              member.hasSignedDeclaration,
+              member.hasTravelDeclaration,
+              member.hasSafetyInstruction,
+              member.hasAmateurContract,
+              member.hasTerminationRequest,
+            ].filter(Boolean).length
+          }{" "}
+          / 7 отбелязани
+        </span>
+      </div>
+
       <DocumentRow
         icon={FileText}
         isCompleted={!!member.hasMembershipApplication}
@@ -1334,10 +1371,36 @@ export const MemberDocumentsTab = ({
         onToggle={() => toggle("amateurContract", !!member.hasAmateurContract)}
       />
 
+      <div className="mt-8 mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
+        <div>
+          <h3 className="text-sm font-bold text-foreground">
+            2. Картотека и медицинско (БФБ)
+          </h3>
+          <p className="text-xs text-muted-foreground">
+            Молба за картотекиране, картон на състезателя и медицинско
+            свидетелство (свързани с шаблоните).
+          </p>
+        </div>
+        <span className="rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-semibold text-foreground">
+          {
+            [
+              member.hasLicenseApplication,
+              member.isLicensed,
+              member.hasMedicalCertificate,
+            ].filter(Boolean).length
+          }{" "}
+          / 3 готови
+        </span>
+      </div>
+
       <DocumentRow
         icon={ClipboardCheck}
         isCompleted={!!member.hasLicenseApplication}
-        title="Молба за картотекиране в БФБ"
+        title={
+          licenseApplicationTpl
+            ? `${licenseApplicationTpl.title} (v${licenseApplicationTpl.version})`
+            : "Молба за картотекиране в БФБ"
+        }
         statusText={licenseApplicationStatus}
         submitLabel="Отбележи подадена"
         onViewSignature={
@@ -1347,9 +1410,10 @@ export const MemberDocumentsTab = ({
         }
         onGenerateLink={() => handleOpenLinkDialog("licenseApplication")}
         onPrint={() =>
-          openPrint(
-            `/members/${member.id}/license-application`,
-            "licenseApplication"
+          handlePrintDocumentTemplate(
+            licenseApplicationTpl,
+            "licenseApplication",
+            `/members/${member.id}/license-application`
           )
         }
         onToggle={() =>
@@ -1360,11 +1424,19 @@ export const MemberDocumentsTab = ({
       <DocumentRow
         icon={Contact}
         isCompleted={!!member.isLicensed}
-        title="Картон на състезателя (БФБ)"
+        title={
+          athleteCardTpl
+            ? `${athleteCardTpl.title} (v${athleteCardTpl.version})`
+            : "Картон на състезателя (БФБ)"
+        }
         statusText={licenseStatus}
         submitLabel="Активирай"
         onPrint={() =>
-          openPrint(`/members/${member.id}/athlete-card`, "isLicensed")
+          handlePrintDocumentTemplate(
+            athleteCardTpl,
+            "isLicensed",
+            `/members/${member.id}/athlete-card`
+          )
         }
         onToggle={() => toggle("isLicensed", !!member.isLicensed)}
       />
@@ -1372,7 +1444,11 @@ export const MemberDocumentsTab = ({
       <DocumentRow
         icon={Stethoscope}
         isCompleted={!!member.hasMedicalCertificate}
-        title="Медицинско свидетелство"
+        title={
+          medicalCertificateTpl
+            ? `${medicalCertificateTpl.title} (v${medicalCertificateTpl.version})`
+            : "Медицинско свидетелство"
+        }
         statusText={medicalStatus}
         submitLabel="Отбележи предадено"
         pendingVariant="danger"
@@ -1383,15 +1459,33 @@ export const MemberDocumentsTab = ({
         }
         onUploadFile={handleOpenMedicalModal}
         onPrint={() =>
-          openPrint(
-            `/members/${member.id}/medical-certificate`,
-            "medicalCertificate"
+          handlePrintDocumentTemplate(
+            medicalCertificateTpl,
+            "medicalCertificate",
+            `/members/${member.id}/medical-certificate`
           )
         }
         onToggle={() =>
           toggle("medicalCertificate", !!member.hasMedicalCertificate)
         }
       />
+
+      {(schoolLetters.length > 0 || customTemplates.length > 0) && (
+        <div className="mt-8 mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
+          <div>
+            <h3 className="text-sm font-bold text-foreground">
+              3. Бланки за печат при нужда (без задължителен статус)
+            </h3>
+            <p className="text-xs text-muted-foreground">
+              Училищни писма и допълнителни клубни шаблони от /documents. Не се
+              отчитат като липсващи документи.
+            </p>
+          </div>
+          <span className="rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
+            {schoolLetters.length + customTemplates.length} бланки
+          </span>
+        </div>
+      )}
 
       {schoolLetters.map(({ id, path, purpose, tpl }) => (
         <DocumentRow
