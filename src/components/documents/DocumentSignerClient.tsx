@@ -234,10 +234,10 @@ export function DocumentSignerClient({
     return (
       <main
         id="main-content"
-        className="min-h-screen bg-zinc-50 px-4 py-12 sm:px-6 lg:px-8 dark:bg-zinc-950"
+        className="min-h-screen bg-muted/50 px-4 py-12 sm:px-6 lg:px-8"
       >
         <div className="mx-auto max-w-xl">
-          <div className="overflow-hidden rounded-3xl border border-zinc-200/80 bg-white shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="overflow-hidden rounded-3xl border border-border/80 bg-card shadow-xl">
             {/* Header banner */}
             <div className="bg-emerald-600 px-6 py-8 text-center text-white">
               <div className="mx-auto mb-3 flex size-16 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md">
@@ -253,7 +253,7 @@ export function DocumentSignerClient({
 
             {/* Body */}
             <div className="space-y-6 p-6 sm:p-8">
-              <div className="rounded-2xl border border-zinc-100 bg-zinc-50/70 p-4 space-y-3 dark:border-zinc-800 dark:bg-zinc-950/60">
+              <div className="rounded-2xl border border-border/70 bg-muted/40 p-4 space-y-3 dark:bg-zinc-950/60">
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-muted-foreground">Документ:</span>
                   <span className="font-semibold text-foreground">
@@ -288,8 +288,8 @@ export function DocumentSignerClient({
 
               {/* Signature Preview */}
               {data.signatureUrl && (
-                <div className="rounded-2xl border border-zinc-200/80 p-4 text-center dark:border-zinc-800">
-                  <span className="text-[11px] font-medium text-zinc-600 uppercase tracking-wider block mb-2 dark:text-zinc-400">
+                <div className="rounded-2xl border border-border/80 p-4 text-center">
+                  <span className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider block mb-2">
                     Положен електронен подпис
                   </span>
                   <div className="flex items-center justify-center bg-white rounded-xl p-2 min-h-24">
@@ -316,7 +316,7 @@ export function DocumentSignerClient({
                   type="button"
                   variant="outline"
                   onClick={() => window.print()}
-                  className="rounded-xl border-zinc-200 text-xs font-semibold hover:bg-zinc-50 shadow-2xs dark:border-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-800"
+                  className="rounded-xl border-border text-xs font-semibold hover:bg-muted/60 shadow-2xs dark:text-zinc-100"
                 >
                   <Printer className="mr-1.5 size-3.5 text-muted-foreground" />
                   Принтирай / Запази като PDF
@@ -334,16 +334,16 @@ export function DocumentSignerClient({
     return (
       <main
         id="main-content"
-        className="min-h-screen bg-zinc-50 px-4 py-12 sm:px-6 dark:bg-zinc-950"
+        className="min-h-screen bg-muted/50 px-4 py-12 sm:px-6"
       >
-        <div className="mx-auto max-w-lg overflow-hidden rounded-3xl border border-amber-200 bg-white p-8 text-center shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="mx-auto max-w-lg overflow-hidden rounded-3xl border border-amber-200 bg-card p-8 text-center shadow-xl dark:border-zinc-800">
           <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-amber-100 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400">
             <Clock className="size-7" />
           </div>
           <h1 className="text-lg font-bold text-foreground">
             Срокът на линка е изтекъл
           </h1>
-          <p className="mt-2 text-xs text-zinc-600 leading-relaxed dark:text-zinc-400">
+          <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
             Валидността на този линк за подписване на „{data.documentTitle}” е
             изтекла. Моля, свържете се с треньора или администратора на клуба за
             генериране на нов линк.
@@ -358,16 +358,16 @@ export function DocumentSignerClient({
     return (
       <main
         id="main-content"
-        className="min-h-screen bg-zinc-50 px-4 py-12 sm:px-6 dark:bg-zinc-950"
+        className="min-h-screen bg-muted/50 px-4 py-12 sm:px-6"
       >
-        <div className="mx-auto max-w-lg overflow-hidden rounded-3xl border border-rose-200 bg-white p-8 text-center shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="mx-auto max-w-lg overflow-hidden rounded-3xl border border-rose-200 bg-card p-8 text-center shadow-xl dark:border-zinc-800">
           <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-950/50 dark:text-rose-400">
             <AlertCircle className="size-7" />
           </div>
           <h1 className="text-lg font-bold text-foreground">
             Линкът е анулиран
           </h1>
-          <p className="mt-2 text-xs text-zinc-600 leading-relaxed dark:text-zinc-400">
+          <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
             Тази заявка за подписване е била анулирана от администратора на
             клуба.
           </p>
@@ -382,17 +382,17 @@ export function DocumentSignerClient({
   return (
     <main
       id="main-content"
-      className="min-h-screen bg-zinc-100/70 pb-20 pt-6 px-3 sm:px-6 lg:px-8 font-sans dark:bg-zinc-950"
+      className="min-h-screen bg-zinc-100/70 pb-20 pt-6 px-3 sm:px-6 lg:px-8 font-sans"
     >
       <div className="mx-auto max-w-2xl space-y-6">
         {/* Top Header Card */}
-        <div className="rounded-3xl border border-zinc-200 bg-white p-5 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="rounded-3xl border border-border bg-card p-5 sm:p-6 shadow-sm">
           <div className="flex items-center justify-between gap-4">
             <div>
               <span className="text-[10px] font-semibold tracking-wider text-emerald-700 uppercase dark:text-emerald-400">
                 СНЦ „Бадминтон клуб Гълъбово”
               </span>
-              <h1 className="text-xl sm:text-2xl font-black text-zinc-950 mt-0.5 dark:text-zinc-100">
+              <h1 className="text-xl sm:text-2xl font-black text-foreground mt-0.5">
                 {data.documentTitle}
               </h1>
             </div>
@@ -401,9 +401,9 @@ export function DocumentSignerClient({
             </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-zinc-100 pt-3 text-xs text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+          <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-border/70 pt-3 text-xs text-muted-foreground">
             <div className="flex items-center gap-1.5 font-medium text-foreground">
-              <User className="size-3.5 text-zinc-400" />
+              <User className="size-3.5 text-muted-foreground" />
               <span>Състезател:</span>
               <span className="underline decoration-zinc-300 underline-offset-2 dark:decoration-zinc-700">
                 {data.memberName}
@@ -424,7 +424,7 @@ export function DocumentSignerClient({
 
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Section 1: Parent / Signer Information */}
-          <div className="rounded-3xl border border-zinc-200 bg-white p-5 sm:p-7 shadow-sm space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="rounded-3xl border border-border bg-card p-5 sm:p-7 shadow-sm space-y-4">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-xs font-bold uppercase tracking-wider text-foreground">
@@ -437,7 +437,7 @@ export function DocumentSignerClient({
                   </span>
                 )}
               </div>
-              <p className="text-xs text-zinc-500 mt-1 dark:text-zinc-400">
+              <p className="text-xs text-muted-foreground mt-1">
                 Данните са извлечени автоматично от родителския профил.
                 Прегледайте ги и направете корекции при необходимост преди
                 подписване.
@@ -458,7 +458,7 @@ export function DocumentSignerClient({
                   onChange={(e) => setParentName(e.target.value)}
                   placeholder="напр. Иван Георгиев Иванов"
                   required
-                  className="rounded-xl border-zinc-200 bg-zinc-50/50 text-zinc-900 focus:bg-white dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:bg-zinc-900"
+                  className="rounded-xl border-border bg-muted/40 text-foreground focus:bg-white dark:focus:bg-zinc-900"
                 />
               </div>
 
@@ -476,7 +476,7 @@ export function DocumentSignerClient({
                   onChange={(e) => setParentPhone(e.target.value)}
                   placeholder="напр. 0888 123 456"
                   required
-                  className="rounded-xl border-zinc-200 bg-zinc-50/50 text-zinc-900 focus:bg-white dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:bg-zinc-900"
+                  className="rounded-xl border-border bg-muted/40 text-foreground focus:bg-white dark:focus:bg-zinc-900"
                 />
               </div>
 
@@ -493,7 +493,7 @@ export function DocumentSignerClient({
                   value={parentEmail}
                   onChange={(e) => setParentEmail(e.target.value)}
                   placeholder="roditel@example.com"
-                  className="rounded-xl border-zinc-200 bg-zinc-50/50 text-zinc-900 focus:bg-white dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:bg-zinc-900"
+                  className="rounded-xl border-border bg-muted/40 text-foreground focus:bg-white dark:focus:bg-zinc-900"
                 />
               </div>
 
@@ -509,7 +509,7 @@ export function DocumentSignerClient({
                   value={parentAddress}
                   onChange={(e) => setParentAddress(e.target.value)}
                   placeholder="гр. Гълъбово, ул. ..."
-                  className="rounded-xl border-zinc-200 bg-zinc-50/50 text-zinc-900 focus:bg-white dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:bg-zinc-900"
+                  className="rounded-xl border-border bg-muted/40 text-foreground focus:bg-white dark:focus:bg-zinc-900"
                 />
               </div>
 
@@ -526,7 +526,7 @@ export function DocumentSignerClient({
                   value={secondParentName}
                   onChange={(e) => setSecondParentName(e.target.value)}
                   placeholder="Име на втори родител"
-                  className="rounded-xl border-zinc-200 bg-zinc-50/50 text-zinc-900 focus:bg-white dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:bg-zinc-900"
+                  className="rounded-xl border-border bg-muted/40 text-foreground focus:bg-white dark:focus:bg-zinc-900"
                 />
               </div>
 
@@ -543,7 +543,7 @@ export function DocumentSignerClient({
                   value={secondParentPhone}
                   onChange={(e) => setSecondParentPhone(e.target.value)}
                   placeholder="Телефон на втори родител"
-                  className="rounded-xl border-zinc-200 bg-zinc-50/50 text-zinc-900 focus:bg-white dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:bg-zinc-900"
+                  className="rounded-xl border-border bg-muted/40 text-foreground focus:bg-white dark:focus:bg-zinc-900"
                 />
               </div>
             </div>
@@ -575,7 +575,7 @@ export function DocumentSignerClient({
                         className={`flex items-center gap-2.5 p-3 rounded-xl border cursor-pointer transition-all ${
                           isSelected
                             ? "border-emerald-600 bg-emerald-950 text-white shadow-sm ring-2 ring-emerald-500"
-                            : "border-zinc-200 bg-zinc-50 hover:bg-zinc-100 text-zinc-800 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                            : "border-border bg-muted/50 hover:bg-muted text-foreground"
                         }`}
                       >
                         <input
@@ -589,7 +589,7 @@ export function DocumentSignerClient({
                           className={`inline-flex items-center justify-center size-4 rounded-xs border text-[9pt] font-bold ${
                             isSelected
                               ? "border-emerald-400 bg-emerald-500 text-white"
-                              : "border-zinc-300 bg-white text-transparent dark:border-zinc-700 dark:bg-zinc-900"
+                              : "border-border bg-card text-transparent"
                           }`}
                         >
                           ✓
@@ -616,13 +616,13 @@ export function DocumentSignerClient({
           </div>
 
           {/* Section 2: Declarations and Consents */}
-          <div className="rounded-3xl border border-zinc-200 bg-white p-5 sm:p-7 shadow-sm space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="rounded-3xl border border-border bg-card p-5 sm:p-7 shadow-sm space-y-4">
             <h2 className="text-xs font-bold uppercase tracking-wider text-foreground">
               2. Задължителни съгласия
             </h2>
 
             <div className="space-y-3 text-xs leading-relaxed">
-              <label className="flex items-start gap-3 p-3 rounded-2xl border border-zinc-200 bg-zinc-50/60 cursor-pointer hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950/60 dark:hover:bg-zinc-950">
+              <label className="flex items-start gap-3 p-3 rounded-2xl border border-border bg-zinc-50/60 cursor-pointer hover:bg-muted/60 dark:bg-zinc-950/60 dark:hover:bg-zinc-950">
                 <Checkbox
                   checked={agreedToRules}
                   onCheckedChange={(c) => setAgreedToRules(!!c)}
@@ -635,7 +635,7 @@ export function DocumentSignerClient({
                 </span>
               </label>
 
-              <label className="flex items-start gap-3 p-3 rounded-2xl border border-zinc-200 bg-zinc-50/60 cursor-pointer hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950/60 dark:hover:bg-zinc-950">
+              <label className="flex items-start gap-3 p-3 rounded-2xl border border-border bg-zinc-50/60 cursor-pointer hover:bg-muted/60 dark:bg-zinc-950/60 dark:hover:bg-zinc-950">
                 <Checkbox
                   checked={agreedToGdpr}
                   onCheckedChange={(c) => setAgreedToGdpr(!!c)}
@@ -652,13 +652,13 @@ export function DocumentSignerClient({
           </div>
 
           {/* Section 3: Signature Canvas - Parent 1 */}
-          <div className="rounded-3xl border border-zinc-200 bg-white p-5 sm:p-7 shadow-sm space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="rounded-3xl border border-border bg-card p-5 sm:p-7 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-xs font-bold uppercase tracking-wider text-foreground">
                   3. Електронен подпис на родител / настойник 1 *
                 </h2>
-                <p className="text-xs text-zinc-500 mt-0.5 dark:text-zinc-400">
+                <p className="text-xs text-muted-foreground mt-0.5">
                   Разпишете се с пръст на екрана на телефона или с мишката
                 </p>
               </div>
@@ -667,14 +667,14 @@ export function DocumentSignerClient({
                 variant="outline"
                 size="sm"
                 onClick={handleClearSignature}
-                className="h-8 rounded-lg text-xs border-zinc-200 hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                className="h-8 rounded-lg text-xs border-border hover:bg-muted dark:text-zinc-200"
               >
-                <Eraser className="size-3.5 mr-1 text-zinc-500" />
+                <Eraser className="size-3.5 mr-1 text-muted-foreground" />
                 Изчисти
               </Button>
             </div>
 
-            <div className="relative touch-none overflow-hidden rounded-2xl border-2 border-dashed border-zinc-300 bg-zinc-50/50 hover:bg-white transition-colors dark:border-zinc-700 dark:bg-white">
+            <div className="relative touch-none overflow-hidden rounded-2xl border-2 border-dashed border-border bg-muted/40 hover:bg-white transition-colors dark:bg-white">
               <SignatureCanvas
                 ref={sigCanvasRef}
                 penColor="#09090b"
@@ -684,20 +684,20 @@ export function DocumentSignerClient({
                   className: "w-full h-40 touch-none cursor-crosshair",
                 }}
               />
-              <div className="pointer-events-none absolute bottom-2 right-3 text-[10px] text-zinc-500 italic">
+              <div className="pointer-events-none absolute bottom-2 right-3 text-[10px] text-muted-foreground italic">
                 Подпис на родител 1
               </div>
             </div>
           </div>
 
           {/* Section 4: Signature Canvas - Athlete / Member */}
-          <div className="rounded-3xl border border-zinc-200 bg-white p-5 sm:p-7 shadow-sm space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="rounded-3xl border border-border bg-card p-5 sm:p-7 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-xs font-bold uppercase tracking-wider text-foreground">
                   4. Електронен подпис на състезател / член
                 </h2>
-                <p className="text-xs text-zinc-500 mt-0.5 dark:text-zinc-400">
+                <p className="text-xs text-muted-foreground mt-0.5">
                   За лица над 14 г. или присъстващ състезател (по избор)
                 </p>
               </div>
@@ -706,14 +706,14 @@ export function DocumentSignerClient({
                 variant="outline"
                 size="sm"
                 onClick={handleClearAthleteSignature}
-                className="h-8 rounded-lg text-xs border-zinc-200 hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                className="h-8 rounded-lg text-xs border-border hover:bg-muted dark:text-zinc-200"
               >
-                <Eraser className="size-3.5 mr-1 text-zinc-500" />
+                <Eraser className="size-3.5 mr-1 text-muted-foreground" />
                 Изчисти
               </Button>
             </div>
 
-            <div className="relative touch-none overflow-hidden rounded-2xl border-2 border-dashed border-zinc-300 bg-zinc-50/50 hover:bg-white transition-colors dark:border-zinc-700 dark:bg-white">
+            <div className="relative touch-none overflow-hidden rounded-2xl border-2 border-dashed border-border bg-muted/40 hover:bg-white transition-colors dark:bg-white">
               <SignatureCanvas
                 ref={athleteSigCanvasRef}
                 penColor="#09090b"
@@ -723,7 +723,7 @@ export function DocumentSignerClient({
                   className: "w-full h-36 touch-none cursor-crosshair",
                 }}
               />
-              <div className="pointer-events-none absolute bottom-2 right-3 text-[10px] text-zinc-500 italic">
+              <div className="pointer-events-none absolute bottom-2 right-3 text-[10px] text-muted-foreground italic">
                 Подпис на състезател
               </div>
             </div>
@@ -731,13 +731,13 @@ export function DocumentSignerClient({
 
           {/* Section 5: Signature Canvas - Second Parent (Optional) */}
           {secondParentName.trim() && (
-            <div className="rounded-3xl border border-zinc-200 bg-white p-5 sm:p-7 shadow-sm space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="rounded-3xl border border-border bg-card p-5 sm:p-7 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-xs font-bold uppercase tracking-wider text-foreground">
                     5. Електронен подпис на втори родител ({secondParentName})
                   </h2>
-                  <p className="text-xs text-zinc-500 mt-0.5 dark:text-zinc-400">
+                  <p className="text-xs text-muted-foreground mt-0.5">
                     Полага се от втория родител при съгласие на двамата родители
                   </p>
                 </div>
@@ -746,14 +746,14 @@ export function DocumentSignerClient({
                   variant="outline"
                   size="sm"
                   onClick={handleClearSecondParentSignature}
-                  className="h-8 rounded-lg text-xs border-zinc-200 hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                  className="h-8 rounded-lg text-xs border-border hover:bg-muted dark:text-zinc-200"
                 >
-                  <Eraser className="size-3.5 mr-1 text-zinc-500" />
+                  <Eraser className="size-3.5 mr-1 text-muted-foreground" />
                   Изчисти
                 </Button>
               </div>
 
-              <div className="relative touch-none overflow-hidden rounded-2xl border-2 border-dashed border-zinc-300 bg-zinc-50/50 hover:bg-white transition-colors dark:border-zinc-700 dark:bg-white">
+              <div className="relative touch-none overflow-hidden rounded-2xl border-2 border-dashed border-border bg-muted/40 hover:bg-white transition-colors dark:bg-white">
                 <SignatureCanvas
                   ref={secondParentSigCanvasRef}
                   penColor="#09090b"
@@ -763,7 +763,7 @@ export function DocumentSignerClient({
                     className: "w-full h-36 touch-none cursor-crosshair",
                   }}
                 />
-                <div className="pointer-events-none absolute bottom-2 right-3 text-[10px] text-zinc-500 italic">
+                <div className="pointer-events-none absolute bottom-2 right-3 text-[10px] text-muted-foreground italic">
                   Подпис на втори родител
                 </div>
               </div>
@@ -771,14 +771,14 @@ export function DocumentSignerClient({
           )}
 
           {/* Section 6: Official Document Final Preview */}
-          <div className="rounded-3xl border border-zinc-200 bg-white p-5 sm:p-7 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="rounded-3xl border border-border bg-card p-5 sm:p-7 shadow-sm">
             <div className="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
                 <h2 className="text-xs font-bold uppercase tracking-wider text-foreground">
                   {secondParentName.trim() ? "6." : "5."} Финален преглед на
                   официалния документ
                 </h2>
-                <p className="text-xs text-zinc-500 mt-0.5 dark:text-zinc-400">
+                <p className="text-xs text-muted-foreground mt-0.5">
                   Вижте готовия документ с нанесените от Вас данни, избрана
                   форма на участие и положени подписи
                 </p>
@@ -839,7 +839,7 @@ export function DocumentSignerClient({
               )}
             </Button>
 
-            <p className="text-center text-[11px] text-zinc-600 flex items-center justify-center gap-1.5 dark:text-zinc-400">
+            <p className="text-center text-[11px] text-muted-foreground flex items-center justify-center gap-1.5">
               <ShieldCheck className="size-3.5 text-emerald-600 dark:text-emerald-400" />
               Връзката е криптирана и защитена със сертификат за сигурност
             </p>

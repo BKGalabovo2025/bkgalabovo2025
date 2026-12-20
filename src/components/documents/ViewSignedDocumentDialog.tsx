@@ -145,7 +145,7 @@ export function ViewSignedDocumentDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto p-0 sm:rounded-2xl border-border bg-zinc-100 dark:bg-zinc-950 font-sans">
+      <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto p-0 sm:rounded-2xl border-border bg-muted font-sans">
         {/* Modal Top Bar (Non-printable) */}
         <div className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-2.5 border-b border-border/80 bg-white/95 dark:bg-zinc-900/95 px-4 py-2.5 sm:px-5 sm:py-3 backdrop-blur-md print:hidden">
           <div>
@@ -159,7 +159,7 @@ export function ViewSignedDocumentDialog({
                 {validityBadge.label}
               </span>
             </div>
-            <h2 className="text-base font-bold text-zinc-950 dark:text-zinc-100 sm:text-lg">
+            <h2 className="text-base font-bold text-foreground sm:text-lg">
               {currentReq.documentTitle}
             </h2>
             <p className="text-xs text-muted-foreground">
@@ -197,7 +197,7 @@ export function ViewSignedDocumentDialog({
               size="sm"
               disabled={isExportingPdf}
               onClick={handleDownloadPdf}
-              className="h-9 rounded-xl border-zinc-200 dark:border-zinc-700 text-xs font-semibold hover:bg-zinc-50 dark:hover:bg-zinc-800 shadow-2xs"
+              className="h-9 rounded-xl border-border text-xs font-semibold hover:bg-muted/60 shadow-2xs"
             >
               {isExportingPdf ? (
                 <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -223,7 +223,7 @@ export function ViewSignedDocumentDialog({
         <div className="p-4 sm:p-8">
           <div
             ref={printAreaRef}
-            className="mx-auto max-w-[210mm] overflow-hidden rounded-2xl border border-zinc-200/80 dark:border-zinc-700 bg-white dark:bg-white p-6 shadow-sm print:m-0 print:border-none print:p-0 print:shadow-none"
+            className="mx-auto max-w-[210mm] overflow-hidden rounded-2xl border border-border/80 bg-white dark:bg-white p-6 shadow-sm print:m-0 print:border-none print:p-0 print:shadow-none"
           >
             <OfficialDocumentRenderer
               slug={currentReq.documentType}
@@ -261,9 +261,9 @@ export function ViewSignedDocumentDialog({
             />
 
             {/* Official Digital Signature Certificate Stamp */}
-            <div className="mt-8 border-t border-slate-200 dark:border-slate-200 pt-4 text-[7.5pt] text-slate-500 font-sans print:border-slate-400">
+            <div className="mt-8 border-t border-border dark:border-slate-200 pt-4 text-[7.5pt] text-muted-foreground font-sans print:border-slate-400">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5 font-medium text-slate-700">
+                <div className="flex items-center gap-1.5 font-medium text-foreground/80">
                   <ShieldCheck className="size-3.5 text-emerald-600" />
                   <span>
                     Електронно заверен документ на СНЦ „Бадминтон клуб Гълъбово”
@@ -271,13 +271,13 @@ export function ViewSignedDocumentDialog({
                 </div>
                 <div>
                   <span>Рег. ключ: </span>
-                  <span className="font-mono font-bold text-slate-800">
+                  <span className="font-mono font-bold text-foreground">
                     {currentReq.token.slice(0, 16)}...
                   </span>
                 </div>
                 <div>
                   <span>Валидност на картотеката / документа: </span>
-                  <strong className="text-slate-900 dark:text-slate-900">
+                  <strong className="text-foreground dark:text-slate-900">
                     {validity?.validUntilDateStr ||
                       "края на календарната година"}
                   </strong>

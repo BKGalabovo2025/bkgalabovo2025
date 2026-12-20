@@ -170,11 +170,11 @@ export function OfficialDocumentRenderer({
                 (e.currentTarget as HTMLImageElement).src = "/icons/LOGO.jpg";
               }}
             />
-            <div className="font-serif text-[8.5pt] leading-tight text-slate-900">
-              <p className="font-bold text-slate-950">
+            <div className="font-serif text-[8.5pt] leading-tight text-foreground">
+              <p className="font-bold text-foreground">
                 СНЦ „БАДМИНТОН КЛУБ ГЪЛЪБОВО“
               </p>
-              <p className="italic text-slate-800">
+              <p className="italic text-foreground">
                 гр. Гълъбово, п.к 6280, обл. Стара Загора, ул. &bdquo;Иван
                 Вазов&ldquo; №22
               </p>
@@ -184,7 +184,7 @@ export function OfficialDocumentRenderer({
               </p>
               <p className="text-slate-850">
                 e-mail:{" "}
-                <span className="font-sans text-slate-950 font-medium">
+                <span className="font-sans text-foreground font-medium">
                   bk_galabovo@abv.bg
                 </span>
               </p>
@@ -194,14 +194,14 @@ export function OfficialDocumentRenderer({
           {/* Document registration index (without unnecessary time) */}
           {documentNumber && (
             <div className="shrink-0 text-right font-sans text-xs">
-              <div className="rounded-md border border-slate-300 bg-slate-50 px-2 py-1 print:border-slate-400 print:bg-transparent">
-                <div className="text-[6pt] font-bold uppercase text-slate-500">
+              <div className="rounded-md border border-border bg-muted/50 px-2 py-1 print:border-slate-400 print:bg-transparent">
+                <div className="text-[6pt] font-bold uppercase text-muted-foreground">
                   Рег. индекс
                 </div>
-                <div className="font-mono text-[9pt] font-bold text-slate-950">
+                <div className="font-mono text-[9pt] font-bold text-foreground">
                   № {documentNumber}
                 </div>
-                <div className="text-[7pt] text-slate-600">
+                <div className="text-[7pt] text-muted-foreground">
                   {formattedDate} г.
                 </div>
               </div>
@@ -218,8 +218,8 @@ export function OfficialDocumentRenderer({
     return (
       <div
         className={cn(
-          "mx-auto max-w-[210mm] bg-white p-6 font-serif text-slate-900 leading-relaxed",
-          isPrintMode ? "p-0" : "shadow-xs border border-slate-200 rounded-2xl"
+          "mx-auto max-w-[210mm] bg-white p-6 font-serif text-foreground leading-relaxed",
+          isPrintMode ? "p-0" : "shadow-xs border border-border rounded-2xl"
         )}
       >
         {renderHeader()}
@@ -292,8 +292,8 @@ export function OfficialDocumentRenderer({
     return (
       <div
         className={cn(
-          "mx-auto max-w-[210mm] bg-white p-6 font-serif text-slate-900 leading-relaxed",
-          isPrintMode ? "p-0" : "shadow-xs border border-slate-200 rounded-2xl"
+          "mx-auto max-w-[210mm] bg-white p-6 font-serif text-foreground leading-relaxed",
+          isPrintMode ? "p-0" : "shadow-xs border border-border rounded-2xl"
         )}
       >
         {renderHeader()}
@@ -378,12 +378,12 @@ export function OfficialDocumentRenderer({
     return (
       <div
         className={cn(
-          "mx-auto max-w-[210mm] bg-white p-6 font-serif text-slate-900 leading-snug",
-          isPrintMode ? "p-0" : "shadow-xs border border-slate-200 rounded-2xl"
+          "mx-auto max-w-[210mm] bg-white p-6 font-serif text-foreground leading-snug",
+          isPrintMode ? "p-0" : "shadow-xs border border-border rounded-2xl"
         )}
       >
         <div className="mb-6 text-center">
-          <h2 className="text-base font-bold uppercase tracking-wider text-slate-950">
+          <h2 className="text-base font-bold uppercase tracking-wider text-foreground">
             ДЕКЛАРАЦИЯ — СЪГЛАСИЕ ЗА УЧАСТИЕ И ПЪТУВАНЕ
           </h2>
         </div>
@@ -401,7 +401,7 @@ export function OfficialDocumentRenderer({
                   "...................................................................................................................................................."}
               </span>
             </p>
-            <p className="text-[8pt] text-slate-600 pl-4">
+            <p className="text-[8pt] text-muted-foreground pl-4">
               / име, презиме, фамилия по документ за самоличност /
             </p>
             <div className="flex justify-between pl-4">
@@ -432,7 +432,7 @@ export function OfficialDocumentRenderer({
                   "...................................................................................................................................................."}
               </span>
             </p>
-            <p className="text-[8pt] text-slate-600 pl-4">
+            <p className="text-[8pt] text-muted-foreground pl-4">
               / име, презиме, фамилия по документ за самоличност /
             </p>
             <div className="flex justify-between pl-4">
@@ -462,7 +462,7 @@ export function OfficialDocumentRenderer({
               {memberName ||
                 "...................................................................................................................................................."}
             </p>
-            <p className="text-[8pt] text-slate-600">
+            <p className="text-[8pt] text-muted-foreground">
               / трите имена на детето /
             </p>
           </div>
@@ -507,7 +507,7 @@ export function OfficialDocumentRenderer({
           </div>
 
           {/* ПОДПИСИ */}
-          <div className="mt-6 pt-4 border-t border-slate-200">
+          <div className="mt-6 pt-4 border-t border-border">
             <div className="flex justify-between items-center mb-4">
               <p>
                 Дата: <span className="font-semibold">{formattedDate} г.</span>
@@ -529,7 +529,7 @@ export function OfficialDocumentRenderer({
                         alt="Подпис"
                         className="h-9 max-w-30 object-contain inline"
                       />
-                      <span className="text-[8pt] text-slate-700 ml-2 font-sans font-bold">
+                      <span className="text-[8pt] text-foreground/80 ml-2 font-sans font-bold">
                         (Електронно подписан)
                       </span>
                     </div>
@@ -555,7 +555,7 @@ export function OfficialDocumentRenderer({
                         alt="Подпис"
                         className="h-9 max-w-30 object-contain inline"
                       />
-                      <span className="text-[8pt] text-slate-700 ml-2 font-sans font-bold">
+                      <span className="text-[8pt] text-foreground/80 ml-2 font-sans font-bold">
                         (Електронно подписан)
                       </span>
                     </div>
@@ -596,15 +596,15 @@ export function OfficialDocumentRenderer({
     return (
       <div
         className={cn(
-          "mx-auto max-w-[210mm] bg-white p-6 font-serif text-slate-900 leading-snug",
-          isPrintMode ? "p-0" : "shadow-xs border border-slate-200 rounded-2xl"
+          "mx-auto max-w-[210mm] bg-white p-6 font-serif text-foreground leading-snug",
+          isPrintMode ? "p-0" : "shadow-xs border border-border rounded-2xl"
         )}
       >
         <div className="mb-4 text-center">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-950">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-foreground">
             ИНСТРУКТАЖ
           </h2>
-          <h3 className="mt-0.5 text-xs font-bold uppercase tracking-wide text-slate-900">
+          <h3 className="mt-0.5 text-xs font-bold uppercase tracking-wide text-foreground">
             ЗА БЕЗОПАСНО ПЪТУВАНЕ И ПРОВЕЖДАНЕ НА СПОРТНО СЪСТЕЗАНИЕ
           </h3>
           <p className="mt-0.5 text-xs font-bold">2026 г.</p>
@@ -613,7 +613,7 @@ export function OfficialDocumentRenderer({
         <div className="space-y-1.5 text-[8.5pt] leading-tight text-justify">
           {items.map((text, idx) => (
             <div key={idx} className="flex items-start gap-1.5">
-              <span className="font-bold text-slate-900 shrink-0">
+              <span className="font-bold text-foreground shrink-0">
                 ☑ {idx + 1}.
               </span>
               <span>{text}</span>
@@ -622,7 +622,7 @@ export function OfficialDocumentRenderer({
         </div>
 
         {/* Запознат с инструктажа */}
-        <div className="mt-5 pt-3 border-t border-slate-200 text-xs space-y-2.5">
+        <div className="mt-5 pt-3 border-t border-border text-xs space-y-2.5">
           <p className="font-bold">Запознат с инструктажа:</p>
 
           <div className="space-y-1">
@@ -645,7 +645,7 @@ export function OfficialDocumentRenderer({
                 )}
               </div>
             </div>
-            <p className="text-[7.5pt] text-slate-500 pl-16">
+            <p className="text-[7.5pt] text-muted-foreground pl-16">
               /име , фамилия , подпис/
             </p>
           </div>
@@ -671,7 +671,7 @@ export function OfficialDocumentRenderer({
                   )}
                 </div>
               </div>
-              <p className="text-[7.5pt] text-slate-500 pl-16">
+              <p className="text-[7.5pt] text-muted-foreground pl-16">
                 /име , фамилия , подпис/
               </p>
             </div>
@@ -697,7 +697,7 @@ export function OfficialDocumentRenderer({
                 )}
               </div>
             </div>
-            <p className="text-[7.5pt] text-slate-500 pl-16">
+            <p className="text-[7.5pt] text-muted-foreground pl-16">
               /име , фамилия , подпис/
             </p>
           </div>
@@ -736,18 +736,18 @@ export function OfficialDocumentRenderer({
     return (
       <div
         className={cn(
-          "mx-auto max-w-[210mm] bg-white font-serif text-slate-900 leading-snug",
-          isPrintMode ? "" : "shadow-xs border border-slate-200 rounded-2xl p-6"
+          "mx-auto max-w-[210mm] bg-white font-serif text-foreground leading-snug",
+          isPrintMode ? "" : "shadow-xs border border-border rounded-2xl p-6"
         )}
       >
         {/* СТРАНИЦА 1 ОТ 2 */}
         <div className="p-4 print:p-0 min-h-[270mm] flex flex-col justify-between">
           <div>
             <div className="mb-4 text-center">
-              <h2 className="text-base font-bold uppercase tracking-wide text-slate-950">
+              <h2 className="text-base font-bold uppercase tracking-wide text-foreground">
                 ВЪТРЕШЕН ПРАВИЛНИК
               </h2>
-              <p className="text-xs font-bold uppercase text-slate-800">
+              <p className="text-xs font-bold uppercase text-foreground">
                 НА СНЦ „БАДМИНТОН КЛУБ ГЪЛЪБОВО” град ГЪЛЪБОВО
               </p>
             </div>
@@ -875,13 +875,13 @@ export function OfficialDocumentRenderer({
             </div>
           </div>
 
-          <div className="pt-2 text-right text-[7pt] text-slate-400 border-t border-slate-200">
+          <div className="pt-2 text-right text-[7pt] text-muted-foreground border-t border-border">
             Стр. 1 от 2
           </div>
         </div>
 
         {/* Разделител за печат: нова страница */}
-        <div className="page-break my-6 border-b-2 border-dashed border-slate-300 print:hidden" />
+        <div className="page-break my-6 border-b-2 border-dashed border-border print:hidden" />
 
         {/* СТРАНИЦА 2 ОТ 2 */}
         <div className="p-4 print:p-0 min-h-[270mm] flex flex-col justify-between print:break-before-page">
@@ -943,7 +943,7 @@ export function OfficialDocumentRenderer({
           </div>
 
           {/* Долна част на страница 2: Редакция, Дата, Място и 3 Подписа */}
-          <div className="pt-6 border-t border-slate-300 text-xs space-y-3">
+          <div className="pt-6 border-t border-border text-xs space-y-3">
             <p className="font-bold">Последна редакция: 01 януари 2026 г.</p>
 
             <div className="flex justify-between items-center text-xs">
@@ -969,7 +969,7 @@ export function OfficialDocumentRenderer({
                         alt="Подпис"
                         className="h-7 max-w-25 object-contain inline"
                       />
-                      <span className="text-[7.5pt] font-sans font-bold text-slate-700">
+                      <span className="text-[7.5pt] font-sans font-bold text-foreground/80">
                         ({parentName || "Подписан"})
                       </span>
                     </div>
@@ -994,7 +994,7 @@ export function OfficialDocumentRenderer({
                           alt="Подпис"
                           className="h-7 max-w-25 object-contain inline"
                         />
-                        <span className="text-[7.5pt] font-sans font-bold text-slate-700">
+                        <span className="text-[7.5pt] font-sans font-bold text-foreground/80">
                           ({effectiveSecondParentName || "Подписан"})
                         </span>
                       </div>
@@ -1019,7 +1019,7 @@ export function OfficialDocumentRenderer({
                         alt="Подпис"
                         className="h-7 max-w-25 object-contain inline"
                       />
-                      <span className="text-[7.5pt] font-sans font-bold text-slate-700">
+                      <span className="text-[7.5pt] font-sans font-bold text-foreground/80">
                         ({memberName || "Подписан"})
                       </span>
                     </div>
@@ -1043,7 +1043,7 @@ export function OfficialDocumentRenderer({
                         alt="Подпис"
                         className="h-8 max-w-[110px] object-contain inline"
                       />
-                      <span className="text-[7.5pt] font-sans font-bold text-slate-700">
+                      <span className="text-[7.5pt] font-sans font-bold text-foreground/80">
                         (Мира Георгиева)
                       </span>
                     </div>
@@ -1056,7 +1056,7 @@ export function OfficialDocumentRenderer({
               </div>
             </div>
 
-            <div className="pt-2 text-right text-[7pt] text-slate-400">
+            <div className="pt-2 text-right text-[7pt] text-muted-foreground">
               Стр. 2 от 2
             </div>
           </div>
@@ -1070,17 +1070,17 @@ export function OfficialDocumentRenderer({
     return (
       <div
         className={cn(
-          "mx-auto max-w-[210mm] bg-white p-6 font-serif text-slate-900 leading-snug",
-          isPrintMode ? "p-0" : "shadow-xs border border-slate-200 rounded-2xl"
+          "mx-auto max-w-[210mm] bg-white p-6 font-serif text-foreground leading-snug",
+          isPrintMode ? "p-0" : "shadow-xs border border-border rounded-2xl"
         )}
       >
         {renderHeader()}
 
         <div className="mb-3 text-center">
-          <h2 className="text-base font-bold uppercase tracking-[0.2em] text-slate-950">
+          <h2 className="text-base font-bold uppercase tracking-[0.2em] text-foreground">
             М О Л Б А
           </h2>
-          <p className="text-xs font-semibold uppercase text-slate-800">
+          <p className="text-xs font-semibold uppercase text-foreground">
             за членство в СНЦ „Бадминтон клуб Гълъбово“ град Гълъбово
           </p>
         </div>
@@ -1088,20 +1088,20 @@ export function OfficialDocumentRenderer({
         {/* Адресат */}
         <div className="mb-3 flex justify-end">
           <div className="w-[55%] text-left text-xs leading-tight">
-            <p className="font-bold text-slate-950 uppercase">ДО</p>
-            <p className="font-bold text-slate-950">ПРЕДСЕДАТЕЛЯ НА</p>
-            <p className="font-bold text-slate-950">
+            <p className="font-bold text-foreground uppercase">ДО</p>
+            <p className="font-bold text-foreground">ПРЕДСЕДАТЕЛЯ НА</p>
+            <p className="font-bold text-foreground">
               СНЦ „БАДМИНТОН КЛУБ ГЪЛЪБОВО“
             </p>
-            <p className="font-medium text-slate-800">ГРАД ГЪЛЪБОВО</p>
+            <p className="font-medium text-foreground">ГРАД ГЪЛЪБОВО</p>
           </div>
         </div>
 
         {/* Структуриран блок ОТ / ЗА */}
-        <div className="mb-3 rounded-md border border-slate-300 bg-slate-50/70 p-2 text-xs">
+        <div className="mb-3 rounded-md border border-border bg-slate-50/70 p-2 text-xs">
           <div className="grid grid-cols-[45px_1fr] items-baseline gap-x-2 gap-y-1">
-            <span className="font-bold text-slate-900">ОТ:</span>
-            <span className="border-b border-dotted border-slate-500 pb-0.5 text-slate-950">
+            <span className="font-bold text-foreground">ОТ:</span>
+            <span className="border-b border-dotted border-slate-500 pb-0.5 text-foreground">
               {parentName ? (
                 <>
                   <strong className="font-bold">{parentName}</strong>
@@ -1122,20 +1122,20 @@ export function OfficialDocumentRenderer({
                   ) : null}
                 </>
               ) : (
-                <span className="text-slate-500 italic">
+                <span className="text-muted-foreground italic">
                   (трите имена на родителя/настойника, адрес, тел., e-mail)
                 </span>
               )}
             </span>
 
-            <span className="font-bold text-slate-900">ЗА:</span>
-            <span className="border-b border-dotted border-slate-500 pb-0.5 text-slate-950">
-              <strong className="font-bold text-slate-950">
+            <span className="font-bold text-foreground">ЗА:</span>
+            <span className="border-b border-dotted border-slate-500 pb-0.5 text-foreground">
+              <strong className="font-bold text-foreground">
                 {memberName ||
                   "...................................................................................."}
               </strong>
               {formattedBirthDate ? ` (род. ${formattedBirthDate} г.)` : ""}
-              <span className="ml-2 text-[7.5pt] text-slate-600 italic">
+              <span className="ml-2 text-[7.5pt] text-muted-foreground italic">
                 (състезател / член на клуба)
               </span>
             </span>
@@ -1144,7 +1144,7 @@ export function OfficialDocumentRenderer({
 
         {/* Същински текст */}
         <div className="space-y-2.5 text-xs leading-relaxed text-justify">
-          <p className="font-bold text-slate-950">
+          <p className="font-bold text-foreground">
             Уважаема госпожо Председател,
           </p>
 
@@ -1159,8 +1159,8 @@ export function OfficialDocumentRenderer({
           </p>
 
           {/* Форма на участие с чисти отметки */}
-          <div className="rounded-md border border-slate-300 bg-slate-50/70 p-2.5 text-xs">
-            <p className="font-bold uppercase text-[8pt] text-slate-950">
+          <div className="rounded-md border border-border bg-slate-50/70 p-2.5 text-xs">
+            <p className="font-bold uppercase text-[8pt] text-foreground">
               ИЗБИРАМ/Е СЛЕДНАТА ФОРМА НА УЧАСТИЕ:
             </p>
             <div className="mt-1.5 grid grid-cols-2 gap-1.5 text-xs">
@@ -1184,8 +1184,8 @@ export function OfficialDocumentRenderer({
                     <span
                       className={
                         isSelected
-                          ? "font-bold text-slate-950"
-                          : "text-slate-700"
+                          ? "font-bold text-foreground"
+                          : "text-foreground/80"
                       }
                     >
                       {opt.radioLabel}
@@ -1199,7 +1199,7 @@ export function OfficialDocumentRenderer({
           {/* Декларации */}
           <div className="space-y-1.5 text-xs text-justify">
             <div className="flex items-start gap-2">
-              <span className="font-bold text-slate-900">☑</span>
+              <span className="font-bold text-foreground">☑</span>
               <span>
                 Декларирам, че съм подробно запознат/а с Вътрешния правилник на
                 СНЦ „Бадминтон клуб Гълъбово“, приемам неговите клаузи и се
@@ -1207,7 +1207,7 @@ export function OfficialDocumentRenderer({
               </span>
             </div>
             <div className="flex items-start gap-2">
-              <span className="font-bold text-slate-900">☑</span>
+              <span className="font-bold text-foreground">☑</span>
               <span>
                 Запознат/а съм, че при евентуално прекратяване на членството се
                 подава писмена молба по образец и се връща цялата предоставена
@@ -1219,14 +1219,14 @@ export function OfficialDocumentRenderer({
         </div>
 
         {/* Подпис */}
-        <div className="mt-6 pt-4 border-t border-slate-200 flex justify-between items-end text-xs">
+        <div className="mt-6 pt-4 border-t border-border flex justify-between items-end text-xs">
           <div className="space-y-1">
             <p>Спортна зала „Енергетик“, град Гълъбово</p>
             <p className="mt-1">
               Дата: <span className="font-semibold">{formattedDate} г.</span>
             </p>
             {presidentSignatureDataUrl ? (
-              <div className="pt-2 border-t border-slate-100 mt-2">
+              <div className="pt-2 border-t border-border/70 mt-2">
                 <p className="font-bold text-[7.5pt] uppercase text-emerald-800">
                   Утвърдил / Приел в клуба:
                 </p>
@@ -1237,11 +1237,11 @@ export function OfficialDocumentRenderer({
                     alt="Подпис Председател"
                     className="h-8 max-w-[110px] object-contain"
                   />
-                  <span className="text-[7.5pt] font-sans font-bold text-slate-700">
+                  <span className="text-[7.5pt] font-sans font-bold text-foreground/80">
                     (Мира Георгиева)
                   </span>
                 </div>
-                <p className="text-[7pt] text-slate-500 italic">
+                <p className="text-[7pt] text-muted-foreground italic">
                   Председател на СНЦ „Бадминтон клуб Гълъбово“
                 </p>
               </div>
@@ -1261,7 +1261,7 @@ export function OfficialDocumentRenderer({
                     alt="Подпис"
                     className="h-9 max-w-30 object-contain inline"
                   />
-                  <span className="text-[7.5pt] font-sans font-bold text-slate-700">
+                  <span className="text-[7.5pt] font-sans font-bold text-foreground/80">
                     (Електронно подписан)
                   </span>
                 </div>
@@ -1270,7 +1270,9 @@ export function OfficialDocumentRenderer({
                   &nbsp;
                 </p>
               )}
-              <p className="text-[7.5pt] text-slate-600 italic">/подпис/</p>
+              <p className="text-[7.5pt] text-muted-foreground italic">
+                /подпис/
+              </p>
             </div>
 
             {(effectiveSecondParentName || secondParentSignatureDataUrl) && (
@@ -1286,7 +1288,7 @@ export function OfficialDocumentRenderer({
                       alt="Подпис"
                       className="h-9 max-w-30 object-contain inline"
                     />
-                    <span className="text-[7.5pt] font-sans font-bold text-slate-700">
+                    <span className="text-[7.5pt] font-sans font-bold text-foreground/80">
                       (Електронно подписан)
                     </span>
                   </div>
@@ -1295,7 +1297,9 @@ export function OfficialDocumentRenderer({
                     &nbsp;
                   </p>
                 )}
-                <p className="text-[7.5pt] text-slate-600 italic">/подпис/</p>
+                <p className="text-[7.5pt] text-muted-foreground italic">
+                  /подпис/
+                </p>
               </div>
             )}
           </div>
@@ -1309,17 +1313,17 @@ export function OfficialDocumentRenderer({
     return (
       <div
         className={cn(
-          "mx-auto max-w-[210mm] bg-white p-6 font-serif text-slate-900 leading-snug",
-          isPrintMode ? "p-0" : "shadow-xs border border-slate-200 rounded-2xl"
+          "mx-auto max-w-[210mm] bg-white p-6 font-serif text-foreground leading-snug",
+          isPrintMode ? "p-0" : "shadow-xs border border-border rounded-2xl"
         )}
       >
         {renderHeader()}
 
         <div className="mb-4 text-center">
-          <h2 className="text-base font-bold uppercase tracking-wider text-slate-950">
+          <h2 className="text-base font-bold uppercase tracking-wider text-foreground">
             ДЕКЛАРАЦИЯ
           </h2>
-          <h3 className="text-xs font-bold uppercase text-slate-800">
+          <h3 className="text-xs font-bold uppercase text-foreground">
             За информирано съгласие
           </h3>
         </div>
@@ -1382,13 +1386,13 @@ export function OfficialDocumentRenderer({
             </li>
           </ol>
 
-          <div className="mt-8 pt-4 border-t border-slate-200 flex justify-between items-end">
+          <div className="mt-8 pt-4 border-t border-border flex justify-between items-end">
             <div>
               <p>Място: гр. Гълъбово</p>
               <p className="mt-1">
                 Дата: <span className="font-semibold">{formattedDate} г.</span>
               </p>
-              <p className="text-[8pt] text-slate-600 mt-1">
+              <p className="text-[8pt] text-muted-foreground mt-1">
                 СНЦ „Бадминтон клуб Гълъбово”
               </p>
             </div>
@@ -1406,7 +1410,7 @@ export function OfficialDocumentRenderer({
                       alt="Подпис"
                       className="h-9 max-w-30 object-contain inline"
                     />
-                    <span className="text-[7.5pt] font-sans font-bold text-slate-700">
+                    <span className="text-[7.5pt] font-sans font-bold text-foreground/80">
                       (Електронно подписан)
                     </span>
                   </div>
@@ -1415,7 +1419,9 @@ export function OfficialDocumentRenderer({
                     &nbsp;
                   </p>
                 )}
-                <p className="text-[7.5pt] text-slate-600 italic">/подпис/</p>
+                <p className="text-[7.5pt] text-muted-foreground italic">
+                  /подпис/
+                </p>
               </div>
 
               {(effectiveSecondParentName || secondParentSignatureDataUrl) && (
@@ -1432,7 +1438,7 @@ export function OfficialDocumentRenderer({
                         alt="Подпис"
                         className="h-9 max-w-30 object-contain inline"
                       />
-                      <span className="text-[7.5pt] font-sans font-bold text-slate-700">
+                      <span className="text-[7.5pt] font-sans font-bold text-foreground/80">
                         (Електронно подписан)
                       </span>
                     </div>
@@ -1441,7 +1447,9 @@ export function OfficialDocumentRenderer({
                       &nbsp;
                     </p>
                   )}
-                  <p className="text-[7.5pt] text-slate-600 italic">/подпис/</p>
+                  <p className="text-[7.5pt] text-muted-foreground italic">
+                    /подпис/
+                  </p>
                 </div>
               )}
             </div>
@@ -1463,11 +1471,11 @@ export function OfficialDocumentRenderer({
         memberLastName || (parts.length > 1 ? parts[parts.length - 1] : "");
 
       return (
-        <div className="border border-slate-400 bg-white p-3 font-serif text-slate-900 leading-tight">
+        <div className="border border-slate-400 bg-white p-3 font-serif text-foreground leading-tight">
           {/* Top Section: Photo and Centered Title */}
           <div className="flex items-start justify-between gap-4 mb-3">
             {/* Снимка 3x4 */}
-            <div className="h-28 w-22 shrink-0 border border-slate-700 bg-slate-50 flex items-center justify-center overflow-hidden">
+            <div className="h-28 w-22 shrink-0 border border-slate-700 bg-muted/50 flex items-center justify-center overflow-hidden">
               {avatarUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -1476,7 +1484,7 @@ export function OfficialDocumentRenderer({
                   className="object-cover size-full"
                 />
               ) : (
-                <span className="text-[10pt] font-serif text-slate-400 italic">
+                <span className="text-[10pt] font-serif text-muted-foreground italic">
                   Снимка
                 </span>
               )}
@@ -1484,10 +1492,10 @@ export function OfficialDocumentRenderer({
 
             {/* Заглавие */}
             <div className="flex-1 text-center pr-6 pt-1">
-              <h1 className="text-base sm:text-lg font-bold tracking-tight uppercase text-slate-950">
+              <h1 className="text-base sm:text-lg font-bold tracking-tight uppercase text-foreground">
                 БЪЛГАРСКА ФЕДЕРАЦИЯ БАДМИНТОН
               </h1>
-              <h2 className="text-xs sm:text-sm font-bold tracking-widest uppercase text-slate-900 mt-0.5">
+              <h2 className="text-xs sm:text-sm font-bold tracking-widest uppercase text-foreground mt-0.5">
                 КАРТОН НА СЪСТЕЗАТЕЛЯ
               </h2>
             </div>
@@ -1501,13 +1509,15 @@ export function OfficialDocumentRenderer({
                 <p className="border-b border-dotted border-slate-800 font-bold text-[9.5pt] pb-0.5">
                   Бадминтон клуб Гълъбово
                 </p>
-                <p className="text-[7pt] text-slate-600 italic">/клуб/</p>
+                <p className="text-[7pt] text-muted-foreground italic">
+                  /клуб/
+                </p>
               </div>
               <div>
                 <p className="border-b border-dotted border-slate-800 text-[9pt] pb-0.5">
                   гр. Гълъбово
                 </p>
-                <p className="text-[7pt] text-slate-600 italic">гр.</p>
+                <p className="text-[7pt] text-muted-foreground italic">гр.</p>
               </div>
               <div className="pt-1">
                 <div className="flex items-end justify-between border-b border-dotted border-slate-800 pb-0.5">
@@ -1516,14 +1526,14 @@ export function OfficialDocumentRenderer({
                     Мира Георгиева
                   </span>
                 </div>
-                <p className="text-[7pt] text-slate-600 italic">
+                <p className="text-[7pt] text-muted-foreground italic">
                   /Подпис, печат/
                 </p>
               </div>
             </div>
 
             {/* Athlete Column */}
-            <div className="col-span-7 space-y-1.5 pl-2 border-l border-slate-200">
+            <div className="col-span-7 space-y-1.5 pl-2 border-l border-border">
               <div className="flex items-baseline gap-1.5">
                 <span className="text-[8.5pt] whitespace-nowrap">Име:</span>
                 <span className="flex-1 border-b border-dotted border-slate-800 font-bold text-[9.5pt] px-1 truncate">
@@ -1554,7 +1564,7 @@ export function OfficialDocumentRenderer({
                       "...................................................................................."}
                   </span>
                 </div>
-                <p className="text-[7pt] text-slate-600 italic pl-11">
+                <p className="text-[7pt] text-muted-foreground italic pl-11">
                   /Град, ул. № вх. ап./
                 </p>
               </div>
@@ -1569,7 +1579,7 @@ export function OfficialDocumentRenderer({
                   {[...Array(6)].map((_, i) => (
                     <th
                       key={i}
-                      className="w-1/6 p-1 text-left font-normal space-y-0.5 bg-slate-50/50"
+                      className="w-1/6 p-1 text-left font-normal space-y-0.5 bg-muted/40"
                     >
                       <p className="font-bold text-[7.5pt]">Мед. преглед</p>
                       <p>Дата..........</p>
@@ -1610,21 +1620,19 @@ export function OfficialDocumentRenderer({
     return (
       <div
         className={cn(
-          "mx-auto max-w-[210mm] bg-white font-serif text-slate-900",
-          isPrintMode
-            ? "p-0"
-            : "shadow-xs border border-slate-200 rounded-2xl p-4"
+          "mx-auto max-w-[210mm] bg-white font-serif text-foreground",
+          isPrintMode ? "p-0" : "shadow-xs border border-border rounded-2xl p-4"
         )}
       >
         {renderSingleCompetitorCard()}
 
-        <div className="my-3 flex items-center justify-center gap-2 text-slate-400 text-[8pt] print:my-2">
+        <div className="my-3 flex items-center justify-center gap-2 text-muted-foreground text-[8pt] print:my-2">
           <span>✂</span>
-          <div className="h-px flex-1 border-t border-dashed border-slate-300" />
+          <div className="h-px flex-1 border-t border-dashed border-border" />
           <span className="uppercase tracking-widest text-[7pt]">
             Линия за изрязване (2 карти на лист А4)
           </span>
-          <div className="h-px flex-1 border-t border-dashed border-slate-300" />
+          <div className="h-px flex-1 border-t border-dashed border-border" />
           <span>✂</span>
         </div>
 
@@ -1638,18 +1646,18 @@ export function OfficialDocumentRenderer({
     return (
       <div
         className={cn(
-          "mx-auto max-w-[210mm] bg-white font-serif text-slate-900 leading-snug",
-          isPrintMode ? "" : "shadow-xs border border-slate-200 rounded-2xl p-6"
+          "mx-auto max-w-[210mm] bg-white font-serif text-foreground leading-snug",
+          isPrintMode ? "" : "shadow-xs border border-border rounded-2xl p-6"
         )}
       >
         {/* СТРАНИЦА 1 ОТ 2 */}
         <div className="p-4 print:p-0 min-h-[270mm] flex flex-col justify-between">
           <div>
             <div className="mb-4 text-center">
-              <h2 className="text-base font-bold uppercase tracking-[0.2em] text-slate-950">
+              <h2 className="text-base font-bold uppercase tracking-[0.2em] text-foreground">
                 Д О Г О В О Р
               </h2>
-              <p className="text-xs font-semibold text-slate-800">
+              <p className="text-xs font-semibold text-foreground">
                 / за спортисти с аматьорски статут /
               </p>
             </div>
@@ -1663,7 +1671,7 @@ export function OfficialDocumentRenderer({
                 {memberName ||
                   "...................................................................................................................................................."}
               </p>
-              <p className="text-right text-[8pt] text-slate-700 italic">
+              <p className="text-right text-[8pt] text-foreground/80 italic">
                 представляван/а от лицата:
               </p>
 
@@ -1693,10 +1701,10 @@ export function OfficialDocumentRenderer({
               </p>
 
               <div className="pt-2">
-                <h3 className="font-bold uppercase tracking-wide text-xs text-slate-950 mb-1">
+                <h3 className="font-bold uppercase tracking-wide text-xs text-foreground mb-1">
                   ЗАДЪЛЖЕНИЯ И ПРАВА НА СТРАНИТЕ
                 </h3>
-                <h4 className="font-bold text-[9pt] text-slate-900 mb-1.5">
+                <h4 className="font-bold text-[9pt] text-foreground mb-1.5">
                   I. „БАДМИНТОН КЛУБ ГЪЛЪБОВО”:
                 </h4>
                 <ul className="space-y-1.5 pl-2">
@@ -1754,7 +1762,7 @@ export function OfficialDocumentRenderer({
               </div>
 
               <div className="pt-1">
-                <h4 className="font-bold text-[9pt] text-slate-900 mb-1">
+                <h4 className="font-bold text-[9pt] text-foreground mb-1">
                   II. „СЪСТЕЗАТЕЛЯТ”
                 </h4>
                 <ul className="space-y-1.5 pl-2">
@@ -1779,13 +1787,13 @@ export function OfficialDocumentRenderer({
             </div>
           </div>
 
-          <div className="pt-2 text-right text-[7pt] text-slate-400 border-t border-slate-200">
+          <div className="pt-2 text-right text-[7pt] text-muted-foreground border-t border-border">
             Стр. 1 от 2
           </div>
         </div>
 
         {/* Разделител за печат */}
-        <div className="page-break my-6 border-b-2 border-dashed border-slate-300 print:hidden" />
+        <div className="page-break my-6 border-b-2 border-dashed border-border print:hidden" />
 
         {/* СТРАНИЦА 2 ОТ 2 */}
         <div className="p-4 print:p-0 min-h-[270mm] flex flex-col justify-between print:break-before-page">
@@ -1846,7 +1854,7 @@ export function OfficialDocumentRenderer({
               </ul>
 
               <div className="pt-2">
-                <h4 className="font-bold uppercase tracking-wide text-xs text-slate-950 mb-1.5">
+                <h4 className="font-bold uppercase tracking-wide text-xs text-foreground mb-1.5">
                   ДОПЪЛНИТЕЛНИ РАЗПОРЕДБИ
                 </h4>
                 <ul className="space-y-1.5 pl-2">
@@ -1894,7 +1902,7 @@ export function OfficialDocumentRenderer({
           </div>
 
           {/* Подписи на стр. 2 */}
-          <div className="pt-6 border-t border-slate-300 text-xs">
+          <div className="pt-6 border-t border-border text-xs">
             <div className="grid grid-cols-2 gap-8 items-end">
               <div>
                 <p className="font-bold">„Бадминтон клуб Гълъбово”</p>
@@ -1908,7 +1916,7 @@ export function OfficialDocumentRenderer({
                         alt="Подпис"
                         className="h-8 max-w-[110px] object-contain inline"
                       />
-                      <span className="text-[7.5pt] font-sans font-bold text-slate-700 ml-1">
+                      <span className="text-[7.5pt] font-sans font-bold text-foreground/80 ml-1">
                         (Мира Георгиева)
                       </span>
                     </div>
@@ -1929,7 +1937,7 @@ export function OfficialDocumentRenderer({
                           alt="Подпис"
                           className="h-7 max-w-25 object-contain inline"
                         />
-                        <span className="text-[7.5pt] font-sans font-bold text-slate-700">
+                        <span className="text-[7.5pt] font-sans font-bold text-foreground/80">
                           ({memberName || "Подписан"})
                         </span>
                       </div>
@@ -1940,7 +1948,7 @@ export function OfficialDocumentRenderer({
                       </span>
                     )}
                   </div>
-                  <p className="text-[7.5pt] text-slate-600 italic">
+                  <p className="text-[7.5pt] text-muted-foreground italic">
                     / име на състезателя, подпис /
                   </p>
                 </div>
@@ -1955,7 +1963,7 @@ export function OfficialDocumentRenderer({
                           alt="Подпис"
                           className="h-7 max-w-25 object-contain inline"
                         />
-                        <span className="text-[7.5pt] font-sans font-bold text-slate-700">
+                        <span className="text-[7.5pt] font-sans font-bold text-foreground/80">
                           ({parentName || fatherName || "Подписан"})
                         </span>
                       </div>
@@ -1967,7 +1975,7 @@ export function OfficialDocumentRenderer({
                       </span>
                     )}
                   </div>
-                  <p className="text-[7.5pt] text-slate-600 italic">
+                  <p className="text-[7.5pt] text-muted-foreground italic">
                     / име на родител / настойник 1, подпис /
                   </p>
                 </div>
@@ -1984,7 +1992,7 @@ export function OfficialDocumentRenderer({
                             alt="Подпис"
                             className="h-7 max-w-25 object-contain inline"
                           />
-                          <span className="text-[7.5pt] font-sans font-bold text-slate-700">
+                          <span className="text-[7.5pt] font-sans font-bold text-foreground/80">
                             ({effectiveSecondParentName})
                           </span>
                         </div>
@@ -1995,7 +2003,7 @@ export function OfficialDocumentRenderer({
                         </span>
                       )}
                     </div>
-                    <p className="text-[7.5pt] text-slate-600 italic">
+                    <p className="text-[7.5pt] text-muted-foreground italic">
                       / име на втори родител, подпис /
                     </p>
                   </div>
@@ -2003,7 +2011,7 @@ export function OfficialDocumentRenderer({
               </div>
             </div>
 
-            <div className="pt-4 text-right text-[7pt] text-slate-400">
+            <div className="pt-4 text-right text-[7pt] text-muted-foreground">
               Стр. 2 от 2
             </div>
           </div>
@@ -2017,25 +2025,25 @@ export function OfficialDocumentRenderer({
     return (
       <div
         className={cn(
-          "mx-auto max-w-[210mm] bg-white p-8 font-serif text-slate-900 leading-relaxed",
-          isPrintMode ? "p-0" : "shadow-xs border border-slate-200 rounded-2xl"
+          "mx-auto max-w-[210mm] bg-white p-8 font-serif text-foreground leading-relaxed",
+          isPrintMode ? "p-0" : "shadow-xs border border-border rounded-2xl"
         )}
       >
         <div className="my-6 flex justify-end">
           <div className="w-[50%] text-left text-xs leading-tight font-serif">
-            <p className="font-bold text-slate-950">До Председателя</p>
-            <p className="font-bold text-slate-950">
+            <p className="font-bold text-foreground">До Председателя</p>
+            <p className="font-bold text-foreground">
               На „Бадминтон клуб Гълъбово”
             </p>
-            <p className="font-medium text-slate-800">гр. Гълъбово</p>
+            <p className="font-medium text-foreground">гр. Гълъбово</p>
           </div>
         </div>
 
         <div className="my-8 text-center">
-          <h2 className="text-xl font-bold uppercase tracking-[0.25em] text-slate-950">
+          <h2 className="text-xl font-bold uppercase tracking-[0.25em] text-foreground">
             М О Л Б А
           </h2>
-          <p className="mt-2 text-xs font-bold uppercase tracking-wider text-slate-800">
+          <p className="mt-2 text-xs font-bold uppercase tracking-wider text-foreground">
             от
           </p>
         </div>
@@ -2053,7 +2061,7 @@ export function OfficialDocumentRenderer({
               ? `, адрес: ${memberAddress}`
               : ", адрес: ........................................................................"}
           </p>
-          <p className="text-[7.5pt] text-slate-600 italic">
+          <p className="text-[7.5pt] text-muted-foreground italic">
             / трите имена , ЕГН , адрес /
           </p>
         </div>
@@ -2083,7 +2091,7 @@ export function OfficialDocumentRenderer({
                   alt="Подпис"
                   className="h-9 max-w-30 object-contain inline"
                 />
-                <span className="text-[7.5pt] font-sans font-bold text-slate-700">
+                <span className="text-[7.5pt] font-sans font-bold text-foreground/80">
                   ({memberName})
                 </span>
               </div>
@@ -2092,7 +2100,7 @@ export function OfficialDocumentRenderer({
                 &nbsp;
               </p>
             )}
-            <p className="text-[7.5pt] text-slate-600 italic">
+            <p className="text-[7.5pt] text-muted-foreground italic">
               / име, фамилия, подпис /
             </p>
           </div>
@@ -2113,26 +2121,26 @@ export function OfficialDocumentRenderer({
     return (
       <div
         className={cn(
-          "mx-auto max-w-[210mm] bg-white p-8 font-serif text-slate-900 leading-relaxed",
-          isPrintMode ? "p-0" : "shadow-xs border border-slate-200 rounded-2xl"
+          "mx-auto max-w-[210mm] bg-white p-8 font-serif text-foreground leading-relaxed",
+          isPrintMode ? "p-0" : "shadow-xs border border-border rounded-2xl"
         )}
       >
         <div className="my-6 flex justify-end">
           <div className="w-[50%] text-left text-xs leading-tight font-serif uppercase">
-            <p className="font-bold text-slate-950">ДО</p>
-            <p className="font-bold text-slate-950">ПРЕДСЕДАТЕЛЯ</p>
-            <p className="font-bold text-slate-950">
+            <p className="font-bold text-foreground">ДО</p>
+            <p className="font-bold text-foreground">ПРЕДСЕДАТЕЛЯ</p>
+            <p className="font-bold text-foreground">
               НА „БАДМИНТОН КЛУБ ГЪЛЪБОВО”
             </p>
-            <p className="font-medium text-slate-800">ГР. ГЪЛЪБОВО</p>
+            <p className="font-medium text-foreground">ГР. ГЪЛЪБОВО</p>
           </div>
         </div>
 
         <div className="my-6 text-center">
-          <h2 className="text-xl font-bold uppercase tracking-[0.25em] text-slate-950">
+          <h2 className="text-xl font-bold uppercase tracking-[0.25em] text-foreground">
             М О Л Б А
           </h2>
-          <p className="mt-2 text-xs font-bold uppercase tracking-wider text-slate-800">
+          <p className="mt-2 text-xs font-bold uppercase tracking-wider text-foreground">
             ОТ
           </p>
         </div>
@@ -2147,7 +2155,7 @@ export function OfficialDocumentRenderer({
                   : "................................................................................................................................................"}
               </span>
             </div>
-            <p className="text-[7.5pt] text-slate-600 italic pl-5">
+            <p className="text-[7.5pt] text-muted-foreground italic pl-5">
               /трите имена , ЕГН , адрес на родител /
             </p>
           </div>
@@ -2161,7 +2169,7 @@ export function OfficialDocumentRenderer({
                   : "................................................................................................................................................"}
               </span>
             </div>
-            <p className="text-[7.5pt] text-slate-600 italic pl-5">
+            <p className="text-[7.5pt] text-muted-foreground italic pl-5">
               /трите имена , ЕГН , адрес на родител /
             </p>
           </div>
@@ -2200,7 +2208,7 @@ export function OfficialDocumentRenderer({
                     alt="Подпис"
                     className="h-7 max-w-25 object-contain inline"
                   />
-                  <span className="text-[7.5pt] font-sans font-bold text-slate-700 ml-1">
+                  <span className="text-[7.5pt] font-sans font-bold text-foreground/80 ml-1">
                     ({parentName || fatherName || "Баща"})
                   </span>
                 </div>
@@ -2220,7 +2228,7 @@ export function OfficialDocumentRenderer({
                     alt="Подпис"
                     className="h-7 max-w-25 object-contain inline"
                   />
-                  <span className="text-[7.5pt] font-sans font-bold text-slate-700 ml-1">
+                  <span className="text-[7.5pt] font-sans font-bold text-foreground/80 ml-1">
                     ({effectiveMotherName || "Майка / Втори родител"})
                   </span>
                 </div>
@@ -2293,17 +2301,17 @@ export function OfficialDocumentRenderer({
     return (
       <div
         className={cn(
-          "mx-auto max-w-[210mm] bg-white p-6 sm:p-8 font-serif text-slate-900 leading-relaxed",
-          isPrintMode ? "p-0" : "shadow-xs border border-slate-200 rounded-2xl"
+          "mx-auto max-w-[210mm] bg-white p-6 sm:p-8 font-serif text-foreground leading-relaxed",
+          isPrintMode ? "p-0" : "shadow-xs border border-border rounded-2xl"
         )}
       >
         {renderHeader()}
 
         <div className="mb-4 text-center">
-          <h2 className="text-base font-bold uppercase tracking-wider text-slate-950">
+          <h2 className="text-base font-bold uppercase tracking-wider text-foreground">
             М О Л Б А
           </h2>
-          <p className="text-xs font-semibold text-slate-700">
+          <p className="text-xs font-semibold text-foreground/80">
             за прекратяване на членство в СНЦ „Бадминтон клуб Гълъбово”
           </p>
         </div>
@@ -2319,10 +2327,10 @@ export function OfficialDocumentRenderer({
           <p className="font-bold text-sm">УВАЖАЕМА ГОСПОЖО ПРЕДСЕДАТЕЛ,</p>
         </div>
 
-        <div className="mb-4 rounded-md border border-slate-300 bg-slate-50/70 p-3 text-xs leading-normal">
+        <div className="mb-4 rounded-md border border-border bg-slate-50/70 p-3 text-xs leading-normal">
           <div className="grid grid-cols-[55px_1fr] items-baseline gap-x-2 gap-y-1.5">
-            <span className="font-bold text-slate-900">ОТ:</span>
-            <span className="border-b border-dotted border-slate-500 pb-0.5 text-slate-950">
+            <span className="font-bold text-foreground">ОТ:</span>
+            <span className="border-b border-dotted border-slate-500 pb-0.5 text-foreground">
               {parentName ||
                 "...................................................................................."}
               {parentPhone ? ` (тел: ${parentPhone})` : ""}
@@ -2332,8 +2340,8 @@ export function OfficialDocumentRenderer({
                 : ""}
             </span>
 
-            <span className="font-bold text-slate-900">ЗА:</span>
-            <span className="border-b border-dotted border-slate-500 pb-0.5 text-slate-950 font-bold">
+            <span className="font-bold text-foreground">ЗА:</span>
+            <span className="border-b border-dotted border-slate-500 pb-0.5 text-foreground font-bold">
               {memberName ||
                 "...................................................................................."}
               {memberBirthDate
@@ -2368,14 +2376,14 @@ export function OfficialDocumentRenderer({
           </ul>
         </div>
 
-        <div className="mt-8 pt-4 border-t border-slate-200 flex justify-between items-end text-xs">
+        <div className="mt-8 pt-4 border-t border-border flex justify-between items-end text-xs">
           <div className="space-y-1">
             <p>Спортна зала „Енергетик“, град Гълъбово</p>
             <p className="mt-1">
               Дата: <span className="font-semibold">{formattedDate} г.</span>
             </p>
             {presidentSignatureDataUrl ? (
-              <div className="pt-2 border-t border-slate-100 mt-2">
+              <div className="pt-2 border-t border-border/70 mt-2">
                 <p className="font-bold text-[7.5pt] uppercase text-emerald-800">
                   Утвърдил / Приел в клуба:
                 </p>
@@ -2386,11 +2394,11 @@ export function OfficialDocumentRenderer({
                     alt="Подпис Председател"
                     className="h-8 max-w-[110px] object-contain"
                   />
-                  <span className="text-[7.5pt] font-sans font-bold text-slate-700">
+                  <span className="text-[7.5pt] font-sans font-bold text-foreground/80">
                     (Мира Георгиева)
                   </span>
                 </div>
-                <p className="text-[7pt] text-slate-500 italic">
+                <p className="text-[7pt] text-muted-foreground italic">
                   Председател на СНЦ „Бадминтон клуб Гълъбово“
                 </p>
               </div>
@@ -2417,7 +2425,7 @@ export function OfficialDocumentRenderer({
                   &nbsp;
                 </p>
               )}
-              <p className="text-[8pt] text-slate-600 mt-0.5">
+              <p className="text-[8pt] text-muted-foreground mt-0.5">
                 {parentName || memberName}
               </p>
             </div>
@@ -2442,7 +2450,7 @@ export function OfficialDocumentRenderer({
                     &nbsp;
                   </p>
                 )}
-                <p className="text-[8pt] text-slate-600 mt-0.5">
+                <p className="text-[8pt] text-muted-foreground mt-0.5">
                   {effectiveSecondParentName}
                 </p>
               </div>
@@ -2457,15 +2465,15 @@ export function OfficialDocumentRenderer({
   return (
     <div
       className={cn(
-        "mx-auto max-w-[210mm] bg-white p-6 font-serif text-slate-900 leading-relaxed",
-        isPrintMode ? "p-0" : "shadow-xs border border-slate-200 rounded-2xl"
+        "mx-auto max-w-[210mm] bg-white p-6 font-serif text-foreground leading-relaxed",
+        isPrintMode ? "p-0" : "shadow-xs border border-border rounded-2xl"
       )}
     >
       {renderHeader()}
 
       {title && (
         <div className="mb-4 text-center">
-          <h2 className="text-base font-bold uppercase tracking-wider text-slate-950">
+          <h2 className="text-base font-bold uppercase tracking-wider text-foreground">
             {title}
           </h2>
         </div>
@@ -2486,16 +2494,16 @@ export function OfficialDocumentRenderer({
       )}
 
       {applicantLayout === "parent_for_child" && (
-        <div className="mb-4 rounded-md border border-slate-300 bg-slate-50/70 p-2 text-xs">
+        <div className="mb-4 rounded-md border border-border bg-slate-50/70 p-2 text-xs">
           <div className="grid grid-cols-[45px_1fr] items-baseline gap-x-2 gap-y-1">
-            <span className="font-bold text-slate-900">ОТ:</span>
-            <span className="border-b border-dotted border-slate-500 pb-0.5 text-slate-950">
+            <span className="font-bold text-foreground">ОТ:</span>
+            <span className="border-b border-dotted border-slate-500 pb-0.5 text-foreground">
               {parentName ||
                 "...................................................................................."}
             </span>
 
-            <span className="font-bold text-slate-900">ЗА:</span>
-            <span className="border-b border-dotted border-slate-500 pb-0.5 text-slate-950 font-bold">
+            <span className="font-bold text-foreground">ЗА:</span>
+            <span className="border-b border-dotted border-slate-500 pb-0.5 text-foreground font-bold">
               {memberName ||
                 "...................................................................................."}
             </span>
@@ -2507,7 +2515,7 @@ export function OfficialDocumentRenderer({
         {bodyText || "Съдържание на документа..."}
       </div>
 
-      <div className="mt-8 pt-4 border-t border-slate-200 flex justify-between items-end text-xs">
+      <div className="mt-8 pt-4 border-t border-border flex justify-between items-end text-xs">
         <div>
           <p>{closingLocation}</p>
           <p className="mt-1">
@@ -2525,7 +2533,7 @@ export function OfficialDocumentRenderer({
                 alt="Подпис"
                 className="h-9 max-w-30 object-contain inline"
               />
-              <span className="text-[7.5pt] font-sans font-bold text-slate-700">
+              <span className="text-[7.5pt] font-sans font-bold text-foreground/80">
                 (Подписан)
               </span>
             </div>

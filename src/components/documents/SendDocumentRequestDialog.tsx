@@ -226,7 +226,7 @@ export function SendDocumentRequestDialog({
                 <FileSignature className="size-4 text-emerald-400" />
               </span>
               <div>
-                <DialogTitle className="text-base sm:text-lg font-bold text-zinc-950 dark:text-white">
+                <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
                   Изпрати документ за онлайн подписване
                 </DialogTitle>
                 <DialogDescription className="text-xs text-muted-foreground">
@@ -239,8 +239,8 @@ export function SendDocumentRequestDialog({
 
           {loadingInitial ? (
             <div className="flex flex-col items-center justify-center py-10 space-y-2">
-              <Loader2 className="size-7 animate-spin text-zinc-500" />
-              <p className="text-xs text-zinc-400">
+              <Loader2 className="size-7 animate-spin text-muted-foreground" />
+              <p className="text-xs text-muted-foreground">
                 Зареждане на картотеката...
               </p>
             </div>
@@ -343,7 +343,7 @@ export function SendDocumentRequestDialog({
                 {selectedMember ? (
                   <div className="flex items-center justify-between rounded-2xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/30 p-3 text-xs">
                     <div>
-                      <p className="font-bold text-zinc-950 dark:text-zinc-100">
+                      <p className="font-bold text-foreground">
                         {formatFullName(selectedMember)}
                       </p>
                       <p className="text-[11px] text-muted-foreground">
@@ -358,7 +358,7 @@ export function SendDocumentRequestDialog({
                       variant="ghost"
                       size="sm"
                       onClick={() => setSelectedMember(null)}
-                      className="h-7 text-xs text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                      className="h-7 text-xs text-muted-foreground hover:text-foreground"
                     >
                       Смени
                     </Button>
@@ -366,7 +366,7 @@ export function SendDocumentRequestDialog({
                 ) : (
                   <div className="space-y-2">
                     <div className="relative">
-                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-zinc-400" />
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
                       <Input
                         placeholder="Търсене по име на дете или телефон..."
                         value={memberSearch}
@@ -377,7 +377,7 @@ export function SendDocumentRequestDialog({
 
                     <div className="max-h-40 overflow-y-auto rounded-xl border border-border divide-y divide-border/60/60">
                       {filteredMembers.length === 0 ? (
-                        <p className="p-3 text-center text-xs text-zinc-400">
+                        <p className="p-3 text-center text-xs text-muted-foreground">
                           Няма намерени състезатели.
                         </p>
                       ) : (
@@ -386,12 +386,12 @@ export function SendDocumentRequestDialog({
                             key={m.id}
                             type="button"
                             onClick={() => setSelectedMember(m)}
-                            className="w-full flex items-center justify-between p-2.5 text-left text-xs hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+                            className="w-full flex items-center justify-between p-2.5 text-left text-xs hover:bg-muted/60 transition-colors"
                           >
                             <span className="font-semibold text-foreground">
                               {formatFullName(m)}
                             </span>
-                            <span className="text-[11px] text-zinc-400">
+                            <span className="text-[11px] text-muted-foreground">
                               {m.parentPhone || m.phone || ""}
                             </span>
                           </button>
@@ -412,7 +412,7 @@ export function SendDocumentRequestDialog({
                   onChange={(e) =>
                     setSelectedDocType(e.target.value as DocumentType)
                   }
-                  className="w-full h-10 rounded-xl border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                  className="w-full h-10 rounded-xl border border-border bg-card px-3 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-zinc-950"
                 >
                   <optgroup label="Официални клубни бланки">
                     <option value="membershipApplication">
@@ -479,7 +479,7 @@ export function SendDocumentRequestDialog({
               </div>
 
               {/* 3. Chairperson Pre-Signing Option */}
-              <div className="rounded-2xl border border-border bg-zinc-50/70 dark:bg-zinc-900/70 p-3.5 space-y-2.5">
+              <div className="rounded-2xl border border-border bg-muted/40 dark:bg-zinc-900/70 p-3.5 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <label
                     htmlFor="signAsPresident"
@@ -498,7 +498,7 @@ export function SendDocumentRequestDialog({
                       variant="ghost"
                       size="sm"
                       onClick={() => chairperson.setDialogOpen(true)}
-                      className="h-6 px-2 text-[11px] text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                      className="h-6 px-2 text-[11px] text-muted-foreground hover:text-foreground"
                     >
                       Смени
                     </Button>

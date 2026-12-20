@@ -211,19 +211,19 @@ export function AllSignedDocumentsRegister() {
           className={cn(
             "text-left rounded-2xl border p-3.5 sm:p-4 shadow-2xs transition-all cursor-pointer",
             selectedStatus === "all"
-              ? "border-zinc-900 bg-white ring-2 ring-zinc-900/10 dark:border-white dark:bg-zinc-900 dark:ring-white/10"
-              : "border-zinc-100 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+              ? "border-zinc-900 bg-card ring-2 ring-zinc-900/10 dark:border-white dark:ring-white/10"
+              : "border-border/70 bg-card hover:border-zinc-300 dark:hover:border-zinc-700"
           )}
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">
               Общо документи
             </span>
-            <span className="flex size-7 items-center justify-center rounded-xl bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+            <span className="flex size-7 items-center justify-center rounded-xl bg-muted text-foreground/80">
               <FileText className="size-3.5" />
             </span>
           </div>
-          <p className="mt-1.5 text-xl font-bold text-zinc-950 dark:text-white">
+          <p className="mt-1.5 text-xl font-bold text-foreground">
             {metrics.total}
           </p>
           <span className="text-[10px] text-muted-foreground">
@@ -290,7 +290,7 @@ export function AllSignedDocumentsRegister() {
             "text-left rounded-2xl border p-3.5 sm:p-4 shadow-2xs transition-all cursor-pointer",
             selectedStatus === "verified"
               ? "border-blue-600 bg-blue-50/50 ring-2 ring-blue-500/20 dark:border-blue-500 dark:bg-blue-950/30"
-              : "border-zinc-100 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+              : "border-border/70 bg-card hover:border-zinc-300 dark:hover:border-zinc-700"
           )}
         >
           <div className="flex items-center justify-between">
@@ -301,7 +301,7 @@ export function AllSignedDocumentsRegister() {
               <ShieldCheck className="size-3.5" />
             </span>
           </div>
-          <p className="mt-1.5 text-xl font-bold text-zinc-950 dark:text-white">
+          <p className="mt-1.5 text-xl font-bold text-foreground">
             {metrics.rate}%
           </p>
           <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-muted">
@@ -318,7 +318,7 @@ export function AllSignedDocumentsRegister() {
       {/* Filters Bar */}
       <div className="flex flex-col sm:flex-row gap-2.5">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-zinc-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
           <Input
             id="documents-search-input"
             name="searchQuery"
@@ -326,7 +326,7 @@ export function AllSignedDocumentsRegister() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Търсене по състезател, родител, телефон или документ..."
-            className="h-9 pl-9 rounded-xl bg-white border-zinc-200 text-xs shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+            className="h-9 pl-9 rounded-xl bg-card border-border text-xs shadow-2xs dark:text-zinc-100"
           />
         </div>
 
@@ -337,7 +337,7 @@ export function AllSignedDocumentsRegister() {
             aria-label="Филтриране по статус на документите"
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="h-9 rounded-xl border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-950 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+            className="h-9 rounded-xl border border-border bg-card px-3 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-zinc-950 shadow-2xs"
           >
             <option value="all">Всички статуси</option>
             <option value="completed">Подписани онлайн</option>
@@ -352,7 +352,7 @@ export function AllSignedDocumentsRegister() {
             aria-label="Филтриране по вид документ"
             value={selectedDocType}
             onChange={(e) => setSelectedDocType(e.target.value)}
-            className="h-9 rounded-xl border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-950 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+            className="h-9 rounded-xl border border-border bg-card px-3 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-zinc-950 shadow-2xs"
           >
             <option value="all">Всички бланки</option>
             {Object.entries(DOCUMENT_TITLES).map(([key, title]) => (
@@ -368,7 +368,7 @@ export function AllSignedDocumentsRegister() {
             aria-label="Филтриране по година"
             value={selectedYear}
             onChange={(e) => setSelectedYear(e.target.value)}
-            className="h-9 rounded-xl border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-950 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+            className="h-9 rounded-xl border border-border bg-card px-3 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-zinc-950 shadow-2xs"
           >
             <option value="all">Всички години</option>
             {availableYears.map((yr) => (
@@ -413,11 +413,11 @@ export function AllSignedDocumentsRegister() {
       </div>
 
       {/* Register Table */}
-      <div className="rounded-2xl border border-zinc-100 bg-white p-3.5 sm:p-4 shadow-2xs overflow-hidden dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="rounded-2xl border border-border/70 bg-card p-3.5 sm:p-4 shadow-2xs overflow-hidden">
         {isLoading ? (
           <div className="flex flex-col items-center justify-center p-16">
-            <Loader2 className="size-8 animate-spin text-zinc-400 mb-3" />
-            <p className="text-xs text-zinc-500 font-medium">
+            <Loader2 className="size-8 animate-spin text-muted-foreground mb-3" />
+            <p className="text-xs text-muted-foreground font-medium">
               Зареждане на регистъра с документи...
             </p>
           </div>
@@ -430,7 +430,7 @@ export function AllSignedDocumentsRegister() {
             <h3 className="text-sm font-bold text-foreground">
               Няма намерени документи
             </h3>
-            <p className="text-xs text-zinc-500 mt-1 max-w-sm dark:text-zinc-400">
+            <p className="text-xs text-muted-foreground mt-1 max-w-sm">
               Не са открити документи отговарящи на избраните филтри.
             </p>
           </div>
@@ -438,7 +438,7 @@ export function AllSignedDocumentsRegister() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-zinc-100 text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:border-zinc-800 dark:text-zinc-500">
+                <tr className="border-b border-border/70 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                   <th className="pb-3 pl-2">Състезател</th>
                   <th className="pb-3">Документ & Версия</th>
                   <th className="pb-3">Статус</th>
@@ -469,7 +469,7 @@ export function AllSignedDocumentsRegister() {
                           className="hover:underline flex items-center gap-2"
                         >
                           <span
-                            className="flex size-6 select-none items-center justify-center rounded-full bg-zinc-100 text-[10px] text-zinc-700 font-bold dark:bg-zinc-800 dark:text-zinc-300"
+                            className="flex size-6 select-none items-center justify-center rounded-full bg-muted text-[10px] text-foreground/80 font-bold"
                             aria-hidden="true"
                           >
                             {req.memberName.charAt(0)}
@@ -484,7 +484,7 @@ export function AllSignedDocumentsRegister() {
                           <span className="font-semibold text-foreground">
                             {req.documentTitle}
                           </span>
-                          <span className="inline-flex rounded-md bg-zinc-100 px-1.5 py-0.5 text-[9px] font-bold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
+                          <span className="inline-flex rounded-md bg-muted px-1.5 py-0.5 text-[9px] font-bold text-muted-foreground">
                             v{req.templateVersion || 1}
                           </span>
                         </div>
@@ -503,7 +503,7 @@ export function AllSignedDocumentsRegister() {
                             Очаква подпис
                           </span>
                         ) : req.status === "expired" ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-semibold text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
                             Изтекъл
                           </span>
                         ) : (
@@ -517,15 +517,17 @@ export function AllSignedDocumentsRegister() {
                       <td className="py-2 text-muted-foreground">
                         {req.parentData ? (
                           <div>
-                            <div className="font-medium text-zinc-900 text-xs dark:text-zinc-100">
+                            <div className="font-medium text-foreground text-xs">
                               {req.parentData.parentName}
                             </div>
-                            <div className="text-[10px] text-zinc-400">
+                            <div className="text-[10px] text-muted-foreground">
                               {req.parentData.parentPhone}
                             </div>
                           </div>
                         ) : (
-                          <span className="text-zinc-400 italic">—</span>
+                          <span className="text-muted-foreground italic">
+                            —
+                          </span>
                         )}
                       </td>
 
@@ -552,7 +554,7 @@ export function AllSignedDocumentsRegister() {
                       </td>
 
                       {/* Date */}
-                      <td className="py-2 text-zinc-500 text-[11px] dark:text-zinc-400">
+                      <td className="py-2 text-muted-foreground text-[11px]">
                         {req.signedAt ? (
                           <div>
                             <span className="font-medium text-emerald-700 dark:text-emerald-400">
@@ -560,7 +562,7 @@ export function AllSignedDocumentsRegister() {
                                 "bg-BG"
                               )}
                             </span>
-                            <span className="text-zinc-400 ml-1 text-[10px] dark:text-zinc-500">
+                            <span className="text-muted-foreground ml-1 text-[10px]">
                               {new Date(req.signedAt).toLocaleTimeString(
                                 "bg-BG",
                                 { hour: "2-digit", minute: "2-digit" }
@@ -584,7 +586,7 @@ export function AllSignedDocumentsRegister() {
                             variant="ghost"
                             size="icon"
                             onClick={() => handleCopyRowDeepLink(req.id)}
-                            className="size-8 rounded-lg text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
+                            className="size-8 rounded-lg text-muted-foreground hover:bg-muted hover:text-zinc-700 dark:hover:text-zinc-200"
                             title="Копирай директен линк към този документ в регистъра"
                           >
                             {copiedRowId === req.id ? (
@@ -598,7 +600,7 @@ export function AllSignedDocumentsRegister() {
                             variant="outline"
                             size="sm"
                             onClick={() => setPreviewRequest(req)}
-                            className="h-8 rounded-lg px-2.5 text-[11px] font-semibold text-zinc-800 hover:bg-zinc-950 hover:text-white dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-white"
+                            className="h-8 rounded-lg px-2.5 text-[11px] font-semibold text-foreground hover:bg-zinc-950 hover:text-white dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-white"
                             title="Пълен преглед на официалния документ, подписи и печат"
                           >
                             <Eye className="size-3.5 mr-1 text-emerald-600 dark:text-emerald-400" />

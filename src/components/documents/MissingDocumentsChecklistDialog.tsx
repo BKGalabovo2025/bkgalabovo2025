@@ -341,7 +341,7 @@ export function MissingDocumentsChecklistDialog({
               <ShieldAlert className="size-5" />
             </span>
             <div>
-              <DialogTitle className="text-base sm:text-lg font-bold text-zinc-950 dark:text-white">
+              <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
                 Справка за клубни документи & Чеклист за състезания
               </DialogTitle>
               <DialogDescription className="text-xs text-muted-foreground">
@@ -354,11 +354,11 @@ export function MissingDocumentsChecklistDialog({
 
         {/* Top Metric Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
-          <div className="rounded-2xl border border-zinc-100 bg-zinc-50/80 p-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+          <div className="rounded-2xl border border-border/70 bg-muted/50 p-3">
             <span className="text-[11px] font-medium text-muted-foreground">
               Общо състезатели
             </span>
-            <p className="mt-1 text-lg font-bold text-zinc-950 dark:text-white">
+            <p className="mt-1 text-lg font-bold text-foreground">
               {stats.total}
             </p>
           </div>
@@ -394,7 +394,7 @@ export function MissingDocumentsChecklistDialog({
         {/* Toolbar & Filters */}
         <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-zinc-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
             <Input
               placeholder="Търсене по състезател или телефон..."
               value={searchQuery}
@@ -415,7 +415,7 @@ export function MissingDocumentsChecklistDialog({
                     | "all_members"
                 )
               }
-              className="h-9 rounded-xl border border-zinc-200 bg-white px-3 text-xs font-semibold text-zinc-800 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+              className="h-9 rounded-xl border border-border bg-card px-3 text-xs font-semibold text-foreground focus:outline-none"
             >
               <option value="all_issues">
                 Само с липсващи документи ({stats.total - stats.fullyReady})
@@ -448,7 +448,7 @@ export function MissingDocumentsChecklistDialog({
               variant="outline"
               size="sm"
               onClick={handlePrintTournamentChecklist}
-              className="h-9 rounded-xl text-xs font-bold text-zinc-950 border-zinc-300 hover:bg-zinc-100 gap-1.5 shrink-0 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+              className="h-9 rounded-xl text-xs font-bold text-foreground border-border hover:bg-muted gap-1.5 shrink-0 dark:bg-zinc-900"
               title="Разпечатай присъствен списък за турнира"
             >
               <Printer className="size-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -458,11 +458,11 @@ export function MissingDocumentsChecklistDialog({
         </div>
 
         {/* Compliance Table */}
-        <div className="flex-1 overflow-y-auto mt-2 rounded-2xl border border-zinc-100 bg-white shadow-2xs dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="flex-1 overflow-y-auto mt-2 rounded-2xl border border-border/70 bg-card shadow-2xs">
           {isLoading ? (
             <div className="flex flex-col items-center justify-center p-12">
-              <Loader2 className="size-7 animate-spin text-zinc-400 mb-2" />
-              <p className="text-xs text-zinc-400">
+              <Loader2 className="size-7 animate-spin text-muted-foreground mb-2" />
+              <p className="text-xs text-muted-foreground">
                 Проверка на клубните досиета...
               </p>
             </div>
@@ -479,7 +479,7 @@ export function MissingDocumentsChecklistDialog({
             </div>
           ) : (
             <table className="w-full text-left text-xs">
-              <thead className="bg-zinc-50 dark:bg-zinc-800/80 text-[10px] font-bold uppercase tracking-wider text-muted-foreground border-b border-border/60 sticky top-0">
+              <thead className="bg-muted/50 dark:bg-zinc-800/80 text-[10px] font-bold uppercase tracking-wider text-muted-foreground border-b border-border/60 sticky top-0">
                 <tr>
                   <th className="py-2.5 pl-3">Състезател</th>
                   <th className="py-2.5">Медицинско свидетелство</th>
@@ -497,7 +497,7 @@ export function MissingDocumentsChecklistDialog({
                   >
                     <td className="py-2.5 pl-3 font-bold text-foreground">
                       <div>{item.fullName}</div>
-                      <div className="text-[10px] font-normal text-zinc-400">
+                      <div className="text-[10px] font-normal text-muted-foreground">
                         {item.member.parentPhone || item.member.phone || "—"}
                       </div>
                     </td>
@@ -593,7 +593,7 @@ export function MissingDocumentsChecklistDialog({
                           href={`/members/${item.member.id}/documents`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[11px] text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 font-semibold inline-flex items-center gap-1"
+                          className="text-[11px] text-muted-foreground hover:text-foreground font-semibold inline-flex items-center gap-1"
                         >
                           Досие <ExternalLink className="size-3" />
                         </a>
