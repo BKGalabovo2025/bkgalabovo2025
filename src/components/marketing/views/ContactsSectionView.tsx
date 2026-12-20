@@ -44,11 +44,11 @@ export function ContactsSectionView() {
   return (
     <div className="space-y-3 sm:space-y-3.5 focus-visible:outline-hidden">
       {/* Controls Bar: Filters & Search */}
-      <div className="space-y-2.5 rounded-2xl border border-zinc-200 bg-white p-3 sm:p-3.5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="space-y-2.5 rounded-2xl border border-border bg-card p-3 sm:p-3.5 shadow-2xs">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           {/* Search */}
           <div className="relative flex-1">
-            <Search className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-zinc-400" />
+            <Search className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={contactSearch}
               onChange={(e) => setContactSearch(e.target.value)}
@@ -58,7 +58,7 @@ export function ContactsSectionView() {
             {contactSearch && (
               <button
                 onClick={() => setContactSearch("")}
-                className="absolute top-1/2 right-3 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
+                className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground hover:text-zinc-600 dark:hover:text-zinc-200"
               >
                 <X className="size-3.5" />
               </button>
@@ -100,7 +100,7 @@ export function ContactsSectionView() {
         </div>
 
         {/* Secondary Filter Chips (1-click Smart Audience Segment Pills) & Bulk Action */}
-        <div className="flex flex-col gap-2 pt-1.5 border-t border-zinc-100 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800">
+        <div className="flex flex-col gap-2 pt-1.5 border-t border-border/70 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-1.5">
             {AUDIENCE_SEGMENTS.map((seg) => (
               <Button
@@ -114,7 +114,7 @@ export function ContactsSectionView() {
                 className={`h-7.5 rounded-lg px-2.5 text-xs font-semibold transition-all ${
                   contactSegmentFilter === seg.id
                     ? "bg-zinc-900 text-white shadow-xs dark:bg-white dark:text-zinc-900"
-                    : "border-zinc-200 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-400"
+                    : "border-border text-muted-foreground hover:bg-muted"
                 }`}
               >
                 {seg.label}
@@ -144,7 +144,7 @@ export function ContactsSectionView() {
 
           {/* Bulk Selection Actions */}
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 text-[11px] font-semibold text-zinc-500">
+            <span className="mr-1 text-[11px] font-semibold text-muted-foreground">
               Показани: {filteredContacts.length}
             </span>
 
@@ -154,7 +154,7 @@ export function ContactsSectionView() {
               size="sm"
               disabled={filteredContacts.length === 0}
               onClick={toggleSelectAllFiltered}
-              className="h-7.5 rounded-lg border-zinc-200 px-2.5 text-xs font-semibold text-zinc-700 shadow-2xs hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-800"
+              className="h-7.5 rounded-lg border-border px-2.5 text-xs font-semibold text-foreground/80 shadow-2xs hover:bg-muted/60"
             >
               {selectedContactIds.size === filteredContacts.length &&
               filteredContacts.length > 0
@@ -178,12 +178,12 @@ export function ContactsSectionView() {
 
       {/* Contacts List Grid */}
       {filteredContacts.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-zinc-200 bg-zinc-50/50 py-12 text-center dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div className="rounded-2xl border border-dashed border-border bg-muted/40 py-12 text-center dark:bg-zinc-900/40">
           <Inbox className="mx-auto mb-2 size-8 text-zinc-300 dark:text-zinc-700" />
           <h3 className="text-sm font-bold text-foreground">
             Няма намерени контакти
           </h3>
-          <p className="mx-auto mt-0.5 max-w-sm text-xs text-zinc-500">
+          <p className="mx-auto mt-0.5 max-w-sm text-xs text-muted-foreground">
             Опитайте да изчистите или промените филтрите за търсене.
           </p>
         </div>

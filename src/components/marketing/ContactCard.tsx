@@ -65,7 +65,7 @@ export function ContactCard({
   const isRecovery = contact.siteId === "recoveryzone";
 
   return (
-    <Card className="overflow-hidden rounded-2xl border-zinc-200 bg-white transition-all hover:shadow-xs dark:border-zinc-800 dark:bg-zinc-950">
+    <Card className="overflow-hidden rounded-2xl border-border bg-card transition-all hover:shadow-xs">
       <CardContent className="p-3.5 sm:p-4">
         {/* Header: Name + Badges */}
         <div className="flex items-start justify-between gap-2.5">
@@ -82,18 +82,18 @@ export function ContactCard({
               </span>
 
               {contact.group && (
-                <span className="text-[9px] font-semibold text-zinc-400 uppercase">
+                <span className="text-[9px] font-semibold text-muted-foreground uppercase">
                   {contact.group}
                 </span>
               )}
             </div>
 
-            <h4 className="mt-1 text-sm font-bold text-zinc-900 truncate dark:text-white">
+            <h4 className="mt-1 text-sm font-bold text-foreground truncate">
               {contact.name}
             </h4>
 
             {contact.parentName && (
-              <p className="text-[11px] text-zinc-500 truncate dark:text-zinc-400">
+              <p className="text-[11px] text-muted-foreground truncate">
                 Родител: {contact.parentName}
                 {contact.childName && ` (на ${contact.childName})`}
               </p>
@@ -108,10 +108,10 @@ export function ContactCard({
         </div>
 
         {/* Contact Info Grid */}
-        <div className="mt-2.5 grid grid-cols-1 gap-2 rounded-xl border border-zinc-100 bg-zinc-50/70 p-2.5 text-xs sm:grid-cols-2 dark:border-zinc-900 dark:bg-zinc-900/50">
+        <div className="mt-2.5 grid grid-cols-1 gap-2 rounded-xl border border-border/70 bg-muted/40 p-2.5 text-xs sm:grid-cols-2 dark:border-zinc-900">
           {/* Phone block */}
           <div className="min-w-0">
-            <span className="text-[9px] font-semibold text-zinc-400 uppercase">
+            <span className="text-[9px] font-semibold text-muted-foreground uppercase">
               Телефон
             </span>
             <div className="mt-0.5 truncate">
@@ -123,19 +123,19 @@ export function ContactCard({
                   {contact.phone}
                 </a>
               ) : (
-                <span className="text-[11px] text-zinc-400 italic">
+                <span className="text-[11px] text-muted-foreground italic">
                   Няма телефон
                 </span>
               )}
             </div>
-            <p className="text-[10px] text-zinc-500 truncate">
+            <p className="text-[10px] text-muted-foreground truncate">
               {contact.parentName ? "Номер на родител" : "Личен номер"}
             </p>
           </div>
 
           {/* Email block */}
           <div className="min-w-0">
-            <span className="text-[9px] font-semibold text-zinc-400 uppercase">
+            <span className="text-[9px] font-semibold text-muted-foreground uppercase">
               Имейл
             </span>
             <div className="mt-0.5 truncate">
@@ -144,12 +144,12 @@ export function ContactCard({
                   {contact.email}
                 </span>
               ) : (
-                <span className="text-[11px] text-zinc-400 italic">
+                <span className="text-[11px] text-muted-foreground italic">
                   Няма имейл
                 </span>
               )}
             </div>
-            <p className="text-[10px] text-zinc-500 truncate">
+            <p className="text-[10px] text-muted-foreground truncate">
               {contact.email ? "Валиден за кампании" : "Не е въведен"}
             </p>
           </div>
@@ -157,8 +157,8 @@ export function ContactCard({
 
         {/* Notes / Last contact info if present */}
         {contact.notes && (
-          <div className="mt-2 rounded-lg bg-zinc-100/70 p-2 text-[11px] text-zinc-700 italic line-clamp-2 dark:bg-zinc-900 dark:text-zinc-300">
-            <span className="font-semibold text-zinc-500 not-italic">
+          <div className="mt-2 rounded-lg bg-zinc-100/70 p-2 text-[11px] text-foreground/80 italic line-clamp-2">
+            <span className="font-semibold text-muted-foreground not-italic">
               Последна бележка:{" "}
             </span>
             &quot;{contact.notes}&quot;
@@ -166,13 +166,13 @@ export function ContactCard({
         )}
 
         {/* Action Buttons Footer */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-1.5 border-t border-zinc-100 pt-2.5 dark:border-zinc-900">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-1.5 border-t border-border/70 pt-2.5 dark:border-zinc-900">
           <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
             {/* Phone Call button */}
             {contact.phone && (
               <a
                 href={`tel:${contact.phone.replace(/\s+/g, "")}`}
-                className="inline-flex h-7.5 items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2 text-[11px] font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                className="inline-flex h-7.5 items-center gap-1 rounded-lg border border-border bg-card px-2 text-[11px] font-semibold text-foreground/80 transition-colors hover:bg-muted/60"
                 title="Набиране на телефон"
               >
                 <Phone className="size-3 text-emerald-500" />
@@ -212,7 +212,7 @@ export function ContactCard({
                 variant="ghost"
                 size="sm"
                 onClick={() => onStatusChange(contact.id, "archived")}
-                className="h-7.5 rounded-lg px-2 text-[11px] text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
+                className="h-7.5 rounded-lg px-2 text-[11px] text-muted-foreground hover:text-zinc-700 dark:hover:text-zinc-200"
                 title="Премести в архив"
               >
                 Архив
@@ -235,7 +235,7 @@ export function ContactCard({
                 variant="ghost"
                 size="icon"
                 onClick={() => onDelete(contact.id)}
-                className="size-7.5 rounded-lg text-zinc-400 hover:bg-rose-500/10 hover:text-rose-600"
+                className="size-7.5 rounded-lg text-muted-foreground hover:bg-rose-500/10 hover:text-rose-600"
                 title="Изтрий от списъка"
               >
                 <Trash2 className="size-3" />

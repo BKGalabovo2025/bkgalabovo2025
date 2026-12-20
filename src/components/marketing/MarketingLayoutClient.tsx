@@ -64,7 +64,7 @@ export function MarketingLayoutClient({
             size="sm"
             onClick={() => loadData()}
             disabled={isLoading}
-            className="h-8 rounded-lg border-zinc-200 bg-white px-2.5 text-xs font-semibold text-zinc-700 shadow-xs hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+            className="h-8 rounded-lg border-border bg-card px-2.5 text-xs font-semibold text-foreground/80 shadow-xs hover:bg-muted/60"
             title="Презареди данни и шаблони"
           >
             <RefreshCw
@@ -84,10 +84,10 @@ export function MarketingLayoutClient({
       {/* 2. Top KPI Analytics Bar */}
       <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
         {/* Total Contacts */}
-        <Card className="rounded-xl sm:rounded-2xl border-zinc-200/80 bg-white p-2.5 sm:p-3 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/60">
+        <Card className="rounded-xl sm:rounded-2xl border-border/80 bg-card p-2.5 sm:p-3 shadow-xs">
           <div className="flex items-center justify-between">
             <div className="space-y-0.5">
-              <span className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
+              <span className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
                 Общо контакти
               </span>
               <div className="text-xl sm:text-2xl font-black text-foreground">
@@ -101,10 +101,10 @@ export function MarketingLayoutClient({
         </Card>
 
         {/* Calls Logged */}
-        <Card className="rounded-xl sm:rounded-2xl border-zinc-200/80 bg-white p-2.5 sm:p-3 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/60">
+        <Card className="rounded-xl sm:rounded-2xl border-border/80 bg-card p-2.5 sm:p-3 shadow-xs">
           <div className="flex items-center justify-between">
             <div className="space-y-0.5">
-              <span className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
+              <span className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
                 Проведени разговори
               </span>
               <div className="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400">
@@ -118,10 +118,10 @@ export function MarketingLayoutClient({
         </Card>
 
         {/* Emails Sent */}
-        <Card className="rounded-xl sm:rounded-2xl border-zinc-200/80 bg-white p-2.5 sm:p-3 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/60">
+        <Card className="rounded-xl sm:rounded-2xl border-border/80 bg-card p-2.5 sm:p-3 shadow-xs">
           <div className="flex items-center justify-between">
             <div className="space-y-0.5">
-              <span className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
+              <span className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
                 Изпратени имейли
               </span>
               <div className="text-xl sm:text-2xl font-black text-indigo-600 dark:text-indigo-400">
@@ -135,10 +135,10 @@ export function MarketingLayoutClient({
         </Card>
 
         {/* Pending Contacts */}
-        <Card className="rounded-xl sm:rounded-2xl border-zinc-200/80 bg-white p-2.5 sm:p-3 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/60">
+        <Card className="rounded-xl sm:rounded-2xl border-border/80 bg-card p-2.5 sm:p-3 shadow-xs">
           <div className="flex items-center justify-between">
             <div className="space-y-0.5">
-              <span className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
+              <span className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
                 Чакащи за контакт
               </span>
               <div className="text-xl sm:text-2xl font-black text-amber-600 dark:text-amber-400">

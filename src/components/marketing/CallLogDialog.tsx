@@ -83,16 +83,16 @@ export function CallLogDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-md flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+      <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-md flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
         {/* Fixed Sticky Header */}
-        <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div className="shrink-0 border-b border-border/70 bg-muted/40 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:bg-zinc-900/40">
           <div className="flex items-center gap-2 text-emerald-500">
             <PhoneCall className="size-5 shrink-0" />
             <DialogTitle className="text-base font-bold text-foreground">
               Записване на проведен разговор
             </DialogTitle>
           </div>
-          <DialogDescription className="mt-1 text-xs text-zinc-500">
+          <DialogDescription className="mt-1 text-xs text-muted-foreground">
             Запишете резултата от проведения разговор с{" "}
             <strong className="text-foreground">{contact.name}</strong> (
             {contact.phone || "без телефон"}).
@@ -186,13 +186,13 @@ export function CallLogDialog({
           </div>
 
           {/* Fixed Sticky Footer */}
-          <div className="shrink-0 flex items-center justify-end gap-2 border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+          <div className="shrink-0 flex items-center justify-end gap-2 border-t border-border/70 bg-muted/50 px-4 py-2.5 sm:px-5 sm:py-3">
             <Button
               type="button"
               variant="ghost"
               onClick={onClose}
               disabled={isSaving}
-              className="h-9 sm:h-10 rounded-xl px-4 text-xs font-semibold text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+              className="h-9 sm:h-10 rounded-xl px-4 text-xs font-semibold text-muted-foreground hover:text-foreground"
             >
               Отказ
             </Button>
