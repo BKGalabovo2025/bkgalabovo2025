@@ -63,6 +63,30 @@ const formatSofiaDateFromIso = (isoStr?: string) => {
   return formatBgDate(isoDay);
 };
 
+const getSofiaIsoDaysBefore = (isoStr?: string, days = 2): string => {
+  if (!isoStr) return "";
+  const parsed = new Date(isoStr);
+  if (Number.isNaN(parsed.getTime())) return "";
+  const sofiaDay = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Sofia",
+  }).format(parsed);
+  const [y, m, d] = sofiaDay.split("-").map(Number);
+  if (!y || !m || !d) return "";
+  const utc = new Date(Date.UTC(y, m - 1, d));
+  utc.setUTCDate(utc.getUTCDate() - days);
+  return utc.toISOString().slice(0, 10);
+};
+
+const normalizeLegacySchoolText = (raw: string): string =>
+  raw
+    .replaceAll("Молим да бъде освободен/а/", "Моля да бъде освободен/а/")
+    .replaceAll("Госпо/дин/жо Директор ,", "Господин/Госпожо Директор,")
+    .replaceAll(
+      "„Бадминтон клуб Гълъбово” гр.Гълъбово",
+      "„Бадминтон клуб Гълъбово“, гр. Гълъбово,"
+    )
+    .replaceAll("ПРЕДСЕДАТЕЛ : /М.Георгиева/", "ПРЕДСЕДАТЕЛ: /М. Георгиева/");
+
 const normalizeTemplatePlaceholders = (raw: string): string => {
   if (raw.includes("{{memberName}}")) return raw;
   return raw
@@ -144,6 +168,10 @@ export const SchoolLetterPrint = ({
       dateTo: toStr,
       event: eventLabel,
     }));
+    const suggestedIssueDate = getSofiaIsoDaysBefore(ev.startDate, 2);
+    if (suggestedIssueDate) {
+      setDate(suggestedIssueDate);
+    }
   }, []);
 
   useEffect(() => {
@@ -153,7 +181,7 @@ export const SchoolLetterPrint = ({
         if (!active || !res.success || !res.data) return;
         const tpl = res.data.find((t) => t.id === templateId);
         if (tpl) {
-          setContent(tpl.content);
+          setContent(normalizeLegacySchoolText(tpl.content));
           setVersion(tpl.version);
         }
       })
