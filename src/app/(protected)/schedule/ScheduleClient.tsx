@@ -14,8 +14,10 @@ import {
   Plus,
   PlusCircle,
   Repeat,
+  Search,
   ShieldAlert,
   Trophy,
+  X,
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -92,6 +94,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { BentoCard } from "@/components/ui/bento-card";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -201,6 +204,7 @@ export default function ScheduleClient({
   const [filterType, setFilterType] = useState<ScheduleEventType | "all">(
     "all"
   );
+  const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
 
   const [isCreateDialogOpen, setCreateDialogOpen] = useState(false);
@@ -421,6 +425,8 @@ export default function ScheduleClient({
     return map;
   }, [members]);
 
+  const normalizedSearch = searchQuery.trim().toLowerCase();
+
   const filteredEvents = useMemo(() => {
     const filtered = (events || [])
       .filter(
@@ -429,6 +435,20 @@ export default function ScheduleClient({
       )
       .filter((event) => {
         if (filterType !== "all" && event.type !== filterType) return false;
+
+        if (normalizedSearch) {
+          const typeLabel = eventTypeTranslations[event.type] || "";
+          const haystack = [
+            event.title,
+            event.location,
+            event.description,
+            typeLabel,
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          return haystack.includes(normalizedSearch);
+        }
 
         const eventDate = new Date(event.startDate);
         const endDate = new Date(event.endDate || event.startDate);
@@ -453,25 +473,29 @@ export default function ScheduleClient({
     return filtered.sort((a, b) => {
       const dateA = new Date(a.startDate).getTime();
       const dateB = new Date(b.startDate).getTime();
-      return activeTab === "past" ? dateB - dateA : dateA - dateB;
+      return normalizedSearch || activeTab === "past"
+        ? dateB - dateA
+        : dateA - dateB;
     });
-  }, [events, activeTab, filterType]);
+  }, [events, activeTab, filterType, normalizedSearch]);
 
   const paginatedEvents = useMemo(() => {
-    if (activeTab !== "past") return filteredEvents;
+    if (normalizedSearch || activeTab !== "past") return filteredEvents;
     const startIndex = (currentPage - 1) * EVENTS_PER_PAGE;
     const endIndex = startIndex + EVENTS_PER_PAGE;
     return filteredEvents.slice(startIndex, endIndex);
-  }, [filteredEvents, currentPage, activeTab]);
+  }, [filteredEvents, currentPage, activeTab, normalizedSearch]);
 
   const groupedEvents = useMemo(() => {
     const eventsToGroup =
-      activeTab === "past" ? paginatedEvents : filteredEvents;
+      !normalizedSearch && activeTab === "past"
+        ? paginatedEvents
+        : filteredEvents;
     return (eventsToGroup || []).reduce(
       (acc: Record<string, ScheduleEvent[]>, event: ScheduleEvent) => {
         const date = new Date(event.startDate);
         const month =
-          activeTab === "current"
+          !normalizedSearch && activeTab === "current"
             ? "Днес"
             : date.toLocaleString("bg-BG", {
                 month: "long",
@@ -485,7 +509,7 @@ export default function ScheduleClient({
       },
       {}
     );
-  }, [filteredEvents, paginatedEvents, activeTab]);
+  }, [filteredEvents, paginatedEvents, activeTab, normalizedSearch]);
 
   // Reservations handlers
   const goToPreviousDay = () => {
@@ -857,45 +881,74 @@ export default function ScheduleClient({
                 </TabsTrigger>
               </TabsList>
 
-              <div className="flex w-full items-center gap-2 md:w-64">
-                <div className="flex size-9 items-center justify-center rounded-xl border border-zinc-100 bg-zinc-100 shrink-0 dark:border-zinc-800 dark:bg-zinc-900">
-                  <Filter
-                    className="size-3.5 text-zinc-400"
-                    strokeWidth={1.5}
+              <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center md:w-auto">
+                <div className="relative w-full sm:w-64 md:w-72">
+                  <Search
+                    className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground"
+                    strokeWidth={1.75}
                   />
-                </div>
-                <Select
-                  onValueChange={(value: string) =>
-                    setFilterType(value as ScheduleEventType | "all")
-                  }
-                  defaultValue="all"
-                >
-                  <SelectTrigger
-                    aria-label="Филтрирай по тип събитие"
-                    className="h-9 rounded-xl border-zinc-100 bg-zinc-50/50 text-xs font-light shadow-none focus:ring-primary dark:border-zinc-800 dark:bg-zinc-900/50"
-                  >
-                    <SelectValue placeholder="Филтрирай по тип" />
-                  </SelectTrigger>
-                  <SelectContent className="rounded-xl border-zinc-100 bg-white shadow-none dark:border-zinc-800 dark:bg-zinc-950">
-                    <SelectItem
-                      value="all"
-                      className="rounded-lg text-xs font-light"
+                  <Input
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => {
+                      setSearchQuery(e.target.value);
+                      setCurrentPage(1);
+                    }}
+                    placeholder="Търси заглавие, турнир, място..."
+                    aria-label="Търсене на събитие във всички периоди"
+                    className="h-9 rounded-xl border-border bg-muted/40 pr-8 pl-9 text-xs shadow-none focus-visible:ring-primary"
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery("")}
+                      aria-label="Изчисти търсенето"
+                      className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full p-0.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                     >
-                      Всички типове
-                    </SelectItem>
-                    {Object.entries(eventTypeTranslations).map(
-                      ([key, value]) => (
-                        <SelectItem
-                          key={key}
-                          value={key}
-                          className="rounded-lg text-xs font-light"
-                        >
-                          {value}
-                        </SelectItem>
-                      )
-                    )}
-                  </SelectContent>
-                </Select>
+                      <X className="size-3.5" />
+                    </button>
+                  )}
+                </div>
+                <div className="flex w-full items-center gap-2 sm:w-52">
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border bg-muted">
+                    <Filter
+                      className="size-3.5 text-muted-foreground"
+                      strokeWidth={1.5}
+                    />
+                  </div>
+                  <Select
+                    onValueChange={(value: string) =>
+                      setFilterType(value as ScheduleEventType | "all")
+                    }
+                    defaultValue="all"
+                  >
+                    <SelectTrigger
+                      aria-label="Филтрирай по тип събитие"
+                      className="h-9 rounded-xl border-border bg-muted/40 text-xs font-light shadow-none focus:ring-primary"
+                    >
+                      <SelectValue placeholder="Филтрирай по тип" />
+                    </SelectTrigger>
+                    <SelectContent className="rounded-xl border-border bg-popover shadow-none">
+                      <SelectItem
+                        value="all"
+                        className="rounded-lg text-xs font-light"
+                      >
+                        Всички типове
+                      </SelectItem>
+                      {Object.entries(eventTypeTranslations).map(
+                        ([key, value]) => (
+                          <SelectItem
+                            key={key}
+                            value={key}
+                            className="rounded-lg text-xs font-light"
+                          >
+                            {value}
+                          </SelectItem>
+                        )
+                      )}
+                    </SelectContent>
+                  </Select>
+                </div>
               </div>
             </div>
 
