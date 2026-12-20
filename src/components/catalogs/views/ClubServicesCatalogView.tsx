@@ -31,9 +31,9 @@ export function ClubServicesCatalogView() {
     <div className="space-y-6">
       {/* Compact KPI Summary Cards */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <BentoCard className="flex items-center justify-between rounded-2xl border border-zinc-200/80 bg-white p-3.5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="flex items-center justify-between rounded-2xl border border-border/80 bg-card p-3.5 shadow-2xs">
           <div>
-            <p className="text-[10px] font-bold tracking-wider uppercase text-zinc-400">
+            <p className="text-[10px] font-bold tracking-wider uppercase text-muted-foreground">
               Общо позиции
             </p>
             <p className="mt-0.5 text-lg font-bold text-foreground">
@@ -45,9 +45,9 @@ export function ClubServicesCatalogView() {
           </div>
         </BentoCard>
 
-        <BentoCard className="flex items-center justify-between rounded-2xl border border-zinc-200/80 bg-white p-3.5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="flex items-center justify-between rounded-2xl border border-border/80 bg-card p-3.5 shadow-2xs">
           <div>
-            <p className="text-[10px] font-bold tracking-wider uppercase text-zinc-400">
+            <p className="text-[10px] font-bold tracking-wider uppercase text-muted-foreground">
               Активни
             </p>
             <p className="mt-0.5 text-lg font-bold text-emerald-600 dark:text-emerald-400">
@@ -59,9 +59,9 @@ export function ClubServicesCatalogView() {
           </div>
         </BentoCard>
 
-        <BentoCard className="col-span-2 flex items-center justify-between rounded-2xl border border-zinc-200/80 bg-white p-3.5 shadow-2xs sm:col-span-1 dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="col-span-2 flex items-center justify-between rounded-2xl border border-border/80 bg-card p-3.5 shadow-2xs sm:col-span-1">
           <div>
-            <p className="text-[10px] font-bold tracking-wider uppercase text-zinc-400">
+            <p className="text-[10px] font-bold tracking-wider uppercase text-muted-foreground">
               Мин / Средна цена
             </p>
             <p className="mt-0.5 text-sm font-bold text-foreground">

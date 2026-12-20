@@ -114,15 +114,15 @@ export function ShopProductCard({
     <BentoCard
       id={`item-${product.id}`}
       className={cn(
-        "group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-white p-0 shadow-xs transition-all duration-300 hover:shadow-md dark:bg-zinc-950",
+        "group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-card p-0 shadow-xs transition-all duration-300 hover:shadow-md",
         isSelected
           ? "border-blue-500 ring-2 ring-blue-500/60 shadow-lg bg-blue-50/15 dark:border-blue-400 dark:ring-blue-400/60 dark:bg-blue-950/20"
-          : "border-zinc-200/80 hover:border-zinc-300 dark:border-zinc-800 dark:hover:border-zinc-700"
+          : "border-border/80 hover:border-zinc-300 dark:hover:border-zinc-700"
       )}
     >
       {/* Top Media or Sleek Compact Header */}
       {images.length > 0 ? (
-        <div className="relative h-28 sm:h-32 w-full overflow-hidden border-b border-zinc-100 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="relative h-28 sm:h-32 w-full overflow-hidden border-b border-border/70 bg-muted/50">
           {images.map((imgUrl, idx) => (
             <Image
               key={imgUrl}
@@ -164,7 +164,7 @@ export function ShopProductCard({
           )}
         </div>
       ) : (
-        <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50/70 px-3.5 py-2 dark:border-zinc-800/80 dark:bg-zinc-900/40">
+        <div className="flex items-center justify-between border-b border-border/70 bg-muted/40 px-3.5 py-2 dark:bg-zinc-900/40">
           <div className="flex items-center gap-1.5">
             <Package className="size-3.5 text-muted-foreground" />
             <span className="text-[10px] font-bold tracking-wider uppercase text-muted-foreground">
@@ -223,9 +223,9 @@ export function ShopProductCard({
         </div>
 
         {/* Footer Price & Actions */}
-        <div className="mt-3.5 flex items-center justify-between border-t border-zinc-100 pt-3 dark:border-zinc-800/80">
+        <div className="mt-3.5 flex items-center justify-between border-t border-border/70 pt-3">
           <div className="flex flex-col">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
               Цена
             </span>
             <span className="text-base font-black text-emerald-600 dark:text-emerald-400">
@@ -254,7 +254,7 @@ export function ShopProductCard({
               size="sm"
               variant="outline"
               onClick={onCopyLink}
-              className="h-8 px-2 text-xs text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+              className="h-8 px-2 text-xs text-muted-foreground hover:text-foreground"
               title={`Копирай директен линк към ${product.name}`}
               aria-label={`Копирай директен линк към ${product.name}`}
             >
@@ -273,7 +273,7 @@ export function ShopProductCard({
                 <Button
                   size="sm"
                   variant="ghost"
-                  className="size-8 p-0 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+                  className="size-8 p-0 text-muted-foreground hover:text-foreground"
                   title="Още действия"
                   aria-label="Още действия"
                 >
@@ -486,9 +486,9 @@ export function ShopCatalogView({
     <div className="space-y-6">
       {/* Compact KPI Summary Cards */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <BentoCard className="flex items-center justify-between rounded-2xl border border-zinc-200/80 bg-white p-3.5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="flex items-center justify-between rounded-2xl border border-border/80 bg-card p-3.5 shadow-2xs">
           <div>
-            <p className="text-[10px] font-bold tracking-wider uppercase text-zinc-400">
+            <p className="text-[10px] font-bold tracking-wider uppercase text-muted-foreground">
               Общо позиции
             </p>
             <p className="mt-0.5 text-lg font-bold text-foreground">
@@ -500,9 +500,9 @@ export function ShopCatalogView({
           </div>
         </BentoCard>
 
-        <BentoCard className="flex items-center justify-between rounded-2xl border border-zinc-200/80 bg-white p-3.5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="flex items-center justify-between rounded-2xl border border-border/80 bg-card p-3.5 shadow-2xs">
           <div>
-            <p className="text-[10px] font-bold tracking-wider uppercase text-zinc-400">
+            <p className="text-[10px] font-bold tracking-wider uppercase text-muted-foreground">
               Активни (Налични)
             </p>
             <p className="mt-0.5 text-lg font-bold text-emerald-600 dark:text-emerald-400">
@@ -514,9 +514,9 @@ export function ShopCatalogView({
           </div>
         </BentoCard>
 
-        <BentoCard className="col-span-2 flex items-center justify-between rounded-2xl border border-zinc-200/80 bg-white p-3.5 shadow-2xs sm:col-span-1 dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="col-span-2 flex items-center justify-between rounded-2xl border border-border/80 bg-card p-3.5 shadow-2xs sm:col-span-1">
           <div>
-            <p className="text-[10px] font-bold tracking-wider uppercase text-zinc-400">
+            <p className="text-[10px] font-bold tracking-wider uppercase text-muted-foreground">
               Мин / Средна цена
             </p>
             <p className="mt-0.5 text-sm font-bold text-foreground">
@@ -535,7 +535,7 @@ export function ShopCatalogView({
         <div className="relative flex-1 max-w-md">
           <Search
             size={16}
-            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-zinc-400"
+            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
           />
           <Input
             placeholder="Търсене на ракета, пера, грип или аксесоар..."
@@ -568,7 +568,7 @@ export function ShopCatalogView({
               className={`rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                 selectedCategory === cat
                   ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 shadow-2xs"
-                  : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
+                  : "bg-muted text-muted-foreground hover:bg-muted"
               }`}
             >
               {cat === "all" ? "Всички артикули" : cat}
@@ -579,12 +579,12 @@ export function ShopCatalogView({
 
       {/* Products Grid */}
       {filteredProducts.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-zinc-200 p-12 text-center dark:border-zinc-800">
-          <Package size={40} className="mx-auto text-zinc-400" />
+        <div className="rounded-2xl border border-dashed border-border p-12 text-center">
+          <Package size={40} className="mx-auto text-muted-foreground" />
           <h4 className="mt-3 text-base font-bold text-foreground">
             Няма намерени артикули
           </h4>
-          <p className="mt-1 text-xs text-zinc-500">
+          <p className="mt-1 text-xs text-muted-foreground">
             Опитайте с друго търсене или добавете нов артикул с бутона по-горе.
           </p>
         </div>

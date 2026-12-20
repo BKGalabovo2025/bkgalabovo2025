@@ -48,14 +48,14 @@ export function CatalogsLayoutClient({ children }: CatalogsLayoutClientProps) {
             asChild
             variant="outline"
             size="sm"
-            className="rounded-xl border-zinc-200 text-xs font-semibold hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900"
+            className="rounded-xl border-border text-xs font-semibold hover:bg-muted/60"
           >
             <Link
               href="/sales"
               title="Отвори цялостния финансов дневник на продажбите"
             >
               <span>Дневник продажби</span>
-              <ArrowUpRight className="ml-1 size-3.5 text-zinc-400" />
+              <ArrowUpRight className="ml-1 size-3.5 text-muted-foreground" />
             </Link>
           </Button>
         </div>

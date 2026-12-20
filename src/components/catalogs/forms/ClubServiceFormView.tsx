@@ -142,10 +142,10 @@ export function ClubServiceFormView({
             </Link>
           </Button>
           <div>
-            <h1 className="text-xl font-black uppercase tracking-tight text-zinc-900 sm:text-2xl dark:text-white">
+            <h1 className="text-xl font-black uppercase tracking-tight text-foreground sm:text-2xl">
               {title}
             </h1>
-            <p className="text-xs text-zinc-500 sm:text-sm dark:text-zinc-400">
+            <p className="text-xs text-muted-foreground sm:text-sm">
               {subtitle}
             </p>
           </div>
@@ -153,7 +153,7 @@ export function ClubServiceFormView({
       </div>
 
       {/* Main Form Container */}
-      <BentoCard className="overflow-hidden rounded-3xl border border-zinc-200/80 bg-white p-5 sm:p-8 shadow-xs dark:border-zinc-800 dark:bg-zinc-950">
+      <BentoCard className="overflow-hidden rounded-3xl border border-border/80 bg-card p-5 sm:p-8 shadow-xs">
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <span className="text-xs font-semibold">

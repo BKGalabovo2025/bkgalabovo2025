@@ -183,7 +183,7 @@ export function RecoveryCatalogView({
       cell: ({ row }) => (
         <div className="flex flex-col">
           <span className="font-bold text-foreground">{row.original.name}</span>
-          <span className="text-[10px] tracking-wider text-zinc-400 uppercase">
+          <span className="text-[10px] tracking-wider text-muted-foreground uppercase">
             {row.original.category}
           </span>
         </div>
@@ -257,9 +257,9 @@ export function RecoveryCatalogView({
     <div className="space-y-6">
       {/* Compact KPI Summary Cards */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <BentoCard className="flex items-center justify-between rounded-2xl border border-zinc-200/80 bg-white p-3.5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="flex items-center justify-between rounded-2xl border border-border/80 bg-card p-3.5 shadow-2xs">
           <div>
-            <p className="text-[10px] font-bold tracking-wider uppercase text-zinc-400">
+            <p className="text-[10px] font-bold tracking-wider uppercase text-muted-foreground">
               Общо позиции
             </p>
             <p className="mt-0.5 text-lg font-bold text-foreground">
@@ -271,9 +271,9 @@ export function RecoveryCatalogView({
           </div>
         </BentoCard>
 
-        <BentoCard className="flex items-center justify-between rounded-2xl border border-zinc-200/80 bg-white p-3.5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="flex items-center justify-between rounded-2xl border border-border/80 bg-card p-3.5 shadow-2xs">
           <div>
-            <p className="text-[10px] font-bold tracking-wider uppercase text-zinc-400">
+            <p className="text-[10px] font-bold tracking-wider uppercase text-muted-foreground">
               Активни
             </p>
             <p className="mt-0.5 text-lg font-bold text-emerald-600 dark:text-emerald-400">
@@ -285,9 +285,9 @@ export function RecoveryCatalogView({
           </div>
         </BentoCard>
 
-        <BentoCard className="col-span-2 flex items-center justify-between rounded-2xl border border-zinc-200/80 bg-white p-3.5 shadow-2xs sm:col-span-1 dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="col-span-2 flex items-center justify-between rounded-2xl border border-border/80 bg-card p-3.5 shadow-2xs sm:col-span-1">
           <div>
-            <p className="text-[10px] font-bold tracking-wider uppercase text-zinc-400">
+            <p className="text-[10px] font-bold tracking-wider uppercase text-muted-foreground">
               Мин / Средна цена
             </p>
             <p className="mt-0.5 text-sm font-bold text-foreground">
@@ -306,7 +306,7 @@ export function RecoveryCatalogView({
         <div className="relative flex-1 max-w-md">
           <Search
             size={16}
-            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-zinc-400"
+            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
           />
           <Input
             placeholder="Търсене на възстановителна процедура..."
@@ -321,7 +321,7 @@ export function RecoveryCatalogView({
           <Tabs
             value={view}
             onValueChange={(v) => handleViewChange(v as "grid" | "table")}
-            className="hidden rounded-xl border border-zinc-200/80 bg-zinc-100/80 p-0.5 md:flex dark:border-zinc-800 dark:bg-zinc-900"
+            className="hidden rounded-xl border border-border/80 bg-muted/80 p-0.5 md:flex"
           >
             <TabsList className="h-8 border-none bg-transparent p-0">
               <TabsTrigger
@@ -367,7 +367,7 @@ export function RecoveryCatalogView({
               className={`rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                 selectedCategory === cat
                   ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 shadow-2xs"
-                  : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
+                  : "bg-muted text-muted-foreground hover:bg-muted"
               }`}
             >
               {cat === "all" ? "Всички категории" : cat}
@@ -386,7 +386,7 @@ export function RecoveryCatalogView({
           onSale={(service) => openSale(service)}
         />
       ) : (
-        <BentoCard className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-3.5 sm:p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="overflow-hidden rounded-2xl border border-border/80 bg-card p-3.5 sm:p-5 shadow-none">
           <DataTable
             columns={columns}
             data={filteredServices}
