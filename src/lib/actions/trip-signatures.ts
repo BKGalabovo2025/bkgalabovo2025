@@ -6,7 +6,7 @@ import { FieldValue } from "firebase-admin/firestore";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 
-import { ensureAdmin } from "@/lib/auth-utils";
+import { ensureAdmin, ensureAdminWithSite } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { serverCache } from "@/lib/server-cache";
@@ -64,6 +64,9 @@ export async function getOrCreateTripSigningTokenAction(input: {
     }
 
     const tripData = tripSnap.data() || {};
+    const resolvedTripSiteId =
+      input.siteId || (tripData.siteId as string) || "bkgalabovo";
+    await ensureAdminWithSite(undefined, resolvedTripSiteId);
     const existingEntry = tripData.signingTokens?.[input.memberId];
 
     if (existingEntry?.token) {

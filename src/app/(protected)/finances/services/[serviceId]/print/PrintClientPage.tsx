@@ -44,39 +44,59 @@ const formatPaymentCount = (count: number) => {
   return `(след ${count} ${label})`;
 };
 
-const formatDescription = (description: string) => {
-  if (!description) return { __html: "" };
+const renderDescription = (description: string) => {
+  if (!description) return null;
   const lines = description
     .split(/\r\n|\n/)
     .filter((line) => line.trim() !== "");
-  let html = "";
-  let inList = false;
 
-  lines.forEach((line) => {
+  const blocks: Array<
+    { type: "list"; items: string[] } | { type: "paragraph"; text: string }
+  > = [];
+
+  for (const line of lines) {
     const trimmedLine = line.trim();
-    // Handle bullet points starting with 'o', '•', or '-'
-    if (
+    const isBullet =
       trimmedLine.startsWith("o\t") ||
       trimmedLine.startsWith("•\t") ||
       trimmedLine.startsWith("-\t") ||
-      trimmedLine.startsWith("*")
-    ) {
-      if (!inList) {
-        html += '<ul class="list-disc pl-5 mt-4 space-y-2 text-gray-700">';
-        inList = true;
-      }
-      html += `<li>${trimmedLine.substring(1).trim()}</li>`;
-    } else {
-      if (inList) {
-        html += "</ul>";
-        inList = false;
-      }
-      html += `<p class="mt-6 text-gray-800 leading-relaxed">${trimmedLine}</p>`;
-    }
-  });
+      trimmedLine.startsWith("*");
 
-  if (inList) html += "</ul>";
-  return { __html: html };
+    if (isBullet) {
+      const itemText = trimmedLine.substring(1).trim();
+      const lastBlock = blocks[blocks.length - 1];
+      if (lastBlock && lastBlock.type === "list") {
+        lastBlock.items.push(itemText);
+      } else {
+        blocks.push({ type: "list", items: [itemText] });
+      }
+    } else {
+      blocks.push({ type: "paragraph", text: trimmedLine });
+    }
+  }
+
+  return blocks.map((block, blockIndex) => {
+    if (block.type === "list") {
+      return (
+        <ul
+          key={`list-${blockIndex}`}
+          className="mt-4 list-disc space-y-2 pl-5 text-zinc-700 print:text-black"
+        >
+          {block.items.map((item, itemIndex) => (
+            <li key={`item-${blockIndex}-${itemIndex}`}>{item}</li>
+          ))}
+        </ul>
+      );
+    }
+    return (
+      <p
+        key={`p-${blockIndex}`}
+        className="mt-6 leading-relaxed text-zinc-800 print:text-black"
+      >
+        {block.text}
+      </p>
+    );
+  });
 };
 
 // --- Main Client Component ---
@@ -205,10 +225,9 @@ export default function PrintClientPage({ service }: { service: Service }) {
             <h3 className="mb-6 border-b pb-2 text-xs font-black tracking-[0.2em] text-gray-400 uppercase">
               Описание на услугата
             </h3>
-            <div
-              className="prose prose-xl max-w-none text-gray-800"
-              dangerouslySetInnerHTML={formatDescription(service.description)}
-            />
+            <div className="prose prose-xl max-w-none text-zinc-800 print:text-black">
+              {renderDescription(service.description)}
+            </div>
           </div>
 
           {/* --- ADDITIONAL DETAILS --- */}

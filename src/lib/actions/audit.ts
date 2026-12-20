@@ -2,17 +2,24 @@
 import "server-only";
 
 import { AuditAction, AuditLog, logSystemEvent } from "@/lib/audit-logger";
-import { ensureAdminFromSession } from "@/lib/auth-utils";
+import { ensureAdminFromSession, ensureAdminWithSite } from "@/lib/auth-utils";
 import { getAdminDb } from "@/lib/firebase-admin";
 
 export async function getAuditLogsAction(
-  limitCount: number = 50
+  limitCount: number = 50,
+  siteId?: string
 ): Promise<AuditLog[]> {
   try {
-    await ensureAdminFromSession();
+    if (siteId) {
+      await ensureAdminWithSite(undefined, siteId);
+    } else {
+      await ensureAdminFromSession();
+    }
     const db = getAdminDb();
-    const snap = await db
-      .collection("audit_logs")
+    const baseQuery = siteId
+      ? db.collection("audit_logs").where("siteId", "==", siteId)
+      : db.collection("audit_logs");
+    const snap = await baseQuery
       .orderBy("timestamp", "desc")
       .limit(limitCount)
       .get();

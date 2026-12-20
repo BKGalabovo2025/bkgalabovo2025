@@ -174,7 +174,7 @@ export default function ProtectedLayoutClient({
     <SidebarProvider open={isSidebarOpen} onOpenChange={setSidebarOpen}>
       <div className="flex min-h-screen w-full max-w-full overflow-x-hidden bg-slate-50/50 font-sans dark:bg-zinc-950/50">
         <AppSidebar key={`sidebar-${activeBranch}`} />
-        <SidebarInset className="relative flex min-w-0 max-w-full flex-1 flex-col overflow-x-hidden border-l border-gray-100 bg-slate-50/50 dark:border-zinc-800 dark:bg-zinc-950/50">
+        <SidebarInset className="relative flex min-w-0 max-w-full flex-1 flex-col overflow-x-hidden border-l border-border bg-muted/30">
           <a href="#main-content" className="skip-link">
             Към основното съдържание
           </a>

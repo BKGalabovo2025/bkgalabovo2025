@@ -74,7 +74,7 @@ const eventTypeDetails: Record<
   competition: { translation: "Състезание", color: "bg-red-500" },
   camp: { translation: "Лагер", color: "bg-green-500" },
   event: { translation: "Събитие", color: "bg-yellow-500" },
-  other: { translation: "Друго", color: "bg-gray-500" },
+  other: { translation: "Друго", color: "bg-muted-foreground" },
 };
 
 const URL_OR_ROUTE_REGEX = /(https?:\/\/[^\s]+|\/tournaments\/[a-zA-Z0-9_-]+)/g;
@@ -130,7 +130,7 @@ export const EventListItem = React.memo<EventListItemProps>(
   }) => {
     const { translation, color } = eventTypeDetails[event.type] || {
       translation: "Събитие",
-      color: "bg-gray-500",
+      color: "bg-muted-foreground",
     };
 
     const formattedDates = React.useMemo(() => {

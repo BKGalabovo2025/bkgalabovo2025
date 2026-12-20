@@ -3,20 +3,20 @@ import "server-only";
 
 import * as admin from "firebase-admin";
 
-import { ensureAdminFromSession } from "@/lib/auth-utils";
+import { ensureAdminWithSite } from "@/lib/auth-utils";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { getAdminDb } from "@/lib/firebase-admin";
 
 export async function getTrainingServiceHistoryAction(_activeBranch: string) {
   try {
-    const user = await ensureAdminFromSession();
+    const branchId =
+      _activeBranch && _activeBranch !== "all" ? _activeBranch : "bkgalabovo";
+    const user = await ensureAdminWithSite(undefined, branchId);
     if (!user) throw new Error("Неоторизиран достъп.");
 
     const adminDb = getAdminDb();
 
     // Fetch all training service IDs so we can filter the shared serviceHistory collection
-    const branchId =
-      _activeBranch && _activeBranch !== "all" ? _activeBranch : "bkgalabovo";
     const trainingSnapshot = await adminDb
       .collection("clubServices")
       .where("siteId", "==", branchId)

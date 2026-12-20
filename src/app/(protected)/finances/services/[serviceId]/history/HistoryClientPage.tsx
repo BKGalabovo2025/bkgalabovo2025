@@ -178,17 +178,13 @@ export default function HistoryClientPage({
               key={entry.id}
               className="rounded-lg border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
             >
-              <p className="text-sm text-gray-500 dark:text-zinc-400">
-                {entry.timestamp}
-              </p>
+              <p className="text-sm text-muted-foreground">{entry.timestamp}</p>
               <p>
                 <strong>Потребител:</strong> {entry.userName}
               </p>
               <p className="mt-2">
                 <strong>Промени:</strong>{" "}
-                <span className="text-gray-700 dark:text-zinc-300">
-                  {entry.changes}
-                </span>
+                <span className="text-foreground">{entry.changes}</span>
               </p>
             </li>
           ))}

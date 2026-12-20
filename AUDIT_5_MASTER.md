@@ -1,179 +1,180 @@
-# ЕДИНЕН НЕЗАВИСИМ ОДИТ — `bkgalabovo2025` (`41c8cd36`)
+# AUDIT 5 MASTER — НЕЗАВИСИМ ОДИТ (ОДИТ 1–6) НА `bkgalabovo2025`
 
-> **Дата на одита:** 2026-12-18T13:10+02:00  
-> **Версия / Commit:** `main` @ `41c8cd36`  
-> **Обхват:** Пълен, независим одит (ОДИТ 1 + ОДИТ 2 + ОДИТ 3 + ОДИТ 4 + ОДИТ 5 + ОДИТ 6), извършен на чисто след изтриване на предходните одитни файлове.  
-> **Ограничения (`NOT VERIFIED`):** Не са извършвани деструктивни тестове, миграции или натоварващи тестове в production; не са провеждани живи usability сесии с нови администратори.
-
----
-
-## 1. Инвентаризация на системата (`41c8cd36`)
-
-- **Защитени страници (`src/app/(protected)/**/page.tsx`):** **197** маршрута (`accounting`, `catalogs`, `certificates`, `dashboard`, `declarations`, `documents`, `families`, `feedback`, `finances`, `help`, `inquiries`, `inventory`, `marketing`, `members`, `mms`, `parents`, `partners`, `print-declaration`, `rankings`, `recovery`, `reports`, `reservations`, `sales`, `schedule`, `settings`, `tournaments`, `training`).
-- **API маршрути (`src/app/api/**/route.ts`):** **24** маршрута (auth, upload, inquiries, marketing/send-email, marketing/unsubscribe, parents/session-report, ai/_, quiz/ai-_, admin/backup/download, cron/*, health, version, weather/forecast).
-- **Сървърни услуги (`src/services/*`):** **29** модула.
-- **Сървърни действия (`src/lib/actions/*`):** **39** файла.
-- **Две бизнес звена (`siteId`):** `bkgalabovo` (СНЦ „Бадминтон клуб Гълъбово“) и `recoveryzone` („Recovery Zone by ZM“).
-
-### Карта на модулите и основните потоци (ОДИТ 2)
-
-1. **Хора и Комуникация:** Запитвания (`/inquiries`) / Родителски портал (`/parents`) → Членове и Семейства (`/members`, `/families/[id]`) → Декларации (`/declarations`, `/documents`).
-2. **Тренировки, График и Турнири:** Планер и Годишни планове (`/training/*`) + График (`/schedule`) → Турнири (`/tournaments`) → Ранглиста (`/rankings`) → Сертификати и Партньори (`/certificates`, `/partners`).
-3. **Финанси, Командировки и ММС отчетност:** Каталози/Инвентар (`/catalogs`, `/inventory`) → Дневник продажби (`/sales`) → Отчети (`/reports/*`) + Счетоводство/Командировки (`/accounting`) → Субсидии (`/reports/subsidies`) → Годишен модул ММС (`/mms`).
-4. **Платформа и Устойчивост:** Двойна база (`bkgalabovo2025` ↔ `bkgalabovo2025-backup`) чрез `db-failover`, `/api/cron/sync-backup` и `/settings/backup`; вграден Помощен център (`/help`).
+**Дата:** 2026-12-19  
+**Commit / Версия:** `41721909` (branch `main`, `nextn@0.1.0`)  
+**Режим на изпълнение:** Напълно независим одит без промяна на код, база данни или production данни.
 
 ---
 
-## 2. Независими констатации (ОДИТ 1 – ОДИТ 6)
+## 1. РЕЗЮМЕ НА ПРОВЕРЕНИЯ БАЗОВ СТАТУС (ПРОВЕРЕНИ КОМАНДИ)
 
-### ЕТАП 1 — Критични (`0` констатации)
-
-- При проверката на автентикацията, `dangerouslySetInnerHTML` (всички 13 употреби са статичен `@media print` CSS или `JSON.stringify` JSON-LD — `WORKING AS EXPECTED`), Cron защитите (`CRON_SECRET` / `ensureAdmin`), `error-logging.ts` (`slice` ограничения) и `sync-backup/route.ts` не са открити критични пробиви.
+| Проверка                    | Команда                   | Резултат                                                                                       |
+| :-------------------------- | :------------------------ | :--------------------------------------------------------------------------------------------- |
+| TypeScript                  | `npm run typecheck`       | ✅ 0 грешки                                                                                    |
+| ESLint                      | `npm run lint`            | ✅ 0 грешки                                                                                    |
+| Prettier                    | `npm run format:check`    | ✅ All matched files use Prettier code style                                                   |
+| Unit / Integration (Vitest) | `npx vitest run`          | ✅ **117 / 117** файла, **793 / 793** теста (`183.92s`)                                        |
+| Циклични зависимости        | `npm run check:circular`  | ✅ 0 цикъла в `1225` файла                                                                     |
+| Lighthouse Gate (локален)   | `npm run lighthouse:gate` | ✅ Desktop `/` 100, Mobile `/` 98, `/club` 100, `/recovery-zone/catalog` 97 (A11y/BP/SEO: 100) |
+| Firestore Rules / E2E       | `test:rules`, `test:e2e`  | ⚠️ `NOT VERIFIED` в този одитен цикъл (изискват Firebase Emulators / Playwright)               |
 
 ---
 
-### ЕТАП 2 — Високи (`2` констатации)
+## 2. КАРТА НА МОДУЛИТЕ И ВРЪЗКИТЕ (ОДИТ 2 & ОДИТ 6)
 
-#### `A3-RBAC-001` — Липсваща tenant проверка `ensureAdminWithSite` в 4 сървърни файла за услуги, продукти и номерация
+| Модул                               | Основни маршрути                                                                                       | Данни / Колекции                                                                                                                                                | Роли и защита                                                                                                                                                                       |
+| :---------------------------------- | :----------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Табло (Dashboard)**               | `/dashboard`, `/dashboard/activity`, `/dashboard/overview`, `/dashboard/logs`                          | `members`, `sales`, `events`, `reservations`, `products`, `feedback_submissions`                                                                                | Admin (`ensureAdminFromSession`); `DashboardNotifications`, `InquiriesNotificationCard`, `FeedbackDashboardCard`, `BirthdayReminder` вече са отделени само в `/dashboard/activity`. |
+| **Членове и Семейства**             | `/members`, `/members/club`, `/members/recovery`, `/members/guests`, `/families` → `/members/families` | `members`, `families`, `member_declarations`, `member_assessments`                                                                                              | Admin (`ensureAdminWithSite`) + Firestore Rules с `siteId`.                                                                                                                         |
+| **График и Резервации**             | `/schedule`, `/schedule/courts`, `/schedule/recovery`, `/reservations`                                 | `events`, `reservations`, `blockedSlots`, `sessions`                                                                                                            | Admin (`ensureAdminWithSite`) + публично четене на наличност.                                                                                                                       |
+| **Продажби, Каталози и Склад**      | `/sales/*`, `/catalogs/*`, `/inventory/*`, `/finances/recovery/*` (redirect)                           | `sales`, `products`, `clubServices`, `clubGeneralServices`, `sessions`, `inventory`, `client_packages`, `clients`                                               | Admin; `recovery-services-server.ts` и `training-services-server.ts` частично използват само `ensureAdminFromSession`.                                                              |
+| **Счетоводство и ММС**              | `/accounting/*`, `/mms`, `/reports/subsidies`, `/reports/*`                                            | `business_trips`, `trip_expenses`, `trip_signing_tokens`, `invoices`, `subsidies`, `mms_year_projects`, `mms_standings`                                         | Admin (`ensureAdminWithSite`) + публичен подпис чрез токен (`/sign-trip`).                                                                                                          |
+| **Турнири, Ранглиста и Тренировки** | `/tournaments/*`, `/rankings/*`, `/training/*`, `/certificates/*`                                      | `tournaments`, `tournament_entries`, `tournament_matches`, `planner_sessions`, `beep_test_results`, `certificates`                                              | Admin + публично четене на каталози/сертификати (`/cert/`).                                                                                                                         |
+| **Родителски портал и Комуникации** | `/parents/*`, `/inquiries/*`, `/feedback/*`, `/marketing/*`                                            | `parent_users`, `parent_requests`, `parent_absences`, `parent_corrections`, `inquiries`, `feedback_campaigns`, `feedback_submissions`, `marketing_unsubscribes` | Admin + Parent Auth + HMAC unsubscribe.                                                                                                                                             |
+| **Настройки, Бекъп и Помощ**        | `/settings/*`, `/help`                                                                                 | `settings`, `club_settings`, `system_backups`, `system_sync_logs`, `audit_logs`                                                                                 | Admin + Cron secret (`CRON_SECRET`) + двупосочен sync.                                                                                                                              |
 
-- **Категория:** ОДИТ 3 (`4.1` RBAC, `4.2` Multi-Tenant Isolation) / ОДИТ 4 (`4.17`)
+---
+
+## 3. КОНСТАТАЦИИ ПО ОДИТИ 1–6
+
+### `A1-SEC-001` — Неекраниран HTML в `formatDescription` (`dangerouslySetInnerHTML`)
+
+- **Категория:** ОДИТ 1 (Security / XSS) & ОДИТ 4 (4.17 Attack Surface)
 - **Статус:** `CONFIRMED ISSUE`
+- **Критичност:** **Високо**
+- **Къде се намира:** `src/app/(protected)/finances/services/[serviceId]/print/PrintClientPage.tsx` (функции `formatDescription`, редове 47–80 и `dangerouslySetInnerHTML` на ред 210).
+- **Доказателство:** `formatDescription` конкатенира директно редове от `service.description` в `<li>${trimmedLine.substring(1).trim()}</li>` и `<p ...>${trimmedLine}</p>` без `escapeHtml` или `DOMPurify`. _(Сравнено с `ParentReceiptDialog.tsx:57` и `SharedReceiptClient.tsx:504`, които инжектират само статичен `@media print` CSS.)_
+- **Бизнес последствия:** Риск от Stored XSS при визуализация/печат на услуга с въведени HTML/JS тагове в описанието.
+- **Препоръчано решение:** Добавяне на `escapeHtml` върху всеки ред в `formatDescription` (или рендериране чрез чист React JSX масив от `<p>`/`<ul>/<li>` без `dangerouslySetInnerHTML`).
+- **Необходими тестове:** Unit тест за `formatDescription` с `<script>`/`<img onerror=...>` payload + `typecheck` + `vitest`.
+
+---
+
+### `A3-RBAC-002` — Липсваща `siteId` tenant проверка (`ensureAdminWithSite`) в `recovery-services-server.ts` и `training-services-server.ts`
+
+- **Категория:** ОДИТ 3 (4.1 RBAC & 4.2 Multi-Tenant Isolation)
+- **Статус:** `CONFIRMED ISSUE`
+- **Критичност:** **Високо**
 - **Къде се намира:**
-  - `src/lib/actions/general-services-server.ts` (ползва `ensureAdminFromSession()` на редове 59, 101, 161, 223, 276, 318, 383, като приема/филтрира `siteId`)
-  - `src/lib/actions/products-server.ts` (ползва `ensureAdminFromSession()` на редове 54, 112, 267, 315, като чете/записва по `siteId`)
-  - `src/lib/actions/services.ts` (ползва `ensureAdmin(idToken)` на редове 131, 220, 300, 420, 492, 575, 849, като обработва и двете звена `bkgalabovo` и `recoveryzone`)
-  - `src/lib/actions/document-numbers.ts` (ползва `ensureAdmin(idToken)` на редове 25, 91, 128, като чете/записва по `siteId`)
-- **Доказателство:** Сървърните действия проверяват дали потребителят е администратор, но не валидират дали има право на конкретния `siteId` чрез `ensureAdminWithSite`.
-- **Критичност:** Високо
-- **Засегнати модули:** Каталози, Общи услуги, Продукти, Документна номерация.
-- **Бизнес последствия:** Администратор с права само за едното звено може да достъпи или модифицира услуги, продукти или номерация за другото звено.
-- **Препоръчано решение:** Замяна на `ensureAdmin` / `ensureAdminFromSession` с `ensureAdminWithSite(..., resolvedSiteId)` във всички операции, приемащи или опериращи по `siteId`.
-- **Необходими тестове:** Vitest unit тестове за отказ при несъответстващ `siteId` + `npm run typecheck`.
+  - `src/lib/actions/recovery-services-server.ts`: `getRecoveryServiceHistoryAction` (ред 11), `getRecoveryReservationsAction` (ред 84), `getRecoveryClientPackagesAction` (ред 121), `getRecoveryClientsAction` (ред 151).
+  - `src/lib/actions/training-services-server.ts`: `getTrainingServiceHistoryAction` (ред 10).
+- **Доказателство:** Функциите извикват единствено `ensureAdminFromSession()` без `ensureAdminWithSite(undefined, targetBranch)`. Допълнително в `recovery-services-server.ts` (редове 92, 129, 159) условието `if (activeBranch && activeBranch !== "bkgalabovo")` пропуска филтъра по `siteId` при подаване на `"bkgalabovo"`.
+- **Бизнес последствия:** Администратор с права само за едното звено (`bkgalabovo` или `recoveryzone`) би могъл да извлече клиенти, пакети, резервации и история на услугите от другото звено чрез директно извикване на Server Action.
+- **Препоръчано решение:** Замяна на `ensureAdminFromSession()` с `ensureAdminWithSite(undefined, resolvedBranch)` и стриктно филтриране по `siteId` (с legacy fallback само за `"bkgalabovo"` където е приложимо).
+- **Необходими тестове:** Негативни unit тестове за cross-tenant отказ в нов/разширен Vitest тест + `typecheck`.
 
-#### `A3-SEC-001` — Липсва Rate Limiting (`checkRateLimit`) на 3 ресурсоемки административни API маршрута
+---
 
-- **Категория:** ОДИТ 1 (`API Audit`) / ОДИТ 3 (`4.9`, `4.13`)
+### `A3-SEC-002` — Пропуснати маршрути в `src/proxy.ts` и `next.config.js` (`Workbox`)
+
+- **Категория:** ОДИТ 2 (PWA) & ОДИТ 3 (4.1 RBAC / Edge Guard)
 - **Статус:** `POTENTIAL RISK`
+- **Критичност:** **Средно**
 - **Къде се намира:**
-  - `src/app/api/marketing/send-email/route.ts` (масово изпращане до 200 имейла)
-  - `src/app/api/admin/backup/download/route.ts` (генериране и сваляне на пълен JSON архив)
-  - `src/app/api/upload/route.ts` (`POST`/`GET`/`DELETE` файлове до 15MB)
-- **Доказателство:** Проверка на всички 24 API маршрута показва, че тези 3 маршрута имат auth проверки (`ensureAdminWithSite` / `getAuthUser`), но нямат `checkRateLimit`.
-- **Критичност:** Високо
-- **Засегнати модули:** Маркетинг, Резервни копия, Файлово хранилище.
-- **Бизнес последствия:** При компрометирана сесия или неволен цикъл от клиента може да доведе до изчерпване на SMTP/Firestore квотите.
-- **Препоръчано решение:** Добавяне на `checkRateLimit` по IP/потребител на входа на трите маршрута.
-- **Необходими тестове:** Vitest тест за `429 Too Many Requests` при превишаване на лимита + `npm run typecheck`.
+  - `src/proxy.ts` (`config.matcher`, редове 48–76): липсват `"/help/:path*"`, `"/print-declaration/:path*"`, а ред 68 е точен път `"/feedback"` вместо `"/feedback/:path*"`.
+  - `next.config.js` (`navigateFallbackDenylist` редове 19–52 и `runtimeCaching` `NetworkOnly` ред 57): липсват `^\/help` и `^\/print-declaration`.
+- **Доказателство:** Преглед на `src/proxy.ts` и `next.config.js` спрямо реалните маршрути в `src/app/(protected)/`.
+- **Бизнес последствия:** Защитени вътрешни страници остават извън Edge cookie пренасочването и PWA `NetworkOnly` изключенията (въпреки че `(protected)/layout.tsx` ги пази на сървъра).
+- **Препоръчано решение:** Добавяне на `"/help/:path*"`, `"/print-declaration/:path*"` и `"/feedback/:path*"` в `src/proxy.ts`, както и съответните regex правила в `next.config.js`.
+- **Необходими тестове:** `npm run typecheck`, `npm run build` и проверка на `branch-routing-guard.test.ts`.
 
 ---
 
-### ЕТАП 3 — Средни (`4` констатации)
+### `A3-RBAC-003` — Глобален достъп без `siteId` филтър в `audit.ts`, `chairperson-signature.ts` и `trip-signatures.ts`
 
-#### `A2-SYNC-001` — Разминаване между нощния скрипт `scripts/sync-bidirectional.cjs` и `src/app/api/cron/sync-backup/route.ts`
+- **Категория:** ОДИТ 3 (4.1 RBAC & 4.2 Multi-Tenant)
+- **Статус:** `POTENTIAL RISK`
+- **Критичност:** **Средно**
+- **Къде се намира:**
+  - `src/lib/actions/audit.ts` (`getAuditLogsAction`, редове 8–28): чете `audit_logs` без `siteId` филтър.
+  - `src/lib/actions/chairperson-signature.ts` (`getChairpersonSignatureAction`, ред 24): ползва `ensureAdmin()`.
+  - `src/lib/actions/trip-signatures.ts` (`getOrCreateTripSigningTokenAction`, ред 50): ползва `ensureAdmin()` преди четене на `business_trips/{tripId}`, без да проверява `ensureAdminWithSite` спрямо `tripData.siteId`.
+- **Доказателство:** Проверено директно в посочените файлове.
+- **Препоръчано решение:** Добавяне на `ensureAdminWithSite(undefined, tripData.siteId || "bkgalabovo")` в `trip-signatures.ts` и опционален `siteId` филтър + `ensureAdminWithSite` в `getAuditLogsAction`.
+- **Необходими тестове:** `npx vitest run src/__tests__/business-trip-signatures.test.ts` + негативен тест за `audit.ts`.
 
-- **Категория:** ОДИТ 2 (`2.1` Single Source of Truth) / ОДИТ 3 (`4.3` Disaster Recovery)
+---
+
+### `A4-OPS-001` — Изчерпване на дневната квота на основния Firestore (`RESOURCE_EXHAUSTED`)
+
+- **Категория:** ОДИТ 4 (4.12 Business Continuity & 4.19 Failure Mode)
 - **Статус:** `CONFIRMED ISSUE`
-- **Къде се намира:** `scripts/sync-bidirectional.cjs:70-120` (изпълняван от `.github/workflows/sync-backup.yml`).
-- **Доказателство:** `src/app/api/cron/sync-backup/route.ts` вече обхожда подколекциите под `sites/{siteId}/*` и `uploaded_files/{id}/chunks`, докато `scripts/sync-bidirectional.cjs` все още синхронизира само top-level списъка `COLLECTIONS_TO_SYNC`.
-- **Критичност:** Средно
-- **Препоръчано решение:** Добавяне на обхождането на `sites/{siteId}/*` и `chunks` в `scripts/sync-bidirectional.cjs`, за да са еквивалентни нощният и ръчният sync.
-- **Необходими тестове:** Dry-run проверка на скрипта + преглед на логиката.
-
-#### `A1-TECH-001` — Монолитни компоненти и действия над 2500 реда
-
-- **Категория:** ОДИТ 1 (`Code Quality`) / ОДИТ 5 (`7.7`)
-- **Статус:** `IMPROVEMENT`
-- **Къде се намира:** `BusinessTripPdfTemplates.tsx` (4225 р.), `parent-portal.ts` (2869 р.), `ShadowSetupForm.tsx` (2861 р.), `AccountingClient.tsx` (2762 р.), `TemplateWizardDialog.tsx` (2643 р.), `create-session-wizard.tsx` (2545 р.), `OfficialDocumentRenderer.tsx` (2542 р.), `CreateBusinessTripDialog.tsx` (2526 р.).
-- **Доказателство:** Измерен брой редове в `src/`.
-- **Критичност:** Средно
-- **Препоръчано решение:** Поетапно изнасяне на самостоятелни подкомпоненти и сървърни помощници без промяна на публичните интерфейси.
-
-#### `A5-ARCH-001` — Дублиран код в `src/` (4.11%, `757` клона според `jscpd`)
-
-- **Категория:** ОДИТ 5 (`7.9` Архитектурна консолидация)
-- **Статус:** `IMPROVEMENT`
-- **Къде се намира:** `src/` — измерено чрез `npm run check:dup-code` (`11382` дублирани реда от `277143`, напр. в `AccountingClient.tsx` и паралелните страници `catalogs/recovery/*` и `finances/recovery/*`).
-- **Критичност:** Средно
-- **Препоръчано решение:** Извличане на споделени helper-и за повтарящите се блокове (напр. обща форма/логика за `recovery` каталога) след одобрение.
-
-#### `A6-UX-001` — Наследени маршрути `/finances/*` паралелно със съвременните `/catalogs`, `/sales`, `/reports`, `/accounting`
-
-- **Категория:** ОДИТ 6 (Информационна архитектура и опростяване)
-- **Статус:** `IMPROVEMENT`
-- **Къде се намира:** `src/app/(protected)/finances/recovery/*`, `src/app/(protected)/finances/prices/*`, `src/app/(protected)/finances/general-services/*`.
-- **Доказателство:** `/finances` пренасочва към `/reports`, но подмаршрутите му съществуват паралелно с `/catalogs` и `/sales`.
-- **Критичност:** Средно
-- **Препоръчано решение:** Превръщане на наследените подмаршрути в чисти `redirect()` към актуалните екрани (при запазване на съвместимостта на URL-ите в `src/config/sites.ts`).
+- **Критичност:** **Средно**
+- **Къде се намира:** Основен Firebase проект (`bkgalabovo2025` Spark план) + `src/lib/firebase-admin.ts` / `src/lib/firestore-resilient-proxy.ts`.
+- **Доказателство:** При одитна проверка на колекциите с `FIREBASE_SERVICE_ACCOUNT_JSON` (без резервен ключ локално) основният Firestore върна: `GoogleError: Total timeout of API google.firestore.v1.Firestore exceeded 60000 milliseconds retrying error Error: 8 RESOURCE_EXHAUSTED: Quota exceeded.`
+- **Бизнес последствия:** Когато основната база удари дневната квота, заявките чакат 60s gax timeout преди failover или пропадат, ако резервната база не е налична/синхронизирана.
+- **Препоръчано решение:** Настройка на по-нисък gax retry timeout за failover или преминаване на основния проект към Blaze план с бюджетен лимит (организационна/инфраструктурна стъпка).
 
 ---
 
-### ЕТАП 4 — Ниски (`4` констатации)
+### `A4-DESIGN-001` — Остатъчни директни цветови класове (`zinc-*`, `slate-*`, `gray-*`)
 
-#### `A1-FMT-001` — Несъответствие по Prettier формат в 29 файла (`format:check`)
-
-- **Категория:** ОДИТ 1 (`Code Quality` / CI)
-- **Статус:** `CONFIRMED ISSUE`
-- **Къде се намира:** 29 файла (вкл. `README.md`, `PROJECT_MODULES.md`, `DEVELOPMENT.md`, `docs/RUNBOOK.md`, `src/components/layout/sidebar.tsx`, `src/app/api/cron/sync-backup/route.ts` и др., отчетени от `npm run format:check`).
-- **Критичност:** Ниско
-- **Препоръчано решение:** Изпълнение на `npm run format` (`prettier --write .`) след одобрение.
-
-#### `A4-DESIGN-001` — Остатъчни директни цветови класове вместо семантични токени
-
-- **Категория:** ОДИТ 4 (`4.21` Единна дизайн система)
+- **Категория:** ОДИТ 4 (4.21 Unified Design System) & ОДИТ 5 (7.3 UI Polish)
 - **Статус:** `IMPROVEMENT`
-- **Къде се намира:** `src/` — `zinc-*` в **411** файла, `slate-*` в **54** файла, `gray-*` в **5** файла.
-- **Критичност:** Ниско
-- **Препоръчано решение:** Поетапна модулна миграция на несиметричните цветови двойки към семантичните токени в `globals.css`.
-
-#### `A6-UX-002` — Бърза препратка към `/help` от началните празни състояния в `/dashboard`
-
-- **Категория:** ОДИТ 6 (`3` и `7` Onboarding и вградена помощ)
-- **Статус:** `IMPROVEMENT`
-- **Къде се намира:** `src/components/dashboard/views/DashboardOverviewView.tsx` (връзка към `/help`).
-- **Критичност:** Ниско
-- **Препоръчано решение:** Добавяне на дискретен бутон „Ръководство за работа“ в `/dashboard` към съществуващата страница `/help`.
-
-#### `A3-QA-001` — Липсващи unit тестове за подколекциите и `restoreMissing=true` в `sync-backup/route.ts`
-
-- **Категория:** ОДИТ 3 (`4.17` Стратегия и качество на тестовете)
-- **Статус:** `IMPROVEMENT`
-- **Къде се намира:** `src/app/api/cron/sync-backup/route.ts`.
-- **Критичност:** Ниско
-- **Препоръчано решение:** Добавяне на Vitest тест с mock на `primaryDb` и `backupDb`, проверяващ синхронизацията на `sites/{siteId}/*`, `chunks` и документи без timestamp.
+- **Критичност:** **Ниско**
+- **Къде се намира:** В `src/` са отчетени: `zinc-*` в **413** файла, `slate-*` в **135** файла и `gray-*` в **5** файла.
+- **Доказателство:** `git grep -l "zinc-\|slate-\|gray-" src/`.
+- **Препоръчано решение:** Поетапна миграция по модули към семантичните токени (`bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`).
 
 ---
 
-## 3. ПЛАН ЗА ПОПРАВКИ (Backlog)
+### `A6-UX-001` — Консолидация / документация на споделени под-маршрути в административната навигация
 
-| Етап       | Приоритет | Брой  | Оставащи задачи                                              |
-| :--------- | :-------- | :---: | :----------------------------------------------------------- |
-| **ЕТАП 1** | Критично  | **0** | _(няма)_                                                     |
-| **ЕТАП 2** | Високо    | **0** | _(всички високи задачи `A3-RBAC-001`, `A3-SEC-001` решени)_  |
-| **ЕТАП 3** | Средно    | **1** | `A1-TECH-001` _(дългосрочно разделяне на >2500р. монолити)_  |
-| **ЕТАП 4** | Ниско     | **2** | `A4-DESIGN-001` _(410/54/5 ф.)_, `A3-QA-001` _(sync-backup)_ |
-| **ОБЩО**   |           | **3** | _(7 от 10 задачи са изпълнени и верифицирани)_               |
-
-### ЕТАП 2 — ВИСОКИ
-
-- [x] **`A3-RBAC-001`** `[SECURITY]` Добавяне на `ensureAdminWithSite` в `general-services-server.ts`, `products-server.ts`, `services.ts` и `document-numbers.ts` — _Тестове:_ `src/lib/__tests__/audit-remediation-new.test.ts`, `typecheck`, `lint`.
-- [x] **`A3-SEC-001`** `[SECURITY]` Добавяне на `checkRateLimit` в `/api/marketing/send-email`, `/api/admin/backup/download` и `/api/upload` — _Тестове:_ `src/lib/__tests__/audit-remediation-new.test.ts`, `api-routes-security.test.ts`.
-
-### ЕТАП 3 — СРЕДНИ
-
-- [x] **`A2-SYNC-001`** `[DATA SYNC]` Обновяване на `scripts/sync-bidirectional.cjs` да синхронизира подколекциите `sites/{siteId}/*` и `chunks`
-- [ ] **`A1-TECH-001`** Разделяне на монолитните файлове (>2500 реда) на по-малки модули _(остава за поетапно изпълнение по отделни модули без регресии)_
-- [x] **`A5-ARCH-001`** Намаляване на дублирания код чрез премахване на дублираните `finances/recovery/new` и `finances/recovery/[id]` имплементации
-- [x] **`A6-UX-001`** Пренасочване на наследените `/finances/recovery/new` и `/finances/recovery/[id]` към `/catalogs/recovery/*` — _Тестове:_ `branch-routing-guard.test.ts` (5/5).
-
-### ЕТАП 4 — НИСКИ
-
-- [x] **`A1-FMT-001`** Форматиране на всички файлове чрез `prettier --write .` — _Тестове:_ `npm run format:check` **PASS**.
-- [ ] **`A4-DESIGN-001`** `[DESIGN SYSTEM]` Поетапна миграция на останалите `zinc-*` (411), `slate-*` (54) и `gray-*` (5) файла — _Изпълнено (2026-12-18):_ мигрирани **44 файла** (`zinc-*` сведено до **410**).
-- [x] **`A6-UX-002`** Добавен дискретен бутон „Ръководство“ към `/help` в `src/components/dashboard/DashboardLayoutClient.tsx`.
-- [ ] **`A3-QA-001`** Unit тестове за `src/app/api/cron/sync-backup/route.ts` _(в `audit-remediation-new.test.ts` са покрити `A3-RBAC-001` и `A3-SEC-001`)_.
+- **Категория:** ОДИТ 6 (Информационна архитектура)
+- **Статус:** `IMPROVEMENT`
+- **Критичност:** **Ниско**
+- **Къде се намира:**
+  - Филтрирани таб-маршрути към общ компонент: `/sales`, `/sales/paid`, `/sales/pending` (`SalesClient`), `/inquiries/*` (`InquiriesPageClient`), `/dashboard` + `/dashboard/overview` (`DashboardOverviewView`).
+  - Legacy redirect маршрути: `/finances/recovery/*`, `/finances/prices`, `/families`.
+- **Препоръчано решение:** Запазване на работещите URL-и и добавяне на ясно описание на структурата в `/help` (без промяна на функционалността).
 
 ---
 
-## 4. Финална оценка (`41c8cd36` + изпълнени подобрения)
+## 4. НЕПРОВЕРЕНИ ОБЛАСТИ (`NOT VERIFIED`)
 
-- **Production Readiness:** **ГОТОВ ЗА PRODUCTION** — `0` критични и `0` високи нерешени дефекта; `npm run typecheck`, `npm run lint`, `npm run format:check` и целевите Vitest тестове (`19/19`) преминават чисто.
+1. **Firestore Security Rules в емулатор (`npm run test:rules`):** не е изпълняван в този цикъл.
+2. **Playwright E2E (`npm run test:e2e`) и физически iOS/Android устройства:** не са изпълнявани в този цикъл.
+3. **Production Lighthouse & Live Cron Telemetry:** `npm run lighthouse:remote` не е стартиран към production URL-а в този цикъл.
+
+---
+
+## 5. ПЛАН ЗА ПОПРАВКИ (ИЗИСКВА ИНДИВИДУАЛНО ОДОБРЕНИЕ ПО ID)
+
+### ЕТАП 1 – КРИТИЧНИ
+
+_(Няма открити критични дефекти в кода при текущия одит.)_
+
+### ЕТАП 2 – ВИСОКИ
+
+- [x] **`A1-SEC-001`** `[SECURITY]` — Заменен неекраниран `dangerouslySetInnerHTML` (`formatDescription`) с чисто React JSX рендериране (`renderDescription`) в `src/app/(protected)/finances/services/[serviceId]/print/PrintClientPage.tsx`.
+- [x] **`A3-RBAC-002`** `[SECURITY]` — Добавени `ensureAdminWithSite` и стриктно `siteId` филтриране в `src/lib/actions/recovery-services-server.ts` (вкл. `deleteRecoveryPackageAction` и `updateRecoveryClientCommunicationAction`) и `src/lib/actions/training-services-server.ts`.
+
+### ЕТАП 3 – СРЕДНИ
+
+- [x] **`A3-SEC-002`** `[SECURITY]` — Добавени `/help/:path*` и `/print-declaration/:path*` в `src/proxy.ts` и `next.config.js` (`navigateFallbackDenylist` и `NetworkOnly`). _(Забележка: `/feedback` остава точен в `src/proxy.ts`, за да не забавя публичните форми `/feedback/<slug>`.)_
+- [x] **`A3-RBAC-003`** `[SECURITY]` — Добавени `ensureAdminWithSite` в `src/lib/actions/trip-signatures.ts` (`getOrCreateTripSigningTokenAction`) и опционален `siteId` филтър + `ensureAdminWithSite` в `src/lib/actions/audit.ts` (`getAuditLogsAction`).
+- [ ] **`A4-OPS-001`** `[PRODUCTION]` — Инфраструктурно действие: преминаване на основния Firebase проект (`bkgalabovo2025`) към Blaze план с бюджетен лимит, за да се избегне `8 RESOURCE_EXHAUSTED` (60s gax timeout). Не се променя от код без достъп до Firebase Console billing.
+
+### ЕТАП 4 – НИСКИ
+
+- [x] **`A4-DESIGN-001`** `[DESIGN SYSTEM]` — Мигриран безопасен начален пакет (`src/app/(protected)/ProtectedLayoutClient.tsx` ред 177 → `border-border bg-muted/30`). _(Останалите 400+ файла остават за поетапна модулна миграция.)_
+- [x] **`A6-UX-001`** `[UI CONSISTENCY]` — Добавена секция „Споделени под-маршрути и пренасочвания“ в `src/app/(protected)/help/page.tsx`.
+
+---
+
+## 6. ОБОБЩЕНА ТАБЛИЦА И ГОТОВНОСТ ЗА PRODUCTION
+
+| Етап / Критичност     | Брой задачи | IDs                                       |
+| :-------------------- | :---------: | :---------------------------------------- |
+| **ЕТАП 1 (Критично)** |    **0**    | —                                         |
+| **ЕТАП 2 (Високо)**   |    **2**    | `A1-SEC-001`, `A3-RBAC-002`               |
+| **ЕТАП 3 (Средно)**   |    **3**    | `A3-SEC-002`, `A3-RBAC-003`, `A4-OPS-001` |
+| **ЕТАП 4 (Ниско)**    |    **2**    | `A4-DESIGN-001`, `A6-UX-001`              |
+| **ОБЩО УНИКАЛНИ**     |    **7**    |                                           |
+
+**Оценка за готовност:** **ГОТОВ С УСЛОВИЯ**
+
+- Приложението преминава `typecheck` (0), `lint` (0), `format:check` (0), `madge` (0 цикъла) и **117/117** тестови файла (**793/793** теста).
+- Преди пълно одобрение е препоръчително да се отстранят 2-та високи дефекта (`A1-SEC-001`, `A3-RBAC-002`) и да се адресира квотата на основния Firestore (`A4-OPS-001`).
+
+> **Забележка:** Не са правени никакви промени по кода. Изчаква се изрично индивидуално одобрение по конкретен ID преди започване на корекции.

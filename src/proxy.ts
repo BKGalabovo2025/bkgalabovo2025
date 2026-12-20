@@ -73,5 +73,7 @@ export const config = {
     "/camps/:path*",
     "/subscriptions/:path*",
     "/mms/:path*",
+    "/help/:path*",
+    "/print-declaration/:path*",
   ],
 };

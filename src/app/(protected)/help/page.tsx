@@ -271,6 +271,48 @@ export default function HelpPage() {
           </CardContent>
         </Card>
       </section>
+
+      <section>
+        <Card className="border-border/80">
+          <CardHeader className="pb-2">
+            <CardTitle className="flex items-center gap-2 text-base">
+              <Compass className="size-4 text-primary" />
+              Споделени под-маршрути и пренасочвания
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="rounded-xl border border-border/60 bg-muted/30 p-3">
+                <dt className="text-sm font-semibold text-foreground">
+                  /sales, /sales/paid, /sales/pending
+                </dt>
+                <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  Една и съща таблица за продажби с предварително приложен
+                  филтър по статус (Всички / Платени / Чакащи).
+                </dd>
+              </div>
+              <div className="rounded-xl border border-border/60 bg-muted/30 p-3">
+                <dt className="text-sm font-semibold text-foreground">
+                  /inquiries и под-статусите
+                </dt>
+                <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  Филтрирани табове (Нови, Свързани, Записани, Архивирани) върху
+                  общия списък със запитвания.
+                </dd>
+              </div>
+              <div className="rounded-xl border border-border/60 bg-muted/30 p-3">
+                <dt className="text-sm font-semibold text-foreground">
+                  Пренасочени стари адреси
+                </dt>
+                <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  /finances/recovery/* → /catalogs/recovery/*, /finances/prices
+                  → /catalogs, /families → /members/families.
+                </dd>
+              </div>
+            </dl>
+          </CardContent>
+        </Card>
+      </section>
     </div>
   );
 }

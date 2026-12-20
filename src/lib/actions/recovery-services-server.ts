@@ -4,20 +4,18 @@ import "server-only";
 import * as admin from "firebase-admin";
 
 import { logAuditEvent } from "@/lib/audit-logger";
-import { ensureAdminFromSession } from "@/lib/auth-utils";
+import { ensureAdminFromSession, ensureAdminWithSite } from "@/lib/auth-utils";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { getAdminDb } from "@/lib/firebase-admin";
 
 export async function getRecoveryServiceHistoryAction(_activeBranch: string) {
   try {
-    const user = await ensureAdminFromSession();
+    const branchId =
+      _activeBranch && _activeBranch !== "all" ? _activeBranch : "recoveryzone";
+    const user = await ensureAdminWithSite(undefined, branchId);
     if (!user) throw new Error("Неоторизиран достъп.");
 
     const adminDb = getAdminDb();
-
-    // Fetch all recovery service IDs so we can filter the shared serviceHistory collection
-    const branchId =
-      _activeBranch && _activeBranch !== "all" ? _activeBranch : "recoveryzone";
     const recoverySnapshot = await adminDb
       .collection("sessions")
       .where("siteId", "==", branchId)
@@ -83,15 +81,15 @@ const convertTimestamps = (val: any): any => {
 
 export async function getRecoveryReservationsAction(activeBranch: string) {
   try {
-    const user = await ensureAdminFromSession();
+    const branchId =
+      activeBranch && activeBranch !== "all" ? activeBranch : "recoveryzone";
+    const user = await ensureAdminWithSite(undefined, branchId);
     if (!user) throw new Error("Неоторизиран достъп.");
 
     const adminDb = getAdminDb();
-    let query: admin.firestore.Query = adminDb.collection("reservations");
-
-    if (activeBranch && activeBranch !== "bkgalabovo") {
-      query = query.where("siteId", "==", activeBranch);
-    }
+    const query: admin.firestore.Query = adminDb
+      .collection("reservations")
+      .where("siteId", "==", branchId);
 
     const snapshot = await query.limit(500).get();
     const items = snapshot.docs
@@ -120,15 +118,15 @@ export async function getRecoveryReservationsAction(activeBranch: string) {
 
 export async function getRecoveryClientPackagesAction(activeBranch: string) {
   try {
-    const user = await ensureAdminFromSession();
+    const branchId =
+      activeBranch && activeBranch !== "all" ? activeBranch : "recoveryzone";
+    const user = await ensureAdminWithSite(undefined, branchId);
     if (!user) throw new Error("Неоторизиран достъп.");
 
     const adminDb = getAdminDb();
-    let query: admin.firestore.Query = adminDb.collection("client_packages");
-
-    if (activeBranch && activeBranch !== "bkgalabovo") {
-      query = query.where("siteId", "==", activeBranch);
-    }
+    const query: admin.firestore.Query = adminDb
+      .collection("client_packages")
+      .where("siteId", "==", branchId);
 
     const snapshot = await query.limit(500).get();
     const items = snapshot.docs.map((doc) => {
@@ -150,15 +148,15 @@ export async function getRecoveryClientPackagesAction(activeBranch: string) {
 
 export async function getRecoveryClientsAction(activeBranch: string) {
   try {
-    const user = await ensureAdminFromSession();
+    const branchId =
+      activeBranch && activeBranch !== "all" ? activeBranch : "recoveryzone";
+    const user = await ensureAdminWithSite(undefined, branchId);
     if (!user) throw new Error("Неоторизиран достъп.");
 
     const adminDb = getAdminDb();
-    let query: admin.firestore.Query = adminDb.collection("clients");
-
-    if (activeBranch && activeBranch !== "bkgalabovo") {
-      query = query.where("siteId", "==", activeBranch);
-    }
+    const query: admin.firestore.Query = adminDb
+      .collection("clients")
+      .where("siteId", "==", branchId);
 
     const snapshot = await query.limit(500).get();
     const items = snapshot.docs
@@ -189,15 +187,20 @@ export async function deleteRecoveryPackageAction(
   packageId: string
 ) {
   try {
-    const user = await ensureAdminFromSession();
+    await ensureAdminFromSession();
     const adminDb = getAdminDb();
-    await adminDb.collection("client_packages").doc(packageId).delete();
+    const pkgRef = adminDb.collection("client_packages").doc(packageId);
+    const pkgSnap = await pkgRef.get();
+    const pkgSiteId =
+      (pkgSnap.exists && (pkgSnap.data()?.siteId as string)) || "recoveryzone";
+    const user = await ensureAdminWithSite(undefined, pkgSiteId);
+    await pkgRef.delete();
 
     await logAuditEvent({
       action: "delete_recovery_package",
       targetCollection: "client_packages",
       targetId: packageId,
-      siteId: "recoveryzone",
+      siteId: pkgSiteId,
       details: `Изтрит клиентски пакет (${packageId})`,
       userId: user.uid,
       userEmail: user.email || undefined,
@@ -222,21 +225,24 @@ export async function updateRecoveryClientCommunicationAction(
   }
 ) {
   try {
-    const user = await ensureAdminFromSession();
+    await ensureAdminFromSession();
     const adminDb = getAdminDb();
-    await adminDb
-      .collection("clients")
-      .doc(clientId)
-      .update({
-        ...data,
-        updatedAt: new Date().toISOString(),
-      });
+    const clientRef = adminDb.collection("clients").doc(clientId);
+    const clientSnap = await clientRef.get();
+    const clientSiteId =
+      (clientSnap.exists && (clientSnap.data()?.siteId as string)) ||
+      "recoveryzone";
+    const user = await ensureAdminWithSite(undefined, clientSiteId);
+    await clientRef.update({
+      ...data,
+      updatedAt: new Date().toISOString(),
+    });
 
     await logAuditEvent({
       action: "update_recovery_client_communication",
       targetCollection: "clients",
       targetId: clientId,
-      siteId: "recoveryzone",
+      siteId: clientSiteId,
       details: `Обновен комуникационен статус на клиент (${data.communicationStatus})`,
       userId: user.uid,
       userEmail: user.email || undefined,
