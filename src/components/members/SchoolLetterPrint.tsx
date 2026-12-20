@@ -308,12 +308,30 @@ export const SchoolLetterPrint = ({
 
   const renderField = (key: FieldKey) => {
     const value = values[key];
-    if (MULTILINE.includes(key)) {
-      const cols = key === "school" ? 36 : 64;
-      const estimatedRows = Math.max(
-        key === "event" ? 2 : 1,
-        Math.ceil((value.length || 1) / cols)
+    if (key === "event") {
+      return (
+        <span
+          key={value}
+          role="textbox"
+          aria-label={FIELD_HINT.event}
+          tabIndex={0}
+          contentEditable
+          suppressContentEditableWarning
+          onBlur={(e) => {
+            const next = e.currentTarget.textContent || "";
+            if (next !== value) {
+              setValue("event", next);
+            }
+          }}
+          className="inline rounded-sm border-b border-dotted border-slate-700 px-0.5 font-bold text-slate-950 outline-none focus:bg-amber-50 print:border-slate-800 empty:before:font-normal empty:before:text-slate-400 empty:before:content-[attr(data-placeholder)] print:empty:before:content-['']"
+          data-placeholder={FIELD_HINT.event}
+        >
+          {value}
+        </span>
       );
+    }
+    if (MULTILINE.includes(key)) {
+      const estimatedRows = Math.max(1, Math.ceil((value.length || 1) / 36));
       return (
         <textarea
           value={value}
@@ -321,11 +339,7 @@ export const SchoolLetterPrint = ({
           placeholder={FIELD_HINT[key]}
           aria-label={FIELD_HINT[key]}
           onChange={(e) => setValue(key, e.target.value)}
-          className={
-            key === "school"
-              ? "block w-full resize-none border-0 border-b border-dotted border-slate-700 bg-transparent p-0.5 text-left font-bold leading-snug text-slate-950 outline-none placeholder:font-normal placeholder:text-slate-400 focus:bg-amber-50 print:border-slate-800 print:placeholder:text-transparent"
-              : "mt-1 block w-full resize-none border-0 border-b border-dotted border-slate-700 bg-transparent px-1 font-bold text-slate-950 outline-none placeholder:font-normal placeholder:text-slate-400 focus:bg-amber-50 print:border-slate-800 print:placeholder:text-transparent"
-          }
+          className="block w-full resize-none border-0 border-b border-dotted border-slate-700 bg-transparent p-0.5 text-left font-bold leading-snug text-slate-950 outline-none placeholder:font-normal placeholder:text-slate-400 focus:bg-amber-50 print:border-slate-800 print:placeholder:text-transparent"
         />
       );
     }
@@ -390,10 +404,6 @@ export const SchoolLetterPrint = ({
         {parts.map((part, i) => {
           const match = part.match(/^\{\{(\w+)\}\}$/);
           if (!match) {
-            const prevPart = i > 0 ? parts[i - 1] : "";
-            if (prevPart === "{{event}}" && part.trim() === ".") {
-              return null;
-            }
             return <span key={i}>{part}</span>;
           }
           const key = match[1] as FieldKey;
