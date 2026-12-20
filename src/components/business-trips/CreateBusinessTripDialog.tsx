@@ -405,20 +405,72 @@ export function CreateBusinessTripDialog({
         },
       };
 
-      const tripPayload =
-        isEditMode && rawReportText
+      const docSyncFieldsChanged = (() => {
+        if (!isEditMode || !initialData) return false;
+        const fields: Array<keyof BusinessTrip> = [
+          "startDate",
+          "endDate",
+          "orderDate",
+          "destination",
+          "title",
+          "organizer",
+          "hostClub",
+          "participantsIds",
+          "coachId",
+          "coachName",
+          "coachRole",
+          "coachIsAthlete",
+          "transportType",
+          "expensesCoverage",
+          "vehicle",
+          "additionalVehicles",
+          "publicTransportDailyFareEUR",
+          "publicTransportDaysCount",
+          "financials",
+          "participantOverrides",
+          "actualDays",
+          "usProtocolNumber",
+          "usDecision",
+          "usDecisionDate",
+          "usDecisionNotes",
+          "usMeetingLocation",
+          "usMeetingTime",
+          "usBoardMembers",
+          "usMeetingChair",
+          "usMeetingSecretary",
+          "orderNumber",
+          "attachMatchProtocols",
+        ];
+        return fields.some((field) => {
+          const prevVal = (initialData as Record<string, unknown>)[field];
+          const nextVal = (baseTripPayload as Record<string, unknown>)[field];
+          return (
+            JSON.stringify(prevVal ?? null) !== JSON.stringify(nextVal ?? null)
+          );
+        });
+      })();
+
+      const tripPayload = isEditMode
+        ? docSyncFieldsChanged
           ? {
               ...baseTripPayload,
-              reportText: updateReportTextStaySection(
-                rawReportText,
-                {
-                  ...initialData,
-                  ...baseTripPayload,
-                } as BusinessTrip,
-                membersDict
-              ),
+              protocolText: "",
+              reportText: "",
             }
-          : baseTripPayload;
+          : rawReportText
+            ? {
+                ...baseTripPayload,
+                reportText: updateReportTextStaySection(
+                  rawReportText,
+                  {
+                    ...initialData,
+                    ...baseTripPayload,
+                  } as BusinessTrip,
+                  membersDict
+                ),
+              }
+            : baseTripPayload
+        : baseTripPayload;
 
       if (isEditMode && initialData?.id) {
         // Режим Редактиране
