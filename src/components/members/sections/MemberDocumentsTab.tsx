@@ -5,12 +5,14 @@ import {
   CheckCircle,
   ClipboardCheck,
   Contact,
+  ExternalLink,
   Eye,
   FileText,
   GraduationCap,
   Link as LinkIcon,
   Loader2,
   LucideIcon,
+  MoreHorizontal,
   Printer,
   ScrollText,
   ShieldCheck,
@@ -24,6 +26,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import React, { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 
+import { OfficialDocumentRenderer } from "@/components/documents/OfficialDocumentRenderer";
 import { ViewSignedDocumentDialog } from "@/components/documents/ViewSignedDocumentDialog";
 import { DocumentRequestsHistory } from "@/components/members/DocumentRequestsHistory";
 import { GenerateDocumentLinkDialog } from "@/components/members/GenerateDocumentLinkDialog";
@@ -36,6 +39,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/context/auth-context";
 import { useClubFeeServices } from "@/hooks/useClubFeeServices";
@@ -85,6 +95,7 @@ interface DocumentRowProps {
   altIcon?: LucideIcon;
   isCompleted: boolean;
   title: string;
+  version?: number;
   statusText: string | React.ReactNode;
   printLabel?: string;
   submitLabel: string;
@@ -98,6 +109,7 @@ interface DocumentRowProps {
   onUploadFile?: () => void;
   onViewFile?: () => void;
   templateHref?: string;
+  onPreviewTemplate?: () => void;
 }
 
 const DocumentRow = ({
@@ -105,6 +117,7 @@ const DocumentRow = ({
   altIcon: AltIcon,
   isCompleted,
   title,
+  version,
   statusText,
   submitLabel,
   cancelLabel = "Отмени",
@@ -116,6 +129,7 @@ const DocumentRow = ({
   onUploadFile,
   onViewFile,
   templateHref,
+  onPreviewTemplate,
 }: DocumentRowProps) => {
   const IconComponent = isCompleted || !AltIcon ? Icon : AltIcon;
 
@@ -124,125 +138,144 @@ const DocumentRow = ({
       ? "bg-rose-500 text-white border-rose-500 hover:bg-rose-600"
       : "bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 border-zinc-950 dark:border-zinc-100 hover:bg-zinc-800 dark:hover:bg-zinc-200";
 
+  const hasMemberActions = Boolean(
+    onViewSignature || onViewFile || onUploadFile || onGenerateLink
+  );
+  const hasTemplateActions = Boolean(onPreviewTemplate || templateHref);
+  const hasMenuActions = hasMemberActions || hasTemplateActions;
+
   return (
-    <div className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-zinc-100/50 dark:border-zinc-800 bg-muted/30 p-5 sm:gap-6 sm:rounded-4xl sm:p-8 lg:flex-row lg:items-center">
-      <div className="flex w-full items-center gap-4 sm:gap-6">
+    <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border/60 bg-card/70 px-4 py-3 transition-colors hover:bg-muted/30 sm:flex-row sm:items-center sm:gap-4 sm:px-5 sm:py-3.5">
+      <div className="flex min-w-0 w-full items-center gap-3 sm:gap-3.5">
         <div
           className={cn(
-            "shrink-0 rounded-xl p-3 sm:rounded-2xl sm:p-4",
+            "shrink-0 rounded-xl p-2.5",
             isCompleted
               ? "bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950"
-              : "border border-border/60 bg-card text-zinc-300 dark:text-zinc-600"
+              : "border border-border/60 bg-muted/40 text-muted-foreground"
           )}
         >
-          <IconComponent className="size-5 sm:size-6" strokeWidth={1.5} />
+          <IconComponent className="size-4 sm:size-5" strokeWidth={1.6} />
         </div>
         <div className="min-w-0 flex-1">
-          <h4 className="tracking-widest2 mb-1 truncate text-[10px] font-medium text-zinc-950 dark:text-zinc-100 uppercase sm:text-[11px]">
-            {title}
-          </h4>
-          <div className="line-clamp-2 text-xs font-light text-zinc-400 sm:text-sm">
+          <div className="flex flex-wrap items-center gap-2">
+            <h4 className="truncate text-xs font-semibold text-foreground sm:text-sm">
+              {title}
+            </h4>
+            {version !== undefined &&
+              (onPreviewTemplate ? (
+                <button
+                  type="button"
+                  onClick={onPreviewTemplate}
+                  title="Бърз преглед на шаблона"
+                  className="inline-flex items-center gap-0.5 rounded-md border border-border/60 bg-muted/60 px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground transition-colors hover:border-foreground/30 hover:bg-muted hover:text-foreground"
+                >
+                  v{version}
+                  <ExternalLink className="size-2.5" strokeWidth={2} />
+                </button>
+              ) : templateHref ? (
+                <Link
+                  href={templateHref}
+                  title="Отвори шаблона в /documents/templates"
+                  className="inline-flex items-center gap-0.5 rounded-md border border-border/60 bg-muted/60 px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground transition-colors hover:border-foreground/30 hover:bg-muted hover:text-foreground"
+                >
+                  v{version}
+                  <ExternalLink className="size-2.5" strokeWidth={2} />
+                </Link>
+              ) : (
+                <span className="inline-flex items-center rounded-md border border-border/60 bg-muted/40 px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+                  v{version}
+                </span>
+              ))}
+          </div>
+          <div className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">
             {statusText}
           </div>
         </div>
       </div>
 
-      <div className="flex w-full flex-wrap items-center gap-2 sm:gap-3 lg:w-auto">
-        {onViewSignature && (
-          <Button
-            variant="outline"
-            className="h-10 flex-1 rounded-lg border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/40 px-3 text-[9px] font-bold tracking-wider text-emerald-800 dark:text-emerald-300 uppercase transition-all hover:bg-emerald-100 dark:hover:bg-emerald-900/50 hover:text-emerald-900 sm:h-11 sm:rounded-xl sm:px-4 sm:text-[10px] lg:flex-none"
-            onClick={onViewSignature}
-            title="Прегледай положения електронен подпис"
-          >
-            <Eye
-              className="mr-1.5 size-3.5 sm:size-4 text-emerald-600 dark:text-emerald-400"
-              strokeWidth={2}
-            />
-            Подпис
-          </Button>
-        )}
-
-        {onViewFile && (
-          <Button
-            variant="outline"
-            className="h-10 flex-1 rounded-lg border-sky-300 dark:border-sky-800 bg-sky-50/60 dark:bg-sky-950/40 px-3 text-[9px] font-bold tracking-wider text-sky-800 dark:text-sky-300 uppercase transition-all hover:bg-sky-100 dark:hover:bg-sky-900/50 hover:text-sky-900 sm:h-11 sm:rounded-xl sm:px-4 sm:text-[10px] lg:flex-none"
-            onClick={onViewFile}
-            title="Прегледай прикачения документ"
-          >
-            <Eye
-              className="mr-1.5 size-3.5 sm:size-4 text-sky-600 dark:text-sky-400"
-              strokeWidth={2}
-            />
-            Виж файл
-          </Button>
-        )}
-
-        {onUploadFile && (
-          <Button
-            variant="outline"
-            className="h-10 flex-1 rounded-lg border-zinc-200 dark:border-zinc-700 bg-zinc-50/60 dark:bg-zinc-900/60 px-3 text-[9px] font-semibold tracking-wider text-foreground/80 uppercase transition-all hover:bg-muted hover:text-foreground sm:h-11 sm:rounded-xl sm:px-4 sm:text-[10px] lg:flex-none"
-            onClick={onUploadFile}
-            title="Прикачи скан или снимка на документ"
-          >
-            <Upload
-              className="mr-1.5 size-3.5 sm:size-4 text-muted-foreground"
-              strokeWidth={2}
-            />
-            Качи файл
-          </Button>
-        )}
-
-        {templateHref && (
-          <Button
-            asChild
-            variant="outline"
-            className="h-10 flex-1 rounded-lg border-border/60 bg-muted/40 px-3 text-[9px] font-semibold tracking-wider text-muted-foreground uppercase transition-all hover:bg-muted hover:text-foreground sm:h-11 sm:rounded-xl sm:px-4 sm:text-[10px] lg:flex-none"
-            title="Отвори шаблона в /documents/templates"
-          >
-            <Link href={templateHref}>
-              <FileText
-                className="mr-1.5 size-3.5 sm:size-4"
-                strokeWidth={1.75}
-              />
-              Шаблон
-            </Link>
-          </Button>
-        )}
-
-        {onGenerateLink && (
-          <Button
-            variant="outline"
-            className="h-10 flex-1 rounded-lg border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/30 px-3 text-[9px] font-semibold tracking-wider text-emerald-800 dark:text-emerald-300 uppercase transition-all hover:bg-emerald-100 dark:hover:bg-emerald-900/50 hover:text-emerald-900 sm:h-11 sm:rounded-xl sm:px-4 sm:text-[10px] lg:flex-none"
-            onClick={onGenerateLink}
-            title="Генерирай линк за родител"
-          >
-            <LinkIcon
-              className="mr-1.5 size-3.5 sm:size-4 text-emerald-600 dark:text-emerald-400"
-              strokeWidth={2}
-            />
-            Линк
-          </Button>
-        )}
+      <div className="flex w-full shrink-0 items-center justify-end gap-1.5 sm:w-auto sm:gap-2">
         <Button
           variant="outline"
-          className="h-10 flex-1 rounded-lg border-border/60 px-4 text-[9px] font-medium tracking-widest uppercase transition-all hover:bg-zinc-950 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-950 sm:h-11 sm:rounded-xl sm:px-6 sm:text-[10px] lg:flex-none"
+          size="sm"
+          className="h-8 rounded-lg border-border/70 px-3 text-xs font-medium hover:bg-zinc-950 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-950 sm:h-9"
           onClick={onPrint}
         >
-          <Printer className="mr-2 size-3.5 sm:size-4" strokeWidth={1.5} />
+          <Printer className="mr-1.5 size-3.5" strokeWidth={1.6} />
           Печат
         </Button>
+
         {onToggle && (
           <Button
             variant="outline"
+            size="sm"
             className={cn(
-              "h-10 flex-1 rounded-lg border-border/60 px-4 text-[9px] font-medium tracking-widest uppercase transition-all sm:h-11 sm:rounded-xl sm:px-6 sm:text-[10px] lg:flex-none",
+              "h-8 rounded-lg border-border/70 px-3 text-xs font-medium sm:h-9",
               !isCompleted && pendingClass
             )}
             onClick={onToggle}
           >
             {isCompleted ? cancelLabel : submitLabel}
           </Button>
+        )}
+
+        {hasMenuActions && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="outline"
+                size="icon"
+                className="shrink-0 rounded-lg border-border/70 size-8 sm:size-9"
+                aria-label={`Още действия за ${title}`}
+                title="Още действия"
+              >
+                <MoreHorizontal className="size-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+              {onViewSignature && (
+                <DropdownMenuItem onClick={onViewSignature}>
+                  <Eye className="mr-2 size-4 text-emerald-600 dark:text-emerald-400" />
+                  Виж електронен подпис
+                </DropdownMenuItem>
+              )}
+              {onViewFile && (
+                <DropdownMenuItem onClick={onViewFile}>
+                  <Eye className="mr-2 size-4 text-sky-600 dark:text-sky-400" />
+                  Виж прикачен файл
+                </DropdownMenuItem>
+              )}
+              {onUploadFile && (
+                <DropdownMenuItem onClick={onUploadFile}>
+                  <Upload className="mr-2 size-4 text-muted-foreground" />
+                  Качи скан / файл
+                </DropdownMenuItem>
+              )}
+              {onGenerateLink && (
+                <DropdownMenuItem onClick={onGenerateLink}>
+                  <LinkIcon className="mr-2 size-4 text-emerald-600 dark:text-emerald-400" />
+                  Линк за онлайн подпис
+                </DropdownMenuItem>
+              )}
+              {hasMemberActions && hasTemplateActions && (
+                <DropdownMenuSeparator />
+              )}
+              {onPreviewTemplate && (
+                <DropdownMenuItem onClick={onPreviewTemplate}>
+                  <FileText className="mr-2 size-4 text-muted-foreground" />
+                  Преглед на шаблона
+                </DropdownMenuItem>
+              )}
+              {templateHref && (
+                <DropdownMenuItem asChild>
+                  <Link href={templateHref}>
+                    <ExternalLink className="mr-2 size-4 text-muted-foreground" />
+                    Редактирай шаблона
+                  </Link>
+                </DropdownMenuItem>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
         )}
       </div>
     </div>
@@ -518,6 +551,8 @@ export const MemberDocumentsTab = ({
   const [previewRequest, setPreviewRequest] = useState<DocumentRequest | null>(
     null
   );
+  const [previewTemplate, setPreviewTemplate] =
+    useState<DocumentTemplate | null>(null);
   const [internalLinkDialogOpen, setInternalLinkDialogOpen] = useState(false);
   const isLinkDialogOpen = Boolean(urlDocType) || internalLinkDialogOpen;
 
@@ -1211,17 +1246,17 @@ export const MemberDocumentsTab = ({
       <DocumentRow
         icon={FileText}
         isCompleted={!!member.hasMembershipApplication}
-        title={
-          membershipTpl
-            ? `${membershipTpl.title} (v${membershipTpl.version})`
-            : "Молба за членство"
-        }
+        title={membershipTpl ? membershipTpl.title : "Молба за членство"}
+        version={membershipTpl?.version}
         statusText={membershipStatus}
         submitLabel="Отбележи предадена"
         onViewSignature={
           membershipReq ? () => handleOpenPreview(membershipReq) : undefined
         }
         onGenerateLink={() => handleOpenLinkDialog("membershipApplication")}
+        onPreviewTemplate={
+          membershipTpl ? () => setPreviewTemplate(membershipTpl) : undefined
+        }
         templateHref={
           membershipTpl
             ? `/documents/templates?template=${membershipTpl.id}`
@@ -1242,11 +1277,8 @@ export const MemberDocumentsTab = ({
       <DocumentRow
         icon={ScrollText}
         isCompleted={!!member.hasInternalRules}
-        title={
-          internalRulesTpl
-            ? `${internalRulesTpl.title} (v${internalRulesTpl.version})`
-            : "Вътрешен правилник"
-        }
+        title={internalRulesTpl ? internalRulesTpl.title : "Вътрешен правилник"}
+        version={internalRulesTpl?.version}
         statusText={internalRulesStatus}
         submitLabel="Отбележи приет"
         onViewSignature={
@@ -1255,6 +1287,11 @@ export const MemberDocumentsTab = ({
             : undefined
         }
         onGenerateLink={() => handleOpenLinkDialog("internalRules")}
+        onPreviewTemplate={
+          internalRulesTpl
+            ? () => setPreviewTemplate(internalRulesTpl)
+            : undefined
+        }
         templateHref={
           internalRulesTpl
             ? `/documents/templates?template=${internalRulesTpl.id}`
@@ -1276,15 +1313,19 @@ export const MemberDocumentsTab = ({
         isCompleted={!!member.hasSignedDeclaration}
         title={
           declarationTpl
-            ? `${declarationTpl.title} (v${declarationTpl.version})`
+            ? declarationTpl.title
             : "Декларация за информирано съгласие"
         }
+        version={declarationTpl?.version}
         statusText={declarationStatus}
         submitLabel="Отбележи предадена"
         onViewSignature={
           declarationReq ? () => handleOpenPreview(declarationReq) : undefined
         }
         onGenerateLink={() => handleOpenLinkDialog("signedDeclaration")}
+        onPreviewTemplate={
+          declarationTpl ? () => setPreviewTemplate(declarationTpl) : undefined
+        }
         templateHref={
           declarationTpl
             ? `/documents/templates?template=${declarationTpl.id}`
@@ -1305,17 +1346,17 @@ export const MemberDocumentsTab = ({
       <DocumentRow
         icon={ShieldCheck}
         isCompleted={!!member.hasTravelDeclaration}
-        title={
-          travelTpl
-            ? `${travelTpl.title} (v${travelTpl.version})`
-            : "Съгласие за участие и пътуване"
-        }
+        title={travelTpl ? travelTpl.title : "Съгласие за участие и пътуване"}
+        version={travelTpl?.version}
         statusText={travelStatus}
         submitLabel="Отбележи предадено"
         onViewSignature={
           travelReq ? () => handleOpenPreview(travelReq) : undefined
         }
         onGenerateLink={() => handleOpenLinkDialog("travelDeclaration")}
+        onPreviewTemplate={
+          travelTpl ? () => setPreviewTemplate(travelTpl) : undefined
+        }
         templateHref={
           travelTpl
             ? `/documents/templates?template=${travelTpl.id}`
@@ -1336,17 +1377,17 @@ export const MemberDocumentsTab = ({
       <DocumentRow
         icon={ClipboardCheck}
         isCompleted={!!member.hasSafetyInstruction}
-        title={
-          safetyTpl
-            ? `${safetyTpl.title} (v${safetyTpl.version})`
-            : "Инструктаж за безопасност"
-        }
+        title={safetyTpl ? safetyTpl.title : "Инструктаж за безопасност"}
+        version={safetyTpl?.version}
         statusText={safetyStatus}
         submitLabel="Отбележи предаден"
         onViewSignature={
           safetyReq ? () => handleOpenPreview(safetyReq) : undefined
         }
         onGenerateLink={() => handleOpenLinkDialog("safetyInstruction")}
+        onPreviewTemplate={
+          safetyTpl ? () => setPreviewTemplate(safetyTpl) : undefined
+        }
         templateHref={
           safetyTpl
             ? `/documents/templates?template=${safetyTpl.id}`
@@ -1369,9 +1410,10 @@ export const MemberDocumentsTab = ({
         isCompleted={!!member.hasAmateurContract}
         title={
           amateurContractTpl
-            ? `${amateurContractTpl.title} (v${amateurContractTpl.version})`
+            ? amateurContractTpl.title
             : "Договор за аматьорски статут"
         }
+        version={amateurContractTpl?.version}
         statusText={amateurContractStatus}
         submitLabel="Отбележи подписан"
         onViewSignature={
@@ -1380,6 +1422,11 @@ export const MemberDocumentsTab = ({
             : undefined
         }
         onGenerateLink={() => handleOpenLinkDialog("amateurContract")}
+        onPreviewTemplate={
+          amateurContractTpl
+            ? () => setPreviewTemplate(amateurContractTpl)
+            : undefined
+        }
         templateHref={
           amateurContractTpl
             ? `/documents/templates?template=${amateurContractTpl.id}`
@@ -1422,9 +1469,10 @@ export const MemberDocumentsTab = ({
         isCompleted={!!member.hasLicenseApplication}
         title={
           licenseApplicationTpl
-            ? `${licenseApplicationTpl.title} (v${licenseApplicationTpl.version})`
+            ? licenseApplicationTpl.title
             : "Молба за картотекиране в БФБ"
         }
+        version={licenseApplicationTpl?.version}
         statusText={licenseApplicationStatus}
         submitLabel="Отбележи подадена"
         onViewSignature={
@@ -1433,6 +1481,11 @@ export const MemberDocumentsTab = ({
             : undefined
         }
         onGenerateLink={() => handleOpenLinkDialog("licenseApplication")}
+        onPreviewTemplate={
+          licenseApplicationTpl
+            ? () => setPreviewTemplate(licenseApplicationTpl)
+            : undefined
+        }
         templateHref={
           licenseApplicationTpl
             ? `/documents/templates?template=${licenseApplicationTpl.id}`
@@ -1454,12 +1507,14 @@ export const MemberDocumentsTab = ({
         icon={Contact}
         isCompleted={!!member.isLicensed}
         title={
-          athleteCardTpl
-            ? `${athleteCardTpl.title} (v${athleteCardTpl.version})`
-            : "Картон на състезателя (БФБ)"
+          athleteCardTpl ? athleteCardTpl.title : "Картон на състезателя (БФБ)"
         }
+        version={athleteCardTpl?.version}
         statusText={licenseStatus}
         submitLabel="Активирай"
+        onPreviewTemplate={
+          athleteCardTpl ? () => setPreviewTemplate(athleteCardTpl) : undefined
+        }
         templateHref={
           athleteCardTpl
             ? `/documents/templates?template=${athleteCardTpl.id}`
@@ -1480,9 +1535,10 @@ export const MemberDocumentsTab = ({
         isCompleted={!!member.hasMedicalCertificate}
         title={
           medicalCertificateTpl
-            ? `${medicalCertificateTpl.title} (v${medicalCertificateTpl.version})`
+            ? medicalCertificateTpl.title
             : "Медицинско свидетелство"
         }
+        version={medicalCertificateTpl?.version}
         statusText={medicalStatus}
         submitLabel="Отбележи предадено"
         pendingVariant="danger"
@@ -1492,6 +1548,11 @@ export const MemberDocumentsTab = ({
             : undefined
         }
         onUploadFile={handleOpenMedicalModal}
+        onPreviewTemplate={
+          medicalCertificateTpl
+            ? () => setPreviewTemplate(medicalCertificateTpl)
+            : undefined
+        }
         templateHref={
           medicalCertificateTpl
             ? `/documents/templates?template=${medicalCertificateTpl.id}`
@@ -1527,17 +1588,17 @@ export const MemberDocumentsTab = ({
       <DocumentRow
         icon={UserMinus}
         isCompleted={!!member.hasTerminationRequest}
-        title={
-          terminationTpl
-            ? `${terminationTpl.title} (v${terminationTpl.version})`
-            : "Молба за прекратяване"
-        }
+        title={terminationTpl ? terminationTpl.title : "Молба за прекратяване"}
+        version={terminationTpl?.version}
         statusText={terminationStatus}
         submitLabel="Отбележи предадена"
         onViewSignature={
           terminationReq ? () => handleOpenPreview(terminationReq) : undefined
         }
         onGenerateLink={() => handleOpenLinkDialog("terminationRequest")}
+        onPreviewTemplate={
+          terminationTpl ? () => setPreviewTemplate(terminationTpl) : undefined
+        }
         templateHref={
           terminationTpl
             ? `/documents/templates?template=${terminationTpl.id}`
@@ -1560,13 +1621,15 @@ export const MemberDocumentsTab = ({
           key={id}
           icon={GraduationCap}
           isCompleted={false}
-          title={`${tpl!.title} (v${tpl!.version})`}
+          title={tpl!.title}
+          version={tpl!.version}
           statusText={
             member.educationInstitution
               ? `${purpose} Училище: ${member.educationInstitution}`
               : purpose
           }
           submitLabel="Печат"
+          onPreviewTemplate={() => setPreviewTemplate(tpl!)}
           templateHref={`/documents/templates?template=${tpl!.id}`}
           onPrint={() => window.open(`/members/${member.id}/${path}`, "_blank")}
         />
@@ -1578,9 +1641,11 @@ export const MemberDocumentsTab = ({
           key={tpl.id}
           icon={FileText}
           isCompleted={false}
-          title={`${tpl.title} (v${tpl.version})`}
+          title={tpl.title}
+          version={tpl.version}
           statusText={tpl.description || "Официален клубен образец"}
           submitLabel="Печат"
+          onPreviewTemplate={() => setPreviewTemplate(tpl)}
           templateHref={`/documents/templates?template=${tpl.id}`}
           onPrint={() =>
             handlePrintDocumentTemplate(tpl, null, `/members/${member.id}`)
@@ -1665,6 +1730,83 @@ export const MemberDocumentsTab = ({
         onOpenChange={handlePreviewChange}
         onUpdated={fetchRequests}
       />
+
+      {/* Quick Template Preview Modal (stays inside member dossier) */}
+      <Dialog
+        open={!!previewTemplate}
+        onOpenChange={(open) => {
+          if (!open) setPreviewTemplate(null);
+        }}
+      >
+        <DialogContent className="max-w-4xl rounded-3xl p-5 sm:p-6 bg-background border border-border shadow-xl">
+          <DialogHeader className="space-y-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 pr-6">
+              <div>
+                <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
+                  {previewTemplate?.title}
+                </DialogTitle>
+                <DialogDescription className="text-xs text-muted-foreground mt-0.5">
+                  Бърз преглед на шаблона с данните на {member.name} (Версия v
+                  {previewTemplate?.version})
+                </DialogDescription>
+              </div>
+              {previewTemplate && (
+                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+                  v{previewTemplate.version}
+                </span>
+              )}
+            </div>
+          </DialogHeader>
+
+          <div className="mt-3 max-h-[65vh] overflow-y-auto rounded-2xl border border-border bg-muted/40 p-3 sm:p-4">
+            {previewTemplate && (
+              <OfficialDocumentRenderer
+                slug={previewTemplate.slug}
+                title={previewTemplate.title}
+                headerType={previewTemplate.headerType}
+                addressee={previewTemplate.addressee}
+                salutation={previewTemplate.salutation}
+                applicantLayout={previewTemplate.applicantLayout}
+                bodyText={previewTemplate.content}
+                closingLocation={previewTemplate.closingLocation}
+                pageCount={previewTemplate.pageCount}
+                memberName={member.name}
+                memberBirthDate={member.dateOfBirth || null}
+                memberSchool={member.educationInstitution || null}
+                parentName={member.parentName || null}
+                parentPhone={member.phone || null}
+                parentEmail={member.email || null}
+                isPrintMode={false}
+              />
+            )}
+          </div>
+
+          <DialogFooter className="mt-3 flex flex-wrap items-center justify-end gap-2">
+            {previewTemplate && (
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="h-9 rounded-xl text-xs"
+              >
+                <Link
+                  href={`/documents/templates?template=${previewTemplate.id}`}
+                >
+                  <ExternalLink className="mr-1.5 size-3.5" />
+                  Редактирай в шаблони
+                </Link>
+              </Button>
+            )}
+            <Button
+              size="sm"
+              onClick={() => setPreviewTemplate(null)}
+              className="h-9 rounded-xl bg-zinc-950 px-5 text-xs text-white dark:bg-zinc-100 dark:text-zinc-950"
+            >
+              Затвори
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* Admin Medical Certificate Upload Modal */}
       <Dialog open={isMedicalModalOpen} onOpenChange={handleMedicalModalChange}>
