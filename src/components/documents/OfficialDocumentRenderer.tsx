@@ -314,7 +314,7 @@ export function OfficialDocumentRenderer({
 
         <div className="my-6 space-y-4 text-justify text-sm leading-relaxed">
           <p className="indent-6">
-            Молим да бъде освободен/а/ от учебни занятия учени/кът/чката{" "}
+            Моля да бъде освободен/а/ от учебни занятия учени/кът/чката{" "}
             <span className="font-bold underline">
               {memberName ||
                 "__________________________________________________"}
