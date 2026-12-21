@@ -1005,3 +1005,244 @@ export async function applyExtractedFileRowsAction(params: {
     };
   }
 }
+
+export async function linkTeamStandingToAttendeesAction(params: {
+  year: number;
+  siteId: string;
+  rowId: string;
+  teamGender?: "male" | "female";
+}): Promise<{
+  success: boolean;
+  linkedCount?: number;
+  linkedNames?: string[];
+  needsGenderChoice?: boolean;
+  maleCount?: number;
+  femaleCount?: number;
+  error?: string;
+}> {
+  try {
+    const cleanSiteId = params.siteId || "bkgalabovo";
+    await ensureAdminWithSite(undefined, cleanSiteId);
+    const adminDb = getAdminDb();
+    const docKey = `${cleanSiteId}_${params.year}`;
+    const ref = adminDb.collection("standings_report_docs").doc(docKey);
+    const snap = await ref.get();
+    if (!snap.exists) {
+      return { success: false, error: "Няма данни за тази година." };
+    }
+
+    const data = snap.data() as {
+      manualRows?: StandingsRow[];
+      extractedByFileId?: Record<string, StandingsRow[]>;
+    };
+
+    const allManual = Array.isArray(data.manualRows) ? data.manualRows : [];
+    const extractedMap: Record<string, StandingsRow[]> = {
+      ...(data.extractedByFileId || {}),
+    };
+
+    let targetRow: StandingsRow | undefined;
+    let targetSource: "manual" | string = "manual";
+    targetRow = allManual.find((r) => r.id === params.rowId);
+    if (!targetRow) {
+      for (const [fid, list] of Object.entries(extractedMap)) {
+        const found = (list || []).find((r) => r.id === params.rowId);
+        if (found) {
+          targetRow = found;
+          targetSource = fid;
+          break;
+        }
+      }
+    }
+    if (!targetRow) {
+      return { success: false, error: "Редът не беше намерен." };
+    }
+
+    const { filterAttendeesByTeamGender, inferTeamGender } =
+      await import("@/lib/standings-analytics");
+    const chosenGender = params.teamGender || inferTeamGender(targetRow);
+
+    const [eventsSnap, tripsSnap, membersSnap] = await Promise.all([
+      adminDb
+        .collection("events")
+        .where("siteId", "==", cleanSiteId)
+        .limit(1000)
+        .get(),
+      adminDb
+        .collection("business_trips")
+        .where("siteId", "==", cleanSiteId)
+        .limit(1000)
+        .get(),
+      adminDb.collection("members").limit(1500).get(),
+    ]);
+
+    const membersById = new Map<
+      string,
+      { fullName: string; gender?: string }
+    >();
+    for (const d of membersSnap.docs) {
+      const m = d.data() as Member;
+      const fullName = [m.firstName, m.lastName]
+        .filter(Boolean)
+        .join(" ")
+        .trim();
+      membersById.set(d.id, {
+        fullName: fullName || d.id,
+        gender: m.gender ?? undefined,
+      });
+    }
+
+    const titleNorm = normalizeTripTitleForMatch(targetRow.tournamentTitle);
+    const matchingEventIds = new Set<string>();
+    if (targetRow.eventId) matchingEventIds.add(targetRow.eventId);
+
+    const attendeeMap = new Map<
+      string,
+      { memberId: string; name: string; gender?: string }
+    >();
+
+    // Collect from linked trips
+    for (const d of tripsSnap.docs) {
+      const trip = d.data() as BusinessTrip & {
+        eventId?: string;
+        participants?: Array<{ memberId?: string; id?: string; name?: string }>;
+      };
+      const isMatch =
+        (targetRow.tripId && d.id === targetRow.tripId) ||
+        (titleNorm && normalizeTripTitleForMatch(trip.title) === titleNorm);
+      if (!isMatch) continue;
+      if (trip.eventId) matchingEventIds.add(trip.eventId);
+      for (const p of trip.participants || []) {
+        const mid = p.memberId || p.id;
+        if (!mid || mid === "coach") continue;
+        const mem = membersById.get(mid);
+        if (!mem) continue;
+        attendeeMap.set(mid, {
+          memberId: mid,
+          name: mem.fullName,
+          gender: mem.gender,
+        });
+      }
+    }
+
+    // Collect from matching schedule events (attended === true)
+    for (const d of eventsSnap.docs) {
+      const ev = d.data() as ScheduleEvent;
+      const isMatch =
+        matchingEventIds.has(d.id) ||
+        (titleNorm && normalizeTripTitleForMatch(ev.title) === titleNorm);
+      if (!isMatch) continue;
+      for (const a of ev.attendees || []) {
+        if (!a?.attended || !a.memberId) continue;
+        const mem = membersById.get(a.memberId);
+        if (!mem) continue;
+        attendeeMap.set(a.memberId, {
+          memberId: a.memberId,
+          name: mem.fullName,
+          gender: mem.gender,
+        });
+      }
+    }
+
+    const attendees = Array.from(attendeeMap.values());
+    const maleAttendees = filterAttendeesByTeamGender(attendees, "male");
+    const femaleAttendees = filterAttendeesByTeamGender(attendees, "female");
+
+    if (chosenGender === "unknown") {
+      return {
+        success: false,
+        needsGenderChoice: true,
+        maleCount: maleAttendees.length,
+        femaleCount: femaleAttendees.length,
+        error:
+          "Турнирът е за двата пола — моля изберете дали класирането е за момчета/юноши или момичета/девойки.",
+      };
+    }
+
+    const filtered = chosenGender === "male" ? maleAttendees : femaleAttendees;
+    if (filtered.length === 0) {
+      const label =
+        chosenGender === "male"
+          ? "момчета/юноши/мъже"
+          : "момичета/девойки/жени";
+      return {
+        success: false,
+        error: `Не са намерени отбелязани присъстващи (${label}) за това състезание в Графика или Командировката.`,
+      };
+    }
+
+    const genderLabel =
+      chosenGender === "male"
+        ? "Отборно (момчета/юноши/мъже)"
+        : "Отборно (момичета/девойки/жени)";
+
+    const expandedRows: StandingsRow[] = filtered.map((a) => ({
+      ...targetRow!,
+      id: `${targetRow!.id}_team_${chosenGender}_${a.memberId}`,
+      memberId: a.memberId,
+      athleteName: a.name,
+      disciplineLabel: genderLabel,
+    }));
+
+    const replaceInList = (list: StandingsRow[]): StandingsRow[] => {
+      const out: StandingsRow[] = [];
+      for (const r of list) {
+        if (r.id === params.rowId) {
+          out.push(...expandedRows);
+        } else {
+          out.push(r);
+        }
+      }
+      return out;
+    };
+
+    const nextManual =
+      targetSource === "manual" ? replaceInList(allManual) : allManual;
+    if (targetSource !== "manual") {
+      extractedMap[targetSource] = replaceInList(
+        extractedMap[targetSource] || []
+      );
+    }
+
+    const payload = {
+      siteId: cleanSiteId,
+      year: params.year,
+      manualRows: nextManual,
+      extractedByFileId: extractedMap,
+      updatedAt: new Date().toISOString(),
+    };
+
+    try {
+      await ref.set(payload, { merge: true });
+    } catch {
+      // fallback to backup
+    }
+    try {
+      const { getBackupDb } = await import("@/lib/firebase-admin-backup");
+      const bdb = getBackupDb();
+      if (bdb) {
+        await bdb
+          .collection("standings_report_docs")
+          .doc(docKey)
+          .set(payload, { merge: true });
+      }
+    } catch {
+      // ignore backup warning
+    }
+
+    serverCache.invalidate(`standings_report:${cleanSiteId}:${params.year}`);
+    return {
+      success: true,
+      linkedCount: expandedRows.length,
+      linkedNames: expandedRows.map((r) => r.athleteName),
+    };
+  } catch (error) {
+    return {
+      success: false,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Грешка при свързване на отборното класиране",
+    };
+  }
+}

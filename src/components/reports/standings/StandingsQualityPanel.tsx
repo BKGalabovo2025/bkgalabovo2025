@@ -30,6 +30,7 @@ import {
 import {
   confirmStandingMemberMatchAction,
   deleteDuplicateStandingRowsAction,
+  linkTeamStandingToAttendeesAction,
 } from "@/lib/actions/standings-report";
 import {
   buildVerificationQueue,
@@ -37,6 +38,8 @@ import {
   computeMedalTable,
   crossCheckTripAttendees,
   detectDuplicateStandings,
+  inferTeamGender,
+  isTeamStandingRow,
 } from "@/lib/standings-analytics";
 import { cn } from "@/lib/utils";
 import type { StandingsRow } from "@/types/standings-report.types";
@@ -151,6 +154,35 @@ export function StandingsQualityPanel({
     }
   };
 
+  const handleLinkTeam = async (
+    row: StandingsRow,
+    teamGender: "male" | "female"
+  ) => {
+    setBusyId(row.id);
+    try {
+      const res = await linkTeamStandingToAttendeesAction({
+        year,
+        siteId,
+        rowId: row.id,
+        teamGender,
+      });
+      if (res.success) {
+        const gLabel =
+          teamGender === "male"
+            ? "момчета/юноши/мъже"
+            : "момичета/девойки/жени";
+        toast.success(
+          `Свързани ${res.linkedCount} участници (${gLabel}): ${(res.linkedNames || []).join(", ")}`
+        );
+        onRefresh();
+      } else {
+        toast.error(res.error || "Грешка при свързване на отбора.");
+      }
+    } finally {
+      setBusyId(null);
+    }
+  };
+
   const handleRemoveDuplicates = async (groupKey: string, ids: string[]) => {
     setBusyId(groupKey);
     try {
@@ -257,6 +289,10 @@ export function StandingsQualityPanel({
                 (m) => m.id === selectedId
               );
               const isBusy = busyId === item.row.id;
+              const isTeam = isTeamStandingRow(item.row);
+              const inferredGender = isTeam
+                ? inferTeamGender(item.row)
+                : "unknown";
               return (
                 <div
                   key={item.row.id}
@@ -267,6 +303,14 @@ export function StandingsQualityPanel({
                       <span className="font-semibold text-foreground">
                         {item.row.athleteName}
                       </span>
+                      {isTeam && (
+                        <Badge
+                          variant="outline"
+                          className="border-indigo-300 bg-indigo-50 text-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-300 text-[10px]"
+                        >
+                          Отборно
+                        </Badge>
+                      )}
                       <Badge
                         variant="outline"
                         className={cn(
@@ -287,49 +331,86 @@ export function StandingsQualityPanel({
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Select
-                      value={selectedId}
-                      onValueChange={(v) =>
-                        setManualSelection((prev) => ({
-                          ...prev,
-                          [item.row.id]: v,
-                        }))
-                      }
-                    >
-                      <SelectTrigger className="h-8 w-52 text-xs">
-                        <SelectValue placeholder="Избери клубен състезател" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {clubMembers.map((m) => (
-                          <SelectItem key={m.id} value={m.id}>
-                            {m.fullName}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <Button
-                      type="button"
-                      size="sm"
-                      disabled={!selectedMember || isBusy}
-                      className="h-8 gap-1 text-xs"
-                      onClick={() => {
-                        if (!selectedMember) return;
-                        handleConfirmMatch(
-                          item.row,
-                          selectedMember.id,
-                          selectedMember.fullName
-                        );
-                      }}
-                    >
-                      {isBusy ? (
-                        <Loader2 className="size-3.5 animate-spin" />
-                      ) : (
-                        <CheckCircle2 className="size-3.5" />
+                  {isTeam ? (
+                    <div className="flex flex-wrap items-center gap-2">
+                      {(inferredGender === "male" ||
+                        inferredGender === "unknown") && (
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          disabled={isBusy}
+                          className="h-8 gap-1 text-xs border-blue-300 text-blue-700 hover:bg-blue-50 dark:border-blue-800 dark:text-blue-300"
+                          onClick={() => handleLinkTeam(item.row, "male")}
+                        >
+                          {isBusy && (
+                            <Loader2 className="size-3.5 animate-spin" />
+                          )}
+                          Свържи момчета / юноши
+                        </Button>
                       )}
-                      Потвърди
-                    </Button>
-                  </div>
+                      {(inferredGender === "female" ||
+                        inferredGender === "unknown") && (
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          disabled={isBusy}
+                          className="h-8 gap-1 text-xs border-pink-300 text-pink-700 hover:bg-pink-50 dark:border-pink-800 dark:text-pink-300"
+                          onClick={() => handleLinkTeam(item.row, "female")}
+                        >
+                          {isBusy && (
+                            <Loader2 className="size-3.5 animate-spin" />
+                          )}
+                          Свържи момичета / девойки
+                        </Button>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Select
+                        value={selectedId}
+                        onValueChange={(v) =>
+                          setManualSelection((prev) => ({
+                            ...prev,
+                            [item.row.id]: v,
+                          }))
+                        }
+                      >
+                        <SelectTrigger className="h-8 w-52 text-xs">
+                          <SelectValue placeholder="Избери клубен състезател" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {clubMembers.map((m) => (
+                            <SelectItem key={m.id} value={m.id}>
+                              {m.fullName}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <Button
+                        type="button"
+                        size="sm"
+                        disabled={!selectedMember || isBusy}
+                        className="h-8 gap-1 text-xs"
+                        onClick={() => {
+                          if (!selectedMember) return;
+                          handleConfirmMatch(
+                            item.row,
+                            selectedMember.id,
+                            selectedMember.fullName
+                          );
+                        }}
+                      >
+                        {isBusy ? (
+                          <Loader2 className="size-3.5 animate-spin" />
+                        ) : (
+                          <CheckCircle2 className="size-3.5" />
+                        )}
+                        Потвърди
+                      </Button>
+                    </div>
+                  )}
                 </div>
               );
             })

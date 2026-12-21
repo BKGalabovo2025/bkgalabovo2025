@@ -569,3 +569,97 @@ export function computeStandingsDiff(
 
   return { added, changed, removed, unchangedCount };
 }
+
+export type TeamGender = "male" | "female" | "unknown";
+
+const MALE_TEAM_RE =
+  /\b(момчета|юноши|младежи|мъже|мъжки|boys|men|ms|md|б\.?\s*отб)/i;
+const FEMALE_TEAM_RE =
+  /\b(момичета|девойки|жени|женски|girls|women|ws|wd|д\.?\s*отб)/i;
+
+/**
+ * Returns true if the standing row represents a club team result (e.g. "БК Гълъбово")
+ * rather than an individual athlete.
+ */
+export function isTeamStandingRow(
+  row: Pick<StandingsRow, "athleteName" | "memberId">
+): boolean {
+  if (row.memberId) return false;
+  const lower = String(row.athleteName || "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+  return (
+    lower.includes("гълъбово") ||
+    lower.includes("galabovo") ||
+    lower === "отбор" ||
+    lower.startsWith("бк ")
+  );
+}
+
+/**
+ * Detects whether a team standing row belongs to the boys/men or girls/women team.
+ * Returns "unknown" when the label/title mentions both genders (e.g. "юноши и девойки").
+ */
+export function inferTeamGender(
+  row: Pick<
+    StandingsRow,
+    "discipline" | "disciplineLabel" | "tournamentTitle" | "athleteName"
+  >
+): TeamGender {
+  const checkText = (text: string): TeamGender => {
+    const t = String(text || "").toLowerCase();
+    const hasMale = MALE_TEAM_RE.test(t);
+    const hasFemale = FEMALE_TEAM_RE.test(t);
+    if (hasMale && !hasFemale) return "male";
+    if (hasFemale && !hasMale) return "female";
+    return "unknown";
+  };
+
+  // 1. Most specific: athleteName / disciplineLabel
+  const byLabel = checkText(
+    `${row.athleteName || ""} ${row.disciplineLabel || ""}`
+  );
+  if (byLabel !== "unknown") return byLabel;
+
+  // 2. Discipline enum
+  if (row.discipline === "doubles_men") return "male";
+  if (row.discipline === "doubles_women") return "female";
+
+  // 3. Fallback: tournamentTitle (only if unambiguous)
+  return checkText(row.tournamentTitle || "");
+}
+
+export function normalizeMemberGender(raw?: string | null): TeamGender {
+  const g = String(raw || "")
+    .trim()
+    .toLowerCase();
+  if (
+    g === "male" ||
+    g === "m" ||
+    g === "м" ||
+    g.startsWith("мъж") ||
+    g.startsWith("момч")
+  ) {
+    return "male";
+  }
+  if (
+    g === "female" ||
+    g === "f" ||
+    g === "ж" ||
+    g.startsWith("жен") ||
+    g.startsWith("момич") ||
+    g.startsWith("девой")
+  ) {
+    return "female";
+  }
+  return "unknown";
+}
+
+export function filterAttendeesByTeamGender<
+  T extends { memberId: string; name: string; gender?: string | null },
+>(attendees: T[], targetGender: "male" | "female"): T[] {
+  return attendees.filter(
+    (a) => normalizeMemberGender(a.gender) === targetGender
+  );
+}

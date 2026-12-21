@@ -10,6 +10,9 @@ import {
   crossCheckTripAttendees,
   detectDuplicateStandings,
   expandDoublesPartnerRows,
+  filterAttendeesByTeamGender,
+  inferTeamGender,
+  isTeamStandingRow,
 } from "@/lib/standings-analytics";
 import type {
   StandingsRow,
@@ -299,5 +302,56 @@ describe("computeStandingsDiff", () => {
       "Константин Канев",
     ]);
     expect(diff.unchangedCount).toBe(1);
+  });
+});
+
+describe("team standings helpers", () => {
+  it("detects team rows and distinguishes male, female, and mixed titles", () => {
+    expect(isTeamStandingRow({ athleteName: "БК Гълъбово" })).toBe(true);
+    expect(
+      isTeamStandingRow({ athleteName: "Александър Канев", memberId: "m1" })
+    ).toBe(false);
+
+    expect(
+      inferTeamGender({
+        athleteName: "БК Гълъбово",
+        discipline: "doubles_women",
+        disciplineLabel: "Отборно момичета под 15 г.",
+        tournamentTitle: "ДОП юноши и девойки под 15 години",
+      })
+    ).toBe("female");
+
+    expect(
+      inferTeamGender({
+        athleteName: "БК Гълъбово",
+        discipline: "doubles_men",
+        disciplineLabel: "Отборно момчета под 15 г.",
+        tournamentTitle: "ДОП юноши и девойки под 15 години",
+      })
+    ).toBe("male");
+
+    expect(
+      inferTeamGender({
+        athleteName: "БК Гълъбово",
+        discipline: "singles",
+        tournamentTitle:
+          "Държавно отборно първенство по бадминтон за юноши и девойки под 15 години",
+      })
+    ).toBe("unknown");
+  });
+
+  it("filters event/trip attendees strictly by gender", () => {
+    const attendees = [
+      { memberId: "m1", name: "Александър Канев", gender: "male" },
+      { memberId: "m2", name: "Константин Канев", gender: "мъж" },
+      { memberId: "f1", name: "Йоана Петрова", gender: "female" },
+      { memberId: "f2", name: "Ния Колева", gender: "жена" },
+    ];
+    expect(
+      filterAttendeesByTeamGender(attendees, "male").map((a) => a.memberId)
+    ).toEqual(["m1", "m2"]);
+    expect(
+      filterAttendeesByTeamGender(attendees, "female").map((a) => a.memberId)
+    ).toEqual(["f1", "f2"]);
   });
 });
