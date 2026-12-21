@@ -10,6 +10,7 @@ import {
   Info,
   Landmark,
   Loader2,
+  Pencil,
   Plus,
   Printer,
   Receipt,
@@ -30,6 +31,7 @@ import React, {
 import { toast } from "sonner";
 import { v4 as uuidv4 } from "uuid";
 
+import { BusinessTripManagerDialog } from "@/components/business-trips/BusinessTripManagerDialog";
 import { DocumentViewerDialog } from "@/components/schedule/DocumentViewerDialog";
 import { detectStandingDocType } from "@/components/schedule/EventStandingsDialog";
 import { Badge } from "@/components/ui/badge";
@@ -74,6 +76,7 @@ import {
   type SubsidyCombinationSuggestion,
 } from "@/lib/subsidy-solver";
 import { cn } from "@/lib/utils";
+import type { ScheduleEvent } from "@/types";
 import {
   INVOICE_CATEGORY_LABELS,
   type WarehouseInvoice,
@@ -126,6 +129,7 @@ export default function SubsidiesReport({
     createEmptyReport(initialYear, siteId)
   );
   const [trips, setTrips] = useState<SubsidyTripOption[]>([]);
+  const [openedTrip, setOpenedTrip] = useState<SubsidyTripOption | null>(null);
   const [suggestions, setSuggestions] = useState<
     SubsidyCombinationSuggestion[]
   >([]);
@@ -1487,18 +1491,23 @@ export default function SubsidiesReport({
               const isSelected = activeReport.selectedTripIds.includes(trip.id);
               const usedInOther = usedInOtherReportsMap.get(trip.id);
               return (
-                <label
+                <div
                   key={trip.id}
                   className={cn(
                     "flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3.5 py-2.5 text-xs transition-colors",
                     usedInOther
-                      ? "cursor-not-allowed opacity-60 bg-muted/40"
+                      ? "opacity-75 bg-muted/40"
                       : isSelected
-                        ? "cursor-pointer bg-indigo-50/70 dark:bg-indigo-950/30"
-                        : "cursor-pointer hover:bg-muted/60 dark:hover:bg-zinc-800/40"
+                        ? "bg-indigo-50/70 dark:bg-indigo-950/30"
+                        : "hover:bg-muted/60 dark:hover:bg-zinc-800/40"
                   )}
                 >
-                  <div className="flex items-start gap-3 min-w-0">
+                  <label
+                    className={cn(
+                      "flex flex-1 items-start gap-3 min-w-0",
+                      usedInOther ? "cursor-not-allowed" : "cursor-pointer"
+                    )}
+                  >
                     <input
                       type="checkbox"
                       checked={isSelected}
@@ -1529,14 +1538,25 @@ export default function SubsidiesReport({
                         {(trip.entryTotal + trip.otherTotal).toFixed(2)} €
                       </p>
                     </div>
-                  </div>
+                  </label>
 
-                  <div className="shrink-0 pl-7 sm:pl-0 text-right">
-                    <span className="text-sm font-bold text-foreground">
+                  <div className="flex shrink-0 items-center justify-end gap-2 pl-7 sm:pl-0">
+                    <span className="text-sm font-bold text-foreground tabular-nums">
                       {trip.totalEUR.toFixed(2)} €
                     </span>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setOpenedTrip(trip)}
+                      className="h-7 gap-1 rounded-lg px-2 text-[11px] font-medium"
+                      title="Отвори и редактирай командировката без да напускаш отчета"
+                    >
+                      <Pencil className="size-3" />
+                      Отвори
+                    </Button>
                   </div>
-                </label>
+                </div>
               );
             })
           ) : (
@@ -2005,6 +2025,41 @@ export default function SubsidiesReport({
         selectedTrips={totals.selectedTripsList}
         totals={totals}
       />
+
+      {openedTrip && (
+        <BusinessTripManagerDialog
+          open={!!openedTrip}
+          onOpenChange={(open) => {
+            if (!open) {
+              setOpenedTrip(null);
+              void loadWorkspace(selectedYear, activeReport.id, true);
+            }
+          }}
+          event={
+            {
+              id: openedTrip.id,
+              siteId,
+              title: openedTrip.title,
+              startDate: openedTrip.startDate,
+              endDate: openedTrip.endDate,
+              location: openedTrip.destination,
+              type: "competition",
+              attendees: [],
+            } as unknown as ScheduleEvent
+          }
+          initialTripId={openedTrip.id}
+          onTripDeleted={(deletedId) => {
+            setActiveReport((prev) => ({
+              ...prev,
+              selectedTripIds: prev.selectedTripIds.filter(
+                (id) => id !== deletedId
+              ),
+            }));
+            setOpenedTrip(null);
+            void loadWorkspace(selectedYear, activeReport.id, true);
+          }}
+        />
+      )}
     </div>
   );
 }
