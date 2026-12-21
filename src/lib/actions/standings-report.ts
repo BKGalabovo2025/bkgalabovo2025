@@ -556,7 +556,16 @@ export async function getMemberStandingsAction(params: {
     const adminDb = getAdminDb();
     const { matchAthleteWithConfidence } =
       await import("@/lib/protocol-athlete-matcher");
-    const memberRef = [{ id: params.memberId, name: params.memberName }];
+    const { loadStandingsAiMemory } = await import("@/lib/standings-ai-memory");
+    const aiMemory = await loadStandingsAiMemory(cleanSiteId);
+    const cleanMemberName = params.memberName.replace(/\s+/g, " ").trim();
+    const memberRef = [
+      {
+        id: params.memberId,
+        name: params.memberName,
+        aliases: aiMemory?.athletes?.[cleanMemberName]?.aliases || [],
+      },
+    ];
 
     const snap = await adminDb
       .collection("standings_report_docs")
@@ -934,6 +943,65 @@ export async function getStandingsInsightsAction(
         error instanceof Error
           ? error.message
           : "Грешка при зареждане на анализите",
+    };
+  }
+}
+
+export async function applyExtractedFileRowsAction(params: {
+  year: number;
+  siteId: string;
+  fileId: string;
+  rows: StandingsRow[];
+}): Promise<{ success: boolean; count: number; error?: string }> {
+  try {
+    const cleanSiteId = params.siteId || "bkgalabovo";
+    await ensureAdminWithSite(undefined, cleanSiteId);
+    const adminDb = getAdminDb();
+    const docKey = `${cleanSiteId}_${params.year}`;
+    const ref = adminDb.collection("standings_report_docs").doc(docKey);
+    const snap = await ref.get();
+    const existingMap =
+      (snap.exists ? snap.data()?.extractedByFileId : {}) || {};
+
+    const payload = {
+      siteId: cleanSiteId,
+      year: params.year,
+      extractedByFileId: {
+        ...existingMap,
+        [params.fileId]: params.rows,
+      },
+      updatedAt: new Date().toISOString(),
+    };
+    try {
+      await ref.set(payload, { merge: true });
+    } catch {
+      // fallback to backup below
+    }
+    try {
+      const { getBackupDb } = await import("@/lib/firebase-admin-backup");
+      const bdb = getBackupDb();
+      if (bdb) {
+        await bdb
+          .collection("standings_report_docs")
+          .doc(docKey)
+          .set(payload, { merge: true });
+      }
+    } catch {
+      // ignore backup warning
+    }
+    serverCache.invalidate(`standings_report:${cleanSiteId}:${params.year}`);
+    const { learnFromStandingsRows } =
+      await import("@/lib/standings-ai-memory");
+    await learnFromStandingsRows(cleanSiteId, params.rows, undefined, true);
+    return { success: true, count: params.rows.length };
+  } catch (error) {
+    return {
+      success: false,
+      count: 0,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Грешка при запис на новите класирания",
     };
   }
 }

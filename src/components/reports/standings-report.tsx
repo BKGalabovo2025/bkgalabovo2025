@@ -61,6 +61,10 @@ import {
   type StandingsSourceFile,
 } from "@/types/standings-report.types";
 
+import {
+  RescanDiffDialog,
+  type RescanDiffPreview,
+} from "./standings/RescanDiffDialog";
 import { StandingsAiMemoryDialog } from "./standings/StandingsAiMemoryDialog";
 import { StandingsQualityPanel } from "./standings/StandingsQualityPanel";
 
@@ -92,6 +96,9 @@ export default function StandingsReport({
   const [editingRow, setEditingRow] = useState<StandingsRow | null>(null);
   const [isSavingEdit, setIsSavingEdit] = useState(false);
   const [showMemoryDialog, setShowMemoryDialog] = useState(false);
+  const [diffPreview, setDiffPreview] = useState<RescanDiffPreview | null>(
+    null
+  );
   const [previousYearRows, setPreviousYearRows] = useState<StandingsRow[]>([]);
   const [insightTrips, setInsightTrips] = useState<
     Array<{
@@ -173,7 +180,10 @@ export default function StandingsReport({
     void loadData(selectedYear);
   }, [selectedYear, loadData]);
 
-  const handleExtractFile = async (src: StandingsSourceFile) => {
+  const handleExtractFile = async (
+    src: StandingsSourceFile,
+    previewDiff = false
+  ) => {
     setScanningFileId(src.fileId);
     try {
       const res = await fetch("/api/ai/extract-standings", {
@@ -189,16 +199,31 @@ export default function StandingsReport({
           tournamentDate: src.tournamentDate,
           tripId: src.tripId,
           eventId: src.eventId,
+          dryRun: previewDiff,
         }),
       });
       const json = (await res.json()) as {
         success?: boolean;
+        dryRun?: boolean;
         count?: number;
+        partnersAdded?: number;
+        rows?: StandingsRow[];
+        diff?: RescanDiffPreview["diff"];
         error?: string;
       };
       if (!res.ok || !json.success) {
         toast.error(json.error || `Грешка при разчитане на ${src.name}`);
         return false;
+      }
+      if (previewDiff && json.dryRun && json.rows && json.diff) {
+        setDiffPreview({
+          fileId: src.fileId,
+          fileName: src.name,
+          rows: json.rows,
+          diff: json.diff,
+          partnersAdded: json.partnersAdded,
+        });
+        return true;
       }
       toast.success(
         `Извлечени ${json.count ?? 0} класирания от „${src.name}“.`
@@ -805,7 +830,7 @@ export default function StandingsReport({
                     variant="outline"
                     size="sm"
                     disabled={scanningFileId === src.fileId}
-                    onClick={() => handleExtractFile(src)}
+                    onClick={() => handleExtractFile(src, src.isExtracted)}
                     className="h-7 gap-1 text-[11px]"
                   >
                     {scanningFileId === src.fileId ? (
@@ -813,7 +838,7 @@ export default function StandingsReport({
                     ) : (
                       <Sparkles className="size-3 text-indigo-600" />
                     )}
-                    {src.isExtracted ? "Пресканирай" : "Сканирай"}
+                    {src.isExtracted ? "Пресканирай (Diff)" : "Сканирай"}
                   </Button>
                   <Button
                     asChild
@@ -847,6 +872,14 @@ export default function StandingsReport({
         open={showMemoryDialog}
         onOpenChange={setShowMemoryDialog}
         siteId={siteId}
+      />
+
+      <RescanDiffDialog
+        preview={diffPreview}
+        year={selectedYear}
+        siteId={siteId}
+        onClose={() => setDiffPreview(null)}
+        onApplied={() => void loadData(selectedYear, true)}
       />
 
       {/* Manual Add Form */}

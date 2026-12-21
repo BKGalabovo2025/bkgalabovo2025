@@ -447,3 +447,125 @@ export function crossCheckTripAttendees(params: {
     missingInTrip: Array.from(unmatchedStandingsMap.values()),
   };
 }
+
+const DOUBLES_DISCIPLINES = new Set([
+  "doubles_men",
+  "doubles_women",
+  "mixed_doubles",
+]);
+
+/**
+ * Ensures that when a doubles row has a partner who is also a club member,
+ * both athletes get their own linked standing row so neither loses the medal.
+ */
+export function expandDoublesPartnerRows(
+  rows: StandingsRow[],
+  members: SimpleMemberRef[]
+): { rows: StandingsRow[]; addedCount: number } {
+  const seenKeys = new Set<string>();
+  const makeKey = (r: StandingsRow) =>
+    [
+      r.memberId || normAthleteKey(r.athleteName),
+      normText(r.tournamentDate),
+      normText(r.ageGroup),
+      r.discipline,
+      normText(r.place),
+    ].join("|");
+
+  for (const r of rows) {
+    seenKeys.add(makeKey(r));
+  }
+
+  const out: StandingsRow[] = [...rows];
+  let addedCount = 0;
+
+  for (const r of rows) {
+    if (!DOUBLES_DISCIPLINES.has(r.discipline) || !r.partnerName?.trim()) {
+      continue;
+    }
+    const partnerMatch = matchAthleteWithConfidence(r.partnerName, members, 90);
+    if (!partnerMatch) continue;
+    const partnerId = partnerMatch.member.id;
+    if (r.memberId && partnerId === r.memberId) continue;
+
+    const partnerFullName = getMemberDisplayName(partnerMatch.member);
+    const mirrored: StandingsRow = {
+      ...r,
+      id: `${r.id}_partner_${partnerId}`,
+      memberId: partnerId,
+      athleteName: partnerFullName,
+      partnerName: r.athleteName,
+    };
+
+    const key = makeKey(mirrored);
+    if (seenKeys.has(key)) continue;
+    seenKeys.add(key);
+    out.push(mirrored);
+    addedCount++;
+  }
+
+  return { rows: out, addedCount };
+}
+
+export interface StandingsDiffResult {
+  added: StandingsRow[];
+  changed: Array<{ before: StandingsRow; after: StandingsRow }>;
+  removed: StandingsRow[];
+  unchangedCount: number;
+}
+
+/**
+ * Computes a human-readable diff between existing extracted rows for a file
+ * and newly rescanned rows before overwriting Firestore.
+ */
+export function computeStandingsDiff(
+  existingRows: StandingsRow[],
+  nextRows: StandingsRow[]
+): StandingsDiffResult {
+  const rowIdentity = (r: StandingsRow) =>
+    [normAthleteKey(r.athleteName), normText(r.ageGroup), r.discipline].join(
+      "|"
+    );
+
+  const existingByKey = new Map<string, StandingsRow>();
+  for (const r of existingRows) {
+    existingByKey.set(rowIdentity(r), r);
+  }
+
+  const nextByKey = new Map<string, StandingsRow>();
+  for (const r of nextRows) {
+    nextByKey.set(rowIdentity(r), r);
+  }
+
+  const added: StandingsRow[] = [];
+  const changed: Array<{ before: StandingsRow; after: StandingsRow }> = [];
+  const removed: StandingsRow[] = [];
+  let unchangedCount = 0;
+
+  for (const [key, nextRow] of nextByKey.entries()) {
+    const prevRow = existingByKey.get(key);
+    if (!prevRow) {
+      added.push(nextRow);
+      continue;
+    }
+    const isDifferent =
+      normText(prevRow.place) !== normText(nextRow.place) ||
+      normText(prevRow.competitionCount) !==
+        normText(nextRow.competitionCount) ||
+      normText(prevRow.partnerName) !== normText(nextRow.partnerName) ||
+      (prevRow.memberId || "") !== (nextRow.memberId || "");
+    if (isDifferent) {
+      changed.push({ before: prevRow, after: nextRow });
+    } else {
+      unchangedCount++;
+    }
+  }
+
+  for (const [key, prevRow] of existingByKey.entries()) {
+    if (!nextByKey.has(key)) {
+      removed.push(prevRow);
+    }
+  }
+
+  return { added, changed, removed, unchangedCount };
+}

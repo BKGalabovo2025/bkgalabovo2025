@@ -6,8 +6,10 @@ import {
   compareSeasons,
   computeMedalTable,
   computeSourceQuality,
+  computeStandingsDiff,
   crossCheckTripAttendees,
   detectDuplicateStandings,
+  expandDoublesPartnerRows,
 } from "@/lib/standings-analytics";
 import type {
   StandingsRow,
@@ -215,5 +217,87 @@ describe("crossCheckTripAttendees", () => {
     expect(res.missingInStandings[0].memberId).toBe("m2");
     expect(res.missingInTrip).toHaveLength(1);
     expect(res.missingInTrip[0].memberId).toBe("m3");
+  });
+});
+
+describe("deterministic alias matching", () => {
+  it("matches exact saved alias at 100% without fuzzy guessing", () => {
+    const withAliases = [
+      {
+        id: "m1",
+        name: "Александър Калоянов Канев",
+        aliases: ["A. Kanev", "Alexander Kaneff"],
+      },
+    ];
+    const exact = matchAthleteWithConfidence(
+      "Alexander Kaneff",
+      withAliases,
+      99
+    );
+    expect(exact?.member.id).toBe("m1");
+    expect(exact?.confidence).toBe(100);
+  });
+});
+
+describe("expandDoublesPartnerRows", () => {
+  it("adds mirrored row for club partner in doubles and skips duplicates or external partners", () => {
+    const input: StandingsRow[] = [
+      baseRow({
+        id: "d1",
+        memberId: "m1",
+        athleteName: "Александър Калоянов Канев",
+        discipline: "doubles_men",
+        partnerName: "Константин Канев",
+        place: "2",
+      }),
+      baseRow({
+        id: "d2",
+        memberId: "m3",
+        athleteName: "Йоана Петрова",
+        discipline: "mixed_doubles",
+        partnerName: "Външен Състезател",
+        place: "3/4",
+      }),
+    ];
+    const res = expandDoublesPartnerRows(input, members);
+    expect(res.addedCount).toBe(1);
+    expect(res.rows).toHaveLength(3);
+    const mirrored = res.rows[2];
+    expect(mirrored.memberId).toBe("m2");
+    expect(mirrored.partnerName).toBe("Александър Калоянов Канев");
+  });
+});
+
+describe("computeStandingsDiff", () => {
+  it("reports added, changed, removed, and unchanged rows accurately", () => {
+    const before: StandingsRow[] = [
+      baseRow({
+        id: "b1",
+        athleteName: "Александър Канев",
+        place: "2",
+        competitionCount: "10",
+      }),
+      baseRow({ id: "b2", athleteName: "Йоана Петрова", place: "3/4" }),
+      baseRow({ id: "b3", athleteName: "Константин Канев", place: "5/8" }),
+    ];
+    const after: StandingsRow[] = [
+      baseRow({
+        id: "a1",
+        athleteName: "Александър Канев",
+        place: "1",
+        competitionCount: "12",
+      }),
+      baseRow({ id: "a2", athleteName: "Йоана Петрова", place: "3/4" }),
+      baseRow({ id: "a4", athleteName: "Никола Иванов", place: "9/16" }),
+    ];
+    const diff = computeStandingsDiff(before, after);
+    expect(diff.added.map((r) => r.athleteName)).toEqual(["Никола Иванов"]);
+    expect(diff.changed).toHaveLength(1);
+    expect(diff.changed[0].before.place).toBe("2");
+    expect(diff.changed[0].after.place).toBe("1");
+    expect(diff.removed.map((r) => r.athleteName)).toEqual([
+      "Константин Канев",
+    ]);
+    expect(diff.unchangedCount).toBe(1);
   });
 });

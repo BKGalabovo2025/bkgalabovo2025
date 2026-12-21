@@ -33,6 +33,8 @@ export interface SimpleMemberRef {
   lastName?: string | null;
   name?: string | null;
   isCoach?: boolean | null;
+  /** Learned aliases from standings_ai_memory (exact deterministic match). */
+  aliases?: string[] | null;
 }
 
 const CYR_DIGRAPHS: [string, string][] = [
@@ -196,6 +198,28 @@ export function matchAthleteWithConfidence(
     const displayLower = getMemberDisplayName(member).toLowerCase();
     if (displayLower === exCleanRaw) {
       return { member, confidence: 100 };
+    }
+
+    if (Array.isArray(member.aliases) && member.aliases.length > 0) {
+      for (const rawAlias of member.aliases) {
+        const cleanAlias = String(rawAlias || "")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (!cleanAlias) continue;
+        if (cleanAlias.toLowerCase() === exCleanRaw) {
+          return { member, confidence: 100 };
+        }
+        const aliasTokens = normalizeNameToLatinTokens(cleanAlias);
+        if (
+          aliasTokens.length >= 2 &&
+          aliasTokens.toSorted().join(" ") === exSorted
+        ) {
+          const score = 99;
+          if (!best || score > best.confidence) {
+            best = { member, confidence: score };
+          }
+        }
+      }
     }
 
     const variants = getMemberTokenVariants(member);

@@ -19,6 +19,10 @@ import {
   loadStandingsAiMemory,
 } from "@/lib/standings-ai-memory";
 import {
+  computeStandingsDiff,
+  expandDoublesPartnerRows,
+} from "@/lib/standings-analytics";
+import {
   inferAgeGroupFromText,
   normalizeStandingsDiscipline,
   parseRtfStandingsForClub,
@@ -38,6 +42,7 @@ const RequestSchema = z.object({
   tournamentDate: z.string().max(40).default(""),
   tripId: z.string().optional(),
   eventId: z.string().optional(),
+  dryRun: z.boolean().optional().default(false),
 });
 
 function resolveGeminiApiKey(): string | undefined {
@@ -78,6 +83,7 @@ export async function POST(req: NextRequest) {
       tournamentDate,
       tripId,
       eventId,
+      dryRun,
     } = parsed.data;
 
     const user = await ensureAdminWithSite(undefined, siteId);
@@ -114,6 +120,19 @@ export async function POST(req: NextRequest) {
     const lowerName = name.toLowerCase();
     let extractedRows: StandingsRow[] = [];
     const aliasesByCanonicalName: Record<string, string[]> = {};
+    const aiMemory = await loadStandingsAiMemory(siteId);
+    const partnerRoster = clubMembers.map((m) => {
+      const fullName = `${m.firstName} ${m.lastName}`
+        .replace(/\s+/g, " ")
+        .trim();
+      return {
+        id: m.id,
+        firstName: m.firstName,
+        lastName: m.lastName,
+        name: fullName,
+        aliases: aiMemory?.athletes?.[fullName]?.aliases || [],
+      };
+    });
 
     if (lowerName.endsWith(".rtf")) {
       const rtfParsed = parseRtfStandingsForClub(
@@ -169,7 +188,6 @@ export async function POST(req: NextRequest) {
         .map((m) => `${m.firstName} ${m.lastName}`.trim())
         .join(", ");
 
-      const aiMemory = await loadStandingsAiMemory(siteId);
       const memoryBlock = formatStandingsMemoryForPrompt(aiMemory);
 
       const promptText = `Ти си спортен администратор на „Бадминтон клуб Гълъбово“ (БК Гълъбово).
@@ -271,6 +289,7 @@ ${clubRosterList}
           firstName: m.firstName,
           lastName: m.lastName,
           name: fullName,
+          aliases: aiMemory?.athletes?.[fullName]?.aliases || [],
         };
       });
 
@@ -356,12 +375,32 @@ ${clubRosterList}
       }
     }
 
+    // Proposal 2: auto-link both club partners in doubles disciplines
+    const expanded = expandDoublesPartnerRows(extractedRows, partnerRoster);
+    extractedRows = expanded.rows;
+    const partnersAdded = expanded.addedCount;
+
     const adminDb = getAdminDb();
     const docKey = `${siteId}_${year}`;
     const docRef = adminDb.collection("standings_report_docs").doc(docKey);
     const snap = await docRef.get();
     const existingMap =
       (snap.exists ? snap.data()?.extractedByFileId : {}) || {};
+
+    if (dryRun) {
+      const existingFileRows = Array.isArray(existingMap[fileId])
+        ? (existingMap[fileId] as StandingsRow[])
+        : [];
+      const diff = computeStandingsDiff(existingFileRows, extractedRows);
+      return NextResponse.json({
+        success: true,
+        dryRun: true,
+        count: extractedRows.length,
+        partnersAdded,
+        rows: extractedRows,
+        diff,
+      });
+    }
 
     const nextPayload = {
       siteId,
@@ -405,6 +444,7 @@ ${clubRosterList}
     return NextResponse.json({
       success: true,
       count: extractedRows.length,
+      partnersAdded,
       rows: extractedRows,
     });
   } catch (error) {
