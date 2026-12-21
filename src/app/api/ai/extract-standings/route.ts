@@ -180,15 +180,19 @@ ${clubRosterList}
 Върни САМО валиден JSON масив (без markdown) от обекти със следната структура:
 [
   {
-    "athleteName": "Име и фамилия на български",
-    "ageGroup": "напр. Под 15 г. / Под 19 г. / Мъже и жени",
+    "athleteName": "Име и фамилия на български (използвай точния запис от списъка по-горе, дори в протокола да е на латиница, с бащино име или в обратен ред Фамилия Име)",
+    "ageGroup": "стандартизирано на български: Под 9 г. / Под 11 г. / Под 13 г. / Под 15 г. / Под 17 г. / Под 19 г. / Под 21 г. / Мъже и жени / Ветерани",
     "discipline": "един от: singles | doubles_men | doubles_women | mixed_doubles",
     "disciplineLabel": "оригиналното име на дисциплината, напр. Момчета единично U15",
     "place": "точното заето място като текст, напр. 1, 2, 3/4, 5/8, 9/16, 33",
     "competitionCount": "общ брой участници/двойки/отбори в тази дисциплина (конкуренция), напр. 16",
-    "partnerName": "име на партньора при двойки (по избор)"
+    "partnerName": "име на партньора при двойки (по избор, на български)"
   }
-]`;
+]
+ВАЖНО ПРИ ДВОЙКИ И МНОГОСТРАНИЧНИ ПРОТОКОЛИ:
+- Ако документът съдържа и схема (draw/bracket), и крайно класиране (standings), НЕ дублирай един и същи резултат два пъти — вземи окончателното класиране.
+- При двойки запиши нашия състезател в "athleteName", а партньора му в "partnerName" (ако и двамата са от БК Гълъбово, може да ги запишеш като отделни записи със съответния партньор).
+- Ако в протокола пише само 2 имена на латиница (напр. "Ivan Petrov") или 3 имена ("Иван Георгиев Петров"), съпостави ги със списъка на клуба по-горе.`;
 
       const parts: Array<Record<string, unknown>> = [{ text: promptText }];
       if (excelText) {
@@ -236,72 +240,126 @@ ${clubRosterList}
         partnerName?: string;
       }>;
 
-      const memberByLower = new Map<string, { id: string; gender?: string }>();
-      for (const m of clubMembers) {
-        const norm = `${m.firstName} ${m.lastName}`
+      type MatchedMember = { id: string; fullName: string; gender?: string };
+      const memberByLower = new Map<string, MatchedMember>();
+      const memberByReversed = new Map<string, MatchedMember>();
+      const rosterTokens = clubMembers.map((m) => {
+        const fullName = `${m.firstName} ${m.lastName}`
+          .replace(/\s+/g, " ")
+          .trim();
+        const entry: MatchedMember = {
+          id: m.id,
+          fullName,
+          gender: m.gender ?? undefined,
+        };
+        const lowerFull = fullName.toLowerCase();
+        memberByLower.set(lowerFull, entry);
+        const rev = `${m.lastName} ${m.firstName}`
           .replace(/\s+/g, " ")
           .trim()
           .toLowerCase();
-        memberByLower.set(norm, {
-          id: m.id,
-          gender: m.gender ?? undefined,
+        if (rev) memberByReversed.set(rev, entry);
+        return {
+          entry,
+          first: m.firstName.trim().toLowerCase(),
+          last: m.lastName.trim().toLowerCase(),
+        };
+      });
+
+      const matchClubMember = (rawName: string): MatchedMember | undefined => {
+        const cleanNorm = rawName.replace(/\s+/g, " ").trim().toLowerCase();
+        const exact =
+          memberByLower.get(cleanNorm) || memberByReversed.get(cleanNorm);
+        if (exact) return exact;
+        const parts = cleanNorm.split(" ").filter(Boolean);
+        if (parts.length >= 3) {
+          const firstLast = `${parts[0]} ${parts[parts.length - 1]}`;
+          const lastFirst = `${parts[parts.length - 1]} ${parts[0]}`;
+          const triMatch =
+            memberByLower.get(firstLast) || memberByReversed.get(lastFirst);
+          if (triMatch) return triMatch;
+        }
+        if (parts.length >= 2) {
+          const matched = rosterTokens.filter(
+            (r) =>
+              r.first &&
+              r.last &&
+              parts.includes(r.first) &&
+              parts.includes(r.last)
+          );
+          if (matched.length === 1) return matched[0].entry;
+        }
+        return undefined;
+      };
+
+      const seenRowKeys = new Set<string>();
+      let deduplicatedCount = 0;
+      const mappedRows: StandingsRow[] = [];
+
+      for (const item of Array.isArray(parsedItems) ? parsedItems : []) {
+        if (!item?.athleteName || item?.place == null) continue;
+        const rawClean = String(item.athleteName).replace(/\s+/g, " ").trim();
+        const lowerClean = rawClean.toLowerCase();
+        const isClubTeam =
+          lowerClean.includes("гълъбово") || lowerClean.includes("galabovo");
+        const matchedMember = matchClubMember(rawClean);
+        if (!isClubTeam && !matchedMember) continue;
+
+        const canonicalName = matchedMember ? matchedMember.fullName : rawClean;
+        const discipline = normalizeStandingsDiscipline(
+          `${item.discipline || ""} ${item.disciplineLabel || ""}`,
+          matchedMember?.gender
+        );
+        const inferredAge = inferAgeGroupFromText(
+          `${item.ageGroup || ""} ${item.disciplineLabel || ""}`,
+          tournamentTitle
+        );
+        const ageGroup =
+          inferredAge && inferredAge !== "Неуточнена"
+            ? inferredAge
+            : item.ageGroup?.trim() || inferredAge;
+        const place = String(item.place).trim();
+        const dedupKey = `${canonicalName.toLowerCase()}|${ageGroup.toLowerCase()}|${discipline}|${place.toLowerCase()}`;
+        if (seenRowKeys.has(dedupKey)) {
+          deduplicatedCount++;
+          continue;
+        }
+        seenRowKeys.add(dedupKey);
+
+        mappedRows.push({
+          id: `ai_${fileId}_${mappedRows.length}`,
+          ...(matchedMember?.id ? { memberId: matchedMember.id } : {}),
+          athleteName: canonicalName,
+          ageGroup,
+          discipline,
+          ...(item.disciplineLabel
+            ? { disciplineLabel: String(item.disciplineLabel) }
+            : {}),
+          place,
+          ...(item.competitionCount !== undefined &&
+          String(item.competitionCount).trim()
+            ? { competitionCount: String(item.competitionCount).trim() }
+            : {}),
+          ...(item.partnerName
+            ? { partnerName: String(item.partnerName).trim() }
+            : {}),
+          tournamentTitle,
+          tournamentDate,
+          sourceFileId: fileId,
+          sourceFileName: name,
+          sourceFileUrl: url,
+          ...(tripId ? { tripId } : {}),
+          ...(eventId ? { eventId } : {}),
+          extractionMethod: "ai" as const,
         });
       }
 
-      extractedRows = (Array.isArray(parsedItems) ? parsedItems : [])
-        .filter((item) => item?.athleteName && item?.place != null)
-        .filter((item) => {
-          const cleanNorm = String(item.athleteName)
-            .replace(/\s+/g, " ")
-            .trim()
-            .toLowerCase();
-          const isClubTeam =
-            cleanNorm.includes("гълъбово") || cleanNorm.includes("galabovo");
-          return isClubTeam || memberByLower.has(cleanNorm);
-        })
-        .map((item, idx) => {
-          const cleanName = String(item.athleteName)
-            .replace(/\s+/g, " ")
-            .trim();
-          const matchedMember = memberByLower.get(cleanName.toLowerCase());
-          const discipline = normalizeStandingsDiscipline(
-            `${item.discipline || ""} ${item.disciplineLabel || ""}`,
-            matchedMember?.gender
-          );
-          const ageGroup = item.ageGroup?.trim()
-            ? item.ageGroup.trim()
-            : inferAgeGroupFromText(
-                item.disciplineLabel || "",
-                tournamentTitle
-              );
-
-          return {
-            id: `ai_${fileId}_${idx}`,
-            ...(matchedMember?.id ? { memberId: matchedMember.id } : {}),
-            athleteName: cleanName,
-            ageGroup,
-            discipline,
-            ...(item.disciplineLabel
-              ? { disciplineLabel: String(item.disciplineLabel) }
-              : {}),
-            place: String(item.place).trim(),
-            ...(item.competitionCount !== undefined &&
-            String(item.competitionCount).trim()
-              ? { competitionCount: String(item.competitionCount).trim() }
-              : {}),
-            ...(item.partnerName
-              ? { partnerName: String(item.partnerName).trim() }
-              : {}),
-            tournamentTitle,
-            tournamentDate,
-            sourceFileId: fileId,
-            sourceFileName: name,
-            sourceFileUrl: url,
-            ...(tripId ? { tripId } : {}),
-            ...(eventId ? { eventId } : {}),
-            extractionMethod: "ai" as const,
-          };
-        });
+      extractedRows = mappedRows;
+      if (deduplicatedCount > 0) {
+        console.log(
+          `[extract-standings] Deduplicated ${deduplicatedCount} duplicate row(s) in ${name}`
+        );
+      }
     }
 
     const adminDb = getAdminDb();

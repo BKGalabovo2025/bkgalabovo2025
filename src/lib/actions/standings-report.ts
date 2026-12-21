@@ -452,6 +452,85 @@ export async function updateStandingRowCompetitionAction(
   }
 }
 
+export async function updateStandingRowAction(
+  year: number,
+  siteId: string,
+  rowId: string,
+  patch: Partial<
+    Pick<
+      StandingsRow,
+      | "athleteName"
+      | "ageGroup"
+      | "discipline"
+      | "place"
+      | "competitionCount"
+      | "partnerName"
+      | "tournamentTitle"
+      | "tournamentDate"
+      | "memberId"
+    >
+  >
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const cleanSiteId = siteId || "bkgalabovo";
+    await ensureAdminWithSite(undefined, cleanSiteId);
+    const adminDb = getAdminDb();
+    const docKey = `${cleanSiteId}_${year}`;
+    const ref = adminDb.collection("standings_report_docs").doc(docKey);
+    const snap = await ref.get();
+    const data = (snap.exists ? snap.data() : {}) as {
+      manualRows?: StandingsRow[];
+      extractedByFileId?: Record<string, StandingsRow[]>;
+    };
+
+    const applyPatch = (r: StandingsRow): StandingsRow =>
+      r.id === rowId ? { ...r, ...patch } : r;
+
+    const manualRows = (data.manualRows || []).map(applyPatch);
+    const extractedByFileId: Record<string, StandingsRow[]> = {
+      ...(data.extractedByFileId || {}),
+    };
+    for (const [fid, list] of Object.entries(extractedByFileId)) {
+      if (Array.isArray(list) && list.some((r) => r.id === rowId)) {
+        extractedByFileId[fid] = list.map(applyPatch);
+      }
+    }
+
+    const payload = {
+      siteId: cleanSiteId,
+      year,
+      manualRows,
+      extractedByFileId,
+      updatedAt: new Date().toISOString(),
+    };
+    try {
+      await ref.set(payload, { merge: true });
+    } catch {
+      // Fallback to backup write below
+    }
+    try {
+      const { getBackupDb } = await import("@/lib/firebase-admin-backup");
+      const bdb = getBackupDb();
+      if (bdb) {
+        await bdb
+          .collection("standings_report_docs")
+          .doc(docKey)
+          .set(payload, { merge: true });
+      }
+    } catch {
+      // ignore backup warning
+    }
+    serverCache.invalidate(`standings_report:${cleanSiteId}:${year}`);
+    return { success: true };
+  } catch (error) {
+    return {
+      success: false,
+      error:
+        error instanceof Error ? error.message : "Грешка при редакция на реда",
+    };
+  }
+}
+
 function normalizeTripTitleForMatch(raw?: string): string {
   return String(raw || "")
     .replace(/^командировка:\s*/i, "")
