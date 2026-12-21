@@ -578,6 +578,7 @@ export default function StandingsReport({
                 <Input
                   id="st-name"
                   name="athleteName"
+                  autoComplete="off"
                   value={manualName}
                   onChange={(e) => setManualName(e.target.value)}
                   placeholder="Име и фамилия"
@@ -593,6 +594,7 @@ export default function StandingsReport({
               <Input
                 id="st-age"
                 name="ageGroup"
+                autoComplete="off"
                 value={manualAgeGroup}
                 onChange={(e) => setManualAgeGroup(e.target.value)}
                 placeholder="Под 15 г."
@@ -635,6 +637,7 @@ export default function StandingsReport({
               <Input
                 id="st-place"
                 name="place"
+                autoComplete="off"
                 value={manualPlace}
                 onChange={(e) => setManualPlace(e.target.value)}
                 placeholder="напр. 3/4"
@@ -649,6 +652,7 @@ export default function StandingsReport({
               <Input
                 id="st-partner"
                 name="partnerName"
+                autoComplete="off"
                 value={manualPartner}
                 onChange={(e) => setManualPartner(e.target.value)}
                 placeholder="по избор"
@@ -663,6 +667,7 @@ export default function StandingsReport({
               <Input
                 id="st-tournament"
                 name="tournamentTitle"
+                autoComplete="off"
                 value={manualTournament}
                 onChange={(e) => setManualTournament(e.target.value)}
                 placeholder="Наименование на турнира..."
@@ -678,6 +683,7 @@ export default function StandingsReport({
                 id="st-date"
                 name="tournamentDate"
                 type="date"
+                autoComplete="off"
                 value={manualDate}
                 onChange={(e) => setManualDate(e.target.value)}
                 className="h-9 text-xs bg-white"
@@ -704,6 +710,8 @@ export default function StandingsReport({
           <Input
             id="standings-search"
             name="standingsSearch"
+            type="search"
+            autoComplete="off"
             aria-label="Търси състезател или турнир"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
