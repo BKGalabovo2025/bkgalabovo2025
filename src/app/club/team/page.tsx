@@ -367,10 +367,15 @@ export default async function TeamPage() {
   });
 
   // 6. Group by age group
-  const groupedMembers = Object.groupBy(
-    enrichedMembers,
-    (member) => member.ageGroupDisplay
-  ) as Record<string, TeamMember[]>;
+  const groupedMembers = enrichedMembers.reduce(
+    (acc, member) => {
+      const group = member.ageGroupDisplay;
+      if (!acc[group]) acc[group] = [];
+      acc[group].push(member);
+      return acc;
+    },
+    {} as Record<string, TeamMember[]>
+  );
 
   // Sort age groups logically if needed (e.g., U9, U11, U13...)
   const sortedAgeGroups = Object.keys(groupedMembers).sort((a, b) => {
