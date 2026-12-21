@@ -15,7 +15,8 @@ export type MemberProfileSectionId =
   | "assessments"
   | "theory"
   | "ai-workouts"
-  | "trips";
+  | "trips"
+  | "standings";
 
 export interface MemberProfileSection {
   id: MemberProfileSectionId;
@@ -99,6 +100,14 @@ export const MEMBER_PROFILE_SECTIONS: readonly MemberProfileSection[] = [
     pathSuffix: "/trips",
     tooltip:
       "Участия в състезания, лагери, командировки, ведомости за дневни пари и финансови отчети",
+    accent: "blue",
+  },
+  {
+    id: "standings",
+    label: "Класирания",
+    pathSuffix: "/standings",
+    tooltip:
+      "Официални класирания, медали, дисциплини и състезателни резултати (свързани автоматично с протоколите)",
     accent: "blue",
   },
 ];

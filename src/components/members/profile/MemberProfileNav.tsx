@@ -10,6 +10,7 @@ import {
   GraduationCap,
   HeartHandshake,
   Sparkles,
+  Trophy,
   User,
   Zap,
 } from "lucide-react";
@@ -61,6 +62,7 @@ const SECTION_ICONS: Record<
   theory: GraduationCap,
   "ai-workouts": Sparkles,
   trips: Briefcase,
+  standings: Trophy,
 };
 
 const ACCENT_CLASSES = {
