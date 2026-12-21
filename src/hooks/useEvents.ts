@@ -58,7 +58,7 @@ export const useEvents = () => {
   const [error, setError] = useState<Error | null>(null);
 
   const { activeBranch } = useAppStore();
-  const { getFreshToken } = useAuth();
+  const { user, loading: authLoading, getFreshToken } = useAuth();
 
   // --- Members ---
   useEffect(() => {
@@ -134,6 +134,7 @@ export const useEvents = () => {
 
   // --- Phase 1: Today events — immediate load, unblocks UI ---
   useEffect(() => {
+    if (authLoading || !user) return;
     const q = getTodayEventsQuery();
 
     const unsubscribe = onSnapshot(
@@ -179,10 +180,11 @@ export const useEvents = () => {
     );
 
     return () => unsubscribe();
-  }, [activeBranch, docToEnrichedEvent]);
+  }, [activeBranch, authLoading, user, docToEnrichedEvent]);
 
   // --- Phase 2: Upcoming events — background load ---
   useEffect(() => {
+    if (authLoading || !user) return;
     const q = getUpcomingEventsQuery();
 
     const unsubscribe = onSnapshot(
@@ -222,10 +224,11 @@ export const useEvents = () => {
     );
 
     return () => unsubscribe();
-  }, [activeBranch, docToEnrichedEvent]);
+  }, [activeBranch, authLoading, user, docToEnrichedEvent]);
 
   // --- Phase 3: Past events — delayed background load (300ms) ---
   useEffect(() => {
+    if (authLoading || !user) return;
     setIsPastLoading(true);
     let unsubscribe: () => void;
 
@@ -275,7 +278,7 @@ export const useEvents = () => {
         unsubscribe();
       }
     };
-  }, [activeBranch, docToEnrichedEvent]);
+  }, [activeBranch, authLoading, user, docToEnrichedEvent]);
 
   // Merged events for consumers
   const events = [...todayEvents, ...upcomingEvents, ...pastEvents];
