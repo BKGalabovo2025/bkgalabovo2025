@@ -109,16 +109,12 @@ async function generateViaFluxNeural(
     const encodedPrompt = encodeURIComponent(fullPrompt);
     const apiUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=${width}&height=${height}&nologo=true&seed=${seed}`;
 
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 7000); // 7s timeout
-
     const res = await fetch(apiUrl, {
-      signal: controller.signal,
+      signal: AbortSignal.timeout(7000), // 7s timeout
       headers: {
         Accept: "image/jpeg, image/png, image/*",
       },
     });
-    clearTimeout(timeoutId);
 
     if (!res.ok) {
       return {

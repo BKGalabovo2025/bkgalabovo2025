@@ -56,6 +56,9 @@ export default function ShareStoryDialog({ topThree }: ShareStoryDialogProps) {
     <>
       <Script
         src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+        integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H"
+        crossOrigin="anonymous"
+        referrerPolicy="no-referrer"
         strategy="lazyOnload"
       />
 

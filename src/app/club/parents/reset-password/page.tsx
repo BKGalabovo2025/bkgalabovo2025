@@ -112,6 +112,7 @@ function ResetPasswordContent() {
         <input
           id="newPass"
           type="password"
+          autoComplete="new-password"
           required
           placeholder="••••••••"
           value={password}
@@ -130,6 +131,7 @@ function ResetPasswordContent() {
         <input
           id="confirmPass"
           type="password"
+          autoComplete="new-password"
           required
           placeholder="••••••••"
           value={confirmPassword}

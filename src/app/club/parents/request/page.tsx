@@ -320,6 +320,7 @@ export default function ParentRequestPage() {
                     <input
                       id="password"
                       type="password"
+                      autoComplete="new-password"
                       required
                       placeholder="••••••••"
                       value={password}
@@ -338,6 +339,7 @@ export default function ParentRequestPage() {
                     <input
                       id="confirmPassword"
                       type="password"
+                      autoComplete="new-password"
                       required
                       placeholder="••••••••"
                       value={confirmPassword}
