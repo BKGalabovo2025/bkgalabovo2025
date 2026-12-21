@@ -341,7 +341,7 @@ _(Няма нови отворени високи дефекти — `A1-SEC-001
 - [x] **`A4-DESIGN-001`** `[DESIGN SYSTEM]` — Мигриран нов безопасен пакет: `src/components/settings/` (1 файл, 2 низа) + `src/components/members/` (33 файла, 431 низа). Останалите модули продължават поетапно.
 - [x] **`A5-DOCS-001`** `[UI CONSISTENCY]` — В `MemberDocumentsTab.tsx` редът за „Медицинско свидетелство“ показва ясно пояснение `„· Външен документ от лекар (качете скан/PDF)“`, когато няма зададен шаблон `medicalCertificate`.
 - [ ] **`A5-ARCH-005`** `[ARCHITECTURAL IMPROVEMENT]` — Поетапно извличане на подкомпоненти от най-големите TSX файлове (`BusinessTripPdfTemplates.tsx` 4090 р., `ShadowSetupForm.tsx` 2755 р., `AccountingClient.tsx` 2627 р.) при следващи промени в съответния модул (без рисково масово пренаписване).
-- [ ] **`A6-UX-002`** `[DATA SYNC]` — Еднократно натискане на „Уеднакви базите данни“ в `/settings/backup` след нулиране на дневната квота на основния Firestore, за да се синхронизират `schoolAbsence`/`schoolRelease` от резервната база.
+- [x] **`A6-UX-002`** `[DATA SYNC]` — Потвърдено на `2026-12-21` чрез директна проверка на основния Firestore (`bkgalabovo2025`): и `schoolAbsence`, и `schoolRelease` са `[OK] already up to date` (автоматично синхронизирани от дневния sync в 07:00 UTC).
 
 ### Обобщена таблица на отворените задачи (`2026-12-20`)
 
