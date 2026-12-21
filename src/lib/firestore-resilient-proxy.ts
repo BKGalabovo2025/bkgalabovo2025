@@ -326,7 +326,7 @@ function sortDocsInMemory(
   limit?: number
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ): any[] {
-  const sorted = [...docs].sort((a, b) => {
+  const sorted = docs.toSorted((a, b) => {
     const dataA = typeof a.data === "function" ? a.data() : a;
     const dataB = typeof b.data === "function" ? b.data() : b;
     for (const { field, dir } of orderBys) {

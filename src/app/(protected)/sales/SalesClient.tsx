@@ -357,7 +357,7 @@ export default function SalesClient({
   }, [sales, memberMap]);
 
   const sortedSales = useMemo(() => {
-    return [...salesWithMemberNames].sort((a, b) => {
+    return salesWithMemberNames.toSorted((a, b) => {
       if (!a.isPaid && b.isPaid) return -1;
       if (a.isPaid && !b.isPaid) return 1;
       return new Date(b.saleDate).getTime() - new Date(a.saleDate).getTime();

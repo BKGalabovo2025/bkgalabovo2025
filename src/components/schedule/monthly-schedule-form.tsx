@@ -72,7 +72,7 @@ export default function MonthlyScheduleForm({
 
   const handleInputKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
-      if (e.key === "Enter") {
+      if (e.key === "Enter" && !e.nativeEvent.isComposing) {
         e.preventDefault();
         if (step < 3) {
           handleNextStep();

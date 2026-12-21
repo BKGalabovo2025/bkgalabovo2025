@@ -61,7 +61,7 @@ export function findBestTripCombinations(
     ) {
       return;
     }
-    const key = [...chosen].sort().join(",");
+    const key = chosen.toSorted().join(",");
     if (seenKeys.has(key)) return;
     seenKeys.add(key);
 

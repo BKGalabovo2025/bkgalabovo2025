@@ -800,7 +800,7 @@ export function ShadowSetupForm({
 
   const handleResetCourtAllocation = useCallback(() => {
     setSettings((prev) => {
-      const sorted = [...prev.activePlayers].sort((a, b) =>
+      const sorted = prev.activePlayers.toSorted((a, b) =>
         (a.displayName || "").localeCompare(b.displayName || "", "bg")
       );
       return {

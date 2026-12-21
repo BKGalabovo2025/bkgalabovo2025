@@ -35,7 +35,7 @@ export function FeedbackDashboardCard() {
 
   const recentReviews = useMemo(() => {
     // Prioritize pending reviews (awaiting moderation), then newest reviews
-    const sorted = [...submissions].sort((a, b) => {
+    const sorted = submissions.toSorted((a, b) => {
       if (a.status === "pending" && b.status !== "pending") return -1;
       if (a.status !== "pending" && b.status === "pending") return 1;
       return (

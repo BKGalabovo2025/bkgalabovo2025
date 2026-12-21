@@ -53,15 +53,10 @@ export function RecoveryMenu({
   const router = useRouter();
   const { idToken } = useAuth();
 
-  const grouped = services.reduce(
-    (acc, s) => {
-      const cat = s.category || "Други";
-      if (!acc[cat]) acc[cat] = [];
-      acc[cat].push(s);
-      return acc;
-    },
-    {} as Record<string, ClubService[]>
-  );
+  const grouped = Object.groupBy(
+    services,
+    (s) => s.category || "Други"
+  ) as Record<string, ClubService[]>;
 
   const handleDelete = async (id: string, name: string) => {
     if (!idToken) return;

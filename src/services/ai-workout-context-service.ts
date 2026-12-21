@@ -339,7 +339,7 @@ function computeWorkloadStats(
 function computeRecoveryStats(reservations: Reservation[], now: Date) {
   if (reservations.length === 0) return null;
 
-  const sorted = [...reservations].sort((a, b) => {
+  const sorted = reservations.toSorted((a, b) => {
     const timeA = a.startTime?.toMillis ? a.startTime.toMillis() : 0;
     const timeB = b.startTime?.toMillis ? b.startTime.toMillis() : 0;
     return timeB - timeA;

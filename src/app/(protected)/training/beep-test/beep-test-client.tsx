@@ -238,15 +238,10 @@ export default function BeepTestClient({
           );
         });
 
-    return filtered.reduce(
-      (acc, curr) => {
-        const dateStr = curr.date.split("T")[0]; // Group by simple date YYYY-MM-DD
-        if (!acc[dateStr]) acc[dateStr] = [];
-        acc[dateStr].push(curr);
-        return acc;
-      },
-      {} as Record<string, BeepTestResult[]>
-    );
+    return Object.groupBy(
+      filtered,
+      (curr) => curr.date.split("T")[0]
+    ) as Record<string, BeepTestResult[]>;
   }, [history, historySearch, members]);
 
   const toggleParticipant = (id: string) => {

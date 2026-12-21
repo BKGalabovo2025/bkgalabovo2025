@@ -448,7 +448,7 @@ export function IssueDocumentTab({
 
     setIsBulkIssuing(true);
     try {
-      const sorted = [...tournamentEntries].sort(
+      const sorted = tournamentEntries.toSorted(
         (a, b) => (b.pointsAwarded || 0) - (a.pointsAwarded || 0)
       );
       const top3 = sorted.slice(0, 3);

@@ -142,7 +142,7 @@ export function ParentMessagesSectionView() {
       return true;
     });
 
-    return filtered.slice().sort((a, b) => {
+    return filtered.toSorted((a, b) => {
       const cmp = (a.createdAt || "").localeCompare(b.createdAt || "");
       return sortBy === "oldest" ? cmp : -cmp;
     });

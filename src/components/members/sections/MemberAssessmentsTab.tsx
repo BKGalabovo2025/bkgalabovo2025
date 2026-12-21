@@ -245,14 +245,10 @@ export const MemberAssessmentsTab = ({
   }
 
   // Group by testName for separate charts
-  const groupedAssessments = assessments.reduce(
-    (acc, curr) => {
-      if (!acc[curr.testName]) acc[curr.testName] = [];
-      acc[curr.testName].push(curr);
-      return acc;
-    },
-    {} as Record<string, MemberAssessment[]>
-  );
+  const groupedAssessments = Object.groupBy(
+    assessments,
+    (curr) => curr.testName
+  ) as Record<string, MemberAssessment[]>;
 
   return (
     <div className="space-y-8 duration-500 animate-in fade-in">

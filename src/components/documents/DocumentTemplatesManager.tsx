@@ -1065,7 +1065,7 @@ export function DocumentTemplatesManager() {
             placeholder="напр. Месечен абонамент – 1 дете (20 EUR) или Декларирам, че..."
             className="text-xs h-9 bg-background"
             onKeyDown={(e) => {
-              if (e.key === "Enter") {
+              if (e.key === "Enter" && !e.nativeEvent.isComposing) {
                 e.preventDefault();
                 handleAddCheckbox();
               }

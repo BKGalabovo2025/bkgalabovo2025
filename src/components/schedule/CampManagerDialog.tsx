@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   Check,
@@ -613,7 +613,10 @@ export const CampManagerDialog: React.FC<CampManagerDialogProps> = ({
                                 placeholder="0"
                                 className="h-7 w-16 text-right font-mono text-xs"
                                 onKeyDown={(e) => {
-                                  if (e.key === "Enter") {
+                                  if (
+                                    e.key === "Enter" &&
+                                    !e.nativeEvent.isComposing
+                                  ) {
                                     handleDepositPayment(
                                       attendee.memberId,
                                       Number(e.currentTarget.value)

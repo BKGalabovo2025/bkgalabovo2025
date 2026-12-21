@@ -279,7 +279,7 @@ function buildMatchPairings(attendees: SmartAttendee[]): {
   balancedPairings: SmartMatchPairing[];
   handicapPairings: SmartMatchPairing[];
 } {
-  const sorted = [...attendees].sort((a, b) => {
+  const sorted = attendees.toSorted((a, b) => {
     const scoreA =
       (a.member.rankingPoints || 0) + ageGroupRank(a.profile.ageGroup) * 100;
     const scoreB =

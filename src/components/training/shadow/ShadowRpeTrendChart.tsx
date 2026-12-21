@@ -55,7 +55,7 @@ export function ShadowRpeTrendChart({
       : sessions;
 
     // Sort chronologically ascending (oldest first)
-    const sorted = [...relevantSessions].sort((a, b) => {
+    const sorted = relevantSessions.toSorted((a, b) => {
       const timeA = new Date(a.date).getTime();
       const timeB = new Date(b.date).getTime();
       return timeA - timeB;

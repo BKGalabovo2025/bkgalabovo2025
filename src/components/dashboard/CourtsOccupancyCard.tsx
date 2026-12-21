@@ -46,7 +46,7 @@ export function CourtsOccupancyCard() {
   }, [today, siteId]);
 
   const sortedReservations = useMemo(() => {
-    return [...reservations].sort((a, b) => {
+    return reservations.toSorted((a, b) => {
       const aTime = a.startTime?.toDate?.()?.getTime() || 0;
       const bTime = b.startTime?.toDate?.()?.getTime() || 0;
       return aTime - bTime;

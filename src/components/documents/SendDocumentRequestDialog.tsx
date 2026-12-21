@@ -89,7 +89,7 @@ export function SendDocumentRequestDialog({
         ]);
         if (mRes.success && mRes.data) {
           // Sort members alphabetically
-          const sorted = [...mRes.data].sort((a, b) =>
+          const sorted = mRes.data.toSorted((a, b) =>
             formatFullName(a).localeCompare(formatFullName(b), "bg")
           );
           setMembers(sorted);

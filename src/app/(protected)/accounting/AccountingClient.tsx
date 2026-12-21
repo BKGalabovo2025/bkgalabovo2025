@@ -541,7 +541,7 @@ export default function AccountingClient({
     }[] = [];
 
     years.forEach((year) => {
-      const yearTrips = [...(byYear.get(year) || [])].sort((a, b) =>
+      const yearTrips = (byYear.get(year) || []).toSorted((a, b) =>
         (a.startDate || "").localeCompare(b.startDate || "")
       );
       yearTrips.forEach((trip, index) => {
@@ -2242,8 +2242,8 @@ export default function AccountingClient({
                     </tr>
                   </thead>
                   <tbody>
-                    {[...filteredTrips]
-                      .sort(
+                    {filteredTrips
+                      .toSorted(
                         (a, b) =>
                           (a.startDate || "").localeCompare(
                             b.startDate || ""

@@ -80,15 +80,14 @@ export function useReservationPricing(
     courtRentalPrice,
   ]);
 
-  const groupedServices = useMemo(() => {
-    const groups: { [key: string]: ClubService[] } = {};
-    services.forEach((s) => {
-      const cat = s.category || "Други";
-      if (!groups[cat]) groups[cat] = [];
-      groups[cat].push(s);
-    });
-    return groups;
-  }, [services]);
+  const groupedServices = useMemo(
+    () =>
+      Object.groupBy(services, (s) => s.category || "Други") as Record<
+        string,
+        ClubService[]
+      >,
+    [services]
+  );
 
   return {
     isTwoClients,

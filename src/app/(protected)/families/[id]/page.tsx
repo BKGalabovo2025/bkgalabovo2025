@@ -191,7 +191,8 @@ const FamilyDetailsPage = () => {
                     className="h-9 rounded-xl border-zinc-100 bg-zinc-50/50 text-center font-bold transition-all focus:bg-white dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:bg-zinc-950"
                     autoFocus
                     onKeyDown={(e) => {
-                      if (e.key === "Enter") handleUpdateName();
+                      if (e.key === "Enter" && !e.nativeEvent.isComposing)
+                        handleUpdateName();
                       if (e.key === "Escape") setIsEditingName(false);
                     }}
                   />

@@ -238,7 +238,7 @@ export const SchoolLetterPrint = ({
             ev.attendees.some((a) => a.memberId === memberId));
 
         const nowMs = Date.now();
-        const sorted = [...rawEvents].sort((a, b) => {
+        const sorted = rawEvents.toSorted((a, b) => {
           const aPart = isMemberParticipant(a) ? 0 : 1;
           const bPart = isMemberParticipant(b) ? 0 : 1;
           if (aPart !== bPart) return aPart - bPart;

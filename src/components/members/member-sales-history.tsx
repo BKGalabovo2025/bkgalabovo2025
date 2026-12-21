@@ -188,14 +188,9 @@ export const MemberSalesHistory = ({
     {}
   );
 
-  const salesByYear: Record<number, typeof sales> = {};
-  sales.forEach((sale) => {
-    const year = new Date(sale.saleDate).getFullYear();
-    if (!salesByYear[year]) {
-      salesByYear[year] = [];
-    }
-    salesByYear[year].push(sale);
-  });
+  const salesByYear = Object.groupBy(sales, (sale) =>
+    new Date(sale.saleDate).getFullYear()
+  ) as Record<number, typeof sales>;
 
   const sortedYears = Object.keys(salesByYear)
     .map(Number)

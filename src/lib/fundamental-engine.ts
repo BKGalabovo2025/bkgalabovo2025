@@ -391,7 +391,7 @@ export function evaluateMemberFundamentals(
   const testsById = new Map(BADMINTON_TESTS.map((t) => [t.id, t]));
 
   // Подреждаме оценките от най-новата към най-старата
-  const sortedAssessments = [...ctx.assessments].sort(
+  const sortedAssessments = ctx.assessments.toSorted(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   );
 

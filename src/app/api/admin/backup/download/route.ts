@@ -98,7 +98,7 @@ export async function GET(request: NextRequest) {
       .get();
 
     const collectionsData: Record<string, unknown[]> = {};
-    const sortedDocs = [...subCollectionsSnap.docs].sort((a, b) => {
+    const sortedDocs = subCollectionsSnap.docs.toSorted((a, b) => {
       const idxA = Number(a.data().chunkIndex ?? 0);
       const idxB = Number(b.data().chunkIndex ?? 0);
       return idxA - idxB;

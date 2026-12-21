@@ -187,15 +187,10 @@ export default function AssessmentsClient({
           );
         });
 
-    return filtered.reduce(
-      (acc, curr) => {
-        const dateStr = curr.date.split("T")[0];
-        if (!acc[dateStr]) acc[dateStr] = [];
-        acc[dateStr].push(curr);
-        return acc;
-      },
-      {} as Record<string, MemberAssessment[]>
-    );
+    return Object.groupBy(
+      filtered,
+      (curr) => curr.date.split("T")[0]
+    ) as Record<string, MemberAssessment[]>;
   }, [history, searchQuery, members]);
 
   useEffect(() => {

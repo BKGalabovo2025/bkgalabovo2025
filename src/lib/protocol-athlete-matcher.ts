@@ -130,8 +130,8 @@ function tokensMatch(
   memberTokens: string[]
 ): boolean {
   if (extractedTokens.length < 2 || memberTokens.length < 2) return false;
-  const exSorted = [...extractedTokens].sort().join(" ");
-  const memSorted = [...memberTokens].sort().join(" ");
+  const exSorted = extractedTokens.toSorted().join(" ");
+  const memSorted = memberTokens.toSorted().join(" ");
   if (exSorted === memSorted) return true;
 
   // Match first + last token (ignoring middle name) in either order (Име Фамилия / Фамилия Име)
@@ -205,7 +205,7 @@ export function extractKnownMembersFromText(
     const variants = getMemberTokenVariants(m);
     for (const vt of variants) {
       const forward = ` ${vt.join(" ")} `;
-      const reversed = ` ${[...vt].reverse().join(" ")} `;
+      const reversed = ` ${vt.toReversed().join(" ")} `;
       const shortForward =
         vt.length > 2 ? ` ${vt[0]} ${vt[vt.length - 1]} ` : "";
       const shortReversed =

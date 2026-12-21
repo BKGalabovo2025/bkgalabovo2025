@@ -491,24 +491,15 @@ export default function ScheduleClient({
       !normalizedSearch && activeTab === "past"
         ? paginatedEvents
         : filteredEvents;
-    return (eventsToGroup || []).reduce(
-      (acc: Record<string, ScheduleEvent[]>, event: ScheduleEvent) => {
-        const date = new Date(event.startDate);
-        const month =
-          !normalizedSearch && activeTab === "current"
-            ? "Днес"
-            : date.toLocaleString("bg-BG", {
-                month: "long",
-                year: "numeric",
-              });
-        if (!acc[month]) {
-          acc[month] = [];
-        }
-        acc[month].push(event);
-        return acc;
-      },
-      {}
-    );
+    return Object.groupBy(eventsToGroup || [], (event: ScheduleEvent) => {
+      const date = new Date(event.startDate);
+      return !normalizedSearch && activeTab === "current"
+        ? "Днес"
+        : date.toLocaleString("bg-BG", {
+            month: "long",
+            year: "numeric",
+          });
+    }) as Record<string, ScheduleEvent[]>;
   }, [filteredEvents, paginatedEvents, activeTab, normalizedSearch]);
 
   // Reservations handlers

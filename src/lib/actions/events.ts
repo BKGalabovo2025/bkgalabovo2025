@@ -110,8 +110,8 @@ async function syncLinkedBusinessTripsParticipants(
       )
         ? tripData.participantsIds
         : [];
-      const prevSorted = [...prevParticipantsIds].sort().join(",");
-      const nextSorted = [...nextParticipantsIds].sort().join(",");
+      const prevSorted = prevParticipantsIds.toSorted().join(",");
+      const nextSorted = nextParticipantsIds.toSorted().join(",");
 
       const existingSignatures =
         (

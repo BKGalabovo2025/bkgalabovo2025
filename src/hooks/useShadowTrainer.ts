@@ -377,7 +377,7 @@ function rotatePlayers(
     }
   });
 
-  const sorted = [...currentSettings.activePlayers].sort((a, b) => {
+  const sorted = currentSettings.activePlayers.toSorted((a, b) => {
     const cA = playCountsRef.current[a.id] || 0;
     const cB = playCountsRef.current[b.id] || 0;
     if (cA !== cB) return cA - cB;

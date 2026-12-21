@@ -111,7 +111,7 @@ export function ParentAbsencesSectionView() {
       return memberMatch || parentMatch || noteMatch || reasonMatch;
     });
 
-    return filtered.slice().sort((a, b) => {
+    return filtered.toSorted((a, b) => {
       if (sortBy === "startDate") {
         return (a.startDate || "").localeCompare(b.startDate || "");
       }

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Loader2, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -325,7 +325,11 @@ export default function ExerciseFormDialog({
                 onChange={(e) => setCustomEq(e.target.value)}
                 placeholder="Добави друг уред..."
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" && customEq.trim()) {
+                  if (
+                    e.key === "Enter" &&
+                    !e.nativeEvent.isComposing &&
+                    customEq.trim()
+                  ) {
                     e.preventDefault();
                     if (!equipment.includes(customEq.trim())) {
                       setEquipment([...equipment, customEq.trim()]);
@@ -389,7 +393,11 @@ export default function ExerciseFormDialog({
                 onChange={(e) => setCustomReq(e.target.value)}
                 placeholder="Добави друго умение..."
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" && customReq.trim()) {
+                  if (
+                    e.key === "Enter" &&
+                    !e.nativeEvent.isComposing &&
+                    customReq.trim()
+                  ) {
                     e.preventDefault();
                     if (!prerequisites.includes(customReq.trim())) {
                       setPrerequisites([...prerequisites, customReq.trim()]);

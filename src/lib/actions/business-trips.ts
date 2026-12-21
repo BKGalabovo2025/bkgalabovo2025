@@ -249,12 +249,10 @@ export async function renumberAllBusinessTripsChronologicallyAction(
       return new Date(d).getFullYear() || 2026;
     };
 
-    const byYear: Record<number, (BusinessTrip & { id: string })[]> = {};
-    trips.forEach((t) => {
-      const y = yearOf(t);
-      if (!byYear[y]) byYear[y] = [];
-      byYear[y].push(t);
-    });
+    const byYear = Object.groupBy(trips, (t) => yearOf(t)) as Record<
+      number,
+      (BusinessTrip & { id: string })[]
+    >;
 
     const replaceTextNumbers = (
       text: string | undefined,

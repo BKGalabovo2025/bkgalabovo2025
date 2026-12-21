@@ -299,6 +299,7 @@ export const EventDialogForm: React.FC<EventDialogFormProps> = ({
     const target = e.target as HTMLElement;
     if (
       e.key === "Enter" &&
+      !e.nativeEvent.isComposing &&
       target.tagName !== "TEXTAREA" &&
       target.tagName !== "BUTTON"
     ) {

@@ -835,7 +835,7 @@ export function TripOverviewView() {
           </p>
         ) : (
           <ul className="space-y-2 max-h-72 overflow-y-auto pr-1">
-            {[...trip.editHistory].reverse().map((entry, idx) => (
+            {trip.editHistory.toReversed().map((entry, idx) => (
               <li
                 key={`${entry.at}-${idx}`}
                 className="rounded-xl border border-border bg-muted/40 px-3.5 py-2.5 text-xs"

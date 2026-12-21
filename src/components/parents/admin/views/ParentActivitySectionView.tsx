@@ -88,7 +88,7 @@ export function ParentActivitySectionView() {
       return nameMatch || phoneMatch || emailMatch || actionMatch || childMatch;
     });
 
-    return filtered.slice().sort((a, b) => {
+    return filtered.toSorted((a, b) => {
       if (sortBy === "nameAsc") {
         return (a.name || "").localeCompare(b.name || "", "bg");
       }

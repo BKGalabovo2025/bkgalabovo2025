@@ -444,7 +444,7 @@ export async function getDashboardDataServerAction(activeBranch: string) {
             .filter((e) => belongsToActiveBranch(e) && !e.isCancelled);
 
           // Sort events by start date
-          const sortedEvents = [...events].sort(
+          const sortedEvents = events.toSorted(
             (a, b) =>
               new Date(a.startDate).getTime() - new Date(b.startDate).getTime()
           );

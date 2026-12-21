@@ -327,7 +327,7 @@ export default function RecoveryReviewsClient({
       return true;
     });
 
-    return [...matches].sort((a, b) => {
+    return matches.toSorted((a, b) => {
       if (sortBy === "highest") {
         const ratingDiff = (b.overallRating || 0) - (a.overallRating || 0);
         if (ratingDiff !== 0) return ratingDiff;

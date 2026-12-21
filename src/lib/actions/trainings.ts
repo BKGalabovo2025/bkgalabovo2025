@@ -500,7 +500,7 @@ export async function getMemberActiveWorkoutForDateAction(
     }
 
     // Sort descending by createdAt
-    const sortedDocs = snap.docs.slice().sort((a, b) => {
+    const sortedDocs = snap.docs.toSorted((a, b) => {
       const aData = a.data() as Record<string, unknown>;
       const bData = b.data() as Record<string, unknown>;
       const aTime =

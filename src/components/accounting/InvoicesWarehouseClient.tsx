@@ -270,7 +270,7 @@ export default function InvoicesWarehouseClient({
           .toLowerCase()
           .split(/\s+/)
           .filter((w) => w.length >= 3);
-        const sorted = [...res.trips].sort((a, b) => {
+        const sorted = res.trips.toSorted((a, b) => {
           const score = (t: InvoiceTripLinkOption) => {
             let s = 0;
             if (invMonth && t.startDate?.startsWith(invMonth)) s += 5;

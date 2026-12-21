@@ -176,7 +176,7 @@ export const AttendeesDialog: React.FC<AttendeesDialogProps> = ({
   }, [members, searchTerm]);
 
   const sortedMembers = useMemo(() => {
-    return [...filteredMembers].sort((a, b) => {
+    return filteredMembers.toSorted((a, b) => {
       const aPresent = attendeeIds.has(a.id);
       const bPresent = attendeeIds.has(b.id);
       if (aPresent && !bPresent) return -1;
