@@ -3,18 +3,11 @@
 import { useEffect, useState } from "react";
 
 import { getClubFeeServicesAction } from "@/lib/actions/services";
-import { getFirebaseAuth } from "@/lib/firebase";
-import {
-  ClubFeeOption,
-  DEFAULT_CLUB_FEES,
-  filterTrainingServicesForDocuments,
-} from "@/lib/services-fees";
-import { ClubService } from "@/types";
+import { ClubFeeOption, DEFAULT_CLUB_FEES } from "@/lib/services-fees";
 
 /**
  * Hook that provides formatted training and membership fee options.
- * Fetches dynamic fees via server action first, and connects a real-time
- * listener only when a valid authenticated Firebase user is present.
+ * Fetches dynamic fees via cached Server Action (zero redundant client reads).
  */
 export function useClubFeeServices() {
   const [feeOptions, setFeeOptions] =
@@ -23,9 +16,8 @@ export function useClubFeeServices() {
 
   useEffect(() => {
     let isCancelled = false;
-    let unsubscribe: (() => void) | undefined;
 
-    // 1. Always load the latest fee options via Server Action (zero permissions issues)
+    // Load the latest fee options via cached Server Action (zero redundant client reads)
     getClubFeeServicesAction()
       .then((res) => {
         if (!isCancelled && res?.success && res.data && res.data.length > 0) {
@@ -34,58 +26,13 @@ export function useClubFeeServices() {
       })
       .catch(() => {
         // Fallback to default club fees silently
+      })
+      .finally(() => {
+        if (!isCancelled) setLoading(false);
       });
-
-    // 2. Only attach real-time Firestore listener if a Firebase Auth user is signed in
-    const auth = getFirebaseAuth();
-    if (!auth || !auth.currentUser) {
-      return () => {
-        isCancelled = true;
-      };
-    }
-
-    const attachListener = async () => {
-      try {
-        const [{ onSnapshot }, { getClubServicesCollection }] =
-          await Promise.all([
-            import("firebase/firestore"),
-            import("@/lib/firebase-collections"),
-          ]);
-        if (isCancelled) return;
-
-        // Verify currentUser is still present
-        if (!auth.currentUser) return;
-
-        const colRef = getClubServicesCollection();
-        unsubscribe = onSnapshot(
-          colRef,
-          (snapshot) => {
-            if (!snapshot.empty) {
-              const rawServices: ClubService[] = snapshot.docs.map((doc) => ({
-                ...doc.data(),
-                id: doc.id,
-              }));
-              const filtered = filterTrainingServicesForDocuments(rawServices);
-              setFeeOptions(filtered);
-            }
-            setLoading(false);
-          },
-          () => {
-            // Silently fallback without logging console permission warnings
-            setLoading(false);
-          }
-        );
-      } catch {
-        // Silently fallback without logging console errors
-        setLoading(false);
-      }
-    };
-
-    attachListener();
 
     return () => {
       isCancelled = true;
-      if (unsubscribe) unsubscribe();
     };
   }, []);
 

@@ -870,69 +870,78 @@ export async function getStandingsInsightsAction(
   try {
     const cleanSiteId = siteId || "bkgalabovo";
     await ensureAdminWithSite(undefined, cleanSiteId);
-    const adminDb = getAdminDb();
-    const prevKey = `${cleanSiteId}_${year - 1}`;
+    const cacheKey = `standings_insights:${cleanSiteId}:${year}`;
 
-    const [prevSnap, tripsSnap] = await Promise.all([
-      adminDb.collection("standings_report_docs").doc(prevKey).get(),
-      adminDb
-        .collection("business_trips")
-        .where("siteId", "==", cleanSiteId)
-        .limit(1000)
-        .get(),
-    ]);
+    const cached = await serverCache.get(
+      cacheKey,
+      async () => {
+        const adminDb = getAdminDb();
+        const prevKey = `${cleanSiteId}_${year - 1}`;
 
-    const prevData = (prevSnap.exists ? prevSnap.data() : {}) as {
-      manualRows?: StandingsRow[];
-      extractedByFileId?: Record<string, StandingsRow[]>;
-    };
-    const previousYearRows: StandingsRow[] = [
-      ...Object.values(prevData.extractedByFileId || {}).flat(),
-      ...(prevData.manualRows || []),
-    ];
+        const [prevSnap, tripsSnap] = await Promise.all([
+          adminDb.collection("standings_report_docs").doc(prevKey).get(),
+          adminDb
+            .collection("business_trips")
+            .where("siteId", "==", cleanSiteId)
+            .limit(1000)
+            .get(),
+        ]);
 
-    const trips: Array<{
-      tripId: string;
-      tournamentTitle: string;
-      tournamentDate: string;
-      attendees: Array<{ memberId?: string; name: string }>;
-    }> = [];
+        const prevData = (prevSnap.exists ? prevSnap.data() : {}) as {
+          manualRows?: StandingsRow[];
+          extractedByFileId?: Record<string, StandingsRow[]>;
+        };
+        const previousYearRows: StandingsRow[] = [
+          ...Object.values(prevData.extractedByFileId || {}).flat(),
+          ...(prevData.manualRows || []),
+        ];
 
-    for (const d of tripsSnap.docs) {
-      const trip = d.data() as BusinessTrip & {
-        startDate?: string;
-        departureDate?: string;
-        participants?: Array<{
-          memberId?: string;
-          id?: string;
-          name?: string;
-          fullName?: string;
-        }>;
-      };
-      const rawDate = trip.departureDate || trip.startDate || "";
-      const y = parseIsoYear(rawDate);
-      if (y !== year) continue;
-      const attendees = (trip.participants || [])
-        .map((p) => ({
-          memberId: p.memberId || p.id,
-          name: (p.name || p.fullName || "").trim(),
-        }))
-        .filter((a) => Boolean(a.name));
-      if (attendees.length === 0) continue;
-      trips.push({
-        tripId: d.id,
-        tournamentTitle: trip.title || "Командировка",
-        tournamentDate: rawDate.slice(0, 10),
-        attendees,
-      });
-    }
+        const trips: Array<{
+          tripId: string;
+          tournamentTitle: string;
+          tournamentDate: string;
+          attendees: Array<{ memberId?: string; name: string }>;
+        }> = [];
 
-    trips.sort((a, b) => b.tournamentDate.localeCompare(a.tournamentDate));
+        for (const d of tripsSnap.docs) {
+          const trip = d.data() as BusinessTrip & {
+            startDate?: string;
+            departureDate?: string;
+            participants?: Array<{
+              memberId?: string;
+              id?: string;
+              name?: string;
+              fullName?: string;
+            }>;
+          };
+          const rawDate = trip.departureDate || trip.startDate || "";
+          const y = parseIsoYear(rawDate);
+          if (y !== year) continue;
+          const attendees = (trip.participants || [])
+            .map((p) => ({
+              memberId: p.memberId || p.id,
+              name: (p.name || p.fullName || "").trim(),
+            }))
+            .filter((a) => Boolean(a.name));
+          if (attendees.length === 0) continue;
+          trips.push({
+            tripId: d.id,
+            tournamentTitle: trip.title || "Командировка",
+            tournamentDate: rawDate.slice(0, 10),
+            attendees,
+          });
+        }
+
+        trips.sort((a, b) => b.tournamentDate.localeCompare(a.tournamentDate));
+        return { previousYearRows, trips };
+      },
+      15 * 60_000
+    );
 
     return {
       success: true,
-      previousYearRows,
-      trips,
+      previousYearRows: cached.previousYearRows,
+      trips: cached.trips,
     };
   } catch (error) {
     return {

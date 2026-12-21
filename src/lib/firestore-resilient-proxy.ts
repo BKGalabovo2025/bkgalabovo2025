@@ -13,7 +13,7 @@
 
 import * as admin from "firebase-admin";
 
-const CIRCUIT_RESET_MS = 30 * 60 * 1000; // 30 minutes (free Spark quota protection)
+const CIRCUIT_RESET_MS = 60 * 60 * 1000; // 60 minutes (free Spark quota protection)
 
 let isPrimaryQuotaExhausted = false;
 let quotaExhaustedTimestamp: number | null = null;

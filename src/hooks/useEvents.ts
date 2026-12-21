@@ -3,6 +3,7 @@ import {
   deleteDoc,
   doc,
   DocumentSnapshot,
+  getDocs,
   onSnapshot,
   setDoc,
   Timestamp,
@@ -226,31 +227,33 @@ export const useEvents = () => {
     return () => unsubscribe();
   }, [activeBranch, authLoading, user, docToEnrichedEvent]);
 
-  // --- Phase 3: Past events — delayed background load (300ms) ---
+  // --- Phase 3: Past events — one-shot fetch (saves Spark onSnapshot reads) ---
   useEffect(() => {
     if (authLoading || !user) return;
     setIsPastLoading(true);
-    let unsubscribe: () => void;
+    let cancelled = false;
 
     const timer = setTimeout(() => {
       const q = getPastEventsQuery();
 
-      unsubscribe = onSnapshot(
-        q,
-        (snapshot) => {
+      getDocs(q)
+        .then((snapshot) => {
+          if (cancelled) return;
           const eventsData = snapshot.docs
             .map(docToEnrichedEvent)
             .filter(Boolean) as ScheduleEvent[];
           setPastEvents(eventsData);
           setIsPastLoading(false);
-        },
-        (err) => {
+        })
+        .catch((err) => {
+          if (cancelled) return;
           console.warn(
-            "Client onSnapshot for past events failed, falling back to server feed:",
+            "Client getDocs for past events failed, falling back to server feed:",
             err
           );
           getEventsFeedAction({ siteId: activeBranch, timeframe: "past" })
             .then((res) => {
+              if (cancelled) return;
               if (res.success && res.events.length > 0) {
                 const enriched = res.events
                   .map((ev) =>
@@ -266,17 +269,14 @@ export const useEvents = () => {
               setIsPastLoading(false);
             })
             .catch(() => {
-              setIsPastLoading(false);
+              if (!cancelled) setIsPastLoading(false);
             });
-        }
-      );
+        });
     }, 300);
 
     return () => {
+      cancelled = true;
       clearTimeout(timer);
-      if (unsubscribe) {
-        unsubscribe();
-      }
     };
   }, [activeBranch, authLoading, user, docToEnrichedEvent]);
 
