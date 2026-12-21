@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Eye,
   FileDown,
+  FileSpreadsheet,
   FileText,
   Info,
   Landmark,
@@ -62,6 +63,7 @@ import {
   saveSubsidyReportAction,
 } from "@/lib/actions/subsidies";
 import { generatePdfFromElement } from "@/lib/html-to-pdf";
+import { exportSubsidyAppendix4Excel } from "@/lib/subsidy-appendix4-excel";
 import {
   computeSubsidyPointLimits,
   getDefaultCapSettings,
@@ -130,6 +132,7 @@ export default function SubsidiesReport({
   );
   const [trips, setTrips] = useState<SubsidyTripOption[]>([]);
   const [openedTrip, setOpenedTrip] = useState<SubsidyTripOption | null>(null);
+  const [isExportingExcel, setIsExportingExcel] = useState(false);
   const [suggestions, setSuggestions] = useState<
     SubsidyCombinationSuggestion[]
   >([]);
@@ -1619,6 +1622,37 @@ export default function SubsidiesReport({
             >
               <FileText className="size-3.5 text-blue-600" />
               Word
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={isExportingExcel}
+              onClick={async () => {
+                setIsExportingExcel(true);
+                try {
+                  await exportSubsidyAppendix4Excel(
+                    activeReport,
+                    totals.selectedTripsList
+                  );
+                  toast.success(
+                    "Експортирано е официалното Приложение 4 (Excel)."
+                  );
+                } catch (err) {
+                  console.error("Appendix 4 Excel export error:", err);
+                  toast.error("Грешка при генериране на Excel файла.");
+                } finally {
+                  setIsExportingExcel(false);
+                }
+              }}
+              className="h-9 gap-1.5 border-emerald-300 text-xs font-medium text-emerald-800 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-300 dark:hover:bg-emerald-950/40"
+              title="Официален Excel шаблон Приложение 4 (Финансов отчет + Опис документи с живи формули)"
+            >
+              {isExportingExcel ? (
+                <Loader2 className="size-3.5 animate-spin" />
+              ) : (
+                <FileSpreadsheet className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+              )}
+              Приложение 4 (Excel)
             </Button>
             <Button
               type="button"
