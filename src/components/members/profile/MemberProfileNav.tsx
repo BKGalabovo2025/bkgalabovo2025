@@ -125,7 +125,7 @@ export function MemberProfileNav() {
         aria-label="Подстраници на досието на члена"
         className="sticky top-14 z-20 -mx-3 border-b border-border/80 bg-white/95 px-3 py-2.5 backdrop-blur-md sm:top-16 sm:-mx-6 sm:px-6 dark:bg-zinc-950/95"
       >
-        <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto lg:grid lg:grid-cols-6 lg:gap-2 lg:overflow-visible">
+        <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto lg:flex-wrap lg:gap-2 lg:overflow-visible">
           {MEMBER_PROFILE_SECTIONS.map((section) => {
             const href = getMemberSectionHref(memberId, section);
             const isActive = section.id === activeId;
@@ -142,7 +142,7 @@ export function MemberProfileNav() {
                     href={href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "group flex h-9 shrink-0 items-center gap-2 rounded-xl border px-3 text-xs font-medium whitespace-nowrap transition-all select-none lg:w-full lg:shrink",
+                      "group flex h-9 shrink-0 items-center gap-2 rounded-xl border px-3 text-xs font-medium whitespace-nowrap transition-all select-none",
                       isActive
                         ? "border-zinc-950 bg-zinc-950 font-semibold text-white shadow-xs dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950"
                         : "border-border/80 bg-muted/50 text-foreground/80 hover:border-zinc-300 hover:bg-muted hover:text-foreground dark:hover:border-zinc-700",
@@ -158,12 +158,12 @@ export function MemberProfileNav() {
                         !isActive && accent?.icon
                       )}
                     />
-                    <span className="truncate">{section.label}</span>
+                    <span>{section.label}</span>
                     {statusDotClass && (
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "ml-auto size-1.5 shrink-0 rounded-full",
+                          "size-1.5 shrink-0 rounded-full",
                           statusDotClass
                         )}
                       />
