@@ -29,6 +29,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { saveMmsPassportAction } from "@/lib/actions/mms";
+import { computeFacilityContractStatus } from "@/lib/mms-analytics";
 import { toBgn } from "@/lib/mms-export";
 import type {
   MmsClubPassport,
@@ -167,8 +168,6 @@ export function MmsPassportTab({
       previousFunding: prev.previousFunding.filter((r) => r.id !== id),
     }));
   };
-
-  const todayIso = new Date().toISOString().slice(0, 10);
 
   return (
     <div className="space-y-6">
@@ -520,7 +519,7 @@ export function MmsPassportTab({
 
         <div className="space-y-3">
           {form.facilityContracts.map((fac) => {
-            const isExpired = Boolean(fac.validTo && fac.validTo < todayIso);
+            const expiry = computeFacilityContractStatus(fac.validTo);
             return (
               <div
                 key={fac.id}
@@ -532,14 +531,19 @@ export function MmsPassportTab({
                       {fac.isAnnex ? "Анекс" : "Основен договор"}
                     </Badge>
                     {fac.validTo ? (
-                      isExpired ? (
+                      expiry.state === "expired" ? (
                         <Badge className="gap-1 bg-rose-100 text-rose-800">
-                          <AlertTriangle className="size-3" /> Изтекъл (
+                          <AlertTriangle className="size-3" /> {expiry.label} (
+                          {fac.validTo})
+                        </Badge>
+                      ) : expiry.state === "expiring" ? (
+                        <Badge className="gap-1 bg-amber-100 text-amber-800">
+                          <AlertTriangle className="size-3" /> {expiry.label} (
                           {fac.validTo})
                         </Badge>
                       ) : (
                         <Badge className="gap-1 bg-emerald-100 text-emerald-800">
-                          <CheckCircle2 className="size-3" /> Валиден до{" "}
+                          <CheckCircle2 className="size-3" /> {expiry.label} до{" "}
                           {fac.validTo}
                         </Badge>
                       )

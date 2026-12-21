@@ -49,6 +49,7 @@ import type {
 } from "@/types/mms.types";
 
 import { MmsProtocolEditor } from "./MmsProtocolEditor";
+import { MmsReportInsightsCard } from "./MmsReportInsightsCard";
 
 interface MmsReportTabProps {
   siteId: string;
@@ -322,6 +323,41 @@ export function MmsReportTab({
 
   return (
     <div className="space-y-6">
+      <MmsReportInsightsCard
+        siteId={siteId}
+        project={project}
+        liveContext={liveContext}
+        onInsertStandingsText={(text) => {
+          const sections = [...(project.report.textSections || [])];
+          const targetIdx = sections.findIndex(
+            (s) =>
+              s.key.toLowerCase().includes("result") ||
+              s.title.toLowerCase().includes("резултат") ||
+              s.title.toLowerCase().includes("класиран")
+          );
+          if (targetIdx >= 0) {
+            sections[targetIdx] = {
+              ...sections[targetIdx],
+              content: sections[targetIdx].content
+                ? `${sections[targetIdx].content}\n\n${text}`
+                : text,
+              updatedAt: new Date().toISOString(),
+            };
+          } else {
+            sections.push({
+              key: `standings_${project.year}`,
+              title: `Постигнати спортни резултати (${project.year} г.)`,
+              content: text,
+              sourceLabel: "Модул „Класирания“ (/reports/standings)",
+              updatedAt: new Date().toISOString(),
+            });
+          }
+          onProjectChange({
+            ...project,
+            report: { ...project.report, textSections: sections },
+          });
+        }}
+      />
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">

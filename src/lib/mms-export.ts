@@ -1,5 +1,3 @@
-import ExcelJS from "exceljs";
-
 import {
   BGN_PER_EUR,
   type MmsClubPassport,
@@ -134,6 +132,7 @@ export async function exportMmsApplicationExcel(
   passport: MmsClubPassport,
   liveContext: MmsLiveSystemContext
 ) {
+  const { default: ExcelJS } = await import("exceljs");
   const wb = new ExcelJS.Workbook();
 
   // Sheet 1: Таблица № 1 Спортисти
@@ -285,6 +284,7 @@ export async function exportMmsReportExcel(
   passport: MmsClubPassport,
   liveContext: MmsLiveSystemContext
 ) {
+  const { default: ExcelJS } = await import("exceljs");
   const wb = new ExcelJS.Workbook();
 
   // Sheet 1: Приложение 3, т. 1 — Списък на спортистите
@@ -436,4 +436,91 @@ export async function exportMmsReportExcel(
     }),
     `MMS_Otchet_BK_Galabovo_${project.year}.xlsx`
   );
+}
+
+/**
+ * Generates a full client-side ZIP package containing the MMS application,
+ * narrative report, document registry CSV, and summary README (0 server cost).
+ */
+export async function exportMmsZipPackage(
+  project: MmsYearProject,
+  passport: MmsClubPassport,
+  liveContext?: MmsLiveSystemContext | null
+) {
+  const { default: JSZip } = await import("jszip");
+  const zip = new JSZip();
+  const folder = zip.folder(`MMS_BK_Galabovo_${project.year}`);
+  if (!folder) return;
+
+  const renderSectionsDoc = (
+    title: string,
+    sections: Array<{ title: string; content: string; sourceLabel: string }>
+  ) =>
+    "\ufeff" +
+    `<!DOCTYPE html><html lang="bg"><head><meta charset="utf-8" /><title>${escapeHtml(title)}</title></head><body>` +
+    `<h1>${escapeHtml(title)}</h1><p>${escapeHtml(passport.clubName)} • ЕИК ${escapeHtml(passport.eik || "...")}</p>` +
+    sections
+      .map(
+        (s) =>
+          `<h2>${escapeHtml(s.title)}</h2><p><em>Източник: ${escapeHtml(s.sourceLabel)}</em></p><p>${escapeHtml(s.content || "[ЛИПСВА В СИСТЕМАТА]")}</p>`
+      )
+      .join("") +
+    `</body></html>`;
+
+  folder.file(
+    `01_Kandidatstvane_${project.year}.doc`,
+    renderSectionsDoc(
+      `Проект за кандидатстване ММС — ${project.year} г.`,
+      project.application.textSections || []
+    )
+  );
+  folder.file(
+    `02_Otchet_${project.year}.doc`,
+    renderSectionsDoc(
+      `Съдържателен отчет ММС — ${project.year} г.`,
+      project.report.textSections || []
+    )
+  );
+
+  const registryCsvRows = [
+    "No;Дейност;Документ;Номер;Дата;Доставчик;Описание;Сума EUR;Сума BGN;Платежно доказателство",
+    ...(project.report.documentRegistry || []).map((r) =>
+      [
+        r.orderNo,
+        r.activityLabel,
+        r.docType,
+        r.docNumber,
+        r.docDate,
+        r.supplier,
+        r.description,
+        r.amountEur.toFixed(2),
+        toBgn(r.amountEur).toFixed(2),
+        r.hasPaymentProof ? "Да" : "Не",
+      ]
+        .map((v) => String(v || "").replace(/;/g, ","))
+        .join(";")
+    ),
+  ];
+  folder.file(
+    `03_Opis_Dokumenti_${project.year}.csv`,
+    "\ufeff" + registryCsvRows.join("\n")
+  );
+
+  const summary = [
+    `ММС ПАКЕТ — ${passport.clubName} (${project.year} г.)`,
+    `ЕИК: ${passport.eik || "—"}`,
+    `Договор №: ${project.rules.contractNumber || "—"}`,
+    `Одобрен бюджет: ${project.rules.approvedTotalEur || 0} EUR (${toBgn(project.rules.approvedTotalEur || 0)} BGN)`,
+    `Брой документи в описа: ${(project.report.documentRegistry || []).length}`,
+    liveContext
+      ? `Членове: ${liveContext.athletes.length} • Командировки: ${liveContext.trips.length}`
+      : "",
+    `Генериран на: ${new Date().toLocaleString("bg-BG")}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+  folder.file("README.txt", "\ufeff" + summary);
+
+  const blob = await zip.generateAsync({ type: "blob" });
+  downloadBlob(blob, `MMS_Paket_BK_Galabovo_${project.year}.zip`);
 }
