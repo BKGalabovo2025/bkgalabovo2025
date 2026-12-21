@@ -521,6 +521,16 @@ export async function updateStandingRowAction(
       // ignore backup warning
     }
     serverCache.invalidate(`standings_report:${cleanSiteId}:${year}`);
+    const updatedRow =
+      manualRows.find((r) => r.id === rowId) ||
+      Object.values(extractedByFileId)
+        .flat()
+        .find((r) => r.id === rowId);
+    if (updatedRow) {
+      const { learnFromStandingsRows } =
+        await import("@/lib/standings-ai-memory");
+      await learnFromStandingsRows(cleanSiteId, [updatedRow]);
+    }
     return { success: true };
   } catch (error) {
     return {

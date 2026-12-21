@@ -13,6 +13,11 @@ import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { readStoredFileBuffer } from "@/lib/server/stored-file-reader";
 import { serverCache } from "@/lib/server-cache";
 import {
+  formatStandingsMemoryForPrompt,
+  learnFromStandingsRows,
+  loadStandingsAiMemory,
+} from "@/lib/standings-ai-memory";
+import {
   inferAgeGroupFromText,
   normalizeStandingsDiscipline,
   parseRtfStandingsForClub,
@@ -107,6 +112,7 @@ export async function POST(req: NextRequest) {
 
     const lowerName = name.toLowerCase();
     let extractedRows: StandingsRow[] = [];
+    const aliasesByCanonicalName: Record<string, string[]> = {};
 
     if (lowerName.endsWith(".rtf")) {
       const rtfParsed = parseRtfStandingsForClub(
@@ -162,18 +168,24 @@ export async function POST(req: NextRequest) {
         .map((m) => `${m.firstName} ${m.lastName}`.trim())
         .join(", ");
 
+      const aiMemory = await loadStandingsAiMemory(siteId);
+      const memoryBlock = formatStandingsMemoryForPrompt(aiMemory);
+
       const promptText = `Ти си спортен администратор на „Бадминтон клуб Гълъбово“ (БК Гълъбово).
 Анализирай прикачения файл с класиране/протоколи от състезанието „${tournamentTitle}“.
 КРИТИЧНО ПРАВИЛО ЗА КЛУБНА ПРИНАДЛЕЖНОСТ:
 Извлечи ЕДИНСТВЕНО състезателите (или отборите), за които в протокола пише, че са от нашия клуб:
 „БАДМИНТОН КЛУБ ГЪЛЪБОВО“, „БК ГЪЛЪБОВО“, „ГЪЛЪБОВО“, „BADMINTON CLUB GALABOVO“, „BADMINTON KLUB GALABOVO“, „BK GALABOVO“ (или „BUL Galabovo“).
 НИКОГА не включвай състезатели от други клубове (Хасково, Стара Загора, Първомай, София, Варна, Свиленград, Пазарджик и др.), дори и да имат сходни имена.
+КРЪСТОСАНО ТЪРСЕНЕ МЕЖДУ ВСИЧКИ КАТЕГОРИИ И ДИСЦИПЛИНИ (МНОГО ВАЖНО!):
+- Щом откриеш даден състезател от БК Гълъбово в ЕДНА категория/дисциплина (напр. Единично U13), ЗАДЪЛЖИТЕЛНО провери за същия състезател във ВСИЧКИ ОСТАНАЛИ таблици, възрастови групи и дисциплини в целия документ (напр. Двойки момчета/момичета, Смесени двойки, както и по-горна възраст U15/U17/U19 и др.).
+- Често в двойките или в други категории името на клуба може да е съкратено или да липсва до името на втория играч — ако състезателят вече е потвърден като наш в същия турнир (или е в паметта на клуба по-долу), задължително включи и този негов резултат!
 Извлечи АБСОЛЮТНО ВСИЧКИ заети места на нашите състезатели — БЕЗ ЗНАЧЕНИЕ от мястото (вкл. 1, 2, 3/4, 5/8, 9/16, 17/32, 33 и т.н.).
 За ОТБОРНИ ПЪРВЕНСТВА (ДОП): ако в протокола е посочено класирането на отбора „БК Гълъбово“ / „Бадминтон клуб Гълъбово“ / „Гълъбово“, ЗАДЪЛЖИТЕЛНО го извлечи с "athleteName": "БК Гълъбово" (и отделно извлечи имената на състезателите, ако са изписани в състава на отбора в документа).
 ЗАДЪЛЖИТЕЛНО за всяка дисциплина преброй РЕАЛНИЯ брой редове с участници / двойки / отбори в таблицата на тази дисциплина (колона „competitionCount“).
 ВАЖНО: НЕ взимай автоматично горната граница на последния диапазон (например НЕ пиши "24" само защото пише "17/24", ако реалните редове в таблицата са 22 → запиши "22"; и при двойки НЕ пиши "12" от "9/12" и НЕ пиши 22, ако реалните двойки са 11 → запиши "11", като броиш реалните двойки по 1, не поотделно играчите; при отборно първенство — реалния брой участващи отбори).
 Съкращения на дисциплини: МЕ = Мъже единично (singles), ЖЕ = Жени единично (singles), МД = Мъже двойки (doubles_men), ЖД = Жени двойки (doubles_women), СмД / СМДВ = Смесени двойки (mixed_doubles).
-
+${memoryBlock}
 Списък с клубните състезатели на БК Гълъбово:
 ${clubRosterList}
 
@@ -306,6 +318,15 @@ ${clubRosterList}
         if (!isClubTeam && !matchedMember) continue;
 
         const canonicalName = matchedMember ? matchedMember.fullName : rawClean;
+        if (
+          matchedMember &&
+          rawClean.toLowerCase() !== canonicalName.toLowerCase()
+        ) {
+          aliasesByCanonicalName[canonicalName] = [
+            ...(aliasesByCanonicalName[canonicalName] || []),
+            rawClean,
+          ];
+        }
         const discipline = normalizeStandingsDiscipline(
           `${item.discipline || ""} ${item.disciplineLabel || ""}`,
           matchedMember?.gender
@@ -399,6 +420,14 @@ ${clubRosterList}
     }
 
     serverCache.invalidate(`standings_report:${siteId}:${year}`);
+
+    // Self-learning: update club standings memory with discovered categories, ages, disciplines, partners, and aliases
+    await learnFromStandingsRows(
+      siteId,
+      extractedRows,
+      aliasesByCanonicalName,
+      true
+    );
 
     return NextResponse.json({
       success: true,
