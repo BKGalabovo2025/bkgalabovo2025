@@ -15,6 +15,7 @@ import {
   Shield,
   Sparkles,
   Trash2,
+  Trophy,
   User,
   XCircle,
 } from "lucide-react";
@@ -26,6 +27,7 @@ import { toast } from "sonner";
 import { SignaturePadDialog } from "@/components/business-trips/SignaturePadDialog";
 import { BentoCard } from "@/components/ui/bento-card";
 import { Button } from "@/components/ui/button";
+import { getMemberStandingsAction } from "@/lib/actions/standings-report";
 import {
   batchApplyAthleteSignatureToTripsAction,
   clearMemberStoredSignatureAction,
@@ -43,6 +45,10 @@ import { confirmDialog } from "@/lib/confirm-dialog";
 import { formatDateShort } from "@/lib/date-utils";
 import { businessTripService } from "@/services/business-trip-service";
 import { BusinessTrip } from "@/types/business-trip.types";
+import {
+  STANDINGS_DISCIPLINE_LABELS,
+  type StandingsRow,
+} from "@/types/standings-report.types";
 
 import { useMemberProfileContext } from "../MemberProfileContext";
 
@@ -50,6 +56,9 @@ export function MemberTripsTabView() {
   const router = useRouter();
   const { memberId, member, fullName, refetch } = useMemberProfileContext();
   const [trips, setTrips] = useState<BusinessTrip[]>([]);
+  const [standings, setStandings] = useState<
+    Array<StandingsRow & { matchConfidence: number }>
+  >([]);
   const [loading, setLoading] = useState(true);
   const [isPadOpen, setIsPadOpen] = useState(false);
   const [targetTripId, setTargetTripId] = useState<string | null>(null);
@@ -75,17 +84,27 @@ export function MemberTripsTabView() {
 
   const loadTrips = useCallback(async () => {
     try {
-      const data = await businessTripService.getTripsByMemberId(
-        memberId,
-        member.siteId || "bkgalabovo"
-      );
+      const [data, stRes] = await Promise.all([
+        businessTripService.getTripsByMemberId(
+          memberId,
+          member.siteId || "bkgalabovo"
+        ),
+        getMemberStandingsAction({
+          memberId,
+          memberName: fullName,
+          siteId: member.siteId || "bkgalabovo",
+        }),
+      ]);
       setTrips(data);
+      if (stRes.success) {
+        setStandings(stRes.rows);
+      }
     } catch (err) {
       console.error("Грешка при зареждане на командировките на члена:", err);
     } finally {
       setLoading(false);
     }
-  }, [memberId, member.siteId]);
+  }, [memberId, fullName, member.siteId]);
 
   useEffect(() => {
     setLoading(true);
@@ -846,6 +865,59 @@ export function MemberTripsTabView() {
           </div>
         )}
       </div>
+
+      {standings.length > 0 && (
+        <BentoCard className="p-4 sm:p-5 rounded-2xl border border-amber-200/70 bg-amber-50/30 dark:border-amber-900/50 dark:bg-amber-950/15">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-foreground">
+              <Trophy className="size-4 text-amber-500" />
+              Класирания от състезания ({standings.length})
+            </h3>
+            <Link
+              href="/reports/standings"
+              className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+            >
+              Отчет на класиранията
+              <ExternalLink className="size-3" />
+            </Link>
+          </div>
+          <div className="divide-y divide-border/70 rounded-xl border border-border/70 bg-card">
+            {standings.map((s) => (
+              <div
+                key={s.id}
+                className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs"
+              >
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="font-semibold text-foreground">
+                      {s.tournamentTitle}
+                    </span>
+                    <span className="text-[11px] text-muted-foreground">
+                      {s.tournamentDate || "—"}
+                    </span>
+                    {s.matchConfidence < 100 && (
+                      <span className="rounded-full bg-indigo-50 px-1.5 py-0.5 text-[9px] font-semibold text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300">
+                        Съвпадение {s.matchConfidence}%
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground">
+                    {s.ageGroup} ·{" "}
+                    {STANDINGS_DISCIPLINE_LABELS[s.discipline] || s.discipline}
+                    {s.partnerName ? ` · Партньор: ${s.partnerName}` : ""}
+                    {s.competitionCount
+                      ? ` · Конкуренция: ${s.competitionCount}`
+                      : ""}
+                  </p>
+                </div>
+                <span className="inline-flex min-w-10 items-center justify-center rounded-md bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-950 dark:bg-amber-900/50 dark:text-amber-200">
+                  {s.place}
+                </span>
+              </div>
+            ))}
+          </div>
+        </BentoCard>
+      )}
 
       {isPadOpen && (
         <SignaturePadDialog

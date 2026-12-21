@@ -146,20 +146,95 @@ function tokensMatch(
   );
 }
 
+function levenshteinDistance(a: string, b: string): number {
+  const m = a.length;
+  const n = b.length;
+  if (m === 0) return n;
+  if (n === 0) return m;
+  const prev = Array.from({ length: n + 1 }, (_, i) => i);
+  const curr = new Array<number>(n + 1).fill(0);
+  for (let i = 1; i <= m; i++) {
+    curr[0] = i;
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+    }
+    for (let j = 0; j <= n; j++) prev[j] = curr[j];
+  }
+  return prev[n];
+}
+
+function stringSimilarityPercent(a: string, b: string): number {
+  if (!a || !b) return 0;
+  if (a === b) return 100;
+  const maxLen = Math.max(a.length, b.length);
+  const dist = levenshteinDistance(a, b);
+  return Math.round(((maxLen - dist) / maxLen) * 100);
+}
+
+/**
+ * Matches an extracted athlete name (Bulgarian Cyrillic, Latin transliteration,
+ * 3-name patronymic, reversed order, or minor OCR typos) against club members
+ * and returns the best match with confidence (0–100, minimum 85%).
+ */
+export function matchAthleteWithConfidence(
+  extractedName: string,
+  members: SimpleMemberRef[],
+  minConfidence = 85
+): { member: SimpleMemberRef; confidence: number } | null {
+  const exTokens = normalizeNameToLatinTokens(extractedName);
+  if (exTokens.length < 2) return null;
+
+  const exCleanRaw = extractedName.replace(/\s+/g, " ").trim().toLowerCase();
+  const exFirstLast = `${exTokens[0]} ${exTokens[exTokens.length - 1]}`;
+  const exLastFirst = `${exTokens[exTokens.length - 1]} ${exTokens[0]}`;
+  const exSorted = exTokens.toSorted().join(" ");
+
+  let best: { member: SimpleMemberRef; confidence: number } | null = null;
+
+  for (const member of members) {
+    const displayLower = getMemberDisplayName(member).toLowerCase();
+    if (displayLower === exCleanRaw) {
+      return { member, confidence: 100 };
+    }
+
+    const variants = getMemberTokenVariants(member);
+    for (const vt of variants) {
+      const memSorted = vt.toSorted().join(" ");
+      if (exSorted === memSorted) {
+        const score = 99;
+        if (!best || score > best.confidence)
+          best = { member, confidence: score };
+        continue;
+      }
+
+      if (tokensMatch(exTokens, vt)) {
+        const score = 97;
+        if (!best || score > best.confidence)
+          best = { member, confidence: score };
+        continue;
+      }
+
+      const memFirstLast = `${vt[0]} ${vt[vt.length - 1]}`;
+      const sim = Math.max(
+        stringSimilarityPercent(exFirstLast, memFirstLast),
+        stringSimilarityPercent(exLastFirst, memFirstLast),
+        stringSimilarityPercent(exSorted, memSorted)
+      );
+      if (sim >= minConfidence && (!best || sim > best.confidence)) {
+        best = { member, confidence: Math.min(sim, 96) };
+      }
+    }
+  }
+
+  return best;
+}
+
 export function matchExtractedAthleteToMember(
   extractedName: string,
   members: SimpleMemberRef[]
 ): SimpleMemberRef | null {
-  const exTokens = normalizeNameToLatinTokens(extractedName);
-  if (exTokens.length < 2) return null;
-
-  for (const member of members) {
-    const variants = getMemberTokenVariants(member);
-    if (variants.some((vt) => tokensMatch(exTokens, vt))) {
-      return member;
-    }
-  }
-  return null;
+  return matchAthleteWithConfidence(extractedName, members, 97)?.member ?? null;
 }
 
 export function getMemberDisplayName(member: SimpleMemberRef): string {

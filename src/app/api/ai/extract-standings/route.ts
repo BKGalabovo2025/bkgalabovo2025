@@ -9,6 +9,7 @@ import {
   callGeminiWithFallback,
   resolveGeminiApiKey as resolveSharedGeminiKey,
 } from "@/lib/gemini-mms";
+import { matchAthleteWithConfidence } from "@/lib/protocol-athlete-matcher";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { readStoredFileBuffer } from "@/lib/server/stored-file-reader";
 import { serverCache } from "@/lib/server-cache";
@@ -252,57 +253,26 @@ ${clubRosterList}
         partnerName?: string;
       }>;
 
-      type MatchedMember = { id: string; fullName: string; gender?: string };
-      const memberByLower = new Map<string, MatchedMember>();
-      const memberByReversed = new Map<string, MatchedMember>();
-      const rosterTokens = clubMembers.map((m) => {
+      const memberRefById = new Map<
+        string,
+        { id: string; fullName: string; gender?: string }
+      >();
+      const simpleRoster = clubMembers.map((m) => {
         const fullName = `${m.firstName} ${m.lastName}`
           .replace(/\s+/g, " ")
           .trim();
-        const entry: MatchedMember = {
+        memberRefById.set(m.id, {
           id: m.id,
           fullName,
           gender: m.gender ?? undefined,
-        };
-        const lowerFull = fullName.toLowerCase();
-        memberByLower.set(lowerFull, entry);
-        const rev = `${m.lastName} ${m.firstName}`
-          .replace(/\s+/g, " ")
-          .trim()
-          .toLowerCase();
-        if (rev) memberByReversed.set(rev, entry);
+        });
         return {
-          entry,
-          first: m.firstName.trim().toLowerCase(),
-          last: m.lastName.trim().toLowerCase(),
+          id: m.id,
+          firstName: m.firstName,
+          lastName: m.lastName,
+          name: fullName,
         };
       });
-
-      const matchClubMember = (rawName: string): MatchedMember | undefined => {
-        const cleanNorm = rawName.replace(/\s+/g, " ").trim().toLowerCase();
-        const exact =
-          memberByLower.get(cleanNorm) || memberByReversed.get(cleanNorm);
-        if (exact) return exact;
-        const parts = cleanNorm.split(" ").filter(Boolean);
-        if (parts.length >= 3) {
-          const firstLast = `${parts[0]} ${parts[parts.length - 1]}`;
-          const lastFirst = `${parts[parts.length - 1]} ${parts[0]}`;
-          const triMatch =
-            memberByLower.get(firstLast) || memberByReversed.get(lastFirst);
-          if (triMatch) return triMatch;
-        }
-        if (parts.length >= 2) {
-          const matched = rosterTokens.filter(
-            (r) =>
-              r.first &&
-              r.last &&
-              parts.includes(r.first) &&
-              parts.includes(r.last)
-          );
-          if (matched.length === 1) return matched[0].entry;
-        }
-        return undefined;
-      };
 
       const seenRowKeys = new Set<string>();
       let deduplicatedCount = 0;
@@ -314,7 +284,10 @@ ${clubRosterList}
         const lowerClean = rawClean.toLowerCase();
         const isClubTeam =
           lowerClean.includes("гълъбово") || lowerClean.includes("galabovo");
-        const matchedMember = matchClubMember(rawClean);
+        const fuzzy = matchAthleteWithConfidence(rawClean, simpleRoster, 85);
+        const matchedMember = fuzzy
+          ? memberRefById.get(fuzzy.member.id)
+          : undefined;
         if (!isClubTeam && !matchedMember) continue;
 
         const canonicalName = matchedMember ? matchedMember.fullName : rawClean;

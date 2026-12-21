@@ -541,6 +541,67 @@ export async function updateStandingRowAction(
   }
 }
 
+export async function getMemberStandingsAction(params: {
+  memberId: string;
+  memberName: string;
+  siteId?: string;
+}): Promise<{
+  success: boolean;
+  rows: Array<StandingsRow & { matchConfidence: number }>;
+  error?: string;
+}> {
+  try {
+    const cleanSiteId = params.siteId || "bkgalabovo";
+    await ensureAdminWithSite(undefined, cleanSiteId);
+    const adminDb = getAdminDb();
+    const { matchAthleteWithConfidence } =
+      await import("@/lib/protocol-athlete-matcher");
+    const memberRef = [{ id: params.memberId, name: params.memberName }];
+
+    const snap = await adminDb
+      .collection("standings_report_docs")
+      .where("siteId", "==", cleanSiteId)
+      .get();
+
+    const matched: Array<StandingsRow & { matchConfidence: number }> = [];
+    for (const doc of snap.docs) {
+      const data = doc.data() as {
+        manualRows?: StandingsRow[];
+        extractedByFileId?: Record<string, StandingsRow[]>;
+      };
+      const allRows: StandingsRow[] = [
+        ...(data.manualRows || []),
+        ...Object.values(data.extractedByFileId || {}).flat(),
+      ];
+      for (const r of allRows) {
+        if (!r?.athleteName) continue;
+        if (r.memberId && r.memberId === params.memberId) {
+          matched.push({ ...r, matchConfidence: 100 });
+          continue;
+        }
+        const fuzzy = matchAthleteWithConfidence(r.athleteName, memberRef, 85);
+        if (fuzzy) {
+          matched.push({ ...r, matchConfidence: fuzzy.confidence });
+        }
+      }
+    }
+
+    matched.sort((a, b) =>
+      (b.tournamentDate || "").localeCompare(a.tournamentDate || "")
+    );
+    return { success: true, rows: matched };
+  } catch (error) {
+    return {
+      success: false,
+      rows: [],
+      error:
+        error instanceof Error
+          ? error.message
+          : "Грешка при зареждане на класиранията",
+    };
+  }
+}
+
 function normalizeTripTitleForMatch(raw?: string): string {
   return String(raw || "")
     .replace(/^командировка:\s*/i, "")
