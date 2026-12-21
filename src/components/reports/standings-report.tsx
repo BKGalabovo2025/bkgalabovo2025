@@ -3,6 +3,7 @@
 import {
   AlertTriangle,
   ArrowUpDown,
+  Brain,
   ExternalLink,
   FileSpreadsheet,
   Loader2,
@@ -43,10 +44,15 @@ import {
 import {
   addManualStandingRowAction,
   deleteStandingRowAction,
+  getStandingsInsightsAction,
   getStandingsReportAction,
   updateStandingRowAction,
   updateStandingRowCompetitionAction,
 } from "@/lib/actions/standings-report";
+import {
+  computeMedalTable,
+  computeSourceQuality,
+} from "@/lib/standings-analytics";
 import { cn } from "@/lib/utils";
 import {
   STANDINGS_DISCIPLINE_LABELS,
@@ -54,6 +60,9 @@ import {
   type StandingsRow,
   type StandingsSourceFile,
 } from "@/types/standings-report.types";
+
+import { StandingsAiMemoryDialog } from "./standings/StandingsAiMemoryDialog";
+import { StandingsQualityPanel } from "./standings/StandingsQualityPanel";
 
 interface StandingsReportProps {
   siteId?: string;
@@ -82,6 +91,16 @@ export default function StandingsReport({
 
   const [editingRow, setEditingRow] = useState<StandingsRow | null>(null);
   const [isSavingEdit, setIsSavingEdit] = useState(false);
+  const [showMemoryDialog, setShowMemoryDialog] = useState(false);
+  const [previousYearRows, setPreviousYearRows] = useState<StandingsRow[]>([]);
+  const [insightTrips, setInsightTrips] = useState<
+    Array<{
+      tripId: string;
+      tournamentTitle: string;
+      tournamentDate: string;
+      attendees: Array<{ memberId?: string; name: string }>;
+    }>
+  >([]);
 
   const yearOptions = useMemo(() => {
     const current = new Date().getFullYear();
@@ -116,13 +135,20 @@ export default function StandingsReport({
     async (year: number, forceRefresh = false) => {
       setIsLoading(true);
       try {
-        const res = await getStandingsReportAction(year, siteId, forceRefresh);
+        const [res, insights] = await Promise.all([
+          getStandingsReportAction(year, siteId, forceRefresh),
+          getStandingsInsightsAction(year, siteId),
+        ]);
         if (res.success && res.data) {
           setRows(res.data.rows);
           setSources(res.data.sources);
           setClubMembers(res.clubMembers || []);
         } else {
           toast.error(res.error || "Грешка при зареждане на класиранията");
+        }
+        if (insights.success) {
+          setPreviousYearRows(insights.previousYearRows);
+          setInsightTrips(insights.trips);
         }
       } catch {
         toast.error("Неуспешно зареждане на класиранията");
@@ -131,6 +157,16 @@ export default function StandingsReport({
       }
     },
     [siteId]
+  );
+
+  const sourceQuality = useMemo(
+    () =>
+      computeSourceQuality(
+        sources,
+        rows,
+        clubMembers.map((m) => ({ id: m.id, name: m.fullName }))
+      ),
+    [sources, rows, clubMembers]
   );
 
   useEffect(() => {
@@ -472,6 +508,54 @@ export default function StandingsReport({
         sourceFileName: r.sourceFileName || "Ръчно въведен",
       });
     }
+    const medalWs = wb.addWorksheet("Медална таблица");
+    medalWs.columns = [
+      { header: "Състезател", key: "athleteName", width: 28 },
+      { header: "Злато", key: "gold", width: 10 },
+      { header: "Сребро", key: "silver", width: 10 },
+      { header: "Бронз", key: "bronze", width: 10 },
+      { header: "Подиум", key: "podium", width: 10 },
+      { header: "Общо класирания", key: "total", width: 18 },
+      { header: "Турнири", key: "tournaments", width: 12 },
+    ];
+    medalWs.getRow(1).font = { bold: true };
+    for (const m of computeMedalTable(filteredRows)) {
+      medalWs.addRow({
+        athleteName: m.athleteName,
+        gold: m.gold,
+        silver: m.silver,
+        bronze: m.bronze,
+        podium: m.podium,
+        total: m.total,
+        tournaments: m.tournaments,
+      });
+    }
+
+    const mmsWs = wb.addWorksheet("Отчет ММС - Община");
+    mmsWs.columns = [
+      { header: "Показател", key: "label", width: 34 },
+      { header: "Стойност", key: "value", width: 18 },
+    ];
+    mmsWs.getRow(1).font = { bold: true };
+    const mmsMedals = computeMedalTable(filteredRows);
+    mmsWs.addRows([
+      { label: "Година", value: selectedYear },
+      { label: "Общо класирания", value: filteredRows.length },
+      { label: "Брой клубни състезатели", value: mmsMedals.length },
+      {
+        label: "Златни медали (1-во място)",
+        value: mmsMedals.reduce((s, x) => s + x.gold, 0),
+      },
+      {
+        label: "Сребърни медали (2-ро място)",
+        value: mmsMedals.reduce((s, x) => s + x.silver, 0),
+      },
+      {
+        label: "Бронзови медали (3/4-то място)",
+        value: mmsMedals.reduce((s, x) => s + x.bronze, 0),
+      },
+    ]);
+
     const buf = await wb.xlsx.writeBuffer();
     const blob = new Blob([buf], {
       type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -556,6 +640,17 @@ export default function StandingsReport({
           >
             <RotateCcw className="size-3.5 text-indigo-600" />
             Извлечи Конкуренция
+          </Button>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => setShowMemoryDialog(true)}
+            className="h-9 gap-1.5 text-xs"
+          >
+            <Brain className="size-3.5 text-indigo-600" />
+            AI Памет
           </Button>
 
           <Button
@@ -661,9 +756,39 @@ export default function StandingsReport({
                     </Badge>
                     <span className="font-semibold truncate">{src.name}</span>
                     {src.isExtracted ? (
-                      <Badge className="bg-emerald-100 text-emerald-800 text-[10px]">
-                        Извлечени: {src.extractedCount}
-                      </Badge>
+                      <>
+                        <Badge className="bg-emerald-100 text-emerald-800 text-[10px]">
+                          Извлечени: {src.extractedCount}
+                        </Badge>
+                        {sourceQuality[src.fileId] && (
+                          <>
+                            <Badge
+                              variant="outline"
+                              className="text-[10px] border-emerald-300 text-emerald-700"
+                            >
+                              99-100%: {sourceQuality[src.fileId].exactCount}
+                            </Badge>
+                            {sourceQuality[src.fileId].reviewCount > 0 && (
+                              <Badge
+                                variant="outline"
+                                className="text-[10px] border-amber-300 text-amber-700"
+                              >
+                                За проверка:{" "}
+                                {sourceQuality[src.fileId].reviewCount}
+                              </Badge>
+                            )}
+                            {sourceQuality[src.fileId].unmatchedCount > 0 && (
+                              <Badge
+                                variant="outline"
+                                className="text-[10px] border-rose-300 text-rose-700"
+                              >
+                                Несвързани:{" "}
+                                {sourceQuality[src.fileId].unmatchedCount}
+                              </Badge>
+                            )}
+                          </>
+                        )}
+                      </>
                     ) : (
                       <Badge className="bg-amber-100 text-amber-800 text-[10px]">
                         Чака сканиране
@@ -707,6 +832,22 @@ export default function StandingsReport({
           </div>
         </BentoCard>
       )}
+
+      <StandingsQualityPanel
+        year={selectedYear}
+        siteId={siteId}
+        rows={rows}
+        previousYearRows={previousYearRows}
+        trips={insightTrips}
+        clubMembers={clubMembers}
+        onRefresh={() => void loadData(selectedYear, true)}
+      />
+
+      <StandingsAiMemoryDialog
+        open={showMemoryDialog}
+        onOpenChange={setShowMemoryDialog}
+        siteId={siteId}
+      />
 
       {/* Manual Add Form */}
       {showAddForm && (

@@ -1,4 +1,11 @@
-import { ArrowLeft, Calendar, FileText, MapPin, Users } from "lucide-react";
+import {
+  ArrowLeft,
+  Calendar,
+  FileText,
+  MapPin,
+  Trophy,
+  Users,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,6 +15,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { serializeFirestoreData } from "@/lib/serialize-utils";
+import {
+  STANDINGS_DISCIPLINE_LABELS,
+  type StandingsRow,
+} from "@/types/standings-report.types";
 
 export const dynamic = "force-dynamic";
 
@@ -43,11 +54,12 @@ interface LinkedTrip {
 async function getEventAndTrips(id: string): Promise<{
   event: ScheduleEventDoc | null;
   trips: LinkedTrip[];
+  standings: StandingsRow[];
 }> {
   try {
     const db = getAdminDb();
     const doc = await db.collection("events").doc(id).get();
-    if (!doc.exists) return { event: null, trips: [] };
+    if (!doc.exists) return { event: null, trips: [], standings: [] };
     const event = serializeFirestoreData({
       id: doc.id,
       ...doc.data(),
@@ -62,10 +74,48 @@ async function getEventAndTrips(id: string): Promise<{
       title: d.data().title as string | undefined,
       orderNumber: d.data().orderNumber as number | undefined,
     }));
-    return { event, trips };
+
+    const standings: StandingsRow[] = [];
+    const tripIds = new Set(trips.map((t) => t.id));
+    const eventTitleNorm = String(event.title || "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+    const year = event.startDate
+      ? new Date(event.startDate).getFullYear()
+      : new Date().getFullYear();
+    const standingsSnap = await db
+      .collection("standings_report_docs")
+      .where("year", "==", year)
+      .get();
+    for (const sd of standingsSnap.docs) {
+      const data = sd.data() as {
+        manualRows?: StandingsRow[];
+        extractedByFileId?: Record<string, StandingsRow[]>;
+      };
+      const all: StandingsRow[] = [
+        ...Object.values(data.extractedByFileId || {}).flat(),
+        ...(data.manualRows || []),
+      ];
+      for (const r of all) {
+        if (
+          r.eventId === id ||
+          (r.tripId && tripIds.has(r.tripId)) ||
+          (eventTitleNorm &&
+            String(r.tournamentTitle || "")
+              .replace(/\s+/g, " ")
+              .trim()
+              .toLowerCase() === eventTitleNorm)
+        ) {
+          standings.push(r);
+        }
+      }
+    }
+
+    return { event, trips, standings };
   } catch (err) {
     console.error("Error loading schedule event:", err);
-    return { event: null, trips: [] };
+    return { event: null, trips: [], standings: [] };
   }
 }
 
@@ -89,7 +139,7 @@ export default async function ScheduleEventDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const { event, trips } = await getEventAndTrips(id);
+  const { event, trips, standings } = await getEventAndTrips(id);
   if (!event) notFound();
 
   const attended = (event.attendees || []).filter((a) => a.attended);
@@ -171,6 +221,58 @@ export default async function ScheduleEventDetailPage({
                   {trip.title || trip.id}
                 </Link>
               </Button>
+            ))}
+          </CardContent>
+        </Card>
+      )}
+
+      {standings.length > 0 && (
+        <Card className="border-border">
+          <CardHeader className="pb-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <CardTitle className="flex items-center gap-2 text-base">
+                <Trophy className="size-4 text-amber-500" />
+                Извлечени класирания ({standings.length})
+              </CardTitle>
+              <Link
+                href="/reports/standings"
+                className="text-xs font-semibold text-primary hover:underline"
+              >
+                Към пълен отчет →
+              </Link>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-1.5">
+            {standings.map((r) => (
+              <div
+                key={r.id}
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs"
+              >
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="outline" className="font-bold">
+                    {r.place} място
+                  </Badge>
+                  {r.memberId ? (
+                    <Link
+                      href={`/members/${r.memberId}/standings`}
+                      className="font-semibold text-primary hover:underline"
+                    >
+                      {r.athleteName}
+                    </Link>
+                  ) : (
+                    <span className="font-semibold">{r.athleteName}</span>
+                  )}
+                  <span className="text-muted-foreground">
+                    {r.ageGroup} •{" "}
+                    {STANDINGS_DISCIPLINE_LABELS[r.discipline] || r.discipline}
+                  </span>
+                </div>
+                {r.competitionCount && (
+                  <span className="font-mono text-[11px] text-muted-foreground">
+                    Конк.: {r.competitionCount}
+                  </span>
+                )}
+              </div>
             ))}
           </CardContent>
         </Card>

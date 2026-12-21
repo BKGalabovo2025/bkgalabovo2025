@@ -209,3 +209,60 @@ export async function learnFromStandingsRows(
     console.warn("[standings-ai-memory] Failed to update memory:", err);
   }
 }
+
+export async function saveStandingsAiMemory(
+  memory: StandingsAiMemory
+): Promise<void> {
+  const payload: StandingsAiMemory = {
+    ...memory,
+    updatedAt: new Date().toISOString(),
+  };
+  try {
+    const adminDb = getAdminDb();
+    await adminDb.collection(COLLECTION).doc(memory.siteId).set(payload);
+  } catch {
+    // Primary quota exhausted; backup mirror below
+  }
+  try {
+    const { getBackupDb } = await import("@/lib/firebase-admin-backup");
+    const bdb = getBackupDb();
+    if (bdb) {
+      await bdb.collection(COLLECTION).doc(memory.siteId).set(payload);
+    }
+  } catch {
+    // ignore backup warning
+  }
+}
+
+export async function addAthleteAliasToMemory(
+  siteId: string,
+  canonicalName: string,
+  alias: string
+): Promise<void> {
+  const cleanName = canonicalName.replace(/\s+/g, " ").trim();
+  const cleanAlias = alias.replace(/\s+/g, " ").trim();
+  if (!cleanName || !cleanAlias) return;
+  const existing = (await loadStandingsAiMemory(siteId)) || {
+    siteId,
+    scansCount: 0,
+    knownAgeGroups: [],
+    knownDisciplineLabels: [],
+    athletes: {},
+    updatedAt: "",
+  };
+  const prev = existing.athletes[cleanName] || {
+    ageGroups: [],
+    disciplines: [],
+    partners: [],
+    aliases: [],
+  };
+  existing.athletes[cleanName] = {
+    ...prev,
+    aliases: mergeUnique(
+      prev.aliases,
+      cleanAlias.toLowerCase() !== cleanName.toLowerCase() ? [cleanAlias] : [],
+      MAX_PER_ATHLETE
+    ),
+  };
+  await saveStandingsAiMemory(existing);
+}

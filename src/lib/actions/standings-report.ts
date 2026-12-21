@@ -675,3 +675,265 @@ export async function getTripStandingsRowsAction(params: {
     };
   }
 }
+
+export async function getStandingsAiMemoryAction(
+  siteId: string = "bkgalabovo"
+) {
+  try {
+    const cleanSiteId = siteId || "bkgalabovo";
+    await ensureAdminWithSite(undefined, cleanSiteId);
+    const { loadStandingsAiMemory } = await import("@/lib/standings-ai-memory");
+    const memory = await loadStandingsAiMemory(cleanSiteId);
+    return {
+      success: true,
+      memory: memory || {
+        siteId: cleanSiteId,
+        scansCount: 0,
+        knownAgeGroups: [],
+        knownDisciplineLabels: [],
+        athletes: {},
+        updatedAt: "",
+      },
+    };
+  } catch (error) {
+    return {
+      success: false,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Грешка при зареждане на AI паметта",
+    };
+  }
+}
+
+export async function saveStandingsAiMemoryAction(
+  memory: import("@/lib/standings-ai-memory").StandingsAiMemory
+) {
+  try {
+    const cleanSiteId = memory.siteId || "bkgalabovo";
+    await ensureAdminWithSite(undefined, cleanSiteId);
+    const { saveStandingsAiMemory } = await import("@/lib/standings-ai-memory");
+    await saveStandingsAiMemory({ ...memory, siteId: cleanSiteId });
+    return { success: true };
+  } catch (error) {
+    return {
+      success: false,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Грешка при запис на AI паметта",
+    };
+  }
+}
+
+export async function confirmStandingMemberMatchAction(params: {
+  year: number;
+  siteId: string;
+  rowId: string;
+  memberId: string;
+  canonicalName: string;
+  rawAlias: string;
+}): Promise<{ success: boolean; error?: string }> {
+  try {
+    const cleanSiteId = params.siteId || "bkgalabovo";
+    await ensureAdminWithSite(undefined, cleanSiteId);
+    const updateRes = await updateStandingRowAction(
+      params.year,
+      cleanSiteId,
+      params.rowId,
+      {
+        memberId: params.memberId,
+        athleteName: params.canonicalName,
+      }
+    );
+    if (!updateRes.success) return updateRes;
+    const { addAthleteAliasToMemory } =
+      await import("@/lib/standings-ai-memory");
+    await addAthleteAliasToMemory(
+      cleanSiteId,
+      params.canonicalName,
+      params.rawAlias
+    );
+    return { success: true };
+  } catch (error) {
+    return {
+      success: false,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Грешка при потвърждаване на връзката",
+    };
+  }
+}
+
+export async function deleteDuplicateStandingRowsAction(params: {
+  year: number;
+  siteId: string;
+  rowIds: string[];
+}): Promise<{ success: boolean; removedCount: number; error?: string }> {
+  try {
+    const cleanSiteId = params.siteId || "bkgalabovo";
+    await ensureAdminWithSite(undefined, cleanSiteId);
+    if (params.rowIds.length === 0) return { success: true, removedCount: 0 };
+
+    const toRemove = new Set(params.rowIds);
+    const adminDb = getAdminDb();
+    const docKey = `${cleanSiteId}_${params.year}`;
+    const ref = adminDb.collection("standings_report_docs").doc(docKey);
+    const snap = await ref.get();
+    const data = (snap.exists ? snap.data() : {}) as {
+      manualRows?: StandingsRow[];
+      extractedByFileId?: Record<string, StandingsRow[]>;
+    };
+
+    let removedCount = 0;
+    const manualRows = (data.manualRows || []).filter((r) => {
+      if (toRemove.has(r.id)) {
+        removedCount++;
+        return false;
+      }
+      return true;
+    });
+    const extractedByFileId: Record<string, StandingsRow[]> = {};
+    for (const [fid, list] of Object.entries(data.extractedByFileId || {})) {
+      if (!Array.isArray(list)) continue;
+      extractedByFileId[fid] = list.filter((r) => {
+        if (toRemove.has(r.id)) {
+          removedCount++;
+          return false;
+        }
+        return true;
+      });
+    }
+
+    const payload = {
+      siteId: cleanSiteId,
+      year: params.year,
+      manualRows,
+      extractedByFileId,
+      updatedAt: new Date().toISOString(),
+    };
+    try {
+      await ref.set(payload, { merge: true });
+    } catch {
+      // fallback to backup
+    }
+    try {
+      const { getBackupDb } = await import("@/lib/firebase-admin-backup");
+      const bdb = getBackupDb();
+      if (bdb) {
+        await bdb
+          .collection("standings_report_docs")
+          .doc(docKey)
+          .set(payload, { merge: true });
+      }
+    } catch {
+      // ignore backup warning
+    }
+    serverCache.invalidate(`standings_report:${cleanSiteId}:${params.year}`);
+    return { success: true, removedCount };
+  } catch (error) {
+    return {
+      success: false,
+      removedCount: 0,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Грешка при премахване на дубликатите",
+    };
+  }
+}
+
+export async function getStandingsInsightsAction(
+  year: number,
+  siteId: string = "bkgalabovo"
+): Promise<{
+  success: boolean;
+  previousYearRows: StandingsRow[];
+  trips: Array<{
+    tripId: string;
+    tournamentTitle: string;
+    tournamentDate: string;
+    attendees: Array<{ memberId?: string; name: string }>;
+  }>;
+  error?: string;
+}> {
+  try {
+    const cleanSiteId = siteId || "bkgalabovo";
+    await ensureAdminWithSite(undefined, cleanSiteId);
+    const adminDb = getAdminDb();
+    const prevKey = `${cleanSiteId}_${year - 1}`;
+
+    const [prevSnap, tripsSnap] = await Promise.all([
+      adminDb.collection("standings_report_docs").doc(prevKey).get(),
+      adminDb
+        .collection("business_trips")
+        .where("siteId", "==", cleanSiteId)
+        .limit(1000)
+        .get(),
+    ]);
+
+    const prevData = (prevSnap.exists ? prevSnap.data() : {}) as {
+      manualRows?: StandingsRow[];
+      extractedByFileId?: Record<string, StandingsRow[]>;
+    };
+    const previousYearRows: StandingsRow[] = [
+      ...Object.values(prevData.extractedByFileId || {}).flat(),
+      ...(prevData.manualRows || []),
+    ];
+
+    const trips: Array<{
+      tripId: string;
+      tournamentTitle: string;
+      tournamentDate: string;
+      attendees: Array<{ memberId?: string; name: string }>;
+    }> = [];
+
+    for (const d of tripsSnap.docs) {
+      const trip = d.data() as BusinessTrip & {
+        startDate?: string;
+        departureDate?: string;
+        participants?: Array<{
+          memberId?: string;
+          id?: string;
+          name?: string;
+          fullName?: string;
+        }>;
+      };
+      const rawDate = trip.departureDate || trip.startDate || "";
+      const y = parseIsoYear(rawDate);
+      if (y !== year) continue;
+      const attendees = (trip.participants || [])
+        .map((p) => ({
+          memberId: p.memberId || p.id,
+          name: (p.name || p.fullName || "").trim(),
+        }))
+        .filter((a) => Boolean(a.name));
+      if (attendees.length === 0) continue;
+      trips.push({
+        tripId: d.id,
+        tournamentTitle: trip.title || "Командировка",
+        tournamentDate: rawDate.slice(0, 10),
+        attendees,
+      });
+    }
+
+    trips.sort((a, b) => b.tournamentDate.localeCompare(a.tournamentDate));
+
+    return {
+      success: true,
+      previousYearRows,
+      trips,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      previousYearRows: [],
+      trips: [],
+      error:
+        error instanceof Error
+          ? error.message
+          : "Грешка при зареждане на анализите",
+    };
+  }
+}
