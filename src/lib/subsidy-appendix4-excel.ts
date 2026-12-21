@@ -1,4 +1,4 @@
-import ExcelJS from "exceljs";
+import type ExcelJS from "exceljs";
 
 import { getDefaultPointCodeForCategory } from "@/lib/subsidy-points";
 import type {
@@ -190,7 +190,8 @@ export async function exportSubsidyAppendix4Excel(
   report: SubsidyReport,
   selectedTrips: SubsidyTripOption[]
 ): Promise<void> {
-  const wb = new ExcelJS.Workbook();
+  const { default: ExcelJSRuntime } = await import("exceljs");
+  const wb = new ExcelJSRuntime.Workbook();
   const year = report.year || new Date().getFullYear();
   const contractLabel = formatContractLabel(report);
   const buckets = buildRowsBySection(report, selectedTrips);

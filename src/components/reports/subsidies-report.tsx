@@ -21,6 +21,7 @@ import {
   Sparkles,
   Trash2,
 } from "lucide-react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import React, {
   useCallback,
@@ -32,8 +33,15 @@ import React, {
 import { toast } from "sonner";
 import { v4 as uuidv4 } from "uuid";
 
-import { BusinessTripManagerDialog } from "@/components/business-trips/BusinessTripManagerDialog";
 import { DocumentViewerDialog } from "@/components/schedule/DocumentViewerDialog";
+
+const BusinessTripManagerDialog = dynamic(
+  () =>
+    import("@/components/business-trips/BusinessTripManagerDialog").then(
+      (m) => m.BusinessTripManagerDialog
+    ),
+  { ssr: false }
+);
 import { detectStandingDocType } from "@/components/schedule/EventStandingsDialog";
 import { Badge } from "@/components/ui/badge";
 import { BentoCard } from "@/components/ui/bento-card";
@@ -63,7 +71,6 @@ import {
   saveSubsidyReportAction,
 } from "@/lib/actions/subsidies";
 import { generatePdfFromElement } from "@/lib/html-to-pdf";
-import { exportSubsidyAppendix4Excel } from "@/lib/subsidy-appendix4-excel";
 import {
   computeSubsidyPointLimits,
   getDefaultCapSettings,
@@ -1630,6 +1637,8 @@ export default function SubsidiesReport({
               onClick={async () => {
                 setIsExportingExcel(true);
                 try {
+                  const { exportSubsidyAppendix4Excel } =
+                    await import("@/lib/subsidy-appendix4-excel");
                   await exportSubsidyAppendix4Excel(
                     activeReport,
                     totals.selectedTripsList
