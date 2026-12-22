@@ -379,8 +379,21 @@ export async function deleteSubsidyReportAction(
   }
 }
 
-export async function adjustTripFuelDistanceAction(params: {
+export interface AdjustedTripFuelDetail {
   tripId: string;
+  orderNumber: string;
+  tripTitle: string;
+  oldDistanceKm: number;
+  newDistanceKm: number;
+  oldLiters: number;
+  newLiters: number;
+  oldFuelEUR: number;
+  newFuelEUR: number;
+}
+
+export async function adjustTripFuelDistanceAction(params: {
+  tripId?: string;
+  tripIds?: string[];
   deltaEUR: number;
   siteId?: string;
 }): Promise<{
@@ -393,6 +406,7 @@ export async function adjustTripFuelDistanceAction(params: {
   newLiters?: number;
   oldFuelEUR?: number;
   newFuelEUR?: number;
+  adjustedTrips?: AdjustedTripFuelDetail[];
   error?: string;
 }> {
   try {
@@ -402,153 +416,184 @@ export async function adjustTripFuelDistanceAction(params: {
     if (Math.abs(deltaEUR) < 0.005) {
       return { success: false, error: "Няма разлика за изравняване." };
     }
-    if (!params.tripId) {
+    const uniqueTripIds = Array.from(
+      new Set(
+        (params.tripIds && params.tripIds.length > 0
+          ? params.tripIds
+          : params.tripId
+            ? [params.tripId]
+            : []
+        ).filter(Boolean)
+      )
+    );
+    if (uniqueTripIds.length === 0) {
       return { success: false, error: "Липсва избрана командировка." };
     }
 
     const adminDb = getAdminDb();
-    const tripRef = adminDb.collection("business_trips").doc(params.tripId);
-    const [tripSnap, expSnap] = await Promise.all([
-      tripRef.get(),
-      adminDb
-        .collection("trip_expenses")
-        .where("tripId", "==", params.tripId)
-        .get(),
-    ]);
 
-    if (!tripSnap.exists) {
-      return { success: false, error: "Командировката не е намерена." };
-    }
+    const loaded = await Promise.all(
+      uniqueTripIds.map(async (id) => {
+        const tripRef = adminDb.collection("business_trips").doc(id);
+        const [tripSnap, expSnap] = await Promise.all([
+          tripRef.get(),
+          adminDb.collection("trip_expenses").where("tripId", "==", id).get(),
+        ]);
+        if (!tripSnap.exists) return null;
+        const trip = {
+          id: tripSnap.id,
+          ...(tripSnap.data() as Omit<BusinessTrip, "id">),
+        };
+        const tripExps = expSnap.docs.map((d) => ({
+          id: d.id,
+          ...(d.data() as Omit<TripExpense, "id">),
+        }));
+        if (trip.transportType !== "fuel_only" || !trip.vehicle) return null;
+        const fuelNorm = Number(trip.vehicle.fuelNorm) || 0;
+        if (fuelNorm <= 0) return null;
+        const summary = calculateTripExpensesSummary(trip, tripExps);
+        const transport = calculateTripTransportTotals(
+          trip,
+          summary.avgFuelPricePerLiterEUR
+        );
+        if (
+          summary.avgFuelPricePerLiterEUR <= 0 ||
+          summary.effectiveFuelEUR <= 0
+        ) {
+          return null;
+        }
+        const isDailyCommute = trip.vehicle.commuteMode === "daily_commute";
+        const tripsCount = Math.max(1, transport.actualTripsCount || 1);
+        const currentFieldKm = isDailyCommute
+          ? Number(trip.vehicle.singleRoundTripKm ?? 0)
+          : Number(trip.vehicle.distanceKm ?? transport.effectiveDistanceKm);
+        if (currentFieldKm <= 0) return null;
+        return {
+          tripRef,
+          trip,
+          tripExps,
+          summary,
+          transport,
+          isDailyCommute,
+          tripsCount,
+          currentFieldKm,
+        };
+      })
+    );
 
-    const trip = {
-      id: tripSnap.id,
-      ...(tripSnap.data() as Omit<BusinessTrip, "id">),
-    };
-    const tripExps = expSnap.docs.map((d) => ({
-      id: d.id,
-      ...(d.data() as Omit<TripExpense, "id">),
-    }));
-
-    if (trip.transportType !== "fuel_only" || !trip.vehicle) {
+    const group = loaded.filter((x): x is NonNullable<typeof x> => x !== null);
+    if (group.length === 0) {
       return {
         success: false,
         error:
-          "Командировката не е с отчет по гориво и не може да се изравни по км/литри.",
+          "Избраните командировки нямат валидни данни за гориво, разходна норма или километри.",
       };
     }
 
-    const fuelNorm = Number(trip.vehicle.fuelNorm) || 0;
-    if (fuelNorm <= 0) {
-      return {
-        success: false,
-        error: "Липсва разходна норма (л/100 км) за основния автомобил.",
-      };
-    }
-
-    const currentSummary = calculateTripExpensesSummary(trip, tripExps);
-    const currentTransport = calculateTripTransportTotals(
-      trip,
-      currentSummary.avgFuelPricePerLiterEUR
+    const totalCurrentFuelEUR = round2(
+      group.reduce((s, g) => s + g.summary.effectiveFuelEUR, 0)
     );
-
-    if (
-      currentSummary.avgFuelPricePerLiterEUR <= 0 ||
-      currentSummary.effectiveFuelEUR <= 0
-    ) {
-      return {
-        success: false,
-        error: "Командировката няма валидна цена/разход за гориво.",
-      };
-    }
-
-    const targetFuelEUR = round2(currentSummary.effectiveFuelEUR + deltaEUR);
-    if (targetFuelEUR <= 0) {
+    const targetTotalFuelEUR = round2(totalCurrentFuelEUR + deltaEUR);
+    if (targetTotalFuelEUR <= 0) {
       return {
         success: false,
         error: "Целевата сума за гориво трябва да е по-голяма от 0 €.",
       };
     }
 
-    const isDailyCommute = trip.vehicle.commuteMode === "daily_commute";
-    const tripsCount = Math.max(1, currentTransport.actualTripsCount || 1);
-    const currentFieldKm = isDailyCommute
-      ? Number(trip.vehicle.singleRoundTripKm ?? 0)
-      : Number(trip.vehicle.distanceKm ?? currentTransport.effectiveDistanceKm);
+    // Дали всички командировки в групата са с еднакво разстояние до същото място
+    const minKm = Math.min(...group.map((g) => g.currentFieldKm));
+    const maxKm = Math.max(...group.map((g) => g.currentFieldKm));
+    const useSharedAbsoluteKm =
+      group.length === 1 || Math.abs(maxKm - minKm) <= 20;
+    const baseKm = round2(
+      group.reduce((s, g) => s + g.currentFieldKm, 0) / group.length
+    );
 
-    if (currentFieldKm <= 0) {
+    const evalGroup = (candidateKmOrDelta: number) => {
+      const items = group.map((g) => {
+        const candidateFieldKm = useSharedAbsoluteKm
+          ? Math.max(0.01, candidateKmOrDelta)
+          : Math.max(0.01, round2(g.currentFieldKm + candidateKmOrDelta));
+        const testTrip: BusinessTrip = {
+          ...g.trip,
+          vehicle: {
+            ...g.trip.vehicle!,
+            ...(g.isDailyCommute
+              ? { singleRoundTripKm: candidateFieldKm }
+              : { distanceKm: candidateFieldKm }),
+          },
+        };
+        const sum = calculateTripExpensesSummary(testTrip, g.tripExps);
+        const trans = calculateTripTransportTotals(
+          testTrip,
+          sum.avgFuelPricePerLiterEUR
+        );
+        return {
+          g,
+          candidateFieldKm,
+          effectiveDistanceKm: trans.effectiveDistanceKm,
+          liters: sum.calcFuelLiters,
+          fuelEUR: sum.effectiveFuelEUR,
+        };
+      });
+      const totalFuelEUR = round2(items.reduce((s, it) => s + it.fuelEUR, 0));
       return {
-        success: false,
-        error: "Текущите километри на автомобила са 0.",
-      };
-    }
-
-    const evalCandidate = (candidateFieldKm: number) => {
-      const testTrip: BusinessTrip = {
-        ...trip,
-        vehicle: {
-          ...trip.vehicle!,
-          ...(isDailyCommute
-            ? { singleRoundTripKm: candidateFieldKm }
-            : { distanceKm: candidateFieldKm }),
-        },
-      };
-      const sum = calculateTripExpensesSummary(testTrip, tripExps);
-      const trans = calculateTripTransportTotals(
-        testTrip,
-        sum.avgFuelPricePerLiterEUR
-      );
-      return {
-        candidateFieldKm,
-        effectiveDistanceKm: trans.effectiveDistanceKm,
-        liters: sum.calcFuelLiters,
-        fuelEUR: sum.effectiveFuelEUR,
-        err: Math.abs(round2(sum.effectiveFuelEUR - targetFuelEUR)),
+        param: candidateKmOrDelta,
+        items,
+        totalFuelEUR,
+        err: Math.abs(round2(totalFuelEUR - targetTotalFuelEUR)),
       };
     };
 
-    const ratePerFieldKm =
-      currentSummary.effectiveFuelEUR / Math.max(0.1, currentFieldKm);
-    const estDeltaKm = deltaEUR / ratePerFieldKm;
-    const estFieldKm = Math.max(0.1, currentFieldKm + estDeltaKm);
+    const totalRatePerKm = group.reduce(
+      (s, g) =>
+        s + g.summary.effectiveFuelEUR / Math.max(0.1, g.currentFieldKm),
+      0
+    );
+    const estDeltaKm = deltaEUR / totalRatePerKm;
+    const estParam = useSharedAbsoluteKm
+      ? Math.max(0.1, baseKm + estDeltaKm)
+      : estDeltaKm;
     const searchRadius = Math.max(3, Math.ceil(Math.abs(estDeltaKm)) + 3);
 
-    // Първо търсим със стъпка 0.1 км около оценката
-    let best = evalCandidate(round2(estFieldKm));
-    const start01 = Math.max(
-      0.1,
-      Math.round((estFieldKm - searchRadius) * 10) / 10
-    );
-    const end01 = Math.round((estFieldKm + searchRadius) * 10) / 10;
+    // Първо търсим със стъпка 0.1 км (еднаква за всички командировки до това място)
+    let best = evalGroup(round2(estParam));
+    const start01 = useSharedAbsoluteKm
+      ? Math.max(0.1, Math.round((estParam - searchRadius) * 10) / 10)
+      : Math.round((estParam - searchRadius) * 10) / 10;
+    const end01 = Math.round((estParam + searchRadius) * 10) / 10;
+    const refParam = useSharedAbsoluteKm ? baseKm : 0;
 
-    for (let km = start01; km <= end01; km = Math.round((km + 0.1) * 10) / 10) {
-      const res = evalCandidate(km);
+    for (let p = start01; p <= end01; p = Math.round((p + 0.1) * 10) / 10) {
+      const res = evalGroup(p);
       if (
         res.err < best.err - 1e-9 ||
         (Math.abs(res.err - best.err) <= 1e-9 &&
-          Math.abs(res.candidateFieldKm - currentFieldKm) <
-            Math.abs(best.candidateFieldKm - currentFieldKm))
+          Math.abs(res.param - refParam) < Math.abs(best.param - refParam))
       ) {
         best = res;
       }
       if (best.err < 0.005) break;
     }
 
-    // Ако стъпка 0.1 км прескача 1 стотинка, доизравняваме със стъпка 0.01 км
+    // Ако стъпка 0.1 км прескача 1 стотинка, доизравняваме със стъпка 0.01 км (отново еднаква за цялата група)
     if (best.err >= 0.005) {
-      const center = best.candidateFieldKm;
-      const start001 = Math.max(0.01, Math.round((center - 0.5) * 100) / 100);
+      const center = best.param;
+      const start001 = useSharedAbsoluteKm
+        ? Math.max(0.01, Math.round((center - 0.5) * 100) / 100)
+        : Math.round((center - 0.5) * 100) / 100;
       const end001 = Math.round((center + 0.5) * 100) / 100;
       for (
-        let km = start001;
-        km <= end001;
-        km = Math.round((km + 0.01) * 100) / 100
+        let p = start001;
+        p <= end001;
+        p = Math.round((p + 0.01) * 100) / 100
       ) {
-        const res = evalCandidate(km);
+        const res = evalGroup(p);
         if (
           res.err < best.err - 1e-9 ||
           (Math.abs(res.err - best.err) <= 1e-9 &&
-            Math.abs(res.candidateFieldKm - currentFieldKm) <
-              Math.abs(best.candidateFieldKm - currentFieldKm))
+            Math.abs(res.param - refParam) < Math.abs(best.param - refParam))
         ) {
           best = res;
         }
@@ -557,32 +602,51 @@ export async function adjustTripFuelDistanceAction(params: {
     }
 
     const now = new Date().toISOString();
-    const updatePayload: Record<string, unknown> = {
-      updatedAt: now,
-      ...(isDailyCommute
-        ? {
-            "vehicle.singleRoundTripKm": best.candidateFieldKm,
-            "vehicle.distanceKm": round2(best.candidateFieldKm * tripsCount),
-          }
-        : {
-            "vehicle.distanceKm": best.candidateFieldKm,
-          }),
-    };
+    await Promise.all(
+      best.items.map(({ g, candidateFieldKm }) => {
+        const updatePayload: Record<string, unknown> = {
+          updatedAt: now,
+          ...(g.isDailyCommute
+            ? {
+                "vehicle.singleRoundTripKm": candidateFieldKm,
+                "vehicle.distanceKm": round2(candidateFieldKm * g.tripsCount),
+              }
+            : {
+                "vehicle.distanceKm": candidateFieldKm,
+              }),
+        };
+        return g.tripRef.update(updatePayload);
+      })
+    );
 
-    await tripRef.update(updatePayload);
     serverCache.invalidatePattern("subsidy:");
     serverCache.invalidatePattern("accounting:");
 
+    const adjustedTrips: AdjustedTripFuelDetail[] = best.items.map((it) => ({
+      tripId: it.g.trip.id || "",
+      orderNumber: getTripOrderNumber(it.g.trip) || "—",
+      tripTitle:
+        it.g.trip.title || getTripOrderNumber(it.g.trip) || "Командировка",
+      oldDistanceKm: round2(it.g.transport.effectiveDistanceKm),
+      newDistanceKm: round2(it.effectiveDistanceKm),
+      oldLiters: round2(it.g.summary.calcFuelLiters),
+      newLiters: round2(it.liters),
+      oldFuelEUR: round2(it.g.summary.effectiveFuelEUR),
+      newFuelEUR: round2(it.fuelEUR),
+    }));
+    const first = adjustedTrips[0];
+
     return {
       success: true,
-      tripId: trip.id,
-      tripTitle: trip.title || getTripOrderNumber(trip) || "Командировка",
-      oldDistanceKm: round2(currentTransport.effectiveDistanceKm),
-      newDistanceKm: round2(best.effectiveDistanceKm),
-      oldLiters: round2(currentSummary.calcFuelLiters),
-      newLiters: round2(best.liters),
-      oldFuelEUR: round2(currentSummary.effectiveFuelEUR),
-      newFuelEUR: round2(best.fuelEUR),
+      tripId: first.tripId,
+      tripTitle: first.tripTitle,
+      oldDistanceKm: first.oldDistanceKm,
+      newDistanceKm: first.newDistanceKm,
+      oldLiters: first.oldLiters,
+      newLiters: first.newLiters,
+      oldFuelEUR: first.oldFuelEUR,
+      newFuelEUR: first.newFuelEUR,
+      adjustedTrips,
     };
   } catch (error) {
     console.error("Error in adjustTripFuelDistanceAction:", error);

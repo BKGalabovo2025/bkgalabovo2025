@@ -511,6 +511,13 @@ export default function SubsidiesReport({
     [totals.selectedTripsList]
   );
 
+  const normDestKey = (raw?: string) =>
+    String(raw || "")
+      .toLowerCase()
+      .replace(/["„“'.,]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
   const handleAdjustTripFuel = async (explicitTripId?: string) => {
     const diff = round2(totals.finalBalance);
     if (Math.abs(diff) < 0.005) return;
@@ -523,17 +530,40 @@ export default function SubsidiesReport({
       );
       return;
     }
+    const targetDestKey = normDestKey(targetTrip.destination);
+    const sameDestGroup = targetDestKey
+      ? selectedFuelTrips.filter(
+          (t) => normDestKey(t.destination) === targetDestKey
+        )
+      : [targetTrip];
+    const groupIds = sameDestGroup.map((t) => t.id);
+
     setIsAdjustingTripFuel(true);
     try {
       const res = await adjustTripFuelDistanceAction({
-        tripId: targetTrip.id,
+        tripIds: groupIds,
         deltaEUR: diff,
         siteId,
       });
       if (res.success) {
-        toast.success(
-          `Изравнена командировка № ${targetTrip.orderNumber}: ${res.oldDistanceKm?.toFixed(2)} → ${res.newDistanceKm?.toFixed(2)} км | ${res.oldLiters?.toFixed(2)} → ${res.newLiters?.toFixed(2)} л | ${res.oldFuelEUR?.toFixed(2)} → ${res.newFuelEUR?.toFixed(2)} €`
-        );
+        const list = res.adjustedTrips || [];
+        if (list.length > 1) {
+          const orders = list.map((a) => `№ ${a.orderNumber}`).join(", ");
+          const first = list[0];
+          const details = list
+            .map(
+              (a) =>
+                `№ ${a.orderNumber}: ${a.oldFuelEUR.toFixed(2)}→${a.newFuelEUR.toFixed(2)} €`
+            )
+            .join(" | ");
+          toast.success(
+            `Общ маршрут (${orders}): ${first.oldDistanceKm.toFixed(2)} → ${first.newDistanceKm.toFixed(2)} км еднакво | ${details}`
+          );
+        } else {
+          toast.success(
+            `Изравнена командировка № ${targetTrip.orderNumber}: ${res.oldDistanceKm?.toFixed(2)} → ${res.newDistanceKm?.toFixed(2)} км | ${res.oldLiters?.toFixed(2)} → ${res.newLiters?.toFixed(2)} л | ${res.oldFuelEUR?.toFixed(2)} → ${res.newFuelEUR?.toFixed(2)} €`
+          );
+        }
         await loadWorkspace(selectedYear, activeReport.id, true);
       } else {
         toast.error(res.error || "Неуспешно изравняване на командировката.");
