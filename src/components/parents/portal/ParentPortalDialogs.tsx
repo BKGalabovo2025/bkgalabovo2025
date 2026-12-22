@@ -365,7 +365,7 @@ export function ParentPortalDialogs() {
           </DialogHeader>
 
           <form onSubmit={handleSubmitCorrection} className="space-y-4 pt-2">
-            <div className="rounded-xl border border-zinc-100 bg-zinc-50 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-950">
+            <div className="rounded-xl border border-border/60 bg-zinc-50 p-3 text-xs dark:bg-zinc-950">
               <span className="text-[10px] text-zinc-400 font-bold uppercase">
                 Текуща стойност в картона:
               </span>
@@ -594,7 +594,7 @@ export function ParentPortalDialogs() {
               </DialogDescription>
             </DialogHeader>
 
-            <div className="my-2 flex-1 overflow-y-auto rounded-2xl border border-zinc-200 bg-zinc-50/80 p-4 text-xs leading-relaxed text-zinc-800 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-200">
+            <div className="my-2 flex-1 overflow-y-auto rounded-2xl border border-border bg-zinc-50/80 p-4 text-xs leading-relaxed text-foreground dark:bg-zinc-950/60">
               <div
                 ref={docPrintRef}
                 className="mx-auto max-w-[210mm] overflow-hidden rounded-xl bg-white p-4 sm:p-6 shadow-xs text-zinc-900 print:m-0 print:border-none print:p-0 print:shadow-none space-y-4"
@@ -885,7 +885,7 @@ export function ParentPortalDialogs() {
             </div>
 
             <div className="space-y-2.5 text-left text-xs">
-              <div className="flex items-start gap-3 rounded-2xl border border-zinc-100 bg-zinc-50/70 p-3 dark:border-zinc-800 dark:bg-zinc-950/60">
+              <div className="flex items-start gap-3 rounded-2xl border border-border/60 bg-zinc-50/70 p-3 dark:bg-zinc-950/60">
                 <CalendarIcon className="size-4 shrink-0 mt-0.5 text-blue-600 dark:text-blue-400" />
                 <div>
                   <p className="font-semibold text-foreground">
@@ -897,7 +897,7 @@ export function ParentPortalDialogs() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 rounded-2xl border border-zinc-100 bg-zinc-50/70 p-3 dark:border-zinc-800 dark:bg-zinc-950/60">
+              <div className="flex items-start gap-3 rounded-2xl border border-border/60 bg-zinc-50/70 p-3 dark:bg-zinc-950/60">
                 <CalendarX2 className="size-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
                 <div>
                   <p className="font-semibold text-foreground">
@@ -910,7 +910,7 @@ export function ParentPortalDialogs() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 rounded-2xl border border-zinc-100 bg-zinc-50/70 p-3 dark:border-zinc-800 dark:bg-zinc-950/60">
+              <div className="flex items-start gap-3 rounded-2xl border border-border/60 bg-zinc-50/70 p-3 dark:bg-zinc-950/60">
                 <Edit3 className="size-4 shrink-0 mt-0.5 text-purple-600 dark:text-purple-400" />
                 <div>
                   <p className="font-semibold text-foreground">

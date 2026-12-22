@@ -322,15 +322,15 @@ export function TripExpenseDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-xl md:max-w-2xl flex-col gap-0 overflow-hidden rounded-2xl sm:rounded-3xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5 sm:[&>button:last-child]:top-4 sm:[&>button:last-child]:right-4">
+      <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-xl md:max-w-2xl flex-col gap-0 overflow-hidden rounded-2xl sm:rounded-3xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5 sm:[&>button:last-child]:top-4 sm:[&>button:last-child]:right-4">
         {/* Fixed Sticky Header */}
-        <div className="shrink-0 flex items-center justify-between border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div className="shrink-0 flex items-center justify-between border-b border-border/60 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:bg-zinc-900/40">
           <div className="flex items-center gap-3 pr-8">
             <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400">
               <Save className="size-4" />
             </div>
             <div className="min-w-0">
-              <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
+              <DialogTitle className="truncate text-base font-bold text-foreground sm:text-lg">
                 {expenseToEdit ? "Редактиране на разход" : "Добавяне на разход"}
               </DialogTitle>
               <DialogDescription className="truncate text-xs text-muted-foreground">
@@ -395,15 +395,15 @@ export function TripExpenseDialog({
                         <FormLabel>
                           {isFuel ? "Цена за 1 литър" : "Сума"}
                         </FormLabel>
-                        <div className="inline-flex items-center rounded-md border border-zinc-200 bg-zinc-100 p-0.5 text-[11px] dark:border-zinc-800 dark:bg-zinc-800/80">
+                        <div className="inline-flex items-center rounded-md border border-border bg-zinc-100 p-0.5 text-[11px] dark:bg-zinc-800/80">
                           <button
                             type="button"
                             onClick={() => setCurrencyMode("EUR")}
                             className={cn(
                               "px-2 py-0.5 rounded font-medium transition-colors",
                               currencyMode === "EUR"
-                                ? "bg-white text-zinc-900 shadow-2xs dark:bg-zinc-900 dark:text-zinc-100"
-                                : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
+                                ? "bg-card text-foreground shadow-2xs"
+                                : "text-muted-foreground hover:text-foreground"
                             )}
                           >
                             EUR € (Основна)
@@ -423,8 +423,8 @@ export function TripExpenseDialog({
                             className={cn(
                               "px-2 py-0.5 rounded font-medium transition-colors",
                               currencyMode === "BGN"
-                                ? "bg-white text-blue-600 shadow-2xs dark:bg-zinc-900 dark:text-blue-400"
-                                : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
+                                ? "bg-card text-blue-600 shadow-2xs dark:text-blue-400"
+                                : "text-muted-foreground hover:text-foreground"
                             )}
                           >
                             BGN лв (Калкулатор)
@@ -636,7 +636,7 @@ export function TripExpenseDialog({
                                   onChange={(e) =>
                                     field.onChange(e.target.value)
                                   }
-                                  className="bg-white text-xs dark:bg-zinc-900"
+                                  className="bg-card text-xs"
                                 />
                               )}
                             </div>
@@ -717,9 +717,9 @@ export function TripExpenseDialog({
                               type="button"
                               variant="outline"
                               onClick={() => fileInputRef.current?.click()}
-                              className="flex h-11 items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white font-medium text-zinc-700 transition-all hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                              className="flex h-11 items-center justify-center gap-2 rounded-xl border border-border bg-card font-medium text-foreground/80 transition-all hover:bg-zinc-50 dark:hover:bg-zinc-800"
                             >
-                              <div className="flex size-6 items-center justify-center rounded-lg bg-zinc-200 text-zinc-700 shadow-sm dark:bg-zinc-800 dark:text-zinc-300">
+                              <div className="flex size-6 items-center justify-center rounded-lg bg-muted text-foreground/80 shadow-sm">
                                 <FileUp className="size-3.5" />
                               </div>
                               <span className="text-xs sm:text-sm">
@@ -805,11 +805,11 @@ export function TripExpenseDialog({
             </div>
 
             {/* Fixed Sticky Footer */}
-            <div className="shrink-0 flex items-center justify-end gap-2 border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+            <div className="shrink-0 flex items-center justify-end gap-2 border-t border-border/60 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:bg-zinc-900/60">
               <Button
                 type="button"
                 variant="ghost"
-                className="h-9 rounded-xl px-4 text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+                className="h-9 rounded-xl px-4 text-xs font-bold text-muted-foreground hover:text-foreground"
                 onClick={() => onOpenChange(false)}
                 disabled={isUploading}
               >

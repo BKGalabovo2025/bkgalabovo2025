@@ -47,7 +47,7 @@ export const GenericMovementsTab = ({
       {movements.map((move) => (
         <div
           key={move.id}
-          className="space-y-2 rounded-2xl border border-zinc-100/50 bg-zinc-50 p-4 text-xs dark:border-zinc-900 dark:bg-zinc-900/30"
+          className="space-y-2 rounded-2xl border border-zinc-100/50 bg-muted/30 p-4 text-xs dark:border-zinc-900"
         >
           <div className="flex items-center justify-between">
             <span className="text-[10px] text-zinc-400">

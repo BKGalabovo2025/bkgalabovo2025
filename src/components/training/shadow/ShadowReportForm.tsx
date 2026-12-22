@@ -194,21 +194,21 @@ export function ShadowReportForm({
 
   return (
     <div className="mx-auto w-full max-w-2xl duration-500 animate-in slide-in-from-bottom-8">
-      <Card className="relative overflow-hidden border border-zinc-200 bg-white p-5 text-zinc-900 shadow-2xl sm:p-8 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white">
+      <Card className="relative overflow-hidden border border-border bg-card p-5 text-foreground shadow-2xl sm:p-8">
         <div className="flex flex-col items-center justify-center space-y-6">
           <CheckCircle2 size={72} className="text-green-500" />
           <h2 className="text-center text-2xl font-black tracking-tight sm:text-3xl">
             Тренировъчен Отчет
           </h2>
-          <p className="max-w-md text-center text-sm text-zinc-500 sm:text-lg dark:text-zinc-400">
+          <p className="max-w-md text-center text-sm text-muted-foreground sm:text-lg">
             Оценете натоварването на групата (RPE) и добавете бележки за
             сесията.
           </p>
 
           {/* Session Summary */}
           {settings && (
-            <div className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 p-4 sm:p-5 dark:border-zinc-800 dark:bg-zinc-900">
-              <h3 className="mb-4 text-xs font-bold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+            <div className="w-full rounded-2xl border border-border bg-muted/50 p-4 sm:p-5">
+              <h3 className="mb-4 text-xs font-bold tracking-wider text-muted-foreground uppercase">
                 Резюме на сесията
               </h3>
               <div className="grid grid-cols-2 gap-3">
@@ -221,7 +221,7 @@ export function ShadowReportForm({
                     <p className="min-w-0 truncate text-[9px] font-bold text-zinc-500 uppercase sm:text-[10px]">
                       Режим
                     </p>
-                    <p className="truncate text-xs font-bold text-zinc-900 sm:text-sm dark:text-white">
+                    <p className="truncate text-xs font-bold text-foreground sm:text-sm">
                       {getModeLabel(settings.mode)}
                     </p>
                   </div>
@@ -238,7 +238,7 @@ export function ShadowReportForm({
                     >
                       Продължителност
                     </p>
-                    <p className="truncate text-xs font-bold text-zinc-900 sm:text-sm dark:text-white">
+                    <p className="truncate text-xs font-bold text-foreground sm:text-sm">
                       {formatDuration(actualElapsedMs)}
                     </p>
                   </div>
@@ -252,7 +252,7 @@ export function ShadowReportForm({
                     <p className="min-w-0 truncate text-[9px] font-bold text-zinc-500 uppercase sm:text-[10px]">
                       Серии
                     </p>
-                    <p className="truncate text-xs font-bold text-zinc-900 sm:text-sm dark:text-white">
+                    <p className="truncate text-xs font-bold text-foreground sm:text-sm">
                       {completedSets} от {settings.sets}
                     </p>
                   </div>
@@ -267,7 +267,7 @@ export function ShadowReportForm({
                       <p className="min-w-0 truncate text-[9px] font-bold text-zinc-500 uppercase sm:text-[10px]">
                         Движения
                       </p>
-                      <p className="truncate text-xs font-bold text-zinc-900 sm:text-sm dark:text-white">
+                      <p className="truncate text-xs font-bold text-foreground sm:text-sm">
                         {agilityActionsDone}
                       </p>
                     </div>
@@ -282,7 +282,7 @@ export function ShadowReportForm({
                       <p className="min-w-0 truncate text-[9px] font-bold text-zinc-500 uppercase sm:text-[10px]">
                         Категория
                       </p>
-                      <p className="truncate text-xs font-bold text-zinc-900 sm:text-sm dark:text-white">
+                      <p className="truncate text-xs font-bold text-foreground sm:text-sm">
                         {settings.ageGroup}
                       </p>
                     </div>
@@ -293,14 +293,14 @@ export function ShadowReportForm({
           )}
 
           {/* Interactive Heatmap Preview */}
-          <div className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 p-4 sm:p-5 dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="w-full rounded-2xl border border-border bg-muted/50 p-4 sm:p-5">
             <CourtHeatmapPreview
               heatmap={zoneCounts}
               leftHanded={settings?.leftHanded}
             />
           </div>
 
-          <div className="mt-4 w-full space-y-6 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 sm:space-y-8 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="mt-4 w-full space-y-6 rounded-2xl border border-border bg-muted/50 p-5 sm:space-y-8 sm:p-8">
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <Label
@@ -328,7 +328,7 @@ export function ShadowReportForm({
                 max="10"
                 value={rpeScore}
                 onChange={(e) => setRpeScore(parseInt(e.target.value))}
-                className="h-4 w-full cursor-pointer appearance-none rounded-lg bg-zinc-200 accent-primary dark:bg-zinc-800"
+                className="h-4 w-full cursor-pointer appearance-none rounded-lg bg-muted accent-primary"
               />
               <div className="flex justify-between text-xs font-medium text-zinc-500 sm:text-sm">
                 <span>Леко (1)</span>
@@ -339,7 +339,7 @@ export function ShadowReportForm({
 
             {/* Individual RPE per athlete */}
             {settings && settings.activePlayers.length > 0 && (
-              <div className="space-y-3 border-t border-zinc-200 pt-5 dark:border-zinc-800">
+              <div className="space-y-3 border-t border-border pt-5">
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5 text-sm font-bold text-foreground">
                     <Users size={16} className="text-blue-500" />
@@ -360,9 +360,9 @@ export function ShadowReportForm({
                     return (
                       <div
                         key={player.id}
-                        className="flex items-center justify-between gap-2 rounded-xl border border-zinc-200 bg-white px-3 py-2 dark:border-zinc-800 dark:bg-zinc-950"
+                        className="flex items-center justify-between gap-2 rounded-xl border border-border bg-card px-3 py-2"
                       >
-                        <span className="min-w-0 flex-1 truncate text-xs font-bold text-zinc-800 sm:text-sm dark:text-zinc-200">
+                        <span className="min-w-0 flex-1 truncate text-xs font-bold text-foreground sm:text-sm">
                           {pName}
                         </span>
                         <div className="flex shrink-0 items-center gap-1.5">
@@ -371,7 +371,7 @@ export function ShadowReportForm({
                             aria-label={`Намали RPE за ${pName}`}
                             onClick={() => adjustPlayerRpe(player.id, -1)}
                             disabled={pScore <= 1}
-                            className="flex size-7 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-700 transition-colors hover:bg-zinc-100 disabled:opacity-40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                            className="flex size-7 items-center justify-center rounded-lg border border-border bg-muted/50 text-foreground/80 transition-colors hover:bg-muted disabled:opacity-40"
                           >
                             <Minus size={14} />
                           </button>
@@ -385,7 +385,7 @@ export function ShadowReportForm({
                             aria-label={`Увеличи RPE за ${pName}`}
                             onClick={() => adjustPlayerRpe(player.id, 1)}
                             disabled={pScore >= 10}
-                            className="flex size-7 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-700 transition-colors hover:bg-zinc-100 disabled:opacity-40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                            className="flex size-7 items-center justify-center rounded-lg border border-border bg-muted/50 text-foreground/80 transition-colors hover:bg-muted disabled:opacity-40"
                           >
                             <Plus size={14} />
                           </button>
@@ -468,7 +468,7 @@ export function ShadowReportForm({
               <Textarea
                 id="shadow-rpe-notes"
                 placeholder="Напр. Проблеми със сплит степа при задна линия..."
-                className="min-h-30 border-zinc-200 bg-white p-4 text-base text-zinc-900 sm:text-lg dark:border-zinc-800 dark:bg-zinc-950 dark:text-white"
+                className="min-h-30 border-border bg-card p-4 text-base text-foreground sm:text-lg"
                 value={rpeNotes}
                 onChange={(e) => setRpeNotes(e.target.value)}
               />
@@ -495,9 +495,9 @@ export function ShadowReportForm({
                   variant="outline"
                   size="lg"
                   onClick={onDiscard}
-                  className="h-auto min-h-11 w-full rounded-xl border-zinc-300 bg-zinc-100 px-4 py-3 text-center text-xs font-bold whitespace-normal text-zinc-700 hover:border-zinc-400 hover:bg-zinc-200 hover:text-zinc-900 sm:w-auto sm:flex-1 sm:text-sm dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-white"
+                  className="h-auto min-h-11 w-full rounded-xl border-zinc-300 bg-zinc-100 px-4 py-3 text-center text-xs font-bold whitespace-normal text-foreground/80 hover:border-zinc-400 hover:bg-zinc-200 hover:text-foreground sm:w-auto sm:flex-1 sm:text-sm dark:border-zinc-800 dark:bg-zinc-900/90 dark:hover:border-zinc-700 dark:hover:bg-zinc-800"
                 >
-                  <XCircle className="mr-2 size-4 shrink-0 text-zinc-500 sm:size-5 dark:text-zinc-400" />
+                  <XCircle className="mr-2 size-4 shrink-0 text-muted-foreground sm:size-5" />
                   <span>НЕ ЗАПИСВАЙ / ПРОПУСНИ</span>
                 </Button>
               )}

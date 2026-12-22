@@ -62,7 +62,7 @@ export function PortalDocumentsTabView() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* ── Section 1: Official Sent Documents for Signature & Preview ── */}
-      <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
+      <div className="rounded-3xl border border-border/80 bg-card p-4 sm:p-5 shadow-2xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-border/60">
           <div>
             <h3 className="text-sm font-black tracking-wider text-foreground uppercase flex items-center gap-2">
@@ -190,7 +190,7 @@ export function PortalDocumentsTabView() {
           </h4>
 
           {signedDocs.length === 0 && pendingDocs.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-zinc-200 p-8 text-center text-xs text-zinc-500 dark:border-zinc-800">
+            <div className="rounded-2xl border border-dashed border-border p-8 text-center text-xs text-zinc-500">
               Няма активни документи за подписване или преглед в досието на
               детето.
             </div>
@@ -204,7 +204,7 @@ export function PortalDocumentsTabView() {
                 <div
                   key={doc.id}
                   id={`doc-${doc.id}`}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-zinc-200/80 bg-zinc-50/60 p-3.5 transition-colors hover:bg-white dark:border-zinc-800 dark:bg-zinc-950/40 dark:hover:bg-zinc-900 shadow-2xs"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-border/80 bg-zinc-50/60 p-3.5 transition-colors hover:bg-white dark:bg-zinc-950/40 dark:hover:bg-zinc-900 shadow-2xs"
                 >
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
@@ -272,7 +272,7 @@ export function PortalDocumentsTabView() {
                     "flex items-center justify-between gap-2 rounded-2xl border p-3 text-xs",
                     item.hasDocument
                       ? "border-emerald-200/80 bg-emerald-50/40 dark:border-emerald-900/40 dark:bg-emerald-950/20"
-                      : "border-zinc-200/80 bg-zinc-50/60 dark:border-zinc-800 dark:bg-zinc-950/40"
+                      : "border-border/80 bg-zinc-50/60 dark:bg-zinc-950/40"
                   )}
                 >
                   <div className="space-y-0.5 min-w-0">
@@ -306,7 +306,7 @@ export function PortalDocumentsTabView() {
       </div>
 
       {/* ── Section 2: Medical Certificate & Health Status ─────────────── */}
-      <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
+      <div className="rounded-3xl border border-border/80 bg-card p-4 sm:p-5 shadow-2xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-border/60">
           <div className="flex items-start gap-3">
             <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400 shadow-2xs">

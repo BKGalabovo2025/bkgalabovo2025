@@ -87,7 +87,7 @@ export function ParentPortalViewCoordinator({
       <div className="mx-auto max-w-2xl space-y-6 pt-10">
         <ParentPortalHeader />
 
-        <div className="rounded-3xl border border-zinc-200/80 bg-white p-8 text-center shadow-xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
+        <div className="rounded-3xl border border-border/80 bg-card p-8 text-center shadow-xs space-y-4">
           <div className="mx-auto flex size-14 items-center justify-center rounded-3xl bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-400 shadow-2xs">
             <Users size={24} />
           </div>

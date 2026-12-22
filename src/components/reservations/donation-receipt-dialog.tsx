@@ -253,15 +253,15 @@ export function DonationReceiptDialog({
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-4xl lg:max-w-5xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+      <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-4xl lg:max-w-5xl flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
         {/* Fixed Sticky Header */}
-        <div className="no-print shrink-0 flex flex-wrap items-center justify-between gap-3 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div className="no-print shrink-0 flex flex-wrap items-center justify-between gap-3 border-b border-border/60 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:bg-zinc-900/40">
           <div className="flex items-center gap-3 pr-8 sm:pr-0">
             <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary dark:bg-primary/20">
               <BadgeCheck className="size-4" />
             </div>
             <div className="min-w-0">
-              <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
+              <DialogTitle className="truncate text-base font-bold text-foreground sm:text-lg">
                 Документ за Дарение
               </DialogTitle>
               <p className="truncate text-xs text-muted-foreground">
@@ -274,7 +274,7 @@ export function DonationReceiptDialog({
               variant="outline"
               size="sm"
               onClick={handlePrint}
-              className="h-9 rounded-xl border-zinc-200 px-4 text-xs font-bold text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              className="h-9 rounded-xl border-border px-4 text-xs font-bold text-foreground/80 hover:bg-muted"
             >
               <Printer className="mr-1.5 size-3.5" />
               Принтирай

@@ -150,7 +150,7 @@ export function SharedSaleDetails({
   if (!sale) {
     return (
       <div className="mx-auto max-w-xl py-12 px-4 text-center duration-500 animate-in fade-in">
-        <div className="rounded-3xl border border-zinc-200 bg-white p-8 shadow-xs dark:border-zinc-800 dark:bg-zinc-950">
+        <div className="rounded-3xl border border-border bg-card p-8 shadow-xs">
           <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:text-amber-400">
             <AlertCircle className="size-7" />
           </div>
@@ -218,8 +218,8 @@ export function SharedSaleDetails({
                 <Trash2 className="mr-2 size-4" /> Изтрий
               </Button>
             </AlertDialogTrigger>
-            <AlertDialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-md flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
-              <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
+            <AlertDialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-md flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+              <div className="shrink-0 border-b border-border/60 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:bg-zinc-900/40">
                 <AlertDialogTitle className="text-base sm:text-lg font-bold text-foreground">
                   Сигурни ли сте?
                 </AlertDialogTitle>
@@ -234,7 +234,7 @@ export function SharedSaleDetails({
                   регистъра.
                 </p>
               </div>
-              <div className="shrink-0 flex items-center justify-end gap-2 border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+              <div className="shrink-0 flex items-center justify-end gap-2 border-t border-border/60 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:bg-zinc-900/60">
                 <AlertDialogCancel className="h-9 rounded-xl font-medium text-xs">
                   Отказ
                 </AlertDialogCancel>
@@ -259,7 +259,7 @@ export function SharedSaleDetails({
           <BentoCard className="overflow-hidden p-0">
             <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/30 p-3.5 sm:p-4 dark:border-zinc-800 dark:bg-zinc-900/30">
               <div className="flex items-center gap-2.5">
-                <div className="rounded-lg bg-zinc-100 p-2 text-zinc-950 dark:bg-zinc-800 dark:text-white">
+                <div className="rounded-lg bg-muted p-2 text-foreground">
                   <ShoppingCart className="size-4" strokeWidth={1.5} />
                 </div>
                 <h3 className="text-base font-medium text-foreground">
@@ -268,7 +268,7 @@ export function SharedSaleDetails({
               </div>
               <Badge
                 variant="outline"
-                className="border-zinc-200 bg-white font-medium text-zinc-500 shadow-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
+                className="border-border bg-card font-medium text-muted-foreground shadow-none"
               >
                 {sale.items.length} продукта
               </Badge>
@@ -329,7 +329,7 @@ export function SharedSaleDetails({
                     src={member.avatarUrl ?? undefined}
                     alt={`${member.firstName} ${member.lastName}`}
                   />
-                  <AvatarFallback className="bg-zinc-50 font-medium text-zinc-400 dark:bg-zinc-800 dark:text-zinc-300">
+                  <AvatarFallback className="bg-muted/50 font-medium text-zinc-400 dark:text-zinc-300">
                     {member.firstName && member.lastName
                       ? `${member.firstName[0]}${member.lastName[0]}`
                       : "C"}
@@ -431,7 +431,7 @@ export function SharedSaleDetails({
                 </div>
               </div>
               {sale.note && (
-                <div className="mt-4 flex items-start gap-3 border-t border-zinc-100 pt-4 dark:border-zinc-800">
+                <div className="mt-4 flex items-start gap-3 border-t border-border/60 pt-4">
                   <div className="mt-1 rounded-lg bg-amber-50 p-2 text-amber-500 dark:bg-amber-950/40">
                     <FilePenLine className="size-4" />
                   </div>
@@ -439,7 +439,7 @@ export function SharedSaleDetails({
                     <p className="mb-2 text-[10px] leading-none font-medium tracking-[0.2em] text-zinc-400 uppercase">
                       Бележка
                     </p>
-                    <p className="text-sm font-medium text-zinc-700 italic dark:text-zinc-300">
+                    <p className="text-sm font-medium text-foreground/80 italic">
                       &quot;{sale.note}&quot;
                     </p>
                   </div>

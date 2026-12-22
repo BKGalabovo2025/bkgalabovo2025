@@ -332,9 +332,9 @@ export function UniversalMediaUpload({
 
       {value ? (
         /* Attached Resource Preview Card */
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50/80 p-3.5 transition-all dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-zinc-50/80 p-3.5 transition-all dark:bg-zinc-900/60">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-zinc-200 bg-white p-1 shadow-xs dark:border-zinc-800 dark:bg-zinc-800">
+            <div className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-card p-1 shadow-xs">
               {isImage ? (
                 <Image
                   src={value}
@@ -370,7 +370,7 @@ export function UniversalMediaUpload({
               variant="ghost"
               size="sm"
               onClick={() => setIsPreviewOpen(true)}
-              className="h-8 gap-1 rounded-xl px-2.5 text-xs text-zinc-700 hover:bg-white hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+              className="h-8 gap-1 rounded-xl px-2.5 text-xs text-foreground/80 hover:bg-white hover:text-foreground dark:hover:bg-zinc-800"
             >
               <Eye className="size-3.5" />
               <span>Преглед</span>
@@ -391,7 +391,7 @@ export function UniversalMediaUpload({
       ) : (
         /* Selector Tabs + Upload / Link Zone */
         <div className="space-y-3">
-          <div className="flex items-center gap-1 rounded-xl bg-zinc-100 p-1 dark:bg-zinc-900">
+          <div className="flex items-center gap-1 rounded-xl bg-muted p-1">
             <button
               type="button"
               onClick={() => {
@@ -401,7 +401,7 @@ export function UniversalMediaUpload({
               className={cn(
                 "flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-all",
                 activeTab === "upload"
-                  ? "bg-white text-zinc-950 shadow-xs dark:bg-zinc-800 dark:text-white"
+                  ? "bg-card text-foreground shadow-xs"
                   : "text-zinc-500 hover:text-foreground"
               )}
             >
@@ -416,7 +416,7 @@ export function UniversalMediaUpload({
               className={cn(
                 "flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-all",
                 activeTab === "link"
-                  ? "bg-white text-zinc-950 shadow-xs dark:bg-zinc-800 dark:text-white"
+                  ? "bg-card text-foreground shadow-xs"
                   : "text-zinc-500 hover:text-foreground"
               )}
             >
@@ -439,7 +439,7 @@ export function UniversalMediaUpload({
                 "flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed p-5 text-center transition-all",
                 isDragOver
                   ? "border-blue-500 bg-blue-50/50 dark:border-blue-400 dark:bg-blue-950/40"
-                  : "border-zinc-200 bg-zinc-50/40 hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/30 dark:hover:border-zinc-700 dark:hover:bg-zinc-900/60",
+                  : "border-border bg-zinc-50/40 hover:border-zinc-400 hover:bg-zinc-50 dark:bg-zinc-900/30 dark:hover:border-zinc-700 dark:hover:bg-zinc-900/60",
                 isUploading && "pointer-events-none opacity-60"
               )}
             >
@@ -471,14 +471,14 @@ export function UniversalMediaUpload({
               )}
             </button>
           ) : (
-            <div className="flex items-center gap-2 rounded-2xl border border-zinc-200 bg-zinc-50/50 p-3 dark:border-zinc-800 dark:bg-zinc-900/40">
+            <div className="flex items-center gap-2 rounded-2xl border border-border bg-zinc-50/50 p-3 dark:bg-zinc-900/40">
               <Input
                 id={`${elementId}-manual-url`}
                 name={`${elementId}-manual-url`}
                 placeholder={placeholderUrl}
                 value={manualUrl}
                 onChange={(e) => setManualUrl(e.target.value)}
-                className="h-10 flex-1 rounded-xl bg-white text-xs dark:bg-zinc-800"
+                className="h-10 flex-1 rounded-xl bg-card text-xs"
               />
               <Button
                 type="button"

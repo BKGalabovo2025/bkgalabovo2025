@@ -507,15 +507,15 @@ export function CreateBusinessTripDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-2xl lg:max-w-3xl flex-col gap-0 overflow-hidden rounded-2xl sm:rounded-3xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5 sm:[&>button:last-child]:top-4 sm:[&>button:last-child]:right-4">
+      <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-2xl lg:max-w-3xl flex-col gap-0 overflow-hidden rounded-2xl sm:rounded-3xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5 sm:[&>button:last-child]:top-4 sm:[&>button:last-child]:right-4">
         {/* Fixed Sticky Header */}
-        <div className="shrink-0 flex items-center justify-between border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div className="shrink-0 flex items-center justify-between border-b border-border/60 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:bg-zinc-900/40">
           <div className="flex items-center gap-3 pr-8">
             <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400">
               <FileText className="size-4" />
             </div>
             <div className="min-w-0">
-              <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
+              <DialogTitle className="truncate text-base font-bold text-foreground sm:text-lg">
                 {isEditMode
                   ? "Редактиране на Решение на УС и Заповед за командировка"
                   : "Създаване на Решение на УС и Заповед за командировка"}
@@ -616,7 +616,7 @@ export function CreateBusinessTripDialog({
                                 );
                               }
                             }}
-                            className="inline-flex items-center gap-0.5 rounded-md border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-blue-700 dark:hover:bg-blue-950/40 dark:hover:text-blue-300"
+                            className="inline-flex items-center gap-0.5 rounded-md border border-border bg-muted/50 px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 dark:hover:border-blue-700 dark:hover:bg-blue-950/40 dark:hover:text-blue-300"
                             title={`${rp.destination} (${rp.roundTripKm} км двупосочно)`}
                           >
                             <MapPin className="size-2.5" />
@@ -1360,7 +1360,7 @@ export function CreateBusinessTripDialog({
                                 <Input
                                   type="number"
                                   readOnly
-                                  className="bg-zinc-100 font-semibold dark:bg-zinc-800"
+                                  className="bg-muted font-semibold"
                                   {...field}
                                   value={field.value ?? ""}
                                 />
@@ -1503,7 +1503,7 @@ export function CreateBusinessTripDialog({
                         документ.
                       </p>
                     </div>
-                    <div className="col-span-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-zinc-200/80 bg-zinc-50/70 p-2.5 dark:border-zinc-800 dark:bg-zinc-900/50">
+                    <div className="col-span-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/80 bg-zinc-50/70 p-2.5 dark:bg-zinc-900/50">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="flex items-center gap-1 text-[11px] font-semibold text-muted-foreground">
                           <Car className="size-3.5 text-blue-600 dark:text-blue-400" />
@@ -1807,7 +1807,7 @@ export function CreateBusinessTripDialog({
                     )}
 
                     {/* Допълнителни автомобили (2-ри / 3-ти автомобил) */}
-                    <div className="col-span-2 mt-2 space-y-3 border-t border-zinc-200/80 pt-3 dark:border-zinc-800">
+                    <div className="col-span-2 mt-2 space-y-3 border-t border-border/80 pt-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
                           <p className="text-xs font-bold text-foreground">
@@ -1881,7 +1881,7 @@ export function CreateBusinessTripDialog({
                         return (
                           <div
                             key={avField.id}
-                            className="space-y-3 rounded-xl border border-zinc-200 bg-zinc-50/60 p-3 dark:border-zinc-800 dark:bg-zinc-900/50"
+                            className="space-y-3 rounded-xl border border-border bg-zinc-50/60 p-3 dark:bg-zinc-900/50"
                           >
                             <div className="flex items-center justify-between">
                               <span className="text-xs font-bold text-foreground">
@@ -2547,11 +2547,11 @@ export function CreateBusinessTripDialog({
             </div>
 
             {/* Fixed Sticky Footer */}
-            <div className="shrink-0 flex items-center justify-end gap-2 border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+            <div className="shrink-0 flex items-center justify-end gap-2 border-t border-border/60 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:bg-zinc-900/60">
               <Button
                 type="button"
                 variant="ghost"
-                className="h-9 rounded-xl px-4 text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+                className="h-9 rounded-xl px-4 text-xs font-bold text-muted-foreground hover:text-foreground"
                 onClick={() => onOpenChange(false)}
               >
                 Отказ

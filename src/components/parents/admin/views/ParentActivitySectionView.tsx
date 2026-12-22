@@ -168,7 +168,7 @@ export function ParentActivitySectionView() {
             {onlineParents.map((p) => (
               <div
                 key={p.id}
-                className="rounded-2xl border border-emerald-300/80 bg-white p-4 shadow-sm dark:border-emerald-800/80 dark:bg-zinc-900"
+                className="rounded-2xl border border-emerald-300/80 bg-card p-4 shadow-sm dark:border-emerald-800/80"
               >
                 <div className="flex items-start justify-between">
                   <div>
@@ -198,8 +198,8 @@ export function ParentActivitySectionView() {
       )}
 
       {/* Parents Presence & Last Login Overview */}
-      <div className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5 border-b border-zinc-100 pb-4 dark:border-zinc-800">
+      <div className="rounded-3xl border border-border bg-card p-6 shadow-sm">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5 border-b border-border/60 pb-4">
           <div>
             <h4 className="text-sm font-bold uppercase text-foreground flex items-center gap-2">
               <span>Статус на профилите &amp; Последен вход</span>
@@ -238,7 +238,7 @@ export function ParentActivitySectionView() {
                 setStatusFilter(e.target.value as ActivityStatusFilter);
                 setCurrentPage(1);
               }}
-              className="h-8 rounded-xl border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-800 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200"
+              className="h-8 rounded-xl border border-border bg-card px-2.5 text-xs font-medium text-foreground"
             >
               <option
                 value="all"
@@ -275,7 +275,7 @@ export function ParentActivitySectionView() {
                 setSortBy(e.target.value as ActivitySortOption);
                 setCurrentPage(1);
               }}
-              className="h-8 rounded-xl border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-800 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200"
+              className="h-8 rounded-xl border border-border bg-card px-2.5 text-xs font-medium text-foreground"
             >
               <option
                 value="lastLogin"
@@ -294,7 +294,7 @@ export function ParentActivitySectionView() {
         </div>
 
         {filteredParents.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-zinc-200 p-10 text-center dark:border-zinc-800">
+          <div className="rounded-2xl border border-dashed border-border p-10 text-center">
             <Clock
               size={36}
               className="mx-auto text-muted-foreground opacity-60"
@@ -329,7 +329,7 @@ export function ParentActivitySectionView() {
                   className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border p-4 text-xs transition-all ${
                     online
                       ? "border-emerald-300 bg-emerald-50/40 shadow-xs dark:border-emerald-800/80 dark:bg-emerald-950/20"
-                      : "border-zinc-200/80 bg-zinc-50/50 hover:bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950/40 dark:hover:bg-zinc-900"
+                      : "border-border/80 bg-zinc-50/50 hover:bg-white hover:border-zinc-300 dark:bg-zinc-950/40 dark:hover:bg-zinc-900"
                   }`}
                 >
                   <div className="flex items-start gap-3.5">
@@ -337,7 +337,7 @@ export function ParentActivitySectionView() {
                       className={`flex size-10 shrink-0 items-center justify-center rounded-2xl font-black text-sm shadow-xs ${
                         online
                           ? "bg-emerald-500 text-white"
-                          : "bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                          : "bg-muted text-foreground/80"
                       }`}
                     >
                       {p.name.charAt(0).toUpperCase()}

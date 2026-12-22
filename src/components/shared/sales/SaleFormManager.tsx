@@ -358,7 +358,7 @@ export function SaleFormManager({
           variant="outline"
           size="sm"
           asChild
-          className="rounded-xl border-zinc-200 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800"
+          className="rounded-xl border-border text-xs font-semibold text-foreground/80 hover:bg-muted"
         >
           <Link href={cancelUrl}>
             <ArrowLeft className="mr-1.5 size-3.5" />
@@ -372,8 +372,8 @@ export function SaleFormManager({
           {/* Main Column (Cart & Customer Assignment) */}
           <div className="space-y-5 lg:col-span-2">
             {/* 1. Cart Items List */}
-            <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-950">
-              <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800">
+            <BentoCard className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-xs">
+              <div className="flex items-center justify-between border-b border-border/60 pb-3">
                 <div className="flex items-center gap-2.5">
                   <span className="flex size-8 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400">
                     <ShoppingCart className="size-4" />
@@ -388,14 +388,14 @@ export function SaleFormManager({
                     </p>
                   </div>
                 </div>
-                <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-bold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-bold text-foreground/80">
                   {cart.length} {cart.length === 1 ? "позиция" : "позиции"}
                 </span>
               </div>
 
               {cart.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-10 text-center">
-                  <div className="size-12 rounded-2xl bg-zinc-100 flex items-center justify-center text-zinc-400 mb-3 dark:bg-zinc-900 dark:text-zinc-500">
+                  <div className="size-12 rounded-2xl bg-muted flex items-center justify-center text-muted-foreground mb-3">
                     <Package className="size-6" strokeWidth={1.5} />
                   </div>
                   <p className="text-sm font-bold text-foreground">
@@ -448,7 +448,7 @@ export function SaleFormManager({
                                   )
                                 }
                                 aria-label={`Цена за ${item.name}`}
-                                className="h-8.5 rounded-lg text-xs font-bold text-right pr-6 bg-zinc-50/70 border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-100"
+                                className="h-8.5 rounded-lg text-xs font-bold text-right pr-6 bg-zinc-50/70 border-border dark:bg-zinc-900 dark:text-zinc-100"
                               />
                               <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-zinc-400 pointer-events-none">
                                 €
@@ -457,14 +457,14 @@ export function SaleFormManager({
                           </div>
 
                           {/* Quantity Stepper */}
-                          <div className="flex items-center rounded-lg border border-zinc-200 bg-zinc-50/70 p-0.5 dark:border-zinc-800 dark:bg-zinc-900">
+                          <div className="flex items-center rounded-lg border border-border bg-zinc-50/70 p-0.5 dark:bg-zinc-900">
                             <button
                               type="button"
                               onClick={() =>
                                 updateQuantity(idx, item.quantity - 1)
                               }
                               aria-label="Намали количеството"
-                              className="size-7 flex items-center justify-center rounded-md text-zinc-600 hover:bg-white hover:text-zinc-950 transition-colors dark:text-zinc-300 dark:hover:bg-zinc-800 cursor-pointer"
+                              className="size-7 flex items-center justify-center rounded-md text-muted-foreground hover:bg-white hover:text-zinc-950 transition-colors dark:hover:bg-zinc-800 cursor-pointer"
                             >
                               <Minus className="size-3" />
                             </button>
@@ -477,7 +477,7 @@ export function SaleFormManager({
                                 updateQuantity(idx, item.quantity + 1)
                               }
                               aria-label="Увеличи количеството"
-                              className="size-7 flex items-center justify-center rounded-md text-zinc-600 hover:bg-white hover:text-zinc-950 transition-colors dark:text-zinc-300 dark:hover:bg-zinc-800 cursor-pointer"
+                              className="size-7 flex items-center justify-center rounded-md text-muted-foreground hover:bg-white hover:text-zinc-950 transition-colors dark:hover:bg-zinc-800 cursor-pointer"
                             >
                               <Plus className="size-3" />
                             </button>
@@ -485,7 +485,7 @@ export function SaleFormManager({
 
                           {/* Line Total */}
                           <div className="min-w-20 text-right">
-                            <span className="text-sm font-black text-zinc-950 dark:text-white">
+                            <span className="text-sm font-black text-foreground">
                               {formatPrice(lineTotal)}
                             </span>
                           </div>
@@ -509,8 +509,8 @@ export function SaleFormManager({
             </BentoCard>
 
             {/* 2. Add Item Section */}
-            <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-950">
-              <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800">
+            <BentoCard className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-xs">
+              <div className="flex items-center justify-between border-b border-border/60 pb-3">
                 <div className="flex items-center gap-2.5">
                   <span className="flex size-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400">
                     <PlusCircle className="size-4" />
@@ -526,15 +526,15 @@ export function SaleFormManager({
                 </div>
 
                 {/* Mode Selector */}
-                <div className="flex items-center rounded-xl border border-zinc-200 bg-zinc-100/80 p-0.5 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="flex items-center rounded-xl border border-border bg-zinc-100/80 p-0.5 dark:bg-zinc-900">
                   <button
                     type="button"
                     onClick={() => setAddItemMode("catalog")}
                     className={cn(
                       "rounded-lg px-2.5 py-1 text-xs font-bold transition-all cursor-pointer",
                       addItemMode === "catalog"
-                        ? "bg-white text-zinc-950 shadow-2xs dark:bg-zinc-800 dark:text-white"
-                        : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+                        ? "bg-card text-foreground shadow-2xs"
+                        : "text-muted-foreground hover:text-foreground"
                     )}
                   >
                     От каталога
@@ -545,8 +545,8 @@ export function SaleFormManager({
                     className={cn(
                       "rounded-lg px-2.5 py-1 text-xs font-bold transition-all cursor-pointer",
                       addItemMode === "custom"
-                        ? "bg-white text-zinc-950 shadow-2xs dark:bg-zinc-800 dark:text-white"
-                        : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+                        ? "bg-card text-foreground shadow-2xs"
+                        : "text-muted-foreground hover:text-foreground"
                     )}
                   >
                     Собствен артикул
@@ -563,7 +563,7 @@ export function SaleFormManager({
                         onChange={(e) => setSelectedCatalogId(e.target.value)}
                         disabled={loadingData}
                         aria-label="Изберете продукт или услуга от каталога"
-                        className="w-full h-10 rounded-xl border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-900 focus:outline-none focus:ring-2 focus:ring-primary shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 cursor-pointer"
+                        className="w-full h-10 rounded-xl border border-border bg-card px-3 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-primary shadow-2xs cursor-pointer"
                       >
                         <option value="">
                           {loadingData
@@ -596,7 +596,7 @@ export function SaleFormManager({
                         placeholder="Име на артикула / таксата..."
                         value={customItemName}
                         onChange={(e) => setCustomItemName(e.target.value)}
-                        className="h-10 rounded-xl text-xs bg-white border-border dark:bg-zinc-900 dark:text-zinc-100"
+                        className="h-10 rounded-xl text-xs bg-card border-border dark:text-zinc-100"
                       />
                     </div>
                     <div className="sm:col-span-3">
@@ -608,7 +608,7 @@ export function SaleFormManager({
                           placeholder="Цена"
                           value={customItemPrice}
                           onChange={(e) => setCustomItemPrice(e.target.value)}
-                          className="h-10 rounded-xl text-xs pr-6 bg-white border-border dark:bg-zinc-900 dark:text-zinc-100"
+                          className="h-10 rounded-xl text-xs pr-6 bg-card border-border dark:text-zinc-100"
                         />
                         <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-zinc-400 pointer-events-none">
                           €
@@ -631,8 +631,8 @@ export function SaleFormManager({
             </BentoCard>
 
             {/* 3. Customer Assignment */}
-            <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-950">
-              <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800">
+            <BentoCard className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-xs">
+              <div className="flex items-center justify-between border-b border-border/60 pb-3">
                 <div className="flex items-center gap-2.5">
                   <span className="flex size-8 items-center justify-center rounded-xl bg-purple-50 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400">
                     <Users className="size-4" />
@@ -649,15 +649,15 @@ export function SaleFormManager({
                 </div>
 
                 {/* Customer Type Toggle */}
-                <div className="flex items-center rounded-xl border border-zinc-200 bg-zinc-100/80 p-0.5 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="flex items-center rounded-xl border border-border bg-zinc-100/80 p-0.5 dark:bg-zinc-900">
                   <button
                     type="button"
                     onClick={() => setCustomerType("member")}
                     className={cn(
                       "rounded-lg px-2.5 py-1 text-xs font-bold transition-all cursor-pointer",
                       customerType === "member"
-                        ? "bg-white text-zinc-950 shadow-2xs dark:bg-zinc-800 dark:text-white"
-                        : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+                        ? "bg-card text-foreground shadow-2xs"
+                        : "text-muted-foreground hover:text-foreground"
                     )}
                   >
                     Състезател
@@ -668,8 +668,8 @@ export function SaleFormManager({
                     className={cn(
                       "rounded-lg px-2.5 py-1 text-xs font-bold transition-all cursor-pointer",
                       customerType === "guest"
-                        ? "bg-white text-zinc-950 shadow-2xs dark:bg-zinc-800 dark:text-white"
-                        : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+                        ? "bg-card text-foreground shadow-2xs"
+                        : "text-muted-foreground hover:text-foreground"
                     )}
                   >
                     Външен клиент / Гост
@@ -700,7 +700,7 @@ export function SaleFormManager({
                         placeholder="Три имена на клиента..."
                         value={clientName}
                         onChange={(e) => setClientName(e.target.value)}
-                        className="h-9.5 rounded-xl text-xs bg-white border-border dark:bg-zinc-900 dark:text-zinc-100"
+                        className="h-9.5 rounded-xl text-xs bg-card border-border dark:text-zinc-100"
                       />
                     </div>
                     <div className="space-y-1.5">
@@ -711,7 +711,7 @@ export function SaleFormManager({
                         placeholder="Напр. 0888 123 456"
                         value={clientPhone}
                         onChange={(e) => setClientPhone(e.target.value)}
-                        className="h-9.5 rounded-xl text-xs bg-white border-border dark:bg-zinc-900 dark:text-zinc-100"
+                        className="h-9.5 rounded-xl text-xs bg-card border-border dark:text-zinc-100"
                       />
                     </div>
                   </div>
@@ -723,8 +723,8 @@ export function SaleFormManager({
           {/* Right Column (Payment Status, Methods, Totals & Actions) */}
           <div className="space-y-5">
             {/* Status & Payment Settings */}
-            <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-xs space-y-4 dark:border-zinc-800 dark:bg-zinc-950">
-              <div className="flex items-center gap-2 border-b border-zinc-100 pb-3 dark:border-zinc-800">
+            <BentoCard className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-xs space-y-4">
+              <div className="flex items-center gap-2 border-b border-border/60 pb-3">
                 <CreditCard className="size-4 text-primary" />
                 <h3 className="text-sm font-bold text-foreground">
                   Плащане & Статус
@@ -744,7 +744,7 @@ export function SaleFormManager({
                       "flex flex-col items-center justify-center p-2 rounded-xl border text-xs font-bold transition-all cursor-pointer",
                       paymentStatus === "completed"
                         ? "border-emerald-500 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-2xs"
-                        : "border-zinc-200 bg-zinc-50/50 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
+                        : "border-border bg-zinc-50/50 text-muted-foreground hover:bg-zinc-100 dark:bg-zinc-900"
                     )}
                   >
                     <CheckCircle2 className="size-3.5 mb-0.5 text-emerald-600 dark:text-emerald-400" />
@@ -758,7 +758,7 @@ export function SaleFormManager({
                       "flex flex-col items-center justify-center p-2 rounded-xl border text-xs font-bold transition-all cursor-pointer",
                       paymentStatus === "pending"
                         ? "border-amber-500 bg-amber-50 text-amber-800 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300 shadow-2xs"
-                        : "border-zinc-200 bg-zinc-50/50 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
+                        : "border-border bg-zinc-50/50 text-muted-foreground hover:bg-zinc-100 dark:bg-zinc-900"
                     )}
                   >
                     <Clock className="size-3.5 mb-0.5 text-amber-600 dark:text-amber-400" />
@@ -772,7 +772,7 @@ export function SaleFormManager({
                       "flex flex-col items-center justify-center p-2 rounded-xl border text-xs font-bold transition-all cursor-pointer",
                       paymentStatus === "cancelled"
                         ? "border-rose-500 bg-rose-50 text-rose-800 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300 shadow-2xs"
-                        : "border-zinc-200 bg-zinc-50/50 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
+                        : "border-border bg-zinc-50/50 text-muted-foreground hover:bg-zinc-100 dark:bg-zinc-900"
                     )}
                   >
                     <XCircle className="size-3.5 mb-0.5 text-rose-600 dark:text-rose-400" />
@@ -789,7 +789,7 @@ export function SaleFormManager({
                 <select
                   value={paymentMethod}
                   onChange={(e) => setPaymentMethod(e.target.value)}
-                  className="w-full h-9.5 rounded-xl border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-900 focus:outline-none focus:ring-2 focus:ring-primary shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 cursor-pointer"
+                  className="w-full h-9.5 rounded-xl border border-border bg-card px-3 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-primary shadow-2xs cursor-pointer"
                 >
                   <option value="В брой">💵 В брой</option>
                   <option value="Банкова карта">💳 Банкова карта (ПОС)</option>
@@ -809,7 +809,7 @@ export function SaleFormManager({
                     type="date"
                     value={saleDate}
                     onChange={(e) => setSaleDate(e.target.value)}
-                    className="h-9.5 rounded-xl text-xs bg-white border-border dark:bg-zinc-900 dark:text-zinc-100"
+                    className="h-9.5 rounded-xl text-xs bg-card border-border dark:text-zinc-100"
                   />
                 </div>
               </div>
@@ -824,14 +824,14 @@ export function SaleFormManager({
                   placeholder="Въведете допълнителни бележки към продажбата..."
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-200 bg-white p-2.5 text-xs text-zinc-900 focus:outline-none focus:ring-2 focus:ring-primary shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 resize-none"
+                  className="w-full rounded-xl border border-border bg-card p-2.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary shadow-2xs resize-none"
                 />
               </div>
             </BentoCard>
 
             {/* Financial Summary & Actions */}
-            <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-xs space-y-4 dark:border-zinc-800 dark:bg-zinc-950">
-              <div className="flex items-center gap-2 border-b border-zinc-100 pb-3 dark:border-zinc-800">
+            <BentoCard className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-xs space-y-4">
+              <div className="flex items-center gap-2 border-b border-border/60 pb-3">
                 <Receipt className="size-4 text-emerald-600 dark:text-emerald-400" />
                 <h3 className="text-sm font-bold text-foreground">Обобщение</h3>
               </div>
@@ -884,7 +884,7 @@ export function SaleFormManager({
                   variant="outline"
                   onClick={() => router.push(cancelUrl)}
                   disabled={isSubmitting}
-                  className="w-full h-10 rounded-xl text-xs font-semibold border-zinc-200 hover:bg-zinc-100 text-zinc-600 dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-900 cursor-pointer"
+                  className="w-full h-10 rounded-xl text-xs font-semibold border-border hover:bg-zinc-100 text-muted-foreground dark:hover:bg-zinc-900 cursor-pointer"
                 >
                   Отказ
                 </Button>

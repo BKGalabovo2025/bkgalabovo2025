@@ -89,7 +89,7 @@ export function ParentPortalNav() {
   ];
 
   return (
-    <div className="rounded-2xl border border-zinc-200/80 bg-zinc-100/70 p-1.5 dark:border-zinc-800 dark:bg-zinc-900/60 shadow-2xs">
+    <div className="rounded-2xl border border-border/80 bg-zinc-100/70 p-1.5 dark:bg-zinc-900/60 shadow-2xs">
       <nav className="flex items-center gap-1 overflow-x-auto scrollbar-none">
         {TABS.filter((t) => t.visible !== false).map((tab) => {
           const Icon = tab.icon;
@@ -103,8 +103,8 @@ export function ParentPortalNav() {
               className={cn(
                 "flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-bold transition-all cursor-pointer select-none",
                 isActive
-                  ? "bg-white text-zinc-950 shadow-xs dark:bg-zinc-800 dark:text-white"
-                  : "text-zinc-600 hover:text-zinc-900 hover:bg-white/50 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-zinc-800/40"
+                  ? "bg-card text-foreground shadow-xs"
+                  : "text-muted-foreground hover:text-foreground hover:bg-white/50 dark:hover:bg-zinc-800/40"
               )}
             >
               <Icon

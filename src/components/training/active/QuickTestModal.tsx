@@ -101,7 +101,7 @@ export function QuickTestModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[calc(100%-1.5rem)] max-w-md rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
+      <DialogContent className="w-[calc(100%-1.5rem)] max-w-md rounded-2xl border border-border bg-card">
         <DialogHeader>
           <div className="flex items-center gap-2">
             <Badge className="bg-indigo-600 text-white hover:bg-indigo-600">
@@ -110,7 +110,7 @@ export function QuickTestModal({
             </Badge>
             <Badge variant="outline">{testDef.ageGroup}</Badge>
           </div>
-          <DialogTitle className="mt-1 text-base font-bold text-zinc-950 dark:text-white">
+          <DialogTitle className="mt-1 text-base font-bold text-foreground">
             {memberName} — {testDef.name}
           </DialogTitle>
           <DialogDescription className="text-xs text-muted-foreground">
@@ -119,7 +119,7 @@ export function QuickTestModal({
         </DialogHeader>
 
         <form onSubmit={handleSave} className="space-y-4">
-          <div className="rounded-xl border border-zinc-200/80 bg-zinc-50 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-900/60">
+          <div className="rounded-xl border border-border/80 bg-zinc-50 p-3 text-xs dark:bg-zinc-900/60">
             <p className="font-semibold text-foreground">
               Оценяване: {testDef.scoring}
             </p>

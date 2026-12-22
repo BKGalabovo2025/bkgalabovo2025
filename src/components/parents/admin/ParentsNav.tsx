@@ -72,8 +72,8 @@ export function ParentsNav() {
 
   const getBadgeVariant = (id: ParentAdminSectionId, isActive: boolean) => {
     const neutralClasses = isActive
-      ? "bg-zinc-200 text-zinc-950 dark:bg-zinc-800 dark:text-zinc-100 font-bold"
-      : "bg-zinc-200 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-300";
+      ? "bg-muted text-foreground font-bold"
+      : "bg-muted text-zinc-800 dark:text-zinc-300";
 
     switch (id) {
       case "requests":
@@ -101,7 +101,7 @@ export function ParentsNav() {
     <div className="relative w-full">
       <nav
         aria-label="Секции на родителския портал"
-        className="no-scrollbar flex w-full items-center gap-1 sm:gap-1.5 overflow-x-auto rounded-2xl border border-zinc-200 bg-zinc-100 p-1.5 pr-7 sm:pr-1.5 dark:border-zinc-800 dark:bg-zinc-900"
+        className="no-scrollbar flex w-full items-center gap-1 sm:gap-1.5 overflow-x-auto rounded-2xl border border-border bg-muted p-1.5 pr-7 sm:pr-1.5"
       >
         {PARENT_ADMIN_SECTIONS.map((section) => {
           const Icon = SECTION_ICONS[section.id];
@@ -118,8 +118,8 @@ export function ParentsNav() {
               title={section.tooltip}
               className={`flex shrink-0 items-center gap-1.5 sm:gap-2 rounded-xl px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-xs font-bold uppercase tracking-wide transition-all outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                 isActive
-                  ? "bg-white text-zinc-950 shadow-sm dark:bg-zinc-950 dark:text-white"
-                  : "text-zinc-600 hover:bg-zinc-200/60 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+                  ? "bg-card text-foreground shadow-sm"
+                  : "text-muted-foreground hover:bg-zinc-200/60 hover:text-zinc-950 dark:hover:bg-zinc-800 dark:hover:text-white"
               }`}
             >
               <Icon className="size-4 shrink-0" />

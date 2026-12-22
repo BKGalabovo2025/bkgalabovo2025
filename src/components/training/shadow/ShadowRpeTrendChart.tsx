@@ -201,7 +201,7 @@ export function ShadowRpeTrendChart({
     return (
       <div
         className={cn(
-          "flex flex-col items-center justify-center rounded-2xl border border-zinc-200 bg-white p-6 text-center dark:border-zinc-800 dark:bg-zinc-950",
+          "flex flex-col items-center justify-center rounded-2xl border border-border bg-card p-6 text-center",
           className
         )}
       >
@@ -224,12 +224,12 @@ export function ShadowRpeTrendChart({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-zinc-200/90 bg-white p-4 shadow-xs transition-all sm:p-5 dark:border-zinc-800 dark:bg-zinc-950",
+        "rounded-2xl border border-zinc-200/90 bg-card p-4 shadow-xs transition-all sm:p-5 dark:border-zinc-800",
         className
       )}
     >
       {/* Header with Title and Trend Badge */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 pb-3 dark:border-zinc-800">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-3">
         <div className="flex items-center gap-2.5">
           <div
             className={cn(
@@ -250,7 +250,7 @@ export function ShadowRpeTrendChart({
             )}
           </div>
           <div>
-            <h4 className="text-xs font-black tracking-wider text-zinc-900 uppercase sm:text-sm dark:text-white">
+            <h4 className="text-xs font-black tracking-wider text-foreground uppercase sm:text-sm">
               Тенденция на умората (RPE Trend)
             </h4>
             <p className="text-[11px] font-medium text-muted-foreground">
@@ -439,7 +439,7 @@ export function ShadowRpeTrendChart({
 
       {/* Point Detail Tooltip Card */}
       {activePoint && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-200/80 bg-zinc-50/80 px-3 py-2 text-xs dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/80 bg-zinc-50/80 px-3 py-2 text-xs dark:bg-zinc-900/60">
           <div className="flex items-center gap-2">
             <span className="font-bold text-foreground">
               {format(activePoint.point.date, "dd MMMM yyyy г.", {

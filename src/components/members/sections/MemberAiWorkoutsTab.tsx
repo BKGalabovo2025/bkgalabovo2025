@@ -405,7 +405,7 @@ function DayDetailCard({
                 className={`size-6 rounded-md text-[10px] font-bold transition-all ${
                   rpe === num
                     ? "bg-blue-600 text-white shadow-xs"
-                    : "border border-border bg-white text-foreground/80 hover:bg-muted dark:bg-zinc-800"
+                    : "border border-border bg-card text-foreground/80 hover:bg-muted"
                 }`}
               >
                 {num}

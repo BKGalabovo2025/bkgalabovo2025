@@ -70,7 +70,7 @@ export function BoardMembersInput({
               className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors border ${
                 selected
                   ? "bg-indigo-50 border-indigo-300 text-indigo-800 dark:bg-indigo-950/60 dark:border-indigo-700 dark:text-indigo-200 shadow-xs"
-                  : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:bg-slate-900 dark:border-slate-800 dark:text-slate-400 dark:hover:bg-slate-800"
+                  : "bg-card border-border text-muted-foreground hover:bg-slate-50 hover:text-slate-900 dark:hover:bg-slate-800"
               }`}
             >
               {selected ? (

@@ -54,7 +54,7 @@ export function TemplatesClient() {
 
   if (templates.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-zinc-200 py-16 text-center dark:border-zinc-800">
+      <div className="rounded-2xl border border-dashed border-border py-16 text-center">
         <Layers className="mx-auto mb-3 size-10 text-zinc-300 dark:text-zinc-700" />
         <h3 className="text-base font-bold text-foreground">
           Няма намерени тренировъчни шаблони
@@ -138,7 +138,7 @@ export function TemplatesClient() {
                 )}
               </div>
 
-              <div className="mt-4 border-t border-zinc-100 pt-3 dark:border-zinc-800">
+              <div className="mt-4 border-t border-border/60 pt-3">
                 <Button
                   size="sm"
                   variant="outline"

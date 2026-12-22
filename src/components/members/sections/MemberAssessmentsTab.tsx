@@ -232,7 +232,7 @@ export const MemberAssessmentsTab = ({
             </Link>
             <Link
               href={`/training/beep-test?memberId=${memberId}`}
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-white px-4 py-2 text-xs font-semibold text-foreground/80 transition-colors hover:bg-muted dark:bg-zinc-800 dark:hover:bg-zinc-700"
+              className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2 text-xs font-semibold text-foreground/80 transition-colors hover:bg-muted dark:hover:bg-zinc-700"
             >
               <Activity className="size-3.5" />
               Бийп тест

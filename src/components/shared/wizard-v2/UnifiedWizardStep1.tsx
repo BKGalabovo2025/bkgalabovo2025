@@ -145,7 +145,7 @@ export const UnifiedWizardStep1 = () => {
       <div className="flex items-center justify-between border-b border-zinc-100 pb-2 dark:border-zinc-900">
         <div className="flex items-center gap-2">
           <User className="size-4 text-emerald-500" strokeWidth={1.5} />
-          <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+          <h3 className="text-sm font-semibold text-foreground">
             Избор на клиент
           </h3>
         </div>
@@ -166,7 +166,7 @@ export const UnifiedWizardStep1 = () => {
                 placeholder="Име"
                 value={newGuestFirstName}
                 onChange={(e) => setNewGuestFirstName(e.target.value)}
-                className="h-10 rounded-xl border-zinc-200 text-xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                className="h-10 rounded-xl border-border text-xs dark:bg-zinc-900 dark:text-zinc-100"
               />
             </div>
             <div className="space-y-1.5">
@@ -177,7 +177,7 @@ export const UnifiedWizardStep1 = () => {
                 placeholder="Фамилия"
                 value={newGuestLastName}
                 onChange={(e) => setNewGuestLastName(e.target.value)}
-                className="h-10 rounded-xl border-zinc-200 text-xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                className="h-10 rounded-xl border-border text-xs dark:bg-zinc-900 dark:text-zinc-100"
               />
             </div>
           </div>
@@ -191,7 +191,7 @@ export const UnifiedWizardStep1 = () => {
                 placeholder="Телефон"
                 value={newGuestPhone}
                 onChange={(e) => setNewGuestPhone(e.target.value)}
-                className="h-10 rounded-xl border-zinc-200 text-xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                className="h-10 rounded-xl border-border text-xs dark:bg-zinc-900 dark:text-zinc-100"
               />
             </div>
             <div className="space-y-1.5">
@@ -202,7 +202,7 @@ export const UnifiedWizardStep1 = () => {
                 placeholder="Имейл (по избор)"
                 value={newGuestEmail}
                 onChange={(e) => setNewGuestEmail(e.target.value)}
-                className="h-10 rounded-xl border-zinc-200 text-xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                className="h-10 rounded-xl border-border text-xs dark:bg-zinc-900 dark:text-zinc-100"
               />
             </div>
           </div>
@@ -234,7 +234,7 @@ export const UnifiedWizardStep1 = () => {
         </div>
       ) : (
         <div className="space-y-4">
-          <div className="flex gap-1 rounded-xl bg-zinc-100 p-1 dark:bg-zinc-900">
+          <div className="flex gap-1 rounded-xl bg-muted p-1">
             <button
               type="button"
               onClick={() => {
@@ -245,7 +245,7 @@ export const UnifiedWizardStep1 = () => {
               className={cn(
                 "flex-1 rounded-lg py-2 text-[10px] font-semibold tracking-widest uppercase transition-all",
                 clientTypeTab === "member"
-                  ? "bg-white font-bold text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-white"
+                  ? "bg-card font-bold text-foreground shadow-sm"
                   : "text-zinc-500 hover:text-zinc-700"
               )}
             >
@@ -261,7 +261,7 @@ export const UnifiedWizardStep1 = () => {
               className={cn(
                 "flex-1 rounded-lg py-2 text-[10px] font-semibold tracking-widest uppercase transition-all",
                 clientTypeTab === "guest"
-                  ? "bg-white font-bold text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-white"
+                  ? "bg-card font-bold text-foreground shadow-sm"
                   : "text-zinc-500 hover:text-zinc-700"
               )}
             >
@@ -283,7 +283,7 @@ export const UnifiedWizardStep1 = () => {
                 }
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="h-11 rounded-xl border-zinc-200 pl-11 focus-visible:border-emerald-500 focus-visible:ring-emerald-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                className="h-11 rounded-xl border-border pl-11 focus-visible:border-emerald-500 focus-visible:ring-emerald-500 dark:bg-zinc-900 dark:text-zinc-100"
               />
             </div>
             {clientTypeTab === "guest" && (

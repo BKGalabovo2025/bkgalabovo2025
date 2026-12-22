@@ -133,7 +133,7 @@ export function IndividualParentCallDialog({
           onSubmit={handleSubmit}
           className="flex flex-col flex-1 min-h-0 overflow-hidden"
         >
-          <DialogHeader className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 p-4 sm:p-5 pr-10 sm:pr-12 text-left dark:border-zinc-800 dark:bg-zinc-900/40">
+          <DialogHeader className="shrink-0 border-b border-border/60 bg-zinc-50/50 p-4 sm:p-5 pr-10 sm:pr-12 text-left dark:bg-zinc-900/40">
             <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
               <PhoneCall className="size-5 shrink-0" />
               <DialogTitle className="text-base font-bold text-foreground">
@@ -148,7 +148,7 @@ export function IndividualParentCallDialog({
 
           <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-3 sm:space-y-4 text-xs">
             {/* Contact info bar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-zinc-50 p-3 dark:bg-zinc-900/60">
               <div>
                 <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                   Телефон за връзка:
@@ -246,7 +246,7 @@ export function IndividualParentCallDialog({
             </div>
           </div>
 
-          <DialogFooter className="shrink-0 border-t border-zinc-100 bg-zinc-50/50 p-3 sm:p-4 sm:px-5 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 dark:border-zinc-800 dark:bg-zinc-900/40">
+          <DialogFooter className="shrink-0 border-t border-border/60 bg-zinc-50/50 p-3 sm:p-4 sm:px-5 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 dark:bg-zinc-900/40">
             <Button
               type="button"
               variant="outline"

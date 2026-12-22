@@ -265,8 +265,8 @@ export function TripAthletesSignaturesDialog({
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-2xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
-          <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-2xl flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+          <div className="shrink-0 border-b border-border/60 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:bg-zinc-900/40">
             <div className="flex items-center gap-2">
               <Users className="size-5 text-blue-600" />
               <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
@@ -325,7 +325,7 @@ export function TripAthletesSignaturesDialog({
                       size="sm"
                       onClick={handleCopyAllLinks}
                       disabled={isCopyingAll}
-                      className="h-7 text-xs bg-white text-blue-700 hover:bg-blue-50 border-blue-300 dark:bg-zinc-900 dark:border-blue-800 dark:text-blue-300"
+                      className="h-7 text-xs bg-card text-blue-700 hover:bg-blue-50 border-blue-300 dark:border-blue-800 dark:text-blue-300"
                     >
                       <Share2 className="mr-1.5 size-3.5" />
                       {isCopyingAll ? "Копиране..." : "Копирай всички линкове"}
@@ -352,7 +352,7 @@ export function TripAthletesSignaturesDialog({
                   return (
                     <div
                       key={athlete.id}
-                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl border border-zinc-200/80 bg-zinc-50/40 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/40 transition-colors"
+                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl border border-border/80 bg-zinc-50/40 hover:bg-zinc-50 dark:bg-zinc-900/40 transition-colors"
                     >
                       {/* Name & status */}
                       <div className="flex items-center gap-3 min-w-0">
@@ -375,7 +375,7 @@ export function TripAthletesSignaturesDialog({
                             ) : (
                               <Badge
                                 variant="outline"
-                                className="h-5 px-1.5 text-[10px] text-zinc-500 border-zinc-300 dark:text-zinc-400 dark:border-zinc-700"
+                                className="h-5 px-1.5 text-[10px] text-muted-foreground border-border"
                               >
                                 <Clock className="mr-1 size-3 text-zinc-400" />
                                 Очаква подпис
@@ -475,7 +475,7 @@ export function TripAthletesSignaturesDialog({
             )}
           </div>
 
-          <div className="shrink-0 flex items-center justify-end gap-2 border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+          <div className="shrink-0 flex items-center justify-end gap-2 border-t border-border/60 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:bg-zinc-900/60">
             <Button
               variant="outline"
               size="sm"
@@ -498,7 +498,7 @@ export function TripAthletesSignaturesDialog({
             <DialogTitle className="text-sm font-bold text-foreground">
               Подпис: {previewSig.name}
             </DialogTitle>
-            <div className="mt-3 bg-zinc-50 rounded-xl border border-zinc-200 p-4 flex items-center justify-center min-h-25 dark:bg-white dark:border-zinc-800">
+            <div className="mt-3 bg-zinc-50 rounded-xl border border-border p-4 flex items-center justify-center min-h-25 dark:bg-white">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={previewSig.url}

@@ -115,7 +115,7 @@ export function ParentPortalKpiRow() {
               "group relative flex flex-col justify-between rounded-3xl border p-4.5 shadow-2xs transition-all cursor-pointer hover:shadow-md",
               nextTraining?.isToday
                 ? "border-emerald-300 bg-emerald-50/50 hover:bg-emerald-50/80 dark:border-emerald-800/50 dark:bg-emerald-950/20"
-                : "border-zinc-200/80 bg-white hover:border-blue-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+                : "border-border/80 bg-card hover:border-blue-300 dark:hover:border-zinc-700"
             )}
           >
             <div>
@@ -175,7 +175,7 @@ export function ParentPortalKpiRow() {
             tabIndex={0}
             onKeyDown={handleKeyboardClick}
             onClick={() => setActiveTab("attendance")}
-            className="group relative flex flex-col justify-between rounded-3xl border border-zinc-200/80 bg-white p-4.5 shadow-2xs transition-all cursor-pointer hover:border-blue-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+            className="group relative flex flex-col justify-between rounded-3xl border border-border/80 bg-card p-4.5 shadow-2xs transition-all cursor-pointer hover:border-blue-300 hover:shadow-md dark:hover:border-zinc-700"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
@@ -228,7 +228,7 @@ export function ParentPortalKpiRow() {
           tabIndex={0}
           onKeyDown={handleKeyboardClick}
           onClick={() => setActiveTab("finances")}
-          className="group relative flex flex-col justify-between rounded-3xl border border-zinc-200/80 bg-white p-4.5 shadow-2xs transition-all cursor-pointer hover:border-blue-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+          className="group relative flex flex-col justify-between rounded-3xl border border-border/80 bg-card p-4.5 shadow-2xs transition-all cursor-pointer hover:border-blue-300 hover:shadow-md dark:hover:border-zinc-700"
         >
           <div>
             <div className="flex items-center justify-between gap-2">
@@ -295,7 +295,7 @@ export function ParentPortalKpiRow() {
           tabIndex={0}
           onKeyDown={handleKeyboardClick}
           onClick={() => setActiveTab("documents")}
-          className="group relative flex flex-col justify-between rounded-3xl border border-zinc-200/80 bg-white p-4.5 shadow-2xs transition-all cursor-pointer hover:border-blue-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+          className="group relative flex flex-col justify-between rounded-3xl border border-border/80 bg-card p-4.5 shadow-2xs transition-all cursor-pointer hover:border-blue-300 hover:shadow-md dark:hover:border-zinc-700"
         >
           <div>
             <div className="flex items-center justify-between gap-2">

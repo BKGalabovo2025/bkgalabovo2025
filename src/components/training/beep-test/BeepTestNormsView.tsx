@@ -97,7 +97,7 @@ export function BeepTestNormsView() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Left 2 cols: Norms Tables */}
         <div className="space-y-6 lg:col-span-2">
-          <BentoCard className="border-zinc-200/80 bg-white/90 p-5 dark:border-zinc-800/80 dark:bg-zinc-900/90">
+          <BentoCard className="border-border/80 bg-white/90 p-5 dark:bg-zinc-900/90">
             <div>
               <h2 className="text-lg font-bold text-foreground">
                 Нормативи за Бадминтон (20m Multi-Stage Fitness Test)
@@ -115,7 +115,7 @@ export function BeepTestNormsView() {
                 </div>
                 <div className="overflow-x-auto rounded-xl border border-border">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                    <thead className="bg-muted text-foreground/80">
                       <tr>
                         <th className="p-2.5 font-bold">Възраст</th>
                         <th className="p-2.5 text-red-600 dark:text-red-400">
@@ -137,10 +137,7 @@ export function BeepTestNormsView() {
                     </thead>
                     <tbody className="divide-y divide-border">
                       {NORMS_TABLE.map((row) => (
-                        <tr
-                          key={row.group}
-                          className="hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
-                        >
+                        <tr key={row.group} className="hover:bg-muted/50">
                           <td className="p-2.5 font-bold text-foreground">
                             {row.group}
                           </td>
@@ -169,7 +166,7 @@ export function BeepTestNormsView() {
                 </div>
                 <div className="overflow-x-auto rounded-xl border border-border">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                    <thead className="bg-muted text-foreground/80">
                       <tr>
                         <th className="p-2.5 font-bold">Възраст</th>
                         <th className="p-2.5 text-red-600 dark:text-red-400">
@@ -191,10 +188,7 @@ export function BeepTestNormsView() {
                     </thead>
                     <tbody className="divide-y divide-border">
                       {NORMS_TABLE.map((row) => (
-                        <tr
-                          key={row.group}
-                          className="hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
-                        >
+                        <tr key={row.group} className="hover:bg-muted/50">
                           <td className="p-2.5 font-bold text-foreground">
                             {row.group}
                           </td>
@@ -225,7 +219,7 @@ export function BeepTestNormsView() {
 
         {/* Right 1 col: Calculator */}
         <div>
-          <BentoCard className="border-zinc-200/80 bg-white/90 p-5 dark:border-zinc-800/80 dark:bg-zinc-900/90">
+          <BentoCard className="border-border/80 bg-white/90 p-5 dark:bg-zinc-900/90">
             <div>
               <h2 className="text-lg font-bold text-foreground">
                 Калкулатор за VO2 Max & Оценка
@@ -292,7 +286,7 @@ export function BeepTestNormsView() {
                 </div>
               </div>
 
-              <div className="mt-6 rounded-2xl border border-zinc-200/80 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-800/50">
+              <div className="mt-6 rounded-2xl border border-border/80 bg-muted/50 p-4">
                 <div className="flex items-center justify-between border-b border-zinc-200 pb-3 dark:border-zinc-700">
                   <span className="text-xs text-muted-foreground">
                     Общо избягани совалки:

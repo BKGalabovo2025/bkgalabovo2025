@@ -42,7 +42,7 @@ export const UnifiedWizardStep3 = () => {
     <div className="space-y-4">
       <div className="flex items-center gap-2 border-b border-zinc-100 pb-2 dark:border-zinc-900">
         <CreditCard className="size-4 text-emerald-500" strokeWidth={1.5} />
-        <h3 className="text-xs sm:text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+        <h3 className="text-xs sm:text-sm font-semibold text-foreground">
           Детайли на плащането
         </h3>
       </div>
@@ -63,7 +63,7 @@ export const UnifiedWizardStep3 = () => {
               step="0.01"
               value={price}
               onChange={(e) => setPrice(e.target.value)}
-              className="h-10 rounded-xl border-zinc-200 text-xs sm:text-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+              className="h-10 rounded-xl border-border text-xs sm:text-sm dark:bg-zinc-900 dark:text-zinc-100"
             />
           </div>
           {showQuantity && (
@@ -83,7 +83,7 @@ export const UnifiedWizardStep3 = () => {
                   step="1"
                   value={quantity}
                   onChange={(e) => setQuantity(e.target.value)}
-                  className="h-10 rounded-xl border-zinc-200 pl-8 text-xs sm:text-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                  className="h-10 rounded-xl border-border pl-8 text-xs sm:text-sm dark:bg-zinc-900 dark:text-zinc-100"
                 />
               </div>
             </div>
@@ -123,7 +123,7 @@ export const UnifiedWizardStep3 = () => {
                   "flex flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-medium transition-all",
                   paymentMethod === method.value
                     ? "border-zinc-950 bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 shadow-xs"
-                    : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                    : "border-border bg-card text-muted-foreground hover:border-zinc-300"
                 )}
               >
                 <method.icon className="size-3.5" strokeWidth={1.5} />
@@ -145,7 +145,7 @@ export const UnifiedWizardStep3 = () => {
                 "flex flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-medium transition-all",
                 isPaid
                   ? "border-emerald-500 bg-emerald-500 text-white shadow-xs"
-                  : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                  : "border-border bg-card text-muted-foreground hover:border-zinc-300"
               )}
             >
               <Check className="size-3.5" strokeWidth={2} />
@@ -158,7 +158,7 @@ export const UnifiedWizardStep3 = () => {
                 "flex flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-medium transition-all",
                 !isPaid
                   ? "border-amber-500 bg-amber-500 text-white shadow-xs"
-                  : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                  : "border-border bg-card text-muted-foreground hover:border-zinc-300"
               )}
             >
               <AlertCircle className="size-3.5" strokeWidth={2} />
@@ -183,7 +183,7 @@ export const UnifiedWizardStep3 = () => {
                 e.target.value ? new Date(e.target.value).toISOString() : ""
               )
             }
-            className="h-10 rounded-xl border-zinc-200 text-xs sm:text-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+            className="h-10 rounded-xl border-border text-xs sm:text-sm dark:bg-zinc-900 dark:text-zinc-100"
           />
         </div>
 
@@ -200,7 +200,7 @@ export const UnifiedWizardStep3 = () => {
             value={note}
             onChange={(e) => setNote(e.target.value)}
             rows={2}
-            className="min-h-16 resize-none rounded-xl border-zinc-200 text-xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+            className="min-h-16 resize-none rounded-xl border-border text-xs dark:bg-zinc-900 dark:text-zinc-100"
           />
         </div>
       </div>

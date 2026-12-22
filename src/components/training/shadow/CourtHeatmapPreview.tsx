@@ -236,13 +236,13 @@ export function CourtHeatmapPreview({
   return (
     <div className={cn("w-full space-y-4", className)}>
       {/* Top Status Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200/80 pb-3 dark:border-zinc-800">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/80 pb-3">
         <div className="flex items-center gap-2">
           <div className="flex size-7 items-center justify-center rounded-lg bg-red-500/10 text-red-600 dark:bg-red-500/20 dark:text-red-400">
             <Flame className="size-4" />
           </div>
           <div>
-            <h4 className="text-xs font-bold tracking-wider text-zinc-900 uppercase dark:text-white">
+            <h4 className="text-xs font-bold tracking-wider text-foreground uppercase">
               Топлинна карта на ударите (Heatmap)
             </h4>
             <p className="text-[11px] text-muted-foreground">
@@ -525,7 +525,7 @@ export function CourtHeatmapPreview({
                 "flex items-center justify-between rounded-xl border p-2 text-left text-xs transition-all",
                 isSelected
                   ? "border-blue-500 bg-blue-500/10 text-blue-700 font-bold dark:border-blue-400 dark:bg-blue-950/40 dark:text-blue-300"
-                  : "border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                  : "border-border bg-card hover:bg-zinc-50 text-foreground dark:hover:bg-zinc-800"
               )}
             >
               <span className="truncate pr-1">{z.label}</span>

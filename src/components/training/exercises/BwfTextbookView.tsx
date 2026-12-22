@@ -267,7 +267,7 @@ export function BwfTextbookView({ savedExercises = [] }: BwfTextbookViewProps) {
   return (
     <div className="space-y-6">
       {/* Филтър по възраст + Печат */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-2xs sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800 dark:bg-zinc-900/60">
+      <div className="flex flex-col gap-3 rounded-2xl border border-border/80 bg-card p-4 shadow-2xs sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="mr-1 text-xs font-semibold text-muted-foreground">
             Възрастова група:
@@ -281,7 +281,7 @@ export function BwfTextbookView({ savedExercises = [] }: BwfTextbookViewProps) {
                 "rounded-xl px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer",
                 ageFilter === age
                   ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950"
-                  : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
+                  : "bg-muted text-muted-foreground hover:bg-zinc-200 dark:hover:bg-zinc-700"
               )}
             >
               {age === "all" ? "Всички" : age}
@@ -304,7 +304,7 @@ export function BwfTextbookView({ savedExercises = [] }: BwfTextbookViewProps) {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Лява колона: 10-те глави на BWF Учебника */}
         <aside className="space-y-1.5 lg:col-span-4 print:hidden">
-          <p className="px-2 pb-1 text-[11px] font-bold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+          <p className="px-2 pb-1 text-[11px] font-bold tracking-wider text-muted-foreground uppercase">
             10 Официални BWF Глави (Фундаменти)
           </p>
           {BWF_FUNDAMENTAL_CHAPTERS.map((ch) => {
@@ -321,7 +321,7 @@ export function BwfTextbookView({ savedExercises = [] }: BwfTextbookViewProps) {
                   "flex w-full items-center justify-between gap-2 rounded-2xl border p-3 text-left transition-all cursor-pointer",
                   isSelected
                     ? "border-indigo-500 bg-indigo-50/70 text-indigo-950 shadow-xs dark:border-indigo-500/80 dark:bg-indigo-950/40 dark:text-white"
-                    : "border-zinc-200/80 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-300 dark:hover:bg-zinc-800/70"
+                    : "border-border/80 bg-white text-foreground/80 hover:border-zinc-300 hover:bg-zinc-50 dark:bg-zinc-900/50 dark:hover:bg-zinc-800/70"
                 )}
               >
                 <div className="min-w-0">
@@ -350,7 +350,7 @@ export function BwfTextbookView({ savedExercises = [] }: BwfTextbookViewProps) {
 
         {/* Дясна колона: Съдържание на избраната глава */}
         <div className="space-y-5 lg:col-span-8">
-          <Card className="rounded-2xl border-zinc-200/80 bg-white shadow-2xs dark:border-zinc-800 dark:bg-zinc-900/60">
+          <Card className="rounded-2xl border-border/80 bg-card shadow-2xs">
             <CardContent className="p-5 space-y-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="space-y-1">
@@ -358,7 +358,7 @@ export function BwfTextbookView({ savedExercises = [] }: BwfTextbookViewProps) {
                     Глава {activeChapter.chapterNumber} • Официален BWF
                     Фундамент
                   </Badge>
-                  <h2 className="text-xl font-bold text-zinc-950 dark:text-white">
+                  <h2 className="text-xl font-bold text-foreground">
                     {activeChapter.title}
                   </h2>
                   <p className="text-xs leading-relaxed text-muted-foreground">
@@ -388,7 +388,7 @@ export function BwfTextbookView({ savedExercises = [] }: BwfTextbookViewProps) {
                       {activeChapter.methodology.explainKids}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-3 dark:border-zinc-800 dark:bg-zinc-950/50">
+                  <div className="rounded-xl border border-border/80 bg-zinc-50/70 p-3 dark:bg-zinc-950/50">
                     <p className="mb-1 font-bold text-foreground">
                       Безопасност и биомеханика:
                     </p>
@@ -430,7 +430,7 @@ export function BwfTextbookView({ savedExercises = [] }: BwfTextbookViewProps) {
                     {items.map((ex) => (
                       <Card
                         key={ex.id}
-                        className="rounded-2xl border-zinc-200/80 bg-white transition-all hover:border-indigo-300 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-indigo-700"
+                        className="rounded-2xl border-border/80 bg-card transition-all hover:border-indigo-300 dark:hover:border-indigo-700"
                       >
                         <CardContent className="flex h-full flex-col justify-between gap-3 p-4">
                           <div className="space-y-2">
@@ -463,7 +463,7 @@ export function BwfTextbookView({ savedExercises = [] }: BwfTextbookViewProps) {
                               )}
                             </div>
 
-                            <h3 className="text-sm font-bold text-zinc-950 dark:text-white">
+                            <h3 className="text-sm font-bold text-foreground">
                               {ex.name}
                             </h3>
                             <p className="text-xs leading-relaxed text-muted-foreground">
@@ -474,7 +474,7 @@ export function BwfTextbookView({ savedExercises = [] }: BwfTextbookViewProps) {
                               {(ex.ageGroups || []).map((ag) => (
                                 <span
                                   key={ag}
-                                  className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                                  className="rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground"
                                 >
                                   {ag}
                                 </span>
@@ -482,7 +482,7 @@ export function BwfTextbookView({ savedExercises = [] }: BwfTextbookViewProps) {
                             </div>
                           </div>
 
-                          <div className="flex items-center justify-between border-t border-zinc-100 pt-2.5 dark:border-zinc-800">
+                          <div className="flex items-center justify-between border-t border-border/60 pt-2.5">
                             <span className="text-[11px] text-muted-foreground">
                               {ex.durationMinutes} мин.
                             </span>

@@ -634,7 +634,7 @@ export function RecoverySessionForm({
                       onClick={() => setImageDisplayMode("collage")}
                       className={`flex-1 rounded-lg py-2 text-sm font-medium transition-all ${
                         imageDisplayMode === "collage"
-                          ? "border border-border bg-white text-foreground shadow-sm dark:bg-zinc-800"
+                          ? "border border-border bg-card text-foreground shadow-sm"
                           : "text-muted-foreground hover:text-zinc-700 dark:hover:text-zinc-200"
                       }`}
                     >
@@ -645,7 +645,7 @@ export function RecoverySessionForm({
                       onClick={() => setImageDisplayMode("carousel")}
                       className={`flex-1 rounded-lg py-2 text-sm font-medium transition-all ${
                         imageDisplayMode === "carousel"
-                          ? "border border-border bg-white text-foreground shadow-sm dark:bg-zinc-800"
+                          ? "border border-border bg-card text-foreground shadow-sm"
                           : "text-muted-foreground hover:text-zinc-700 dark:hover:text-zinc-200"
                       }`}
                     >

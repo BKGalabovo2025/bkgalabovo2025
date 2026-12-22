@@ -103,9 +103,9 @@ export function TripSignerClient({ initialData }: TripSignerClientProps) {
   return (
     <main
       id="main-content"
-      className="min-h-screen bg-linear-to-b from-slate-50 via-zinc-100 to-slate-200 py-6 px-3 sm:px-6 flex items-center justify-center text-zinc-900 dark:from-zinc-950 dark:via-zinc-950 dark:to-zinc-900 dark:text-zinc-100"
+      className="min-h-screen bg-linear-to-b from-slate-50 via-zinc-100 to-slate-200 py-6 px-3 sm:px-6 flex items-center justify-center text-foreground dark:from-zinc-950 dark:via-zinc-950 dark:to-zinc-900"
     >
-      <div className="w-full max-w-xl bg-white rounded-3xl shadow-xl border border-zinc-200/90 overflow-hidden transition-all dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="w-full max-w-xl bg-card rounded-3xl shadow-xl border border-zinc-200/90 overflow-hidden transition-all dark:border-zinc-800">
         {/* Header with Club Branding */}
         <div className="bg-linear-to-r from-blue-900 via-indigo-900 to-blue-950 p-6 sm:p-7 text-white text-center relative">
           <div className="mx-auto mb-3 flex size-16 items-center justify-center rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-2 shadow-inner">
@@ -141,7 +141,7 @@ export function TripSignerClient({ initialData }: TripSignerClientProps) {
                 <span className="text-[10px] uppercase font-semibold text-zinc-400 block">
                   Състезател / Участник
                 </span>
-                <span className="font-bold text-zinc-900 text-sm dark:text-zinc-100">
+                <span className="font-bold text-foreground text-sm">
                   {data.memberName}
                 </span>
               </div>
@@ -280,7 +280,7 @@ export function TripSignerClient({ initialData }: TripSignerClientProps) {
                   variant="ghost"
                   size="sm"
                   onClick={handleClear}
-                  className="h-8 text-xs text-zinc-500 hover:text-red-600 rounded-lg dark:text-zinc-400"
+                  className="h-8 text-xs text-muted-foreground hover:text-red-600 rounded-lg"
                 >
                   Изчисти
                 </Button>
@@ -318,7 +318,7 @@ export function TripSignerClient({ initialData }: TripSignerClientProps) {
           )}
 
           {/* Legal / Informational notice */}
-          <div className="flex items-start gap-2.5 rounded-xl bg-slate-50 p-3 text-[11px] text-zinc-500 border border-zinc-200/60 leading-relaxed dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-400">
+          <div className="flex items-start gap-2.5 rounded-xl bg-slate-50 p-3 text-[11px] text-muted-foreground border border-zinc-200/60 leading-relaxed dark:border-zinc-800 dark:bg-zinc-950/60">
             <AlertCircle className="size-4 text-blue-500 shrink-0 mt-0.5" />
             <p>
               {data.isProfileWide

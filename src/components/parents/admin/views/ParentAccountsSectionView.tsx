@@ -232,7 +232,7 @@ export function ParentAccountsSectionView() {
             aria-label="Сортиране на родителски профили"
             value={sortBy}
             onChange={(e) => handleSortChange(e.target.value as ParentSortBy)}
-            className="h-8 rounded-xl border border-zinc-200 bg-white px-2.5 text-xs font-semibold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+            className="h-8 rounded-xl border border-border bg-card px-2.5 text-xs font-semibold text-foreground/80"
           >
             <option
               value="name_asc"
@@ -283,10 +283,10 @@ export function ParentAccountsSectionView() {
                   id={`parent-${parent.id}`}
                   key={parent.id}
                   className={cn(
-                    "flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-sm transition-all duration-300 dark:bg-zinc-900/80 overflow-hidden min-w-0",
+                    "flex flex-col justify-between rounded-2xl border bg-card p-5 shadow-sm transition-all duration-300 overflow-hidden min-w-0",
                     isSelectedParent
                       ? "border-blue-500 ring-2 ring-blue-500/80 shadow-lg dark:border-blue-400 dark:ring-blue-400/80 bg-blue-50/15 dark:bg-blue-950/20"
-                      : "border-zinc-200 hover:shadow-md dark:border-zinc-800"
+                      : "border-border hover:shadow-md"
                   )}
                 >
                   <div>
@@ -364,7 +364,7 @@ export function ParentAccountsSectionView() {
                             onClick={() =>
                               handleCopyParentLink(parent.id, parent.name)
                             }
-                            className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-semibold text-zinc-600 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-400 dark:hover:border-blue-700 dark:hover:text-blue-300 transition-all cursor-pointer shadow-2xs"
+                            className="inline-flex items-center gap-1 rounded-lg border border-border bg-zinc-50 px-2 py-0.5 text-[11px] font-semibold text-muted-foreground hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 dark:bg-zinc-950/60 dark:hover:border-blue-700 dark:hover:text-blue-300 transition-all cursor-pointer shadow-2xs"
                             title={`Копирай директен линк към профила на ${parent.name}`}
                             aria-label={`Копирай директен линк към профила на ${parent.name}`}
                           >
@@ -466,7 +466,7 @@ export function ParentAccountsSectionView() {
                           return (
                             <div
                               key={mId}
-                              className="rounded-xl border border-blue-200/70 bg-white p-2.5 text-xs shadow-2xs dark:border-blue-900/40 dark:bg-zinc-900 space-y-2 min-w-0 overflow-hidden"
+                              className="rounded-xl border border-blue-200/70 bg-card p-2.5 text-xs shadow-2xs dark:border-blue-900/40 space-y-2 min-w-0 overflow-hidden"
                             >
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <Link
@@ -539,7 +539,7 @@ export function ParentAccountsSectionView() {
                                       [sendKey]: e.target.value as DocumentType,
                                     }))
                                   }
-                                  className="w-full min-w-0 flex-1 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-[11px] font-medium text-zinc-800 truncate dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200"
+                                  className="w-full min-w-0 flex-1 rounded-lg border border-border bg-zinc-50 px-2.5 py-1.5 text-[11px] font-medium text-foreground truncate dark:bg-zinc-950"
                                 >
                                   {OFFICIAL_DOC_OPTIONS.map((opt) => (
                                     <option

@@ -149,7 +149,7 @@ function SafetyBox({ safety }: { safety: WorkoutProgram["safetyAudit"] }) {
         ))}
       </ul>
       {safety.coachSafetyNotes && (
-        <p className="mt-2 border-t border-zinc-200/50 pt-1.5 text-[11px] text-zinc-500 italic dark:border-zinc-800 dark:text-zinc-400">
+        <p className="mt-2 border-t border-zinc-200/50 pt-1.5 text-[11px] text-muted-foreground italic dark:border-zinc-800">
           {safety.coachSafetyNotes}
         </p>
       )}
@@ -180,7 +180,7 @@ function WorkoutDayCard({
 }) {
   return (
     <div className="space-y-4">
-      <div className="flex flex-col justify-between gap-2 rounded-xl border border-zinc-200/80 bg-zinc-50 p-3.5 sm:flex-row sm:items-center dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="flex flex-col justify-between gap-2 rounded-xl border border-border/80 bg-muted/50 p-3.5 sm:flex-row sm:items-center">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h4 className="text-sm font-bold text-foreground">{day.dayName}</h4>
@@ -216,7 +216,7 @@ function WorkoutDayCard({
 
       <div className="overflow-x-auto rounded-xl border border-border">
         <table className="w-full text-left text-xs">
-          <thead className="bg-zinc-100 text-[10px] tracking-wider text-zinc-600 uppercase dark:bg-zinc-900 dark:text-zinc-400">
+          <thead className="bg-muted text-[10px] tracking-wider text-muted-foreground uppercase">
             <tr>
               <th className="p-2.5">Упражнение</th>
               <th className="p-2.5 text-center">Серии</th>
@@ -262,7 +262,7 @@ function WorkoutDayCard({
         </table>
       </div>
 
-      <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-2.5 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+      <div className="rounded-xl border border-border bg-muted/50 p-2.5 text-xs text-muted-foreground">
         <span className="mr-1.5 font-semibold">Разпускане:</span>
         {day.cooldown.join(" • ")}
       </div>
@@ -277,7 +277,7 @@ function getStepBoxClass(isDone: boolean, isCurrent: boolean): string {
   if (isCurrent) {
     return "bg-blue-50 border-blue-200 text-blue-900 dark:bg-blue-950/20 dark:border-blue-900 dark:text-blue-200 font-medium";
   }
-  return "bg-zinc-50/50 border-zinc-200 text-zinc-400 dark:bg-zinc-900/50 dark:border-zinc-800";
+  return "bg-zinc-50/50 border-border text-zinc-400 dark:bg-zinc-900/50";
 }
 
 function getStepIconClass(isCurrent: boolean): string {
@@ -517,7 +517,7 @@ export function AiWorkoutGeneratorModal({
                   className={`flex items-center gap-3 rounded-2xl border p-3 text-left transition-all ${
                     isSelected
                       ? "border-blue-500 bg-blue-50/70 text-blue-950 shadow-sm dark:border-blue-500 dark:bg-blue-950/30 dark:text-blue-200"
-                      : "border-zinc-200 bg-zinc-50/50 text-zinc-700 hover:bg-zinc-100/50 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-300"
+                      : "border-border bg-zinc-50/50 text-foreground/80 hover:bg-zinc-100/50 dark:bg-zinc-900/50"
                   }`}
                 >
                   <span className="text-xl">{g.icon}</span>
@@ -594,7 +594,7 @@ export function AiWorkoutGeneratorModal({
           </div>
         </div>
 
-        <div className="flex items-center space-x-2.5 rounded-xl border border-zinc-200/70 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="flex items-center space-x-2.5 rounded-xl border border-zinc-200/70 bg-muted/50 p-3 dark:border-zinc-800">
           <Checkbox
             id="courtAccess"
             checked={courtAccess}
@@ -634,7 +634,7 @@ export function AiWorkoutGeneratorModal({
   function renderProgramViewer(currentProgram: WorkoutProgram) {
     return (
       <div className="space-y-6">
-        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-zinc-200/80 bg-zinc-50 p-4 sm:flex-row sm:items-center dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-border/80 bg-muted/50 p-4 sm:flex-row sm:items-center">
           <div>
             <h3 className="text-base font-bold text-foreground">
               {currentProgram.programTitle}
@@ -690,7 +690,7 @@ export function AiWorkoutGeneratorModal({
             Дневен График
           </h4>
           <Tabs defaultValue="day-0" className="w-full">
-            <TabsList className="mb-2 flex h-auto flex-wrap gap-1 rounded-xl bg-zinc-100 p-0.5 dark:bg-zinc-900">
+            <TabsList className="mb-2 flex h-auto flex-wrap gap-1 rounded-xl bg-muted p-0.5">
               {currentProgram.schedule.map((day, idx) => (
                 <TabsTrigger
                   key={day.dayName + idx}
@@ -713,8 +713,8 @@ export function AiWorkoutGeneratorModal({
           </Tabs>
         </div>
 
-        <div className="space-y-2 rounded-2xl border border-zinc-200/80 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900">
-          <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-zinc-900 uppercase dark:text-zinc-100">
+        <div className="space-y-2 rounded-2xl border border-border/80 bg-muted/50 p-4">
+          <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-foreground uppercase">
             <HeartPulse className="size-4 text-rose-500" />
             <span>Възстановяване & Recovery Zone</span>
           </div>
@@ -758,10 +758,10 @@ export function AiWorkoutGeneratorModal({
               </Link>
             </Button>
             <div>
-              <h2 className="text-xl font-black uppercase tracking-tight text-zinc-900 sm:text-2xl dark:text-white">
+              <h2 className="text-xl font-black uppercase tracking-tight text-foreground sm:text-2xl">
                 AI Генератор на Тренировки • Gemini Flash
               </h2>
-              <p className="text-xs text-zinc-500 sm:text-sm dark:text-zinc-400">
+              <p className="text-xs text-muted-foreground sm:text-sm">
                 Персонализиран микроцикъл за{" "}
                 {member.name || `${member.firstName} ${member.lastName}`}
               </p>
@@ -769,7 +769,7 @@ export function AiWorkoutGeneratorModal({
           </div>
         </div>
 
-        <BentoCard className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-8 shadow-xs dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="rounded-3xl border border-border/80 bg-card p-4 sm:p-8 shadow-xs">
           {renderModalBody()}
         </BentoCard>
 
@@ -790,15 +790,15 @@ export function AiWorkoutGeneratorModal({
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-2xl lg:max-w-4xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+        <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-2xl lg:max-w-4xl flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
           {/* Fixed Sticky Header */}
-          <div className="shrink-0 border-b border-zinc-100 bg-linear-to-r from-blue-50/50 via-white to-transparent px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:from-blue-950/20 dark:via-zinc-950">
+          <div className="shrink-0 border-b border-border/60 bg-linear-to-r from-blue-50/50 via-white to-transparent px-4 py-3 sm:px-5 sm:py-3.5 dark:from-blue-950/20 dark:via-zinc-950">
             <div className="flex items-center gap-3 pr-8">
               <div className="shrink-0 rounded-xl bg-blue-600 p-2 text-white shadow-md shadow-blue-500/20">
                 <Sparkles className="size-4.5" />
               </div>
               <div className="min-w-0">
-                <DialogTitle className="truncate text-base font-bold text-zinc-950 sm:text-lg dark:text-zinc-50">
+                <DialogTitle className="truncate text-base font-bold text-foreground sm:text-lg">
                   AI Генератор на Тренировки • Gemini Flash
                 </DialogTitle>
                 <DialogDescription className="truncate text-xs text-zinc-500">

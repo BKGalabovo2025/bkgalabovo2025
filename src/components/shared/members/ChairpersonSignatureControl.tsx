@@ -40,7 +40,7 @@ export function ChairpersonSignatureControl({
               className={`rounded-xl h-9 px-3 text-xs font-medium transition-all ${
                 isApplied
                   ? "bg-emerald-700 hover:bg-emerald-800 text-white shadow-xs"
-                  : "border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                  : "border-slate-300 dark:border-slate-700 text-foreground/80 hover:bg-slate-50 dark:hover:bg-slate-800"
               }`}
               title={
                 isApplied
@@ -66,7 +66,7 @@ export function ChairpersonSignatureControl({
               variant="outline"
               size="sm"
               onClick={() => setDialogOpen(true)}
-              className="rounded-xl h-9 px-2 text-xs text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
+              className="rounded-xl h-9 px-2 text-xs text-slate-600 dark:text-slate-300 border-border hover:bg-slate-50 dark:hover:bg-slate-800"
               title="Смени / начертай нов подпис"
               aria-label="Смени / начертай нов подпис"
             >

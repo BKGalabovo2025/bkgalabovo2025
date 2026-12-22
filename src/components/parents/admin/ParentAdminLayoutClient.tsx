@@ -151,7 +151,7 @@ export function ParentAdminLayoutClient({
           className={`cursor-pointer rounded-2xl border p-4 transition-all hover:scale-1.02 ${
             activeSection === "requests"
               ? "border-amber-500/50 bg-amber-50/50 dark:bg-amber-950/20 shadow-md"
-              : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/60"
+              : "border-border bg-card"
           }`}
         >
           <div className="flex items-center justify-between text-xs text-muted-foreground">
@@ -170,7 +170,7 @@ export function ParentAdminLayoutClient({
           className={`cursor-pointer rounded-2xl border p-4 transition-all hover:scale-1.02 ${
             activeSection === "accounts"
               ? "border-blue-500/50 bg-blue-50/50 dark:bg-blue-950/20 shadow-md"
-              : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/60"
+              : "border-border bg-card"
           }`}
         >
           <div className="flex items-center justify-between text-xs text-muted-foreground">
@@ -189,7 +189,7 @@ export function ParentAdminLayoutClient({
           className={`cursor-pointer rounded-2xl border p-4 transition-all hover:scale-1.02 ${
             activeSection === "activity"
               ? "border-emerald-500/50 bg-emerald-50/50 dark:bg-emerald-950/20 shadow-md"
-              : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/60"
+              : "border-border bg-card"
           }`}
         >
           <div className="flex items-center justify-between text-xs text-muted-foreground">
@@ -219,7 +219,7 @@ export function ParentAdminLayoutClient({
           className={`cursor-pointer rounded-2xl border p-4 transition-all hover:scale-1.02 ${
             activeSection === "absences"
               ? "border-orange-500/50 bg-orange-50/50 dark:bg-orange-950/20 shadow-md"
-              : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/60"
+              : "border-border bg-card"
           }`}
         >
           <div className="flex items-center justify-between text-xs text-muted-foreground">
@@ -238,7 +238,7 @@ export function ParentAdminLayoutClient({
           className={`cursor-pointer rounded-2xl border p-4 transition-all hover:scale-1.02 ${
             activeSection === "corrections"
               ? "border-indigo-500/50 bg-indigo-50/50 dark:bg-indigo-950/20 shadow-md"
-              : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/60"
+              : "border-border bg-card"
           }`}
         >
           <div className="flex items-center justify-between text-xs text-muted-foreground">

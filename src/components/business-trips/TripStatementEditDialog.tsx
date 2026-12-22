@@ -77,8 +77,7 @@ const COMMON_REASONS = [
 
 function getPersonRowClass(excluded: boolean, isStaying: boolean): string {
   if (excluded) return "bg-zinc-50/70 opacity-60 dark:bg-zinc-900/30";
-  if (isStaying)
-    return "bg-white hover:bg-zinc-50/50 dark:bg-zinc-950 dark:hover:bg-zinc-900/20";
+  if (isStaying) return "bg-card hover:bg-zinc-50/50 dark:hover:bg-zinc-900/20";
   return "bg-amber-50/30 hover:bg-amber-50/50 dark:bg-amber-950/10 dark:hover:bg-amber-950/20";
 }
 
@@ -630,15 +629,15 @@ export function TripStatementEditDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-2xl lg:max-w-4xl flex-col gap-0 overflow-hidden rounded-2xl sm:rounded-3xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5 sm:[&>button:last-child]:top-4 sm:[&>button:last-child]:right-4">
+      <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-2xl lg:max-w-4xl flex-col gap-0 overflow-hidden rounded-2xl sm:rounded-3xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5 sm:[&>button:last-child]:top-4 sm:[&>button:last-child]:right-4">
         {/* Fixed Sticky Header */}
-        <div className="shrink-0 flex items-center justify-between border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div className="shrink-0 flex items-center justify-between border-b border-border/60 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:bg-zinc-900/40">
           <div className="flex items-center gap-3 pr-8">
             <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400">
               <Calculator className="size-4" />
             </div>
             <div className="min-w-0">
-              <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
+              <DialogTitle className="truncate text-base font-bold text-foreground sm:text-lg">
                 Отчитане на реални дни, нощувки и ранно прибиране
               </DialogTitle>
               <DialogDescription className="truncate text-xs text-muted-foreground">
@@ -719,7 +718,7 @@ export function TripStatementEditDialog({
           </div>
 
           {/* Team Duration Inputs */}
-          <div className="rounded-xl border border-zinc-200 bg-zinc-50/80 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+          <div className="rounded-xl border border-border bg-zinc-50/80 p-3.5 dark:bg-zinc-900/40">
             <div className="mb-2.5 flex items-center justify-between">
               <span className="text-xs font-semibold text-foreground">
                 Реален престой на отбора (основни дни/нощи):
@@ -754,7 +753,7 @@ export function TripStatementEditDialog({
                       e.target.value === "" ? "" : Number(e.target.value)
                     )
                   }
-                  className="h-8 bg-white text-center text-xs font-semibold dark:bg-zinc-950"
+                  className="h-8 bg-card text-center text-xs font-semibold"
                 />
                 <p className="text-[10px] text-muted-foreground">
                   Планирано: {plannedDays} дни
@@ -779,7 +778,7 @@ export function TripStatementEditDialog({
                       e.target.value === "" ? "" : Number(e.target.value)
                     )
                   }
-                  className="h-8 bg-white text-center text-xs font-semibold dark:bg-zinc-950"
+                  className="h-8 bg-card text-center text-xs font-semibold"
                 />
                 <p className="text-[10px] text-muted-foreground">
                   Планирано: {plannedNights} нощи
@@ -829,7 +828,7 @@ export function TripStatementEditDialog({
                       }}
                       className={`h-8 font-semibold ${
                         !isDailyCommute
-                          ? "bg-zinc-100 text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400"
+                          ? "bg-muted text-muted-foreground"
                           : "bg-background"
                       }`}
                     />
@@ -860,7 +859,7 @@ export function TripStatementEditDialog({
                           e.target.value === "" ? "" : Number(e.target.value)
                         )
                       }
-                      className="h-8 bg-white font-semibold dark:bg-zinc-950"
+                      className="h-8 bg-card font-semibold"
                       placeholder="Напр. 160"
                     />
                     <p className="text-[10px] text-muted-foreground">
@@ -872,7 +871,7 @@ export function TripStatementEditDialog({
                     <span className="text-[11px] text-muted-foreground block font-medium">
                       Общо км по пътен лист:
                     </span>
-                    <div className="h-8 px-3 rounded-md border border-zinc-200 bg-zinc-100/80 dark:border-zinc-800 dark:bg-zinc-800/80 flex items-center font-bold text-foreground">
+                    <div className="h-8 px-3 rounded-md border border-border bg-zinc-100/80 dark:bg-zinc-800/80 flex items-center font-bold text-foreground">
                       {(() => {
                         const isDaily =
                           trip.vehicle?.commuteMode === "daily_commute";
@@ -906,7 +905,7 @@ export function TripStatementEditDialog({
 
           {/* Participants header + filter chips */}
           <div className="space-y-2">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-2 dark:border-zinc-800">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
               <div className="flex items-center gap-2">
                 <Users className="size-4 text-blue-600" />
                 <span className="text-xs font-bold uppercase tracking-wider text-foreground/80">
@@ -959,7 +958,7 @@ export function TripStatementEditDialog({
           </div>
 
           {/* Participants List */}
-          <div className="divide-y divide-zinc-100 rounded-xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-950">
+          <div className="divide-y divide-border/60 rounded-xl border border-border bg-card">
             {filteredPeople.map((p) => {
               const days = p.actualDays === "" ? 0 : Number(p.actualDays);
               const nights =
@@ -1156,7 +1155,7 @@ export function TripStatementEditDialog({
                                   "Отпаднал на Ден 2"
                                 )
                               }
-                              className="h-6 px-1.5 text-[10px] text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300"
+                              className="h-6 px-1.5 text-[10px] text-muted-foreground hover:bg-zinc-100"
                             >
                               2 дни / 1 нощ
                             </Button>
@@ -1332,13 +1331,13 @@ export function TripStatementEditDialog({
 
         {/* Fixed Sticky Footer */}
         {/* Fixed Sticky Footer */}
-        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:bg-zinc-900/60">
           <Button
             type="button"
             variant="ghost"
             size="sm"
             onClick={handleReset}
-            className="text-xs text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+            className="text-xs text-muted-foreground hover:text-foreground"
           >
             <RotateCcw className="mr-1.5 size-3.5" />
             Възстанови планираните
@@ -1347,7 +1346,7 @@ export function TripStatementEditDialog({
             <Button
               type="button"
               variant="ghost"
-              className="h-9 rounded-xl px-4 text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+              className="h-9 rounded-xl px-4 text-xs font-bold text-muted-foreground hover:text-foreground"
               onClick={() => onOpenChange(false)}
               disabled={isSaving}
             >

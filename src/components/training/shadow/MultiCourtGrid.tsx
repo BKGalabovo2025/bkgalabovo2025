@@ -329,13 +329,13 @@ export function MultiCourtGrid({
   if (focusedSlot && !openFocusInModal) {
     return (
       <div className={`w-full space-y-3 ${className}`}>
-        <div className="flex items-center justify-between border-b border-zinc-200/80 pb-2.5 dark:border-zinc-800/80">
+        <div className="flex items-center justify-between border-b border-border/80 pb-2.5">
           <Button
             type="button"
             variant="outline"
             size="sm"
             onClick={() => onToggleFocus?.(null)}
-            className="h-8 rounded-xl border-zinc-200 bg-white text-xs font-bold text-zinc-700 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-white"
+            className="h-8 rounded-xl border-border bg-card text-xs font-bold text-foreground/80 hover:text-zinc-950 dark:hover:text-white"
           >
             <ArrowLeft size={14} className="mr-1.5" /> Всички {slots.length}{" "}
             корта
@@ -344,7 +344,7 @@ export function MultiCourtGrid({
             <span className="flex size-6 items-center justify-center rounded-lg border border-blue-500/30 bg-blue-500/20 text-xs font-black text-blue-600 dark:text-blue-400">
               {focusedSlot.courtNumber}
             </span>
-            <span className="text-xs font-black tracking-wider text-zinc-900 uppercase dark:text-white">
+            <span className="text-xs font-black tracking-wider text-foreground uppercase">
               Корт {focusedSlot.courtNumber} (Детайлен изглед)
             </span>
           </div>
@@ -390,7 +390,7 @@ export function MultiCourtGrid({
             <div
               key={slot.courtNumber}
               id={`court-${slot.courtNumber}`}
-              className="group relative flex flex-col rounded-2xl border border-zinc-200/80 bg-zinc-950 p-3 shadow-xs transition-all duration-300 hover:border-blue-500/50 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-950/90"
+              className="group relative flex flex-col rounded-2xl border border-border/80 bg-zinc-950 p-3 shadow-xs transition-all duration-300 hover:border-blue-500/50 hover:shadow-md dark:bg-zinc-950/90"
             >
               {/* Header: Court Number & Player count badge */}
               <div className="mb-2 flex items-center justify-between border-b border-zinc-800/80 pb-2">
@@ -502,14 +502,14 @@ export function MultiCourtGrid({
             if (!open) onToggleFocus?.(null);
           }}
         >
-          <DialogContent className="flex max-h-[90dvh] w-[calc(100%-1.5rem)] flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl sm:max-w-lg dark:border-zinc-800 dark:bg-zinc-950">
-            <div className="flex shrink-0 items-center justify-between border-b border-zinc-100 bg-zinc-50/70 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900/50">
+          <DialogContent className="flex max-h-[90dvh] w-[calc(100%-1.5rem)] flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl sm:max-w-lg">
+            <div className="flex shrink-0 items-center justify-between border-b border-border/60 bg-zinc-50/70 px-4 py-3 dark:bg-zinc-900/50">
               <div className="flex items-center gap-2.5 pr-8">
                 <span className="flex size-7 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/15 text-xs font-black text-blue-600 dark:text-blue-400">
                   {focusedSlot?.courtNumber}
                 </span>
                 <div>
-                  <DialogTitle className="text-sm font-bold text-zinc-900 sm:text-base dark:text-white">
+                  <DialogTitle className="text-sm font-bold text-foreground sm:text-base">
                     Корт {focusedSlot?.courtNumber} — Детайлен изглед
                   </DialogTitle>
                   <DialogDescription className="text-xs text-muted-foreground">
@@ -541,7 +541,7 @@ export function MultiCourtGrid({
                 </div>
               </div>
             )}
-            <div className="flex shrink-0 items-center justify-between border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900/60">
+            <div className="flex shrink-0 items-center justify-between border-t border-border/60 bg-zinc-50/80 px-4 py-2.5 dark:bg-zinc-900/60">
               {focusedSlot && (
                 <Button
                   type="button"

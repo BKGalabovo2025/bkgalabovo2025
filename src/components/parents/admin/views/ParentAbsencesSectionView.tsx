@@ -264,7 +264,7 @@ export function ParentAbsencesSectionView() {
               setPeriodFilter(e.target.value as AbsencePeriodFilter);
               setCurrentPage(1);
             }}
-            className="h-9 rounded-xl border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-800 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200"
+            className="h-9 rounded-xl border border-border bg-card px-2.5 text-xs font-medium text-foreground"
           >
             <option value="all" className="dark:bg-zinc-900 dark:text-zinc-100">
               Всички периоди
@@ -298,7 +298,7 @@ export function ParentAbsencesSectionView() {
               setSortBy(e.target.value as AbsenceSortOption);
               setCurrentPage(1);
             }}
-            className="h-9 rounded-xl border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-800 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200"
+            className="h-9 rounded-xl border border-border bg-card px-2.5 text-xs font-medium text-foreground"
           >
             <option
               value="newest"
@@ -328,7 +328,7 @@ export function ParentAbsencesSectionView() {
                 "rounded-xl px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer",
                 statusFilter === pill.id
                   ? "bg-blue-600 text-white shadow-xs"
-                  : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
+                  : "bg-muted text-muted-foreground hover:bg-zinc-200 dark:hover:bg-zinc-700"
               )}
             >
               {pill.label}
@@ -338,13 +338,13 @@ export function ParentAbsencesSectionView() {
       </div>
 
       {(unseenOnPage.length > 0 || selectedIds.length > 0) && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border bg-zinc-50 px-4 py-2.5 dark:bg-zinc-900/60">
           <label className="flex items-center gap-2 text-xs font-medium text-foreground/80 cursor-pointer">
             <input
               type="checkbox"
               checked={allUnseenOnPageSelected}
               onChange={toggleSelectAllOnPage}
-              className="size-4 rounded border-zinc-300 text-emerald-600 focus:ring-emerald-500 dark:border-zinc-700 dark:bg-zinc-900"
+              className="size-4 rounded border-border text-emerald-600 focus:ring-emerald-500 dark:bg-zinc-900"
             />
             <span>
               Избери всички невидяни на страницата ({unseenOnPage.length})
@@ -371,7 +371,7 @@ export function ParentAbsencesSectionView() {
       )}
 
       {filteredAbsences.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-zinc-300 p-8 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+        <div className="rounded-2xl border border-dashed border-zinc-300 p-8 text-center text-xs text-muted-foreground dark:border-zinc-800">
           Няма намерени отсъствия за избрания филтър.
         </div>
       ) : (
@@ -387,7 +387,7 @@ export function ParentAbsencesSectionView() {
               <div
                 key={abs.id}
                 id={`absence-${abs.id}`}
-                className="flex flex-col gap-3 rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800 dark:bg-zinc-900/80"
+                className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex items-start gap-3">
                   {abs.status === "submitted" && (
@@ -396,7 +396,7 @@ export function ParentAbsencesSectionView() {
                       aria-label={`Избери отсъствие на ${abs.memberName}`}
                       checked={isSelected}
                       onChange={() => toggleSelectAbsence(abs.id)}
-                      className="mt-1 size-4 shrink-0 rounded border-zinc-300 text-emerald-600 focus:ring-emerald-500 dark:border-zinc-700 dark:bg-zinc-900 cursor-pointer"
+                      className="mt-1 size-4 shrink-0 rounded border-border text-emerald-600 focus:ring-emerald-500 dark:bg-zinc-900 cursor-pointer"
                     />
                   )}
                   <div>
@@ -404,7 +404,7 @@ export function ParentAbsencesSectionView() {
                       {abs.memberId ? (
                         <Link
                           href={`/members/${abs.memberId}`}
-                          className="text-sm font-bold text-zinc-900 hover:text-blue-600 hover:underline dark:text-white dark:hover:text-blue-400"
+                          className="text-sm font-bold text-foreground hover:text-blue-600 hover:underline dark:hover:text-blue-400"
                         >
                           {abs.memberName}
                         </Link>
@@ -447,7 +447,7 @@ export function ParentAbsencesSectionView() {
                     </div>
 
                     {abs.note && (
-                      <p className="mt-1.5 text-xs text-zinc-600 italic dark:text-zinc-300">
+                      <p className="mt-1.5 text-xs text-muted-foreground italic">
                         Бележка: &quot;{abs.note}&quot;
                       </p>
                     )}

@@ -832,8 +832,8 @@ export function BusinessTripManagerDialog({
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-3xl lg:max-w-4xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
-          <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-3xl lg:max-w-4xl flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+          <div className="shrink-0 border-b border-border/60 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:bg-zinc-900/40">
             <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
               Решения на УС и Командировки: {event.title}
             </DialogTitle>
@@ -878,7 +878,7 @@ export function BusinessTripManagerDialog({
                     return (
                       <div
                         key={trip.id}
-                        className="flex flex-col gap-3 rounded-xl border border-zinc-100 p-5 dark:border-zinc-800"
+                        className="flex flex-col gap-3 rounded-xl border border-border/60 p-5"
                       >
                         {/* Trip title + info */}
                         <div>
@@ -916,45 +916,45 @@ export function BusinessTripManagerDialog({
 
                           {/* Номера на съпътстващите документи */}
                           <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
-                            <span className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
+                            <span className="rounded bg-muted px-1.5 py-0.5">
                               Протокол:{" "}
                               <strong className="text-foreground">
                                 {getTripProtocolNumber(trip)}
                               </strong>
                             </span>
-                            <span className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
+                            <span className="rounded bg-muted px-1.5 py-0.5">
                               Решение:{" "}
                               <strong className="text-foreground">
                                 {getTripDecisionNumber(trip)}
                               </strong>
                             </span>
-                            <span className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
+                            <span className="rounded bg-muted px-1.5 py-0.5">
                               Заповед:{" "}
                               <strong className="text-foreground">
                                 {getTripOrderNumber(trip)}
                               </strong>
                             </span>
-                            <span className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
+                            <span className="rounded bg-muted px-1.5 py-0.5">
                               Ведомост:{" "}
                               <strong className="text-foreground">
                                 {getTripStatementNumber(trip)}
                               </strong>
                             </span>
                             {trip.transportType === "fuel_only" && (
-                              <span className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
+                              <span className="rounded bg-muted px-1.5 py-0.5">
                                 Пътен лист:{" "}
                                 <strong className="text-foreground">
                                   {getTripFuelNumber(trip)}
                                 </strong>
                               </span>
                             )}
-                            <span className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
+                            <span className="rounded bg-muted px-1.5 py-0.5">
                               Списък:{" "}
                               <strong className="text-foreground">
                                 {getTripAttendanceNumber(trip)}
                               </strong>
                             </span>
-                            <span className="rounded bg-zinc-100 px-1.5 py-0.5 dark:bg-zinc-800">
+                            <span className="rounded bg-muted px-1.5 py-0.5">
                               Доклад:{" "}
                               <strong className="text-foreground">
                                 {getTripReportNumber(trip)}
@@ -998,7 +998,7 @@ export function BusinessTripManagerDialog({
                               variant="outline"
                               size="sm"
                               disabled={isTripLocked}
-                              className="h-7 text-[11px] font-medium border-blue-300 bg-white hover:bg-blue-100 text-blue-800 dark:border-blue-800 dark:bg-zinc-900 dark:text-blue-300 shrink-0"
+                              className="h-7 text-[11px] font-medium border-blue-300 bg-card hover:bg-blue-100 text-blue-800 dark:border-blue-800 dark:text-blue-300 shrink-0"
                               onClick={() => {
                                 setSelectedTripForStatement(trip);
                                 setIsStatementEditOpen(true);
@@ -1969,14 +1969,14 @@ export function BusinessTripManagerDialog({
                         )}
                         {expensesMap[trip.id!] &&
                           expensesMap[trip.id!].length > 0 && (
-                            <div className="mt-4 flex flex-col gap-2 rounded-lg bg-zinc-50 p-4 dark:bg-zinc-900/50">
+                            <div className="mt-4 flex flex-col gap-2 rounded-lg bg-muted/50 p-4">
                               <p className="text-sm font-medium text-zinc-500">
                                 Добавени разходи:
                               </p>
                               {expensesMap[trip.id!].map((exp) => (
                                 <div
                                   key={exp.id}
-                                  className="flex items-center justify-between rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm dark:border-zinc-800 dark:bg-zinc-950"
+                                  className="flex items-center justify-between rounded-md border border-border bg-card px-3 py-2 text-sm"
                                 >
                                   <div>
                                     <span className="font-medium">
@@ -2146,7 +2146,7 @@ export function BusinessTripManagerDialog({
               )}
             </div>
           </div>
-          <div className="shrink-0 flex items-center justify-end gap-2 border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+          <div className="shrink-0 flex items-center justify-end gap-2 border-t border-border/60 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:bg-zinc-900/60">
             <Button
               variant="outline"
               size="sm"

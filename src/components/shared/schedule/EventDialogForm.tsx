@@ -350,16 +350,16 @@ export const EventDialogForm: React.FC<EventDialogFormProps> = ({
     <>
       <Dialog open={isOpen} onOpenChange={handleClose}>
         <DialogContent
-          className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5"
+          className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-xl flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5"
           aria-describedby={descriptionId}
         >
           <div className="flex h-full flex-col overflow-hidden min-h-0">
             {/* Header */}
-            <div className="z-10 shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+            <div className="z-10 shrink-0 border-b border-border/60 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:bg-zinc-900/40">
               <DialogHeader>
-                <DialogTitle className="flex items-center justify-between text-lg sm:text-xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                <DialogTitle className="flex items-center justify-between text-lg sm:text-xl font-bold tracking-tight text-foreground">
                   <span>{dialogTitle}</span>
-                  <span className="rounded-full bg-zinc-200/60 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-600 sm:text-xs dark:bg-zinc-800 dark:text-zinc-400">
+                  <span className="rounded-full bg-zinc-200/60 px-2.5 py-0.5 text-[11px] font-semibold text-muted-foreground sm:text-xs dark:bg-zinc-800">
                     Стъпка {step} от 3
                   </span>
                 </DialogTitle>
@@ -384,7 +384,7 @@ export const EventDialogForm: React.FC<EventDialogFormProps> = ({
                         ? "bg-zinc-950 dark:bg-white"
                         : i < step
                           ? "bg-zinc-950/30 dark:bg-white/30"
-                          : "bg-zinc-200 dark:bg-zinc-800"
+                          : "bg-muted"
                     )}
                   />
                 ))}
@@ -421,11 +421,11 @@ export const EventDialogForm: React.FC<EventDialogFormProps> = ({
                     >
                       <SelectTrigger
                         id={`${idPrefix}-type`}
-                        className="h-12 rounded-2xl border-zinc-100 bg-zinc-50/50 px-4 font-light shadow-none dark:border-zinc-800 dark:bg-zinc-900/50"
+                        className="h-12 rounded-2xl border-border/60 bg-zinc-50/50 px-4 font-light shadow-none dark:bg-zinc-900/50"
                       >
                         <SelectValue placeholder="Изберете тип" />
                       </SelectTrigger>
-                      <SelectContent className="rounded-2xl border-zinc-100 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-950">
+                      <SelectContent className="rounded-2xl border-border/60 bg-card shadow-2xl">
                         {Object.entries(eventTypeTranslations).map(
                           ([key, value]) => (
                             <SelectItem
@@ -454,7 +454,7 @@ export const EventDialogForm: React.FC<EventDialogFormProps> = ({
                       placeholder="Например: Тренировка - Напреднали"
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
-                      className="h-12 rounded-2xl border-zinc-100 bg-zinc-50/50 px-4 font-light shadow-none focus:ring-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/50"
+                      className="h-12 rounded-2xl border-border/60 bg-zinc-50/50 px-4 font-light shadow-none focus:ring-zinc-950 dark:bg-zinc-900/50"
                       autoFocus={step === 1}
                     />
                   </div>
@@ -472,7 +472,7 @@ export const EventDialogForm: React.FC<EventDialogFormProps> = ({
                       placeholder="Например: Спортна зала 'Енергетик'"
                       value={location}
                       onChange={(e) => setLocation(e.target.value)}
-                      className="h-12 rounded-2xl border-zinc-100 bg-zinc-50/50 px-4 font-light shadow-none dark:border-zinc-800 dark:bg-zinc-900/50"
+                      className="h-12 rounded-2xl border-border/60 bg-zinc-50/50 px-4 font-light shadow-none dark:bg-zinc-900/50"
                     />
                   </div>
                 </div>
@@ -497,7 +497,7 @@ export const EventDialogForm: React.FC<EventDialogFormProps> = ({
                       type="datetime-local"
                       value={startDate}
                       onChange={(e) => setStartDate(e.target.value)}
-                      className="h-12 rounded-2xl border-zinc-100 bg-zinc-50/50 px-4 font-light shadow-none dark:border-zinc-800 dark:bg-zinc-900/50"
+                      className="h-12 rounded-2xl border-border/60 bg-zinc-50/50 px-4 font-light shadow-none dark:bg-zinc-900/50"
                       autoFocus={step === 2}
                     />
                   </div>
@@ -514,7 +514,7 @@ export const EventDialogForm: React.FC<EventDialogFormProps> = ({
                       type="datetime-local"
                       value={endDate}
                       onChange={(e) => setEndDate(e.target.value)}
-                      className="h-12 rounded-2xl border-zinc-100 bg-zinc-50/50 px-4 font-light shadow-none dark:border-zinc-800 dark:bg-zinc-900/50"
+                      className="h-12 rounded-2xl border-border/60 bg-zinc-50/50 px-4 font-light shadow-none dark:bg-zinc-900/50"
                     />
                   </div>
                 </div>
@@ -555,7 +555,7 @@ export const EventDialogForm: React.FC<EventDialogFormProps> = ({
                       placeholder="https://... или /tournaments/..."
                       value={tournamentUrl}
                       onChange={(e) => setTournamentUrl(e.target.value)}
-                      className="h-12 rounded-2xl border-zinc-100 bg-zinc-50/50 px-4 font-light shadow-none dark:border-zinc-800 dark:bg-zinc-900/50"
+                      className="h-12 rounded-2xl border-border/60 bg-zinc-50/50 px-4 font-light shadow-none dark:bg-zinc-900/50"
                     />
                     <p className="ml-1 text-[11px] text-zinc-400">
                       Кликаем линк, водещ към страницата на турнира или схемата.
@@ -589,7 +589,7 @@ export const EventDialogForm: React.FC<EventDialogFormProps> = ({
                       placeholder="Допълнителни бележки, треньори, подробности или линкове..."
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
-                      className="min-h-30 resize-none rounded-2xl border-zinc-100 bg-zinc-50/50 p-4 font-light shadow-none focus:ring-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/50"
+                      className="min-h-30 resize-none rounded-2xl border-border/60 bg-zinc-50/50 p-4 font-light shadow-none focus:ring-zinc-950 dark:bg-zinc-900/50"
                       autoFocus={step === 3 && !tournamentUrl}
                     />
                     <p className="ml-1 text-[11px] text-zinc-400">
@@ -611,7 +611,7 @@ export const EventDialogForm: React.FC<EventDialogFormProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="z-10 shrink-0 border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+            <div className="z-10 shrink-0 border-t border-border/60 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:bg-zinc-900/60">
               <div className="flex w-full items-center justify-between">
                 {step > 1 ? (
                   <Button

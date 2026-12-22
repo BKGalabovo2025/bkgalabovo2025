@@ -69,16 +69,16 @@ export const UnifiedWizardStep4 = () => {
       <div className="space-y-6">
         <div className="flex items-center gap-2 border-b border-zinc-100 pb-2 dark:border-zinc-900">
           <Receipt className="size-4 text-emerald-500" strokeWidth={1.5} />
-          <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+          <h3 className="text-sm font-semibold text-foreground">
             Касова бележка
           </h3>
         </div>
 
-        <div className="relative mx-auto flex w-full max-w-lg flex-col rounded-2xl border border-zinc-200 bg-white p-6 font-sans tracking-wide text-zinc-950 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50">
+        <div className="relative mx-auto flex w-full max-w-lg flex-col rounded-2xl border border-border bg-card p-6 font-sans tracking-wide text-foreground shadow-sm">
           <div className="flex h-full flex-col">
-            <div className="mb-3 flex items-start justify-between border-b border-zinc-200 pb-3 text-[10px] dark:border-zinc-800">
+            <div className="mb-3 flex items-start justify-between border-b border-border pb-3 text-[10px]">
               <div className="space-y-1">
-                <h4 className="text-xs font-bold tracking-tight text-zinc-900 uppercase dark:text-white">
+                <h4 className="text-xs font-bold tracking-tight text-foreground uppercase">
                   РАЗПИСКА ЗА ПЛАЩАНЕ
                 </h4>
                 <p className="text-[9px] font-bold text-zinc-500 uppercase">
@@ -90,7 +90,7 @@ export const UnifiedWizardStep4 = () => {
                 </p>
               </div>
               <div className="space-y-0.5 text-right text-[9px] text-zinc-500">
-                <p className="font-bold text-zinc-700 uppercase dark:text-zinc-300">
+                <p className="font-bold text-foreground/80 uppercase">
                   {clubInfo.name}
                 </p>
                 <p className="uppercase">{clubInfo.address}</p>
@@ -135,18 +135,18 @@ export const UnifiedWizardStep4 = () => {
             </div>
 
             <div className="mb-3">
-              <table className="w-full border-collapse border border-zinc-200 text-[9px] dark:border-zinc-800">
+              <table className="w-full border-collapse border border-border text-[9px]">
                 <thead>
-                  <tr className="border-b border-zinc-200 bg-zinc-50 text-[8px] font-bold text-zinc-500 uppercase dark:border-zinc-800 dark:bg-zinc-900">
-                    <th className="border-r border-zinc-200 p-1.5 text-left dark:border-zinc-800">
+                  <tr className="border-b border-border bg-muted/50 text-[8px] font-bold text-zinc-500 uppercase">
+                    <th className="border-r border-border p-1.5 text-left">
                       Описание
                     </th>
                     <th className="p-1.5 text-right">Сума</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr className="border-b border-zinc-200 font-medium dark:border-zinc-800">
-                    <td className="border-r border-zinc-200 p-1.5 text-left font-bold text-zinc-800 dark:border-zinc-800 dark:text-zinc-200">
+                  <tr className="border-b border-border font-medium">
+                    <td className="border-r border-border p-1.5 text-left font-bold text-foreground">
                       {item?.name}
                       {(mode === "product" || mode === "general") && (
                         <span className="ml-1 font-normal text-zinc-500">
@@ -193,7 +193,7 @@ export const UnifiedWizardStep4 = () => {
                     </td>
                   </tr>
                   <tr>
-                    <td className="border-r border-zinc-200 p-1.5 text-right text-[8px] font-bold text-zinc-400 uppercase dark:border-zinc-800">
+                    <td className="border-r border-border p-1.5 text-right text-[8px] font-bold text-zinc-400 uppercase">
                       Обща стойност:
                     </td>
                     <td className="p-1.5 text-right text-[10px] font-bold text-foreground">
@@ -205,13 +205,11 @@ export const UnifiedWizardStep4 = () => {
             </div>
 
             {note && (
-              <div className="mb-3 rounded-lg border border-dashed border-zinc-300 bg-zinc-50/50 p-2 text-[9px] dark:border-zinc-700 dark:bg-zinc-900/30">
+              <div className="mb-3 rounded-lg border border-dashed border-border bg-zinc-50/50 p-2 text-[9px] dark:bg-zinc-900/30">
                 <span className="mr-1 font-bold text-zinc-500 uppercase">
                   Забележка:
                 </span>
-                <span className="text-zinc-800 italic dark:text-zinc-200">
-                  {note}
-                </span>
+                <span className="text-foreground italic">{note}</span>
               </div>
             )}
 
@@ -253,12 +251,12 @@ export const UnifiedWizardStep4 = () => {
     <div className="space-y-6">
       <div className="flex items-center gap-2 border-b border-zinc-100 pb-2 dark:border-zinc-900">
         <Sparkles className="size-4 text-emerald-500" strokeWidth={1.5} />
-        <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+        <h3 className="text-sm font-semibold text-foreground">
           Преглед и потвърждение
         </h3>
       </div>
 
-      <div className="space-y-4 rounded-3xl border border-zinc-100/50 bg-zinc-50 p-6 dark:border-zinc-900 dark:bg-zinc-900/40">
+      <div className="space-y-4 rounded-3xl border border-zinc-100/50 bg-muted/40 p-6 dark:border-zinc-900">
         <div className="flex items-center justify-between border-b border-zinc-200/50 pb-3 text-xs dark:border-zinc-800/50">
           <span className="text-zinc-500">Клиент</span>
           <span className="font-bold text-foreground">{clientDisplayName}</span>
@@ -338,9 +336,7 @@ export const UnifiedWizardStep4 = () => {
         {note && (
           <div className="flex flex-col gap-1 border-b border-zinc-200/50 pb-3 text-xs dark:border-zinc-800/50">
             <span className="text-zinc-500">Забележка</span>
-            <span className="font-medium text-zinc-900 italic dark:text-white">
-              {note}
-            </span>
+            <span className="font-medium text-foreground italic">{note}</span>
           </div>
         )}
         <div className="flex items-center justify-between pt-2">

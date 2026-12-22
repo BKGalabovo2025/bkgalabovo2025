@@ -124,10 +124,10 @@ function DocumentTemplateCard({
     <BentoCard
       id={`item-${template.id}`}
       className={cn(
-        "group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-white p-0 shadow-xs transition-all duration-300 hover:shadow-md dark:bg-zinc-950",
+        "group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-card p-0 shadow-xs transition-all duration-300 hover:shadow-md",
         isSelected
           ? "border-blue-500 ring-2 ring-blue-500/60 shadow-lg bg-blue-50/15 dark:border-blue-400 dark:ring-blue-400/60 dark:bg-blue-950/20"
-          : "border-zinc-200/80 hover:border-zinc-300 dark:border-zinc-800 dark:hover:border-zinc-700",
+          : "border-border/80 hover:border-zinc-300 dark:hover:border-zinc-700",
         !template.isActive && "opacity-60 bg-zinc-50/50 dark:bg-zinc-900/30"
       )}
     >
@@ -169,7 +169,7 @@ function DocumentTemplateCard({
       <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-4 space-y-3">
         <div className="space-y-2.5">
           {/* Title */}
-          <h3 className="text-sm font-bold text-zinc-950 dark:text-white leading-snug wrap-break-word">
+          <h3 className="text-sm font-bold text-foreground leading-snug wrap-break-word">
             {template.title}
           </h3>
 
@@ -227,22 +227,22 @@ function DocumentTemplateCard({
           {/* Scope & Signatures Badges */}
           <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
             {template.signatures?.requireParent && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+              <span className="inline-flex items-center gap-1 rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-medium text-foreground/80">
                 👨‍👩‍👧 Родител
               </span>
             )}
             {template.signatures?.requireMember && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+              <span className="inline-flex items-center gap-1 rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-medium text-foreground/80">
                 👤 Състезател
               </span>
             )}
             {template.signatures?.requirePresident && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+              <span className="inline-flex items-center gap-1 rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-medium text-foreground/80">
                 ✍️ Председател
               </span>
             )}
             {template.pageCount && template.pageCount > 1 && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+              <span className="inline-flex items-center gap-1 rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-medium text-foreground/80">
                 📄 {template.pageCount} стр. А4
               </span>
             )}
@@ -253,7 +253,7 @@ function DocumentTemplateCard({
             <div className="space-y-1.5 pt-1">
               <div
                 className={cn(
-                  "rounded-xl bg-zinc-50/90 p-2.5 text-[11px] leading-relaxed text-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-300 border border-border/70 wrap-break-word whitespace-pre-line",
+                  "rounded-xl bg-zinc-50/90 p-2.5 text-[11px] leading-relaxed text-foreground/80 dark:bg-zinc-900/80 border border-border/70 wrap-break-word whitespace-pre-line",
                   !showFullSnippet
                     ? "line-clamp-3"
                     : "max-h-52 overflow-y-auto overscroll-contain pr-2"
@@ -281,7 +281,7 @@ function DocumentTemplateCard({
                     <button
                       type="button"
                       onClick={onPreview}
-                      className="text-[10px] font-semibold text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200 cursor-pointer"
+                      className="text-[10px] font-semibold text-muted-foreground hover:text-foreground cursor-pointer"
                     >
                       Пълен преглед ↗
                     </button>
@@ -299,7 +299,7 @@ function DocumentTemplateCard({
               variant="ghost"
               size="sm"
               onClick={onPreview}
-              className="h-8 rounded-lg px-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800 cursor-pointer"
+              className="h-8 rounded-lg px-2 text-xs font-semibold text-foreground/80 hover:bg-muted cursor-pointer"
               title="Преглед на официалния документ"
             >
               <Eye className="size-3.5 mr-1 shrink-0" />
@@ -310,7 +310,7 @@ function DocumentTemplateCard({
               variant="ghost"
               size="sm"
               onClick={onPrint}
-              className="h-8 rounded-lg px-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800 cursor-pointer"
+              className="h-8 rounded-lg px-2 text-xs font-medium text-foreground/80 hover:bg-muted cursor-pointer"
               title="Принтирай празен образец"
             >
               <Printer className="size-3.5 mr-1 shrink-0" />
@@ -324,7 +324,7 @@ function DocumentTemplateCard({
               size="sm"
               variant="outline"
               onClick={onCopyLink}
-              className="size-8 p-0 text-zinc-600 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:text-white cursor-pointer"
+              className="size-8 p-0 text-muted-foreground hover:text-foreground dark:border-zinc-800 dark:bg-zinc-900 cursor-pointer"
               title={`Копирай директен линк към ${template.title}`}
               aria-label={`Копирай директен линк към ${template.title}`}
             >
@@ -342,7 +342,7 @@ function DocumentTemplateCard({
               variant="outline"
               size="sm"
               onClick={onEdit}
-              className="h-8 rounded-lg border-zinc-200 px-2.5 text-xs font-semibold hover:bg-zinc-950 hover:text-white dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-white cursor-pointer"
+              className="h-8 rounded-lg border-border px-2.5 text-xs font-semibold hover:bg-zinc-950 hover:text-white dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-white cursor-pointer"
               title="Редактирай образеца"
             >
               <Edit3 className="size-3.5 mr-1 shrink-0" />
@@ -354,7 +354,7 @@ function DocumentTemplateCard({
                 <Button
                   size="sm"
                   variant="ghost"
-                  className="size-8 p-0 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white cursor-pointer"
+                  className="size-8 p-0 text-muted-foreground hover:text-foreground cursor-pointer"
                   title="Още действия"
                   aria-label="Още действия"
                 >
@@ -868,7 +868,7 @@ export function DocumentTemplatesManager() {
                 category: e.target.value as DocumentTemplateCategory,
               }))
             }
-            className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+            className="w-full rounded-xl border border-border bg-card px-3 py-2 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-zinc-950"
           >
             {Object.entries(DOCUMENT_CATEGORY_LABELS).map(([key, label]) => (
               <option key={key} value={key}>
@@ -895,7 +895,7 @@ export function DocumentTemplatesManager() {
                 headerType: e.target.value as "official_club" | "none",
               }))
             }
-            className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+            className="w-full rounded-xl border border-border bg-card px-3 py-2 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-zinc-950"
           >
             <option value="official_club">
               Включи официална клубна шапка с лого
@@ -968,7 +968,7 @@ export function DocumentTemplatesManager() {
                   | "school_note",
               }))
             }
-            className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+            className="w-full rounded-xl border border-border bg-card px-3 py-2 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-zinc-950"
           >
             <option value="none">Без идентификационен блок</option>
             <option value="parent_for_child">
@@ -1000,7 +1000,7 @@ export function DocumentTemplatesManager() {
                 pageCount: Number(e.target.value),
               }))
             }
-            className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+            className="w-full rounded-xl border border-border bg-card px-3 py-2 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-zinc-950"
           >
             <option value={1}>
               1 страница А4 (стандартно за молби, декларации и бележки)
@@ -1011,7 +1011,7 @@ export function DocumentTemplatesManager() {
       </div>
 
       {/* 3. Чекбоксове / Форми на участие (динамично добавяне) */}
-      <div className="rounded-2xl border border-zinc-200 bg-zinc-50/70 p-4 space-y-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+      <div className="rounded-2xl border border-border bg-zinc-50/70 p-4 space-y-3 dark:bg-zinc-900/60">
         <div>
           <Label
             htmlFor="template-new-checkbox-label"
@@ -1030,10 +1030,10 @@ export function DocumentTemplatesManager() {
             {formData.checkboxes.map((chk) => (
               <div
                 key={chk.id}
-                className="flex items-center justify-between rounded-xl bg-white p-2.5 border border-zinc-200 text-xs shadow-2xs dark:bg-zinc-950 dark:border-zinc-800"
+                className="flex items-center justify-between rounded-xl bg-card p-2.5 border border-border text-xs shadow-2xs"
               >
                 <div className="flex items-center gap-2">
-                  <span className="size-4 rounded-xs border border-zinc-400 bg-zinc-100 flex items-center justify-center text-[10px] font-bold text-zinc-800 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
+                  <span className="size-4 rounded-xs border border-zinc-400 bg-muted flex items-center justify-center text-[10px] font-bold text-foreground dark:border-zinc-700">
                     ☑
                   </span>
                   <span className="font-semibold text-foreground">
@@ -1111,7 +1111,7 @@ export function DocumentTemplatesManager() {
               key={item.tag}
               type="button"
               onClick={() => handleInsertTag(item.tag)}
-              className="rounded-lg bg-zinc-100 hover:bg-zinc-200 px-2 py-0.5 text-[10px] font-medium text-zinc-700 transition-colors dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
+              className="rounded-lg bg-muted hover:bg-zinc-200 px-2 py-0.5 text-[10px] font-medium text-foreground/80 transition-colors dark:hover:bg-zinc-700"
             >
               {item.label}
             </button>
@@ -1133,7 +1133,7 @@ export function DocumentTemplatesManager() {
       </div>
 
       {/* 5. Изисквания за подписи */}
-      <div className="rounded-2xl border border-zinc-200 bg-zinc-50/70 p-4 space-y-2 dark:border-zinc-800 dark:bg-zinc-900/60">
+      <div className="rounded-2xl border border-border bg-zinc-50/70 p-4 space-y-2 dark:bg-zinc-900/60">
         <span className="text-xs font-bold text-foreground">
           Кой подписва този документ?
         </span>
@@ -1285,7 +1285,7 @@ export function DocumentTemplatesManager() {
           />
         </div>
 
-        <div className="flex items-center justify-between rounded-xl bg-zinc-50 p-3 border border-zinc-200 mt-5 dark:bg-zinc-900 dark:border-zinc-800">
+        <div className="flex items-center justify-between rounded-xl bg-muted/50 p-3 border border-border mt-5">
           <div className="space-y-0.5">
             <Label
               htmlFor="template-is-required-for-member"
@@ -1325,7 +1325,7 @@ export function DocumentTemplatesManager() {
           </div>
 
           <label htmlFor="template-file-upload" className="cursor-pointer">
-            <div className="flex items-center gap-1.5 rounded-xl bg-white border border-zinc-200 px-3 py-2 text-xs font-semibold text-zinc-800 hover:bg-zinc-100 transition-all shadow-xs dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-800">
+            <div className="flex items-center gap-1.5 rounded-xl bg-card border border-border px-3 py-2 text-xs font-semibold text-foreground hover:bg-muted transition-all shadow-xs">
               <Upload className="size-3.5" />
               <span>Избери файл</span>
             </div>
@@ -1342,7 +1342,7 @@ export function DocumentTemplatesManager() {
         </div>
 
         {formData.fileName && (
-          <div className="mt-3 flex items-center justify-between rounded-xl bg-white p-2.5 border border-zinc-200 text-xs dark:bg-zinc-950 dark:border-zinc-800">
+          <div className="mt-3 flex items-center justify-between rounded-xl bg-card p-2.5 border border-border text-xs">
             <span className="font-semibold text-foreground truncate">
               {formData.fileName}
             </span>
@@ -1386,10 +1386,10 @@ export function DocumentTemplatesManager() {
       {/* Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl dark:text-white">
+          <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
             Документи и бланки
           </h2>
-          <p className="text-xs text-zinc-500 mt-1 dark:text-zinc-400">
+          <p className="text-xs text-muted-foreground mt-1">
             Управление на официалните образци на документи, декларации и молби
             на СНЦ „Бадминтон клуб Гълъбово”.
           </p>
@@ -1401,7 +1401,7 @@ export function DocumentTemplatesManager() {
             size="sm"
             onClick={loadTemplates}
             disabled={isLoading}
-            className="rounded-2xl border-zinc-200 text-xs font-semibold hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 cursor-pointer"
+            className="rounded-2xl border-border text-xs font-semibold hover:bg-muted dark:bg-zinc-900 dark:text-zinc-200 cursor-pointer"
           >
             <RefreshCw
               className={cn("size-3.5 mr-1.5", isLoading && "animate-spin")}
@@ -1428,14 +1428,14 @@ export function DocumentTemplatesManager() {
           className={cn(
             "text-left rounded-2xl border p-3.5 sm:p-4 shadow-2xs transition-all cursor-pointer",
             selectedCategory === "all"
-              ? "border-zinc-900 bg-white ring-2 ring-zinc-900/10 dark:border-white dark:bg-zinc-900 dark:ring-white/10"
-              : "border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+              ? "border-zinc-900 bg-card ring-2 ring-zinc-900/10 dark:border-white dark:ring-white/10"
+              : "border-border bg-card hover:border-zinc-300 dark:hover:border-zinc-700"
           )}
         >
           <span className="text-xs font-medium text-muted-foreground">
             Общо шаблони
           </span>
-          <p className="mt-1 text-xl font-bold text-zinc-950 dark:text-white">
+          <p className="mt-1 text-xl font-bold text-foreground">
             {templateMetrics.total}
           </p>
           <span className="text-[10px] text-muted-foreground">
@@ -1450,13 +1450,13 @@ export function DocumentTemplatesManager() {
             "text-left rounded-2xl border p-3.5 sm:p-4 shadow-2xs transition-all cursor-pointer",
             selectedCategory === "declarations"
               ? "border-emerald-600 bg-emerald-50/60 ring-2 ring-emerald-500/20 dark:border-emerald-500 dark:bg-emerald-950/30"
-              : "border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+              : "border-border bg-card hover:border-zinc-300 dark:hover:border-zinc-700"
           )}
         >
           <span className="text-xs font-medium text-muted-foreground">
             Декларации
           </span>
-          <p className="mt-1 text-xl font-bold text-zinc-950 dark:text-white">
+          <p className="mt-1 text-xl font-bold text-foreground">
             {templateMetrics.declarations}
           </p>
           <span className="text-[10px] text-muted-foreground">
@@ -1471,13 +1471,13 @@ export function DocumentTemplatesManager() {
             "text-left rounded-2xl border p-3.5 sm:p-4 shadow-2xs transition-all cursor-pointer",
             selectedCategory === "registration"
               ? "border-blue-600 bg-blue-50/60 ring-2 ring-blue-500/20 dark:border-blue-500 dark:bg-blue-950/30"
-              : "border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+              : "border-border bg-card hover:border-zinc-300 dark:hover:border-zinc-700"
           )}
         >
           <span className="text-xs font-medium text-muted-foreground">
             Заявления / Съгласия
           </span>
-          <p className="mt-1 text-xl font-bold text-zinc-950 dark:text-white">
+          <p className="mt-1 text-xl font-bold text-foreground">
             {templateMetrics.applications}
           </p>
           <span className="text-[10px] text-muted-foreground">
@@ -1492,13 +1492,13 @@ export function DocumentTemplatesManager() {
             "text-left rounded-2xl border p-3.5 sm:p-4 shadow-2xs transition-all cursor-pointer",
             selectedCategory === "internal_rules"
               ? "border-purple-600 bg-purple-50/60 ring-2 ring-purple-500/20 dark:border-purple-500 dark:bg-purple-950/30"
-              : "border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+              : "border-border bg-card hover:border-zinc-300 dark:hover:border-zinc-700"
           )}
         >
           <span className="text-xs font-medium text-muted-foreground">
             Правилници &amp; Бележки
           </span>
-          <p className="mt-1 text-xl font-bold text-zinc-950 dark:text-white">
+          <p className="mt-1 text-xl font-bold text-foreground">
             {templateMetrics.rules}
           </p>
           <span className="text-[10px] text-muted-foreground">
@@ -1518,7 +1518,7 @@ export function DocumentTemplatesManager() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Търсене по заглавие, описание или текст..."
-            className="pl-9 h-9 rounded-xl border-zinc-200 bg-white text-xs shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 w-full"
+            className="pl-9 h-9 rounded-xl border-border bg-card text-xs shadow-2xs dark:text-zinc-100 w-full"
           />
         </div>
 
@@ -1529,7 +1529,7 @@ export function DocumentTemplatesManager() {
             aria-label="Филтриране по категория на образците"
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="h-9 rounded-xl border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-950 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 w-full sm:w-auto"
+            className="h-9 rounded-xl border border-border bg-card px-3 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-zinc-950 shadow-2xs w-full sm:w-auto"
           >
             <option value="all">Всички категории</option>
             {Object.entries(DOCUMENT_CATEGORY_LABELS).map(([key, label]) => (
@@ -1543,14 +1543,14 @@ export function DocumentTemplatesManager() {
 
       {/* Templates Grid */}
       {isLoading ? (
-        <div className="flex flex-col items-center justify-center p-12 bg-white rounded-2xl border border-border/60 dark:bg-zinc-900">
+        <div className="flex flex-col items-center justify-center p-12 bg-card rounded-2xl border border-border/60">
           <Loader2 className="size-7 animate-spin text-zinc-400 mb-2.5" />
-          <p className="text-xs text-zinc-500 font-medium dark:text-zinc-400">
+          <p className="text-xs text-muted-foreground font-medium">
             Зареждане на образците на документи...
           </p>
         </div>
       ) : filteredTemplates.length === 0 ? (
-        <div className="flex flex-col items-center justify-center p-12 bg-white rounded-2xl border border-zinc-100 text-center dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="flex flex-col items-center justify-center p-12 bg-card rounded-2xl border border-border/60 text-center">
           <FileText
             className="size-10 text-zinc-300 dark:text-zinc-600 mb-2.5"
             strokeWidth={1}
@@ -1558,7 +1558,7 @@ export function DocumentTemplatesManager() {
           <h3 className="text-sm font-bold text-foreground">
             Няма намерени образци
           </h3>
-          <p className="text-xs text-zinc-500 mt-1 max-w-sm dark:text-zinc-400">
+          <p className="text-xs text-muted-foreground mt-1 max-w-sm">
             Не са открити образци отговарящи на търсенето или филтъра.
           </p>
         </div>
@@ -1604,7 +1604,7 @@ export function DocumentTemplatesManager() {
                   <FilePlus2 className="size-4" />
                 </span>
                 <div>
-                  <DialogTitle className="text-lg font-bold text-zinc-950 dark:text-white">
+                  <DialogTitle className="text-lg font-bold text-foreground">
                     Нов образец на документ
                   </DialogTitle>
                   <DialogDescription className="text-xs text-muted-foreground">
@@ -1615,15 +1615,15 @@ export function DocumentTemplatesManager() {
               </div>
 
               {/* Tab Switcher: Form vs Live Preview */}
-              <div className="flex rounded-xl bg-zinc-100 p-1 text-xs font-bold dark:bg-zinc-800">
+              <div className="flex rounded-xl bg-muted p-1 text-xs font-bold">
                 <button
                   type="button"
                   onClick={() => setDialogTab("form")}
                   className={cn(
                     "px-3 py-1 rounded-lg transition-all",
                     dialogTab === "form"
-                      ? "bg-white text-zinc-950 shadow-xs dark:bg-zinc-900 dark:text-white"
-                      : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
+                      ? "bg-card text-foreground shadow-xs"
+                      : "text-muted-foreground hover:text-zinc-950 dark:hover:text-white"
                   )}
                 >
                   Редакция
@@ -1634,8 +1634,8 @@ export function DocumentTemplatesManager() {
                   className={cn(
                     "px-3 py-1 rounded-lg transition-all",
                     dialogTab === "preview"
-                      ? "bg-white text-zinc-950 shadow-xs dark:bg-zinc-900 dark:text-white"
-                      : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
+                      ? "bg-card text-foreground shadow-xs"
+                      : "text-muted-foreground hover:text-zinc-950 dark:hover:text-white"
                   )}
                 >
                   Преглед на живо
@@ -1732,7 +1732,7 @@ export function DocumentTemplatesManager() {
                   <Edit3 className="size-4" />
                 </span>
                 <div>
-                  <DialogTitle className="text-lg font-bold text-zinc-950 dark:text-white">
+                  <DialogTitle className="text-lg font-bold text-foreground">
                     Редакция на образец ({formData.title})
                   </DialogTitle>
                   <DialogDescription className="text-xs text-muted-foreground">
@@ -1743,15 +1743,15 @@ export function DocumentTemplatesManager() {
               </div>
 
               {/* Tab Switcher: Form vs Live Preview */}
-              <div className="flex rounded-xl bg-zinc-100 p-1 text-xs font-bold dark:bg-zinc-800">
+              <div className="flex rounded-xl bg-muted p-1 text-xs font-bold">
                 <button
                   type="button"
                   onClick={() => setDialogTab("form")}
                   className={cn(
                     "px-3 py-1 rounded-lg transition-all",
                     dialogTab === "form"
-                      ? "bg-white text-zinc-950 shadow-xs dark:bg-zinc-900 dark:text-white"
-                      : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
+                      ? "bg-card text-foreground shadow-xs"
+                      : "text-muted-foreground hover:text-zinc-950 dark:hover:text-white"
                   )}
                 >
                   Редакция
@@ -1762,8 +1762,8 @@ export function DocumentTemplatesManager() {
                   className={cn(
                     "px-3 py-1 rounded-lg transition-all",
                     dialogTab === "preview"
-                      ? "bg-white text-zinc-950 shadow-xs dark:bg-zinc-900 dark:text-white"
-                      : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
+                      ? "bg-card text-foreground shadow-xs"
+                      : "text-muted-foreground hover:text-zinc-950 dark:hover:text-white"
                   )}
                 >
                   Преглед на живо
@@ -1856,10 +1856,10 @@ export function DocumentTemplatesManager() {
           <DialogHeader>
             <div className="flex items-center justify-between">
               <div>
-                <DialogTitle className="text-lg font-bold text-zinc-950 dark:text-white">
+                <DialogTitle className="text-lg font-bold text-foreground">
                   {activeTemplate?.title}
                 </DialogTitle>
-                <DialogDescription className="text-xs text-zinc-500 mt-0.5 dark:text-zinc-400">
+                <DialogDescription className="text-xs text-muted-foreground mt-0.5">
                   Официален образец на СНЦ „Бадминтон клуб Гълъбово” (Версия v
                   {activeTemplate?.version})
                 </DialogDescription>

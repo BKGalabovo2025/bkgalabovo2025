@@ -63,7 +63,7 @@ export function TripDetailsNav({ tripId, className }: TripDetailsNavProps) {
     <nav
       aria-label="Навигация в командировка"
       className={cn(
-        "no-scrollbar flex w-full items-center gap-1 overflow-x-auto sm:flex-wrap sm:overflow-visible rounded-2xl border border-zinc-200/80 bg-zinc-100/90 p-1.5 backdrop-blur-xs dark:border-zinc-800 dark:bg-zinc-900/60",
+        "no-scrollbar flex w-full items-center gap-1 overflow-x-auto sm:flex-wrap sm:overflow-visible rounded-2xl border border-border/80 bg-muted/90 p-1.5 backdrop-blur-xs",
         className
       )}
     >
@@ -88,8 +88,8 @@ export function TripDetailsNav({ tripId, className }: TripDetailsNavProps) {
             className={cn(
               "group inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-xl px-2.5 lg:px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all duration-200",
               isActive
-                ? "bg-white text-zinc-950 shadow-xs dark:bg-zinc-800 dark:text-white"
-                : "text-zinc-600 hover:bg-white/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/50 dark:hover:text-zinc-200"
+                ? "bg-card text-foreground shadow-xs"
+                : "text-muted-foreground hover:bg-card/60 hover:text-foreground"
             )}
           >
             <Icon
@@ -97,7 +97,7 @@ export function TripDetailsNav({ tripId, className }: TripDetailsNavProps) {
                 "size-4 shrink-0 transition-transform duration-200 group-hover:scale-110",
                 isActive
                   ? "text-blue-600 dark:text-blue-400"
-                  : "text-zinc-400 group-hover:text-zinc-600 dark:text-zinc-500 dark:group-hover:text-zinc-300"
+                  : "text-muted-foreground group-hover:text-foreground"
               )}
             />
             <span>{section.label}</span>

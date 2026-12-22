@@ -398,7 +398,7 @@ export function ShadowHistoryClient({
       <button
         type="button"
         onClick={() => handleCopyCardUrl(cardId, label)}
-        className="flex size-7 shrink-0 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-white"
+        className="flex size-7 shrink-0 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:bg-muted hover:text-foreground"
         title={`Копирай директен URL за ${label}`}
         aria-label={`Копирай директен URL за ${label}`}
       >
@@ -414,13 +414,13 @@ export function ShadowHistoryClient({
   return (
     <div className="w-full space-y-5">
       {/* Компактен Хедър & Назад */}
-      <div className="flex flex-col gap-2 rounded-2xl border border-zinc-200/80 bg-white p-3.5 shadow-xs sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800 dark:bg-zinc-950">
+      <div className="flex flex-col gap-2 rounded-2xl border border-border/80 bg-card p-3.5 shadow-xs sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-blue-600/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400">
             <Zap className="size-5" />
           </div>
           <div>
-            <h2 className="text-base font-black tracking-tight text-zinc-900 sm:text-lg dark:text-white">
+            <h2 className="text-base font-black tracking-tight text-foreground sm:text-lg">
               История на Тренировките
             </h2>
             <p className="text-xs font-medium text-muted-foreground">
@@ -488,7 +488,7 @@ export function ShadowHistoryClient({
               key={kpi.id}
               id={`card-${kpi.id}`}
               className={cn(
-                "rounded-2xl border border-zinc-200/80 bg-white p-3.5 shadow-xs transition-all dark:border-zinc-800 dark:bg-zinc-950",
+                "rounded-2xl border border-border/80 bg-card p-3.5 shadow-xs transition-all",
                 highlightedCard === kpi.id &&
                   "ring-2 ring-blue-500 ring-offset-2 dark:ring-offset-zinc-950"
               )}
@@ -501,10 +501,10 @@ export function ShadowHistoryClient({
                     <KpiIcon className="size-4.5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="truncate text-[10px] font-bold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                    <p className="truncate text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
                       {kpi.label}
                     </p>
-                    <p className="text-lg font-black text-zinc-900 sm:text-xl dark:text-white">
+                    <p className="text-lg font-black text-foreground sm:text-xl">
                       {kpi.value}{" "}
                       {kpi.unit && (
                         <span className="text-xs font-semibold text-zinc-500">
@@ -528,12 +528,12 @@ export function ShadowHistoryClient({
           <Card
             id="card-leaderboard"
             className={cn(
-              "overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-xs transition-all dark:border-zinc-800 dark:bg-zinc-950",
+              "overflow-hidden rounded-2xl border border-border/80 bg-card shadow-xs transition-all",
               highlightedCard === "leaderboard" &&
                 "ring-2 ring-blue-500 ring-offset-2 dark:ring-offset-zinc-950"
             )}
           >
-            <CardHeader className="flex flex-row items-center justify-between border-b border-zinc-100 bg-zinc-50/80 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900/50">
+            <CardHeader className="flex flex-row items-center justify-between border-b border-border/60 bg-zinc-50/80 px-4 py-3 dark:bg-zinc-900/50">
               <div>
                 <CardTitle className="flex items-center gap-2 text-sm font-bold text-foreground">
                   <Trophy className="size-4 text-amber-500" /> Топ Трудолюбиви
@@ -560,7 +560,7 @@ export function ShadowHistoryClient({
                           "group flex items-center justify-between rounded-xl border p-2.5 transition-all",
                           isPlayerSelected
                             ? "border-blue-500 bg-blue-50/60 dark:border-blue-500 dark:bg-blue-950/40"
-                            : "border-transparent hover:border-zinc-200 hover:bg-zinc-50 dark:hover:border-zinc-800 dark:hover:bg-zinc-900"
+                            : "border-transparent hover:border-zinc-200 hover:bg-muted/50 dark:hover:border-zinc-800"
                         )}
                       >
                         <button
@@ -577,16 +577,16 @@ export function ShadowHistoryClient({
                               idx === 0
                                 ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
                                 : idx === 1
-                                  ? "bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200"
+                                  ? "bg-slate-200 text-foreground dark:bg-slate-800"
                                   : idx === 2
                                     ? "bg-amber-700/20 text-amber-700 dark:text-amber-400"
-                                    : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
+                                    : "bg-muted text-muted-foreground"
                             }`}
                           >
                             {idx + 1}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-xs font-bold text-zinc-900 group-hover:text-blue-600 dark:text-zinc-100 dark:group-hover:text-blue-400">
+                            <p className="truncate text-xs font-bold text-foreground group-hover:text-blue-600 dark:group-hover:text-blue-400">
                               {lb.name}
                             </p>
                             <p className="text-[10px] text-zinc-400">
@@ -602,7 +602,7 @@ export function ShadowHistoryClient({
                           </span>
                           <Link
                             href={`/members/${lb.id}`}
-                            className="rounded-lg px-1.5 py-0.5 text-[10px] font-bold text-zinc-400 hover:bg-zinc-200/60 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-white"
+                            className="rounded-lg px-1.5 py-0.5 text-[10px] font-bold text-zinc-400 hover:bg-zinc-200/60 hover:text-foreground dark:hover:bg-zinc-800"
                             title={`Отвори профила на ${lb.name}`}
                           >
                             Профил
@@ -633,7 +633,7 @@ export function ShadowHistoryClient({
           <Card
             id="card-filters"
             className={cn(
-              "rounded-2xl border border-zinc-200/80 bg-white p-3.5 shadow-xs transition-all dark:border-zinc-800 dark:bg-zinc-950",
+              "rounded-2xl border border-border/80 bg-card p-3.5 shadow-xs transition-all",
               highlightedCard === "filters" &&
                 "ring-2 ring-blue-500 ring-offset-2 dark:ring-offset-zinc-950"
             )}
@@ -665,7 +665,7 @@ export function ShadowHistoryClient({
                   </button>
                 )}
 
-                <div className="flex rounded-xl bg-zinc-100 p-1 dark:bg-zinc-900">
+                <div className="flex rounded-xl bg-muted p-1">
                   {[
                     { id: "all", label: "Всички" },
                     { id: "standard", label: "Стандартни" },
@@ -677,7 +677,7 @@ export function ShadowHistoryClient({
                       onClick={() => handleModeChange(m.id)}
                       className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-all ${
                         selectedMode === m.id
-                          ? "bg-white text-blue-600 shadow-2xs dark:bg-zinc-800 dark:text-white"
+                          ? "bg-card text-blue-600 shadow-2xs dark:text-white"
                           : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-300"
                       }`}
                     >
@@ -686,7 +686,7 @@ export function ShadowHistoryClient({
                   ))}
                 </div>
 
-                <div className="flex rounded-xl bg-zinc-100 p-1 dark:bg-zinc-900">
+                <div className="flex rounded-xl bg-muted p-1">
                   {[
                     { id: "all", label: "Всички дати" },
                     { id: "7d", label: "7 дни" },
@@ -700,7 +700,7 @@ export function ShadowHistoryClient({
                       }
                       className={`rounded-lg px-2 py-1 text-xs font-bold transition-all ${
                         selectedPeriod === p.id
-                          ? "bg-white text-zinc-900 shadow-2xs dark:bg-zinc-800 dark:text-white"
+                          ? "bg-card text-foreground shadow-2xs"
                           : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-300"
                       }`}
                     >
@@ -717,7 +717,7 @@ export function ShadowHistoryClient({
           {/* Sessions List */}
           <div className="space-y-3">
             {filteredSessions.length === 0 ? (
-              <Card className="rounded-2xl border-dashed border-zinc-200 bg-white p-10 text-center dark:border-zinc-800 dark:bg-zinc-950">
+              <Card className="rounded-2xl border-dashed border-border bg-card p-10 text-center">
                 <Info className="mx-auto size-7 text-zinc-400" />
                 <h2 className="mt-2 text-sm font-bold text-foreground">
                   Няма намерени тренировки
@@ -797,7 +797,7 @@ export function ShadowHistoryClient({
                           {memberIdsList.slice(0, 4).map((id) => (
                             <span
                               key={id}
-                              className="rounded-md bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                              className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-foreground/80"
                             >
                               {memberNameMap[id] || `#${id.slice(0, 6)}`}
                             </span>
@@ -818,7 +818,7 @@ export function ShadowHistoryClient({
                       </div>
 
                       {/* Right: Metrics & Actions */}
-                      <div className="flex items-center justify-between gap-4 border-t border-zinc-100 pt-2.5 sm:border-t-0 sm:pt-0 dark:border-zinc-800">
+                      <div className="flex items-center justify-between gap-4 border-t border-border/60 pt-2.5 sm:border-t-0 sm:pt-0">
                         <div className="text-right">
                           <div className="text-sm font-black text-foreground">
                             {durationLabel}
@@ -875,15 +875,15 @@ export function ShadowHistoryClient({
           if (!open) handleCloseInspect();
         }}
       >
-        <DialogContent className="flex max-h-[92dvh] w-[calc(100%-1.25rem)] flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl sm:max-h-[85vh] sm:w-full sm:max-w-2xl lg:max-w-3xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+        <DialogContent className="flex max-h-[92dvh] w-[calc(100%-1.25rem)] flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl sm:max-h-[85vh] sm:w-full sm:max-w-2xl lg:max-w-3xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
           {/* Fixed Sticky Header */}
-          <div className="flex shrink-0 items-center justify-between border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+          <div className="flex shrink-0 items-center justify-between border-b border-border/60 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:bg-zinc-900/40">
             <div className="flex items-center gap-3 pr-8">
               <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400">
                 <Zap className="size-4" />
               </div>
               <div className="min-w-0">
-                <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
+                <DialogTitle className="truncate text-base font-bold text-foreground sm:text-lg">
                   Детайли за Тренировката
                 </DialogTitle>
                 <DialogDescription className="truncate text-xs text-muted-foreground">
@@ -902,7 +902,7 @@ export function ShadowHistoryClient({
             <div className="custom-scrollbar min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-3.5 sm:p-4.5">
               {/* Parameters Grid */}
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div className="rounded-2xl bg-zinc-50 p-3 dark:bg-zinc-900">
+                <div className="rounded-2xl bg-muted/50 p-3">
                   <span className="text-[10px] font-bold text-zinc-400 uppercase">
                     Режим
                   </span>
@@ -910,7 +910,7 @@ export function ShadowHistoryClient({
                     {getModeBadge(inspectSession.shadowDetails?.mode).label}
                   </p>
                 </div>
-                <div className="rounded-2xl bg-zinc-50 p-3 dark:bg-zinc-900">
+                <div className="rounded-2xl bg-muted/50 p-3">
                   <span className="text-[10px] font-bold text-zinc-400 uppercase">
                     Времетраене
                   </span>
@@ -918,7 +918,7 @@ export function ShadowHistoryClient({
                     {`${Math.floor((inspectSession.durationMs || 0) / 60000)} мин ${Math.floor(((inspectSession.durationMs || 0) % 60000) / 1000)} сек`}
                   </p>
                 </div>
-                <div className="rounded-2xl bg-zinc-50 p-3 dark:bg-zinc-900">
+                <div className="rounded-2xl bg-muted/50 p-3">
                   <span className="text-[10px] font-bold text-zinc-400 uppercase">
                     Серии
                   </span>
@@ -927,7 +927,7 @@ export function ShadowHistoryClient({
                     {inspectSession.shadowDetails?.totalSets || 1}
                   </p>
                 </div>
-                <div className="rounded-2xl bg-zinc-50 p-3 dark:bg-zinc-900">
+                <div className="rounded-2xl bg-muted/50 p-3">
                   <span className="text-[10px] font-bold text-zinc-400 uppercase">
                     Конфигурация
                   </span>
@@ -969,7 +969,7 @@ export function ShadowHistoryClient({
                 })()}
 
               {/* Court visualization preview */}
-              <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-950">
+              <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-zinc-50 p-4 dark:bg-zinc-950">
                 <span className="mb-2 text-[11px] font-bold text-zinc-400 uppercase">
                   Схема на корта за тази сесия
                 </span>
@@ -984,7 +984,7 @@ export function ShadowHistoryClient({
 
               {/* Real Heatmap breakdown if present */}
               {inspectSession.shadowDetails?.heatmap && (
-                <div className="rounded-2xl border border-zinc-200 bg-zinc-50/70 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/50">
+                <div className="rounded-2xl border border-border bg-zinc-50/70 p-3.5 dark:bg-zinc-900/50">
                   <CourtHeatmapPreview
                     heatmap={inspectSession.shadowDetails.heatmap}
                     leftHanded={inspectSession.shadowDetails.leftHanded}
@@ -1011,7 +1011,7 @@ export function ShadowHistoryClient({
                     return (
                       <div
                         key={id}
-                        className="flex items-center justify-between rounded-xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900"
+                        className="flex items-center justify-between rounded-xl border border-border bg-card p-3"
                       >
                         <div className="min-w-0">
                           <p className="truncate text-xs font-bold text-foreground">
@@ -1032,7 +1032,7 @@ export function ShadowHistoryClient({
 
               {/* Coach Notes */}
               {inspectSession.notes && (
-                <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/50">
+                <div className="rounded-2xl border border-border bg-muted/50 p-4">
                   <h4 className="text-xs font-bold text-zinc-500 uppercase">
                     Треньорски бележки
                   </h4>
@@ -1045,7 +1045,7 @@ export function ShadowHistoryClient({
           )}
 
           {/* Fixed Sticky Footer */}
-          <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-border/60 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:bg-zinc-900/60">
             <div className="flex flex-wrap items-center gap-2">
               {inspectSession?.id && (
                 <Button
@@ -1079,7 +1079,7 @@ export function ShadowHistoryClient({
               type="button"
               variant="ghost"
               onClick={handleCloseInspect}
-              className="ml-auto h-9 rounded-xl px-4 text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+              className="ml-auto h-9 rounded-xl px-4 text-xs font-bold text-muted-foreground hover:text-foreground"
             >
               Затвори
             </Button>

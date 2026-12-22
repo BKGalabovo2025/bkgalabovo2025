@@ -1005,7 +1005,7 @@ export function ShadowSetupForm({
       <button
         type="button"
         onClick={() => handleCopyCardUrl(cardId, label)}
-        className="flex size-7 shrink-0 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:bg-zinc-200/70 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-white"
+        className="flex size-7 shrink-0 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:bg-zinc-200/70 hover:text-foreground dark:hover:bg-zinc-800"
         title={`Копирай директен URL за ${label}`}
         aria-label={`Копирай директен URL за ${label}`}
       >
@@ -1022,14 +1022,14 @@ export function ShadowSetupForm({
     <div className="relative flex size-full flex-col duration-300 animate-in fade-in">
       <div className="flex-1 space-y-4 overflow-visible pb-6">
         {/* ─── КОМПАКТЕН ЗЛАТЕН ХИБРИДЕН ХЕДЪР + ЙЕРАРХИЧНА НАВИГАЦИЯ ПО СЕКЦИИ ─── */}
-        <div className="flex flex-col gap-3 rounded-2xl border border-zinc-200/80 bg-white p-3 shadow-xs lg:flex-row lg:items-center lg:justify-between dark:border-zinc-800 dark:bg-zinc-950">
+        <div className="flex flex-col gap-3 rounded-2xl border border-border/80 bg-card p-3 shadow-xs lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5">
               <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-blue-600 to-indigo-600 text-white shadow-sm">
                 <Settings2 size={18} />
               </div>
               <div className="min-w-0">
-                <h2 className="truncate text-base font-black tracking-tight text-zinc-900 sm:text-lg dark:text-white">
+                <h2 className="truncate text-base font-black tracking-tight text-foreground sm:text-lg">
                   Интелигентен Настройчик
                 </h2>
                 <p className="truncate text-[11px] font-medium text-muted-foreground">
@@ -1071,7 +1071,7 @@ export function ShadowSetupForm({
                   <button
                     type="button"
                     onClick={handleSoundCheck}
-                    className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-bold text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-blue-600 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-blue-400"
+                    className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-bold text-muted-foreground transition-colors hover:bg-muted hover:text-blue-600 dark:hover:text-blue-400"
                     title="Тествай озвучаването в залата"
                   >
                     <Volume2 size={11} />
@@ -1109,8 +1109,8 @@ export function ShadowSetupForm({
                   className={cn(
                     "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all",
                     isActive
-                      ? "bg-white text-zinc-950 shadow-2xs dark:bg-zinc-800 dark:text-white"
-                      : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
+                      ? "bg-card text-foreground shadow-2xs"
+                      : "text-muted-foreground hover:text-foreground"
                   )}
                 >
                   {sec.id === "all" && (
@@ -1178,18 +1178,18 @@ export function ShadowSetupForm({
           <Card
             id="card-params"
             className={cn(
-              "overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-xs transition-all dark:border-zinc-800 dark:bg-zinc-950",
+              "overflow-hidden rounded-2xl border border-border/80 bg-card shadow-xs transition-all",
               highlightedCard === "params" &&
                 "ring-2 ring-blue-500 ring-offset-2 dark:ring-offset-zinc-950"
             )}
           >
-            <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50/80 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900/50">
+            <div className="flex items-center justify-between border-b border-border/60 bg-zinc-50/80 px-4 py-2.5 dark:bg-zinc-900/50">
               <h2 className="flex items-center gap-2 text-sm font-bold text-foreground">
                 <Users size={16} className="text-blue-600 dark:text-blue-400" />{" "}
                 Избор на Категория & Времеви Параметри
               </h2>
               <div className="flex items-center gap-2">
-                <span className="hidden text-[11px] font-medium text-zinc-500 sm:inline dark:text-zinc-400">
+                <span className="hidden text-[11px] font-medium text-muted-foreground sm:inline">
                   BWF / BEC / Badminton Asia стандарти
                 </span>
                 {renderCardLinkButton(
@@ -1237,7 +1237,7 @@ export function ShadowSetupForm({
                         const p = findPresetById(pid, customPresets);
                         if (p) handleApplyPreset(p);
                       }}
-                      className="h-8 w-full appearance-none rounded-lg border border-zinc-200 bg-white px-2.5 pr-8 text-xs font-bold text-zinc-800 shadow-2xs dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200"
+                      className="h-8 w-full appearance-none rounded-lg border border-border bg-card px-2.5 pr-8 text-xs font-bold text-foreground shadow-2xs"
                     >
                       <option value="" disabled>
                         -- Изберете или приложете шаблон --
@@ -1405,7 +1405,7 @@ export function ShadowSetupForm({
                       className={`group relative flex cursor-pointer flex-col justify-between rounded-xl border p-2.5 text-left transition-all ${
                         isSelected
                           ? "border-blue-600 bg-blue-600 text-white shadow-md shadow-blue-500/20 ring-1 ring-blue-500/20"
-                          : "border-zinc-200/80 bg-zinc-50/40 text-zinc-900 hover:border-blue-500/50 hover:bg-white dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-100 dark:hover:bg-zinc-900"
+                          : "border-border/80 bg-zinc-50/40 text-foreground hover:border-blue-500/50 hover:bg-white dark:bg-zinc-900/50 dark:hover:bg-zinc-900"
                       }`}
                     >
                       <div>
@@ -1423,7 +1423,7 @@ export function ShadowSetupForm({
                             className={`truncate rounded-md px-1.5 py-0.5 text-[9px] font-bold ${
                               isSelected
                                 ? "bg-white/10 text-blue-100"
-                                : "bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400"
+                                : "bg-muted text-muted-foreground"
                             }`}
                           >
                             {a.standardName}
@@ -1466,12 +1466,12 @@ export function ShadowSetupForm({
                 <div className="flex flex-col justify-between gap-1">
                   {settings.mode === "agility_test" ? (
                     <>
-                      <span className="truncate text-[11px] font-bold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                      <span className="truncate text-[11px] font-bold tracking-wider text-muted-foreground uppercase">
                         Серии
                       </span>
                       <div
                         id="shadow-sets-input"
-                        className="flex h-10 items-center truncate rounded-xl border border-zinc-200 bg-zinc-50 px-3 text-xs font-bold text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                        className="flex h-10 items-center truncate rounded-xl border border-border bg-muted/50 px-3 text-xs font-bold text-muted-foreground"
                       >
                         1 серия (Тест)
                       </div>
@@ -1480,7 +1480,7 @@ export function ShadowSetupForm({
                     <>
                       <Label
                         htmlFor="shadow-sets-input"
-                        className="truncate text-[11px] font-bold tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
+                        className="truncate text-[11px] font-bold tracking-wider text-muted-foreground uppercase"
                       >
                         Серии
                       </Label>
@@ -1505,7 +1505,7 @@ export function ShadowSetupForm({
                   <div className="flex items-center justify-between gap-1">
                     <Label
                       htmlFor="shadow-work-input"
-                      className="truncate text-[11px] font-bold tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
+                      className="truncate text-[11px] font-bold tracking-wider text-muted-foreground uppercase"
                     >
                       {settings.mode === "agility_test"
                         ? "Целеви движения"
@@ -1537,12 +1537,12 @@ export function ShadowSetupForm({
                 <div className="flex flex-col justify-between gap-1">
                   {settings.mode === "agility_test" ? (
                     <>
-                      <span className="truncate text-[11px] font-bold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                      <span className="truncate text-[11px] font-bold tracking-wider text-muted-foreground uppercase">
                         Почивка (сек)
                       </span>
                       <div
                         id="shadow-rest-input"
-                        className="flex h-10 items-center truncate rounded-xl border border-zinc-200 bg-zinc-50 px-3 text-xs font-bold text-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-500"
+                        className="flex h-10 items-center truncate rounded-xl border border-border bg-muted/50 px-3 text-xs font-bold text-muted-foreground"
                       >
                         — (Спринт тест)
                       </div>
@@ -1551,7 +1551,7 @@ export function ShadowSetupForm({
                     <>
                       <Label
                         htmlFor="shadow-rest-input"
-                        className="truncate text-[11px] font-bold tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
+                        className="truncate text-[11px] font-bold tracking-wider text-muted-foreground uppercase"
                       >
                         Почивка (сек)
                       </Label>
@@ -1576,7 +1576,7 @@ export function ShadowSetupForm({
                   <div className="flex items-center justify-between gap-1">
                     <Label
                       htmlFor="shadow-pace-input"
-                      className="truncate text-[11px] font-bold tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
+                      className="truncate text-[11px] font-bold tracking-wider text-muted-foreground uppercase"
                     >
                       {settings.mode === "agility_test"
                         ? "Реакция (сек)"
@@ -1628,12 +1628,12 @@ export function ShadowSetupForm({
                 <Card
                   id="card-logistics"
                   className={cn(
-                    "overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-xs transition-all dark:border-zinc-800 dark:bg-zinc-950",
+                    "overflow-hidden rounded-2xl border border-border/80 bg-card shadow-xs transition-all",
                     highlightedCard === "logistics" &&
                       "ring-2 ring-blue-500 ring-offset-2 dark:ring-offset-zinc-950"
                   )}
                 >
-                  <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50/80 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900/50">
+                  <div className="flex items-center justify-between border-b border-border/60 bg-zinc-50/80 px-4 py-2.5 dark:bg-zinc-900/50">
                     <h2 className="flex items-center gap-2 text-sm font-bold text-foreground">
                       <RotateCcw
                         size={16}
@@ -1656,7 +1656,7 @@ export function ShadowSetupForm({
                       <div className="space-y-1.5 md:col-span-7">
                         <span
                           id="label-courts-available"
-                          className="block text-[11px] font-bold tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
+                          className="block text-[11px] font-bold tracking-wider text-muted-foreground uppercase"
                         >
                           Налични кортове в залата
                         </span>
@@ -1678,7 +1678,7 @@ export function ShadowSetupForm({
                               className={`flex h-9 items-center justify-center rounded-xl border text-xs font-black transition-all ${
                                 settings.courtsAvailable === num
                                   ? "border-blue-600 bg-blue-600 text-white shadow-2xs"
-                                  : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700"
+                                  : "border-border bg-card text-foreground/80 hover:border-zinc-300 dark:hover:border-zinc-700"
                               }`}
                             >
                               {num}
@@ -1691,7 +1691,7 @@ export function ShadowSetupForm({
                       <div className="space-y-1.5 md:col-span-5">
                         <span
                           id="label-court-capacity"
-                          className="block text-[11px] font-bold tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
+                          className="block text-[11px] font-bold tracking-wider text-muted-foreground uppercase"
                         >
                           Капацитет на корт
                         </span>
@@ -1712,7 +1712,7 @@ export function ShadowSetupForm({
                               (settings.courtAllocationStrategy ||
                                 "two_per_court") === "two_per_court"
                                 ? "border-blue-600 bg-blue-50/70 text-blue-700 dark:border-blue-500 dark:bg-blue-950/40 dark:text-blue-300"
-                                : "border-zinc-200 text-zinc-600 hover:border-zinc-300 dark:border-zinc-800 dark:text-zinc-400"
+                                : "border-border text-muted-foreground hover:border-zinc-300"
                             }`}
                           >
                             <span className="text-[11px] font-bold leading-none">
@@ -1731,7 +1731,7 @@ export function ShadowSetupForm({
                               settings.courtAllocationStrategy ===
                               "one_per_court"
                                 ? "border-blue-600 bg-blue-50/70 text-blue-700 dark:border-blue-500 dark:bg-blue-950/40 dark:text-blue-300"
-                                : "border-zinc-200 text-zinc-600 hover:border-zinc-300 dark:border-zinc-800 dark:text-zinc-400"
+                                : "border-border text-muted-foreground hover:border-zinc-300"
                             }`}
                           >
                             <span className="text-[11px] font-bold leading-none">
@@ -1743,7 +1743,7 @@ export function ShadowSetupForm({
                     </div>
 
                     {/* Жив капацитет статус + Команда Център */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-200/80 bg-zinc-50/80 px-3 py-2 text-xs dark:border-zinc-800 dark:bg-zinc-900/60">
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/80 bg-zinc-50/80 px-3 py-2 text-xs dark:bg-zinc-900/60">
                       <div className="flex flex-wrap items-center gap-3">
                         <span>
                           <span className="text-zinc-500">Капацитет:</span>{" "}
@@ -1792,12 +1792,12 @@ export function ShadowSetupForm({
                 <Card
                   id="card-mode"
                   className={cn(
-                    "flex-1 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-xs transition-all dark:border-zinc-800 dark:bg-zinc-950",
+                    "flex-1 overflow-hidden rounded-2xl border border-border/80 bg-card shadow-xs transition-all",
                     highlightedCard === "mode" &&
                       "ring-2 ring-blue-500 ring-offset-2 dark:ring-offset-zinc-950"
                   )}
                 >
-                  <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50/80 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900/50">
+                  <div className="flex items-center justify-between border-b border-border/60 bg-zinc-50/80 px-4 py-2.5 dark:bg-zinc-900/50">
                     <h2 className="flex items-center gap-2 text-sm font-bold text-foreground">
                       <Zap
                         size={16}
@@ -1876,14 +1876,14 @@ export function ShadowSetupForm({
                           className={`flex cursor-pointer flex-col justify-between gap-1 rounded-xl border p-3 text-left transition-all ${
                             settings.mode === m.id
                               ? "border-blue-600 bg-blue-50/70 text-blue-700 dark:border-blue-500 dark:bg-blue-950/40 dark:text-blue-300"
-                              : "border-zinc-200/80 hover:border-zinc-300 dark:border-zinc-800 dark:hover:border-zinc-700"
+                              : "border-border/80 hover:border-zinc-300 dark:hover:border-zinc-700"
                           }`}
                         >
                           <div className="flex items-center justify-between gap-1">
                             <span className="text-xs font-bold leading-tight">
                               {m.title}
                             </span>
-                            <span className="shrink-0 rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-bold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                            <span className="shrink-0 rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-bold text-muted-foreground">
                               {m.badge}
                             </span>
                           </div>
@@ -1895,10 +1895,10 @@ export function ShadowSetupForm({
                     </div>
 
                     {/* 3 Типа гласови команди хоризонтално */}
-                    <div className="space-y-1.5 border-t border-zinc-100 pt-3 dark:border-zinc-800">
+                    <div className="space-y-1.5 border-t border-border/60 pt-3">
                       <span
                         id="label-callout-mode"
-                        className="flex items-center gap-1 text-[11px] font-bold tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
+                        className="flex items-center gap-1 text-[11px] font-bold tracking-wider text-muted-foreground uppercase"
                       >
                         <Mic size={12} /> Тип на гласовите команди
                       </span>
@@ -1944,7 +1944,7 @@ export function ShadowSetupForm({
                             className={`flex flex-col gap-0.5 rounded-xl border p-2.5 text-left transition-all ${
                               settings.calloutMode === c.id
                                 ? "border-blue-600 bg-blue-50/70 dark:border-blue-500 dark:bg-blue-950/40"
-                                : "border-zinc-200/80 hover:border-zinc-300 dark:border-zinc-800 dark:hover:border-zinc-700"
+                                : "border-border/80 hover:border-zinc-300 dark:hover:border-zinc-700"
                             }`}
                           >
                             <span
@@ -1966,12 +1966,12 @@ export function ShadowSetupForm({
                     </div>
 
                     {/* Треньорски модификатори & Звук (URL-синхронизиран ?modifiers=open|closed) */}
-                    <div className="space-y-2.5 border-t border-zinc-100 pt-3 dark:border-zinc-800">
+                    <div className="space-y-2.5 border-t border-border/60 pt-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <button
                           type="button"
                           onClick={handleToggleModifiers}
-                          className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-zinc-700 uppercase hover:text-blue-600 dark:text-zinc-300 dark:hover:text-blue-400"
+                          className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-foreground/80 uppercase hover:text-blue-600 dark:hover:text-blue-400"
                         >
                           <Sliders size={14} className="text-blue-600" />
                           <span>Треньорски модификатори & Звук</span>
@@ -1994,9 +1994,9 @@ export function ShadowSetupForm({
                       </div>
 
                       {isModifiersOpen && (
-                        <div className="space-y-3 rounded-xl border border-zinc-200/80 bg-zinc-50/80 p-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+                        <div className="space-y-3 rounded-xl border border-border/80 bg-zinc-50/80 p-3 dark:bg-zinc-900/60">
                           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-zinc-200/80 bg-white px-3 py-2 text-xs font-semibold transition-colors hover:border-blue-400 dark:border-zinc-800 dark:bg-zinc-950">
+                            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-border/80 bg-card px-3 py-2 text-xs font-semibold transition-colors hover:border-blue-400">
                               <Checkbox
                                 checked={Boolean(settings.deceptionEnabled)}
                                 onCheckedChange={(checked) =>
@@ -2011,7 +2011,7 @@ export function ShadowSetupForm({
                               </span>
                             </label>
 
-                            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-zinc-200/80 bg-white px-3 py-2 text-xs font-semibold transition-colors hover:border-blue-400 dark:border-zinc-800 dark:bg-zinc-950">
+                            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-border/80 bg-card px-3 py-2 text-xs font-semibold transition-colors hover:border-blue-400">
                               <Checkbox
                                 checked={Boolean(settings.motivationEnabled)}
                                 onCheckedChange={(checked) =>
@@ -2026,7 +2026,7 @@ export function ShadowSetupForm({
                               </span>
                             </label>
 
-                            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-zinc-200/80 bg-white px-3 py-2 text-xs font-semibold transition-colors hover:border-blue-400 dark:border-zinc-800 dark:bg-zinc-950">
+                            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-border/80 bg-card px-3 py-2 text-xs font-semibold transition-colors hover:border-blue-400">
                               <Checkbox
                                 checked={Boolean(settings.visualOnly)}
                                 onCheckedChange={(checked) =>
@@ -2041,7 +2041,7 @@ export function ShadowSetupForm({
                               </span>
                             </label>
 
-                            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-zinc-200/80 bg-white px-3 py-2 text-xs font-semibold transition-colors hover:border-blue-400 dark:border-zinc-800 dark:bg-zinc-950">
+                            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-border/80 bg-card px-3 py-2 text-xs font-semibold transition-colors hover:border-blue-400">
                               <Checkbox
                                 checked={Boolean(settings.leftHanded)}
                                 onCheckedChange={(checked) =>
@@ -2058,7 +2058,7 @@ export function ShadowSetupForm({
                           </div>
 
                           <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
-                            <span className="text-[11px] font-bold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                            <span className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase">
                               Скорост на гласа:
                             </span>
                             <div className="grid grid-cols-4 gap-1.5 sm:w-64">
@@ -2079,7 +2079,7 @@ export function ShadowSetupForm({
                                     className={`rounded-lg border py-1 text-xs font-bold transition-all ${
                                       isSelected
                                         ? "border-blue-600 bg-blue-600 text-white shadow-2xs"
-                                        : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300"
+                                        : "border-border bg-card text-foreground/80 hover:border-zinc-300"
                                     }`}
                                   >
                                     {spd}x
@@ -2107,12 +2107,12 @@ export function ShadowSetupForm({
                 <Card
                   id="card-court"
                   className={cn(
-                    "flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-xs transition-all dark:border-zinc-800 dark:bg-zinc-950",
+                    "flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card shadow-xs transition-all",
                     highlightedCard === "court" &&
                       "ring-2 ring-blue-500 ring-offset-2 dark:ring-offset-zinc-950"
                   )}
                 >
-                  <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50/80 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900/50">
+                  <div className="flex items-center justify-between border-b border-border/60 bg-zinc-50/80 px-4 py-2.5 dark:bg-zinc-900/50">
                     <h2 className="flex items-center gap-2 text-sm font-bold text-foreground">
                       <Target
                         size={16}
@@ -2134,14 +2134,14 @@ export function ShadowSetupForm({
                       <div className="space-y-1.5">
                         <span
                           id="label-corners-mode"
-                          className="block text-[11px] font-bold tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
+                          className="block text-[11px] font-bold tracking-wider text-muted-foreground uppercase"
                         >
                           Ъгли на корта
                         </span>
                         <div
                           role="group"
                           aria-labelledby="label-corners-mode"
-                          className="flex w-full gap-1 rounded-xl bg-zinc-100 p-1 dark:bg-zinc-900"
+                          className="flex w-full gap-1 rounded-xl bg-muted p-1"
                         >
                           {[
                             { id: "2-corners", label: "2 Ъгъла" },
@@ -2167,7 +2167,7 @@ export function ShadowSetupForm({
                               }
                               className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition-all ${
                                 settings.cornersMode === c.id
-                                  ? "bg-white text-blue-600 shadow-2xs dark:bg-zinc-800 dark:text-white"
+                                  ? "bg-card text-blue-600 shadow-2xs dark:text-white"
                                   : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-300"
                               }`}
                             >
@@ -2180,7 +2180,7 @@ export function ShadowSetupForm({
                       <div className="space-y-1.5">
                         <span
                           id="label-drill-mode"
-                          className="block text-[11px] font-bold tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
+                          className="block text-[11px] font-bold tracking-wider text-muted-foreground uppercase"
                         >
                           Насоченост на зоните
                         </span>
@@ -2218,7 +2218,7 @@ export function ShadowSetupForm({
                               className={`rounded-lg border px-2.5 py-1.5 text-xs font-bold transition-all ${
                                 settings.drillMode === z.id
                                   ? "border-transparent bg-zinc-900 text-white dark:bg-white dark:text-zinc-900"
-                                  : "border-zinc-200 bg-transparent text-zinc-600 dark:border-zinc-800 dark:text-zinc-400"
+                                  : "border-border bg-transparent text-muted-foreground"
                               }`}
                             >
                               {z.title}
@@ -2229,10 +2229,10 @@ export function ShadowSetupForm({
                     </div>
 
                     {/* Шаблон на движение в компактна 2-колонна решетка */}
-                    <div className="space-y-1.5 border-t border-zinc-100 pt-2.5 dark:border-zinc-800">
+                    <div className="space-y-1.5 border-t border-border/60 pt-2.5">
                       <span
                         id="label-drill-pattern"
-                        className="flex items-center gap-1 text-[11px] font-bold tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
+                        className="flex items-center gap-1 text-[11px] font-bold tracking-wider text-muted-foreground uppercase"
                       >
                         <Star size={12} /> Шаблон на движение
                       </span>
@@ -2294,11 +2294,11 @@ export function ShadowSetupForm({
                                 idx === 4 && "sm:col-span-2",
                                 isSelected
                                   ? "border-blue-600 bg-blue-50/80 text-blue-900 ring-1 ring-blue-500/25 dark:border-blue-500 dark:bg-blue-950/50 dark:text-blue-200"
-                                  : "border-zinc-200/80 bg-white text-zinc-700 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                                  : "border-border/80 bg-card text-foreground/80 hover:border-zinc-300"
                               )}
                             >
                               <div className="flex min-w-0 flex-1 items-center gap-2">
-                                <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-xs dark:bg-zinc-800">
+                                <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-muted text-xs">
                                   {p.icon}
                                 </span>
                                 <div className="min-w-0 flex-1">
@@ -2317,9 +2317,9 @@ export function ShadowSetupForm({
                     </div>
 
                     {/* Компактен Жив Преглед на Корта (фиксиран 1/2 корт за пестене на вертикална площ) */}
-                    <div className="mt-auto flex flex-col items-center rounded-xl border border-dashed border-zinc-200 bg-zinc-50/80 p-3 dark:border-zinc-800 dark:bg-zinc-900/50">
+                    <div className="mt-auto flex flex-col items-center rounded-xl border border-dashed border-border bg-zinc-50/80 p-3 dark:bg-zinc-900/50">
                       <div className="mb-2 flex w-full items-center justify-between gap-2">
-                        <span className="text-[11px] font-bold tracking-wider text-zinc-600 uppercase dark:text-zinc-300">
+                        <span className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase">
                           Преглед на зоните (1/2 Корт)
                         </span>
                         <span className="rounded-md bg-blue-100 px-1.5 py-0.5 text-[10px] font-black text-blue-700 dark:bg-blue-950 dark:text-blue-300">
@@ -2351,12 +2351,12 @@ export function ShadowSetupForm({
             <Card
               id="card-players"
               className={cn(
-                "overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-xs transition-all dark:border-zinc-800 dark:bg-zinc-950",
+                "overflow-hidden rounded-2xl border border-border/80 bg-card shadow-xs transition-all",
                 highlightedCard === "players" &&
                   "ring-2 ring-blue-500 ring-offset-2 dark:ring-offset-zinc-950"
               )}
             >
-              <div className="flex flex-col gap-2.5 border-b border-zinc-100 bg-zinc-50/80 px-4 py-3 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800 dark:bg-zinc-900/50">
+              <div className="flex flex-col gap-2.5 border-b border-border/60 bg-zinc-50/80 px-4 py-3 sm:flex-row sm:items-center sm:justify-between dark:bg-zinc-900/50">
                 <div>
                   <h2 className="flex items-center gap-2 text-sm font-bold text-foreground">
                     <Users
@@ -2439,7 +2439,7 @@ export function ShadowSetupForm({
                     {settings.activePlayers.map((player) => (
                       <span
                         key={player.id}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200/90 bg-white px-2 py-0.5 text-xs font-medium text-zinc-900 shadow-2xs dark:border-blue-800/60 dark:bg-zinc-900 dark:text-zinc-100"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200/90 bg-card px-2 py-0.5 text-xs font-medium text-foreground shadow-2xs dark:border-blue-800/60"
                       >
                         <span className="max-w-[130px] truncate">
                           {player.displayName}
@@ -2447,7 +2447,7 @@ export function ShadowSetupForm({
                         <button
                           type="button"
                           onClick={() => handleRemoveSinglePlayer(player.id)}
-                          className="rounded-full p-0.5 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-red-600 dark:hover:bg-zinc-800"
+                          className="rounded-full p-0.5 text-zinc-400 transition-colors hover:bg-muted hover:text-red-600"
                           title={`Премахни ${player.displayName}`}
                           aria-label={`Премахни ${player.displayName}`}
                         >
@@ -2507,7 +2507,7 @@ export function ShadowSetupForm({
                             className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-all ${
                               playerFilterCategory === cat.id
                                 ? "bg-zinc-900 text-white shadow-2xs dark:bg-white dark:text-zinc-900"
-                                : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
+                                : "bg-muted text-muted-foreground hover:bg-zinc-200"
                             }`}
                           >
                             {cat.label}
@@ -2534,7 +2534,7 @@ export function ShadowSetupForm({
                                 className={`flex cursor-pointer items-center gap-2.5 rounded-xl border p-2.5 transition-all ${
                                   isChecked
                                     ? "border-blue-600 bg-blue-50/70 shadow-2xs dark:border-blue-500 dark:bg-blue-950/40"
-                                    : "border-zinc-200/80 bg-white hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:bg-zinc-900"
+                                    : "border-border/80 bg-card hover:bg-muted/50"
                                 }`}
                               >
                                 <Checkbox
@@ -2590,7 +2590,7 @@ export function ShadowSetupForm({
                                       m.ageGroup || resolveMemberAgeGroup(m);
                                     if (!ag) return null;
                                     return (
-                                      <span className="mt-0.5 inline-block rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-bold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
+                                      <span className="mt-0.5 inline-block rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-bold text-muted-foreground">
                                         {ag}
                                       </span>
                                     );
@@ -2605,7 +2605,7 @@ export function ShadowSetupForm({
                   </>
                 ) : (
                   settings.activePlayers.length === 0 && (
-                    <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-zinc-200 p-6 text-center dark:border-zinc-800">
+                    <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border p-6 text-center">
                       <p className="text-xs text-zinc-500">
                         Каталогът със състезатели е свит.
                       </p>
@@ -2627,12 +2627,12 @@ export function ShadowSetupForm({
             <Card
               id="card-allocation"
               className={cn(
-                "overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-xs transition-all dark:border-zinc-800 dark:bg-zinc-950",
+                "overflow-hidden rounded-2xl border border-border/80 bg-card shadow-xs transition-all",
                 highlightedCard === "allocation" &&
                   "ring-2 ring-blue-500 ring-offset-2 dark:ring-offset-zinc-950"
               )}
             >
-              <div className="flex flex-col gap-2 border-b border-zinc-100 bg-zinc-50/80 px-4 py-3 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800 dark:bg-zinc-900/50">
+              <div className="flex flex-col gap-2 border-b border-border/60 bg-zinc-50/80 px-4 py-3 sm:flex-row sm:items-center sm:justify-between dark:bg-zinc-900/50">
                 <div className="flex items-center gap-2">
                   <span className="text-lg">🏸</span>
                   <div>
@@ -2663,7 +2663,7 @@ export function ShadowSetupForm({
                       variant="outline"
                       size="sm"
                       onClick={handleResetCourtAllocation}
-                      className="h-7 rounded-lg border-zinc-200 bg-white px-2 text-[11px] font-bold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                      className="h-7 rounded-lg border-border bg-card px-2 text-[11px] font-bold text-foreground/80 hover:bg-muted hover:text-zinc-950"
                       title="Възстанови автоматичното разпределение"
                     >
                       <RefreshCw size={11} className="mr-1" /> Възстанови

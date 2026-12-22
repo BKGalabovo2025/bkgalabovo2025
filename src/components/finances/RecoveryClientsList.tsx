@@ -351,11 +351,11 @@ export function RecoveryClientsList({
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={currentPage === 1}
                     aria-label="Предишна страница"
-                    className="size-8 rounded-lg border-border bg-white p-0 shadow-none hover:bg-muted/60 dark:bg-zinc-800 dark:hover:bg-zinc-700"
+                    className="size-8 rounded-lg border-border bg-card p-0 shadow-none hover:bg-muted/60 dark:hover:bg-zinc-700"
                   >
                     <ChevronLeft className="size-3.5" />
                   </Button>
-                  <div className="min-w-14 rounded-lg border border-border/80 bg-white px-2.5 py-1 text-center text-[10px] font-bold tracking-wider uppercase dark:bg-zinc-800">
+                  <div className="min-w-14 rounded-lg border border-border/80 bg-card px-2.5 py-1 text-center text-[10px] font-bold tracking-wider uppercase">
                     {currentPage} / {totalPages}
                   </div>
                   <Button
@@ -366,7 +366,7 @@ export function RecoveryClientsList({
                     }
                     disabled={currentPage === totalPages}
                     aria-label="Следваща страница"
-                    className="size-8 rounded-lg border-border bg-white p-0 shadow-none hover:bg-muted/60 dark:bg-zinc-800 dark:hover:bg-zinc-700"
+                    className="size-8 rounded-lg border-border bg-card p-0 shadow-none hover:bg-muted/60 dark:hover:bg-zinc-700"
                   >
                     <ChevronRight className="size-3.5" />
                   </Button>

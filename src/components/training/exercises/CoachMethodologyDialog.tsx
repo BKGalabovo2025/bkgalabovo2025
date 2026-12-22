@@ -56,8 +56,8 @@ export function CoachMethodologyDialog({
 }: CoachMethodologyDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[90vh] w-[calc(100%-1.5rem)] max-w-3xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200 bg-white p-0 dark:border-zinc-800 dark:bg-zinc-950">
-        <DialogHeader className="shrink-0 border-b border-zinc-200/80 bg-zinc-50/80 px-5 py-4 dark:border-zinc-800 dark:bg-zinc-900/60">
+      <DialogContent className="flex max-h-[90vh] w-[calc(100%-1.5rem)] max-w-3xl flex-col gap-0 overflow-hidden rounded-2xl border border-border bg-card p-0">
+        <DialogHeader className="shrink-0 border-b border-border/80 bg-zinc-50/80 px-5 py-4 dark:bg-zinc-900/60">
           <div className="flex flex-wrap items-center gap-2">
             <Badge className="bg-indigo-600 text-white hover:bg-indigo-600">
               <BookOpen className="mr-1 size-3" />
@@ -72,7 +72,7 @@ export function CoachMethodologyDialog({
               </Badge>
             )}
           </div>
-          <DialogTitle className="mt-1.5 text-lg font-bold text-zinc-950 dark:text-white">
+          <DialogTitle className="mt-1.5 text-lg font-bold text-foreground">
             {title}
           </DialogTitle>
           {subtitle && (
@@ -176,15 +176,15 @@ export function CoachMethodologyDialog({
           </section>
 
           {/* Блок 5: Безопасност и Източник */}
-          <section className="space-y-2 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
-            <h3 className="flex items-center gap-2 text-xs font-bold tracking-wider text-zinc-800 uppercase dark:text-zinc-200">
+          <section className="space-y-2 rounded-2xl border border-border bg-zinc-50 p-4 dark:bg-zinc-900/60">
+            <h3 className="flex items-center gap-2 text-xs font-bold tracking-wider text-foreground uppercase">
               <ShieldCheck className="size-4 text-teal-600 dark:text-teal-400" />
               5. Безопасност и биомеханика
             </h3>
             <p className="text-xs leading-relaxed text-foreground/80">
               {methodology.safetyBiomechanics}
             </p>
-            <div className="flex items-center gap-1.5 pt-2 border-t border-zinc-200/80 text-[11px] font-medium text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+            <div className="flex items-center gap-1.5 pt-2 border-t border-border/80 text-[11px] font-medium text-muted-foreground">
               <GraduationCap className="size-3.5 shrink-0 text-indigo-500" />
               <span>Официален източник: {methodology.officialSource}</span>
             </div>

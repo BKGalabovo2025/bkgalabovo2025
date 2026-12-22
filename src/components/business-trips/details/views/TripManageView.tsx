@@ -21,7 +21,7 @@ export function TripManageView() {
 
   return (
     <div className="space-y-4">
-      <BentoCard className="rounded-2xl border-zinc-200/80 p-5 dark:border-zinc-800">
+      <BentoCard className="rounded-2xl border-border/80 p-5">
         <div className="pb-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -67,7 +67,7 @@ export function TripManageView() {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
             <Link
               href={`/accounting/trips/${trip.id}/order`}
-              className="flex items-center gap-3 p-3 rounded-xl border border-zinc-100 hover:border-blue-300 hover:bg-blue-50/40 transition-all dark:border-zinc-800 dark:hover:border-blue-700 dark:hover:bg-blue-950/20"
+              className="flex items-center gap-3 p-3 rounded-xl border border-border/60 hover:border-blue-300 hover:bg-blue-50/40 transition-all dark:hover:border-blue-700 dark:hover:bg-blue-950/20"
             >
               <div className="flex size-9 items-center justify-center rounded-lg bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
                 <Printer className="size-4.5" />
@@ -84,7 +84,7 @@ export function TripManageView() {
 
             <Link
               href={`/accounting/trips/${trip.id}/protocol`}
-              className="flex items-center gap-3 p-3 rounded-xl border border-zinc-100 hover:border-emerald-300 hover:bg-emerald-50/40 transition-all dark:border-zinc-800 dark:hover:border-emerald-700 dark:hover:bg-emerald-950/20"
+              className="flex items-center gap-3 p-3 rounded-xl border border-border/60 hover:border-emerald-300 hover:bg-emerald-50/40 transition-all dark:hover:border-emerald-700 dark:hover:bg-emerald-950/20"
             >
               <div className="flex size-9 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
                 <FileCheck2 className="size-4.5" />
@@ -101,7 +101,7 @@ export function TripManageView() {
 
             <Link
               href={`/accounting/trips/${trip.id}/athletes`}
-              className="flex items-center gap-3 p-3 rounded-xl border border-zinc-100 hover:border-purple-300 hover:bg-purple-50/40 transition-all dark:border-zinc-800 dark:hover:border-purple-700 dark:hover:bg-purple-950/20"
+              className="flex items-center gap-3 p-3 rounded-xl border border-border/60 hover:border-purple-300 hover:bg-purple-50/40 transition-all dark:hover:border-purple-700 dark:hover:bg-purple-950/20"
             >
               <div className="flex size-9 items-center justify-center rounded-lg bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300">
                 <PenTool className="size-4.5" />
@@ -118,7 +118,7 @@ export function TripManageView() {
 
             <Link
               href={`/accounting/trips/${trip.id}/expenses`}
-              className="flex items-center gap-3 p-3 rounded-xl border border-zinc-100 hover:border-amber-300 hover:bg-amber-50/40 transition-all dark:border-zinc-800 dark:hover:border-amber-700 dark:hover:bg-amber-950/20"
+              className="flex items-center gap-3 p-3 rounded-xl border border-border/60 hover:border-amber-300 hover:bg-amber-50/40 transition-all dark:hover:border-amber-700 dark:hover:bg-amber-950/20"
             >
               <div className="flex size-9 items-center justify-center rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">
                 <Receipt className="size-4.5" />
@@ -135,7 +135,7 @@ export function TripManageView() {
 
             <Link
               href={`/accounting/trips/${trip.id}/report`}
-              className="flex items-center gap-3 p-3 rounded-xl border border-zinc-100 hover:border-teal-300 hover:bg-teal-50/40 transition-all dark:border-zinc-800 dark:hover:border-teal-700 dark:hover:bg-teal-950/20"
+              className="flex items-center gap-3 p-3 rounded-xl border border-border/60 hover:border-teal-300 hover:bg-teal-50/40 transition-all dark:hover:border-teal-700 dark:hover:bg-teal-950/20"
             >
               <div className="flex size-9 items-center justify-center rounded-lg bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300">
                 <FileText className="size-4.5" />

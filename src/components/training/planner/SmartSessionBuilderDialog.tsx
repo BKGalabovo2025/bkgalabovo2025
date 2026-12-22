@@ -475,9 +475,9 @@ export function SmartSessionBuilderDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[92vh] w-[calc(100%-1.5rem)] max-w-5xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200 bg-white p-0 dark:border-zinc-800 dark:bg-zinc-950">
-        <DialogHeader className="shrink-0 border-b border-zinc-200/80 bg-zinc-50/80 px-5 py-4 dark:border-zinc-800 dark:bg-zinc-900/60">
-          <DialogTitle className="flex items-center gap-2 text-lg font-bold text-zinc-950 dark:text-white">
+      <DialogContent className="flex max-h-[92vh] w-[calc(100%-1.5rem)] max-w-5xl flex-col gap-0 overflow-hidden rounded-2xl border border-border bg-card p-0">
+        <DialogHeader className="shrink-0 border-b border-border/80 bg-zinc-50/80 px-5 py-4 dark:bg-zinc-900/60">
+          <DialogTitle className="flex items-center gap-2 text-lg font-bold text-foreground">
             <Sparkles className="size-5 text-indigo-600 dark:text-indigo-400" />
             Умен BWF Генератор на Дневна Тренировка
           </DialogTitle>
@@ -495,7 +495,7 @@ export function SmartSessionBuilderDialog({
           <div className="flex-1 space-y-6 overflow-y-auto px-5 py-4">
             {/* Стъпка 1: График & Присъстващи */}
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-              <div className="space-y-3 rounded-2xl border border-zinc-200/80 bg-zinc-50/60 p-4 lg:col-span-5 dark:border-zinc-800 dark:bg-zinc-900/50">
+              <div className="space-y-3 rounded-2xl border border-border/80 bg-zinc-50/60 p-4 lg:col-span-5 dark:bg-zinc-900/50">
                 <div className="flex items-center justify-between">
                   <Label
                     htmlFor="smart-session-schedule-select"
@@ -513,19 +513,16 @@ export function SmartSessionBuilderDialog({
                     aria-label="Избери тренировка от Графика"
                     value={selectedEventId}
                     onChange={(e) => handleSelectScheduleEvent(e.target.value)}
-                    className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                    className="w-full rounded-xl border border-zinc-200 bg-card px-3 py-2 text-xs font-medium text-foreground dark:border-zinc-700"
                   >
-                    <option
-                      value=""
-                      className="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
-                    >
+                    <option value="" className="bg-card text-foreground">
                       — Свободна тренировка (без събитие) —
                     </option>
                     {scheduleEvents.map((ev) => (
                       <option
                         key={ev.id}
                         value={ev.id}
-                        className="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
+                        className="bg-card text-foreground"
                       >
                         {new Date(ev.startDate).toLocaleDateString("bg-BG")} —{" "}
                         {ev.title} (
@@ -593,7 +590,7 @@ export function SmartSessionBuilderDialog({
               </div>
 
               {/* Стъпка 2: Параметри, Инвентар и 4 Режима на деня */}
-              <div className="space-y-4 rounded-2xl border border-zinc-200/80 bg-zinc-50/60 p-4 lg:col-span-7 dark:border-zinc-800 dark:bg-zinc-900/50">
+              <div className="space-y-4 rounded-2xl border border-border/80 bg-zinc-50/60 p-4 lg:col-span-7 dark:bg-zinc-900/50">
                 <span className="text-xs font-bold uppercase text-foreground/85">
                   2. Време, Кортове, Инвентар и Режим на деня
                 </span>
@@ -670,7 +667,7 @@ export function SmartSessionBuilderDialog({
                           "rounded-xl border px-2.5 py-2 text-left text-[11px] font-bold transition-all cursor-pointer",
                           dayMode === mode
                             ? "border-indigo-500 bg-indigo-600 text-white"
-                            : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300"
+                            : "border-zinc-200 bg-card text-foreground/80 hover:bg-zinc-100 dark:border-zinc-700"
                         )}
                       >
                         {DAY_MODE_META[mode].shortLabel}
@@ -695,7 +692,7 @@ export function SmartSessionBuilderDialog({
                       "rounded-lg px-2.5 py-1 text-xs font-semibold cursor-pointer",
                       mainStructure === "blocks"
                         ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950"
-                        : "bg-zinc-200/70 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                        : "bg-zinc-200/70 text-foreground/80 dark:bg-zinc-800"
                     )}
                   >
                     Класически блокове
@@ -707,7 +704,7 @@ export function SmartSessionBuilderDialog({
                       "rounded-lg px-2.5 py-1 text-xs font-semibold cursor-pointer",
                       mainStructure === "stations"
                         ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950"
-                        : "bg-zinc-200/70 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                        : "bg-zinc-200/70 text-foreground/80 dark:bg-zinc-800"
                     )}
                   >
                     Станции с ротация
@@ -736,7 +733,7 @@ export function SmartSessionBuilderDialog({
                             "rounded-lg border px-2 py-1 text-[11px] font-semibold transition-all cursor-pointer",
                             active
                               ? "border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300"
-                              : "border-zinc-200 bg-white text-zinc-600 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-400"
+                              : "border-zinc-200 bg-card text-muted-foreground dark:border-zinc-700"
                           )}
                         >
                           {eq}
@@ -791,7 +788,7 @@ export function SmartSessionBuilderDialog({
                           "rounded-lg px-2 py-0.5 text-[11px] font-semibold cursor-pointer",
                           matchPairingMode === "balanced"
                             ? "bg-indigo-600 text-white"
-                            : "bg-white text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                            : "bg-card text-foreground/80"
                         )}
                       >
                         Равностойни
@@ -803,7 +800,7 @@ export function SmartSessionBuilderDialog({
                           "rounded-lg px-2 py-0.5 text-[11px] font-semibold cursor-pointer",
                           matchPairingMode === "handicap"
                             ? "bg-indigo-600 text-white"
-                            : "bg-white text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                            : "bg-card text-foreground/80"
                         )}
                       >
                         С хендикап
@@ -876,7 +873,7 @@ export function SmartSessionBuilderDialog({
                 )}
 
                 {/* Препоръка за нечетен брой / overflow */}
-                <div className="flex flex-col gap-2 rounded-2xl border border-zinc-200/80 bg-zinc-50/70 p-3 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800 dark:bg-zinc-900/50">
+                <div className="flex flex-col gap-2 rounded-2xl border border-border/80 bg-zinc-50/70 p-3 sm:flex-row sm:items-center sm:justify-between dark:bg-zinc-900/50">
                   <p className="text-xs text-foreground/80">
                     <strong>Разпределение:</strong>{" "}
                     {plan.overflowRecommendation.reason}
@@ -892,7 +889,7 @@ export function SmartSessionBuilderDialog({
                         "rounded-lg px-2.5 py-1 text-[11px] font-semibold cursor-pointer",
                         plan.overflowMode === "triples"
                           ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950"
-                          : "bg-white text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                          : "bg-card text-muted-foreground"
                       )}
                     >
                       Тройки (2v1)
@@ -907,7 +904,7 @@ export function SmartSessionBuilderDialog({
                         "rounded-lg px-2.5 py-1 text-[11px] font-semibold cursor-pointer",
                         plan.overflowMode === "off_court_station"
                           ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950"
-                          : "bg-white text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                          : "bg-card text-muted-foreground"
                       )}
                     >
                       Станция извън корта
@@ -934,7 +931,7 @@ export function SmartSessionBuilderDialog({
                             "rounded-lg px-2 py-0.5 font-semibold cursor-pointer",
                             plan.selectedWarmupVariant === v
                               ? "bg-emerald-600 text-white"
-                              : "bg-white text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300"
+                              : "bg-card text-muted-foreground"
                           )}
                         >
                           {v === "both"
@@ -950,7 +947,7 @@ export function SmartSessionBuilderDialog({
                     {plan.warmupCore.map((ex) => (
                       <div
                         key={ex.id}
-                        className="rounded-xl border border-emerald-200/70 bg-white p-2.5 text-xs dark:border-emerald-900/50 dark:bg-zinc-900/80"
+                        className="rounded-xl border border-emerald-200/70 bg-card p-2.5 text-xs dark:border-emerald-900/50"
                       >
                         <p className="font-bold text-foreground">{ex.name}</p>
                         <p className="mt-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
@@ -967,7 +964,7 @@ export function SmartSessionBuilderDialog({
                             "rounded-xl border p-2.5 text-xs",
                             plan.selectedWarmupVariant === "kids"
                               ? "border-emerald-500 bg-emerald-100/60 dark:bg-emerald-950/50"
-                              : "border-zinc-200 bg-white/80 dark:border-zinc-800 dark:bg-zinc-900/60"
+                              : "border-border bg-white/80 dark:bg-zinc-900/60"
                           )}
                         >
                           <p className="font-bold">
@@ -984,7 +981,7 @@ export function SmartSessionBuilderDialog({
                             "rounded-xl border p-2.5 text-xs",
                             plan.selectedWarmupVariant === "older"
                               ? "border-emerald-500 bg-emerald-100/60 dark:bg-emerald-950/50"
-                              : "border-zinc-200 bg-white/80 dark:border-zinc-800 dark:bg-zinc-900/60"
+                              : "border-border bg-white/80 dark:bg-zinc-900/60"
                           )}
                         >
                           <p className="font-bold">
@@ -1001,7 +998,7 @@ export function SmartSessionBuilderDialog({
 
                 {/* ОСНОВНА ЧАСТ — КОРТОВЕ */}
                 <div className="space-y-3">
-                  <h3 className="text-sm font-bold text-zinc-950 dark:text-white">
+                  <h3 className="text-sm font-bold text-foreground">
                     Част 2: Основна част ({plan.mainMinutes} мин.) —{" "}
                     {plan.mainStructure === "stations"
                       ? "Станции с ротация"
@@ -1015,7 +1012,7 @@ export function SmartSessionBuilderDialog({
                       return (
                         <div
                           key={court.id}
-                          className="flex flex-col justify-between gap-3 rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900/60"
+                          className="flex flex-col justify-between gap-3 rounded-2xl border border-border/80 bg-card p-4 shadow-2xs"
                         >
                           <div className="space-y-2.5">
                             <div className="flex items-center justify-between gap-2">
@@ -1055,7 +1052,7 @@ export function SmartSessionBuilderDialog({
                               {court.players.map((p) => (
                                 <div
                                   key={p.memberId}
-                                  className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-2 py-1 text-xs font-semibold dark:border-zinc-700 dark:bg-zinc-800"
+                                  className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-muted/50 px-2 py-1 text-xs font-semibold dark:border-zinc-700"
                                 >
                                   <Users className="size-3 text-indigo-500" />
                                   <span>{p.name}</span>
@@ -1079,7 +1076,7 @@ export function SmartSessionBuilderDialog({
                                         <option
                                           key={target.id}
                                           value={target.id}
-                                          className="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
+                                          className="bg-card text-foreground"
                                         >
                                           → {target.label}
                                         </option>
@@ -1116,7 +1113,7 @@ export function SmartSessionBuilderDialog({
 
                             {/* Упражнение */}
                             <div className="rounded-xl border border-indigo-200/60 bg-indigo-50/30 p-3 dark:border-indigo-900/50 dark:bg-indigo-950/20">
-                              <p className="text-xs font-bold text-zinc-950 dark:text-white">
+                              <p className="text-xs font-bold text-foreground">
                                 {court.exercise.name}
                               </p>
                               <p className="mt-1 text-[11px] text-muted-foreground">
@@ -1198,7 +1195,7 @@ export function SmartSessionBuilderDialog({
         )}
 
         {/* Footer */}
-        <div className="flex shrink-0 items-center justify-between border-t border-zinc-200/80 bg-zinc-50/80 px-5 py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="flex shrink-0 items-center justify-between border-t border-border/80 bg-zinc-50/80 px-5 py-3 dark:bg-zinc-900/60">
           <Button
             type="button"
             variant="ghost"

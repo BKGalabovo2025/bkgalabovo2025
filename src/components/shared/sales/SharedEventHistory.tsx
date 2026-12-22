@@ -87,10 +87,7 @@ export function SharedEventHistory({
     return (
       <div className="space-y-4 p-8">
         {[1, 2, 3, 4, 5].map((i) => (
-          <div
-            key={i}
-            className="h-16 animate-pulse rounded-xl bg-zinc-100 dark:bg-zinc-900"
-          />
+          <div key={i} className="h-16 animate-pulse rounded-xl bg-muted" />
         ))}
       </div>
     );
@@ -109,7 +106,7 @@ export function SharedEventHistory({
         </div>
 
         <Select value={filterType} onValueChange={setFilterType}>
-          <SelectTrigger className="w-45 rounded-xl border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900">
+          <SelectTrigger className="w-45 rounded-xl border-border bg-muted/50">
             <SelectValue placeholder="Всички движения" />
           </SelectTrigger>
           <SelectContent className="rounded-xl">
@@ -127,7 +124,7 @@ export function SharedEventHistory({
         {filteredEvents.length > 0 ? (
           <Table>
             <TableHeader className="sticky top-0 bg-zinc-50/50 backdrop-blur-sm dark:bg-zinc-900/50">
-              <TableRow className="border-b border-zinc-100 hover:bg-transparent dark:border-zinc-800">
+              <TableRow className="border-b border-border/60 hover:bg-transparent">
                 <TableHead className="py-5 text-[10px] font-semibold tracking-widest text-zinc-400 uppercase">
                   Дата
                 </TableHead>
@@ -172,7 +169,7 @@ export function SharedEventHistory({
                   </TableCell>
                   <TableCell className="py-4">
                     <div className="flex items-center gap-2">
-                      <div className="rounded-xl bg-zinc-100 p-2 dark:bg-zinc-800">
+                      <div className="rounded-xl bg-muted p-2">
                         {getEventIcon(event.type)}
                       </div>
                       <span className="text-sm font-medium text-foreground/80">
@@ -247,7 +244,7 @@ export function SharedEventHistory({
             >
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-zinc-100 p-2 dark:bg-zinc-800">
+                  <div className="rounded-xl bg-muted p-2">
                     {getEventIcon(event.type)}
                   </div>
                   <div>
@@ -267,7 +264,7 @@ export function SharedEventHistory({
                   </span>
                 </div>
               </div>
-              <div className="mt-1 rounded-lg border border-zinc-100 bg-zinc-50 p-3 text-sm text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-100">
+              <div className="mt-1 rounded-lg border border-border/60 bg-muted/50 p-3 text-sm text-foreground">
                 {event.serviceName}
               </div>
               {showExtendedColumns &&

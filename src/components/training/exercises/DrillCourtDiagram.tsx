@@ -27,7 +27,7 @@ export function DrillCourtDiagram({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-zinc-200/80 bg-zinc-50/80 p-3 dark:border-zinc-800 dark:bg-zinc-900/60",
+        "rounded-2xl border border-border/80 bg-zinc-50/80 p-3 dark:bg-zinc-900/60",
         className
       )}
     >

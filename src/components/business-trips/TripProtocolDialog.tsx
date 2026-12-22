@@ -285,7 +285,7 @@ export function TripProtocolDialog({
                     updateFieldsAndSync({ protoNum: e.target.value })
                   }
                   placeholder="напр. 9-ПР"
-                  className="bg-white dark:bg-slate-950"
+                  className="bg-card"
                 />
               </div>
 
@@ -300,7 +300,7 @@ export function TripProtocolDialog({
                   onChange={(e) =>
                     updateFieldsAndSync({ date: e.target.value })
                   }
-                  className="bg-white dark:bg-slate-950"
+                  className="bg-card"
                 />
               </div>
 
@@ -318,7 +318,7 @@ export function TripProtocolDialog({
                     updateFieldsAndSync({ time: e.target.value })
                   }
                   placeholder="напр. 18:30 ч."
-                  className="bg-white dark:bg-slate-950"
+                  className="bg-card"
                 />
               </div>
 
@@ -336,7 +336,7 @@ export function TripProtocolDialog({
                     updateFieldsAndSync({ location: e.target.value })
                   }
                   placeholder="напр. Спортна зала 'Енергетик' град Гълъбово"
-                  className="bg-white dark:bg-slate-950"
+                  className="bg-card"
                 />
               </div>
             </div>
@@ -360,7 +360,7 @@ export function TripProtocolDialog({
                     updateFieldsAndSync({ chair: e.target.value })
                   }
                   placeholder="Име на председателя"
-                  className="bg-white dark:bg-slate-950"
+                  className="bg-card"
                 />
               </div>
 
@@ -375,7 +375,7 @@ export function TripProtocolDialog({
                     updateFieldsAndSync({ secretary: e.target.value })
                   }
                   placeholder="Име на протоколчика"
-                  className="bg-white dark:bg-slate-950"
+                  className="bg-card"
                 />
               </div>
 

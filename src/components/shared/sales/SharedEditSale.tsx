@@ -140,7 +140,7 @@ export function SharedEditSale({
   if (!initialSale) {
     return (
       <div className="mx-auto max-w-xl py-12 px-4 text-center duration-500 animate-in fade-in">
-        <div className="rounded-3xl border border-zinc-200 bg-white p-8 shadow-xs dark:border-zinc-800 dark:bg-zinc-950">
+        <div className="rounded-3xl border border-border bg-card p-8 shadow-xs">
           <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:text-amber-400">
             <AlertCircle className="size-7" />
           </div>

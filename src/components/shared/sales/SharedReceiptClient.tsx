@@ -93,12 +93,12 @@ const DonationReceipt = ({ label, sale, member }: ReceiptCopyProps) => {
     sale?.siteId === "recoveryzone";
 
   return (
-    <div className="receipt-card relative flex h-full flex-col justify-between rounded-2xl border border-border/80 bg-zinc-50/50 dark:bg-zinc-950/40 p-4 sm:p-5 font-sans tracking-wide text-zinc-950 dark:text-zinc-100 box-border overflow-hidden print:bg-white print:text-black print:border-zinc-600 print:rounded-xl">
+    <div className="receipt-card relative flex h-full flex-col justify-between rounded-2xl border border-border/80 bg-zinc-50/50 dark:bg-zinc-950/40 p-4 sm:p-5 font-sans tracking-wide text-foreground box-border overflow-hidden print:bg-white print:text-black print:border-zinc-600 print:rounded-xl">
       <div className="flex h-full flex-col justify-between">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-2 text-[10px] sm:text-xs">
           <div className="space-y-0.5">
-            <h2 className="text-sm sm:text-base print:text-base font-medium tracking-tight text-zinc-950 dark:text-white uppercase print:text-black">
+            <h2 className="text-sm sm:text-base print:text-base font-medium tracking-tight text-foreground uppercase print:text-black">
               ДОКУМЕНТ ЗА ДАРЕНИЕ
             </h2>
             <p className="text-[11px] sm:text-xs print:text-xs font-normal text-muted-foreground print:text-zinc-700 uppercase">
@@ -112,7 +112,7 @@ const DonationReceipt = ({ label, sale, member }: ReceiptCopyProps) => {
             </p>
           </div>
           <div className="space-y-0.5 text-left sm:text-right text-[10px] sm:text-[11px] print:text-[11px] text-muted-foreground print:text-zinc-700 leading-tight">
-            <p className="font-medium text-zinc-950 dark:text-white print:text-black uppercase">
+            <p className="font-medium text-foreground print:text-black uppercase">
               {clubInfo.name}
             </p>
             <p className="uppercase">{clubInfo.address}</p>
@@ -123,7 +123,7 @@ const DonationReceipt = ({ label, sale, member }: ReceiptCopyProps) => {
         {/* Legal statement */}
         <div className="my-2 text-justify text-[10px] sm:text-xs print:text-[11px] leading-relaxed text-zinc-800 dark:text-zinc-300 print:text-zinc-800">
           С настоящия документ се потвърждава постъпило целево дарение от{" "}
-          <span className="font-medium text-zinc-950 dark:text-white print:text-black uppercase">
+          <span className="font-medium text-foreground print:text-black uppercase">
             {clientName}
           </span>{" "}
           {clientPhone && `(тел. ${clientPhone})`} в полза на СНЦ „БАДМИНТОН
@@ -182,7 +182,7 @@ const DonationReceipt = ({ label, sale, member }: ReceiptCopyProps) => {
                 >
                   Обща стойност:
                 </td>
-                <td className="px-3 py-1.5 sm:py-2 text-right text-xs sm:text-sm print:text-sm text-zinc-950 dark:text-white print:text-black font-medium">
+                <td className="px-3 py-1.5 sm:py-2 text-right text-xs sm:text-sm print:text-sm text-foreground print:text-black font-medium">
                   {formatPriceDual(totalAmount)}
                 </td>
               </tr>
@@ -231,12 +231,12 @@ const StandardReceipt = ({
   }
 
   return (
-    <div className="receipt-card relative flex h-full flex-col justify-between rounded-2xl border border-border/80 bg-zinc-50/50 dark:bg-zinc-950/40 p-4 sm:p-5 font-sans tracking-wide text-zinc-950 dark:text-zinc-100 box-border overflow-hidden print:bg-white print:text-black print:border-zinc-600 print:rounded-xl">
+    <div className="receipt-card relative flex h-full flex-col justify-between rounded-2xl border border-border/80 bg-zinc-50/50 dark:bg-zinc-950/40 p-4 sm:p-5 font-sans tracking-wide text-foreground box-border overflow-hidden print:bg-white print:text-black print:border-zinc-600 print:rounded-xl">
       <div className="flex h-full flex-col justify-between">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-2 text-[10px] sm:text-xs">
           <div className="space-y-0.5">
-            <h2 className="text-sm sm:text-base print:text-base font-medium tracking-tight text-zinc-950 dark:text-white uppercase print:text-black">
+            <h2 className="text-sm sm:text-base print:text-base font-medium tracking-tight text-foreground uppercase print:text-black">
               РАЗПИСКА ЗА ПЛАЩАНЕ
             </h2>
             <p className="text-[11px] sm:text-xs print:text-xs font-normal text-muted-foreground print:text-zinc-700 uppercase">
@@ -250,7 +250,7 @@ const StandardReceipt = ({
             </p>
           </div>
           <div className="space-y-0.5 text-left sm:text-right text-[10px] sm:text-[11px] print:text-[11px] text-muted-foreground print:text-zinc-700 leading-tight">
-            <p className="font-medium text-zinc-950 dark:text-white print:text-black uppercase">
+            <p className="font-medium text-foreground print:text-black uppercase">
               {clubInfo.name}
             </p>
             <p className="uppercase">{clubInfo.address}</p>
@@ -264,7 +264,7 @@ const StandardReceipt = ({
             <span className="block text-[9px] sm:text-[10px] font-normal tracking-wider text-zinc-500 uppercase">
               Получател на услугата
             </span>
-            <span className="text-xs sm:text-sm font-medium text-zinc-950 dark:text-white print:text-black uppercase mt-0.5 block">
+            <span className="text-xs sm:text-sm font-medium text-foreground print:text-black uppercase mt-0.5 block">
               {sale?.memberId ? (
                 <Link
                   href={`/members/${sale.memberId}`}
@@ -281,7 +281,7 @@ const StandardReceipt = ({
             <span className="block text-[9px] sm:text-[10px] font-normal tracking-wider text-zinc-500 uppercase">
               Статус на плащане
             </span>
-            <span className="block text-xs sm:text-sm font-medium text-zinc-950 dark:text-white print:text-black uppercase mt-0.5">
+            <span className="block text-xs sm:text-sm font-medium text-foreground print:text-black uppercase mt-0.5">
               {sale?.isPaid ? "ПЛАТЕНО" : "НЕПЛАТЕНО"}
             </span>
             <span className="text-[10px] sm:text-xs text-muted-foreground print:text-zinc-600">
@@ -292,7 +292,7 @@ const StandardReceipt = ({
             <span className="block text-[9px] sm:text-[10px] font-normal tracking-wider text-zinc-500 uppercase">
               Начин на плащане
             </span>
-            <span className="text-xs sm:text-sm font-medium text-zinc-950 dark:text-white print:text-black uppercase mt-0.5 block">
+            <span className="text-xs sm:text-sm font-medium text-foreground print:text-black uppercase mt-0.5 block">
               {sale?.paymentMethod || "В брой"}
             </span>
           </div>
@@ -403,7 +403,7 @@ const StandardReceipt = ({
                 >
                   Обща стойност:
                 </td>
-                <td className="px-3 py-1.5 sm:py-2 text-right text-xs sm:text-sm print:text-sm text-zinc-950 dark:text-white print:text-black font-medium">
+                <td className="px-3 py-1.5 sm:py-2 text-right text-xs sm:text-sm print:text-sm text-foreground print:text-black font-medium">
                   {formatPriceDual(sale?.totalAmount || 0)}
                 </td>
               </tr>
@@ -670,13 +670,13 @@ export function SharedReceiptClient({
 
       <div className="receipt-container mx-auto max-w-4xl p-3 sm:p-6 md:p-8 print:m-0 print:p-0 print:max-w-none print:w-full space-y-6">
         {/* GOLDEN HYBRID ACTION BAR */}
-        <div className="no-print rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/70 backdrop-blur-md">
+        <div className="no-print rounded-3xl border border-border/80 bg-white p-4 sm:p-6 shadow-xs dark:bg-zinc-900/70 backdrop-blur-md">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3 sm:gap-4 min-w-0">
               <Button
                 variant="outline"
                 size="icon"
-                className="size-10 sm:size-11 shrink-0 rounded-2xl border-zinc-200 hover:bg-zinc-100 dark:border-zinc-800 dark:hover:bg-zinc-800 dark:text-zinc-200"
+                className="size-10 sm:size-11 shrink-0 rounded-2xl border-border hover:bg-muted dark:text-zinc-200"
                 onClick={() => (window.location.href = backUrl)}
                 title="Назад към продажбите"
               >
@@ -687,7 +687,7 @@ export function SharedReceiptClient({
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="text-lg sm:xl font-black tracking-tight text-zinc-950 dark:text-white uppercase truncate">
+                  <h1 className="text-lg sm:xl font-black tracking-tight text-foreground uppercase truncate">
                     Разписка за Плащане
                   </h1>
                   <span
@@ -714,7 +714,7 @@ export function SharedReceiptClient({
               <Button
                 onClick={handlePrint}
                 variant="outline"
-                className="flex-1 sm:flex-none h-10 sm:h-11 rounded-2xl border-zinc-200 px-5 text-xs font-bold uppercase hover:bg-zinc-100 dark:border-zinc-800 dark:hover:bg-zinc-800 dark:text-zinc-100"
+                className="flex-1 sm:flex-none h-10 sm:h-11 rounded-2xl border-border px-5 text-xs font-bold uppercase hover:bg-muted dark:text-zinc-100"
                 title="Принтирай на принтер"
               >
                 <Printer className="mr-1.5 size-4 text-blue-600 dark:text-blue-400" />

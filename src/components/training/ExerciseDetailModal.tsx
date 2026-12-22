@@ -70,7 +70,7 @@ export function ExerciseDetailModal({
       case "cooldown":
         return "bg-cyan-100 text-cyan-800 border-cyan-200 dark:bg-cyan-950 dark:text-cyan-300 dark:border-cyan-800/60";
       default:
-        return "bg-zinc-100 text-zinc-800 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700";
+        return "bg-muted text-zinc-800 border-zinc-200 dark:text-zinc-300 dark:border-zinc-700";
     }
   };
 
@@ -95,9 +95,9 @@ export function ExerciseDetailModal({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-xl md:max-w-2xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+      <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-xl md:max-w-2xl flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
         {/* Fixed Sticky Header */}
-        <div className="shrink-0 flex items-center justify-between border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div className="shrink-0 flex items-center justify-between border-b border-border/60 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:bg-zinc-900/40">
           <div className="min-w-0 pr-8">
             <div className="flex items-center gap-2 mb-1">
               <Badge
@@ -114,7 +114,7 @@ export function ExerciseDetailModal({
                 </span>
               )}
             </div>
-            <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-zinc-100">
+            <DialogTitle className="truncate text-base font-bold text-foreground sm:text-lg">
               {exercise.name}
             </DialogTitle>
             <DialogDescription className="truncate text-xs text-zinc-500">
@@ -174,7 +174,7 @@ export function ExerciseDetailModal({
 
           {/* Description */}
           {exercise.description && (
-            <div className="rounded-2xl border border-zinc-200 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-900/50">
+            <div className="rounded-2xl border border-border bg-zinc-50/60 p-4 dark:bg-zinc-900/50">
               <h4 className="mb-1.5 flex items-center gap-1.5 font-bold text-foreground">
                 <Info size={14} className="text-zinc-500" />
                 Описание на упражнението:
@@ -212,7 +212,7 @@ export function ExerciseDetailModal({
           {/* Biomechanics & Kinetic Chain */}
           {exercise.targetKineticChain &&
             exercise.targetKineticChain.length > 0 && (
-              <div className="rounded-2xl border border-zinc-200 p-3.5 dark:border-zinc-800">
+              <div className="rounded-2xl border border-border p-3.5">
                 <div className="flex items-center gap-1.5 font-bold text-foreground">
                   <Dumbbell size={14} className="text-indigo-600" />
                   <span>Целева кинетична верига & Мускулни групи:</span>
@@ -233,7 +233,7 @@ export function ExerciseDetailModal({
           {/* Meta Details */}
           <div className="grid grid-cols-2 gap-3 text-muted-foreground">
             {exercise.equipment && exercise.equipment.length > 0 && (
-              <div className="rounded-xl border border-zinc-100 bg-zinc-50 p-2.5 dark:border-zinc-800 dark:bg-zinc-900">
+              <div className="rounded-xl border border-border/60 bg-muted/50 p-2.5">
                 <span className="block text-[10px] font-bold text-zinc-400 uppercase">
                   Оборудване
                 </span>
@@ -243,7 +243,7 @@ export function ExerciseDetailModal({
               </div>
             )}
             {exercise.location && exercise.location.length > 0 && (
-              <div className="rounded-xl border border-zinc-100 bg-zinc-50 p-2.5 dark:border-zinc-800 dark:bg-zinc-900">
+              <div className="rounded-xl border border-border/60 bg-muted/50 p-2.5">
                 <span className="block text-[10px] font-bold text-zinc-400 uppercase">
                   Локация
                 </span>
@@ -272,11 +272,11 @@ export function ExerciseDetailModal({
         </div>
 
         {/* Fixed Sticky Footer */}
-        <div className="shrink-0 flex items-center justify-end gap-2.5 border-t border-zinc-100 bg-zinc-50/80 px-4 py-3 sm:px-6 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="shrink-0 flex items-center justify-end gap-2.5 border-t border-border/60 bg-zinc-50/80 px-4 py-3 sm:px-6 sm:py-3.5 dark:bg-zinc-900/60">
           <Button
             onClick={onClose}
             variant="ghost"
-            className="h-10 rounded-xl px-5 text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+            className="h-10 rounded-xl px-5 text-xs font-bold text-muted-foreground hover:text-foreground"
           >
             Затвори
           </Button>

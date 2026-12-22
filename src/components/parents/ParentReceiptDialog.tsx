@@ -84,7 +84,7 @@ export function ParentReceiptDialog({
         />
 
         {/* Dialog Action Header */}
-        <div className="no-print flex items-center justify-between border-b border-zinc-100 bg-zinc-50/80 px-6 py-4 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="no-print flex items-center justify-between border-b border-border/60 bg-zinc-50/80 px-6 py-4 dark:bg-zinc-900/60">
           <div className="flex items-center gap-2.5">
             <div className="flex size-9 items-center justify-center rounded-xl bg-blue-600 text-white shadow-xs">
               <Receipt size={18} />
@@ -116,12 +116,12 @@ export function ParentReceiptDialog({
         <div className="p-6">
           <div
             ref={receiptRef}
-            className="parent-printable-receipt rounded-2xl border border-zinc-200 bg-white p-6 font-sans text-zinc-950 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+            className="parent-printable-receipt rounded-2xl border border-border bg-card p-6 font-sans text-foreground shadow-xs"
           >
             {/* Header: Document Title & Club Info */}
-            <div className="mb-4 flex items-start justify-between border-b border-zinc-200 pb-4 text-[10px] dark:border-zinc-800">
+            <div className="mb-4 flex items-start justify-between border-b border-border pb-4 text-[10px]">
               <div className="space-y-1">
-                <h2 className="text-sm font-black tracking-tight text-zinc-900 uppercase dark:text-white">
+                <h2 className="text-sm font-black tracking-tight text-foreground uppercase">
                   РАЗПИСКА ЗА ПЛАЩАНЕ
                 </h2>
                 <p className="text-[10px] font-bold text-muted-foreground uppercase">
@@ -138,7 +138,7 @@ export function ParentReceiptDialog({
               </div>
 
               <div className="space-y-0.5 text-right text-[10px] text-muted-foreground">
-                <p className="font-black text-zinc-800 uppercase dark:text-zinc-200">
+                <p className="font-black text-foreground uppercase">
                   {clubInfo.name}
                 </p>
                 <p className="uppercase">{clubInfo.address}</p>
@@ -153,7 +153,7 @@ export function ParentReceiptDialog({
                 <span className="block font-bold tracking-wider text-muted-foreground uppercase text-[9px]">
                   Получател на услугата / стоката
                 </span>
-                <span className="mt-0.5 block text-xs font-bold text-zinc-900 uppercase dark:text-white">
+                <span className="mt-0.5 block text-xs font-bold text-foreground uppercase">
                   {childName}
                 </span>
               </div>
@@ -180,7 +180,7 @@ export function ParentReceiptDialog({
                 <span className="block font-bold tracking-wider text-muted-foreground uppercase text-[9px]">
                   Начин на плащане
                 </span>
-                <span className="mt-0.5 block text-xs font-bold text-zinc-800 uppercase dark:text-zinc-200">
+                <span className="mt-0.5 block text-xs font-bold text-foreground uppercase">
                   {transaction.paymentMethod || "В брой"}
                 </span>
               </div>
@@ -188,7 +188,7 @@ export function ParentReceiptDialog({
 
             {/* Note / Target months if available */}
             {transaction.note && (
-              <div className="mb-4 rounded-xl border border-dashed border-zinc-200 bg-zinc-50/50 p-2.5 text-[11px] text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950/30 dark:text-zinc-400">
+              <div className="mb-4 rounded-xl border border-dashed border-border bg-zinc-50/50 p-2.5 text-[11px] text-muted-foreground dark:bg-zinc-950/30">
                 <span className="font-bold text-muted-foreground uppercase mr-1 text-[9px]">
                   Бележка:
                 </span>
@@ -198,16 +198,16 @@ export function ParentReceiptDialog({
 
             {/* Items Table */}
             <div className="overflow-x-auto">
-              <table className="w-full border-collapse border border-zinc-200 text-xs dark:border-zinc-800">
+              <table className="w-full border-collapse border border-border text-xs">
                 <thead>
-                  <tr className="border-b border-zinc-200 bg-zinc-50 text-[10px] font-bold text-muted-foreground uppercase dark:border-zinc-800 dark:bg-zinc-950/60">
-                    <th className="border-r border-zinc-200 p-2 text-left dark:border-zinc-800">
+                  <tr className="border-b border-border bg-zinc-50 text-[10px] font-bold text-muted-foreground uppercase dark:bg-zinc-950/60">
+                    <th className="border-r border-border p-2 text-left">
                       Описание на артикула / таксата
                     </th>
-                    <th className="border-r border-zinc-200 p-2 text-center w-16 dark:border-zinc-800">
+                    <th className="border-r border-border p-2 text-center w-16">
                       К-во
                     </th>
-                    <th className="border-r border-zinc-200 p-2 text-right w-24 dark:border-zinc-800">
+                    <th className="border-r border-border p-2 text-right w-24">
                       Ед. цена
                     </th>
                     <th className="p-2 text-right w-28">Общо</th>
@@ -218,15 +218,15 @@ export function ParentReceiptDialog({
                     transaction.items.map((item, idx) => (
                       <tr
                         key={idx}
-                        className="border-b border-zinc-200 font-medium dark:border-zinc-800"
+                        className="border-b border-border font-medium"
                       >
-                        <td className="border-r border-zinc-200 p-2 text-left font-bold text-zinc-900 dark:border-zinc-800 dark:text-zinc-100">
+                        <td className="border-r border-border p-2 text-left font-bold text-foreground">
                           {item.name}
                         </td>
-                        <td className="border-r border-zinc-200 p-2 text-center text-zinc-700 dark:border-zinc-800 dark:text-zinc-300">
+                        <td className="border-r border-border p-2 text-center text-foreground/80">
                           {item.quantity}
                         </td>
-                        <td className="border-r border-zinc-200 p-2 text-right text-zinc-700 dark:border-zinc-800 dark:text-zinc-300">
+                        <td className="border-r border-border p-2 text-right text-foreground/80">
                           {formatPrice(item.price)}
                         </td>
                         <td className="p-2 text-right font-bold text-foreground">
@@ -235,14 +235,14 @@ export function ParentReceiptDialog({
                       </tr>
                     ))
                   ) : (
-                    <tr className="border-b border-zinc-200 font-medium dark:border-zinc-800">
-                      <td className="border-r border-zinc-200 p-2 text-left font-bold text-zinc-900 dark:border-zinc-800 dark:text-zinc-100">
+                    <tr className="border-b border-border font-medium">
+                      <td className="border-r border-border p-2 text-left font-bold text-foreground">
                         {transaction.description}
                       </td>
-                      <td className="border-r border-zinc-200 p-2 text-center text-zinc-700 dark:border-zinc-800 dark:text-zinc-300">
+                      <td className="border-r border-border p-2 text-center text-foreground/80">
                         1
                       </td>
-                      <td className="border-r border-zinc-200 p-2 text-right text-zinc-700 dark:border-zinc-800 dark:text-zinc-300">
+                      <td className="border-r border-border p-2 text-right text-foreground/80">
                         {formatPrice(transaction.amount)}
                       </td>
                       <td className="p-2 text-right font-bold text-foreground">
@@ -253,7 +253,7 @@ export function ParentReceiptDialog({
                   <tr className="bg-zinc-50/70 font-bold dark:bg-zinc-950/40">
                     <td
                       colSpan={3}
-                      className="border-r border-zinc-200 p-2.5 text-right text-[10px] font-bold text-muted-foreground uppercase dark:border-zinc-800"
+                      className="border-r border-border p-2.5 text-right text-[10px] font-bold text-muted-foreground uppercase"
                     >
                       Обща сума:
                     </td>
@@ -291,7 +291,7 @@ export function ParentReceiptDialog({
         </div>
 
         {/* Footer in screen dialog */}
-        <DialogFooter className="no-print border-t border-zinc-100 bg-zinc-50/80 px-6 py-3.5 dark:border-zinc-800 dark:bg-zinc-900/60 flex items-center justify-between sm:justify-between">
+        <DialogFooter className="no-print border-t border-border/60 bg-zinc-50/80 px-6 py-3.5 dark:bg-zinc-900/60 flex items-center justify-between sm:justify-between">
           <p className="text-[11px] text-muted-foreground">
             Бележката е достъпна в родителския Ви профил по всяко време.
           </p>

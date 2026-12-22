@@ -139,7 +139,7 @@ function TripDetailsHeaderInner({ tripId }: { tripId: string }) {
             asChild
             variant="outline"
             size="sm"
-            className="rounded-xl border-zinc-200 text-xs font-semibold dark:border-zinc-800"
+            className="rounded-xl border-border text-xs font-semibold"
           >
             <Link href="/accounting" title="Обратно към счетоводния дневник">
               <ArrowLeft className="mr-1.5 size-3.5" />
@@ -152,7 +152,7 @@ function TripDetailsHeaderInner({ tripId }: { tripId: string }) {
             size="sm"
             disabled={isLocked}
             onClick={() => openDialog("edit")}
-            className="rounded-xl border-zinc-200 text-xs font-semibold dark:border-zinc-800"
+            className="rounded-xl border-border text-xs font-semibold"
             title={
               isLocked
                 ? "Отключете командировката, за да редактирате данните"
@@ -167,7 +167,7 @@ function TripDetailsHeaderInner({ tripId }: { tripId: string }) {
             variant="outline"
             size="sm"
             onClick={() => openDialog("manager")}
-            className="rounded-xl border-zinc-200 text-xs font-semibold dark:border-zinc-800"
+            className="rounded-xl border-border text-xs font-semibold"
             title="Отвори пълния мениджър с всички бланки, ведомост и подписи"
           >
             <SlidersHorizontal className="mr-1.5 size-3.5 text-indigo-600 dark:text-indigo-400" />
@@ -204,7 +204,7 @@ function TripDetailsHeaderInner({ tripId }: { tripId: string }) {
             variant="outline"
             disabled={isUnlocking}
             onClick={handleUnlockTrip}
-            className="h-7 rounded-lg border-emerald-300 bg-white px-2.5 text-[11px] font-semibold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-zinc-900 dark:text-emerald-300 dark:hover:bg-emerald-950/60"
+            className="h-7 rounded-lg border-emerald-300 bg-card px-2.5 text-[11px] font-semibold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:text-emerald-300 dark:hover:bg-emerald-950/60"
           >
             <Unlock className="mr-1 size-3" />
             {isUnlocking ? "Отключване..." : "Отключи за корекция"}
@@ -283,7 +283,7 @@ function TripDetailsStepFooter({ tripId }: { tripId: string }) {
   if (!prevSection && !nextSection) return null;
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-zinc-200/80 bg-white/80 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+    <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border/80 bg-white/80 px-4 py-3 dark:bg-zinc-900/60">
       <div>
         {prevSection && (
           <Button

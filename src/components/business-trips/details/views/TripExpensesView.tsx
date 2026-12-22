@@ -147,7 +147,7 @@ export function TripExpensesView() {
         </Button>
       </div>
 
-      <BentoCard className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+      <BentoCard className="overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-none">
         <div className="overflow-x-auto">
           <Table className="min-w-160 text-xs">
             <TableHeader className="bg-zinc-50/80 dark:bg-zinc-900/50">

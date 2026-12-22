@@ -40,10 +40,10 @@ const UnifiedSaleWizardContent = () => {
 
   return (
     <div className="relative flex flex-col flex-1 h-full overflow-hidden">
-      <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
+      <div className="shrink-0 border-b border-border/60 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:bg-zinc-900/40">
         <div className="flex items-center justify-between">
           <div className="flex flex-col space-y-0.5">
-            <DialogTitle className="text-base sm:text-lg font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+            <DialogTitle className="text-base sm:text-lg font-bold tracking-tight text-foreground">
               {item.name}
             </DialogTitle>
             <DialogDescription className="text-[10px] font-medium tracking-widest text-zinc-500 uppercase">
@@ -53,7 +53,7 @@ const UnifiedSaleWizardContent = () => {
           <button
             onClick={handleClose}
             disabled={isProcessing}
-            className="flex size-7.5 items-center justify-center rounded-full bg-zinc-100/80 text-zinc-500 transition-colors hover:bg-zinc-200 hover:text-zinc-900 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 cursor-pointer"
+            className="flex size-7.5 items-center justify-center rounded-full bg-zinc-100/80 text-muted-foreground transition-colors hover:bg-zinc-200 hover:text-foreground dark:bg-zinc-900 dark:hover:bg-zinc-800 cursor-pointer"
           >
             <X className="size-3.5" />
           </button>
@@ -87,9 +87,7 @@ const UnifiedSaleWizardContent = () => {
                 key={i}
                 className={cn(
                   "h-1.5 rounded-full transition-all duration-300",
-                  i < displayStep
-                    ? "w-6 bg-emerald-500"
-                    : "w-2 bg-zinc-200 dark:bg-zinc-800"
+                  i < displayStep ? "w-6 bg-emerald-500" : "w-2 bg-muted"
                 )}
               />
             ))}
@@ -137,7 +135,7 @@ const UnifiedSaleWizardContent = () => {
           <Button
             onClick={handleClose}
             variant="outline"
-            className="h-9 rounded-xl border-zinc-200 bg-white px-6 text-xs font-bold text-zinc-900 shadow-sm transition-all hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-zinc-900"
+            className="h-9 rounded-xl border-border bg-card px-6 text-xs font-bold text-foreground shadow-sm transition-all hover:bg-muted/50 hover:text-zinc-950"
           >
             Затвори
           </Button>
@@ -165,7 +163,7 @@ export const UnifiedSaleWizardDialog = ({
 }: UnifiedSaleWizardDialogProps) => {
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-xl md:max-w-2xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:hidden">
+      <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-xl md:max-w-2xl flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:hidden">
         <UnifiedSaleWizardProvider
           item={item}
           mode={mode}

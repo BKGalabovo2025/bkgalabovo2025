@@ -189,7 +189,7 @@ export function TripAthletesView() {
             variant="outline"
             size="sm"
             onClick={() => openDialog("manager")}
-            className="rounded-xl border-zinc-200 text-xs font-semibold dark:border-zinc-800"
+            className="rounded-xl border-border text-xs font-semibold"
             title="Отвори Пълен мениджър за PDF и Word експорт на Ведомост и Присъствен лист"
           >
             <FileText className="mr-1.5 size-3.5 text-blue-600 dark:text-blue-400" />
@@ -202,7 +202,7 @@ export function TripAthletesView() {
             size="sm"
             disabled={isLocked}
             onClick={() => openDialog("statement")}
-            className="rounded-xl border-zinc-200 text-xs font-semibold dark:border-zinc-800"
+            className="rounded-xl border-border text-xs font-semibold"
             title={
               isLocked
                 ? "Командировката е заключена. Отключете я за корекции."
@@ -263,7 +263,7 @@ export function TripAthletesView() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {participantIds.length === 0 ? (
-          <div className="col-span-full rounded-2xl border border-zinc-200 bg-white p-12 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
+          <div className="col-span-full rounded-2xl border border-border bg-card p-12 text-center text-xs text-muted-foreground">
             <Users className="mx-auto mb-2 size-8 text-zinc-300 dark:text-zinc-700" />
             Няма избрани състезатели за тази командировка.
           </div>
@@ -279,7 +279,7 @@ export function TripAthletesView() {
               <BentoCard
                 key={id}
                 id={`athlete-${id}`}
-                className="flex items-center justify-between rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950"
+                className="flex items-center justify-between rounded-2xl border border-border/80 bg-card p-4 shadow-none"
               >
                 <div>
                   <div className="flex items-center gap-1.5">
@@ -299,7 +299,7 @@ export function TripAthletesView() {
                     <Link
                       href={`/accounting/trips/${trip.id}/athletes?id=${id}`}
                       title="Директен линк към картата на състезателя"
-                      className="text-[11px] font-mono text-zinc-400 hover:text-blue-500 dark:text-zinc-500 dark:hover:text-blue-400"
+                      className="text-[11px] font-mono text-muted-foreground hover:text-blue-500 dark:hover:text-blue-400"
                     >
                       #
                     </Link>

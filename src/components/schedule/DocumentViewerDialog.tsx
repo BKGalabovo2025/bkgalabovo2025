@@ -340,7 +340,7 @@ const RtfViewer: React.FC<{
   if (error || !content) {
     return (
       <div className="flex size-full flex-col items-center justify-center p-8 text-center">
-        <div className="mb-4 rounded-2xl bg-white p-4 shadow-sm dark:bg-zinc-800">
+        <div className="mb-4 rounded-2xl bg-card p-4 shadow-sm">
           <FileCode className="size-10 text-blue-500" />
         </div>
         <h3 className="text-base font-semibold text-foreground">
@@ -547,7 +547,7 @@ const DocxViewer: React.FC<{
   if (errorMessage || !blocks) {
     return (
       <div className="flex size-full flex-col items-center justify-center p-8 text-center">
-        <div className="mb-4 rounded-2xl bg-white p-4 shadow-sm dark:bg-zinc-800">
+        <div className="mb-4 rounded-2xl bg-card p-4 shadow-sm">
           <FileCode className="size-10 text-blue-500" />
         </div>
         <h3 className="text-base font-semibold text-foreground">
@@ -730,7 +730,7 @@ const DocumentViewerBody: React.FC<ViewerBodyProps> = ({
     if (isLocalUrl) {
       return (
         <div className="flex size-full flex-col items-center justify-center p-8 text-center bg-muted/50">
-          <div className="mb-4 rounded-2xl bg-white p-4 shadow-sm dark:bg-zinc-800">
+          <div className="mb-4 rounded-2xl bg-card p-4 shadow-sm">
             {getDocumentIcon(documentType, "size-10")}
           </div>
           <h3 className="text-base font-semibold text-foreground">
@@ -812,7 +812,7 @@ const DocumentViewerBody: React.FC<ViewerBodyProps> = ({
 
   return (
     <div className="flex size-full flex-col items-center justify-center p-8 text-center">
-      <div className="mb-4 rounded-2xl bg-white p-4 shadow-sm dark:bg-zinc-800">
+      <div className="mb-4 rounded-2xl bg-card p-4 shadow-sm">
         {getDocumentIcon(documentType, "size-10")}
       </div>
       <h3 className="text-base font-semibold text-foreground">
@@ -1000,7 +1000,7 @@ export const DocumentViewerDialog: React.FC<DocumentViewerDialogProps> = ({
         <div className="flex shrink-0 items-center justify-between border-b border-border/70 bg-muted/40 px-4 py-2.5 sm:px-5 sm:py-3">
           <DialogHeader className="p-0 max-w-[55%] sm:max-w-[70%]">
             <div className="flex items-center gap-2.5 sm:gap-3">
-              <div className="rounded-xl bg-white p-1.5 sm:p-2 shadow-xs dark:bg-zinc-800 shrink-0">
+              <div className="rounded-xl bg-card p-1.5 sm:p-2 shadow-xs shrink-0">
                 {getDocumentIcon(effectiveType, "size-4 sm:size-5")}
               </div>
               <div className="text-left min-w-0">

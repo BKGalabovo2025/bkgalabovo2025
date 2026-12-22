@@ -475,7 +475,7 @@ export function SmartCourtBoardView({
       )}
     >
       {/* Горна лента за треньора (Лаптоп / Екран за залата / Печат / Мостове) */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-2xs lg:flex-row lg:items-center lg:justify-between print:hidden dark:border-zinc-800 dark:bg-zinc-900/70">
+      <div className="flex flex-col gap-3 rounded-2xl border border-border/80 bg-white p-4 shadow-2xs lg:flex-row lg:items-center lg:justify-between print:hidden dark:bg-zinc-900/70">
         <div className="flex items-center gap-3">
           <Button
             asChild
@@ -489,7 +489,7 @@ export function SmartCourtBoardView({
             </Link>
           </Button>
           <div>
-            <h1 className="text-lg font-bold text-zinc-950 dark:text-white">
+            <h1 className="text-lg font-bold text-foreground">
               {session.title}
             </h1>
             <p className="text-xs text-muted-foreground">
@@ -663,7 +663,7 @@ export function SmartCourtBoardView({
                       "rounded-lg px-2 py-0.5 text-[11px] font-semibold cursor-pointer",
                       plan.selectedWarmupVariant === v
                         ? "bg-emerald-600 text-white"
-                        : "bg-white text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300"
+                        : "bg-card text-muted-foreground"
                     )}
                   >
                     {v === "both"
@@ -679,7 +679,7 @@ export function SmartCourtBoardView({
               {plan.warmupCore.map((ex) => (
                 <div
                   key={ex.id}
-                  className="rounded-xl border border-emerald-200/70 bg-white p-2.5 text-xs dark:border-emerald-900/50 dark:bg-zinc-900/80"
+                  className="rounded-xl border border-emerald-200/70 bg-card p-2.5 text-xs dark:border-emerald-900/50"
                 >
                   <p className="font-bold">{ex.name}</p>
                   <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
@@ -754,7 +754,7 @@ export function SmartCourtBoardView({
                       <div
                         key={p.memberId}
                         className={cn(
-                          "inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-bold dark:border-zinc-700 dark:bg-zinc-800",
+                          "inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-muted/50 px-2.5 py-1 font-bold dark:border-zinc-700",
                           gymDisplayMode ? "text-base" : "text-xs"
                         )}
                       >
@@ -777,7 +777,7 @@ export function SmartCourtBoardView({
                               <option
                                 key={t.id}
                                 value={t.id}
-                                className="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
+                                className="bg-card text-foreground"
                               >
                                 → {t.label}
                               </option>
@@ -840,7 +840,7 @@ export function SmartCourtBoardView({
                   <div className="rounded-xl border border-indigo-200/70 bg-indigo-50/30 p-3 dark:border-indigo-900/50 dark:bg-indigo-950/20">
                     <p
                       className={cn(
-                        "font-bold text-zinc-950 dark:text-white",
+                        "font-bold text-foreground",
                         gymDisplayMode ? "text-lg" : "text-sm"
                       )}
                     >
@@ -864,7 +864,7 @@ export function SmartCourtBoardView({
                 </div>
 
                 {!gymDisplayMode && (
-                  <div className="flex items-center justify-between border-t border-zinc-100 pt-2.5 print:hidden dark:border-zinc-800">
+                  <div className="flex items-center justify-between border-t border-border/60 pt-2.5 print:hidden">
                     {latecomerCandidates.length > 0 ? (
                       <select
                         aria-label={`Добави закъснял на ${court.label}`}
@@ -877,17 +877,14 @@ export function SmartCourtBoardView({
                         }}
                         className="max-w-36 rounded-lg border border-zinc-200 bg-transparent px-2 py-1 text-[11px] text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
                       >
-                        <option
-                          value=""
-                          className="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
-                        >
+                        <option value="" className="bg-card text-foreground">
                           + Закъснял...
                         </option>
                         {latecomerCandidates.map((m) => (
                           <option
                             key={m.id}
                             value={m.id}
-                            className="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
+                            className="bg-card text-foreground"
                           >
                             {m.firstName} {m.lastName}
                           </option>
@@ -917,10 +914,10 @@ export function SmartCourtBoardView({
 
       {/* 20-СЕКУНДНО ПРИКЛЮЧВАНЕ НА ТРЕНИРОВКАТА */}
       {!gymDisplayMode && (
-        <Card className="rounded-2xl border-zinc-200/80 bg-white shadow-2xs print:hidden dark:border-zinc-800 dark:bg-zinc-900/70">
+        <Card className="rounded-2xl border-border/80 bg-white shadow-2xs print:hidden dark:bg-zinc-900/70">
           <CardContent className="space-y-4 p-5">
             <div>
-              <h2 className="text-base font-bold text-zinc-950 dark:text-white">
+              <h2 className="text-base font-bold text-foreground">
                 Бързо приключване (20 секунди)
               </h2>
               <p className="text-xs text-muted-foreground">
@@ -936,7 +933,7 @@ export function SmartCourtBoardView({
                   return (
                     <div
                       key={p.memberId}
-                      className="flex items-center justify-between gap-2 rounded-xl border border-zinc-200/80 bg-zinc-50/70 px-3 py-2 text-xs dark:border-zinc-800 dark:bg-zinc-950/50"
+                      className="flex items-center justify-between gap-2 rounded-xl border border-border/80 bg-zinc-50/70 px-3 py-2 text-xs dark:bg-zinc-950/50"
                     >
                       <span className="truncate font-semibold">{p.name}</span>
                       <div className="flex shrink-0 gap-1">
@@ -972,7 +969,7 @@ export function SmartCourtBoardView({
                               "rounded-lg px-1.5 py-0.5 text-xs transition-all cursor-pointer",
                               tag === opt.id
                                 ? "bg-indigo-600 text-white ring-2 ring-indigo-300"
-                                : "bg-white hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700"
+                                : "bg-card hover:bg-zinc-200 dark:hover:bg-zinc-700"
                             )}
                           >
                             {opt.label}
@@ -985,7 +982,7 @@ export function SmartCourtBoardView({
               )}
             </div>
 
-            <div className="flex flex-col gap-3 border-t border-zinc-100 pt-3 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800">
+            <div className="flex flex-col gap-3 border-t border-border/60 pt-3 sm:flex-row sm:items-center sm:justify-between">
               <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-foreground/80">
                 <Checkbox
                   checked={publishParentReport}

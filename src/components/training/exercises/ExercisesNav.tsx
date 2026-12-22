@@ -19,7 +19,7 @@ export function ExercisesNav({ className }: { className?: string }) {
     <nav
       aria-label="Навигация в базата с упражнения"
       className={cn(
-        "no-scrollbar flex w-full items-center gap-1.5 overflow-x-auto rounded-2xl border border-zinc-200/80 bg-zinc-100/90 p-1.5 sm:w-fit dark:border-zinc-800 dark:bg-zinc-900/60",
+        "no-scrollbar flex w-full items-center gap-1.5 overflow-x-auto rounded-2xl border border-border/80 bg-muted/90 p-1.5 sm:w-fit",
         className
       )}
     >
@@ -35,8 +35,8 @@ export function ExercisesNav({ className }: { className?: string }) {
             className={cn(
               "group inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold whitespace-nowrap transition-all duration-200",
               isActive
-                ? "bg-white text-zinc-950 shadow-xs dark:bg-zinc-800 dark:text-white"
-                : "text-zinc-600 hover:bg-white/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/50 dark:hover:text-zinc-200"
+                ? "bg-card text-foreground shadow-xs"
+                : "text-muted-foreground hover:bg-card/60 hover:text-foreground"
             )}
           >
             <Icon

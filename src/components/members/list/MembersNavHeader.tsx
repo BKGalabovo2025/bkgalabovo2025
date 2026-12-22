@@ -222,7 +222,7 @@ export function MembersNavHeader({ counts }: MembersNavHeaderProps) {
                 className={cn(
                   "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold tracking-wider whitespace-nowrap uppercase transition-all duration-200",
                   isActive
-                    ? "bg-white text-foreground shadow-xs dark:bg-zinc-800"
+                    ? "bg-card text-foreground shadow-xs"
                     : "text-muted-foreground hover:bg-zinc-200/60 hover:text-zinc-800 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-200"
                 )}
               >

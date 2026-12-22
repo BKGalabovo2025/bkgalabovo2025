@@ -95,7 +95,7 @@ export function TripOrderView() {
             size="sm"
             disabled={isLocked}
             onClick={() => openDialog("edit")}
-            className="rounded-xl border-zinc-200 text-xs font-semibold dark:border-zinc-800"
+            className="rounded-xl border-border text-xs font-semibold"
             title={
               isLocked
                 ? "Командировката е заключена. Отключете я за корекции."
@@ -111,7 +111,7 @@ export function TripOrderView() {
             size="sm"
             onClick={() => handlePrintOrDownload("preview")}
             disabled={isBusy}
-            className="rounded-xl border-zinc-200 text-xs font-semibold dark:border-zinc-800"
+            className="rounded-xl border-border text-xs font-semibold"
             title="Преглед на заповедта в нов прозорец за печат"
           >
             <Eye className="mr-1.5 size-3.5 text-blue-600 dark:text-blue-400" />
@@ -162,9 +162,9 @@ export function TripOrderView() {
         </div>
       </div>
 
-      <BentoCard className="rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+      <BentoCard className="rounded-2xl border border-border/80 bg-card p-6 shadow-none">
         <div className="mx-auto max-w-2xl space-y-4 text-xs">
-          <div className="border-b border-zinc-100 pb-4 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
+          <div className="border-b border-border/60 pb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
               <span className="font-semibold text-muted-foreground uppercase tracking-wider text-[10px]">
                 Клубен издател:
@@ -242,7 +242,7 @@ export function TripOrderView() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-zinc-100 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
+          <div className="rounded-xl border border-border/60 bg-zinc-50/60 p-4 dark:bg-zinc-900/40">
             <span className="text-muted-foreground">Основание / Събитие:</span>
             <p className="font-semibold text-foreground">{trip.title}</p>
             {trip.orderDownloadedAt && (

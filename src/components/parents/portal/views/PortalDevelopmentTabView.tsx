@@ -39,7 +39,7 @@ export function PortalDevelopmentTabView() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* ── Section 1: Ranking & Sporting Achievements ─────────────────── */}
-      <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
+      <div className="rounded-3xl border border-border/80 bg-card p-4 sm:p-5 shadow-2xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-border/60">
           <div>
             <h3 className="text-sm font-black tracking-wider text-foreground uppercase flex items-center gap-2">
@@ -99,7 +99,7 @@ export function PortalDevelopmentTabView() {
             </div>
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-zinc-200 p-8 text-center text-xs text-zinc-500 dark:border-zinc-800">
+          <div className="rounded-2xl border border-dashed border-border p-8 text-center text-xs text-zinc-500">
             Няма въведени състезателни точки за състезателя в ранглистата.
           </div>
         )}
@@ -107,7 +107,7 @@ export function PortalDevelopmentTabView() {
 
       {/* ── Section 2: Shadow Training & Theoretical Quizzes ─────────────── */}
       {shadowAndQuizzes && (
-        <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
+        <div className="rounded-3xl border border-border/80 bg-card p-4 sm:p-5 shadow-2xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-border/60">
             <div>
               <h3 className="text-sm font-black tracking-wider text-foreground uppercase flex items-center gap-2">
@@ -183,7 +183,7 @@ export function PortalDevelopmentTabView() {
 
               {/* Графика на адаптацията към темпото */}
               {paceHistory.length >= 2 && (
-                <div className="border-t border-zinc-200/80 pt-2.5 dark:border-zinc-800 space-y-1.5">
+                <div className="border-t border-border/80 pt-2.5 space-y-1.5">
                   <div className="flex items-center justify-between text-[11px]">
                     <span className="font-bold text-foreground/80 flex items-center gap-1">
                       <TrendingUp size={12} className="text-emerald-500" />
@@ -254,7 +254,7 @@ export function PortalDevelopmentTabView() {
                         </p>
                       )}
                       {quiz.coachFeedback && (
-                        <p className="mt-1 line-clamp-2 text-[11px] text-zinc-500 italic dark:text-zinc-400">
+                        <p className="mt-1 line-clamp-2 text-[11px] text-muted-foreground italic">
                           „{quiz.coachFeedback}“
                         </p>
                       )}
@@ -316,7 +316,7 @@ export function PortalDevelopmentTabView() {
                 {shadowAndQuizzes.latestBeepTest.score && (
                   <Badge
                     variant="outline"
-                    className="border-indigo-200 bg-white text-[10px] font-bold text-indigo-700 dark:border-indigo-800 dark:bg-zinc-900 dark:text-indigo-300"
+                    className="border-indigo-200 bg-card text-[10px] font-bold text-indigo-700 dark:border-indigo-800 dark:text-indigo-300"
                   >
                     {shadowAndQuizzes.latestBeepTest.score}
                   </Badge>
@@ -338,9 +338,9 @@ export function PortalDevelopmentTabView() {
       {/* ── Section 4: Published Daily Training Reports ─────────────────── */}
       {shadowAndQuizzes?.recentSessionReports &&
         shadowAndQuizzes.recentSessionReports.length > 0 && (
-          <div className="space-y-4 rounded-3xl border border-zinc-200/80 bg-white p-4 shadow-2xs sm:p-5 dark:border-zinc-800 dark:bg-zinc-900">
-            <div className="border-b border-zinc-100 pb-3 dark:border-zinc-800">
-              <h3 className="flex items-center gap-2 text-sm font-black tracking-wider text-zinc-900 uppercase dark:text-white">
+          <div className="space-y-4 rounded-3xl border border-border/80 bg-card p-4 shadow-2xs sm:p-5">
+            <div className="border-b border-border/60 pb-3">
+              <h3 className="flex items-center gap-2 text-sm font-black tracking-wider text-foreground uppercase">
                 <ClipboardCheck size={16} className="text-indigo-500" />
                 <span>Дневни отчети от тренировки</span>
               </h3>
@@ -390,7 +390,7 @@ export function PortalDevelopmentTabView() {
                       {report.rpe !== undefined && (
                         <Badge
                           variant="outline"
-                          className="border-zinc-200 bg-white text-[10px] font-semibold text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                          className="border-zinc-200 bg-card text-[10px] font-semibold text-foreground/80 dark:border-zinc-700"
                         >
                           RPE: {report.rpe}/10
                         </Badge>

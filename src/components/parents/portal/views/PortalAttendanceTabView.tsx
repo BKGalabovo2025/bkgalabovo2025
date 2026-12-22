@@ -63,7 +63,7 @@ export function PortalAttendanceTabView() {
   return (
     <div className="space-y-5 animate-in fade-in duration-300">
       {/* ── Month & Year Picker Bar ──────────────────────────────────────── */}
-      <div className="flex flex-col gap-3 rounded-3xl border border-zinc-200/80 bg-white p-4 sm:flex-row sm:items-center sm:justify-between shadow-2xs dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="flex flex-col gap-3 rounded-3xl border border-border/80 bg-card p-4 sm:flex-row sm:items-center sm:justify-between shadow-2xs">
         <div className="flex items-center gap-2">
           <Button
             type="button"
@@ -109,7 +109,7 @@ export function PortalAttendanceTabView() {
               type="button"
               variant="outline"
               size="sm"
-              className="h-9 gap-1.5 rounded-xl border-zinc-200 text-xs font-semibold dark:border-zinc-800"
+              className="h-9 gap-1.5 rounded-xl border-border text-xs font-semibold"
             >
               <CalendarDays size={13} />
               <span>Клубен график</span>
@@ -120,7 +120,7 @@ export function PortalAttendanceTabView() {
 
       {/* ── Monthly Summary Stats Cards ──────────────────────────────────── */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-2xl border border-zinc-200/80 bg-white p-3.5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 text-center">
+        <div className="rounded-2xl border border-border/80 bg-card p-3.5 shadow-2xs text-center">
           <p className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
             Общо за месеца
           </p>
@@ -170,7 +170,7 @@ export function PortalAttendanceTabView() {
       </div>
 
       {/* ── Attendance List for Selected Month ───────────────────────────── */}
-      <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-3">
+      <div className="rounded-3xl border border-border/80 bg-card p-4 sm:p-5 shadow-2xs space-y-3">
         <div className="flex items-center justify-between pb-2 border-b border-border/60">
           <h3 className="text-xs font-black tracking-wider text-foreground uppercase flex items-center gap-1.5">
             <CalendarDays size={14} className="text-blue-600" />
@@ -182,7 +182,7 @@ export function PortalAttendanceTabView() {
         </div>
 
         {monthlyAttendances.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-zinc-200 p-8 text-center text-xs text-zinc-500 dark:border-zinc-800">
+          <div className="rounded-2xl border border-dashed border-border p-8 text-center text-xs text-zinc-500">
             Няма намерени тренировъчни събития за избрания месец.
           </div>
         ) : (
@@ -202,7 +202,7 @@ export function PortalAttendanceTabView() {
                   className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-2xl border border-zinc-100 bg-zinc-50/60 p-3 transition-colors hover:bg-white hover:border-border/80 dark:bg-zinc-950/40 dark:hover:bg-zinc-900 shadow-2xs"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-white border border-zinc-200 text-zinc-700 font-mono text-xs font-bold shadow-2xs dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300">
+                    <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-card border border-border text-foreground/80 font-mono text-xs font-bold shadow-2xs">
                       {d.getDate()}
                     </div>
                     <div>
@@ -257,7 +257,7 @@ export function PortalAttendanceTabView() {
 
       {/* ── Upcoming Competitions, Camps & Events ───────────────────── */}
       {announcements.length > 0 && (
-        <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-3">
+        <div className="rounded-3xl border border-border/80 bg-card p-4 sm:p-5 shadow-2xs space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-border/60">
             <h3 className="text-xs font-black tracking-wider text-foreground uppercase flex items-center gap-1.5">
               <Trophy size={14} className="text-amber-500" />
@@ -412,7 +412,7 @@ export function PortalAttendanceTabView() {
                     </div>
 
                     {isExpanded && a.description && (
-                      <div className="rounded-xl border border-blue-100 bg-blue-50/40 p-3 text-xs leading-relaxed text-zinc-700 whitespace-pre-wrap dark:border-blue-900/30 dark:bg-blue-950/20 dark:text-zinc-300">
+                      <div className="rounded-xl border border-blue-100 bg-blue-50/40 p-3 text-xs leading-relaxed text-foreground/80 whitespace-pre-wrap dark:border-blue-900/30 dark:bg-blue-950/20">
                         {a.description}
                       </div>
                     )}

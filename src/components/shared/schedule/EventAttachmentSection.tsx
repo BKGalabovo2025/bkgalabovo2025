@@ -83,9 +83,9 @@ export const EventAttachmentSection: React.FC<EventAttachmentSectionProps> = ({
       />
 
       {attachmentUrl ? (
-        <div className="flex items-center justify-between rounded-2xl border border-zinc-200 bg-zinc-50/80 p-3.5 transition-all dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="flex items-center justify-between rounded-2xl border border-border bg-zinc-50/80 p-3.5 transition-all dark:bg-zinc-900/60">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white shadow-xs dark:bg-zinc-800">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-card shadow-xs">
               {getDocumentIcon(attachmentType, "size-5")}
             </div>
             <div className="min-w-0 flex-1">
@@ -104,7 +104,7 @@ export const EventAttachmentSection: React.FC<EventAttachmentSectionProps> = ({
               variant="ghost"
               size="sm"
               onClick={onOpenPreview}
-              className="h-8 gap-1 rounded-xl px-2.5 text-xs text-zinc-700 hover:bg-white hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+              className="h-8 gap-1 rounded-xl px-2.5 text-xs text-foreground/80 hover:bg-white hover:text-foreground dark:hover:bg-zinc-800"
             >
               <Eye className="size-3.5" />
               <span>Преглед</span>
@@ -124,14 +124,14 @@ export const EventAttachmentSection: React.FC<EventAttachmentSectionProps> = ({
         </div>
       ) : (
         <div className="space-y-3">
-          <div className="flex items-center gap-1 rounded-xl bg-zinc-100 p-1 dark:bg-zinc-900">
+          <div className="flex items-center gap-1 rounded-xl bg-muted p-1">
             <button
               type="button"
               onClick={() => setAttachmentMode("upload")}
               className={cn(
                 "flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-all",
                 attachmentMode === "upload"
-                  ? "bg-white text-zinc-950 shadow-xs dark:bg-zinc-800 dark:text-white"
+                  ? "bg-card text-foreground shadow-xs"
                   : "text-zinc-500 hover:text-foreground"
               )}
             >
@@ -143,7 +143,7 @@ export const EventAttachmentSection: React.FC<EventAttachmentSectionProps> = ({
               className={cn(
                 "flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-all",
                 attachmentMode === "link"
-                  ? "bg-white text-zinc-950 shadow-xs dark:bg-zinc-800 dark:text-white"
+                  ? "bg-card text-foreground shadow-xs"
                   : "text-zinc-500 hover:text-foreground"
               )}
             >
@@ -157,7 +157,7 @@ export const EventAttachmentSection: React.FC<EventAttachmentSectionProps> = ({
               disabled={isUploadingAttachment}
               onClick={() => fileInputRef.current?.click()}
               className={cn(
-                "flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-zinc-200 bg-zinc-50/40 p-5 text-center transition-all hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/30 dark:hover:border-zinc-700 dark:hover:bg-zinc-900/60",
+                "flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-border bg-zinc-50/40 p-5 text-center transition-all hover:border-zinc-400 hover:bg-zinc-50 dark:bg-zinc-900/30 dark:hover:border-zinc-700 dark:hover:bg-zinc-900/60",
                 isUploadingAttachment && "pointer-events-none opacity-60"
               )}
             >
@@ -185,7 +185,7 @@ export const EventAttachmentSection: React.FC<EventAttachmentSectionProps> = ({
               )}
             </button>
           ) : (
-            <div className="space-y-3 rounded-2xl border border-zinc-200 bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
+            <div className="space-y-3 rounded-2xl border border-border bg-zinc-50/50 p-4 dark:bg-zinc-900/40">
               <div className="space-y-1">
                 <label
                   htmlFor={`${idPrefix}-manual-link-url`}
@@ -199,7 +199,7 @@ export const EventAttachmentSection: React.FC<EventAttachmentSectionProps> = ({
                   placeholder="https://... (Google Drive, Dropbox, URL към PDF/Word)"
                   value={manualLinkUrl}
                   onChange={(e) => setManualLinkUrl(e.target.value)}
-                  className="h-10 rounded-xl bg-white text-xs dark:bg-zinc-800"
+                  className="h-10 rounded-xl bg-card text-xs"
                 />
               </div>
               <div className="flex items-end gap-2">
@@ -216,7 +216,7 @@ export const EventAttachmentSection: React.FC<EventAttachmentSectionProps> = ({
                     placeholder="Име на файла (напр. Наредба_Държавно_2026.pdf)"
                     value={manualLinkName}
                     onChange={(e) => setManualLinkName(e.target.value)}
-                    className="h-10 flex-1 rounded-xl bg-white text-xs dark:bg-zinc-800"
+                    className="h-10 flex-1 rounded-xl bg-card text-xs"
                   />
                 </div>
                 <Button

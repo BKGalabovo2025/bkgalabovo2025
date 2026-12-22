@@ -26,10 +26,10 @@ export function ParentPortalHeader() {
   return (
     <div className="space-y-4">
       {/* ── Top Bento Header Bar ─────────────────────────────────────────── */}
-      <header className="rounded-3xl border border-zinc-200/80 bg-white/95 p-4 sm:p-5 shadow-xs backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/90 transition-all">
+      <header className="rounded-3xl border border-border/80 bg-white/95 p-4 sm:p-5 shadow-xs backdrop-blur-md dark:bg-zinc-900/90 transition-all">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="relative size-12 shrink-0 overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xs dark:border-zinc-800 dark:bg-zinc-950">
+            <div className="relative size-12 shrink-0 overflow-hidden rounded-2xl border border-border bg-card shadow-2xs">
               <Image
                 src="/icons/logo-128.webp"
                 alt="Бадминтон Клуб Гълъбово"
@@ -66,7 +66,7 @@ export function ParentPortalHeader() {
                 "h-9 gap-1.5 rounded-xl border-border text-xs font-semibold shadow-2xs transition-all",
                 copiedLink
                   ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:border-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-300"
-                  : "bg-white text-zinc-700 hover:bg-muted/50 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                  : "bg-white text-foreground/80 hover:bg-muted/50 dark:hover:bg-zinc-800"
               )}
               title="Копирай директен линк към профила на детето и текущия таб"
             >
@@ -128,7 +128,7 @@ export function ParentPortalHeader() {
                       "flex items-center gap-2.5 rounded-2xl border px-3.5 py-2 text-left transition-all cursor-pointer",
                       isSelected
                         ? "border-blue-600 bg-blue-50/80 text-blue-950 shadow-xs ring-2 ring-blue-500/30 dark:border-blue-500 dark:bg-blue-950/50 dark:text-blue-100"
-                        : "border-zinc-200/80 bg-zinc-50/70 text-zinc-600 hover:bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950/50 dark:text-zinc-400 dark:hover:bg-zinc-900"
+                        : "border-border/80 bg-zinc-50/70 text-muted-foreground hover:bg-white hover:border-zinc-300 dark:bg-zinc-950/50 dark:hover:bg-zinc-900"
                     )}
                   >
                     <Avatar className="size-7 rounded-xl border border-white dark:border-zinc-800">

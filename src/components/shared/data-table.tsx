@@ -87,7 +87,7 @@ export function DataTable<TData, TValue>({
                 .getColumn(filterColumnId)
                 ?.setFilterValue(event.target.value)
             }
-            className="h-12 rounded-2xl border-zinc-100 bg-zinc-50 pl-11 shadow-sm transition-all focus:bg-white focus:ring-1 focus:ring-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:bg-zinc-950 dark:focus:ring-zinc-700"
+            className="h-12 rounded-2xl border-border/60 bg-muted/50 pl-11 shadow-sm transition-all focus:bg-white focus:ring-1 focus:ring-zinc-200 dark:text-zinc-100 dark:focus:bg-zinc-950 dark:focus:ring-zinc-700"
           />
         </div>
       </div>
@@ -99,7 +99,7 @@ export function DataTable<TData, TValue>({
         )}
       >
         <Table>
-          <TableHeader className="border-b border-zinc-100 bg-zinc-50/50 dark:border-zinc-800 dark:bg-zinc-900/50">
+          <TableHeader className="border-b border-border/60 bg-zinc-50/50 dark:bg-zinc-900/50">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow
                 key={headerGroup.id}
@@ -109,7 +109,7 @@ export function DataTable<TData, TValue>({
                   return (
                     <TableHead
                       key={header.id}
-                      className="h-14 px-6 text-[11px] font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
+                      className="h-14 px-6 text-[11px] font-medium tracking-wider text-muted-foreground uppercase"
                     >
                       {header.isPlaceholder
                         ? null
@@ -167,7 +167,7 @@ export function DataTable<TData, TValue>({
                   className="h-64 text-center"
                 >
                   <div className="flex flex-col items-center justify-center gap-2">
-                    <div className="mb-2 flex size-12 items-center justify-center rounded-2xl border border-zinc-100 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900">
+                    <div className="mb-2 flex size-12 items-center justify-center rounded-2xl border border-border/60 bg-muted/50">
                       <Search className="size-5 text-zinc-300 dark:text-zinc-600" />
                     </div>
                     <p className="text-sm font-medium text-foreground">
@@ -201,7 +201,7 @@ export function DataTable<TData, TValue>({
               ))
           ) : (
             <div className="flex flex-col items-center justify-center gap-2 px-4 py-12 text-center">
-              <div className="mb-2 flex size-12 items-center justify-center rounded-2xl border border-zinc-100 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900">
+              <div className="mb-2 flex size-12 items-center justify-center rounded-2xl border border-border/60 bg-muted/50">
                 <Search className="size-5 text-zinc-300 dark:text-zinc-600" />
               </div>
               <p className="text-sm font-medium text-foreground">
@@ -226,7 +226,7 @@ export function DataTable<TData, TValue>({
             size="sm"
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
-            className="size-10 rounded-xl border-zinc-100 p-0 text-zinc-500 transition-all hover:bg-zinc-50 hover:text-zinc-900 disabled:opacity-30 dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+            className="size-10 rounded-xl border-border/60 p-0 text-muted-foreground transition-all hover:bg-muted/50 hover:text-foreground disabled:opacity-30"
           >
             <ChevronLeft className="size-4" />
           </Button>
@@ -235,7 +235,7 @@ export function DataTable<TData, TValue>({
             size="sm"
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
-            className="size-10 rounded-xl border-zinc-100 p-0 text-zinc-500 transition-all hover:bg-zinc-50 hover:text-zinc-900 disabled:opacity-30 dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+            className="size-10 rounded-xl border-border/60 p-0 text-muted-foreground transition-all hover:bg-muted/50 hover:text-foreground disabled:opacity-30"
           >
             <ChevronRight className="size-4" />
           </Button>

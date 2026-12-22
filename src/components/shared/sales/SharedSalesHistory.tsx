@@ -78,17 +78,14 @@ export function SharedSalesHistory({
     return (
       <div className="space-y-4 p-8">
         {[1, 2, 3, 4, 5].map((i) => (
-          <div
-            key={i}
-            className="h-16 animate-pulse rounded-xl bg-zinc-100 dark:bg-zinc-900"
-          />
+          <div key={i} className="h-16 animate-pulse rounded-xl bg-muted" />
         ))}
       </div>
     );
   }
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-100 bg-white shadow-none dark:border-zinc-900 dark:bg-zinc-950">
+    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-100 bg-card shadow-none dark:border-zinc-900">
       <div className="border-b border-zinc-100 p-6 md:p-8 dark:border-zinc-900">
         <h2 className="flex items-center gap-2 text-xl font-light text-foreground">
           {icon}
@@ -102,7 +99,7 @@ export function SharedSalesHistory({
         {sales.length > 0 ? (
           <Table>
             <TableHeader className="sticky top-0 bg-zinc-50/50 backdrop-blur-sm dark:bg-zinc-900/50">
-              <TableRow className="border-b border-zinc-100 hover:bg-transparent dark:border-zinc-800">
+              <TableRow className="border-b border-border/60 hover:bg-transparent">
                 <TableHead className="py-5 text-[10px] font-semibold tracking-widest text-zinc-400 uppercase">
                   Дата
                 </TableHead>
@@ -365,7 +362,7 @@ export function SharedSalesHistory({
                 <span className="text-sm text-muted-foreground">--</span>
               )}
             </div>
-            <div className="mt-2 flex items-center justify-between border-t border-zinc-100 pt-3 dark:border-zinc-800">
+            <div className="mt-2 flex items-center justify-between border-t border-border/60 pt-3">
               <Badge
                 className={`rounded border px-2 py-0.5 text-[9px] font-bold tracking-widest uppercase shadow-none ${
                   sale.isPaid

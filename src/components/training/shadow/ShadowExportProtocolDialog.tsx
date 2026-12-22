@@ -66,11 +66,11 @@ export function ShadowExportProtocolDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto border-zinc-200 bg-white p-4 sm:p-6 dark:border-zinc-800 dark:bg-zinc-950">
-        <DialogHeader className="border-b border-zinc-200 pb-3 dark:border-zinc-800">
+      <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto border-border bg-card p-4 sm:p-6">
+        <DialogHeader className="border-b border-border pb-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <DialogTitle className="flex items-center gap-2 text-base font-black tracking-tight text-zinc-900 sm:text-lg dark:text-white">
+              <DialogTitle className="flex items-center gap-2 text-base font-black tracking-tight text-foreground sm:text-lg">
                 <FileText className="size-5 text-blue-600 dark:text-blue-400" />
                 Официален Клубен Протокол за Печат &amp; PDF
               </DialogTitle>
@@ -86,7 +86,7 @@ export function ShadowExportProtocolDialog({
                 variant="outline"
                 size="sm"
                 onClick={handlePrint}
-                className="h-8.5 rounded-xl border-zinc-300 text-xs font-bold dark:border-zinc-700"
+                className="h-8.5 rounded-xl border-border text-xs font-bold"
               >
                 <Printer className="mr-1.5 size-3.5" />
                 Принтирай
@@ -110,7 +110,7 @@ export function ShadowExportProtocolDialog({
         </DialogHeader>
 
         {/* Scrollable Printable Document Container */}
-        <div className="my-2 flex justify-center overflow-x-auto rounded-xl bg-zinc-100 p-3 dark:bg-zinc-900">
+        <div className="my-2 flex justify-center overflow-x-auto rounded-xl bg-muted p-3">
           <ShadowOfficialProtocol
             ref={protocolRef}
             {...protocolProps}

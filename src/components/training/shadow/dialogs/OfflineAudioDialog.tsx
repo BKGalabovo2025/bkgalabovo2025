@@ -33,7 +33,7 @@ export function OfflineAudioDialog({
 }: OfflineAudioDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md border-zinc-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950">
+      <DialogContent className="max-w-md border-border bg-card p-6 shadow-2xl">
         <DialogHeader>
           <div className="flex items-center gap-2.5">
             <span className="flex size-9 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/20 text-emerald-600 dark:text-emerald-400">
@@ -52,7 +52,7 @@ export function OfflineAudioDialog({
         </DialogHeader>
 
         <div className="space-y-3 pt-2 text-xs">
-          <div className="flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+          <div className="flex items-center justify-between rounded-xl border border-border bg-zinc-50 p-3 dark:bg-zinc-900/60">
             <span className="font-semibold text-foreground/80">
               Интернет връзка в залата:
             </span>
@@ -75,7 +75,7 @@ export function OfflineAudioDialog({
             </span>
           </div>
 
-          <div className="flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+          <div className="flex items-center justify-between rounded-xl border border-border bg-zinc-50 p-3 dark:bg-zinc-900/60">
             <span className="font-semibold text-foreground/80">
               Кеширани MP3 команди:
             </span>
@@ -122,7 +122,7 @@ export function OfflineAudioDialog({
             variant="outline"
             size="sm"
             onClick={() => onOpenChange(false)}
-            className="h-9 rounded-xl border-zinc-200 text-xs font-bold dark:border-zinc-800"
+            className="h-9 rounded-xl border-border text-xs font-bold"
           >
             Затвори
           </Button>

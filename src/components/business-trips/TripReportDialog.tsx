@@ -455,15 +455,15 @@ export function TripReportDialog({
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-2xl lg:max-w-3xl flex-col gap-0 overflow-hidden rounded-2xl sm:rounded-3xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5 sm:[&>button:last-child]:top-4 sm:[&>button:last-child]:right-4">
+        <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-2xl lg:max-w-3xl flex-col gap-0 overflow-hidden rounded-2xl sm:rounded-3xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5 sm:[&>button:last-child]:top-4 sm:[&>button:last-child]:right-4">
           {/* Fixed Sticky Header */}
-          <div className="shrink-0 flex items-center justify-between border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+          <div className="shrink-0 flex items-center justify-between border-b border-border/60 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:bg-zinc-900/40">
             <div className="flex items-center gap-3 pr-8">
               <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-400">
                 <FileText className="size-4" />
               </div>
               <div className="min-w-0">
-                <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
+                <DialogTitle className="truncate text-base font-bold text-foreground sm:text-lg">
                   Доклад за извършената работа (съгласно НКС)
                 </DialogTitle>
                 <DialogDescription className="truncate text-xs text-muted-foreground">
@@ -500,7 +500,7 @@ export function TripReportDialog({
 
             {/* Секция за качване и преглед на класирането, когато чекбоксът е активен */}
             {attachMatchProtocols && (
-              <div className="space-y-2.5 rounded-lg border border-indigo-200/80 bg-white p-3.5 shadow-xs dark:border-indigo-900/50 dark:bg-zinc-900">
+              <div className="space-y-2.5 rounded-lg border border-indigo-200/80 bg-card p-3.5 shadow-xs dark:border-indigo-900/50">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <h4 className="text-xs font-semibold text-foreground">
@@ -579,7 +579,7 @@ export function TripReportDialog({
 
                 {/* Списък с качени протоколи */}
                 {protocols.length > 0 ? (
-                  <div className="divide-y divide-zinc-100 rounded-md border border-zinc-200/70 bg-zinc-50/50 dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-950/40">
+                  <div className="divide-y divide-border/60 rounded-md border border-zinc-200/70 bg-zinc-50/50 dark:border-zinc-800 dark:bg-zinc-950/40">
                     {protocols.map((p) => {
                       const isPdf =
                         p.url.toLowerCase().includes(".pdf") ||
@@ -668,7 +668,7 @@ export function TripReportDialog({
                     })}
                   </div>
                 ) : (
-                  <div className="rounded-md border border-dashed border-zinc-200 py-3 text-center text-xs text-zinc-400 dark:border-zinc-800">
+                  <div className="rounded-md border border-dashed border-border py-3 text-center text-xs text-zinc-400">
                     Няма качени протоколи. Натиснете „Качи протокол“, за да
                     прикачите PDF, снимка или Excel от турнира.
                   </div>
@@ -676,7 +676,7 @@ export function TripReportDialog({
 
                 {/* Панел за сверка на участниците от протокола */}
                 {verificationReport && (
-                  <div className="mt-2 space-y-2 rounded-lg border border-zinc-200 bg-zinc-50/70 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-900/50">
+                  <div className="mt-2 space-y-2 rounded-lg border border-border bg-zinc-50/70 p-3 text-xs dark:bg-zinc-900/50">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-semibold text-foreground">
                         Сверка на участниците от протоколите (
@@ -880,11 +880,11 @@ export function TripReportDialog({
           </div>
 
           {/* Fixed Sticky Footer */}
-          <div className="shrink-0 flex items-center justify-end gap-2 border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+          <div className="shrink-0 flex items-center justify-end gap-2 border-t border-border/60 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:bg-zinc-900/60">
             <Button
               type="button"
               variant="ghost"
-              className="h-9 rounded-xl px-4 text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+              className="h-9 rounded-xl px-4 text-xs font-bold text-muted-foreground hover:text-foreground"
               onClick={() => onOpenChange(false)}
               disabled={isSaving}
             >

@@ -160,7 +160,7 @@ export function TripReportView() {
             size="sm"
             disabled={isLocked}
             onClick={() => openDialog("report")}
-            className="rounded-xl border-zinc-200 text-xs font-semibold dark:border-zinc-800"
+            className="rounded-xl border-border text-xs font-semibold"
             title={
               isLocked
                 ? "Командировката е заключена. Отключете я за корекции."
@@ -176,7 +176,7 @@ export function TripReportView() {
             size="sm"
             onClick={() => handlePrintOrDownload("preview")}
             disabled={isBusy}
-            className="rounded-xl border-zinc-200 text-xs font-semibold dark:border-zinc-800"
+            className="rounded-xl border-border text-xs font-semibold"
             title="Преглед в нов прозорец за печат"
           >
             <Eye className="mr-1.5 size-3.5 text-blue-600 dark:text-blue-400" />
@@ -274,13 +274,13 @@ export function TripReportView() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <BentoCard className="space-y-4 rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="space-y-4 rounded-2xl border border-border/80 bg-card p-5 shadow-none">
           <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
             Финансово обобщение
           </h3>
 
           <div className="space-y-2 text-xs">
-            <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
+            <div className="flex justify-between border-b border-border/60 py-1.5">
               <span className="text-muted-foreground">
                 Общо разходи за командировката:
               </span>
@@ -296,7 +296,7 @@ export function TripReportView() {
               </span>
             </div>
             {summary.calcPerDiemEUR > 0 && (
-              <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
+              <div className="flex justify-between border-b border-border/60 py-1.5">
                 <span className="text-muted-foreground">
                   В т.ч. ведомост дневни пари:
                 </span>
@@ -307,7 +307,7 @@ export function TripReportView() {
               </div>
             )}
             {!summary.hasFuelReceipts && summary.effectiveFuelEUR > 0 && (
-              <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
+              <div className="flex justify-between border-b border-border/60 py-1.5">
                 <span className="text-muted-foreground">
                   В т.ч. гориво по норма:
                 </span>
@@ -318,7 +318,7 @@ export function TripReportView() {
               </div>
             )}
             {summary.invoicedPlusFuelEUR > 0 && (
-              <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
+              <div className="flex justify-between border-b border-border/60 py-1.5">
                 <span className="text-muted-foreground">
                   В т.ч. фактурирани разходи (+ гориво):
                 </span>
@@ -328,7 +328,7 @@ export function TripReportView() {
                 </span>
               </div>
             )}
-            <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
+            <div className="flex justify-between border-b border-border/60 py-1.5">
               <span className="text-muted-foreground">Брой фактури:</span>
               <span className="font-medium text-foreground">
                 <Link
@@ -340,7 +340,7 @@ export function TripReportView() {
                 </Link>
               </span>
             </div>
-            <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
+            <div className="flex justify-between border-b border-border/60 py-1.5">
               <span className="text-muted-foreground">Статус на отчитане:</span>
               <span
                 className={`font-semibold ${
@@ -357,26 +357,26 @@ export function TripReportView() {
           </div>
         </BentoCard>
 
-        <BentoCard className="space-y-4 rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="space-y-4 rounded-2xl border border-border/80 bg-card p-5 shadow-none">
           <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
             Параметри на пътуването
           </h3>
 
           <div className="space-y-2 text-xs">
-            <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
+            <div className="flex justify-between border-b border-border/60 py-1.5">
               <span className="text-muted-foreground">Място:</span>
               <span className="font-semibold text-foreground">
                 {trip.destination}
               </span>
             </div>
-            <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
+            <div className="flex justify-between border-b border-border/60 py-1.5">
               <span className="text-muted-foreground">Период:</span>
               <span className="text-foreground/80">
                 {formatDateShort(trip.startDate)} –{" "}
                 {formatDateShort(trip.endDate)}
               </span>
             </div>
-            <div className="flex justify-between border-b border-zinc-100 py-1.5 dark:border-zinc-800">
+            <div className="flex justify-between border-b border-border/60 py-1.5">
               <span className="text-muted-foreground">Участници:</span>
               <span className="text-foreground/80">
                 <Link

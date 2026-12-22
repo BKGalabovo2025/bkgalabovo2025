@@ -85,7 +85,7 @@ export function PortalProfileTabView() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* ── Main Profile Summary Card ────────────────────────────────────── */}
-      <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
+      <div className="rounded-3xl border border-border/80 bg-card p-4 sm:p-5 shadow-2xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border/60">
           <div>
             <h3 className="text-sm font-black tracking-wider text-foreground uppercase flex items-center gap-2">
@@ -144,7 +144,7 @@ export function PortalProfileTabView() {
             return (
               <div
                 key={field.key}
-                className="flex items-start justify-between gap-3 rounded-2xl border border-zinc-200/80 bg-zinc-50/60 p-3.5 transition-colors hover:bg-white dark:border-zinc-800 dark:bg-zinc-950/40 dark:hover:bg-zinc-900 shadow-2xs"
+                className="flex items-start justify-between gap-3 rounded-2xl border border-border/80 bg-zinc-50/60 p-3.5 transition-colors hover:bg-white dark:bg-zinc-950/40 dark:hover:bg-zinc-900 shadow-2xs"
               >
                 <div className="space-y-1 min-w-0 flex-1">
                   <div className="flex items-center gap-1.5 text-zinc-400">
@@ -192,7 +192,7 @@ export function PortalProfileTabView() {
           })}
         </div>
 
-        <div className="rounded-2xl border border-blue-100 bg-blue-50/40 p-3.5 text-xs text-zinc-600 dark:border-blue-900/40 dark:bg-blue-950/20 dark:text-zinc-400 flex items-start gap-2.5">
+        <div className="rounded-2xl border border-blue-100 bg-blue-50/40 p-3.5 text-xs text-muted-foreground dark:border-blue-900/40 dark:bg-blue-950/20 flex items-start gap-2.5">
           <Info size={15} className="text-blue-600 shrink-0 mt-0.5" />
           <p className="leading-relaxed">
             Всички подадени корекции се изпращат директно до администратора на

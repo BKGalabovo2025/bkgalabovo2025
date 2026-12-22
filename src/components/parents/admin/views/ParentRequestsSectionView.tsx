@@ -152,7 +152,7 @@ export function ParentRequestsSectionView() {
                   "rounded-xl px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer",
                   filterBy === pill.id
                     ? "bg-amber-600 text-white shadow-xs"
-                    : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
+                    : "bg-muted text-muted-foreground hover:bg-zinc-200 dark:hover:bg-zinc-700"
                 )}
               >
                 {pill.label}
@@ -167,7 +167,7 @@ export function ParentRequestsSectionView() {
               setSortBy(e.target.value as RequestSort);
               setVisibleCount(ITEMS_PER_PAGE);
             }}
-            className="h-8 rounded-xl border border-zinc-200 bg-white px-2.5 text-xs font-semibold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+            className="h-8 rounded-xl border border-border bg-card px-2.5 text-xs font-semibold text-foreground/80"
           >
             <option
               value="newest"
@@ -197,7 +197,7 @@ export function ParentRequestsSectionView() {
       </div>
 
       {filteredRequests.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-zinc-300 p-8 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+        <div className="rounded-2xl border border-dashed border-zinc-300 p-8 text-center text-xs text-muted-foreground dark:border-zinc-800">
           Няма открити заявки за избраните критерии.
         </div>
       ) : (
@@ -219,7 +219,7 @@ export function ParentRequestsSectionView() {
                 <div
                   key={req.id}
                   id={`request-${req.id}`}
-                  className="flex flex-col justify-between rounded-2xl border border-amber-500/30 bg-white p-5 shadow-sm transition-all hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900/80"
+                  className="flex flex-col justify-between rounded-2xl border border-amber-500/30 bg-card p-5 shadow-sm transition-all hover:shadow-md dark:border-zinc-800"
                 >
                   <div>
                     {/* Top badges */}
@@ -250,7 +250,7 @@ export function ParentRequestsSectionView() {
                           size="icon"
                           onClick={() => handleCopyLink(req.id)}
                           title="Копирай директен линк към тази заявка"
-                          className="size-7 rounded-lg text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
+                          className="size-7 rounded-lg text-muted-foreground hover:text-zinc-700 dark:hover:text-zinc-200"
                         >
                           {copiedId === req.id ? (
                             <Check
@@ -298,7 +298,7 @@ export function ParentRequestsSectionView() {
                     </div>
 
                     {/* Child info requested */}
-                    <div className="mt-4 rounded-xl border border-zinc-200 bg-zinc-50/80 p-3 dark:border-zinc-800 dark:bg-zinc-950/60">
+                    <div className="mt-4 rounded-xl border border-border bg-zinc-50/80 p-3 dark:bg-zinc-950/60">
                       <div className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
                         Заявено дете:
                       </div>
@@ -373,7 +373,7 @@ export function ParentRequestsSectionView() {
                           "Няма открито дете с посочените данни."
                         );
                       }}
-                      className="rounded-xl border-zinc-200 text-red-600 hover:bg-red-50 hover:text-red-700 dark:border-zinc-800 dark:text-red-400 dark:hover:bg-red-950/20"
+                      className="rounded-xl border-border text-red-600 hover:bg-red-50 hover:text-red-700 dark:text-red-400 dark:hover:bg-red-950/20"
                     >
                       <X size={15} className="mr-1.5" />
                       <span>Откажи</span>

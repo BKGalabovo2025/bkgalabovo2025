@@ -29,7 +29,7 @@ export function PortalFinancesTabView() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* ── Section 1: Monthly Status & 6-month Breakdown ─────────────── */}
-      <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
+      <div className="rounded-3xl border border-border/80 bg-card p-4 sm:p-5 shadow-2xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-border/60">
           <div className="flex items-start gap-3 min-w-0">
             <div
@@ -98,7 +98,7 @@ export function PortalFinancesTabView() {
                 {feeStatus.monthlyBreakdown.map((m) => (
                   <div
                     key={m.monthKey}
-                    className="rounded-2xl border border-zinc-200/80 bg-zinc-50/60 p-3 text-center dark:border-zinc-800 dark:bg-zinc-950/50 shadow-2xs"
+                    className="rounded-2xl border border-border/80 bg-zinc-50/60 p-3 text-center dark:bg-zinc-950/50 shadow-2xs"
                   >
                     <p className="text-xs font-bold text-foreground">
                       {m.monthLabel}
@@ -133,7 +133,7 @@ export function PortalFinancesTabView() {
       </div>
 
       {/* ── Section 2: Complete Financial Dossier & Receipts ──────────── */}
-      <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
+      <div className="rounded-3xl border border-border/80 bg-card p-4 sm:p-5 shadow-2xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-border/60">
           <div>
             <h3 className="text-sm font-black tracking-wider text-foreground uppercase flex items-center gap-2">
@@ -198,7 +198,7 @@ export function PortalFinancesTabView() {
 
         {/* Transaction cards */}
         {filteredTransactions.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-zinc-200 p-8 text-center text-xs text-zinc-500 dark:border-zinc-800">
+          <div className="rounded-2xl border border-dashed border-border p-8 text-center text-xs text-zinc-500">
             Няма регистрирани финансови операции в избраната категория.
           </div>
         ) : (
@@ -206,7 +206,7 @@ export function PortalFinancesTabView() {
             {filteredTransactions.map((tx) => (
               <div
                 key={tx.id}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 rounded-2xl border border-zinc-200/80 bg-zinc-50/60 p-4 transition-colors hover:bg-white dark:border-zinc-800 dark:bg-zinc-950/40 dark:hover:bg-zinc-900 shadow-2xs"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 rounded-2xl border border-border/80 bg-zinc-50/60 p-4 transition-colors hover:bg-white dark:bg-zinc-950/40 dark:hover:bg-zinc-900 shadow-2xs"
               >
                 <div className="space-y-1.5 flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
@@ -247,7 +247,7 @@ export function PortalFinancesTabView() {
                       {tx.items.map((it, idx) => (
                         <span
                           key={idx}
-                          className="inline-flex items-center rounded-md bg-white px-2 py-0.5 text-[10px] font-semibold text-zinc-700 border border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300"
+                          className="inline-flex items-center rounded-md bg-card px-2 py-0.5 text-[10px] font-semibold text-foreground/80 border border-border"
                         >
                           {it.name}
                           {it.quantity > 1 ? ` (x${it.quantity})` : ""} •{" "}

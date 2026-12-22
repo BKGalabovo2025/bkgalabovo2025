@@ -207,7 +207,7 @@ export function IndividualParentEmailDialog({
           onSubmit={handleSubmit}
           className="flex flex-col flex-1 min-h-0 overflow-hidden"
         >
-          <DialogHeader className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 p-4 sm:p-5 pr-10 sm:pr-12 text-left dark:border-zinc-800 dark:bg-zinc-900/40">
+          <DialogHeader className="shrink-0 border-b border-border/60 bg-zinc-50/50 p-4 sm:p-5 pr-10 sm:pr-12 text-left dark:bg-zinc-900/40">
             <div className="flex flex-wrap items-center gap-2">
               <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
                 <Mail className="size-5 shrink-0" />
@@ -327,7 +327,7 @@ export function IndividualParentEmailDialog({
             </div>
           </div>
 
-          <DialogFooter className="shrink-0 border-t border-zinc-100 bg-zinc-50/50 p-3 sm:p-4 sm:px-5 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 dark:border-zinc-800 dark:bg-zinc-900/40">
+          <DialogFooter className="shrink-0 border-t border-border/60 bg-zinc-50/50 p-3 sm:p-4 sm:px-5 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 dark:bg-zinc-900/40">
             <Button
               type="button"
               variant="outline"

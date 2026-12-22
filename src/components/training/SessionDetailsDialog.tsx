@@ -99,9 +99,9 @@ export function SessionDetailsDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-2xl lg:max-w-3xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+      <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-2xl lg:max-w-3xl flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
         {/* Header Banner */}
-        <div className="shrink-0 border-b border-zinc-100 bg-linear-to-br from-indigo-50/80 via-white to-zinc-50/80 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:from-indigo-950/30 dark:via-zinc-900 dark:to-zinc-950">
+        <div className="shrink-0 border-b border-border/60 bg-linear-to-br from-indigo-50/80 via-white to-zinc-50/80 px-4 py-3 sm:px-5 sm:py-3.5 dark:from-indigo-950/30 dark:via-zinc-900 dark:to-zinc-950">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
               {isCompleted ? (
@@ -131,7 +131,7 @@ export function SessionDetailsDialog({
               ) : session.ageGroup ? (
                 <Badge
                   variant="outline"
-                  className="bg-zinc-100 font-bold uppercase dark:border-zinc-800 dark:bg-zinc-800 dark:text-zinc-200"
+                  className="bg-muted font-bold uppercase dark:border-zinc-800 dark:text-zinc-200"
                 >
                   {session.ageGroup}
                 </Badge>
@@ -208,7 +208,7 @@ export function SessionDetailsDialog({
                 {session.sessionGroups.map((grp) => (
                   <div
                     key={grp.id}
-                    className="flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50/50 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-900/50"
+                    className="flex items-center justify-between rounded-xl border border-border bg-zinc-50/50 p-3 text-xs dark:bg-zinc-900/50"
                   >
                     <span className="font-bold text-foreground">
                       {grp.name}
@@ -233,23 +233,23 @@ export function SessionDetailsDialog({
               {session.blocks!.map((block: SessionBlock) => (
                 <div
                   key={block.id}
-                  className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-xs dark:border-zinc-800 dark:bg-zinc-900"
+                  className="overflow-hidden rounded-2xl border border-border bg-card shadow-xs"
                 >
-                  <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50/80 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-950/50">
-                    <span className="text-xs font-bold tracking-wide text-zinc-800 uppercase dark:text-zinc-200">
+                  <div className="flex items-center justify-between border-b border-border/60 bg-zinc-50/80 px-4 py-2.5 dark:bg-zinc-950/50">
+                    <span className="text-xs font-bold tracking-wide text-foreground uppercase">
                       {getPhaseTitle(block.phase)}
                     </span>
                     {block.targetDuration > 0 && (
                       <Badge
                         variant="secondary"
-                        className="bg-white text-[11px] font-semibold text-zinc-600 shadow-2xs dark:bg-zinc-800 dark:text-zinc-300"
+                        className="bg-card text-[11px] font-semibold text-muted-foreground shadow-2xs"
                       >
                         {block.targetDuration} мин.
                       </Badge>
                     )}
                   </div>
 
-                  <div className="divide-y divide-zinc-100 p-2 dark:divide-zinc-800">
+                  <div className="divide-y divide-border/60 p-2">
                     {block.items.length === 0 ? (
                       <div className="p-4 text-center text-xs text-zinc-400">
                         Няма добавени упражнения в тази фаза.
@@ -301,7 +301,7 @@ export function SessionDetailsDialog({
                                   {item.exercise?.category && (
                                     <Badge
                                       variant="outline"
-                                      className="border-zinc-200 bg-zinc-50 text-[10px] text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                                      className="border-zinc-200 bg-muted/50 text-[10px] text-muted-foreground dark:border-zinc-700"
                                     >
                                       {getCategoryLabel(item.exercise.category)}
                                     </Badge>
@@ -324,7 +324,7 @@ export function SessionDetailsDialog({
 
                               {item.exercise?.coachingPoints &&
                                 item.exercise.coachingPoints.length > 0 && (
-                                  <div className="mt-2 rounded-lg bg-zinc-50 p-2 text-[11px] text-zinc-600 dark:bg-zinc-950/60 dark:text-zinc-400">
+                                  <div className="mt-2 rounded-lg bg-zinc-50 p-2 text-[11px] text-muted-foreground dark:bg-zinc-950/60">
                                     <span className="font-bold text-foreground/80">
                                       Акценти:{" "}
                                     </span>
@@ -373,7 +373,7 @@ export function SessionDetailsDialog({
               {session.groupedExercises!.map((grp, gIdx) => (
                 <div
                   key={gIdx}
-                  className="overflow-hidden rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900"
+                  className="overflow-hidden rounded-2xl border border-border bg-card p-4"
                 >
                   <div className="mb-3 flex items-center justify-between">
                     <Badge className="bg-indigo-600 font-bold text-white">
@@ -389,7 +389,7 @@ export function SessionDetailsDialog({
                     {grp.exercises.map((ex, eIdx) => (
                       <div
                         key={ex.id || eIdx}
-                        className="rounded-xl border border-zinc-100 bg-zinc-50/50 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-950/50"
+                        className="rounded-xl border border-border/60 bg-zinc-50/50 p-3 text-xs dark:bg-zinc-950/50"
                       >
                         <div className="flex items-center justify-between font-bold text-foreground">
                           <span>{ex.name}</span>
@@ -418,7 +418,7 @@ export function SessionDetailsDialog({
                 Списък с упражнения
               </h4>
 
-              <div className="divide-y divide-zinc-100 rounded-2xl border border-zinc-200 bg-white p-2 dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
+              <div className="divide-y divide-border/60 rounded-2xl border border-border bg-card p-2">
                 {session.exercises!.map((ex: Exercise, idx: number) => (
                   <div key={ex.id || idx} className="p-3 text-xs">
                     <div className="flex items-center justify-between font-bold text-foreground">
@@ -440,7 +440,7 @@ export function SessionDetailsDialog({
 
           {/* If no exercises attached */}
           {!hasBlocks && !hasGrouped && !hasLegacyExercises && (
-            <div className="rounded-2xl border border-dashed border-zinc-200 bg-zinc-50 p-6 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400">
+            <div className="rounded-2xl border border-dashed border-border bg-muted/50 p-6 text-center text-xs text-muted-foreground">
               Няма въведени структурирани упражнения за тази тренировка.
               {session.coachNotes && (
                 <p className="mt-1 font-medium text-foreground/80">
@@ -452,7 +452,7 @@ export function SessionDetailsDialog({
         </div>
 
         {/* Fixed Sticky Footer */}
-        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:bg-zinc-900/60">
           <div className="flex items-center gap-2">
             {isCompleted && onRevertToPlanned && (
               <Button

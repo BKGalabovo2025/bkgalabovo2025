@@ -32,7 +32,7 @@ export function PortalAbsencesTabView() {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="rounded-3xl border border-zinc-200/80 bg-white p-4 sm:p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 space-y-4">
+      <div className="rounded-3xl border border-border/80 bg-card p-4 sm:p-5 shadow-2xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-border/60">
           <div>
             <h3 className="text-sm font-black tracking-wider text-foreground uppercase flex items-center gap-2">
@@ -57,7 +57,7 @@ export function PortalAbsencesTabView() {
         </div>
 
         {absences.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-zinc-200 p-8 text-center text-xs text-zinc-500 dark:border-zinc-800">
+          <div className="rounded-2xl border border-dashed border-border p-8 text-center text-xs text-zinc-500">
             Няма подадени уведомления за отсъствие на състезателя.
           </div>
         ) : (
@@ -72,7 +72,7 @@ export function PortalAbsencesTabView() {
               return (
                 <div
                   key={abs.id}
-                  className="rounded-2xl border border-zinc-200/80 bg-zinc-50/60 p-4 transition-colors hover:bg-white dark:border-zinc-800 dark:bg-zinc-950/40 dark:hover:bg-zinc-900 shadow-2xs space-y-2.5"
+                  className="rounded-2xl border border-border/80 bg-zinc-50/60 p-4 transition-colors hover:bg-white dark:bg-zinc-950/40 dark:hover:bg-zinc-900 shadow-2xs space-y-2.5"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
@@ -94,7 +94,7 @@ export function PortalAbsencesTabView() {
                       {abs.status === "cancelled_by_parent" && (
                         <Badge
                           variant="secondary"
-                          className="bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 text-[9px] font-bold"
+                          className="bg-muted text-foreground/80 text-[9px] font-bold"
                         >
                           Отменено от родител
                         </Badge>

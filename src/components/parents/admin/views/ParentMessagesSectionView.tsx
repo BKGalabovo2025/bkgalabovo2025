@@ -222,7 +222,7 @@ export function ParentMessagesSectionView() {
                 setSelectedCommParentId(e.target.value);
                 setCurrentPage(1);
               }}
-              className="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-800 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 w-full sm:min-w-50"
+              className="rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-foreground w-full sm:min-w-50"
             >
               <option
                 value="all"
@@ -311,7 +311,7 @@ export function ParentMessagesSectionView() {
               setCommChannelFilter(e.target.value as "all" | "phone" | "email");
               setCurrentPage(1);
             }}
-            className="h-8 rounded-xl border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-800 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 w-full sm:w-auto"
+            className="h-8 rounded-xl border border-border bg-card px-2.5 text-xs font-medium text-foreground w-full sm:w-auto"
           >
             <option value="all" className="dark:bg-zinc-900 dark:text-zinc-100">
               Всички канали
@@ -339,7 +339,7 @@ export function ParentMessagesSectionView() {
               setSelectedChildKey(e.target.value);
               setCurrentPage(1);
             }}
-            className="h-8 rounded-xl border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-800 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 w-full sm:w-auto"
+            className="h-8 rounded-xl border border-border bg-card px-2.5 text-xs font-medium text-foreground w-full sm:w-auto"
           >
             <option value="all" className="dark:bg-zinc-900 dark:text-zinc-100">
               Всички деца
@@ -364,7 +364,7 @@ export function ParentMessagesSectionView() {
               setPeriodFilter(e.target.value as CommPeriodFilter);
               setCurrentPage(1);
             }}
-            className="h-8 rounded-xl border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-800 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 w-full sm:w-auto"
+            className="h-8 rounded-xl border border-border bg-card px-2.5 text-xs font-medium text-foreground w-full sm:w-auto"
           >
             <option value="all" className="dark:bg-zinc-900 dark:text-zinc-100">
               Всички периоди
@@ -386,7 +386,7 @@ export function ParentMessagesSectionView() {
               setSortBy(e.target.value as CommSortOption);
               setCurrentPage(1);
             }}
-            className="h-8 rounded-xl border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-800 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 w-full sm:w-auto"
+            className="h-8 rounded-xl border border-border bg-card px-2.5 text-xs font-medium text-foreground w-full sm:w-auto"
           >
             <option
               value="newest"
@@ -406,7 +406,7 @@ export function ParentMessagesSectionView() {
 
       {/* Communications Log List */}
       {filteredComms.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-zinc-200 bg-zinc-50/50 p-12 text-center dark:border-zinc-800 dark:bg-zinc-900/30">
+        <div className="rounded-2xl border border-dashed border-border bg-zinc-50/50 p-12 text-center dark:bg-zinc-900/30">
           <MessageSquareText
             size={36}
             className="mx-auto text-zinc-400 dark:text-zinc-600"
@@ -428,7 +428,7 @@ export function ParentMessagesSectionView() {
               <div
                 key={comm.id}
                 id={`message-${comm.id}`}
-                className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs transition-all hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
+                className="rounded-2xl border border-border bg-card p-4 shadow-xs transition-all hover:shadow-sm"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="flex items-center gap-2">
@@ -501,7 +501,7 @@ export function ParentMessagesSectionView() {
                       size="icon"
                       onClick={() => handleCopyLink(comm.id)}
                       title="Копирай директен линк към този запис"
-                      className="size-8 rounded-xl text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
+                      className="size-8 rounded-xl text-muted-foreground hover:text-zinc-700 dark:hover:text-zinc-200"
                     >
                       {copiedId === comm.id ? (
                         <Check
@@ -516,7 +516,7 @@ export function ParentMessagesSectionView() {
                 </div>
 
                 {/* Content / outcome */}
-                <div className="mt-3 rounded-xl border border-zinc-100 bg-zinc-50/80 p-3 text-xs text-zinc-700 dark:border-zinc-800/80 dark:bg-zinc-950/40 dark:text-zinc-300">
+                <div className="mt-3 rounded-xl border border-zinc-100 bg-zinc-50/80 p-3 text-xs text-foreground/80 dark:border-zinc-800/80 dark:bg-zinc-950/40">
                   {comm.subject && (
                     <div className="font-bold text-foreground mb-1">
                       Тема: {comm.subject}

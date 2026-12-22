@@ -46,8 +46,8 @@ export function ReportsNav({ className }: ReportsNavProps) {
             className={cn(
               "group inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold whitespace-nowrap transition-all duration-200",
               isActive
-                ? "bg-white text-foreground shadow-xs dark:bg-zinc-800"
-                : "text-muted-foreground hover:bg-white/60 hover:text-foreground dark:hover:bg-zinc-800/50"
+                ? "bg-card text-foreground shadow-xs"
+                : "text-muted-foreground hover:bg-card/60 hover:text-foreground"
             )}
           >
             <Icon
@@ -63,7 +63,7 @@ export function ReportsNav({ className }: ReportsNavProps) {
                         : section.id === "restock"
                           ? "text-purple-600 dark:text-purple-400"
                           : "text-amber-500 dark:text-amber-400"
-                  : "text-muted-foreground group-hover:text-zinc-600 dark:group-hover:text-zinc-300"
+                  : "text-muted-foreground group-hover:text-foreground"
               )}
             />
             <span>{section.label}</span>

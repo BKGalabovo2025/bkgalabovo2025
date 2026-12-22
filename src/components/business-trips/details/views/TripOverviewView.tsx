@@ -226,7 +226,7 @@ export function TripOverviewView() {
             variant="outline"
             disabled={isLocked || isSyncingEvent}
             onClick={handleSyncFromSchedule}
-            className="shrink-0 rounded-xl border-amber-400 bg-white text-xs font-semibold text-amber-800 hover:bg-amber-100 dark:border-amber-700 dark:bg-zinc-900 dark:text-amber-300 dark:hover:bg-amber-950/60"
+            className="shrink-0 rounded-xl border-amber-400 bg-card text-xs font-semibold text-amber-800 hover:bg-amber-100 dark:border-amber-700 dark:text-amber-300 dark:hover:bg-amber-950/60"
           >
             <RefreshCw
               className={`mr-1.5 size-3.5 ${isSyncingEvent ? "animate-spin" : ""}`}
@@ -258,7 +258,7 @@ export function TripOverviewView() {
             variant="outline"
             disabled={isLocked}
             onClick={() => openDialog("edit")}
-            className="shrink-0 rounded-xl border-amber-400 bg-white text-xs font-semibold text-amber-800 hover:bg-amber-100 dark:border-amber-700 dark:bg-zinc-900 dark:text-amber-300 dark:hover:bg-amber-950/60"
+            className="shrink-0 rounded-xl border-amber-400 bg-card text-xs font-semibold text-amber-800 hover:bg-amber-100 dark:border-amber-700 dark:text-amber-300 dark:hover:bg-amber-950/60"
           >
             <Car className="mr-1.5 size-3.5" />
             Добави 2-ри / 3-ти автомобил
@@ -285,7 +285,7 @@ export function TripOverviewView() {
                 type="button"
                 variant="outline"
                 disabled
-                className="h-11 justify-start gap-2.5 rounded-xl border-indigo-200 bg-white px-3.5 text-xs font-semibold text-zinc-900 dark:border-indigo-800/60 dark:bg-zinc-900 dark:text-zinc-100"
+                className="h-11 justify-start gap-2.5 rounded-xl border-indigo-200 bg-card px-3.5 text-xs font-semibold text-foreground dark:border-indigo-800/60"
               >
                 <Camera className="size-4 shrink-0 text-blue-600 dark:text-blue-400" />
                 <span>Качи / Сканирай разход</span>
@@ -294,7 +294,7 @@ export function TripOverviewView() {
                 type="button"
                 variant="outline"
                 disabled
-                className="h-11 justify-start gap-2.5 rounded-xl border-indigo-200 bg-white px-3.5 text-xs font-semibold text-zinc-900 dark:border-indigo-800/60 dark:bg-zinc-900 dark:text-zinc-100"
+                className="h-11 justify-start gap-2.5 rounded-xl border-indigo-200 bg-card px-3.5 text-xs font-semibold text-foreground dark:border-indigo-800/60"
               >
                 <PenTool className="size-4 shrink-0 text-amber-600 dark:text-amber-400" />
                 <span>Подписи на състезатели</span>
@@ -303,7 +303,7 @@ export function TripOverviewView() {
                 type="button"
                 variant="outline"
                 disabled
-                className="h-11 justify-start gap-2.5 rounded-xl border-indigo-200 bg-white px-3.5 text-xs font-semibold text-zinc-900 dark:border-indigo-800/60 dark:bg-zinc-900 dark:text-zinc-100"
+                className="h-11 justify-start gap-2.5 rounded-xl border-indigo-200 bg-card px-3.5 text-xs font-semibold text-foreground dark:border-indigo-800/60"
               >
                 <FileText className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                 <span>Спортен доклад</span>
@@ -314,7 +314,7 @@ export function TripOverviewView() {
               <Button
                 asChild
                 variant="outline"
-                className="h-11 justify-start gap-2.5 rounded-xl border-indigo-200 bg-white px-3.5 text-xs font-semibold text-zinc-900 hover:bg-indigo-50 dark:border-indigo-800/60 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-indigo-950/50"
+                className="h-11 justify-start gap-2.5 rounded-xl border-indigo-200 bg-card px-3.5 text-xs font-semibold text-foreground hover:bg-indigo-50 dark:border-indigo-800/60 dark:hover:bg-indigo-950/50"
               >
                 <Link
                   href={`/accounting/trips/${trip.id}/expenses?action=add-expense`}
@@ -326,7 +326,7 @@ export function TripOverviewView() {
               <Button
                 asChild
                 variant="outline"
-                className="h-11 justify-start gap-2.5 rounded-xl border-indigo-200 bg-white px-3.5 text-xs font-semibold text-zinc-900 hover:bg-indigo-50 dark:border-indigo-800/60 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-indigo-950/50"
+                className="h-11 justify-start gap-2.5 rounded-xl border-indigo-200 bg-card px-3.5 text-xs font-semibold text-foreground hover:bg-indigo-50 dark:border-indigo-800/60 dark:hover:bg-indigo-950/50"
               >
                 <Link
                   href={`/accounting/trips/${trip.id}/athletes?action=signatures`}
@@ -338,7 +338,7 @@ export function TripOverviewView() {
               <Button
                 asChild
                 variant="outline"
-                className="h-11 justify-start gap-2.5 rounded-xl border-indigo-200 bg-white px-3.5 text-xs font-semibold text-zinc-900 hover:bg-indigo-50 dark:border-indigo-800/60 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-indigo-950/50"
+                className="h-11 justify-start gap-2.5 rounded-xl border-indigo-200 bg-card px-3.5 text-xs font-semibold text-foreground hover:bg-indigo-50 dark:border-indigo-800/60 dark:hover:bg-indigo-950/50"
               >
                 <Link
                   href={`/accounting/trips/${trip.id}/report?action=report`}
@@ -354,7 +354,7 @@ export function TripOverviewView() {
 
       {/* KPI Cards Row */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <BentoCard className="flex flex-col justify-between rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-4 shadow-none">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">
               Общо разходи
@@ -391,7 +391,7 @@ export function TripOverviewView() {
           </div>
         </BentoCard>
 
-        <BentoCard className="flex flex-col justify-between rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-4 shadow-none">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">
               Ръководител
@@ -427,7 +427,7 @@ export function TripOverviewView() {
           </div>
         </BentoCard>
 
-        <BentoCard className="flex flex-col justify-between rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-4 shadow-none">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">
               Състезатели
@@ -459,7 +459,7 @@ export function TripOverviewView() {
           </div>
         </BentoCard>
 
-        <BentoCard className="flex flex-col justify-between rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-4 shadow-none">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">
               Заповед №
@@ -498,7 +498,7 @@ export function TripOverviewView() {
 
       {/* ── Travel Parameters & Expense Coverage Bento Card ── */}
       <BentoCard className="space-y-4 rounded-2xl border border-blue-200/70 bg-linear-to-br from-blue-50/40 via-white to-indigo-50/20 p-5 shadow-none dark:border-blue-900/40 dark:from-blue-950/20 dark:via-zinc-950 dark:to-indigo-950/10">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 pb-3 dark:border-zinc-800">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-3">
           <div className="space-y-0.5">
             <h3 className="text-sm font-bold tracking-wider text-blue-950 uppercase dark:text-blue-300 flex items-center gap-2">
               <Sparkles className="size-4 text-blue-600 dark:text-blue-400" />
@@ -517,7 +517,7 @@ export function TripOverviewView() {
               size="sm"
               disabled={isLocked}
               onClick={() => openDialog("statement")}
-              className="h-8 rounded-xl border-blue-300 bg-white text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:border-blue-800 dark:bg-zinc-900 dark:text-blue-300 dark:hover:bg-blue-950/50"
+              className="h-8 rounded-xl border-blue-300 bg-card text-xs font-semibold text-blue-700 hover:bg-blue-50 dark:border-blue-800 dark:text-blue-300 dark:hover:bg-blue-950/50"
               title={
                 isLocked
                   ? "Командировката е заключена. Отключете я за корекции."
@@ -534,7 +534,7 @@ export function TripOverviewView() {
               size="sm"
               disabled={isLocked}
               onClick={() => openDialog("edit")}
-              className="h-8 rounded-xl border-zinc-200 text-xs font-semibold dark:border-zinc-800"
+              className="h-8 rounded-xl border-border text-xs font-semibold"
               title={
                 isLocked
                   ? "Командировката е заключена. Отключете я за корекции."
@@ -549,7 +549,7 @@ export function TripOverviewView() {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 text-xs">
           {/* Режим на пътуване */}
-          <div className="rounded-xl border border-zinc-100 bg-white/80 p-3.5 space-y-1.5 dark:border-zinc-800 dark:bg-zinc-900/60">
+          <div className="rounded-xl border border-border/60 bg-white/80 p-3.5 space-y-1.5 dark:bg-zinc-900/60">
             <span className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1.5">
               <Repeat className="size-3.5 text-indigo-500" />
               Режим на пътуване:
@@ -577,7 +577,7 @@ export function TripOverviewView() {
           </div>
 
           {/* Покритие на разходи */}
-          <div className="rounded-xl border border-zinc-100 bg-white/80 p-3.5 space-y-1.5 dark:border-zinc-800 dark:bg-zinc-900/60">
+          <div className="rounded-xl border border-border/60 bg-white/80 p-3.5 space-y-1.5 dark:bg-zinc-900/60">
             <span className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1.5">
               <Shield className="size-3.5 text-emerald-500" />
               Какво поема клубът като разход:
@@ -597,7 +597,7 @@ export function TripOverviewView() {
           </div>
 
           {/* Ставки & Финанси */}
-          <div className="rounded-xl border border-zinc-100 bg-white/80 p-3.5 space-y-1.5 dark:border-zinc-800 dark:bg-zinc-900/60">
+          <div className="rounded-xl border border-border/60 bg-white/80 p-3.5 space-y-1.5 dark:bg-zinc-900/60">
             <span className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1.5">
               <Euro className="size-3.5 text-blue-500" />
               Ставки и лимити (на лице):
@@ -637,8 +637,8 @@ export function TripOverviewView() {
 
       {/* Main Details Grid */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <BentoCard className="space-y-4 rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-none lg:col-span-2 dark:border-zinc-800 dark:bg-zinc-950">
-          <h3 className="text-sm font-bold tracking-wider text-zinc-900 uppercase dark:text-white">
+        <BentoCard className="space-y-4 rounded-2xl border border-border/80 bg-card p-5 shadow-none lg:col-span-2">
+          <h3 className="text-sm font-bold tracking-wider text-foreground uppercase">
             Информация за командировката
           </h3>
 
@@ -711,7 +711,7 @@ export function TripOverviewView() {
           </div>
 
           {event && (
-            <div className="rounded-xl border border-zinc-100 bg-zinc-50/70 p-3.5 text-xs dark:border-zinc-800 dark:bg-zinc-900/40">
+            <div className="rounded-xl border border-border/60 bg-zinc-50/70 p-3.5 text-xs dark:bg-zinc-900/40">
               <span className="font-semibold text-muted-foreground">
                 Свързано събитие:
               </span>
@@ -733,13 +733,13 @@ export function TripOverviewView() {
         </BentoCard>
 
         {/* Checklist & Quick Print Box */}
-        <BentoCard className="flex flex-col justify-between space-y-4 rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-none dark:border-zinc-800 dark:bg-zinc-950">
+        <BentoCard className="flex flex-col justify-between space-y-4 rounded-2xl border border-border/80 bg-card p-5 shadow-none">
           {(() => {
             const checklist = checkTripCompleteness(trip, expenses);
             return (
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold tracking-wider text-zinc-900 uppercase dark:text-white">
+                  <h3 className="text-sm font-bold tracking-wider text-foreground uppercase">
                     Чеклист за готовност
                   </h3>
                   <Badge

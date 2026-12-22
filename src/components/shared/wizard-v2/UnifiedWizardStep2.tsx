@@ -58,7 +58,7 @@ export const UnifiedWizardStep2 = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex gap-2 rounded-xl bg-zinc-100 p-1 dark:bg-zinc-800">
+      <div className="flex gap-2 rounded-xl bg-muted p-1">
         <button
           onClick={() => setPaymentMode("subscription")}
           className={cn(
@@ -134,7 +134,7 @@ const WizardStep2Subscription = ({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-bold tracking-widest text-zinc-700 uppercase dark:text-zinc-300">
+        <span className="text-xs font-bold tracking-widest text-foreground/80 uppercase">
           Изберете месеци за плащане
         </span>
         {unpaidMonths.length > 1 && (
@@ -155,7 +155,7 @@ const WizardStep2Subscription = ({
       </div>
 
       {monthlyAttendance.length === 0 ? (
-        <div className="rounded-2xl border border-zinc-100 bg-zinc-50 p-8 text-center dark:border-zinc-900 dark:bg-zinc-900/40">
+        <div className="rounded-2xl border border-zinc-100 bg-muted/40 p-8 text-center dark:border-zinc-900">
           <CalendarDays className="mx-auto mb-3 size-8 text-zinc-200" />
           <p className="text-xs font-light text-zinc-400">
             Няма регистрирани присъствия за {selectedMember.firstName}.
@@ -170,7 +170,7 @@ const WizardStep2Subscription = ({
               "mt-4 rounded-xl px-4 py-2 text-[10px] font-semibold tracking-widest uppercase transition-all",
               selectedMonthKeys.includes("NO_EVENTS")
                 ? "bg-emerald-500 text-white"
-                : "border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                : "border border-border bg-card text-muted-foreground hover:bg-zinc-50 dark:hover:bg-zinc-800"
             )}
           >
             {selectedMonthKeys.includes("NO_EVENTS") ? (
@@ -205,7 +205,7 @@ const WizardStep2Subscription = ({
                       "flex size-5 shrink-0 items-center justify-center rounded-md border transition-all",
                       isSelected
                         ? "border-emerald-500 bg-emerald-500"
-                        : "border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900"
+                        : "border-zinc-200 bg-card dark:border-zinc-700"
                     )}
                   >
                     {isSelected && (
@@ -274,7 +274,7 @@ const WizardStep2Subscription = ({
                         {monthData.unpaidCount} неплатени
                       </span>
                     ) : (
-                      <span className="rounded-full border border-zinc-100 bg-zinc-50 px-2.5 py-1 text-[9px] font-semibold text-zinc-400 uppercase dark:border-zinc-800 dark:bg-zinc-900">
+                      <span className="rounded-full border border-border/60 bg-muted/50 px-2.5 py-1 text-[9px] font-semibold text-zinc-400 uppercase">
                         Изплатен
                       </span>
                     )}
@@ -293,7 +293,7 @@ const WizardStep2Subscription = ({
               "flex items-center justify-between rounded-2xl border px-4 py-3",
               selectedMonthKeys.length > 1
                 ? "border-emerald-200 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/20"
-                : "border-zinc-100 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/30"
+                : "border-border/60 bg-muted/30"
             )}
           >
             <div className="flex items-center gap-2">
@@ -341,7 +341,7 @@ const WizardStep2Individual = ({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-bold tracking-widest text-zinc-700 uppercase dark:text-zinc-300">
+        <span className="text-xs font-bold tracking-widest text-foreground/80 uppercase">
           Изберете {eventLabel} за плащане
         </span>
         {unpaidEvents.length > 0 && (
@@ -363,7 +363,7 @@ const WizardStep2Individual = ({
         )}
       </div>
       {unpaidEvents.length === 0 ? (
-        <div className="rounded-2xl border border-zinc-100 bg-zinc-50 p-8 text-center dark:border-zinc-900 dark:bg-zinc-900/40">
+        <div className="rounded-2xl border border-zinc-100 bg-muted/40 p-8 text-center dark:border-zinc-900">
           <CheckSquare className="mx-auto mb-3 size-8 text-emerald-200" />
           <p className="text-xs font-light text-zinc-400">
             Няма неплатени {eventLabel} за {selectedMember.firstName}.
@@ -390,7 +390,7 @@ const WizardStep2Individual = ({
                     "flex size-5 shrink-0 items-center justify-center rounded-md border transition-all",
                     isChecked
                       ? "border-blue-500 bg-blue-500"
-                      : "border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900"
+                      : "border-zinc-200 bg-card dark:border-zinc-700"
                   )}
                 >
                   {isChecked && (

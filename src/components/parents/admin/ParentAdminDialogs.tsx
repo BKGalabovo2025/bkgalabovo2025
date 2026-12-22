@@ -268,7 +268,7 @@ export function ParentAdminDialogs() {
                     name="linkChildSelect"
                     value={selectedChildToLink}
                     onChange={(e) => setSelectedChildToLink(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-zinc-300 bg-white p-2.5 text-xs text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white"
+                    className="mt-1 w-full rounded-xl border border-zinc-300 bg-card p-2.5 text-xs text-foreground dark:border-zinc-800"
                   >
                     <option value="">-- Изберете състезател --</option>
                     {filteredAvailableMembers.map((m) => (
@@ -349,7 +349,7 @@ export function ParentAdminDialogs() {
                   name="childId"
                   value={selectedChildId}
                   onChange={(e) => setSelectedChildId(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-zinc-300 bg-white p-2.5 text-xs text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-zinc-300 bg-card p-2.5 text-xs text-foreground dark:border-zinc-800"
                 >
                   <option value="">-- Изберете дете --</option>
                   {filteredApproveMembers.map((m) => (
@@ -401,13 +401,13 @@ export function ParentAdminDialogs() {
                       onClick={() =>
                         setPermissionsState(buildAllPermissions(false))
                       }
-                      className="h-6 px-2 text-[11px] font-semibold text-zinc-600 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
+                      className="h-6 px-2 text-[11px] font-semibold text-muted-foreground hover:text-zinc-800 dark:hover:text-zinc-200"
                     >
                       Премахни всички
                     </Button>
                   </div>
                 </div>
-                <div className="mt-2 grid grid-cols-2 gap-2 max-h-48 overflow-y-auto rounded-xl border border-zinc-200 p-3 text-xs dark:border-zinc-800">
+                <div className="mt-2 grid grid-cols-2 gap-2 max-h-48 overflow-y-auto rounded-xl border border-border p-3 text-xs">
                   {PERMISSION_FIELDS.map((field) => (
                     <label
                       key={field.key}
@@ -486,7 +486,7 @@ export function ParentAdminDialogs() {
                 value={rejectReason}
                 onChange={(e) => setRejectReason(e.target.value)}
                 placeholder="напр. Не е открито записано дете с тези имена и рождена дата в клуба..."
-                className="mt-1 w-full rounded-xl border border-zinc-300 bg-white p-2.5 text-xs text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white"
+                className="mt-1 w-full rounded-xl border border-zinc-300 bg-card p-2.5 text-xs text-foreground dark:border-zinc-800"
               />
             </div>
 
@@ -582,7 +582,7 @@ export function ParentAdminDialogs() {
                   name="role"
                   value={manualRole}
                   onChange={(e) => setManualRole(e.target.value as ParentRole)}
-                  className="mt-1 w-full rounded-xl border border-zinc-300 bg-white p-2 text-xs text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-zinc-300 bg-card p-2 text-xs text-foreground dark:border-zinc-800"
                 >
                   <option value="mother">Майка</option>
                   <option value="father">Баща</option>
@@ -632,7 +632,7 @@ export function ParentAdminDialogs() {
                 required
                 value={manualMemberId}
                 onChange={(e) => setManualMemberId(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-zinc-300 bg-white p-2 text-xs text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white"
+                className="mt-1 w-full rounded-xl border border-zinc-300 bg-card p-2 text-xs text-foreground dark:border-zinc-800"
               >
                 <option value="">-- Изберете дете --</option>
                 {filteredManualMembers.map((m) => (
@@ -700,12 +700,12 @@ export function ParentAdminDialogs() {
                   variant="ghost"
                   size="sm"
                   onClick={() => setEditPermValues(buildAllPermissions(false))}
-                  className="h-6 px-2 text-[11px] font-semibold text-zinc-600 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
+                  className="h-6 px-2 text-[11px] font-semibold text-muted-foreground hover:text-zinc-800 dark:hover:text-zinc-200"
                 >
                   Премахни всички
                 </Button>
               </div>
-              <div className="grid grid-cols-2 gap-2 max-h-64 overflow-y-auto rounded-xl border border-zinc-200 p-3 text-xs dark:border-zinc-800">
+              <div className="grid grid-cols-2 gap-2 max-h-64 overflow-y-auto rounded-xl border border-border p-3 text-xs">
                 {PERMISSION_FIELDS.map((field) => (
                   <label
                     key={field.key}
@@ -920,7 +920,7 @@ export function ParentAdminDialogs() {
                 <div className="text-[11px] font-bold uppercase tracking-wider text-blue-900 dark:text-blue-300 mb-1.5">
                   Временна парола:
                 </div>
-                <div className="flex items-center justify-between rounded-xl bg-white p-3 border border-blue-200 dark:bg-zinc-900 dark:border-zinc-800 shadow-xs">
+                <div className="flex items-center justify-between rounded-xl bg-card p-3 border border-blue-200 dark:border-zinc-800 shadow-xs">
                   <span className="font-mono text-lg font-black tracking-widest text-blue-700 dark:text-blue-400 select-all">
                     {credentialsModal.tempPassword}
                   </span>
@@ -985,7 +985,7 @@ export function ParentAdminDialogs() {
                   }));
                 }, 2500);
               }}
-              className="w-full rounded-xl border-zinc-200 text-xs font-bold py-2.5 hover:bg-zinc-100 dark:border-zinc-800 dark:hover:bg-zinc-800 cursor-pointer"
+              className="w-full rounded-xl border-border text-xs font-bold py-2.5 hover:bg-muted cursor-pointer"
             >
               {credentialsModal.copiedMessage ? (
                 <>
@@ -1129,7 +1129,7 @@ export function ParentAdminDialogs() {
           }
         }}
       >
-        <AlertDialogContent className="rounded-3xl border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
+        <AlertDialogContent className="rounded-3xl border-border bg-card">
           <AlertDialogHeader>
             <AlertDialogTitle
               className={

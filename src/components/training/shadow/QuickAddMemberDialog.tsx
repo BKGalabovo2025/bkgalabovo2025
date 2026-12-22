@@ -135,15 +135,15 @@ export function QuickAddMemberDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-xl md:max-w-2xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+      <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-xl md:max-w-2xl flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
         {/* Fixed Header */}
-        <div className="shrink-0 flex items-center justify-between border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div className="shrink-0 flex items-center justify-between border-b border-border/60 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:bg-zinc-900/40">
           <div className="flex items-center gap-3 pr-8">
             <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-xs">
               <UserPlus className="size-4" />
             </div>
             <div className="min-w-0">
-              <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-zinc-100">
+              <DialogTitle className="truncate text-base font-bold text-foreground sm:text-lg">
                 Добавяне на състезател / член
               </DialogTitle>
               <DialogDescription className="truncate text-xs text-muted-foreground">
@@ -172,7 +172,7 @@ export function QuickAddMemberDialog({
                   className={`flex flex-col gap-1 rounded-2xl border-2 p-3 text-left transition-all ${
                     membershipType === "club"
                       ? "border-blue-600 bg-blue-50/70 text-blue-900 shadow-xs dark:bg-blue-950/40 dark:text-blue-100"
-                      : "border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 text-foreground/80"
+                      : "border-border bg-card hover:border-zinc-300 text-foreground/80"
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -192,7 +192,7 @@ export function QuickAddMemberDialog({
                   className={`flex flex-col gap-1 rounded-2xl border-2 p-3 text-left transition-all ${
                     membershipType === "guest"
                       ? "border-amber-600 bg-amber-50/70 text-amber-900 shadow-xs dark:bg-amber-950/40 dark:text-amber-100"
-                      : "border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 text-foreground/80"
+                      : "border-border bg-card hover:border-zinc-300 text-foreground/80"
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -283,7 +283,7 @@ export function QuickAddMemberDialog({
                     className={`flex-1 rounded-xl border py-2 text-xs font-bold transition-all ${
                       gender === "male"
                         ? "border-blue-600 bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300"
-                        : "border-zinc-200 text-zinc-600 dark:border-zinc-800 dark:text-zinc-400"
+                        : "border-border text-muted-foreground"
                     }`}
                   >
                     Мъж / Момче
@@ -294,7 +294,7 @@ export function QuickAddMemberDialog({
                     className={`flex-1 rounded-xl border py-2 text-xs font-bold transition-all ${
                       gender === "female"
                         ? "border-rose-600 bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
-                        : "border-zinc-200 text-zinc-600 dark:border-zinc-800 dark:text-zinc-400"
+                        : "border-border text-muted-foreground"
                     }`}
                   >
                     Жена / Момиче
@@ -322,13 +322,13 @@ export function QuickAddMemberDialog({
           </div>
 
           {/* Fixed Sticky Footer */}
-          <div className="shrink-0 flex items-center justify-end gap-2 border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+          <div className="shrink-0 flex items-center justify-end gap-2 border-t border-border/60 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:bg-zinc-900/60">
             <Button
               type="button"
               variant="outline"
               onClick={() => onOpenChange(false)}
               disabled={isSaving}
-              className="h-9 rounded-xl border-zinc-200 px-4 text-xs font-medium text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              className="h-9 rounded-xl border-border px-4 text-xs font-medium text-foreground/80 hover:bg-muted hover:text-zinc-900"
             >
               Отказ
             </Button>

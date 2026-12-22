@@ -44,7 +44,7 @@ export function AssessmentsNav({ className }: AssessmentsNavProps) {
     <nav
       aria-label="Секции на Оценяване и Тестове"
       className={cn(
-        "flex w-full items-center gap-1.5 overflow-x-auto border-b border-zinc-200/80 bg-zinc-50/50 p-1.5 pb-2 scrollbar-none dark:border-zinc-800/80 dark:bg-zinc-900/40",
+        "flex w-full items-center gap-1.5 overflow-x-auto border-b border-border/80 bg-zinc-50/50 p-1.5 pb-2 scrollbar-none dark:bg-zinc-900/40",
         className
       )}
     >
@@ -61,7 +61,7 @@ export function AssessmentsNav({ className }: AssessmentsNavProps) {
               "inline-flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-all",
               isActive
                 ? "bg-zinc-900 text-white shadow-xs dark:bg-white dark:text-zinc-900"
-                : "text-zinc-600 hover:bg-zinc-200/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100"
+                : "text-muted-foreground hover:bg-zinc-200/60 hover:text-foreground dark:hover:bg-zinc-800/60"
             )}
           >
             <span>{section.label}</span>
@@ -72,7 +72,7 @@ export function AssessmentsNav({ className }: AssessmentsNavProps) {
                   "px-1.5 py-0 text-[10px] font-bold uppercase tracking-wider",
                   isActive
                     ? "bg-white/20 text-white dark:bg-zinc-900/30 dark:text-zinc-900"
-                    : "bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                    : "bg-muted text-foreground/80"
                 )}
               >
                 {section.badge}
