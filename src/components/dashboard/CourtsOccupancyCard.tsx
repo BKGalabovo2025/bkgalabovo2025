@@ -205,7 +205,7 @@ export function CourtsOccupancyCard() {
                   ? "Всички процедури и зони са свободни днес"
                   : "Всички кортове са свободни за игра днес"}
               </p>
-              <p className="text-[11px] text-zinc-400">
+              <p className="text-[11px] text-muted-foreground">
                 {isRecovery
                   ? "Няма регистрирани часове за релакс и възстановяване"
                   : "Няма регистрирани почасови резервации за деня"}
@@ -219,14 +219,14 @@ export function CourtsOccupancyCard() {
       <div className="mt-5 border-t border-border pt-3">
         <Link
           href={targetLink}
-          className="group flex items-center justify-between text-xs font-semibold text-zinc-600 transition-colors hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-white"
+          className="group flex items-center justify-between text-xs font-semibold text-muted-foreground transition-colors hover:text-emerald-600 dark:hover:text-emerald-400"
         >
           <span>
             {isRecovery
               ? "График на процедурите & релакс"
               : "Пълен график на кортовете"}
           </span>
-          <ArrowRight className="size-4 text-zinc-400 transition-transform group-hover:translate-x-1 group-hover:text-emerald-600" />
+          <ArrowRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-emerald-600" />
         </Link>
       </div>
     </div>

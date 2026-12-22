@@ -57,7 +57,7 @@ export function CertificatesLayoutClient({
         <Button
           asChild
           variant="outline"
-          className="h-9 w-full rounded-xl border-zinc-200 bg-white px-3 text-xs font-bold text-zinc-700 shadow-xs hover:border-blue-500 hover:text-blue-600 sm:w-auto dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:text-blue-400"
+          className="h-9 w-full rounded-xl border-border bg-card px-3 text-xs font-bold text-foreground shadow-xs hover:border-blue-500 hover:text-blue-600 sm:w-auto dark:hover:text-blue-400"
         >
           <Link
             href="/partners"

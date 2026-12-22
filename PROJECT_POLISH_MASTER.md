@@ -144,7 +144,7 @@
 - **Rollback:** `git revert`.
 
 ### `PE-004` — `P2 – MEDIUM` — Поетапно уеднаквяване на суровите Tailwind цветове (`zinc-*`, `slate-*`, `gray-*`)
-- **Статус:** `IMPROVEMENT` | **Модул:** Дизайн система | **Одобрение:** `PENDING`
+- **Статус:** `POLISHING IN PROGRESS` (Пакет 1: 11 админ nav/layout файла) | **Модул:** Дизайн система | **Одобрение:** `APPROVED (2026-12-22)`
 - **Местоположение:** `src/` (`zinc-*`: 5075, `slate-*`: 516, `gray-*`: 69).
 - **Препоръчано:** Поетапна миграция по отделни модули към семантични токени (`bg-card`, `bg-muted`, `text-foreground`, `text-muted-foreground`, `border-border`) за перфектна light/dark консистентност.
 - **Тестове / Критерии:** `typecheck` + визуална проверка + Lighthouse A11y 100.
@@ -198,4 +198,5 @@
 | :--- | :--- | :--- | :--- |
 | 2026-12-22 | `PE-001` | ✅ `POLISHED – VERIFIED` — защитени `/feedback/campaigns`, `/feedback/submissions`, `/feedback/templates` в `src/proxy.ts` при запазен публичен `/feedback/[campaignId]`. Тест: `src/__tests__/proxy-feedback.test.ts` (3/3 passed). | `2edb7f7` |
 | 2026-12-22 | `PE-002` | ✅ `POLISHED – VERIFIED` — проверени всички 15 файла: `feedback.ts`, `recovery-services-server.ts`, `general-services-server.ts`, `declarations.ts`, `products-server.ts`, `members.ts`, `certificate-*.ts`, `audit.ts` вече извикват `ensureAdminWithSite` след зареждане на документа. Поправени 3 реални празнини: `sales.ts` (`getReceiptDetailsServerAction`, `getSaleByIdAction`) и `trainings.ts` (`getGlobalTrainingSessionsAction`). | `d53de28d` |
-| 2026-12-22 | `PE-003` | ✅ `POLISHED – VERIFIED` — потвърдено, че `invoices.ts` (`invoices_warehouse_cache`) и `parent-portal.ts` (`cachedMembersData`) вече са кеширани, а `rankings.ts` / `business-trips.ts` (106, 228) са еднократни админ операции. Добавен 5-минутен `serverCache` + инвалидация в `revalidateAccountingPaths()` и `ensureAdminWithSite` за най-тежкия read action `getAccountingBootstrapAction` в `business-trips.ts`. | pending commit |
+| 2026-12-22 | `PE-003` | ✅ `POLISHED – VERIFIED` — потвърдено, че `invoices.ts` (`invoices_warehouse_cache`) и `parent-portal.ts` (`cachedMembersData`) вече са кеширани, а `rankings.ts` / `business-trips.ts` (106, 228) са еднократни админ операции. Добавен 5-минутен `serverCache` + инвалидация в `revalidateAccountingPaths()` и `ensureAdminWithSite` за най-тежкия read action `getAccountingBootstrapAction` в `business-trips.ts`. | `e6f053af` |
+| 2026-12-22 | `PE-004` | 🔄 Пакет 1 завършен: мигрирани 11 админ навигационни и layout файла (`SettingsLayoutClient`, `PartnersNav`, `SalesNav`, `CertificatesNav`, `CertificatesLayoutClient`, `InventoryNav`, `InventoryHeader`, `FeedbackNav`, `FeedbackLayoutClient`, `CatalogsNav`, `CourtsOccupancyCard`) към семантични токени. Тъмните публични портали (`home/`, `layout/public-*`) са запазени нарочно. | pending commit |

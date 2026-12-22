@@ -138,7 +138,7 @@ export function SettingsLayoutClient({ children }: SettingsLayoutClientProps) {
 
         {/* Section Content Pane */}
         <div className="flex-1 min-w-0">
-          <div className="rounded-2xl border border-border/80 bg-muted/40 p-4 sm:p-5 lg:p-6 dark:bg-zinc-900/30">
+          <div className="rounded-2xl border border-border/80 bg-muted/40 p-4 sm:p-5 lg:p-6">
             <div className="duration-300 animate-in fade-in-50">{children}</div>
           </div>
         </div>

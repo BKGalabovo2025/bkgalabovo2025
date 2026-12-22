@@ -44,7 +44,7 @@ export function InventoryHeader() {
           asChild
           variant="outline"
           size="sm"
-          className="rounded-xl text-xs font-semibold dark:border-zinc-800"
+          className="rounded-xl text-xs font-semibold"
         >
           <Link
             href="/catalogs/shop"
@@ -57,7 +57,7 @@ export function InventoryHeader() {
           asChild
           variant="outline"
           size="sm"
-          className="rounded-xl text-xs font-semibold dark:border-zinc-800"
+          className="rounded-xl text-xs font-semibold"
         >
           <Link
             href="/reports/restock"

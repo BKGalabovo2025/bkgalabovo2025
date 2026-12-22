@@ -66,7 +66,7 @@ export function FeedbackLayoutClient({ children }: FeedbackLayoutClientProps) {
             asChild
             variant="outline"
             size="sm"
-            className="rounded-xl border-zinc-200 bg-white text-xs font-semibold text-zinc-700 shadow-2xs hover:border-indigo-300 hover:text-indigo-600 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:text-indigo-400"
+            className="rounded-xl border-border bg-card text-xs font-semibold text-foreground shadow-2xs hover:border-indigo-300 hover:text-indigo-600 dark:hover:text-indigo-400"
           >
             <Link
               href={
@@ -78,7 +78,7 @@ export function FeedbackLayoutClient({ children }: FeedbackLayoutClientProps) {
               className="flex items-center gap-1.5"
             >
               <span>Виж в сайта</span>
-              <ExternalLink className="size-3 text-zinc-400" />
+              <ExternalLink className="size-3 text-muted-foreground" />
             </Link>
           </Button>
         </div>
@@ -135,7 +135,9 @@ export function FeedbackLayoutClient({ children }: FeedbackLayoutClientProps) {
             </div>
             <div className="mt-2 flex items-center gap-1.5 text-xl sm:text-2xl font-black text-indigo-950 dark:text-indigo-100">
               <span>{isLoading ? "—" : stats.averageRating}</span>
-              <span className="text-xs font-semibold text-zinc-400">/ 5.0</span>
+              <span className="text-xs font-semibold text-muted-foreground">
+                / 5.0
+              </span>
             </div>
             <p className="mt-0.5 text-[10px] sm:text-[11px] text-indigo-700 dark:text-indigo-300">
               От {stats.totalSubmissions} отзива
@@ -144,10 +146,10 @@ export function FeedbackLayoutClient({ children }: FeedbackLayoutClientProps) {
         </Card>
 
         {/* Active Campaigns */}
-        <Card className="border-zinc-200/80 bg-white shadow-2xs dark:border-zinc-800 dark:bg-zinc-900">
+        <Card className="border-border/80 bg-card shadow-2xs">
           <CardContent className="p-3.5 sm:p-4">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] sm:text-xs font-bold tracking-wider text-zinc-600 uppercase dark:text-zinc-400">
+              <span className="text-[10px] sm:text-xs font-bold tracking-wider text-muted-foreground uppercase">
                 {siteId === "recoveryzone"
                   ? "Анкети & Кампании"
                   : "Анкети за събития"}
