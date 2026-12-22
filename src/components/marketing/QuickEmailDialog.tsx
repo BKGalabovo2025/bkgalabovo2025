@@ -241,9 +241,9 @@ export function QuickEmailDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-lg flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+      <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-lg flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
         {/* Fixed Sticky Header */}
-        <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div className="shrink-0 border-b border-border/60 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:bg-zinc-900/40">
           <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
             <Mail className="size-5 shrink-0" />
             <DialogTitle className="text-base font-bold text-foreground line-clamp-1">
@@ -393,13 +393,13 @@ export function QuickEmailDialog({
         </div>
 
         {/* Fixed Sticky Footer */}
-        <div className="shrink-0 flex items-center justify-between gap-2 border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="shrink-0 flex items-center justify-between gap-2 border-t border-border/60 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:bg-zinc-900/60">
           <Button
             type="button"
             variant="ghost"
             onClick={onClose}
             disabled={isSending}
-            className="h-9 sm:h-10 rounded-xl px-4 text-xs font-semibold text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+            className="h-9 sm:h-10 rounded-xl px-4 text-xs font-semibold text-muted-foreground hover:text-foreground"
           >
             Отказ
           </Button>

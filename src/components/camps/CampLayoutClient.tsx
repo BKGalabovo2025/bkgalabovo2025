@@ -51,9 +51,9 @@ export function CampLayoutClient({ children }: CampLayoutClientProps) {
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {/* Left Column: General Information Card */}
-        <Card className="border border-zinc-200/80 bg-white shadow-xs md:col-span-1 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <Card className="border border-border/80 bg-card shadow-xs md:col-span-1">
           <CardHeader className="bg-primary/5 pb-4 dark:bg-zinc-800/40">
-            <CardTitle className="text-lg font-semibold text-zinc-950 dark:text-zinc-100">
+            <CardTitle className="text-lg font-semibold text-foreground">
               Обща информация
             </CardTitle>
           </CardHeader>
@@ -85,7 +85,7 @@ export function CampLayoutClient({ children }: CampLayoutClientProps) {
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(camp.location || "ММЦ Приморско")}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2 py-1 text-[11px] font-medium text-zinc-700 shadow-2xs hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                  className="inline-flex items-center gap-1 rounded-md border border-border bg-card px-2 py-1 text-[11px] font-medium text-foreground/80 shadow-2xs hover:bg-zinc-50 hover:text-zinc-950 dark:hover:bg-zinc-800"
                   title="Отвори в Google Maps"
                 >
                   <ExternalLink size={11} />
@@ -94,7 +94,7 @@ export function CampLayoutClient({ children }: CampLayoutClientProps) {
               </div>
 
               {/* Interactive Mini-Map Preview */}
-              <div className="group relative mt-1 h-36 w-full overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
+              <div className="group relative mt-1 h-36 w-full overflow-hidden rounded-xl border border-border bg-muted shadow-xs">
                 <iframe
                   title="Мини карта на локацията"
                   width="100%"
@@ -112,7 +112,7 @@ export function CampLayoutClient({ children }: CampLayoutClientProps) {
                     href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(camp.location || "ММЦ Приморско")}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="pointer-events-auto inline-flex items-center gap-1 rounded-md bg-white/90 px-2 py-0.5 text-[9px] font-bold text-zinc-900 shadow-xs hover:bg-card/90 dark:text-zinc-100 dark:hover:bg-zinc-900"
+                    className="pointer-events-auto inline-flex items-center gap-1 rounded-md bg-white/90 px-2 py-0.5 text-[9px] font-bold text-foreground shadow-xs hover:bg-card/90 dark:hover:bg-zinc-900"
                   >
                     <span>Навигация</span>
                     <ExternalLink size={8} />
@@ -132,7 +132,7 @@ export function CampLayoutClient({ children }: CampLayoutClientProps) {
             </div>
 
             {(camp.totalCampPrice || camp.campInsurancePrice) && (
-              <div className="flex items-start gap-3 border-t border-zinc-100 pt-4 dark:border-zinc-800">
+              <div className="flex items-start gap-3 border-t border-border/60 pt-4">
                 <Coins className="mt-0.5 text-amber-500" size={18} />
                 <div>
                   <p className="text-sm font-medium text-foreground">Финанси</p>
@@ -191,7 +191,7 @@ export function CampLayoutClient({ children }: CampLayoutClientProps) {
                       size="sm"
                       onClick={() => void loadWeather(camp.location)}
                       disabled={weatherLoading}
-                      className="h-7 px-2 text-[11px] text-zinc-600 hover:bg-white/80 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800"
+                      className="h-7 px-2 text-[11px] text-muted-foreground hover:bg-white/80 hover:text-zinc-900 dark:hover:bg-zinc-800"
                       title="Актуализирай прогнозата за дните на лагера"
                     >
                       <RefreshCw

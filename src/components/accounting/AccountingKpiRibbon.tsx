@@ -44,7 +44,7 @@ export function AccountingKpiRibbon({ kpis }: { kpis: AccountingKpiData }) {
         </div>
       </BentoCard>
 
-      <BentoCard className="flex flex-col justify-between rounded-xl border border-orange-200/70 bg-white p-2.5 shadow-none dark:border-zinc-800 dark:bg-zinc-900/80">
+      <BentoCard className="flex flex-col justify-between rounded-xl border border-orange-200/70 bg-card p-2.5 shadow-none dark:border-zinc-800">
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-medium text-muted-foreground">
             Транспорт &amp; Гориво
@@ -66,7 +66,7 @@ export function AccountingKpiRibbon({ kpis }: { kpis: AccountingKpiData }) {
         </div>
       </BentoCard>
 
-      <BentoCard className="flex flex-col justify-between rounded-xl border border-purple-200/70 bg-white p-2.5 shadow-none dark:border-zinc-800 dark:bg-zinc-900/80">
+      <BentoCard className="flex flex-col justify-between rounded-xl border border-purple-200/70 bg-card p-2.5 shadow-none dark:border-zinc-800">
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-medium text-muted-foreground">
             Нощувки
@@ -85,7 +85,7 @@ export function AccountingKpiRibbon({ kpis }: { kpis: AccountingKpiData }) {
         </div>
       </BentoCard>
 
-      <BentoCard className="flex flex-col justify-between rounded-xl border border-emerald-200/70 bg-white p-2.5 shadow-none dark:border-zinc-800 dark:bg-zinc-900/80">
+      <BentoCard className="flex flex-col justify-between rounded-xl border border-emerald-200/70 bg-card p-2.5 shadow-none dark:border-zinc-800">
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-medium text-muted-foreground">
             Дневни &amp; Храна
@@ -104,7 +104,7 @@ export function AccountingKpiRibbon({ kpis }: { kpis: AccountingKpiData }) {
         </div>
       </BentoCard>
 
-      <BentoCard className="flex flex-col justify-between rounded-xl border border-pink-200/70 bg-white p-2.5 shadow-none dark:border-zinc-800 dark:bg-zinc-900/80">
+      <BentoCard className="flex flex-col justify-between rounded-xl border border-pink-200/70 bg-card p-2.5 shadow-none dark:border-zinc-800">
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-medium text-muted-foreground">
             Такси турнир

@@ -429,7 +429,7 @@ export default function InvoicesWarehouseClient({
 
       {/* Обобщени карти */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <BentoCard className="p-4 rounded-2xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+        <BentoCard className="p-4 rounded-2xl border border-border/80 bg-card">
           <p className="text-[11px] font-medium text-zinc-500">
             Общо фактури ({selectedYear} г.)
           </p>
@@ -441,7 +441,7 @@ export default function InvoicesWarehouseClient({
           </p>
         </BentoCard>
 
-        <BentoCard className="p-4 rounded-2xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+        <BentoCard className="p-4 rounded-2xl border border-border/80 bg-card">
           <p className="text-[11px] font-medium text-zinc-500">
             Стойност (филтър)
           </p>
@@ -462,7 +462,7 @@ export default function InvoicesWarehouseClient({
           </p>
         </BentoCard>
 
-        <BentoCard className="p-4 rounded-2xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+        <BentoCard className="p-4 rounded-2xl border border-border/80 bg-card">
           <p className="text-[11px] font-medium text-zinc-500">
             Свободни (неотчетени)
           </p>
@@ -473,7 +473,7 @@ export default function InvoicesWarehouseClient({
       </div>
 
       {/* Форма за качване на нова фактура */}
-      <BentoCard className="p-5 rounded-2xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+      <BentoCard className="p-5 rounded-2xl border border-border/80 bg-card">
         <div className="flex items-center gap-2 mb-3">
           <Receipt className="size-4 text-indigo-600" />
           <h2 className="text-sm font-bold text-foreground">
@@ -673,7 +673,7 @@ export default function InvoicesWarehouseClient({
       </BentoCard>
 
       {/* Филтри и списък */}
-      <BentoCard className="p-5 rounded-2xl border border-zinc-200/80 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+      <BentoCard className="p-5 rounded-2xl border border-border/80 bg-card">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-4">
           <div className="relative flex-1 max-w-sm">
             <Search className="absolute top-2.5 left-3 size-4 text-zinc-400" />
@@ -729,11 +729,11 @@ export default function InvoicesWarehouseClient({
             Зареждане на фактурите...
           </div>
         ) : filteredInvoices.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-zinc-200 p-8 text-center text-xs text-zinc-400 dark:border-zinc-800">
+          <div className="rounded-xl border border-dashed border-border p-8 text-center text-xs text-zinc-400">
             Няма намерени фактури по зададените критерии.
           </div>
         ) : (
-          <div className="divide-y divide-zinc-100 rounded-xl border border-zinc-200/80 dark:divide-zinc-800 dark:border-zinc-800">
+          <div className="divide-y divide-border/60 rounded-xl border border-border/80">
             {filteredInvoices.map((inv) => (
               <div
                 key={inv.id}

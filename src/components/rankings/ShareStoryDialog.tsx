@@ -68,9 +68,9 @@ export default function ShareStoryDialog({ topThree }: ShareStoryDialogProps) {
             <Share2 className="mr-3 size-4" strokeWidth={1.5} /> Сподели Топ 3
           </Button>
         </DialogTrigger>
-        <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-md flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 text-zinc-950 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 dark:text-white [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
-          <div className="shrink-0 border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:border-zinc-800 dark:bg-zinc-900/40">
-            <DialogTitle className="text-center text-xs font-bold tracking-widest text-zinc-500 uppercase dark:text-zinc-400">
+        <DialogContent className="flex max-h-[92dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-md flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 text-foreground shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+          <div className="shrink-0 border-b border-border/60 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 pr-10 dark:bg-zinc-900/40">
+            <DialogTitle className="text-center text-xs font-bold tracking-widest text-muted-foreground uppercase">
               Генериране на Story
             </DialogTitle>
           </div>
@@ -82,7 +82,7 @@ export default function ShareStoryDialog({ topThree }: ShareStoryDialogProps) {
             </div>
           </div>
 
-          <div className="shrink-0 flex flex-col items-center gap-2 border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/60 w-full">
+          <div className="shrink-0 flex flex-col items-center gap-2 border-t border-border/60 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:bg-zinc-900/60 w-full">
             <Button
               onClick={handleDownload}
               disabled={isGenerating}

@@ -27,9 +27,9 @@ export function AttendeesSectionView() {
   const attendeesCount = camp.attendees?.length || 0;
 
   return (
-    <Card className="border border-zinc-200/80 bg-white shadow-xs dark:border-zinc-800 dark:bg-zinc-900/60">
-      <CardHeader className="border-b border-zinc-100 bg-zinc-50/50 pb-4 dark:border-zinc-800 dark:bg-zinc-800/40">
-        <CardTitle className="text-lg font-semibold text-zinc-950 dark:text-zinc-100">
+    <Card className="border border-border/80 bg-card shadow-xs">
+      <CardHeader className="border-b border-border/60 bg-zinc-50/50 pb-4 dark:bg-zinc-800/40">
+        <CardTitle className="text-lg font-semibold text-foreground">
           Списък с участници ({attendeesCount})
         </CardTitle>
         <CardDescription className="text-xs text-muted-foreground">
@@ -93,7 +93,7 @@ export function AttendeesSectionView() {
                         {att.isGuest ? (
                           <Badge
                             variant="outline"
-                            className="bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                            className="bg-muted text-foreground/80"
                           >
                             Гост
                           </Badge>

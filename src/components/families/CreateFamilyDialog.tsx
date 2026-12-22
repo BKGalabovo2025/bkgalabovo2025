@@ -66,27 +66,27 @@ export const CreateFamilyDialog = ({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="group flex w-full cursor-pointer flex-col items-center justify-center space-y-2.5 rounded-2xl border border-dashed border-zinc-200 bg-zinc-50/50 p-4 sm:p-5 text-zinc-950 shadow-none transition-all hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-50"
+        className="group flex w-full cursor-pointer flex-col items-center justify-center space-y-2.5 rounded-2xl border border-dashed border-border bg-zinc-50/50 p-4 sm:p-5 text-foreground shadow-none transition-all hover:border-zinc-300 dark:bg-zinc-900/50"
       >
-        <div className="rounded-full bg-white p-2.5 sm:p-3 shadow-sm transition-transform group-hover:scale-110 dark:bg-zinc-800">
+        <div className="rounded-full bg-card p-2.5 sm:p-3 shadow-sm transition-transform group-hover:scale-110">
           <PlusCircle className="size-5 text-muted-foreground" />
         </div>
-        <span className="text-xs font-semibold tracking-wider text-zinc-600 uppercase dark:text-zinc-400">
+        <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
           Ново семейство
         </span>
       </button>
 
       {open && (
         <Dialog open={open} onOpenChange={setOpen}>
-          <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-md flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+          <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-md flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
             {/* Fixed Sticky Header */}
-            <div className="shrink-0 flex items-center justify-between border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+            <div className="shrink-0 flex items-center justify-between border-b border-border/60 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:bg-zinc-900/40">
               <div className="flex items-center gap-3 pr-8">
                 <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary dark:bg-primary/20">
                   <PlusCircle className="size-4" />
                 </div>
                 <div className="min-w-0">
-                  <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
+                  <DialogTitle className="truncate text-base font-bold text-foreground sm:text-lg">
                     Ново семейство
                   </DialogTitle>
                   <DialogDescription className="truncate text-xs text-muted-foreground">
@@ -113,18 +113,18 @@ export const CreateFamilyDialog = ({
                     placeholder="Име..."
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="h-9 rounded-xl border-zinc-200 bg-zinc-50/50 text-xs font-medium transition-all focus:bg-white dark:border-zinc-800 dark:bg-zinc-900/50"
+                    className="h-9 rounded-xl border-border bg-zinc-50/50 text-xs font-medium transition-all focus:bg-white dark:bg-zinc-900/50"
                     required
                   />
                 </div>
               </div>
 
               {/* Fixed Sticky Footer */}
-              <div className="shrink-0 flex items-center justify-end gap-2 border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+              <div className="shrink-0 flex items-center justify-end gap-2 border-t border-border/60 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:bg-zinc-900/60">
                 <Button
                   type="button"
                   variant="ghost"
-                  className="h-9 rounded-xl px-4 text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+                  className="h-9 rounded-xl px-4 text-xs font-bold text-muted-foreground hover:text-foreground"
                   onClick={() => setOpen(false)}
                 >
                   Отказ

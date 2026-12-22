@@ -228,11 +228,11 @@ export function DeclarationSignDialog({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-2xl lg:max-w-3xl flex-col gap-0 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-0 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
+      <DialogContent className="flex max-h-[90dvh] sm:max-h-[85vh] w-[calc(100%-1.25rem)] sm:w-full sm:max-w-2xl lg:max-w-3xl flex-col gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card p-0 shadow-2xl [&>button:last-child]:top-3.5 [&>button:last-child]:right-3.5">
         {/* Fixed Sticky Header */}
-        <div className="shrink-0 flex items-center justify-between border-b border-zinc-100 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div className="shrink-0 flex items-center justify-between border-b border-border/60 bg-zinc-50/50 px-4 py-3 sm:px-5 sm:py-3.5 dark:bg-zinc-900/40">
           <div className="min-w-0 pr-8">
-            <DialogTitle className="truncate text-base font-bold text-zinc-900 sm:text-lg dark:text-white">
+            <DialogTitle className="truncate text-base font-bold text-foreground sm:text-lg">
               Декларация за информирано съгласие
             </DialogTitle>
             <p className="truncate text-xs text-muted-foreground">
@@ -243,10 +243,10 @@ export function DeclarationSignDialog({
 
         <div className="custom-scrollbar flex-1 overflow-y-auto overscroll-contain p-3.5 sm:p-4.5 space-y-3.5 min-h-0">
           {hasClient2 && (
-            <div className="mx-auto mb-6 flex max-w-sm gap-2 rounded-lg bg-zinc-100 p-1 dark:bg-zinc-900">
+            <div className="mx-auto mb-6 flex max-w-sm gap-2 rounded-lg bg-muted p-1">
               <button
                 onClick={() => handleSelectClient(1)}
-                className={`flex flex-1 items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-bold transition-all ${selectedClientIndex === 1 ? "bg-white text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-white" : "text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300"}`}
+                className={`flex flex-1 items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-bold transition-all ${selectedClientIndex === 1 ? "bg-card text-foreground shadow-sm" : "text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300"}`}
               >
                 {reservation.clientName || "Клиент 1"}
                 {signedClients.includes(1) && (
@@ -255,7 +255,7 @@ export function DeclarationSignDialog({
               </button>
               <button
                 onClick={() => handleSelectClient(2)}
-                className={`flex flex-1 items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-bold transition-all ${selectedClientIndex === 2 ? "bg-white text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-white" : "text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300"}`}
+                className={`flex flex-1 items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-bold transition-all ${selectedClientIndex === 2 ? "bg-card text-foreground shadow-sm" : "text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300"}`}
               >
                 {reservation.client2Name || "Клиент 2"}
                 {signedClients.includes(2) && (
@@ -272,7 +272,7 @@ export function DeclarationSignDialog({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Трите имена"
-                className="border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900"
+                className="border-border bg-muted/50"
               />
             </div>
             <div className="space-y-2">
@@ -281,7 +281,7 @@ export function DeclarationSignDialog({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="Телефон за връзка"
-                className="border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900"
+                className="border-border bg-muted/50"
               />
               <div className="prose dark:prose-invert max-w-none space-y-4 text-sm text-muted-foreground">
                 <h4 className="mb-2 font-bold text-foreground">
@@ -353,7 +353,7 @@ export function DeclarationSignDialog({
                 value={parentName}
                 onChange={(e) => setParentName(e.target.value)}
                 placeholder="Трите имена на родителя"
-                className="border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900"
+                className="border-border bg-muted/50"
               />
             </div>
           )}
@@ -373,7 +373,7 @@ export function DeclarationSignDialog({
                   Изчисти / Clear
                 </Button>
               </div>
-              <div className="touch-none overflow-hidden rounded-xl border-2 border-dashed border-zinc-300 bg-white dark:border-zinc-700">
+              <div className="touch-none overflow-hidden rounded-xl border-2 border-dashed border-border bg-white">
                 <SignatureCanvas
                   ref={sigCanvasRef}
                   penColor="#1a3399"
@@ -397,7 +397,7 @@ export function DeclarationSignDialog({
                     Изчисти / Clear
                   </Button>
                 </div>
-                <div className="touch-none overflow-hidden rounded-xl border-2 border-dashed border-zinc-300 bg-white dark:border-zinc-700">
+                <div className="touch-none overflow-hidden rounded-xl border-2 border-dashed border-border bg-white">
                   <SignatureCanvas
                     ref={parentSigCanvasRef}
                     penColor="#1a3399"
@@ -410,11 +410,11 @@ export function DeclarationSignDialog({
         </div>
 
         {/* Fixed Sticky Footer */}
-        <div className="shrink-0 flex items-center justify-end gap-2 border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="shrink-0 flex items-center justify-end gap-2 border-t border-border/60 bg-zinc-50/80 px-4 py-2.5 sm:px-5 sm:py-3 dark:bg-zinc-900/60">
           <Button
             type="button"
             variant="ghost"
-            className="h-9 rounded-xl px-4 text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+            className="h-9 rounded-xl px-4 text-xs font-bold text-muted-foreground hover:text-foreground"
             onClick={() => setOpen(false)}
           >
             Отказ
