@@ -868,33 +868,200 @@ export async function getAnnualReportAction(
           ? `${startFormatted} – ${endFormatted}.${year} г.`
           : `${startFormatted}.${year} г.`;
 
-        // Броим проведените лагерни тренировъчни сесии от планера (campId == ev.id или mode == "camp")
-        const campPlannerSessions = plannerSessionsSnap.docs.filter((sDoc) => {
-          const sData = sDoc.data() as { campId?: string; mode?: string };
-          return sData.campId === ev.id || sData.mode === "camp";
-        });
+        // Извличаме реалните лагерни тренировъчни сесии от планера (campId == ev.id или mode == "camp")
+        const campPlannerSessions = plannerSessionsSnap.docs
+          .map((sDoc) => ({
+            id: sDoc.id,
+            ...(sDoc.data() as {
+              campId?: string;
+              mode?: string;
+              date?: string;
+              startTime?: string;
+              endTime?: string;
+              title?: string;
+              location?: string;
+              totalKids?: number;
+              isCancelled?: boolean;
+              cancelledReason?: string;
+              focus?: string;
+              blocks?: Array<{
+                phase?: string;
+                targetDuration?: number;
+                items?: Array<{
+                  exercise?: { name?: string; category?: string };
+                  rotations?: Array<{
+                    exercise?: { name?: string; category?: string };
+                  }>;
+                }>;
+              }>;
+            }),
+          }))
+          .filter((sData) => sData.campId === ev.id || sData.mode === "camp");
+
+        const parseMinutes = (hhmm?: string): number | null => {
+          if (!hhmm || !hhmm.includes(":")) return null;
+          const [h, m] = hhmm.split(":").map(Number);
+          if (!Number.isFinite(h) || !Number.isFinite(m)) return null;
+          return h * 60 + m;
+        };
+
+        const mapLocationBg = (loc?: string): string => {
+          const l = (loc || "").trim().toLowerCase();
+          if (l === "stadium") return "стадион";
+          if (l === "beach") return "плаж";
+          if (l === "hall") return "спортна зала";
+          if (l === "base" || l === "база") return "база";
+          if (l === "outdoor" || l === "outside") return "открито";
+          return loc?.trim() || "база";
+        };
+
+        const completedSessions = campPlannerSessions
+          .filter((s) => !s.isCancelled)
+          .sort((a, b) =>
+            `${a.date || ""} ${a.startTime || ""}`.localeCompare(
+              `${b.date || ""} ${b.startTime || ""}`
+            )
+          );
+        const cancelledSessions = campPlannerSessions.filter((s) =>
+          Boolean(s.isCancelled)
+        );
 
         const realSessionsCount =
           campPlannerSessions.length > 0
-            ? campPlannerSessions.length
-            : (ev.campSessions && ev.campSessions.length) || 12;
+            ? completedSessions.length
+            : (ev.campSessions || []).filter((cs) => cs.type === "training")
+                .length;
 
         // Брой участници
-        let realParticipantsCount = 0;
-        if (campPlannerSessions.length > 0) {
-          const firstWithTotal = campPlannerSessions.find(
-            (s) => Number(s.data().totalKids) > 0
-          );
-          if (firstWithTotal) {
-            realParticipantsCount = Number(firstWithTotal.data().totalKids);
-          }
-        }
+        const kidsCounts = completedSessions
+          .map((s) => Number(s.totalKids) || 0)
+          .filter((n) => n > 0);
+        let realParticipantsCount =
+          kidsCounts.length > 0 ? Math.max(...kidsCounts) : 0;
         if (realParticipantsCount === 0) {
           realParticipantsCount =
             (ev.attendees && ev.attendees.length) ||
             (ev.attendeeMemberIds && ev.attendeeMemberIds.length) ||
-            19;
+            0;
         }
+
+        // Обща продължителност и разпределение по локации
+        let totalMinutes = 0;
+        const locCounts = new Map<string, number>();
+        for (const s of completedSessions) {
+          const locBg = mapLocationBg(s.location);
+          locCounts.set(locBg, (locCounts.get(locBg) || 0) + 1);
+          const sm = parseMinutes(s.startTime);
+          const em = parseMinutes(s.endTime);
+          if (sm !== null && em !== null && em > sm) {
+            totalMinutes += em - sm;
+          } else if (Array.isArray(s.blocks)) {
+            totalMinutes += s.blocks.reduce(
+              (acc, b) => acc + (Number(b.targetDuration) || 0),
+              0
+            );
+          }
+        }
+
+        // Описваме реално проведените тренировки (вместо обявата към родителите)
+        const campFocusAreas: string[] = [];
+        if (completedSessions.length > 0) {
+          const locationSummary = Array.from(locCounts.entries())
+            .map(([loc, count]) => `${loc}: ${count}`)
+            .join(", ");
+          if (locationSummary) {
+            campFocusAreas.push(`Разпределение по локации: ${locationSummary}`);
+          }
+          if (totalMinutes > 0) {
+            const hrs = Math.floor(totalMinutes / 60);
+            const mins = totalMinutes % 60;
+            campFocusAreas.push(
+              `Общ тренировъчен обем: ${hrs} ч.${mins > 0 ? ` ${mins} мин.` : ""} (${completedSessions.length} проведени занимания)`
+            );
+          }
+          const uniqueTitles = Array.from(
+            new Set(
+              completedSessions
+                .map((s) => (s.title || "").trim())
+                .filter(Boolean)
+            )
+          );
+          if (uniqueTitles.length > 0) {
+            campFocusAreas.push(
+              `Проведени тренировъчни модули: ${uniqueTitles.join(", ")}`
+            );
+          }
+        } else {
+          campFocusAreas.push(
+            "Бързина и Експлозивност: Чрез специфични упражнения за работа с крака и реакции.",
+            "Издръжливост: За повишаване на устойчивостта при продължителни мачове и натоварване.",
+            "Ловкост и Координация: За прецизност и бърза смяна на посоката в корта."
+          );
+        }
+
+        const formatShortDate = (iso?: string): string => {
+          if (!iso) return "";
+          const day = iso.split("T")[0];
+          const parts = day.split("-");
+          if (parts.length !== 3) return day;
+          return `${parts[2]}.${parts[1]}`;
+        };
+
+        const sessionLines = completedSessions.map((s) => {
+          const dLabel = formatShortDate(s.date);
+          const timeLabel =
+            s.startTime && s.endTime
+              ? `${s.startTime}–${s.endTime}`
+              : s.startTime || "";
+          const locBg = mapLocationBg(s.location);
+          const kidsLabel =
+            Number(s.totalKids) > 0 ? `, ${s.totalKids} съст.` : "";
+          const meta = [timeLabel, locBg].filter(Boolean).join(", ");
+          return `• ${dLabel}${meta ? ` (${meta})` : ""} — ${(s.title || "Тренировъчно занимание").trim()}${kidsLabel}`;
+        });
+
+        const totalHrs = Math.floor(totalMinutes / 60);
+        const remMins = totalMinutes % 60;
+        const durationText =
+          totalMinutes > 0
+            ? ` с обща продължителност ${totalHrs} ч.${remMins > 0 ? ` ${remMins} мин.` : ""}`
+            : "";
+
+        const locationText =
+          locCounts.size > 0
+            ? ` (${Array.from(locCounts.entries())
+                .map(([l, c]) => `${l}: ${c}`)
+                .join(", ")})`
+            : "";
+
+        const attractionsCount = (ev.campSessions || []).filter((cs) => {
+          const t = String(cs.type || "");
+          return t === "attraction" || t === "leisure";
+        }).length;
+
+        const cancelledNote =
+          cancelledSessions.length > 0
+            ? `\nОтменени занимания (${cancelledSessions.length}): ${cancelledSessions
+                .map((s) => {
+                  const d = formatShortDate(s.date);
+                  const r = s.cancelledReason ? ` (${s.cancelledReason})` : "";
+                  return `${d} — ${(s.title || "Занимание").trim()}${r}`;
+                })
+                .join("; ")}.`
+            : "";
+
+        const campDescription =
+          completedSessions.length > 0
+            ? [
+                `В рамките на лагера в ${ev.location || "ММЦ Приморско"} (${dateRange}) бяха проведени ${completedSessions.length} тренировъчни занимания${durationText}${locationText}${realParticipantsCount > 0 ? ` с участие на до ${realParticipantsCount} състезатели` : ""}.`,
+                `Проведени занимания по график:\n${sessionLines.join("\n")}${cancelledNote}`,
+                attractionsCount > 0
+                  ? `Допълнително в лагерната програма бяха реализирани ${attractionsCount} възстановителни и екипни занимания.`
+                  : "",
+              ]
+                .filter(Boolean)
+                .join("\n\n")
+            : `В рамките на лагера в ${ev.location || "ММЦ Приморско"} (${dateRange}) се осъществиха ${realSessionsCount} интензивни тренировъчни занимания, посветени на цялостната подготовка на състезателите на „Бадминтон клуб Гълъбово”.`;
 
         dynamicCamp = {
           title: ev.title || `Летен спортно-подготвителен лагер ${year}`,
@@ -905,14 +1072,8 @@ export async function getAnnualReportAction(
             : ev.location || "ММЦ Приморско",
           sessionsCount: realSessionsCount,
           participantsCount: realParticipantsCount,
-          focusAreas: [
-            "Бързина и Експлозивност: Чрез специфични упражнения за работа с крака и реакции.",
-            "Издръжливост: За повишаване на устойчивостта при продължителни мачове и натоварване.",
-            "Ловкост и Координация: За прецизност и бърза смяна на посоката в корта.",
-          ],
-          description:
-            ev.description ||
-            `В рамките на лагера се осъществиха ${realSessionsCount} интензивни тренировъчни занимания, посветени на цялостната подготовка на състезателите на „Бадминтон клуб Гълъбово”.`,
+          focusAreas: campFocusAreas,
+          description: campDescription,
         };
       }
     });
