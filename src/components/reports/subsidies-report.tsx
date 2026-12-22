@@ -81,7 +81,8 @@ import {
   type SubsidyPointGroupId,
 } from "@/lib/subsidy-points";
 import {
-  findBestTripCombinations,
+  findStrategicTripCombinations,
+  isNationalChampionshipTrip,
   type SubsidyCombinationSuggestion,
 } from "@/lib/subsidy-solver";
 import { cn } from "@/lib/utils";
@@ -99,6 +100,7 @@ import {
 } from "@/types/subsidy.types";
 
 import { SubsidyPrintPackageDialog } from "./SubsidyPrintPackageDialog";
+import { SubsidyTripBalancerPanel } from "./SubsidyTripBalancerPanel";
 
 const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
 
@@ -385,10 +387,14 @@ export default function SubsidiesReport({
       return true;
     });
 
-    const found = findBestTripCombinations(
-      pool.map((t) => ({ id: t.id, totalEUR: t.totalEUR })),
-      totals.remainingForTrips,
-      3
+    const found = findStrategicTripCombinations(
+      pool.map((t) => ({
+        id: t.id,
+        totalEUR: t.totalEUR,
+        title: t.title,
+        isNational: isNationalChampionshipTrip(t.title),
+      })),
+      totals.remainingForTrips
     );
 
     if (found.length === 0) {
@@ -1367,13 +1373,14 @@ export default function SubsidiesReport({
                     : "border-indigo-200 bg-indigo-50/50 hover:bg-indigo-100/60 dark:border-indigo-800 dark:bg-indigo-950/20"
                 )}
               >
-                <div className="flex w-full items-center justify-between font-bold">
-                  <span>
-                    Вариант {idx + 1} ({sug.tripIds.length} ком.)
+                <div className="flex w-full items-center justify-between gap-2 font-bold">
+                  <span className="truncate">
+                    {sug.label || `Вариант ${idx + 1}`} ({sug.tripIds.length}{" "}
+                    ком.)
                   </span>
                   <Badge
                     className={cn(
-                      "text-[10px]",
+                      "shrink-0 text-[10px]",
                       sug.exactMatch
                         ? "bg-emerald-600 text-white"
                         : "bg-indigo-600 text-white"
@@ -1386,6 +1393,11 @@ export default function SubsidiesReport({
                 </div>
                 <span className="mt-1 text-[11px] text-muted-foreground">
                   Общо командировки: <strong>{sug.sumEUR.toFixed(2)} €</strong>
+                  {(sug.nationalCount || 0) > 0 && (
+                    <span className="ml-2 font-semibold text-amber-700 dark:text-amber-400">
+                      • {sug.nationalCount} ДП
+                    </span>
+                  )}
                 </span>
                 <span className="mt-1 text-[10px] font-medium text-indigo-700 dark:text-indigo-400">
                   Кликни за прилагане →
@@ -1440,6 +1452,12 @@ export default function SubsidiesReport({
             )}
           </div>
         </div>
+
+        <SubsidyTripBalancerPanel
+          selectedTrips={totals.selectedTripsList}
+          targetEUR={totals.remainingForTrips}
+          onOpenTrip={(trip) => setOpenedTrip(trip)}
+        />
 
         {/* Подсказка за изравняване при превишение (гориво / километри) */}
         {isOverBudget &&

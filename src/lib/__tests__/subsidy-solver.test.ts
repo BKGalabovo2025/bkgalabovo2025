@@ -1,42 +1,41 @@
 import { describe, expect, it } from "vitest";
 
-import { findBestTripCombinations } from "@/lib/subsidy-solver";
+import {
+  findStrategicTripCombinations,
+  isNationalChampionshipTrip,
+} from "@/lib/subsidy-solver";
 
-describe("findBestTripCombinations", () => {
-  it("finds an exact 0.00 EUR match when one exists", () => {
-    const trips = [
-      { id: "t1", totalEUR: 500 },
-      { id: "t2", totalEUR: 1200.5 },
-      { id: "t3", totalEUR: 730.5 },
-      { id: "t4", totalEUR: 2000 },
-    ];
-    // 6580 - 489 - 1260 - 900 = 3931; t2 + t3 + t4 = 3931.00
-    const suggestions = findBestTripCombinations(trips, 3931);
-    expect(suggestions.length).toBeGreaterThan(0);
-    expect(suggestions[0].exactMatch).toBe(true);
-    expect(suggestions[0].differenceEUR).toBe(0);
-    expect(suggestions[0].sumEUR).toBe(3931);
-    expect(new Set(suggestions[0].tripIds)).toEqual(
-      new Set(["t2", "t3", "t4"])
-    );
+describe("isNationalChampionshipTrip", () => {
+  it("detects Bulgarian national championship titles", () => {
+    expect(
+      isNationalChampionshipTrip("Държавен личен шампионат U13 Първомай")
+    ).toBe(true);
+    expect(
+      isNationalChampionshipTrip("ДОП за юноши и девойки под 15 години")
+    ).toBe(true);
+    expect(isNationalChampionshipTrip("ДЛШ мъже и жени")).toBe(true);
+    expect(isNationalChampionshipTrip("Турнир за купа Гълъбово")).toBe(false);
   });
+});
 
-  it("finds closest match when exact 0.00 EUR is impossible", () => {
+describe("findStrategicTripCombinations", () => {
+  it("returns distinct variants prioritizing national championships", () => {
     const trips = [
-      { id: "t1", totalEUR: 400 },
-      { id: "t2", totalEUR: 600 },
+      { id: "n1", totalEUR: 520, title: "Държавно първенство U15" },
+      { id: "n2", totalEUR: 480, title: "ДЛШ U13 Първомай" },
+      { id: "r1", totalEUR: 1000, title: "Приятелски турнир Хасково" },
+      { id: "r2", totalEUR: 350, title: "Открит турнир Стара Загора" },
     ];
-    const suggestions = findBestTripCombinations(trips, 950);
-    expect(suggestions.length).toBeGreaterThan(0);
-    expect(suggestions[0].exactMatch).toBe(false);
-    expect(suggestions[0].sumEUR).toBe(1000);
-    expect(suggestions[0].differenceEUR).toBe(-50);
-  });
 
-  it("returns empty array when targetEUR <= 0 or trips are empty", () => {
-    expect(findBestTripCombinations([{ id: "t1", totalEUR: 100 }], 0)).toEqual(
-      []
+    const variants = findStrategicTripCombinations(trips, 1000);
+    expect(variants.length).toBeGreaterThanOrEqual(2);
+    expect(variants[0].label).toContain("Държавни първенства");
+    expect(variants[0].nationalCount).toBe(2);
+    expect(variants[0].exactMatch).toBe(true);
+
+    const fewest = variants.find((v) =>
+      v.label?.includes("Най-малко командировки")
     );
-    expect(findBestTripCombinations([], 1000)).toEqual([]);
+    expect(fewest?.tripIds).toEqual(["r1"]);
   });
 });
