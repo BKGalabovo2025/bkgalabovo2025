@@ -1119,17 +1119,80 @@ export async function getAnnualReportAction(
 
       if (isPublicEvent) {
         const dateFormatted =
-          dObj.toLocaleDateString("bg-BG", {
-            day: "2-digit",
-            month: "2-digit",
-            year: "numeric",
-          }) + " г.";
+          dObj
+            .toLocaleDateString("bg-BG", {
+              day: "2-digit",
+              month: "2-digit",
+              year: "numeric",
+            })
+            .replace(/\s*г\.?\s*$/i, "") + " г.";
+
+        const rawDesc = (ev.description || "").trim();
+        const partnerLabel =
+          ev.location || "Община Гълъбово / Партньорско училище";
+
+        const buildDemoNarrative = (
+          title: string,
+          location: string,
+          source: string
+        ): string => {
+          const lower = source.toLowerCase();
+          if (!source) {
+            return `„Бадминтон клуб Гълъбово“ проведе открито демонстративно събитие в ${location}, насочено към популяризирането на бадминтона и насърчаването на активния начин на живот сред децата и младежите.`;
+          }
+
+          const highlights: string[] = [];
+          if (lower.includes("загряв") || lower.includes("открив")) {
+            highlights.push(
+              "динамично откриване с обща разгрявка и запознаване с основните правила на играта"
+            );
+          }
+          if (
+            lower.includes("отборн") ||
+            lower.includes("щафет") ||
+            lower.includes("снайпер") ||
+            lower.includes("ловкост")
+          ) {
+            highlights.push(
+              "отборни състезателни игри за бързина, баланс и ловкост, които въвлякоха учениците в дух на спортсменство"
+            );
+          }
+          if (lower.includes("свободн") && lower.includes("корт")) {
+            highlights.push(
+              "практически занимания на корта с треньора на клуба и преподавателите"
+            );
+          }
+          if (
+            lower.includes("сервиз") ||
+            lower.includes("предизвикателств") ||
+            lower.includes("шоу")
+          ) {
+            highlights.push(
+              "демонстративен шоу-мач и атрактивни предизвикателства за точен сервиз"
+            );
+          }
+          if (lower.includes("награжд")) {
+            highlights.push(
+              "тържествено награждаване на най-активните участници"
+            );
+          }
+
+          if (highlights.length >= 2) {
+            const head = highlights.slice(0, -1).join(", ");
+            const tail = highlights[highlights.length - 1];
+            return `В рамките на инициативата „${title}“ в ${location} „Бадминтон клуб Гълъбово“ превърна спортния ден в истински празник за учениците. Програмата обедини ${head} и ${tail}, като показа достъпността, динамиката и отборния дух на бадминтона.`;
+          }
+
+          // Общ интелигентен преразказ, ако описанието има нестандартни елементи
+          const clean = source.replace(/\s+/g, " ").trim();
+          return `В рамките на „${title}“ (${location}) клубът представи бадминтона пред местната общност и подрастващите чрез практическа и ангажираща програма: ${clean.charAt(0).toLowerCase()}${clean.slice(1)}${clean.endsWith(".") ? "" : "."}`;
+        };
 
         dynamicDemonstrations.push({
           id: ev.id,
           title: ev.title,
           date: dateFormatted,
-          partner: ev.location || "Община Гълъбово / Партньорско училище",
+          partner: partnerLabel,
           participants:
             (ev.attendees &&
               ev.attendees
@@ -1137,9 +1200,7 @@ export async function getAnnualReportAction(
                 .filter(Boolean)
                 .join(", ")) ||
             "Ученици и младежи",
-          description:
-            ev.description ||
-            "Демонстрация и популяризиране на бадминтона за насърчаване на физическата активност сред децата.",
+          description: buildDemoNarrative(ev.title, partnerLabel, rawDesc),
         });
       }
     });
@@ -1579,7 +1640,10 @@ export async function getAnnualReportAction(
 
       demonstrations: {
         list: dynamicDemonstrations,
-        description: `През ${year} година клубът организира и участва в ${dynamicDemonstrations.length} обществени спортни инициативи и демонстрации за популяризиране на бадминтона в град Гълъбово.`,
+        description:
+          dynamicDemonstrations.length === 1
+            ? `През ${year} година „Бадминтон клуб Гълъбово“ организира и проведе 1 обществена спортна инициатива и демонстрация, с която популяризира бадминтона и активния начин на живот сред учениците и младежите в град Гълъбово.`
+            : `През ${year} година „Бадминтон клуб Гълъбово“ организира и участва в ${dynamicDemonstrations.length} обществени спортни инициативи и демонстрации за популяризиране на бадминтона и активния начин на живот в град Гълъбово.`,
       },
 
       medalsAnalysis: {

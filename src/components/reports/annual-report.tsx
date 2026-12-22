@@ -902,7 +902,8 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
             variant="outline"
             className="rounded-full bg-pink-50/50 text-pink-700 dark:bg-pink-950/30 dark:text-pink-300 border-none font-semibold text-xs"
           >
-            {report.demonstrations.list.length} събития
+            {report.demonstrations.list.length}{" "}
+            {report.demonstrations.list.length === 1 ? "събитие" : "събития"}
           </Badge>
         </div>
 
