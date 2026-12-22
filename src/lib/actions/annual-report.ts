@@ -643,6 +643,7 @@ export async function getAnnualReportAction(
     const monthlyCounts = new Array(12).fill(0);
     const countedSessionKeys = new Set<string>();
     const countedEventIds = new Set<string>();
+    let freeTrainingsCount = 0;
 
     // 1A. Тренировъчни събития от календарната колекция events
     eventsSnap.docs.forEach((d) => {
@@ -653,6 +654,7 @@ export async function getAnnualReportAction(
 
       const typeLower = (ev.type || "").toLowerCase();
       const titleLower = (ev.title || "").toLowerCase();
+      const descLower = (ev.description || "").toLowerCase();
       const isTraining =
         typeLower === "training" ||
         typeLower === "trening" ||
@@ -667,6 +669,14 @@ export async function getAnnualReportAction(
           const m = dObj.getMonth();
           if (m >= 0 && m < 12) {
             monthlyCounts[m]++;
+          }
+          const isFree =
+            titleLower.includes("безплатн") ||
+            descLower.includes("безплатн") ||
+            typeLower.includes("free") ||
+            Boolean((ev as { isFree?: boolean }).isFree);
+          if (isFree) {
+            freeTrainingsCount++;
           }
         }
       }
@@ -741,7 +751,34 @@ export async function getAnnualReportAction(
     // РАЗДЕЛ 3: СЪСТЕЗАНИЯ, ОРГАНИЗИРАНИ ОТ БК ГЪЛЪБОВО
     // Правило: провеждани в зала "Енергетик" / Гълъбово или с организатор БК Гълъбово
     // -------------------------------------------------------------
-    const dynamicOrganizedTournaments: OrganizedTournament[] = [];
+    const organizedWithSort: Array<{
+      sortMs: number;
+      item: OrganizedTournament;
+    }> = [];
+
+    const formatCleanBgDate = (dObj: Date): string =>
+      dObj
+        .toLocaleDateString("bg-BG", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        })
+        .replace(/\s*г\.?\s*$/i, "") + " г.";
+
+    const translateCategoriesBg = (cats?: string[]): string => {
+      if (!cats || cats.length === 0) return "";
+      const map: Record<string, string> = {
+        singles: "Единично",
+        doubles: "Двойки",
+        mixed: "Смесени двойки",
+        mixed_doubles: "Смесени двойки",
+        team: "Отборно",
+      };
+      return cats
+        .map((c) => map[c.trim().toLowerCase()] || c.trim())
+        .filter(Boolean)
+        .join(", ");
+    };
 
     // Търсене в tournaments с коректно парсване на Firestore Timestamp
     tournamentsSnap.docs.forEach((d) => {
@@ -773,21 +810,24 @@ export async function getAnnualReportAction(
         const mIdx = dObj.getMonth();
         const monthName = BULGARIAN_MONTHS[mIdx] || "Месец";
         const titleLower = (t.title || "").toLowerCase();
-        dynamicOrganizedTournaments.push({
-          id: d.id,
-          title: (t.title || "Турнир по бадминтон").trim(),
-          month: monthName,
-          dateRange: `${dObj.toLocaleDateString("bg-BG")} г.`,
-          location: t.location || 'Спортна зала "Енергетик" град Гълъбово',
-          ageGroups:
-            t.ageCategory ||
-            (t.categories && t.categories.join(", ")) ||
-            "Всички възрастови групи",
-          type: titleLower.includes("национал")
-            ? "national"
-            : titleLower.includes("колед")
-              ? "thematic"
-              : "internal",
+        organizedWithSort.push({
+          sortMs: dObj.getTime(),
+          item: {
+            id: d.id,
+            title: (t.title || "Турнир по бадминтон").trim(),
+            month: monthName,
+            dateRange: formatCleanBgDate(dObj),
+            location: t.location || 'Спортна зала "Енергетик" град Гълъбово',
+            ageGroups:
+              t.ageCategory ||
+              translateCategoriesBg(t.categories) ||
+              "Всички възрастови групи",
+            type: titleLower.includes("национал")
+              ? "national"
+              : titleLower.includes("колед")
+                ? "thematic"
+                : "internal",
+          },
         });
       }
     });
@@ -816,28 +856,36 @@ export async function getAnnualReportAction(
           ""
         )
       ) {
-        const alreadyAdded = dynamicOrganizedTournaments.some(
-          (t) => t.title.toLowerCase() === ev.title.trim().toLowerCase()
+        const alreadyAdded = organizedWithSort.some(
+          (entry) =>
+            entry.item.title.toLowerCase() === ev.title.trim().toLowerCase()
         );
         if (!alreadyAdded) {
           const mIdx = dObj.getMonth();
           const monthName = BULGARIAN_MONTHS[mIdx] || "Месец";
-          dynamicOrganizedTournaments.push({
-            id: ev.id,
-            title: ev.title.trim(),
-            month: monthName,
-            dateRange: `${dObj.toLocaleDateString("bg-BG")} г.`,
-            location: ev.location || 'Спортна зала "Енергетик" град Гълъбово',
-            ageGroups: "Деца, подрастващи и любители",
-            type: titleLower.includes("национал")
-              ? "national"
-              : titleLower.includes("колед")
-                ? "thematic"
-                : "internal",
+          organizedWithSort.push({
+            sortMs: dObj.getTime(),
+            item: {
+              id: ev.id,
+              title: ev.title.trim(),
+              month: monthName,
+              dateRange: formatCleanBgDate(dObj),
+              location: ev.location || 'Спортна зала "Енергетик" град Гълъбово',
+              ageGroups: "Деца, подрастващи и любители",
+              type: titleLower.includes("национал")
+                ? "national"
+                : titleLower.includes("колед")
+                  ? "thematic"
+                  : "internal",
+            },
           });
         }
       }
     });
+
+    const dynamicOrganizedTournaments: OrganizedTournament[] = organizedWithSort
+      .sort((a, b) => a.sortMs - b.sortMs)
+      .map((e) => e.item);
 
     // -------------------------------------------------------------
     // РАЗДЕЛ 4: ЛЕТЕН СПОРТЕН ЛАГЕР - Динамично от календара и планера
@@ -1876,7 +1924,10 @@ export async function getAnnualReportAction(
       trainings: {
         monthly: monthlyStats,
         totalCount: totalTrainings,
-        description: `През ${year} година „Бадминтон клуб Гълъбово” осигури целогодишен тренировъчен процес за всички възрастови групи – от подрастващи състезатели до любители и ветерани, с общо ${totalTrainings} проведени и надлежно регистрирани тренировъчни занимания.`,
+        description:
+          freeTrainingsCount > 0
+            ? `През ${year} година „Бадминтон клуб Гълъбово” осигури целогодишен тренировъчен процес за всички възрастови групи – от подрастващи състезатели до любители и ветерани, с общо ${totalTrainings} проведени и надлежно регистрирани занимания (${Math.max(0, totalTrainings - freeTrainingsCount)} редовни тренировки за състезатели на клуба и ${freeTrainingsCount} безплатни отворени тренировки за деца, които не са състезатели на клуба).`
+            : `През ${year} година „Бадминтон клуб Гълъбово” осигури целогодишен тренировъчен процес за всички възрастови групи – от подрастващи състезатели до любители и ветерани, с общо ${totalTrainings} проведени и надлежно регистрирани тренировъчни занимания (включително редовни тренировки и безплатни отворени занимания за деца, които не са състезатели на клуба).`,
       },
 
       competitions: {
