@@ -1434,12 +1434,17 @@ export async function getAnnualReportAction(
         return "national";
       }
       if (
+        titleLower.includes("зоналн") ||
+        /(^|[\s:„"'-])зона([\s:„"'-]|$)/i.test(titleLower)
+      ) {
+        return "zonal";
+      }
+      if (
         titleLower.includes("държавн") ||
+        titleLower.includes("държавен") ||
         titleLower.includes("длп") ||
         titleLower.includes("доп") ||
-        titleLower.includes("длш") ||
-        titleLower.includes("зоналн") ||
-        titleLower.includes("зона")
+        titleLower.includes("длш")
       ) {
         return "state";
       }
@@ -1770,6 +1775,72 @@ export async function getAnnualReportAction(
         e
       );
     }
+
+    // Канонично премахване на дублирани медали (двойки A/B vs B/A и припокриване между RTF и standings_report_docs)
+    const normTournamentKey = (raw: string): string =>
+      (raw || "")
+        .toLowerCase()
+        .replace(/^командировка\s*:\s*/i, "")
+        .replace(/[„“"'.,–—-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    const extractNormalizedAthletes = (m: CompetitionMedal): string[] => {
+      const parts = [
+        ...(m.athleteName || "").split(/\s*\/\s*/),
+        ...(m.partnerName ? (m.partnerName || "").split(/\s*\/\s*/) : []),
+      ]
+        .map((p) => p.toLowerCase().replace(/\s+/g, " ").trim())
+        .filter(Boolean);
+      return Array.from(new Set(parts)).sort();
+    };
+
+    const medalDetailScore = (m: CompetitionMedal): number =>
+      (m.ageGroup && m.ageGroup !== "Обща / Неуточнена" ? 2 : 0) +
+      (m.category ? 2 : 0) +
+      (m.partnerName ? 1 : 0) +
+      (m.athleteId ? 1 : 0) +
+      (m.sourceAttachmentName ? 1 : 0);
+
+    const dedupedByKey = new Map<string, CompetitionMedal>();
+    for (const m of detectedMedals) {
+      const tKey = normTournamentKey(m.tournamentName);
+      const athletes = extractNormalizedAthletes(m);
+      const pairKey = athletes.join("|");
+      const key = `${tKey}::${m.place}::${pairKey}`;
+      const existing = dedupedByKey.get(key);
+      if (!existing || medalDetailScore(m) > medalDetailScore(existing)) {
+        dedupedByKey.set(key, m);
+      }
+    }
+
+    // Ако от един и същи файл има едновременно двойка (A/B) и неясен запис само с A (без уточнена дисциплина сингъл) за същото място, махаме дубликата
+    const allDeduped = Array.from(dedupedByKey.values());
+    const finalMedals = allDeduped.filter((m) => {
+      const athletes = extractNormalizedAthletes(m);
+      if (athletes.length !== 1) return true;
+      const isGenericStandingsRow =
+        m.id.startsWith("standings_") && !m.partnerName;
+      if (!isGenericStandingsRow) return true;
+      const tKey = normTournamentKey(m.tournamentName);
+      const fileKey = (m.sourceAttachmentName || "").toLowerCase().trim();
+      const singleName = athletes[0];
+      const shadowedByPair = allDeduped.some((other) => {
+        if (other === m) return false;
+        if (other.place !== m.place) return false;
+        if (normTournamentKey(other.tournamentName) !== tKey) return false;
+        const otherFile = (other.sourceAttachmentName || "")
+          .toLowerCase()
+          .trim();
+        if (fileKey && otherFile && fileKey !== otherFile) return false;
+        const otherAthletes = extractNormalizedAthletes(other);
+        return otherAthletes.length > 1 && otherAthletes.includes(singleName);
+      });
+      return !shadowedByPair;
+    });
+
+    detectedMedals.length = 0;
+    detectedMedals.push(...finalMedals);
 
     // Изчисляване на обобщените статистики за медалистите
     const zonalCount = detectedMedals.filter(

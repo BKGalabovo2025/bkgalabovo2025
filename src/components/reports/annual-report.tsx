@@ -1009,7 +1009,7 @@ ${report.demonstrations.list.map((d) => `• ${d.title} (${d.date}): ${d.descrip
           <div className="flex items-center justify-between rounded-xl border border-border/70 bg-muted/40 p-3 dark:bg-zinc-950/40">
             <div>
               <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
-                Държавни (ДЛШ, ДОП, Зони)
+                Държавни (ДЛШ, ДОП)
               </span>
               <div className="text-xl font-bold text-foreground">
                 {report.medalsAnalysis.stateCount +
