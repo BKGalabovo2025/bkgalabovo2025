@@ -150,7 +150,7 @@
 - **Тестове / Критерии:** `typecheck` + визуална проверка + Lighthouse A11y 100.
 
 ### `PE-005` — `P2 – MEDIUM` — Поетапно разделяне на най-големите TSX компоненти (`>= 1500` реда)
-- **Статус:** `IMPROVEMENT` (одобрено като поетапен принцип при бъдещи промени — без рисково масово пренаписване) | **Модул:** Поддържаемост / Архитектура | **Одобрение:** `APPROVED (2026-12-22)`
+- **Статус:** `POLISHED – VERIFIED` *(първа безопасна стъпка: извлечен `AttendanceListTemplate.tsx` [415 р.] от `BusinessTripPdfTemplates.tsx` [`4224 → 3887 р.`], нулева промяна във визуалния PDF резултат)* | **Модул:** Поддържаемост / Архитектура | **Одобрение:** `APPROVED (2026-12-22)`
 - **Местоположение:** **17 файла** (топ 3: `BusinessTripPdfTemplates.tsx` 4224 р., `ShadowSetupForm.tsx` 2860 р., `AccountingClient.tsx` 2761 р.; плюс нови над 1500 р.: `standings-report.tsx` 1641 р., `ParentAdminContext.tsx` 1562 р.).
 - **Препоръчано:** Извличане на логически подкомпоненти при следваща промяна в съответния модул — без масово рисково пренаписване.
 - **Тестове / Критерии:** `typecheck` + `vitest` + проверка на рендерирането.
@@ -202,4 +202,5 @@
 | 2026-12-22 | `PE-004` | 🔄 Пакет 1 завършен: мигрирани 11 админ навигационни и layout файла (`SettingsLayoutClient`, `PartnersNav`, `SalesNav`, `CertificatesNav`, `CertificatesLayoutClient`, `InventoryNav`, `InventoryHeader`, `FeedbackNav`, `FeedbackLayoutClient`, `CatalogsNav`, `CourtsOccupancyCard`) към семантични токени. Тъмните публични портали (`home/`, `layout/public-*`) са запазени нарочно. | `ed78bd78` |
 | 2026-12-22 | `PE-004` | 🔄 Пакет 2 завършен: мигрирани **13 файла** (`marketing`, `declarations`, `rankings`, `camps`, `families`, `accounting` — **106** двойки светли/тъмни класове заменени със семантични токени `bg-card`, `bg-muted`, `text-foreground`, `text-muted-foreground`, `border-border`). | `84376d7b` |
 | 2026-12-22 | `PE-004` | ✅ `POLISHED – VERIFIED` — Пакет 3 завършен: мигрирани **103 файла** (**1,269** двойки светли/тъмни класове в `tournaments`, `reservations`, `finances`, `schedule`, `reports`, `documents`, `members`, `business-trips`, `parents`, `shared`, `training`). Тъмните публични портали (`home/`, `layout/public-*`) и `Pdf*`/`Print*` шаблоните са умишлено запазени. | `184842c2` |
-| 2026-12-22 | `PE-005`..`PE-010` | ✅ Завършен преглед на `PE-005`..`PE-010`: `PE-007` почистен (`active-session-client.tsx:77` `console.log`→`console.warn`; 0 реални `TODO`/`FIXME`), `PE-006`/`PE-008` инвентаризирани, `PE-010` `npm audit` = **0 critical** уязвимости, `PE-009` честно отбелязан `NOT VERIFIED` (липсват `firebase` CLI и `java`). | pending commit |
+| 2026-12-22 | `PE-005`..`PE-010` | ✅ Завършен преглед на `PE-005`..`PE-010`: `PE-007` почистен (`active-session-client.tsx:77` `console.log`→`console.warn`; 0 реални `TODO`/`FIXME`), `PE-006`/`PE-008` инвентаризирани, `PE-010` `npm audit` = **0 critical** уязвимости, `PE-009` честно отбелязан `NOT VERIFIED` (липсват `firebase` CLI и `java`). | `c897cf33` |
+| 2026-12-22 | `PE-005` | ✅ Извлечен `pdf-templates/AttendanceListTemplate.tsx` от `BusinessTripPdfTemplates.tsx` (`4224 → 3887` реда) със 100% запазен изглед. | pending commit |
