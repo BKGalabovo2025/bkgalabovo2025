@@ -13,6 +13,12 @@ const publicPrefixes = [
   "/sign",
 ];
 
+const protectedFeedbackPrefixes = [
+  "/feedback/campaigns",
+  "/feedback/submissions",
+  "/feedback/templates",
+];
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -21,8 +27,14 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // 2. Allow public prefixes
-  if (publicPrefixes.some((prefix) => pathname.startsWith(prefix))) {
+  // 2. Allow public prefixes (except protected admin /feedback/* subroutes)
+  const isProtectedFeedbackSubroute = protectedFeedbackPrefixes.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+  );
+  if (
+    !isProtectedFeedbackSubroute &&
+    publicPrefixes.some((prefix) => pathname.startsWith(prefix))
+  ) {
     return NextResponse.next();
   }
 
@@ -66,6 +78,9 @@ export const config = {
     "/declarations/:path*",
     "/marketing/:path*",
     "/feedback",
+    "/feedback/campaigns/:path*",
+    "/feedback/submissions/:path*",
+    "/feedback/templates/:path*",
     "/recovery/:path*",
     "/settings/:path*",
     "/parents/:path*",

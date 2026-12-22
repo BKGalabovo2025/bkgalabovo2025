@@ -364,3 +364,86 @@ _(Няма нови отворени високи дефекти — `A1-SEC-001
 - Единственото реално оперативно условие остава дневната квота на основния Firestore (`A4-OPS-001`) + синхронизацията `A6-UX-002` след нулирането ѝ.
 
 > **Важно:** По време на този одит **не са променяни код, база данни или конфигурации** — актуализиран е единствено `AUDIT_5_MASTER.md`. Изчаква се изрично индивидуално одобрение по конкретен ID преди изпълнение на която и да е задача.
+
+
+---
+
+# 8. ПЕРИОДИЧЕН ОДИТ ЦИКЪЛ (`2026-12-22`, Commit `3eb14f4f`)
+
+**Дата:** 2026-12-22  
+**Commit / Версия:** `3eb14f4f` (branch `main`, синхронизиран с `origin/main`)  
+**Режим:** Строго read-only одит по `MASTER_PROMPT_ODIT_1-6.md` (променен е само `AUDIT_5_MASTER.md`; **без** промени по код, база данни или конфигурации).
+
+## 8.1. Проверен базов статус (живи команди)
+
+| Проверка | Команда | Резултат |
+| :--- | :--- | :--- |
+| TypeScript | `npm run typecheck` | ✅ 0 грешки |
+| Циклични зависимости | `npm run check:circular` | ✅ 0 цикъла в **`1249` файла** |
+| Lighthouse Gate (на push `3eb14f4f`) | `node scripts/lighthouse-gate.js --local` | ✅ **100 / 100 / 100 / 100** на всички 4 маршрута |
+| Vitest (`test:changed` на `20468728` / `3eb14f4f`) | `vitest run --changed origin/main` | ✅ 33/33 (206 теста) + 3/3 (12 теста) |
+| Жив одит на 2-те Firestore бази | `bkgalabovo2025` vs `bkgalabovo2025-backup` | ✅ **100% уеднаквени** (139/139 файла + всички колекции) |
+| Динамичен двупосочен sync | `src/app/api/cron/sync-backup/route.ts` | ✅ `WORKING AS EXPECTED` (`listCollections()` + `sites/{siteId}/*` + `uploaded_files/{id}/chunks`) |
+| `test:rules` / пълен `test:e2e` | — | ⚠️ `NOT VERIFIED` (изискват Firebase Emulators / Playwright) |
+
+## 8.2. Обновени и нови констатации (ОДИТ 1–6)
+
+### `A3-RBAC-005` — Остатъчни `ensureAdminFromSession()` извиквания в `src/lib/actions/`
+- **Категория:** ОДИТ 3 (RBAC & Multi-Tenant Isolation)
+- **Статус:** `POTENTIAL RISK`
+- **Критичност:** **Средно**
+- **Местоположение:** **34** извиквания в **15 файла**:
+  - `src/lib/actions/trainings.ts` (8)
+  - `src/lib/actions/feedback.ts` (4)
+  - `src/lib/actions/sales.ts` (3)
+  - `src/lib/actions/audit.ts` (2), `certificate-ai-actions.ts` (2), `certificate-issuance-server.ts` (2), `dashboard.ts` (2), `declarations.ts` (2), `general-services-server.ts` (2), `recovery-services-server.ts` (2)
+  - `src/lib/actions/certificate-templates-server.ts` (1), `members.ts` (1), `parent-portal.ts` (1), `products-server.ts` (1), `site.ts` (1)
+- **Доказателство:** `Select-String -Path "src/lib/actions/*.ts" -Pattern "ensureAdminFromSession\("`.
+- **Препоръчано решение:** Поетапна проверка и миграция към `ensureAdminWithSite(undefined, siteId)` там, където action-ът оперира с `siteId`-изолирани данни.
+
+### `A4-OPS-002` — Остатъчни `.limit(1000)` / `.limit(2000)` Firestore четения без общ кеш (Spark квота)
+- **Категория:** ОДИТ 1 (Performance / FinOps — 100% безплатна инфраструктура) & ОДИТ 3 (Production)
+- **Статус:** `POTENTIAL RISK`
+- **Критичност:** **Средно**
+- **Местоположение:**
+  - `src/lib/actions/business-trips.ts` (редове 106, 228: `limit(1000)`; 1138, 1144: `limit(2000)`)
+  - `src/lib/actions/rankings.ts` (ред 102: `limit(2000)`)
+  - `src/lib/actions/invoices.ts` (редове 107, 112, 520: `limit(1000)`)
+  - `src/lib/actions/parent-portal.ts` (ред 1953: `limit(1000)`)
+  - `src/lib/actions/standings-report.ts` (`linkTeamStandingToAttendeesAction`: чете `events`, `business_trips`, `members` при клик)
+- **Контекст:** По-голямата част от проблема (`A4-OPS-001`) беше смекчена в `20468728` (15 мин кеш на `standings_insights`, премахнат клиентски слушател за таксите, еднократно `getDocs` за минали събития, `CIRCUIT_RESET_MS` 60 мин).
+- **Препоръчано решение:** 100% безплатно кеширане през `serverCache` / Next.js `unstable_cache` (с `revalidateTag` при запис) и филтриране по диапазон на година.
+
+### `A4-DESIGN-002` — Сурови Tailwind цветови токени (`zinc-*`, `slate-*`, `gray-*`)
+- **Категория:** ОДИТ 4 (Design System)
+- **Статус:** `IMPROVEMENT`
+- **Критичност:** **Ниско**
+- **Доказателство (рекурсивно сканиране на `1249` файла):** `zinc-*` (**5075**), `slate-*` (**516**), `gray-*` (**69**).
+- **Препоръчано решение:** Поетапна миграция по модули към семантични токени (`bg-card`, `bg-muted`, `text-foreground`, `text-muted-foreground`, `border-border`).
+
+### `A5-ARCH-005` (актуализиран) — TSX файлове с `>= 1500` реда
+- **Категория:** ОДИТ 1 (Code Quality) & ОДИТ 5 (Архитектурна консолидация)
+- **Статус:** `IMPROVEMENT`
+- **Критичност:** **Ниско**
+- **Доказателство:** **17 файла** (спрямо 15 при предишния одит):
+  - Топ 3: `BusinessTripPdfTemplates.tsx` (**4224 р.**), `ShadowSetupForm.tsx` (**2860 р.**), `AccountingClient.tsx` (**2761 р.**)
+  - Нови над 1500 р.: `standings-report.tsx` (**1641 р.**), `ParentAdminContext.tsx` (**1562 р.**)
+- **Препоръчано решение:** Поетапно извличане на подкомпоненти при бъдещи промени в съответния файл (без рисково масово пренаписване).
+
+### `A1-QA-001` — Непроверени локални E2E и Firestore Rules тестове
+- **Категория:** ОДИТ 1 (QA & Test Coverage)
+- **Статус:** `NOT VERIFIED`
+- **Критичност:** **Ниско**
+- **Ограничение:** Изискват стартирани Firebase Emulators (`test:rules`) и Playwright (`test:e2e`).
+
+## 8.3. Обобщена таблица на отворените задачи (`2026-12-22`, изискват индивидуално одобрение по ID)
+
+| Етап / Критичност | Брой | IDs |
+| :--- | :---: | :--- |
+| **ЕТАП 1 (Критично)** | **0** | — |
+| **ЕТАП 2 (Високо)** | **0** | — |
+| **ЕТАП 3 (Средно)** | **2** | `A3-RBAC-005`, `A4-OPS-002` |
+| **ЕТАП 4 (Ниско)** | **3** | `A4-DESIGN-002`, `A5-ARCH-005`, `A1-QA-001` |
+| **ОБЩО ОТВОРЕНИ** | **5** | |
+
+> **Забележка:** Всички констатации са базирани на реални команди и жива проверка на `3eb14f4f`. Не са правени промени по код, база данни или конфигурации. Изчаква се изрично индивидуално одобрение по конкретен ID преди изпълнение на която и да е задача.
