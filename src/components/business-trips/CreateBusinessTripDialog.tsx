@@ -237,7 +237,7 @@ export function CreateBusinessTripDialog({
     append: appendAdditionalVehicle,
     remove: removeAdditionalVehicle,
   } = useFieldArray({
-    control: form.control as any,
+    control: form.control,
     name: "additionalVehicles",
   });
   const prevCoverageRef = useRef<string | undefined>(
@@ -535,7 +535,7 @@ export function CreateBusinessTripDialog({
             <div className="custom-scrollbar flex-1 overflow-y-auto overscroll-contain p-3.5 sm:p-4.5 space-y-4 min-h-0">
               <div className="grid grid-cols-2 gap-4">
                 <FormField
-                  control={form.control as any}
+                  control={form.control}
                   name="title"
                   render={({ field }: any) => (
                     <FormItem className="col-span-2">
@@ -549,7 +549,7 @@ export function CreateBusinessTripDialog({
                 />
 
                 <FormField
-                  control={form.control as any}
+                  control={form.control}
                   name="destination"
                   render={({ field }: any) => (
                     <FormItem className="col-span-2 sm:col-span-1">
@@ -630,7 +630,7 @@ export function CreateBusinessTripDialog({
                 />
 
                 <FormField
-                  control={form.control as any}
+                  control={form.control}
                   name="organizer"
                   render={({ field }: any) => (
                     <FormItem className="col-span-2 sm:col-span-1">
@@ -648,7 +648,7 @@ export function CreateBusinessTripDialog({
                 />
 
                 <FormField
-                  control={form.control as any}
+                  control={form.control}
                   name="hostClub"
                   render={({ field }: any) => (
                     <FormItem className="col-span-2 sm:col-span-1">
@@ -681,7 +681,7 @@ export function CreateBusinessTripDialog({
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <FormField
-                      control={form.control as any}
+                      control={form.control}
                       name="usDecision"
                       render={({ field }: any) => (
                         <FormItem>
@@ -699,7 +699,7 @@ export function CreateBusinessTripDialog({
                     />
 
                     <FormField
-                      control={form.control as any}
+                      control={form.control}
                       name="usDecisionDate"
                       render={({ field }: any) => (
                         <FormItem>
@@ -717,7 +717,7 @@ export function CreateBusinessTripDialog({
                     />
 
                     <FormField
-                      control={form.control as any}
+                      control={form.control}
                       name="usProtocolNumber"
                       render={({ field }: any) => (
                         <FormItem>
@@ -737,7 +737,7 @@ export function CreateBusinessTripDialog({
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <FormField
-                      control={form.control as any}
+                      control={form.control}
                       name="usMeetingTime"
                       render={({ field }: any) => (
                         <FormItem>
@@ -755,7 +755,7 @@ export function CreateBusinessTripDialog({
                     />
 
                     <FormField
-                      control={form.control as any}
+                      control={form.control}
                       name="usMeetingLocation"
                       render={({ field }: any) => (
                         <FormItem>
@@ -775,7 +775,7 @@ export function CreateBusinessTripDialog({
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <FormField
-                      control={form.control as any}
+                      control={form.control}
                       name="usMeetingChair"
                       render={({ field }: any) => (
                         <FormItem>
@@ -793,7 +793,7 @@ export function CreateBusinessTripDialog({
                     />
 
                     <FormField
-                      control={form.control as any}
+                      control={form.control}
                       name="usMeetingSecretary"
                       render={({ field }: any) => (
                         <FormItem>
@@ -812,7 +812,7 @@ export function CreateBusinessTripDialog({
                   </div>
 
                   <FormField
-                    control={form.control as any}
+                    control={form.control}
                     name="usBoardMembers"
                     render={({ field }: any) => (
                       <FormItem>
@@ -833,7 +833,7 @@ export function CreateBusinessTripDialog({
                   />
 
                   <FormField
-                    control={form.control as any}
+                    control={form.control}
                     name="usDecisionNotes"
                     render={({ field }: any) => (
                       <FormItem>
@@ -858,7 +858,7 @@ export function CreateBusinessTripDialog({
                   />
 
                   <FormField
-                    control={form.control as any}
+                    control={form.control}
                     name="reportText"
                     render={({ field }: any) => (
                       <FormItem>
@@ -885,7 +885,7 @@ export function CreateBusinessTripDialog({
                   />
 
                   <FormField
-                    control={form.control as any}
+                    control={form.control}
                     name="attachMatchProtocols"
                     render={({ field }: any) => (
                       <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-3">
@@ -941,7 +941,7 @@ export function CreateBusinessTripDialog({
                 </div>
 
                 <FormField
-                  control={form.control as any}
+                  control={form.control}
                   name="coachId"
                   render={({ field }: any) => (
                     <FormItem className="col-span-2">
@@ -970,7 +970,7 @@ export function CreateBusinessTripDialog({
                 />
 
                 <FormField
-                  control={form.control as any}
+                  control={form.control}
                   name="coachIsAthlete"
                   render={({ field }: any) => (
                     <FormItem className="col-span-2 flex flex-row items-start space-x-3 space-y-0 rounded-xl border border-amber-500/20 bg-amber-500/5 p-3.5 dark:border-amber-500/30 dark:bg-amber-500/10 transition-colors">
@@ -1012,7 +1012,7 @@ export function CreateBusinessTripDialog({
 
               <div className="grid grid-cols-1 gap-4 border-t pt-4 sm:grid-cols-2">
                 <FormField
-                  control={form.control as any}
+                  control={form.control}
                   name="transportType"
                   render={({ field }: any) => (
                     <FormItem>
@@ -1113,7 +1113,7 @@ export function CreateBusinessTripDialog({
                   </div>
 
                   <FormField
-                    control={form.control as any}
+                    control={form.control}
                     name="vehicle.commuteMode"
                     render={({ field }: any) => (
                       <FormItem className="space-y-2">
@@ -1221,7 +1221,7 @@ export function CreateBusinessTripDialog({
                   {form.watch("vehicle.commuteMode") === "daily_commute" ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
                       <FormField
-                        control={form.control as any}
+                        control={form.control}
                         name="vehicle.singleRoundTripKm"
                         render={({ field }: any) => (
                           <FormItem>
@@ -1336,7 +1336,7 @@ export function CreateBusinessTripDialog({
                       />
 
                       <FormField
-                        control={form.control as any}
+                        control={form.control}
                         name="vehicle.distanceKm"
                         render={({ field }: any) => {
                           const plannedDays = Math.max(
@@ -1377,7 +1377,7 @@ export function CreateBusinessTripDialog({
                     </div>
                   ) : (
                     <FormField
-                      control={form.control as any}
+                      control={form.control}
                       name="vehicle.distanceKm"
                       render={({ field }: any) => (
                         <FormItem>
@@ -1458,7 +1458,7 @@ export function CreateBusinessTripDialog({
                     </FormLabel>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       <FormField
-                        control={form.control as any}
+                        control={form.control}
                         name="publicTransportDailyFareEUR"
                         render={({ field }: any) => (
                           <FormItem>
@@ -1597,7 +1597,7 @@ export function CreateBusinessTripDialog({
                       </Button>
                     </div>
                     <FormField
-                      control={form.control as any}
+                      control={form.control}
                       name="vehicle.includeCoachOriginLeg"
                       render={({ field }: any) => {
                         const checked = field.value !== false;
@@ -1672,7 +1672,7 @@ export function CreateBusinessTripDialog({
                       }}
                     />
                     <FormField
-                      control={form.control as any}
+                      control={form.control}
                       name="vehicle.brand"
                       render={({ field }: any) => (
                         <FormItem>
@@ -1689,7 +1689,7 @@ export function CreateBusinessTripDialog({
                       )}
                     />
                     <FormField
-                      control={form.control as any}
+                      control={form.control}
                       name="vehicle.regNumber"
                       render={({ field }: any) => (
                         <FormItem>
@@ -1706,7 +1706,7 @@ export function CreateBusinessTripDialog({
                       )}
                     />
                     <FormField
-                      control={form.control as any}
+                      control={form.control}
                       name="vehicle.fuelNorm"
                       render={({ field }: any) => (
                         <FormItem>
@@ -1728,7 +1728,7 @@ export function CreateBusinessTripDialog({
                       )}
                     />
                     <FormField
-                      control={form.control as any}
+                      control={form.control}
                       name="vehicle.fuelType"
                       render={({ field }: any) => (
                         <FormItem>
@@ -1760,7 +1760,7 @@ export function CreateBusinessTripDialog({
 
                     {tripFuelExpenses.length > 0 && (
                       <FormField
-                        control={form.control as any}
+                        control={form.control}
                         name="vehicle.fuelExpenseId"
                         render={({ field }: any) => (
                           <FormItem className="col-span-2">
@@ -1901,7 +1901,7 @@ export function CreateBusinessTripDialog({
 
                             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                               <FormField
-                                control={form.control as any}
+                                control={form.control}
                                 name={`additionalVehicles.${avIndex}.driverId`}
                                 render={({ field: dField }: any) => (
                                   <FormItem className="sm:col-span-2">
@@ -1954,7 +1954,7 @@ export function CreateBusinessTripDialog({
                               />
 
                               <FormField
-                                control={form.control as any}
+                                control={form.control}
                                 name={`additionalVehicles.${avIndex}.brand`}
                                 render={({ field: bField }: any) => (
                                   <FormItem>
@@ -1971,7 +1971,7 @@ export function CreateBusinessTripDialog({
                               />
 
                               <FormField
-                                control={form.control as any}
+                                control={form.control}
                                 name={`additionalVehicles.${avIndex}.regNumber`}
                                 render={({ field: rField }: any) => (
                                   <FormItem>
@@ -1988,7 +1988,7 @@ export function CreateBusinessTripDialog({
                               />
 
                               <FormField
-                                control={form.control as any}
+                                control={form.control}
                                 name={`additionalVehicles.${avIndex}.fuelNorm`}
                                 render={({ field: fnField }: any) => (
                                   <FormItem>
@@ -2012,7 +2012,7 @@ export function CreateBusinessTripDialog({
                               />
 
                               <FormField
-                                control={form.control as any}
+                                control={form.control}
                                 name={`additionalVehicles.${avIndex}.distanceKm`}
                                 render={({ field: kmField }: any) => (
                                   <FormItem>
@@ -2036,7 +2036,7 @@ export function CreateBusinessTripDialog({
                               />
 
                               <FormField
-                                control={form.control as any}
+                                control={form.control}
                                 name={`additionalVehicles.${avIndex}.includeCoachOriginLeg`}
                                 render={({ field: origField }: any) => (
                                   <FormItem className="sm:col-span-2 flex flex-row items-center gap-2 space-y-0 rounded-lg border border-border/60 bg-muted/30 px-3 py-2">
@@ -2060,7 +2060,7 @@ export function CreateBusinessTripDialog({
                               />
 
                               <FormField
-                                control={form.control as any}
+                                control={form.control}
                                 name={`additionalVehicles.${avIndex}.fuelType`}
                                 render={({ field: ftField }: any) => (
                                   <FormItem className="sm:col-span-2">
@@ -2094,7 +2094,7 @@ export function CreateBusinessTripDialog({
                               />
 
                               <FormField
-                                control={form.control as any}
+                                control={form.control}
                                 name={`additionalVehicles.${avIndex}.fuelExpenseId`}
                                 render={({ field: feField }: any) => (
                                   <FormItem className="sm:col-span-2">
@@ -2162,7 +2162,7 @@ export function CreateBusinessTripDialog({
 
               <div className="grid grid-cols-1 gap-4 border-t pt-4 sm:grid-cols-2">
                 <FormField
-                  control={form.control as any}
+                  control={form.control}
                   name="expensesCoverage"
                   render={({ field }: any) => (
                     <FormItem>
@@ -2283,7 +2283,7 @@ export function CreateBusinessTripDialog({
                 />
 
                 <FormField
-                  control={form.control as any}
+                  control={form.control}
                   name="financials.perDiemOverrideEUR"
                   render={({ field }: any) => (
                     <FormItem>
@@ -2315,7 +2315,7 @@ export function CreateBusinessTripDialog({
                 />
 
                 <FormField
-                  control={form.control as any}
+                  control={form.control}
                   name="financials.accommodationRateEUR"
                   render={({ field }: any) => (
                     <FormItem>
@@ -2347,7 +2347,7 @@ export function CreateBusinessTripDialog({
                 />
 
                 <FormField
-                  control={form.control as any}
+                  control={form.control}
                   name="hasEntryFee"
                   render={({ field }: any) => (
                     <FormItem className="col-span-2 flex flex-row items-center justify-between rounded-lg border p-4">
@@ -2371,7 +2371,7 @@ export function CreateBusinessTripDialog({
 
                 {form.watch("hasEntryFee") && (
                   <FormField
-                    control={form.control as any}
+                    control={form.control}
                     name="entryFeePerPersonEUR"
                     render={({ field }: any) => (
                       <FormItem className="col-span-2">
@@ -2413,7 +2413,7 @@ export function CreateBusinessTripDialog({
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <FormField
-                  control={form.control as any}
+                  control={form.control}
                   name="financials.isCommercialActivity"
                   render={({ field }: any) => (
                     <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
@@ -2437,7 +2437,7 @@ export function CreateBusinessTripDialog({
                 />
 
                 <FormField
-                  control={form.control as any}
+                  control={form.control}
                   name="status"
                   render={({ field }: any) => (
                     <FormItem className="rounded-lg border p-4">
@@ -2473,7 +2473,7 @@ export function CreateBusinessTripDialog({
               {/* ── Дата на Заповедта ── */}
               <div className="space-y-3 rounded-lg border border-dashed p-4">
                 <FormField
-                  control={form.control as any}
+                  control={form.control}
                   name="orderDate"
                   render={({ field }: any) => (
                     <FormItem>
