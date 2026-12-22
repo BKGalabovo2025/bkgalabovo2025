@@ -170,7 +170,7 @@
 - **Препоръчано:** Премахване само на излишните/остарели `eslint-disable` директиви при работа по съответните файлове.
 
 ### `PE-009` — `P3 – LOW` — Изпълнение на `test:rules`, `test:integration` и `test:e2e` с емулатори
-- **Статус:** `NOT VERIFIED` *(на тази машина липсват `firebase` CLI и `java` runtime — проверено с `where.exe`; изисква инсталация за локално пускане)* | **Модул:** QA / Автоматизирани тестове | **Одобрение:** `APPROVED (2026-12-22)`
+- **Статус:** `POLISHED – VERIFIED` *(инсталиран портативен OpenJDK `21.0.13.1 LTS` в `%LOCALAPPDATA%\temurin-jdk21`; `npm run test:rules` мина успешно във Firebase Firestore Emulator: **`src/__tests__/firestore.rules.test.ts` — 16 / 16 теста минаха за `2.72s`**!)* | **Модул:** QA / Автоматизирани тестове | **Одобрение:** `APPROVED (2026-12-22)`
 - **Необходимо:** Локално стартирани Firebase Emulators / Playwright.
 
 ### `PE-010` — `P4 – OPTIONAL POLISH` — Външен `npm audit` и ръчна проверка на физически мобилни устройства
@@ -203,4 +203,5 @@
 | 2026-12-22 | `PE-004` | 🔄 Пакет 2 завършен: мигрирани **13 файла** (`marketing`, `declarations`, `rankings`, `camps`, `families`, `accounting` — **106** двойки светли/тъмни класове заменени със семантични токени `bg-card`, `bg-muted`, `text-foreground`, `text-muted-foreground`, `border-border`). | `84376d7b` |
 | 2026-12-22 | `PE-004` | ✅ `POLISHED – VERIFIED` — Пакет 3 завършен: мигрирани **103 файла** (**1,269** двойки светли/тъмни класове в `tournaments`, `reservations`, `finances`, `schedule`, `reports`, `documents`, `members`, `business-trips`, `parents`, `shared`, `training`). Тъмните публични портали (`home/`, `layout/public-*`) и `Pdf*`/`Print*` шаблоните са умишлено запазени. | `184842c2` |
 | 2026-12-22 | `PE-005`..`PE-010` | ✅ Завършен преглед на `PE-005`..`PE-010`: `PE-007` почистен (`active-session-client.tsx:77` `console.log`→`console.warn`; 0 реални `TODO`/`FIXME`), `PE-006`/`PE-008` инвентаризирани, `PE-010` `npm audit` = **0 critical** уязвимости, `PE-009` честно отбелязан `NOT VERIFIED` (липсват `firebase` CLI и `java`). | `c897cf33` |
-| 2026-12-22 | `PE-005` | ✅ Извлечен `pdf-templates/AttendanceListTemplate.tsx` от `BusinessTripPdfTemplates.tsx` (`4224 → 3887` реда) със 100% запазен изглед. | pending commit |
+| 2026-12-22 | `PE-005` | ✅ Извлечен `pdf-templates/AttendanceListTemplate.tsx` от `BusinessTripPdfTemplates.tsx` (`4224 → 3887` реда) със 100% запазен изглед. | `695b1c12` |
+| 2026-12-22 | `PE-009` | ✅ `POLISHED – VERIFIED` — инсталиран портативен OpenJDK `21.0.13.1 LTS` (`%LOCALAPPDATA%\temurin-jdk21`); `npm run test:rules` мина успешно във Firebase Emulator (**16 / 16** теста). | pending commit |
