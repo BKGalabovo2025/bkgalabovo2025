@@ -101,7 +101,7 @@ function buildRowsBySection(
   for (const item of report.externalExpenses || []) {
     const key = resolveSectionKey(item);
     const amt = round2(Number(item.amountEUR) || 0);
-    if (amt <= 0) continue;
+    if (Math.abs(amt) < 0.005) continue;
     buckets[key].push({
       activity:
         item.subsidyPoint || getDefaultPointCodeForCategory(item.category),
