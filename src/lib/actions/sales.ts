@@ -983,6 +983,8 @@ export async function getReceiptDetailsServerAction(saleId: string) {
       };
     }
 
+    await ensureAdminWithSite(undefined, sale.siteId || "bkgalabovo");
+
     const isGuest = sale.memberId === "GUEST_EXTERNAL";
     const isWalkIn = !sale.memberId || sale.memberId === "Walk-in Customer";
     const shouldFetchMember = !isGuest && !isWalkIn && sale.memberId;
@@ -1276,6 +1278,9 @@ export async function getSaleByIdAction(saleId: string): Promise<{
     }
 
     const sale = snapToData<Sale>(saleSnap);
+    if (sale) {
+      await ensureAdminWithSite(undefined, sale.siteId || "bkgalabovo");
+    }
     return { success: true, data: sale };
   } catch (err: unknown) {
     console.error("Error in getSaleByIdAction:", err);

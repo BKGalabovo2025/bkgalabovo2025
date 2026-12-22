@@ -145,7 +145,8 @@ export async function getGlobalTrainingSessionsAction(
   siteId?: string
 ) {
   try {
-    await ensureAdminFromSession();
+    const resolvedSiteId = siteId || "bkgalabovo";
+    await ensureAdminWithSite(undefined, resolvedSiteId);
 
     const db = getAdminDb();
 

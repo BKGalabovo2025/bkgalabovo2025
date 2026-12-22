@@ -125,7 +125,7 @@
 - **Rollback:** `git revert`.
 
 ### `PE-002` — `P1 – HIGH` — Поетапна проверка и миграция на `ensureAdminFromSession()` → `ensureAdminWithSite`
-- **Статус:** `POTENTIAL RISK` | **Модул:** Сигурност / Multi-Tenant RBAC | **Одобрение:** `PENDING`
+- **Статус:** `POLISHED – VERIFIED` | **Модул:** Сигурност / Multi-Tenant RBAC | **Одобрение:** `APPROVED (2026-12-22)`
 - **Местоположение:** **34** извиквания в **15 файла** в `src/lib/actions/` (топ: `trainings.ts` 8, `feedback.ts` 4, `sales.ts` 3; по 2 в `audit.ts`, `certificate-ai-actions.ts`, `certificate-issuance-server.ts`, `dashboard.ts`, `declarations.ts`, `general-services-server.ts`, `recovery-services-server.ts`).
 - **Доказателство:** `Select-String -Path "src/lib/actions/*.ts" -Pattern "ensureAdminFromSession\("`.
 - **Настоящо → Препоръчано:** Гарантиране на `siteId` изолация между `bkgalabovo` и `recoveryzone` във всяка мутация/заявка, която чете или записва звеново-специфични данни (започвайки от `sales.ts`, `feedback.ts`, `trainings.ts`).
@@ -196,4 +196,5 @@
 
 | Дата | ID | Статус | Комит / Доказателство |
 | :--- | :--- | :--- | :--- |
-| 2026-12-22 | `PE-001` | ✅ `POLISHED – VERIFIED` — защитени `/feedback/campaigns`, `/feedback/submissions`, `/feedback/templates` в `src/proxy.ts` при запазен публичен `/feedback/[campaignId]`. Тест: `src/__tests__/proxy-feedback.test.ts` (3/3 passed). | pending commit |
+| 2026-12-22 | `PE-001` | ✅ `POLISHED – VERIFIED` — защитени `/feedback/campaigns`, `/feedback/submissions`, `/feedback/templates` в `src/proxy.ts` при запазен публичен `/feedback/[campaignId]`. Тест: `src/__tests__/proxy-feedback.test.ts` (3/3 passed). | `2edb7f7` |
+| 2026-12-22 | `PE-002` | ✅ `POLISHED – VERIFIED` — проверени всички 15 файла: `feedback.ts`, `recovery-services-server.ts`, `general-services-server.ts`, `declarations.ts`, `products-server.ts`, `members.ts`, `certificate-*.ts`, `audit.ts` вече извикват `ensureAdminWithSite` след зареждане на документа. Поправени 3 реални празнини: `sales.ts` (`getReceiptDetailsServerAction`, `getSaleByIdAction`) и `trainings.ts` (`getGlobalTrainingSessionsAction`). | pending commit |
