@@ -423,7 +423,7 @@ export function calculateTripTransportTotals(
   );
 
   const effectiveDistanceKm = isDailyCommute
-    ? Math.round(actualTripsCount * singleRoundTripKm * 10) / 10
+    ? Math.round(actualTripsCount * singleRoundTripKm * 100) / 100
     : (vehicle?.distanceKm ?? singleRoundTripKm);
 
   const isFuelOnly = trip.transportType === "fuel_only";
@@ -470,7 +470,7 @@ export function calculateTripTransportTotals(
   }
 
   const totalFleetDistanceKm =
-    Math.round((effectiveDistanceKm + extraDistanceKm) * 10) / 10;
+    Math.round((effectiveDistanceKm + extraDistanceKm) * 100) / 100;
   const calcFuelLiters =
     Math.round((primaryFuelLiters + extraFuelLiters) * 100) / 100;
 
