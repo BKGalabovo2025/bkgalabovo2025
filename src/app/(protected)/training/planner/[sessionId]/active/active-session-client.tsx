@@ -74,7 +74,7 @@ const playWhistle = () => {
     oscillator.start(audioCtx.currentTime);
     oscillator.stop(audioCtx.currentTime + 0.5);
   } catch {
-    console.log("Audio not supported or interaction required");
+    console.warn("Audio not supported or interaction required");
   }
 };
 

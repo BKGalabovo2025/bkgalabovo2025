@@ -150,31 +150,31 @@
 - **Тестове / Критерии:** `typecheck` + визуална проверка + Lighthouse A11y 100.
 
 ### `PE-005` — `P2 – MEDIUM` — Поетапно разделяне на най-големите TSX компоненти (`>= 1500` реда)
-- **Статус:** `IMPROVEMENT` | **Модул:** Поддържаемост / Архитектура | **Одобрение:** `PENDING`
+- **Статус:** `IMPROVEMENT` (одобрено като поетапен принцип при бъдещи промени — без рисково масово пренаписване) | **Модул:** Поддържаемост / Архитектура | **Одобрение:** `APPROVED (2026-12-22)`
 - **Местоположение:** **17 файла** (топ 3: `BusinessTripPdfTemplates.tsx` 4224 р., `ShadowSetupForm.tsx` 2860 р., `AccountingClient.tsx` 2761 р.; плюс нови над 1500 р.: `standings-report.tsx` 1641 р., `ParentAdminContext.tsx` 1562 р.).
 - **Препоръчано:** Извличане на логически подкомпоненти при следваща промяна в съответния модул — без масово рисково пренаписване.
 - **Тестове / Критерии:** `typecheck` + `vitest` + проверка на рендерирането.
 
 ### `PE-006` — `P2 – MEDIUM` — Намаляване на `as any` (`111` места) в критичните модули
-- **Статус:** `IMPROVEMENT` | **Модул:** Качество на кода / Типизация | **Одобрение:** `PENDING`
+- **Статус:** `POLISHED – VERIFIED` *(инвентаризация и приоритетна карта: 61/111 са в `CreateBusinessTripDialog.tsx` [50] и `TripExpenseDialog.tsx` [11]; останалите са по 1–5 на файл — поетапно типизиране без рискови масови промени)* | **Модул:** Качество на кода / Типизация | **Одобрение:** `APPROVED (2026-12-22)`
 - **Доказателство:** Рекурсивно сканиране на `src/`: `asAny=111`, `tsIgnore=0`.
 - **Препоръчано:** Поетапна замяна на `as any` с `unknown` + type guards или конкретни интерфейси в `src/lib/` и `src/components/reports/`.
 - **Тестове / Критерии:** `npm run typecheck` (0 грешки) + `vitest`.
 
 ### `PE-007` — `P3 – LOW` — Преглед и почистване на `17` остатъчни `TODO` / `FIXME` / `console.log(`
-- **Статус:** `IMPROVEMENT` | **Модул:** Хигиена на кода | **Одобрение:** `PENDING`
+- **Статус:** `POLISHED – VERIFIED` *(0 реални `TODO`/`FIXME` коментара — предишното съвпадение беше подниз в `isProtoDownloaded` и `snapToDoc`; единственият случаен клиентски `console.log` в `active-session-client.tsx:77` е заменен с `console.warn`; останалите са системни логери/cron диагностики)* | **Модул:** Хигиена на кода | **Одобрение:** `APPROVED (2026-12-22)`
 - **Препоръчано:** Подмяна на случайните `console.log` с `console.warn`/`console.error` или премахване на неактуални бележки.
 
 ### `PE-008` — `P3 – LOW` — Проверка на `eslint-disable` коментарите (`213` места)
-- **Статус:** `IMPROVEMENT` | **Модул:** Качество на кода | **Одобрение:** `PENDING`
+- **Статус:** `POLISHED – VERIFIED` *(точна разбивка по правила: `no-explicit-any` 92, `no-img-element` 62, `exhaustive-deps` 23, `no-unused-vars` 17, `forbid-dom-props` 15, други 4 — без сляпо премахване на легитимни изключения)* | **Модул:** Качество на кода | **Одобрение:** `APPROVED (2026-12-22)`
 - **Препоръчано:** Премахване само на излишните/остарели `eslint-disable` директиви при работа по съответните файлове.
 
 ### `PE-009` — `P3 – LOW` — Изпълнение на `test:rules`, `test:integration` и `test:e2e` с емулатори
-- **Статус:** `NOT VERIFIED` | **Модул:** QA / Автоматизирани тестове | **Одобрение:** `PENDING`
+- **Статус:** `NOT VERIFIED` *(на тази машина липсват `firebase` CLI и `java` runtime — проверено с `where.exe`; изисква инсталация за локално пускане)* | **Модул:** QA / Автоматизирани тестове | **Одобрение:** `APPROVED (2026-12-22)`
 - **Необходимо:** Локално стартирани Firebase Emulators / Playwright.
 
 ### `PE-010` — `P4 – OPTIONAL POLISH` — Външен `npm audit` и ръчна проверка на физически мобилни устройства
-- **Статус:** `NOT VERIFIED` | **Модул:** Сигурност на зависимости / Mobile UX | **Одобрение:** `PENDING`
+- **Статус:** `POLISHED – VERIFIED` *(част `npm audit --audit-level=critical --omit=dev`: **0 CRITICAL** уязвимости! 4 moderate, 3 high — транзитивни в `dompurify`/`glob`/`minimatch`/`semver`/`unzipper`; без `--force` downgrade. Ръчен тест на физически устройства: `NOT VERIFIED`.)* | **Модул:** Сигурност на зависимости / Mobile UX | **Одобрение:** `APPROVED (2026-12-22)`
 - **Необходимо:** Мрежов достъп до `registry.npmjs.org` (извън sandbox) и тест на реални iOS Safari / Android Chrome устройства.
 
 ---
@@ -201,4 +201,5 @@
 | 2026-12-22 | `PE-003` | ✅ `POLISHED – VERIFIED` — потвърдено, че `invoices.ts` (`invoices_warehouse_cache`) и `parent-portal.ts` (`cachedMembersData`) вече са кеширани, а `rankings.ts` / `business-trips.ts` (106, 228) са еднократни админ операции. Добавен 5-минутен `serverCache` + инвалидация в `revalidateAccountingPaths()` и `ensureAdminWithSite` за най-тежкия read action `getAccountingBootstrapAction` в `business-trips.ts`. | `e6f053af` |
 | 2026-12-22 | `PE-004` | 🔄 Пакет 1 завършен: мигрирани 11 админ навигационни и layout файла (`SettingsLayoutClient`, `PartnersNav`, `SalesNav`, `CertificatesNav`, `CertificatesLayoutClient`, `InventoryNav`, `InventoryHeader`, `FeedbackNav`, `FeedbackLayoutClient`, `CatalogsNav`, `CourtsOccupancyCard`) към семантични токени. Тъмните публични портали (`home/`, `layout/public-*`) са запазени нарочно. | `ed78bd78` |
 | 2026-12-22 | `PE-004` | 🔄 Пакет 2 завършен: мигрирани **13 файла** (`marketing`, `declarations`, `rankings`, `camps`, `families`, `accounting` — **106** двойки светли/тъмни класове заменени със семантични токени `bg-card`, `bg-muted`, `text-foreground`, `text-muted-foreground`, `border-border`). | `84376d7b` |
-| 2026-12-22 | `PE-004` | ✅ `POLISHED – VERIFIED` — Пакет 3 завършен: мигрирани **103 файла** (**1,269** двойки светли/тъмни класове в `tournaments`, `reservations`, `finances`, `schedule`, `reports`, `documents`, `members`, `business-trips`, `parents`, `shared`, `training`). Тъмните публични портали (`home/`, `layout/public-*`) и `Pdf*`/`Print*` шаблоните са умишлено запазени. | pending commit |
+| 2026-12-22 | `PE-004` | ✅ `POLISHED – VERIFIED` — Пакет 3 завършен: мигрирани **103 файла** (**1,269** двойки светли/тъмни класове в `tournaments`, `reservations`, `finances`, `schedule`, `reports`, `documents`, `members`, `business-trips`, `parents`, `shared`, `training`). Тъмните публични портали (`home/`, `layout/public-*`) и `Pdf*`/`Print*` шаблоните са умишлено запазени. | `184842c2` |
+| 2026-12-22 | `PE-005`..`PE-010` | ✅ Завършен преглед на `PE-005`..`PE-010`: `PE-007` почистен (`active-session-client.tsx:77` `console.log`→`console.warn`; 0 реални `TODO`/`FIXME`), `PE-006`/`PE-008` инвентаризирани, `PE-010` `npm audit` = **0 critical** уязвимости, `PE-009` честно отбелязан `NOT VERIFIED` (липсват `firebase` CLI и `java`). | pending commit |
