@@ -1355,7 +1355,8 @@ export default function SubsidiesReport({
             );
           })()}
 
-        {activeReport.externalExpenses.length > 0 ? (
+        {activeReport.externalExpenses.length > 0 ||
+        totals.selectedTripsList.length > 0 ? (
           <div className="mt-4 divide-y divide-border rounded-xl border border-border/80">
             {activeReport.externalExpenses.map((item) => (
               <div
@@ -1410,6 +1411,73 @@ export default function SubsidiesReport({
                 </div>
               </div>
             ))}
+            {totals.selectedTripsList.length > 0 && (
+              <div className="flex flex-wrap items-center justify-between gap-2 bg-sky-50/60 px-3 py-2.5 text-xs dark:bg-sky-950/20">
+                <div className="flex flex-col gap-0.5 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge
+                      variant="outline"
+                      className="border-sky-300 bg-sky-100/80 text-sky-900 dark:border-sky-800 dark:bg-sky-900/50 dark:text-sky-200 text-[10px]"
+                    >
+                      4.3.2. Командировъчни (ДСК)
+                    </Badge>
+                    <span className="font-semibold text-foreground">
+                      {totals.selectedTripsList.length}{" "}
+                      {totals.selectedTripsList.length === 1
+                        ? "командировка"
+                        : "командировки"}{" "}
+                      <span className="font-normal text-muted-foreground">
+                        (автоматично от Секция 2)
+                      </span>
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground tabular-nums">
+                    Дневни:{" "}
+                    {round2(
+                      totals.selectedTripsList.reduce(
+                        (s, t) => s + t.perDiemTotal,
+                        0
+                      )
+                    ).toFixed(2)}{" "}
+                    € | Нощувки:{" "}
+                    {round2(
+                      totals.selectedTripsList.reduce(
+                        (s, t) => s + t.accomTotal,
+                        0
+                      )
+                    ).toFixed(2)}{" "}
+                    € | Гориво:{" "}
+                    {round2(
+                      totals.selectedTripsList.reduce(
+                        (s, t) => s + t.fuelTotal,
+                        0
+                      )
+                    ).toFixed(2)}{" "}
+                    € | Такси/др.:{" "}
+                    {round2(
+                      totals.selectedTripsList.reduce(
+                        (s, t) => s + t.entryTotal + t.otherTotal,
+                        0
+                      )
+                    ).toFixed(2)}{" "}
+                    €
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <span className="font-bold text-foreground tabular-nums">
+                    {totals.tripsSum.toFixed(2)} €
+                  </span>
+                  <Badge
+                    variant="secondary"
+                    className="text-[10px] font-medium"
+                    title="Информативен ред — управлява се от отметките в Секция 2 и не се дублира в сметката"
+                  >
+                    авто
+                  </Badge>
+                </div>
+              </div>
+            )}
           </div>
         ) : (
           <div className="mt-4 rounded-xl border border-dashed border-border p-4 text-center text-xs text-muted-foreground">
