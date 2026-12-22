@@ -9,6 +9,7 @@ import { ensureAdmin, ensureAdminWithSite } from "@/lib/auth-utils";
 import { isAutoDecision, isAutoProtocol } from "@/lib/business-trip-numbers";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { serializeFirestoreData } from "@/lib/serialize-utils";
+import { serverCache } from "@/lib/server-cache";
 import { getAllMembersServer } from "@/services/member-service.server";
 import { docToScheduleEvent } from "@/services/schedule-service";
 import type { ScheduleEvent } from "@/types";
@@ -80,6 +81,7 @@ async function allocateNextBusinessTripNumber(
 }
 
 function revalidateAccountingPaths(tripId?: string): void {
+  serverCache.invalidatePattern("accounting_bootstrap:");
   try {
     revalidatePath("/accounting", "layout");
     if (tripId) {
@@ -1124,57 +1126,68 @@ export async function getAccountingBootstrapAction(
   error?: string;
 }> {
   try {
-    await ensureAdmin();
-    const adminDb = getAdminDb();
-    const [tripsSnap, expSnap, members, eventsSnap] = await Promise.all([
-      adminDb
-        .collection("business_trips")
-        .where("siteId", "==", siteId)
-        .limit(500)
-        .get(),
-      adminDb
-        .collection("trip_expenses")
-        .where("siteId", "==", siteId)
-        .limit(2000)
-        .get(),
-      getAllMembersServer(siteId),
-      adminDb
-        .collection("events")
-        .where("siteId", "==", siteId)
-        .limit(2000)
-        .get(),
-    ]);
+    await ensureAdminWithSite(undefined, siteId);
+    const cacheKey = `accounting_bootstrap:${siteId}`;
+    const data = await serverCache.get(
+      cacheKey,
+      async () => {
+        const adminDb = getAdminDb();
+        const [tripsSnap, expSnap, members, eventsSnap] = await Promise.all([
+          adminDb
+            .collection("business_trips")
+            .where("siteId", "==", siteId)
+            .limit(500)
+            .get(),
+          adminDb
+            .collection("trip_expenses")
+            .where("siteId", "==", siteId)
+            .limit(2000)
+            .get(),
+          getAllMembersServer(siteId),
+          adminDb
+            .collection("events")
+            .where("siteId", "==", siteId)
+            .limit(2000)
+            .get(),
+        ]);
 
-    const trips = tripsSnap.docs.map((doc) =>
-      serializeFirestoreData({ id: doc.id, ...doc.data() })
-    ) as BusinessTrip[];
-    trips.sort(
-      (a, b) =>
-        new Date(b.startDate || 0).getTime() -
-        new Date(a.startDate || 0).getTime()
+        const trips = tripsSnap.docs.map((doc) =>
+          serializeFirestoreData({ id: doc.id, ...doc.data() })
+        ) as BusinessTrip[];
+        trips.sort(
+          (a, b) =>
+            new Date(b.startDate || 0).getTime() -
+            new Date(a.startDate || 0).getTime()
+        );
+
+        const expenses = expSnap.docs.map((doc) =>
+          serializeFirestoreData({ id: doc.id, ...doc.data() })
+        ) as TripExpense[];
+        expenses.sort(
+          (a, b) =>
+            new Date(b.createdAt || 0).getTime() -
+            new Date(a.createdAt || 0).getTime()
+        );
+
+        const events = eventsSnap.docs
+          .map((d) => docToScheduleEvent(d as never))
+          .filter(Boolean)
+          .filter((ev) => {
+            const evSiteId = (ev as ScheduleEvent & { siteId?: string }).siteId;
+            return (
+              evSiteId === siteId || (!evSiteId && siteId === "bkgalabovo")
+            );
+          })
+          .map((ev) => serializeFirestoreData(ev)) as ScheduleEvent[];
+
+        return { trips, expenses, members, events };
+      },
+      5 * 60_000
     );
-
-    const expenses = expSnap.docs.map((doc) =>
-      serializeFirestoreData({ id: doc.id, ...doc.data() })
-    ) as TripExpense[];
-    expenses.sort(
-      (a, b) =>
-        new Date(b.createdAt || 0).getTime() -
-        new Date(a.createdAt || 0).getTime()
-    );
-
-    const events = eventsSnap.docs
-      .map((d) => docToScheduleEvent(d as never))
-      .filter(Boolean)
-      .filter((ev) => {
-        const evSiteId = (ev as ScheduleEvent & { siteId?: string }).siteId;
-        return evSiteId === siteId || (!evSiteId && siteId === "bkgalabovo");
-      })
-      .map((ev) => serializeFirestoreData(ev)) as ScheduleEvent[];
 
     return {
       success: true,
-      data: { trips, expenses, members, events },
+      data,
     };
   } catch (error) {
     console.error("Error in getAccountingBootstrapAction:", error);

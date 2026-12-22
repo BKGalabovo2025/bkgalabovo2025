@@ -135,7 +135,7 @@
 - **Rollback:** `git revert`.
 
 ### `PE-003` — `P1 – HIGH` — Оптимизиране на остатъчните `.limit(1000)` / `.limit(2000)` Firestore четения (100% безплатно)
-- **Статус:** `IMPROVEMENT` | **Модул:** Производителност / FinOps (Spark квота) | **Одобрение:** `PENDING`
+- **Статус:** `POLISHED – VERIFIED` | **Модул:** Производителност / FinOps (Spark квота) | **Одобрение:** `APPROVED (2026-12-22)`
 - **Местоположение:** `business-trips.ts` (р. 106, 228, 1138, 1144), `rankings.ts` (р. 102), `invoices.ts` (р. 107, 112, 520), `parent-portal.ts` (р. 1953).
 - **Доказателство:** Реално сканиране на `src/lib/actions/*.ts`.
 - **Настоящо → Препоръчано:** Добавяне на `serverCache` (10–15 мин TTL с invalidation при запис) и/или филтриране по година, за да се запази безплатната дневна Spark квота (50k reads/day) и да се избегне failover.
@@ -197,4 +197,5 @@
 | Дата | ID | Статус | Комит / Доказателство |
 | :--- | :--- | :--- | :--- |
 | 2026-12-22 | `PE-001` | ✅ `POLISHED – VERIFIED` — защитени `/feedback/campaigns`, `/feedback/submissions`, `/feedback/templates` в `src/proxy.ts` при запазен публичен `/feedback/[campaignId]`. Тест: `src/__tests__/proxy-feedback.test.ts` (3/3 passed). | `2edb7f7` |
-| 2026-12-22 | `PE-002` | ✅ `POLISHED – VERIFIED` — проверени всички 15 файла: `feedback.ts`, `recovery-services-server.ts`, `general-services-server.ts`, `declarations.ts`, `products-server.ts`, `members.ts`, `certificate-*.ts`, `audit.ts` вече извикват `ensureAdminWithSite` след зареждане на документа. Поправени 3 реални празнини: `sales.ts` (`getReceiptDetailsServerAction`, `getSaleByIdAction`) и `trainings.ts` (`getGlobalTrainingSessionsAction`). | pending commit |
+| 2026-12-22 | `PE-002` | ✅ `POLISHED – VERIFIED` — проверени всички 15 файла: `feedback.ts`, `recovery-services-server.ts`, `general-services-server.ts`, `declarations.ts`, `products-server.ts`, `members.ts`, `certificate-*.ts`, `audit.ts` вече извикват `ensureAdminWithSite` след зареждане на документа. Поправени 3 реални празнини: `sales.ts` (`getReceiptDetailsServerAction`, `getSaleByIdAction`) и `trainings.ts` (`getGlobalTrainingSessionsAction`). | `d53de28d` |
+| 2026-12-22 | `PE-003` | ✅ `POLISHED – VERIFIED` — потвърдено, че `invoices.ts` (`invoices_warehouse_cache`) и `parent-portal.ts` (`cachedMembersData`) вече са кеширани, а `rankings.ts` / `business-trips.ts` (106, 228) са еднократни админ операции. Добавен 5-минутен `serverCache` + инвалидация в `revalidateAccountingPaths()` и `ensureAdminWithSite` за най-тежкия read action `getAccountingBootstrapAction` в `business-trips.ts`. | pending commit |
