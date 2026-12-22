@@ -1207,10 +1207,32 @@ export async function getAnnualReportAction(
           );
         }
 
+        // Основни цели, които клубът гони с лагера (съобразени с реалните занимания)
+        const campGoals: string[] = [
+          "изграждане на устойчива физическа и функционална база за предстоящия състезателен сезон",
+        ];
+        if (hasTestSession || hasTheoryContent) {
+          campGoals.push(
+            "обективна диагностика на стартовото ниво на състезателите и надграждане на спортната грамотност чрез тестове и методическа подготовка"
+          );
+        }
+        if (hasOfpOrStrength || hasSpeedOrAgility || hasCrossOrEndurance) {
+          campGoals.push(
+            "хармонично развитие на водещите двигателни качества, превенция на травмите и повишаване на работоспособността"
+          );
+        }
+        if (attractionsCount > 0) {
+          campGoals.push(
+            "изграждане на самостоятелност, дисциплина, екипен дух и психологическа готовност за състезания"
+          );
+        }
+        const goalsParagraph = `Основни цели на лагера: ${campGoals.map((g) => `• ${g}`).join("\n")}`;
+
         const campDescription =
           completedSessions.length > 0
             ? [
                 `В рамките на лагера в ${ev.location || "ММЦ Приморско"} (${dateRange}) бяха проведени ${completedSessions.length} тренировъчни занимания${durationText}${locationText}${realParticipantsCount > 0 ? ` с участие на до ${realParticipantsCount} състезатели` : ""}.`,
+                goalsParagraph,
                 qualitySentences.join(" "),
                 `Реализирани занимания по график:\n${sessionLines.join("\n")}${cancelledNote}`,
               ]
