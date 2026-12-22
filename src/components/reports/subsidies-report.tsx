@@ -498,8 +498,53 @@ export default function SubsidiesReport({
     toast.success("Word файлът е свален успешно!");
   };
 
-  const isExactZero = Math.abs(totals.finalBalance) < 0.01;
-  const isOverBudget = totals.finalBalance < -0.01;
+  const isExactZero = Math.abs(totals.finalBalance) < 0.005;
+  const isTinyRounding = !isExactZero && Math.abs(totals.finalBalance) <= 0.05;
+  const isOverBudget = totals.finalBalance <= -0.005;
+
+  const handleApplyBalanceAdjustment = () => {
+    const diff = round2(totals.finalBalance);
+    if (Math.abs(diff) < 0.005) return;
+    setActiveReport((prev) => {
+      const existing = prev.externalExpenses || [];
+      const idx = existing.findIndex((e) => e.id === "rounding_adjustment");
+      if (idx >= 0) {
+        const nextAmount = round2(Number(existing[idx].amountEUR || 0) + diff);
+        const next = [...existing];
+        if (Math.abs(nextAmount) < 0.005) {
+          next.splice(idx, 1);
+        } else {
+          next[idx] = {
+            ...next[idx],
+            amountEUR: nextAmount,
+          };
+        }
+        return { ...prev, externalExpenses: next };
+      }
+      const label =
+        Math.abs(diff) <= 0.1
+          ? "Закръгление / разлика за изравняване до 0.00 €"
+          : diff < 0
+            ? "Собствено финансиране (надхвърляне на субсидията)"
+            : "Корекция / разлика за изравняване до 0.00 €";
+      return {
+        ...prev,
+        externalExpenses: [
+          ...existing,
+          {
+            id: "rounding_adjustment",
+            category: "other",
+            description: label,
+            amountEUR: diff,
+            documentDate: new Date().toISOString().slice(0, 10),
+          },
+        ],
+      };
+    });
+    toast.success(
+      `Разликата от ${diff > 0 ? "+" : ""}${diff.toFixed(2)} € е добавена като корекция за изравняване. Натиснете „Запази отчета“.`
+    );
+  };
 
   if (isLoading) {
     return (
@@ -1435,10 +1480,15 @@ export default function SubsidiesReport({
               </strong>
             </span>
           </div>
-          <div className="flex items-center gap-2 font-bold tabular-nums">
+          <div className="flex flex-wrap items-center gap-2 font-bold tabular-nums">
             {isExactZero ? (
               <span className="text-emerald-700 dark:text-emerald-300">
                 ✓ Точно 0.00 €
+              </span>
+            ) : isTinyRounding ? (
+              <span className="text-amber-700 dark:text-amber-300">
+                Закръгление: {totals.finalBalance > 0 ? "+" : ""}
+                {totals.finalBalance.toFixed(2)} €
               </span>
             ) : isOverBudget ? (
               <span className="text-rose-700 dark:text-rose-300">
@@ -1449,6 +1499,18 @@ export default function SubsidiesReport({
               <span>
                 Остават още {totals.finalBalance.toFixed(2)} € до 0.00 €
               </span>
+            )}
+            {!isExactZero && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={handleApplyBalanceAdjustment}
+                className="h-7 px-2.5 text-[11px] font-semibold bg-background"
+              >
+                Изравни ({totals.finalBalance > 0 ? "+" : ""}
+                {totals.finalBalance.toFixed(2)} €)
+              </Button>
             )}
           </div>
         </div>
