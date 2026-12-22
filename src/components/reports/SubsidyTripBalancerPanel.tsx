@@ -21,6 +21,14 @@ interface TripAdjustment {
   kmDelta: number;
 }
 
+function normDestKey(raw?: string): string {
+  return String(raw || "")
+    .toLowerCase()
+    .replace(/["„“'.,]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function SubsidyTripBalancerPanel({
   selectedTrips,
   targetEUR,
@@ -42,6 +50,12 @@ export function SubsidyTripBalancerPanel({
   };
 
   const rows = useMemo(() => {
+    const destCounts = new Map<string, number>();
+    for (const t of selectedTrips) {
+      const k = normDestKey(t.destination);
+      if (k) destCounts.set(k, (destCounts.get(k) || 0) + 1);
+    }
+
     return selectedTrips.map((trip) => {
       const adj = adjustments[trip.id] || { excludePerDiem: false, kmDelta: 0 };
       const ratePerKm =
@@ -54,6 +68,8 @@ export function SubsidyTripBalancerPanel({
         0,
         Number((trip.totalEUR - perDiemSaving + fuelDeltaEur).toFixed(2))
       );
+      const destKey = normDestKey(trip.destination);
+      const sameDestCount = destKey ? destCounts.get(destKey) || 1 : 1;
       return {
         trip,
         adj,
@@ -61,6 +77,8 @@ export function SubsidyTripBalancerPanel({
         perDiemSaving,
         fuelDeltaEur,
         adjustedTotal,
+        destKey,
+        sameDestCount,
         isNational: isNationalChampionshipTrip(trip.title),
       };
     });
@@ -91,15 +109,43 @@ export function SubsidyTripBalancerPanel({
     setAdjustments(next);
   };
 
+  const setKmDeltaForDestination = (tripId: string, nextKmDelta: number) => {
+    const targetRow = rows.find((r) => r.trip.id === tripId);
+    if (!targetRow) return;
+    const sameRoute = targetRow.destKey
+      ? rows.filter((r) => r.destKey === targetRow.destKey && r.ratePerKm > 0)
+      : [targetRow];
+    setAdjustments((prev) => {
+      const next = { ...prev };
+      for (const r of sameRoute) {
+        next[r.trip.id] = {
+          ...(next[r.trip.id] || { excludePerDiem: false, kmDelta: 0 }),
+          kmDelta: nextKmDelta,
+        };
+      }
+      return next;
+    });
+  };
+
   const handleAutoBalanceByKm = (tripId: string) => {
     const row = rows.find((r) => r.trip.id === tripId);
     if (!row || row.ratePerKm <= 0) return;
-    // How much EUR we need to shift so overall diff becomes 0.00
-    const otherAdjusted = totals.adjustedSum - row.adjustedTotal;
-    const baseWithoutKm = row.trip.totalEUR - row.perDiemSaving;
-    const neededFuelDeltaEur = targetEUR - otherAdjusted - baseWithoutKm;
-    const targetKmDelta = Math.round(neededFuelDeltaEur / row.ratePerKm);
-    setAdj(tripId, { kmDelta: targetKmDelta });
+    const groupRows = row.destKey
+      ? rows.filter((r) => r.destKey === row.destKey && r.ratePerKm > 0)
+      : [row];
+    const groupIds = new Set(groupRows.map((g) => g.trip.id));
+    const otherAdjusted = rows
+      .filter((r) => !groupIds.has(r.trip.id))
+      .reduce((s, r) => s + r.adjustedTotal, 0);
+    const groupBaseWithoutKm = groupRows.reduce(
+      (s, g) => s + (g.trip.totalEUR - g.perDiemSaving),
+      0
+    );
+    const totalGroupRate = groupRows.reduce((s, g) => s + g.ratePerKm, 0);
+    if (totalGroupRate <= 0) return;
+    const neededFuelDeltaEur = targetEUR - otherAdjusted - groupBaseWithoutKm;
+    const sharedKmDelta = Math.round(neededFuelDeltaEur / totalGroupRate);
+    setKmDeltaForDestination(tripId, sharedKmDelta);
   };
 
   const allPerDiemExcluded =
@@ -188,6 +234,14 @@ export function SubsidyTripBalancerPanel({
                       ДП
                     </Badge>
                   )}
+                  {r.sameDestCount > 1 && r.ratePerKm > 0 && (
+                    <Badge
+                      variant="outline"
+                      className="border-indigo-300 bg-indigo-50 text-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-300 text-[10px]"
+                    >
+                      Общ маршрут ({r.sameDestCount} ком. — еднакви км)
+                    </Badge>
+                  )}
                 </div>
                 <p className="text-[11px] text-muted-foreground tabular-nums">
                   Оригинал: {r.trip.totalEUR.toFixed(2)} € →{" "}
@@ -227,9 +281,9 @@ export function SubsidyTripBalancerPanel({
                       size="sm"
                       className="h-7 px-1.5 text-[11px]"
                       onClick={() =>
-                        setAdj(r.trip.id, { kmDelta: r.adj.kmDelta - 10 })
+                        setKmDeltaForDestination(r.trip.id, r.adj.kmDelta - 10)
                       }
-                      title="Намали с 10 км"
+                      title="Намали с 10 км (за всички командировки до това място)"
                     >
                       <Minus className="size-3" />
                       10
@@ -239,9 +293,10 @@ export function SubsidyTripBalancerPanel({
                       aria-label={`Промяна километри за ${r.trip.title}`}
                       value={r.adj.kmDelta}
                       onChange={(e) =>
-                        setAdj(r.trip.id, {
-                          kmDelta: Number(e.target.value) || 0,
-                        })
+                        setKmDeltaForDestination(
+                          r.trip.id,
+                          Number(e.target.value) || 0
+                        )
                       }
                       className="h-7 w-16 text-center text-[11px] tabular-nums"
                     />
@@ -251,9 +306,9 @@ export function SubsidyTripBalancerPanel({
                       size="sm"
                       className="h-7 px-1.5 text-[11px]"
                       onClick={() =>
-                        setAdj(r.trip.id, { kmDelta: r.adj.kmDelta + 10 })
+                        setKmDeltaForDestination(r.trip.id, r.adj.kmDelta + 10)
                       }
-                      title="Увеличи с 10 км"
+                      title="Увеличи с 10 км (за всички командировки до това място)"
                     >
                       <Plus className="size-3" />
                       10
