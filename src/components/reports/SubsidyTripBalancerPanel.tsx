@@ -14,6 +14,8 @@ interface SubsidyTripBalancerPanelProps {
   selectedTrips: SubsidyTripOption[];
   targetEUR: number;
   onOpenTrip: (trip: SubsidyTripOption) => void;
+  onApplyTripFuelBalance?: (tripId: string) => void | Promise<void>;
+  isApplyingTripFuel?: boolean;
 }
 
 interface TripAdjustment {
@@ -33,6 +35,8 @@ export function SubsidyTripBalancerPanel({
   selectedTrips,
   targetEUR,
   onOpenTrip,
+  onApplyTripFuelBalance,
+  isApplyingTripFuel = false,
 }: SubsidyTripBalancerPanelProps) {
   const [expanded, setExpanded] = useState(false);
   const [adjustments, setAdjustments] = useState<
@@ -322,6 +326,19 @@ export function SubsidyTripBalancerPanel({
                     >
                       Изравни км
                     </Button>
+                    {onApplyTripFuelBalance &&
+                      Math.abs(targetEUR - totals.rawSum) >= 0.005 && (
+                        <Button
+                          type="button"
+                          size="sm"
+                          disabled={isApplyingTripFuel}
+                          className="h-7 text-[11px] bg-amber-600 hover:bg-amber-700 text-white"
+                          onClick={() => onApplyTripFuelBalance(r.trip.id)}
+                          title="Записва точните км и литри директно в тази командировка"
+                        >
+                          Запиши км/л
+                        </Button>
+                      )}
                   </div>
                 )}
 

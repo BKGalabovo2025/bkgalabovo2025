@@ -66,6 +66,7 @@ import {
 } from "@/components/ui/select";
 import { getInvoicesWarehouseAction } from "@/lib/actions/invoices";
 import {
+  adjustTripFuelDistanceAction,
   deleteSubsidyReportAction,
   getSubsidyWorkspaceAction,
   saveSubsidyReportAction,
@@ -142,6 +143,7 @@ export default function SubsidiesReport({
   const [trips, setTrips] = useState<SubsidyTripOption[]>([]);
   const [openedTrip, setOpenedTrip] = useState<SubsidyTripOption | null>(null);
   const [isExportingExcel, setIsExportingExcel] = useState(false);
+  const [isAdjustingTripFuel, setIsAdjustingTripFuel] = useState(false);
   const [suggestions, setSuggestions] = useState<
     SubsidyCombinationSuggestion[]
   >([]);
@@ -501,6 +503,48 @@ export default function SubsidiesReport({
   const isExactZero = Math.abs(totals.finalBalance) < 0.005;
   const isTinyRounding = !isExactZero && Math.abs(totals.finalBalance) <= 0.05;
   const isOverBudget = totals.finalBalance <= -0.005;
+  const selectedFuelTrips = useMemo(
+    () =>
+      totals.selectedTripsList.filter(
+        (t) => t.fuelTotal > 0 && (t.fuelDistanceKm || 0) > 0
+      ),
+    [totals.selectedTripsList]
+  );
+
+  const handleAdjustTripFuel = async (explicitTripId?: string) => {
+    const diff = round2(totals.finalBalance);
+    if (Math.abs(diff) < 0.005) return;
+    const targetTrip = explicitTripId
+      ? selectedFuelTrips.find((t) => t.id === explicitTripId)
+      : selectedFuelTrips[selectedFuelTrips.length - 1];
+    if (!targetTrip) {
+      toast.error(
+        "Няма избрана командировка с гориво и километри за изравняване."
+      );
+      return;
+    }
+    setIsAdjustingTripFuel(true);
+    try {
+      const res = await adjustTripFuelDistanceAction({
+        tripId: targetTrip.id,
+        deltaEUR: diff,
+        siteId,
+      });
+      if (res.success) {
+        toast.success(
+          `Изравнена командировка № ${targetTrip.orderNumber}: ${res.oldDistanceKm?.toFixed(2)} → ${res.newDistanceKm?.toFixed(2)} км | ${res.oldLiters?.toFixed(2)} → ${res.newLiters?.toFixed(2)} л | ${res.oldFuelEUR?.toFixed(2)} → ${res.newFuelEUR?.toFixed(2)} €`
+        );
+        await loadWorkspace(selectedYear, activeReport.id, true);
+      } else {
+        toast.error(res.error || "Неуспешно изравняване на командировката.");
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error("Грешка при връзка със сървъра.");
+    } finally {
+      setIsAdjustingTripFuel(false);
+    }
+  };
 
   const handleApplyBalanceAdjustment = () => {
     const diff = round2(totals.finalBalance);
@@ -1500,18 +1544,40 @@ export default function SubsidiesReport({
                 Остават още {totals.finalBalance.toFixed(2)} € до 0.00 €
               </span>
             )}
-            {!isExactZero && (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={handleApplyBalanceAdjustment}
-                className="h-7 px-2.5 text-[11px] font-semibold bg-background"
-              >
-                Изравни ({totals.finalBalance > 0 ? "+" : ""}
-                {totals.finalBalance.toFixed(2)} €)
-              </Button>
-            )}
+            {!isExactZero &&
+              Math.abs(totals.finalBalance) <= 0.25 &&
+              selectedFuelTrips.length > 0 && (
+                <Button
+                  type="button"
+                  size="sm"
+                  disabled={isAdjustingTripFuel}
+                  onClick={() => handleAdjustTripFuel()}
+                  className="h-7 px-2.5 text-[11px] font-semibold bg-amber-600 hover:bg-amber-700 text-white"
+                  title={`Коригира км и литри в командировка № ${selectedFuelTrips[selectedFuelTrips.length - 1].orderNumber}, за да стане точно 0.00 €`}
+                >
+                  {isAdjustingTripFuel && (
+                    <Loader2 className="mr-1 size-3 animate-spin" />
+                  )}
+                  Изравни км/л в №{" "}
+                  {selectedFuelTrips[selectedFuelTrips.length - 1].orderNumber}{" "}
+                  ({totals.finalBalance > 0 ? "+" : ""}
+                  {totals.finalBalance.toFixed(2)} €)
+                </Button>
+              )}
+            {!isExactZero &&
+              (Math.abs(totals.finalBalance) > 0.25 ||
+                selectedFuelTrips.length === 0) && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={handleApplyBalanceAdjustment}
+                  className="h-7 px-2.5 text-[11px] font-semibold bg-background"
+                >
+                  Изравни ({totals.finalBalance > 0 ? "+" : ""}
+                  {totals.finalBalance.toFixed(2)} €)
+                </Button>
+              )}
           </div>
         </div>
 
@@ -1519,6 +1585,8 @@ export default function SubsidiesReport({
           selectedTrips={totals.selectedTripsList}
           targetEUR={totals.remainingForTrips}
           onOpenTrip={(trip) => setOpenedTrip(trip)}
+          onApplyTripFuelBalance={handleAdjustTripFuel}
+          isApplyingTripFuel={isAdjustingTripFuel}
         />
 
         {/* Подсказка за изравняване при превишение (гориво / километри) */}
