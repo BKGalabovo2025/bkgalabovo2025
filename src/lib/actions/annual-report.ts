@@ -963,32 +963,147 @@ export async function getAnnualReportAction(
           }
         }
 
-        // Описваме реално проведените тренировки (вместо обявата към родителите)
+        // Анализираме реалните теми, локации и упражнения от планера
+        let hasTestSession = false;
+        let hasTheoryContent = false;
+        let hasCrossOrEndurance = false;
+        let hasOfpOrStrength = false;
+        let hasBeachTraining = false;
+        let hasStadiumTraining = false;
+        let hasSpeedOrAgility = false;
+        let totalExercisesCount = 0;
+
+        for (const s of completedSessions) {
+          const titleStr = (s.title || "").toLowerCase();
+          const focusStr = (s.focus || "").toLowerCase();
+          const locStr = (s.location || "").toLowerCase();
+          if (locStr === "beach") hasBeachTraining = true;
+          if (locStr === "stadium") hasStadiumTraining = true;
+          if (titleStr.includes("тест") || focusStr.includes("тест")) {
+            hasTestSession = true;
+          }
+          if (titleStr.includes("теор") || focusStr.includes("теор")) {
+            hasTheoryContent = true;
+          }
+          if (
+            titleStr.includes("крос") ||
+            focusStr.includes("издръж") ||
+            titleStr.includes("издръж")
+          ) {
+            hasCrossOrEndurance = true;
+          }
+          if (
+            titleStr.includes("офп") ||
+            focusStr.includes("офп") ||
+            focusStr.includes("сил") ||
+            titleStr.includes("сил")
+          ) {
+            hasOfpOrStrength = true;
+          }
+          if (Array.isArray(s.blocks)) {
+            for (const b of s.blocks) {
+              for (const item of b.items || []) {
+                const exList = [
+                  ...(item.exercise ? [item.exercise] : []),
+                  ...(item.rotations || [])
+                    .map((r) => r.exercise)
+                    .filter(Boolean),
+                ];
+                for (const ex of exList) {
+                  totalExercisesCount++;
+                  const exText =
+                    `${ex?.name || ""} ${ex?.category || ""}`.toLowerCase();
+                  if (
+                    exText.includes("теор") ||
+                    exText.includes("правил") ||
+                    exText.includes("такт")
+                  ) {
+                    hasTheoryContent = true;
+                  }
+                  if (
+                    exText.includes("тест") ||
+                    exText.includes("нормат") ||
+                    exText.includes("контрол")
+                  ) {
+                    hasTestSession = true;
+                  }
+                  if (
+                    exText.includes("крос") ||
+                    exText.includes("издръж") ||
+                    exText.includes("аероб")
+                  ) {
+                    hasCrossOrEndurance = true;
+                  }
+                  if (
+                    exText.includes("офп") ||
+                    exText.includes("сил") ||
+                    exText.includes("корем") ||
+                    exText.includes("лицев") ||
+                    exText.includes("клек") ||
+                    exText.includes("скок") ||
+                    exText.includes("планк")
+                  ) {
+                    hasOfpOrStrength = true;
+                  }
+                  if (
+                    exText.includes("бърз") ||
+                    exText.includes("коорд") ||
+                    exText.includes("ловкост") ||
+                    exText.includes("крак") ||
+                    exText.includes("спринт") ||
+                    exText.includes("реакц")
+                  ) {
+                    hasSpeedOrAgility = true;
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        // Съдържателен треньорски профил на развитите качества и ефекта от тестовете
         const campFocusAreas: string[] = [];
         if (completedSessions.length > 0) {
-          const locationSummary = Array.from(locCounts.entries())
-            .map(([loc, count]) => `${loc}: ${count}`)
-            .join(", ");
-          if (locationSummary) {
-            campFocusAreas.push(`Разпределение по локации: ${locationSummary}`);
+          if (hasCrossOrEndurance || hasBeachTraining) {
+            campFocusAreas.push(
+              `Аеробна и специална издръжливост: ${
+                hasBeachTraining
+                  ? "кросове и натоварвания на пясъчна настилка за изграждане на дихателен капацитет, устойчивост на долните крайници и издръжливост в дълги разигравания."
+                  : "бягания и интервални серии за повишаване на издръжливостта при продължително състезателно натоварване."
+              }`
+            );
+          }
+          if (hasOfpOrStrength) {
+            campFocusAreas.push(
+              "Сила, ОФП и експлозивност: серийни упражнения за развитие на общата физическа основа, стабилността на кор-мускулатурата и стартовата експлозивност, необходими за силови удари и безопасни приземявания."
+            );
+          }
+          if (hasSpeedOrAgility || hasStadiumTraining) {
+            campFocusAreas.push(
+              "Бързина, координация и ловкост: тренировки на стадион и открита база за подобряване на работата с крака, бързата смяна на посоката, баланса и скоростта на реакция."
+            );
+          }
+          if (hasTestSession || hasTheoryContent) {
+            campFocusAreas.push(
+              `Диагностика, тестове и спортна грамотност: ${
+                hasTestSession
+                  ? "провеждане на входящ тест за обективна оценка на стартовото физическо и техническо ниво на всеки състезател, проследяване на индивидуалния напредък и прецизно дозиране на натоварванията"
+                  : ""
+              }${hasTestSession && hasTheoryContent ? "; " : ""}${
+                hasTheoryContent
+                  ? "усвояване на базови тактически, правилови и методически познания по бадминтон за по-осъзната състезателна игра."
+                  : "."
+              }`
+            );
           }
           if (totalMinutes > 0) {
             const hrs = Math.floor(totalMinutes / 60);
             const mins = totalMinutes % 60;
+            const locStr = Array.from(locCounts.entries())
+              .map(([loc, count]) => `${loc}: ${count}`)
+              .join(", ");
             campFocusAreas.push(
-              `Общ тренировъчен обем: ${hrs} ч.${mins > 0 ? ` ${mins} мин.` : ""} (${completedSessions.length} проведени занимания)`
-            );
-          }
-          const uniqueTitles = Array.from(
-            new Set(
-              completedSessions
-                .map((s) => (s.title || "").trim())
-                .filter(Boolean)
-            )
-          );
-          if (uniqueTitles.length > 0) {
-            campFocusAreas.push(
-              `Проведени тренировъчни модули: ${uniqueTitles.join(", ")}`
+              `Тренировъчен обем: ${hrs} ч.${mins > 0 ? ` ${mins} мин.` : ""} в ${completedSessions.length} проведени занимания${locStr ? ` (${locStr})` : ""}${totalExercisesCount > 0 ? ` · ${totalExercisesCount} планирани упражнения` : ""}.`
             );
           }
         } else {
@@ -1050,14 +1165,54 @@ export async function getAnnualReportAction(
                 .join("; ")}.`
             : "";
 
+        // Разширен аналитичен параграф за ефекта от подготовката
+        const qualitySentences: string[] = [];
+        const developedQualities: string[] = [];
+        if (hasCrossOrEndurance || hasBeachTraining) {
+          developedQualities.push("аеробната и специалната издръжливост");
+        }
+        if (hasOfpOrStrength) {
+          developedQualities.push(
+            "общата физическа подготовка, силовата устойчивост и експлозивността"
+          );
+        }
+        if (hasSpeedOrAgility || hasStadiumTraining) {
+          developedQualities.push("бързината, координацията и ловкостта");
+        }
+        if (developedQualities.length > 0) {
+          const joined =
+            developedQualities.length === 1
+              ? developedQualities[0]
+              : `${developedQualities.slice(0, -1).join(", ")} и ${developedQualities[developedQualities.length - 1]}`;
+          qualitySentences.push(
+            `Чрез целенасоченото редуване на натоварвания${hasBeachTraining && hasStadiumTraining ? " на пясък и стадион" : ""} лагерът разви ${joined}, изграждайки солидна функционална база за предстоящия състезателен сезон.`
+          );
+        }
+        if (hasTestSession || hasTheoryContent) {
+          qualitySentences.push(
+            `${
+              hasTestSession
+                ? "Проведените тестове установиха обективното изходно ниво на всеки състезател, дадоха ясна база за сравнение на индивидуалния прогрес и позволиха прецизно дозиране на тренировъчните натоварвания."
+                : ""
+            }${hasTestSession && hasTheoryContent ? " " : ""}${
+              hasTheoryContent
+                ? "Теоретичната и методическата подготовка надгради спортната грамотност на децата, тактическото мислене и разбирането на правилата на бадминтона."
+                : ""
+            }`
+          );
+        }
+        if (attractionsCount > 0) {
+          qualitySentences.push(
+            `Балансът с ${attractionsCount} възстановителни и екипни занимания подпомогна психическото разтоварване, дисциплината и сплотеността на отбора.`
+          );
+        }
+
         const campDescription =
           completedSessions.length > 0
             ? [
                 `В рамките на лагера в ${ev.location || "ММЦ Приморско"} (${dateRange}) бяха проведени ${completedSessions.length} тренировъчни занимания${durationText}${locationText}${realParticipantsCount > 0 ? ` с участие на до ${realParticipantsCount} състезатели` : ""}.`,
-                `Проведени занимания по график:\n${sessionLines.join("\n")}${cancelledNote}`,
-                attractionsCount > 0
-                  ? `Допълнително в лагерната програма бяха реализирани ${attractionsCount} възстановителни и екипни занимания.`
-                  : "",
+                qualitySentences.join(" "),
+                `Реализирани занимания по график:\n${sessionLines.join("\n")}${cancelledNote}`,
               ]
                 .filter(Boolean)
                 .join("\n\n")
