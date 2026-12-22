@@ -153,14 +153,14 @@ describe("ParentsNav", () => {
     );
   });
 
-  it("поддържа dark: класове за навигацията, активния и неактивните табове", () => {
+  it("поддържа семантични light/dark токени за навигацията, активния и неактивните табове", () => {
     mockUsePathname.mockReturnValue("/parents/messages");
     render(<ParentsNav />);
 
     const nav = screen.getByRole("navigation", {
       name: "Секции на родителския портал",
     });
-    expect(nav).toHaveClass("dark:border-zinc-800", "dark:bg-zinc-900");
+    expect(nav).toHaveClass("border-border", "bg-muted");
 
     const links = screen.getAllByRole("link");
     const activeLink = links.find(
@@ -170,9 +170,9 @@ describe("ParentsNav", () => {
       (el) => el.getAttribute("href") === "/parents/activity"
     );
 
-    expect(activeLink).toHaveClass("dark:bg-zinc-950", "dark:text-white");
+    expect(activeLink).toHaveClass("bg-card", "text-foreground");
     expect(inactiveLink).toHaveClass(
-      "dark:text-zinc-300",
+      "text-muted-foreground",
       "dark:hover:bg-zinc-800",
       "dark:hover:text-white"
     );
