@@ -17,7 +17,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
-import { BusinessTripPdfTemplates } from "@/components/business-trips/BusinessTripPdfTemplates";
+import {
+  BusinessTripPdfTemplates,
+  type DocPrintOptions,
+  type TripDocPrintKey,
+} from "@/components/business-trips/BusinessTripPdfTemplates";
 import { CreateBusinessTripDialog } from "@/components/business-trips/CreateBusinessTripDialog";
 import { SignaturePadDialog } from "@/components/business-trips/SignaturePadDialog";
 import { TripAthletesSignaturesDialog } from "@/components/business-trips/TripAthletesSignaturesDialog";
@@ -33,6 +37,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useAuth } from "@/context/auth-context";
+import { getChairpersonSignatureAction } from "@/lib/actions/chairperson-signature";
+import { getClubOfficialAssetsAction } from "@/lib/actions/official-stamp";
 import { saveDirectAthleteSignatureAction } from "@/lib/actions/trip-signatures";
 import {
   calculateTripEarlyReturnCorrection,
@@ -114,6 +120,25 @@ export function BusinessTripManagerDialog({
 
   const [selectedTripForPdf, setSelectedTripForPdf] =
     useState<BusinessTrip | null>(null);
+  const [stampAssets, setStampAssets] = useState<{
+    stampDataUrl: string | null;
+    chairmanSigUrl: string | null;
+    boardSignatures: Record<string, string>;
+  }>({
+    stampDataUrl: null,
+    chairmanSigUrl: null,
+    boardSignatures: {},
+  });
+  const [assetsLoaded, setAssetsLoaded] = useState(false);
+  const [perDocPrintOptions, setPerDocPrintOptions] = useState<
+    Partial<Record<TripDocPrintKey, DocPrintOptions>>
+  >({});
+  const [pendingPrintPrompt, setPendingPrintPrompt] = useState<{
+    docKey: TripDocPrintKey;
+    label: string;
+    run: () => void;
+    draft: DocPrintOptions;
+  } | null>(null);
   const [selectedTripForExpense, setSelectedTripForExpense] = useState<
     string | null
   >(null);
@@ -214,7 +239,55 @@ export function BusinessTripManagerDialog({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, event.id, initialTripId]);
 
-  const handlePrintOrder = (trip: BusinessTrip) => {
+  const requestPrintWithOptions = (
+    docKey: TripDocPrintKey,
+    label: string,
+    run: () => void
+  ) => {
+    const existing = perDocPrintOptions[docKey] || {
+      showStamp: false,
+      showChairmanSig: false,
+      showBoardSigs: false,
+    };
+    setPendingPrintPrompt({
+      docKey,
+      label,
+      run,
+      draft: { ...existing },
+    });
+  };
+
+  useEffect(() => {
+    if (!open || assetsLoaded) return;
+    let active = true;
+    Promise.all([
+      getClubOfficialAssetsAction(),
+      getChairpersonSignatureAction(),
+    ])
+      .then(([officialRes, chairRes]) => {
+        if (!active) return;
+        setStampAssets({
+          stampDataUrl: officialRes.success
+            ? officialRes.data?.stampDataUrl || null
+            : null,
+          boardSignatures: officialRes.success
+            ? officialRes.data?.boardSignatures || {}
+            : {},
+          chairmanSigUrl: chairRes.success
+            ? chairRes.data?.signatureUrl || null
+            : null,
+        });
+        setAssetsLoaded(true);
+      })
+      .catch((err) => {
+        console.warn("Could not load official print assets:", err);
+      });
+    return () => {
+      active = false;
+    };
+  }, [open, assetsLoaded]);
+
+  const executePrintOrder = (trip: BusinessTrip) => {
     setIsGeneratingPdf(true);
     setSelectedTripForPdf(trip);
     setTimeout(() => {
@@ -246,7 +319,12 @@ export function BusinessTripManagerDialog({
     }, 100);
   };
 
-  const handlePrintProtocol = (trip: BusinessTrip) => {
+  const handlePrintOrder = (trip: BusinessTrip) =>
+    requestPrintWithOptions("order", "Нареждане / Заповед", () =>
+      executePrintOrder(trip)
+    );
+
+  const executePrintProtocol = (trip: BusinessTrip) => {
     setIsGeneratingPdf(true);
     setSelectedTripForPdf(trip);
     setTimeout(() => {
@@ -281,7 +359,12 @@ export function BusinessTripManagerDialog({
     }, 100);
   };
 
-  const handlePrintDecision = (trip: BusinessTrip) => {
+  const handlePrintProtocol = (trip: BusinessTrip) =>
+    requestPrintWithOptions("protocol", "Протокол от заседание на УС", () =>
+      executePrintProtocol(trip)
+    );
+
+  const executePrintDecision = (trip: BusinessTrip) => {
     setIsGeneratingPdf(true);
     setSelectedTripForPdf(trip);
     setTimeout(() => {
@@ -316,7 +399,12 @@ export function BusinessTripManagerDialog({
     }, 100);
   };
 
-  const handlePrintStatement = (trip: BusinessTrip) => {
+  const handlePrintDecision = (trip: BusinessTrip) =>
+    requestPrintWithOptions("decision", "Решение на УС", () =>
+      executePrintDecision(trip)
+    );
+
+  const executePrintStatement = (trip: BusinessTrip) => {
     setIsGeneratingPdf(true);
     setSelectedTripForPdf(trip);
     setTimeout(() => {
@@ -479,7 +567,12 @@ export function BusinessTripManagerDialog({
     }, 100);
   };
 
-  const handlePrintFuelReport = (trip: BusinessTrip) => {
+  const handlePrintStatement = (trip: BusinessTrip) =>
+    requestPrintWithOptions("statement", "Обща ведомост", () =>
+      executePrintStatement(trip)
+    );
+
+  const executePrintFuelReport = (trip: BusinessTrip) => {
     setIsGeneratingPdf(true);
     setSelectedTripForPdf(trip);
 
@@ -546,7 +639,12 @@ export function BusinessTripManagerDialog({
     }, 100);
   };
 
-  const handlePrintReport = (trip: BusinessTrip) => {
+  const handlePrintFuelReport = (trip: BusinessTrip) =>
+    requestPrintWithOptions("fuel", "Пътен лист (Отчет за гориво)", () =>
+      executePrintFuelReport(trip)
+    );
+
+  const executePrintReport = (trip: BusinessTrip) => {
     setIsGeneratingPdf(true);
     setSelectedTripForPdf(trip);
     setTimeout(() => {
@@ -580,6 +678,11 @@ export function BusinessTripManagerDialog({
       }
     }, 100);
   };
+
+  const handlePrintReport = (trip: BusinessTrip) =>
+    requestPrintWithOptions("report", "Доклад за извършената работа", () =>
+      executePrintReport(trip)
+    );
 
   const handlePrintCorrectionProtocol = (trip: BusinessTrip) => {
     setIsGeneratingPdf(true);
@@ -2171,7 +2274,134 @@ export function BusinessTripManagerDialog({
           }
           showBgn={showBgnInPdf}
           idSuffix="-manager"
+          printAssets={{
+            stampDataUrl: stampAssets.stampDataUrl,
+            chairmanSigUrl: stampAssets.chairmanSigUrl,
+            boardSignatures: stampAssets.boardSignatures,
+            perDoc: perDocPrintOptions,
+          }}
         />
+      )}
+
+      {pendingPrintPrompt && (
+        <Dialog
+          open={Boolean(pendingPrintPrompt)}
+          onOpenChange={(v) => {
+            if (!v) setPendingPrintPrompt(null);
+          }}
+        >
+          <DialogContent className="max-w-sm rounded-2xl p-5">
+            <DialogTitle className="text-sm font-bold">
+              Печат и подписи — {pendingPrintPrompt.label}
+            </DialogTitle>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Изберете какво да се постави върху този документ (черно-бял печат,
+              готов за принтер):
+            </p>
+            <div className="mt-3 space-y-2.5 text-xs">
+              <label className="flex items-center gap-2.5 rounded-xl border border-border p-2.5 cursor-pointer hover:bg-muted/40">
+                <input
+                  type="checkbox"
+                  checked={Boolean(pendingPrintPrompt.draft.showStamp)}
+                  onChange={(e) =>
+                    setPendingPrintPrompt((prev) =>
+                      prev
+                        ? {
+                            ...prev,
+                            draft: {
+                              ...prev.draft,
+                              showStamp: e.target.checked,
+                            },
+                          }
+                        : null
+                    )
+                  }
+                  className="size-4 rounded border-zinc-300"
+                />
+                <span>
+                  <strong>Печат на клуба</strong> (черен кръгъл, -7°)
+                </span>
+              </label>
+
+              <label className="flex items-center gap-2.5 rounded-xl border border-border p-2.5 cursor-pointer hover:bg-muted/40">
+                <input
+                  type="checkbox"
+                  checked={Boolean(pendingPrintPrompt.draft.showChairmanSig)}
+                  onChange={(e) =>
+                    setPendingPrintPrompt((prev) =>
+                      prev
+                        ? {
+                            ...prev,
+                            draft: {
+                              ...prev.draft,
+                              showChairmanSig: e.target.checked,
+                            },
+                          }
+                        : null
+                    )
+                  }
+                  className="size-4 rounded border-zinc-300"
+                />
+                <span>
+                  <strong>Подпис на Председателя</strong> (от досието, черен)
+                </span>
+              </label>
+
+              {(pendingPrintPrompt.docKey === "protocol" ||
+                pendingPrintPrompt.docKey === "decision") && (
+                <label className="flex items-center gap-2.5 rounded-xl border border-border p-2.5 cursor-pointer hover:bg-muted/40">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(pendingPrintPrompt.draft.showBoardSigs)}
+                    onChange={(e) =>
+                      setPendingPrintPrompt((prev) =>
+                        prev
+                          ? {
+                              ...prev,
+                              draft: {
+                                ...prev.draft,
+                                showBoardSigs: e.target.checked,
+                              },
+                            }
+                          : null
+                      )
+                    }
+                    className="size-4 rounded border-zinc-300"
+                  />
+                  <span>
+                    <strong>Подписи на УС</strong> (Мира, Невена, Наско)
+                  </span>
+                </label>
+              )}
+            </div>
+
+            <div className="mt-4 flex items-center justify-end gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setPendingPrintPrompt(null)}
+              >
+                Отказ
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                onClick={() => {
+                  const chosen = pendingPrintPrompt;
+                  setPerDocPrintOptions((prev) => ({
+                    ...prev,
+                    [chosen.docKey]: chosen.draft,
+                  }));
+                  setPendingPrintPrompt(null);
+                  setTimeout(() => chosen.run(), 80);
+                }}
+              >
+                Генерирай PDF
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
       )}
 
       {isCreateDialogOpen && (

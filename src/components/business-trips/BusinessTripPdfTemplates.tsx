@@ -57,6 +57,22 @@ import {
   TH,
 } from "./pdf-templates/pdf-formatters";
 
+export type TripDocPrintKey =
+  "protocol" | "decision" | "order" | "statement" | "fuel" | "report";
+
+export interface DocPrintOptions {
+  showStamp?: boolean;
+  showChairmanSig?: boolean;
+  showBoardSigs?: boolean;
+}
+
+export interface PrintAssetsConfig {
+  stampDataUrl?: string | null;
+  chairmanSigUrl?: string | null;
+  boardSignatures?: Record<string, string>;
+  perDoc?: Partial<Record<TripDocPrintKey, DocPrintOptions>>;
+}
+
 interface BusinessTripPdfTemplatesProps {
   trip: BusinessTrip;
   event?: ScheduleEvent;
@@ -64,6 +80,7 @@ interface BusinessTripPdfTemplatesProps {
   expenses: TripExpense[];
   showBgn?: boolean;
   idSuffix?: string;
+  printAssets?: PrintAssetsConfig;
 }
 
 export function BusinessTripPdfTemplates({
@@ -72,6 +89,7 @@ export function BusinessTripPdfTemplates({
   membersDict,
   expenses = [],
   idSuffix = "",
+  printAssets,
 }: BusinessTripPdfTemplatesProps) {
   if (!tripProp) return null;
   const trip = resolveTripNumbers(tripProp);
@@ -471,7 +489,111 @@ export function BusinessTripPdfTemplates({
   const meetingTime = trip.usMeetingTime?.trim() || "18:00 ч.";
 
   // Use only signatures explicitly placed for this specific business trip
-  const effectiveChairmanSig = trip.signatures?.chairman;
+  const effectiveChairmanSig =
+    trip.signatures?.chairman || printAssets?.chairmanSigUrl || undefined;
+  const officialStampUrl = printAssets?.stampDataUrl || null;
+  const boardSignaturesMap = printAssets?.boardSignatures || {};
+
+  const getBoardMemberSig = (
+    docKey: TripDocPrintKey,
+    memberName: string
+  ): string | null => {
+    if (!printAssets?.perDoc?.[docKey]?.showBoardSigs) return null;
+    const norm = (memberName || "").toLowerCase().trim();
+    if (!norm) return null;
+    if (norm.includes("мира")) {
+      return effectiveChairmanSig || null;
+    }
+    for (const [k, url] of Object.entries(boardSignaturesMap)) {
+      const kNorm = k.toLowerCase().trim();
+      if (kNorm === norm || norm.includes(kNorm.split(" ")[0])) {
+        return url;
+      }
+    }
+    return null;
+  };
+
+  const renderChairmanMark = (
+    docKey: TripDocPrintKey,
+    opts?: {
+      sizePt?: number;
+      dots?: string;
+      align?: "center" | "right";
+      normalSigHeightPt?: number;
+    }
+  ) => {
+    const docCfg = printAssets?.perDoc?.[docKey];
+    const showStamp = Boolean(docCfg?.showStamp && officialStampUrl);
+    const showSig =
+      docCfg?.showChairmanSig !== undefined
+        ? Boolean(docCfg.showChairmanSig && effectiveChairmanSig)
+        : Boolean(effectiveChairmanSig);
+    const stampSizePt = opts?.sizePt ?? 62;
+    const compactSigHeightPt = Math.round(stampSizePt * 0.36);
+    const normalSigHeightPt = opts?.normalSigHeightPt ?? 30;
+    const align = opts?.align ?? "center";
+
+    if (!showStamp && !showSig) {
+      return (
+        <span style={{ color: "#000" }}>
+          {opts?.dots ?? ".................................."}
+        </span>
+      );
+    }
+
+    if (showStamp) {
+      return (
+        <div
+          style={{
+            position: "relative",
+            width: `${stampSizePt}pt`,
+            height: `${stampSizePt}pt`,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            marginLeft: align === "right" ? "auto" : undefined,
+          }}
+        >
+          <img
+            src={officialStampUrl!}
+            alt="stamp"
+            style={{
+              width: `${stampSizePt}pt`,
+              height: `${stampSizePt}pt`,
+              objectFit: "contain",
+              transform: "rotate(-7deg)",
+              filter: "grayscale(1) contrast(1.15)",
+            }}
+          />
+          {showSig && effectiveChairmanSig && (
+            <img
+              src={effectiveChairmanSig}
+              alt="signature"
+              style={{
+                position: "absolute",
+                height: `${compactSigHeightPt}pt`,
+                maxWidth: `${Math.round(stampSizePt * 0.72)}pt`,
+                objectFit: "contain",
+                filter: "grayscale(1) contrast(1.4) brightness(0.65)",
+              }}
+            />
+          )}
+        </div>
+      );
+    }
+
+    return (
+      <img
+        src={effectiveChairmanSig!}
+        alt="signature"
+        style={{
+          height: `${normalSigHeightPt}pt`,
+          objectFit: "contain",
+          filter: "grayscale(1) contrast(1.4) brightness(0.65)",
+        }}
+      />
+    );
+  };
   const effectiveCoachSig = trip.signatures?.coach;
 
   const renderDecisionTransportText = () => {
@@ -771,20 +893,13 @@ export function BusinessTripPdfTemplates({
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "center",
-                height: "36pt",
+                minHeight: "36pt",
               }}
             >
-              {effectiveChairmanSig ? (
-                <img
-                  src={effectiveChairmanSig}
-                  alt="signature"
-                  style={{ height: "32pt", objectFit: "contain" }}
-                />
-              ) : (
-                <span style={{ color: "#000" }}>
-                  ..................................
-                </span>
-              )}
+              {renderChairmanMark("protocol", {
+                sizePt: 60,
+                normalSigHeightPt: 30,
+              })}
             </div>
             <p style={{ fontSize: "8pt", margin: 0, color: "#000" }}>
               / {chair} /
@@ -865,19 +980,40 @@ export function BusinessTripPdfTemplates({
                   );
                 }
 
-                return displayMembers.map((mName, idx) => (
-                  <p
-                    key={idx}
-                    style={{
-                      margin: "1pt 0",
-                      width: "100%",
-                      textAlign: "left",
-                    }}
-                  >
-                    {idx + 1}. ........................................ /{" "}
-                    {mName} /
-                  </p>
-                ));
+                return displayMembers.map((mName, idx) => {
+                  const mSig = getBoardMemberSig("protocol", mName);
+                  return (
+                    <div
+                      key={idx}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "6pt",
+                        margin: "1.5pt 0",
+                        width: "100%",
+                        textAlign: "left",
+                      }}
+                    >
+                      <span>{idx + 1}.</span>
+                      {mSig ? (
+                        <img
+                          src={mSig}
+                          alt={`signature-${idx + 1}`}
+                          style={{
+                            height: "28pt",
+                            maxWidth: "85pt",
+                            objectFit: "contain",
+                            filter:
+                              "grayscale(1) contrast(1.35) brightness(0.65)",
+                          }}
+                        />
+                      ) : (
+                        <span>........................................</span>
+                      )}
+                      <span>/ {mName} /</span>
+                    </div>
+                  );
+                });
               })()}
             </div>
           </div>
@@ -1166,20 +1302,13 @@ export function BusinessTripPdfTemplates({
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "center",
-                height: "34pt",
+                minHeight: "34pt",
               }}
             >
-              {effectiveChairmanSig ? (
-                <img
-                  src={effectiveChairmanSig}
-                  alt="signature"
-                  style={{ height: "32pt", objectFit: "contain" }}
-                />
-              ) : (
-                <span style={{ color: "#000" }}>
-                  ..................................
-                </span>
-              )}
+              {renderChairmanMark("decision", {
+                sizePt: 60,
+                normalSigHeightPt: 30,
+              })}
             </div>
             <p style={{ fontSize: "7.5pt", margin: 0, color: "#000" }}>
               / {mol} /
@@ -1225,12 +1354,39 @@ export function BusinessTripPdfTemplates({
                   mol
                 );
                 if (extracted.length > 0) {
-                  return extracted.map((mName, idx) => (
-                    <p key={idx} style={{ margin: "1.5pt 0" }}>
-                      {idx + 1}. ........................................ /{" "}
-                      {mName} /
-                    </p>
-                  ));
+                  return extracted.map((mName, idx) => {
+                    const mSig = getBoardMemberSig("decision", mName);
+                    return (
+                      <div
+                        key={idx}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: "6pt",
+                          margin: "1.5pt 0",
+                        }}
+                      >
+                        <span>{idx + 1}.</span>
+                        {mSig ? (
+                          <img
+                            src={mSig}
+                            alt={`signature-${idx + 1}`}
+                            style={{
+                              height: "28pt",
+                              maxWidth: "85pt",
+                              objectFit: "contain",
+                              filter:
+                                "grayscale(1) contrast(1.35) brightness(0.65)",
+                            }}
+                          />
+                        ) : (
+                          <span>........................................</span>
+                        )}
+                        <span>/ {mName} /</span>
+                      </div>
+                    );
+                  });
                 }
                 return (
                   <>
@@ -1583,20 +1739,13 @@ export function BusinessTripPdfTemplates({
                   display: "flex",
                   justifyContent: "center",
                   alignItems: "center",
-                  height: "36pt",
+                  minHeight: "36pt",
                 }}
               >
-                {effectiveChairmanSig ? (
-                  <img
-                    src={effectiveChairmanSig}
-                    alt="signature"
-                    style={{ height: "34pt", objectFit: "contain" }}
-                  />
-                ) : (
-                  <span style={{ color: "#000" }}>
-                    ..................................
-                  </span>
-                )}
+                {renderChairmanMark("order", {
+                  sizePt: 62,
+                  normalSigHeightPt: 32,
+                })}
               </div>
               <p style={{ fontSize: "8pt", margin: 0, color: "#000" }}>
                 / {mol} /
@@ -2114,20 +2263,13 @@ export function BusinessTripPdfTemplates({
                       display: "flex",
                       justifyContent: "center",
                       alignItems: "center",
-                      height: "26pt",
+                      minHeight: "26pt",
                     }}
                   >
-                    {effectiveChairmanSig ? (
-                      <img
-                        src={effectiveChairmanSig}
-                        alt="signature"
-                        style={{ height: "24pt", objectFit: "contain" }}
-                      />
-                    ) : (
-                      <span style={{ color: "#000", fontSize: "7.5pt" }}>
-                        ..................................
-                      </span>
-                    )}
+                    {renderChairmanMark("statement", {
+                      sizePt: 58,
+                      normalSigHeightPt: 26,
+                    })}
                   </div>
                   <p
                     style={{
@@ -2511,18 +2653,21 @@ export function BusinessTripPdfTemplates({
               <p style={{ margin: "2pt 0 4pt 0", color: "#000" }}>
                 Председател:
               </p>
-              {effectiveChairmanSig ? (
-                <div>
-                  <img
-                    src={effectiveChairmanSig}
-                    alt="signature"
-                    style={{ height: "35pt", objectFit: "contain" }}
-                  />
-                  <p style={{ margin: 0, fontSize: "8pt" }}>/ {mol} /</p>
-                </div>
-              ) : (
-                <p style={{ margin: 0 }}>/ {mol} /</p>
-              )}
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  minHeight: "34pt",
+                }}
+              >
+                {renderChairmanMark("fuel", {
+                  sizePt: 60,
+                  normalSigHeightPt: 32,
+                  dots: "....................",
+                })}
+              </div>
+              <p style={{ margin: 0, fontSize: "8pt" }}>/ {mol} /</p>
             </div>
           </div>
           <p
@@ -3145,18 +3290,15 @@ export function BusinessTripPdfTemplates({
                   display: "flex",
                   justifyContent: "flex-end",
                   alignItems: "center",
-                  height: "24pt",
+                  minHeight: "24pt",
                 }}
               >
-                {effectiveChairmanSig ? (
-                  <img
-                    src={effectiveChairmanSig}
-                    alt="signature"
-                    style={{ height: "22pt", objectFit: "contain" }}
-                  />
-                ) : (
-                  <span>....................</span>
-                )}
+                {renderChairmanMark("report", {
+                  sizePt: 58,
+                  normalSigHeightPt: 26,
+                  dots: "....................",
+                  align: "right",
+                })}
               </div>
               <p style={{ margin: "1pt 0", color: "#000" }}>/ {mol} /</p>
               <p style={{ margin: "1pt 0" }}>
