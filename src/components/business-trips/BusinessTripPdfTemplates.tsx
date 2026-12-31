@@ -2663,22 +2663,42 @@ export function BusinessTripPdfTemplates({
                       {v.index === 1 || v.includeCoachOriginLeg
                         ? routeLabel
                         : `гр. Гълъбово — ${trip.destination?.trim() || "___________"} — гр. Гълъбово`}
-                      {v.index === 1 &&
-                        isDailyCommute &&
-                        actualTrips > 0 &&
-                        singleKm > 0 && (
+                      {(() => {
+                        if (!isDailyCommute) return null;
+                        const av =
+                          v.index > 1
+                            ? trip.additionalVehicles?.[v.index - 2]
+                            : undefined;
+                        const vTrips =
+                          v.index === 1
+                            ? actualTrips
+                            : av?.actualTripsCount && av.actualTripsCount > 0
+                              ? av.actualTripsCount
+                              : actualTrips;
+                        const vSingle =
+                          v.index === 1
+                            ? singleKm
+                            : av?.singleRoundTripKm && av.singleRoundTripKm > 0
+                              ? av.singleRoundTripKm
+                              : vTrips > 0 && v.distanceKm > 0
+                                ? Math.round((v.distanceKm / vTrips) * 100) /
+                                  100
+                                : 0;
+                        if (vTrips <= 0 || vSingle <= 0) return null;
+                        return (
                           <>
                             <br />
                             <strong style={{ color: "#000" }}>
-                              {actualTrips === 1
+                              {vTrips === 1
                                 ? "Еднодневно пътуване:"
                                 : "Ежедневно пътуване:"}{" "}
-                              {actualTrips}{" "}
-                              {actualTrips === 1 ? "курс" : "курса"} (отиване и
-                              връщане) по {singleKm} км = {v.distanceKm} км
+                              {vTrips} {vTrips === 1 ? "курс" : "курса"}{" "}
+                              (отиване и връщане) по {vSingle} км ={" "}
+                              {v.distanceKm} км
                             </strong>
                           </>
-                        )}
+                        );
+                      })()}
                     </span>
                   </td>
                   <td
