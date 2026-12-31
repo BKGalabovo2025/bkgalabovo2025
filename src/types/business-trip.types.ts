@@ -93,6 +93,10 @@ export const AdditionalVehicleSchema = z.object({
   regNumber: z.string().optional(),
   fuelNorm: z.number().min(0).optional(),
   distanceKm: z.number().min(0).optional(),
+  /** Разстояние за 1 пълен курс (отиване + връщане в км) при ежедневно пътуване */
+  singleRoundTripKm: z.number().min(0).optional(),
+  /** Брой дни / курсове за този автомобил (напр. 2 от 3 дни) */
+  actualTripsCount: z.number().min(0).optional(),
   fuelType: z.string().optional(),
   /** Избрана фактура за гориво за този автомобил (ID от trip_expenses) */
   fuelExpenseId: z.string().optional(),

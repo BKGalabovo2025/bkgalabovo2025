@@ -2011,77 +2011,181 @@ export function CreateBusinessTripDialog({
                                 )}
                               />
 
-                              <FormField
-                                control={form.control}
-                                name={`additionalVehicles.${avIndex}.distanceKm`}
-                                render={({ field: kmField }: any) => {
-                                  const isAvDaily =
-                                    form.watch("vehicle.commuteMode") ===
-                                    "daily_commute";
-                                  const avTripsCount = Math.max(
+                              {form.watch("vehicle.commuteMode") ===
+                              "daily_commute" ? (
+                                (() => {
+                                  const maxTripDays = Math.max(
                                     1,
                                     Number(
-                                      form.watch("vehicle.actualTripsCount") ||
+                                      form.watch("vehicle.plannedTripsCount") ||
                                         form.watch(
-                                          "vehicle.plannedTripsCount"
+                                          "vehicle.actualTripsCount"
                                         ) ||
                                         1
                                     )
                                   );
-                                  const primarySingleKm = Number(
-                                    form.watch("vehicle.singleRoundTripKm") || 0
-                                  );
-                                  const primaryHasOrigin = Boolean(
-                                    form.watch("vehicle.includeCoachOriginLeg")
-                                  );
-                                  const avHasOrigin = Boolean(
+                                  const avSingleKm = Number(
                                     form.watch(
-                                      `additionalVehicles.${avIndex}.includeCoachOriginLeg`
+                                      `additionalVehicles.${avIndex}.singleRoundTripKm`
+                                    ) || 0
+                                  );
+                                  const avTripsVal = Math.max(
+                                    1,
+                                    Number(
+                                      form.watch(
+                                        `additionalVehicles.${avIndex}.actualTripsCount`
+                                      ) || maxTripDays
                                     )
                                   );
-                                  const baseSingleNoOrigin = Math.max(
-                                    0,
-                                    primarySingleKm -
-                                      (primaryHasOrigin ? 96 : 0)
+                                  const legacyTotalKm = Number(
+                                    form.watch(
+                                      `additionalVehicles.${avIndex}.distanceKm`
+                                    ) || 0
                                   );
-                                  const expectedAvPerDay =
+                                  const effectiveSingleKm =
+                                    avSingleKm > 0
+                                      ? avSingleKm
+                                      : legacyTotalKm > 0
+                                        ? Math.round(
+                                            (legacyTotalKm / avTripsVal) * 100
+                                          ) / 100
+                                        : 0;
+                                  const computedTotalKm =
                                     Math.round(
-                                      (baseSingleNoOrigin +
-                                        (avHasOrigin ? 96 : 0)) *
+                                      effectiveSingleKm * avTripsVal * 100
+                                    ) / 100;
+                                  const syncAvDaily = (
+                                    nextSingle: number,
+                                    nextTrips: number
+                                  ) => {
+                                    const safeSingle = Math.max(0, nextSingle);
+                                    const safeTrips = Math.max(1, nextTrips);
+                                    form.setValue(
+                                      `additionalVehicles.${avIndex}.singleRoundTripKm`,
+                                      safeSingle
+                                    );
+                                    form.setValue(
+                                      `additionalVehicles.${avIndex}.actualTripsCount`,
+                                      safeTrips
+                                    );
+                                    form.setValue(
+                                      `additionalVehicles.${avIndex}.distanceKm`,
+                                      Math.round(safeSingle * safeTrips * 100) /
                                         100
-                                    ) / 100;
-                                  const expectedAvTotal =
-                                    Math.round(
-                                      expectedAvPerDay * avTripsCount * 100
-                                    ) / 100;
-                                  const currentAvKm = Number(
-                                    kmField.value || 0
+                                    );
+                                  };
+                                  const dayButtons = Array.from(
+                                    { length: Math.min(maxTripDays, 7) },
+                                    (_, i) => i + 1
                                   );
-                                  const looksLikeSingleDay =
-                                    isAvDaily &&
-                                    avTripsCount > 1 &&
-                                    currentAvKm > 0 &&
-                                    expectedAvPerDay > 0 &&
-                                    Math.abs(currentAvKm - expectedAvPerDay) <
-                                      2 &&
-                                    Math.abs(currentAvKm - expectedAvTotal) >
-                                      10;
                                   return (
+                                    <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-lg border border-indigo-200/70 bg-indigo-50/30 p-3 dark:border-indigo-900/50 dark:bg-indigo-950/20">
+                                      <FormItem>
+                                        <FormLabel className="text-xs">
+                                          1 курс (отиване + връщане км)
+                                        </FormLabel>
+                                        <FormControl>
+                                          <Input
+                                            type="number"
+                                            step="0.01"
+                                            placeholder="Напр. 105"
+                                            value={
+                                              avSingleKm > 0
+                                                ? avSingleKm
+                                                : legacyTotalKm > 0
+                                                  ? effectiveSingleKm
+                                                  : ""
+                                            }
+                                            onChange={(e) =>
+                                              syncAvDaily(
+                                                Number(e.target.value) || 0,
+                                                avTripsVal
+                                              )
+                                            }
+                                          />
+                                        </FormControl>
+                                      </FormItem>
+
+                                      <FormItem>
+                                        <FormLabel className="text-xs">
+                                          Дни / курсове (от {maxTripDays})
+                                        </FormLabel>
+                                        <div className="flex items-center gap-1.5">
+                                          <Input
+                                            type="number"
+                                            min="1"
+                                            max={Math.max(maxTripDays, 14)}
+                                            step="1"
+                                            value={avTripsVal}
+                                            onChange={(e) =>
+                                              syncAvDaily(
+                                                effectiveSingleKm,
+                                                Number(e.target.value) || 1
+                                              )
+                                            }
+                                            className="w-16 text-center font-semibold"
+                                          />
+                                          {dayButtons.length > 1 && (
+                                            <div className="flex flex-wrap gap-1">
+                                              {dayButtons.map((d) => (
+                                                <Button
+                                                  key={d}
+                                                  type="button"
+                                                  size="sm"
+                                                  variant={
+                                                    avTripsVal === d
+                                                      ? "default"
+                                                      : "outline"
+                                                  }
+                                                  className="p-0 text-xs font-semibold size-8"
+                                                  onClick={() =>
+                                                    syncAvDaily(
+                                                      effectiveSingleKm,
+                                                      d
+                                                    )
+                                                  }
+                                                  title={`Пътува ${d} от ${maxTripDays} дни`}
+                                                >
+                                                  {d}
+                                                </Button>
+                                              ))}
+                                            </div>
+                                          )}
+                                        </div>
+                                      </FormItem>
+
+                                      <FormItem>
+                                        <FormLabel className="text-xs">
+                                          Общо км ({avTripsVal}{" "}
+                                          {avTripsVal === 1 ? "курс" : "курса"})
+                                        </FormLabel>
+                                        <div className="flex h-10 items-center rounded-md border border-border bg-background px-3 text-sm font-bold tabular-nums text-foreground">
+                                          {computedTotalKm > 0
+                                            ? `${computedTotalKm} км`
+                                            : "0 км"}
+                                        </div>
+                                        {effectiveSingleKm > 0 && (
+                                          <p className="text-[10px] text-muted-foreground tabular-nums">
+                                            {avTripsVal} × {effectiveSingleKm}{" "}
+                                            км
+                                          </p>
+                                        )}
+                                      </FormItem>
+                                    </div>
+                                  );
+                                })()
+                              ) : (
+                                <FormField
+                                  control={form.control}
+                                  name={`additionalVehicles.${avIndex}.distanceKm`}
+                                  render={({ field: kmField }: any) => (
                                     <FormItem>
-                                      <FormLabel>
-                                        {isAvDaily && avTripsCount > 1
-                                          ? `Пробег общо (${avTripsCount} курса)`
-                                          : "Пробег (км общо)"}
-                                      </FormLabel>
+                                      <FormLabel>Пробег (км общо)</FormLabel>
                                       <FormControl>
                                         <Input
                                           type="number"
                                           step="0.01"
-                                          placeholder={
-                                            expectedAvTotal > 0
-                                              ? `Напр. ${expectedAvTotal}`
-                                              : "Напр. 140"
-                                          }
+                                          placeholder="Напр. 140"
                                           {...kmField}
                                           value={kmField.value ?? ""}
                                           onChange={(e) =>
@@ -2091,74 +2195,10 @@ export function CreateBusinessTripDialog({
                                           }
                                         />
                                       </FormControl>
-                                      {isAvDaily && avTripsCount > 1 && (
-                                        <div className="space-y-1 pt-0.5">
-                                          {looksLikeSingleDay ? (
-                                            <div className="flex flex-wrap items-center gap-1.5 rounded-md border border-amber-300 bg-amber-50 px-2 py-1 text-[11px] text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
-                                              <span>
-                                                ⚠ {currentAvKm} км е само за 1
-                                                курс. За {avTripsCount} курса е{" "}
-                                                <strong>
-                                                  {expectedAvTotal} км
-                                                </strong>
-                                                .
-                                              </span>
-                                              <Button
-                                                type="button"
-                                                size="sm"
-                                                variant="outline"
-                                                className="h-6 px-2 text-[10px] font-semibold bg-background border-amber-400"
-                                                onClick={() =>
-                                                  kmField.onChange(
-                                                    expectedAvTotal
-                                                  )
-                                                }
-                                              >
-                                                Умножи × {avTripsCount} (
-                                                {expectedAvTotal} км)
-                                              </Button>
-                                            </div>
-                                          ) : (
-                                            <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] text-muted-foreground">
-                                              {currentAvKm > 0 && (
-                                                <span>
-                                                  ={" "}
-                                                  {Math.round(
-                                                    (currentAvKm /
-                                                      avTripsCount) *
-                                                      100
-                                                  ) / 100}{" "}
-                                                  км/курс × {avTripsCount} курса
-                                                </span>
-                                              )}
-                                              {expectedAvTotal > 0 &&
-                                                Math.abs(
-                                                  currentAvKm - expectedAvTotal
-                                                ) > 1 && (
-                                                  <Button
-                                                    type="button"
-                                                    size="sm"
-                                                    variant="ghost"
-                                                    className="h-5 px-1.5 text-[10px] text-indigo-700 hover:bg-indigo-50"
-                                                    onClick={() =>
-                                                      kmField.onChange(
-                                                        expectedAvTotal
-                                                      )
-                                                    }
-                                                  >
-                                                    Авто: {expectedAvTotal} км (
-                                                    {avTripsCount} ×{" "}
-                                                    {expectedAvPerDay})
-                                                  </Button>
-                                                )}
-                                            </div>
-                                          )}
-                                        </div>
-                                      )}
                                     </FormItem>
-                                  );
-                                }}
-                              />
+                                  )}
+                                />
+                              )}
 
                               <FormField
                                 control={form.control}
@@ -2176,33 +2216,81 @@ export function CreateBusinessTripDialog({
                                             form.getValues(
                                               "vehicle.commuteMode"
                                             ) === "daily_commute";
-                                          const avTripsCount = Math.max(
+                                          const maxDays = Math.max(
                                             1,
                                             Number(
                                               form.getValues(
-                                                "vehicle.actualTripsCount"
+                                                "vehicle.plannedTripsCount"
                                               ) ||
                                                 form.getValues(
-                                                  "vehicle.plannedTripsCount"
+                                                  "vehicle.actualTripsCount"
                                                 ) ||
                                                 1
                                             )
                                           );
-                                          const delta =
-                                            96 *
-                                            (isAvDaily ? avTripsCount : 1) *
-                                            (nextChecked ? 1 : -1);
-                                          const cur = Number(
-                                            form.getValues(
-                                              `additionalVehicles.${avIndex}.distanceKm`
-                                            ) || 0
+                                          const avTrips = Math.max(
+                                            1,
+                                            Number(
+                                              form.getValues(
+                                                `additionalVehicles.${avIndex}.actualTripsCount`
+                                              ) || maxDays
+                                            )
                                           );
-                                          if (cur > 0 && cur + delta >= 0) {
+                                          const sign = nextChecked ? 1 : -1;
+                                          if (isAvDaily) {
+                                            const curSingle = Number(
+                                              form.getValues(
+                                                `additionalVehicles.${avIndex}.singleRoundTripKm`
+                                              ) || 0
+                                            );
+                                            const curTotal = Number(
+                                              form.getValues(
+                                                `additionalVehicles.${avIndex}.distanceKm`
+                                              ) || 0
+                                            );
+                                            const baseSingle =
+                                              curSingle > 0
+                                                ? curSingle
+                                                : curTotal > 0
+                                                  ? curTotal / avTrips
+                                                  : 0;
+                                            const nextSingle = Math.max(
+                                              0,
+                                              Math.round(
+                                                (baseSingle + 96 * sign) * 100
+                                              ) / 100
+                                            );
+                                            form.setValue(
+                                              `additionalVehicles.${avIndex}.singleRoundTripKm`,
+                                              nextSingle
+                                            );
+                                            form.setValue(
+                                              `additionalVehicles.${avIndex}.actualTripsCount`,
+                                              avTrips
+                                            );
                                             form.setValue(
                                               `additionalVehicles.${avIndex}.distanceKm`,
-                                              Math.round((cur + delta) * 100) /
-                                                100
+                                              Math.round(
+                                                nextSingle * avTrips * 100
+                                              ) / 100
                                             );
+                                          } else {
+                                            const cur = Number(
+                                              form.getValues(
+                                                `additionalVehicles.${avIndex}.distanceKm`
+                                              ) || 0
+                                            );
+                                            if (
+                                              cur > 0 &&
+                                              cur + 96 * sign >= 0
+                                            ) {
+                                              form.setValue(
+                                                `additionalVehicles.${avIndex}.distanceKm`,
+                                                Math.round(
+                                                  (cur + 96 * sign) * 100
+                                                ) / 100
+                                              );
+                                            }
                                           }
                                         }}
                                         className="size-4 rounded border-zinc-300 text-indigo-600"

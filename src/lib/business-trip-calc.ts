@@ -455,13 +455,20 @@ export function calculateTripTransportTotals(
       primaryExplicitOrigin && !av.includeCoachOriginLeg
         ? Math.max(
             0,
-            Math.round((effectiveDistanceKm - coachOriginSubtractKm) * 10) / 10
+            Math.round((effectiveDistanceKm - coachOriginSubtractKm) * 100) /
+              100
           )
         : effectiveDistanceKm;
+    const avTripsCount =
+      av.actualTripsCount != null && av.actualTripsCount > 0
+        ? av.actualTripsCount
+        : Math.max(1, actualTripsCount);
     const avDist =
-      av.distanceKm != null && av.distanceKm > 0
-        ? av.distanceKm
-        : baseFallbackDist;
+      isDailyCommute && av.singleRoundTripKm != null && av.singleRoundTripKm > 0
+        ? Math.round(av.singleRoundTripKm * avTripsCount * 100) / 100
+        : av.distanceKm != null && av.distanceKm > 0
+          ? av.distanceKm
+          : baseFallbackDist;
     const avNorm = av.fuelNorm ?? 0;
     extraDistanceKm += avDist;
     if (isFuelOnly && avDist > 0 && avNorm > 0) {
@@ -597,11 +604,21 @@ export function calculateTripVehiclesBreakdown(
       primaryExplicitOriginForBreakdown && !av.includeCoachOriginLeg
         ? Math.max(
             0,
-            Math.round((primaryDist - 96 * breakdownTripsCount) * 10) / 10
+            Math.round((primaryDist - 96 * breakdownTripsCount) * 100) / 100
           )
         : primaryDist;
+    const avTripsCount =
+      av.actualTripsCount != null && av.actualTripsCount > 0
+        ? av.actualTripsCount
+        : breakdownTripsCount;
     const avDist =
-      av.distanceKm != null && av.distanceKm > 0 ? av.distanceKm : fallbackDist;
+      trip.vehicle?.commuteMode === "daily_commute" &&
+      av.singleRoundTripKm != null &&
+      av.singleRoundTripKm > 0
+        ? Math.round(av.singleRoundTripKm * avTripsCount * 100) / 100
+        : av.distanceKm != null && av.distanceKm > 0
+          ? av.distanceKm
+          : fallbackDist;
     const avNorm = av.fuelNorm ?? 0;
     const avLiters =
       isFuelOnly && avDist > 0 && avNorm > 0 ? (avDist / 100) * avNorm : 0;
