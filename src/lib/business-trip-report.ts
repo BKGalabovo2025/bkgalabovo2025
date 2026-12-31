@@ -432,24 +432,67 @@ export function buildStaySectionText(
     );
     if (trip.transportType === "fuel_only" && extraCars.length > 0) {
       const totalCars = 1 + extraCars.length;
-      const fleetTotalKm =
-        totalEffectiveKm +
-        extraCars.reduce(
-          (s, av) =>
-            s +
-            (av.distanceKm != null && av.distanceKm > 0
+      const originCity = trip.vehicle?.coachOriginCity?.trim() || "гр. Хасково";
+      const primaryNorm = trip.vehicle?.fuelNorm ?? 0;
+      const primaryRouteText = isCoachOrigin
+        ? `маршрут от ${originCity} през ${pickupText}`
+        : `маршрут от гр. Гълъбово`;
+      const primaryCommuteText =
+        isDailyCommute && actualTrips > 0 && singleKm > 0
+          ? `${actualTrips} ${actualTrips === 1 ? "курс" : "курса"} по ${singleKm} км = ${totalEffectiveKm} км`
+          : `${totalEffectiveKm} км`;
+
+      const extraDetails = extraCars.map((av, idx) => {
+        const avTrips =
+          av.actualTripsCount != null && av.actualTripsCount > 0
+            ? av.actualTripsCount
+            : actualTrips;
+        const avSingle =
+          isDailyCommute &&
+          av.singleRoundTripKm != null &&
+          av.singleRoundTripKm > 0
+            ? av.singleRoundTripKm
+            : isDailyCommute &&
+                avTrips > 0 &&
+                av.distanceKm != null &&
+                av.distanceKm > 0
+              ? Math.round((av.distanceKm / avTrips) * 100) / 100
+              : 0;
+        const avTotalKm =
+          isDailyCommute &&
+          av.singleRoundTripKm != null &&
+          av.singleRoundTripKm > 0
+            ? Math.round(av.singleRoundTripKm * avTrips * 100) / 100
+            : av.distanceKm != null && av.distanceKm > 0
               ? av.distanceKm
-              : totalEffectiveKm),
-          0
-        );
+              : totalEffectiveKm;
+        const avNorm = av.fuelNorm ?? 0;
+        const avRouteText = av.includeCoachOriginLeg
+          ? `маршрут от ${originCity} през ${pickupText}`
+          : `маршрут от гр. Гълъбово`;
+        const avCommuteText =
+          isDailyCommute && avTrips > 0 && avSingle > 0
+            ? `${avTrips} ${avTrips === 1 ? "курс" : "курса"} по ${avSingle} км = ${avTotalKm} км`
+            : `${avTotalKm} км`;
+        return {
+          totalKm: avTotalKm,
+          text: `${idx + 2}) ${av.brand || "МПС"} (${av.regNumber || "—"}, водач ${av.driverName || "—"}${avNorm > 0 ? `, норма ${avNorm} л/100 км` : ""}, ${avRouteText} – ${avCommuteText})`,
+        };
+      });
+
+      const fleetTotalKm =
+        Math.round(
+          (totalEffectiveKm + extraDetails.reduce((s, d) => s + d.totalKm, 0)) *
+            100
+        ) / 100;
       const carsSummary = [
-        `1) ${trip.vehicle?.brand || "МПС"} (${trip.vehicle?.regNumber || "—"}, водач ${coachName})`,
-        ...extraCars.map(
-          (av, idx) =>
-            `${idx + 2}) ${av.brand || "МПС"} (${av.regNumber || "—"}, водач ${av.driverName || "—"})`
-        ),
+        `1) ${trip.vehicle?.brand || "МПС"} (${trip.vehicle?.regNumber || "—"}, водач ${coachName}${primaryNorm > 0 ? `, норма ${primaryNorm} л/100 км` : ""}, ${primaryRouteText} – ${primaryCommuteText})`,
+        ...extraDetails.map((d) => d.text),
       ].join("; ");
-      transportLine = `• Транспорт с ${totalCars} лични МПС: Осъществено е пътуване по ${routeBreakdownText} с ${carsSummary} (общо ${fleetTotalKm} км по пътен лист и обща разходна норма).`;
+      const commuteSuffix = isDailyCommute
+        ? ` (${actualTrips === 1 ? "еднодневно пътуване" : "ежедневно пътуване"} без нощувка)`
+        : "";
+      transportLine = `• Транспорт с ${totalCars} лични МПС${commuteSuffix}: ${carsSummary} (общо ${fleetTotalKm} км по пътен лист).`;
     } else if (isDailyCommute) {
       const commuteTypeWord =
         actualTrips === 1 ? "еднодневно пътуване" : "ежедневно пътуване";
