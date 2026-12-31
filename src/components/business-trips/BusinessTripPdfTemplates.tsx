@@ -2562,16 +2562,32 @@ export function BusinessTripPdfTemplates({
                   {vehiclesBreakdown.length} лични леки автомобила
                 </strong>
                 :{" "}
-                {vehiclesBreakdown.map((v, vIdx) => (
-                  <React.Fragment key={v.index}>
-                    {vIdx > 0 ? "; " : ""}
-                    <strong>
-                      {v.index}) {v.brand}
-                    </strong>{" "}
-                    (рег. № <strong>{v.regNumber}</strong>, {v.fuelType}, водач{" "}
-                    <strong>{v.driverName}</strong>)
-                  </React.Fragment>
-                ))}
+                {vehiclesBreakdown.map((v, vIdx) => {
+                  const hasOrigin =
+                    v.index === 1
+                      ? Boolean(coachOriginRoute)
+                      : Boolean(v.includeCoachOriginLeg);
+                  const originCity =
+                    trip.vehicle?.coachOriginCity?.trim() || "гр. Хасково";
+                  const pickup =
+                    trip.vehicle?.pickupPoint?.trim() ||
+                    "гр. Гълъбово (Спортна зала „Енергетик“)";
+                  return (
+                    <React.Fragment key={v.index}>
+                      {vIdx > 0 ? "; " : ""}
+                      <strong>
+                        {v.index}) {v.brand}
+                      </strong>{" "}
+                      (рег. № <strong>{v.regNumber}</strong>, {v.fuelType},
+                      водач <strong>{v.driverName}</strong>
+                      {", "}
+                      {hasOrigin
+                        ? `маршрут от ${originCity} през ${pickup}`
+                        : "маршрут от гр. Гълъбово"}
+                      )
+                    </React.Fragment>
+                  );
+                })}
                 , използвани за служебни цели —{" "}
                 <strong>{titleWithLabel}</strong>
               </>
@@ -2590,7 +2606,7 @@ export function BusinessTripPdfTemplates({
                 <strong>{titleWithLabel}</strong>
               </>
             )}
-            {coachOriginRoute ? (
+            {coachOriginRoute && !hasMultipleVehicles ? (
               <>
                 {" "}
                 (с изходен и краен пункт{" "}
