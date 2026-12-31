@@ -490,7 +490,7 @@ export function BusinessTripPdfTemplates({
 
   // Use only signatures explicitly placed for this specific business trip
   const effectiveChairmanSig =
-    trip.signatures?.chairman || printAssets?.chairmanSigUrl || undefined;
+    printAssets?.chairmanSigUrl || trip.signatures?.chairman || undefined;
   const officialStampUrl = printAssets?.stampDataUrl || null;
   const boardSignaturesMap = printAssets?.boardSignatures || {};
 
@@ -574,7 +574,6 @@ export function BusinessTripPdfTemplates({
                 height: `${compactSigHeightPt}pt`,
                 maxWidth: `${Math.round(stampSizePt * 0.72)}pt`,
                 objectFit: "contain",
-                filter: "grayscale(1) contrast(1.4) brightness(0.65)",
               }}
             />
           )}
@@ -589,7 +588,6 @@ export function BusinessTripPdfTemplates({
         style={{
           height: `${normalSigHeightPt}pt`,
           objectFit: "contain",
-          filter: "grayscale(1) contrast(1.4) brightness(0.65)",
         }}
       />
     );
@@ -987,29 +985,46 @@ export function BusinessTripPdfTemplates({
                       key={idx}
                       style={{
                         display: "flex",
-                        alignItems: "center",
+                        alignItems: "flex-end",
                         gap: "6pt",
-                        margin: "1.5pt 0",
+                        marginTop: idx === 0 ? "12pt" : "14pt",
+                        marginBottom: "2pt",
                         width: "100%",
                         textAlign: "left",
                       }}
                     >
                       <span>{idx + 1}.</span>
-                      {mSig ? (
-                        <img
-                          src={mSig}
-                          alt={`signature-${idx + 1}`}
+                      <span
+                        style={{
+                          position: "relative",
+                          display: "inline-flex",
+                          alignItems: "flex-end",
+                          justifyContent: "center",
+                          width: "100pt",
+                          minHeight: "14pt",
+                        }}
+                      >
+                        <span
                           style={{
-                            height: "28pt",
-                            maxWidth: "85pt",
-                            objectFit: "contain",
-                            filter:
-                              "grayscale(1) contrast(1.35) brightness(0.65)",
+                            borderBottom: "1px dotted #000",
+                            width: "100%",
+                            display: "inline-block",
                           }}
                         />
-                      ) : (
-                        <span>........................................</span>
-                      )}
+                        {mSig && (
+                          <img
+                            src={mSig}
+                            alt={`signature-${idx + 1}`}
+                            style={{
+                              position: "absolute",
+                              bottom: "-2pt",
+                              height: "28pt",
+                              maxWidth: "90pt",
+                              objectFit: "contain",
+                            }}
+                          />
+                        )}
+                      </span>
                       <span>/ {mName} /</span>
                     </div>
                   );
@@ -1361,28 +1376,45 @@ export function BusinessTripPdfTemplates({
                         key={idx}
                         style={{
                           display: "flex",
-                          alignItems: "center",
+                          alignItems: "flex-end",
                           justifyContent: "center",
                           gap: "6pt",
-                          margin: "1.5pt 0",
+                          marginTop: idx === 0 ? "14pt" : "16pt",
+                          marginBottom: "2pt",
                         }}
                       >
                         <span>{idx + 1}.</span>
-                        {mSig ? (
-                          <img
-                            src={mSig}
-                            alt={`signature-${idx + 1}`}
+                        <span
+                          style={{
+                            position: "relative",
+                            display: "inline-flex",
+                            alignItems: "flex-end",
+                            justifyContent: "center",
+                            width: "96pt",
+                            minHeight: "14pt",
+                          }}
+                        >
+                          <span
                             style={{
-                              height: "28pt",
-                              maxWidth: "85pt",
-                              objectFit: "contain",
-                              filter:
-                                "grayscale(1) contrast(1.35) brightness(0.65)",
+                              borderBottom: "1px dotted #000",
+                              width: "100%",
+                              display: "inline-block",
                             }}
                           />
-                        ) : (
-                          <span>........................................</span>
-                        )}
+                          {mSig && (
+                            <img
+                              src={mSig}
+                              alt={`signature-${idx + 1}`}
+                              style={{
+                                position: "absolute",
+                                bottom: "-2pt",
+                                height: "28pt",
+                                maxWidth: "88pt",
+                                objectFit: "contain",
+                              }}
+                            />
+                          )}
+                        </span>
                         <span>/ {mName} /</span>
                       </div>
                     );

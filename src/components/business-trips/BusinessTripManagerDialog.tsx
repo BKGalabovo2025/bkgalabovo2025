@@ -257,6 +257,52 @@ export function BusinessTripManagerDialog({
     });
   };
 
+  const recolorSignatureToPureBlack = (
+    src: string | null
+  ): Promise<string | null> => {
+    if (!src) return Promise.resolve(null);
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.naturalWidth || img.width || 300;
+          canvas.height = img.naturalHeight || img.height || 120;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) {
+            resolve(src);
+            return;
+          }
+          ctx.drawImage(img, 0, 0);
+          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const d = imgData.data;
+          for (let i = 0; i < d.length; i += 4) {
+            const a = d[i + 3];
+            if (a > 12) {
+              // Check if pixel is non-white ink
+              const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+              if (lum < 235) {
+                d[i] = 0;
+                d[i + 1] = 0;
+                d[i + 2] = 0;
+                d[i + 3] = Math.min(255, Math.round(a * 1.15));
+              } else {
+                d[i + 3] = 0;
+              }
+            }
+          }
+          ctx.putImageData(imgData, 0, 0);
+          resolve(canvas.toDataURL("image/png"));
+        } catch {
+          resolve(src);
+        }
+      };
+      img.onerror = () => resolve(src);
+      img.src = src;
+    });
+  };
+
   useEffect(() => {
     if (!open || assetsLoaded) return;
     let active = true;
@@ -264,7 +310,12 @@ export function BusinessTripManagerDialog({
       getClubOfficialAssetsAction(),
       getChairpersonSignatureAction(),
     ])
-      .then(([officialRes, chairRes]) => {
+      .then(async ([officialRes, chairRes]) => {
+        if (!active) return;
+        const rawChair = chairRes.success
+          ? chairRes.data?.signatureUrl || null
+          : null;
+        const blackChair = await recolorSignatureToPureBlack(rawChair);
         if (!active) return;
         setStampAssets({
           stampDataUrl: officialRes.success
@@ -273,9 +324,7 @@ export function BusinessTripManagerDialog({
           boardSignatures: officialRes.success
             ? officialRes.data?.boardSignatures || {}
             : {},
-          chairmanSigUrl: chairRes.success
-            ? chairRes.data?.signatureUrl || null
-            : null,
+          chairmanSigUrl: blackChair,
         });
         setAssetsLoaded(true);
       })
@@ -2291,7 +2340,7 @@ export function BusinessTripManagerDialog({
           }}
         >
           <DialogContent className="max-w-sm rounded-2xl p-5">
-            <DialogTitle className="text-sm font-bold">
+            <DialogTitle className="pr-6 text-sm font-bold">
               Печат и подписи — {pendingPrintPrompt.label}
             </DialogTitle>
             <p className="mt-1 text-xs text-muted-foreground">
