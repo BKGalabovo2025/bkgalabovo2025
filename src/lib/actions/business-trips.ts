@@ -82,8 +82,10 @@ async function allocateNextBusinessTripNumber(
 
 function revalidateAccountingPaths(tripId?: string): void {
   serverCache.invalidatePattern("accounting_bootstrap:");
+  serverCache.invalidatePattern("subsidy:");
   try {
     revalidatePath("/accounting", "layout");
+    revalidatePath("/reports/subsidies");
     if (tripId) {
       revalidatePath(`/accounting/trips/${tripId}`, "layout");
     }

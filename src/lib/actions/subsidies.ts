@@ -620,7 +620,7 @@ export async function adjustTripFuelDistanceAction(params: {
     );
 
     serverCache.invalidatePattern("subsidy:");
-    serverCache.invalidatePattern("accounting:");
+    serverCache.invalidatePattern("accounting_bootstrap:");
 
     const adjustedTrips: AdjustedTripFuelDetail[] = best.items.map((it) => ({
       tripId: it.g.trip.id || "",
